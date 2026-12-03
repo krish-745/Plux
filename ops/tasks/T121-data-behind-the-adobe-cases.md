@@ -2,15 +2,22 @@
 id: T121
 type: task
 owner: tech-1
-status: open
+status: done
 stream: 4
 plan: [B-2b.4]
 replaces: [T057, T044]
 links: [T140, T033]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 # T121: Data behind the Adobe cases: offerings, rules, minors, goal graphs
+
+**Completed on 6.4 Unified Backend (4 Dec).** Merged as `08aa6a7a` in
+`wbs/6.4-unified-backend`. The focused regression passed 95 checks and the
+Adobe runner passed all seven persisted assertions. Cases 2 and 3 report
+`not published` pending verified rule loading under T033. Goal graphs, bank
+trust and the seed round-trip mismatch are tracked under T103. Wiring the
+course-code guard into replies is a Stream 6 follow-up.
 
 **Why:** PLAN B-2b.4. Cases 2 and 3 need sourced rule and minor rows. tech-3 owns those (T033) and pushed steps 1–4 and 6 on 2 Dec (`wbs/3.6-rules-tables` `1a455d68`: the B.Tech ordinance reference and the minor and rule tables).
 
@@ -25,6 +32,6 @@ updated: 2026-12-02
 - Queries return the data or "not published".
 - Cases 2 and 3 use sourced rows or report blocked with the reason.
 
-**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+**Base:** 6.4 Unified Backend (`origin/wbs/6.4-unified-backend`, [D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T057, T044 (kept for history, marked superseded).
