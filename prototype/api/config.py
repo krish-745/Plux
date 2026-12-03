@@ -110,6 +110,11 @@ def _flag(name: str, default: str = "") -> bool:
     return os.environ.get(name, default).strip().lower() in ("1", "true", "yes", "on")
 
 
+def note_uploads_enabled() -> bool:
+    """Student Notebook uploads are an opt-in experiment, off unless explicitly enabled."""
+    return _flag("FUNDA_NOTE_UPLOADS")
+
+
 @dataclass(frozen=True)
 class DoorSettings:
     llm_model: str
