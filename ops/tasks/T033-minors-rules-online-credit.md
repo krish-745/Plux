@@ -56,3 +56,9 @@ Their output isn't in git.
 ## Progress (tech-3, 2026-12-03)
 
 Steps 1 to 4 and the hand check are done on `wbs/3.6-rules-tables` (pushed): 14 minors, 50 rules and 320 elective rows, all verified, and `check.py --release` passes with DQ-12 at 4 of 4. Step 5 and the kg load now sit with tech-2 and tech-1: see `ops/handoffs/2026-12-03-tech-3-t033-tables.md`. Still not built: `online_course`, elective syllabi and the new `course` columns.
+
+## Progress (tech-3, 2026-12-03, evening)
+
+- The tables now follow the latest ordinance reference (`Ordinances_Rules.md`, `wbs/5.1-research` fece95f6). Every minor has a start semester. 278 elective permission rows sit in `rule.jsonl` in the shape the planner reads. The team planner rules R051 to R059 are verified. Release check passes.
+- On the base: `wbs/3.6-rules-on-base` (4e0b313f, from base 420052dc) carries `seed/rules` and `docs/rules/BTech_Ordinance.md`. The sample seed files are untouched.
+- The minor CPI rule type is covered by T199: its loader reads all 14 minors and the 7.5 cut-off from these tables as verified. Once T199 and this branch merge, the twin and PER-01 read the cut-off from a row. That's the last Done-when line.
