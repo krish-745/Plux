@@ -242,8 +242,7 @@ BUILDERS = {
 
 def generate(seed=0):
     # Accept seed positionally for parity with shared family generators; fixtures stay fixed.
-    _ = seed
-    return [item for build in BUILDERS.values() for item in build()]
+    return sorted((item for build in BUILDERS.values() for item in build()), key=lambda item: item["id"])
 
 
 if __name__ == "__main__":

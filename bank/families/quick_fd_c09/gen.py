@@ -220,15 +220,13 @@ def _replay_file_schedule(initial, delta_a, delta_b):
 
 
 def generate(seed=0):
-    if not isinstance(seed, int):
-        raise TypeError("seed must be an integer")
     items = []
     items.extend(_thesis_items("medium"))
     items.extend(_csg("medium"))
     items.extend(_architecture("medium"))
     items.extend(_file_store("medium"))
     items.extend(_thesis_items("hard"))
-    return items
+    return sorted(items, key=lambda item: item["id"])
 
 
 if __name__ == "__main__":

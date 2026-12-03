@@ -2,8 +2,6 @@ import json
 from collections import Counter
 from pathlib import Path
 
-import pytest
-
 from bank.common import band, check_item, write_items
 from bank.families.quick_fd_c06.gen import FAMILY, SKILLS, _receipt_from_observations, generate
 
@@ -59,10 +57,9 @@ def test_writer_is_byte_deterministic():
     assert output.read_bytes() == before
 
 
-def test_seed_is_positional_and_only_zero_is_supported():
+def test_fixed_fixtures_accept_positional_seeds():
     assert generate(0) == generate(seed=0)
-    with pytest.raises(ValueError, match="seed=0"):
-        generate(1)
+    assert generate(1) == generate(0)
 
 
 def test_trace_receipts_check_order_and_subscription_approval():

@@ -2,8 +2,6 @@ import json
 from collections import Counter
 from pathlib import Path
 
-import pytest
-
 from bank.common import band, check_item, item_graph
 from bank.families.quick_fd_c07.gen import FAMILY, generate
 
@@ -39,8 +37,7 @@ def test_generation_coverage_shape_receipts_and_determinism():
         assert item["hint"]["nudge"] != item["hint"]["step"]
         assert "options" not in item  # numeric items have no positional key balance.
         assert item["solution"].strip() and "result is" in item["solution"]
-    with pytest.raises(ValueError):
-        generate(1)
+    assert generate(1) == items
 
 
 def test_stored_rows_are_exactly_deterministic_output():

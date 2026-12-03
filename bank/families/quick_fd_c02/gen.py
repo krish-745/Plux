@@ -256,8 +256,8 @@ def scope():
 
 
 def generate(seed=0):
-    if seed != 0: raise ValueError("quick_fd_c02 accepts deterministic seed=0 only")
-    return onboarding()+mvp()+pain()+fit()+scope()
+    items = onboarding() + mvp() + pain() + fit() + scope()
+    return sorted(items, key=lambda item: item["id"])
 
 
 if __name__ == "__main__":

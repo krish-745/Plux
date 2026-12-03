@@ -232,9 +232,7 @@ BUILDERS = (_feedback_cases, _follow_up_cases, _open_ended_cases, _mom_test_case
 
 
 def generate(seed=0):
-    if seed != 0:
-        raise ValueError("quick_fd_c03 is deterministic and accepts seed=0 only")
-    return [item for builder in BUILDERS for item in builder()]
+    return sorted((item for builder in BUILDERS for item in builder()), key=lambda item: item["id"])
 
 
 if __name__ == "__main__":

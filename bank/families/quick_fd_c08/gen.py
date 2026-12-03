@@ -224,8 +224,6 @@ def _moderation():
 
 
 def generate(seed=0):
-    if seed != 0:
-        raise ValueError("quick_fd_c08 is deterministic and accepts seed=0 only")
     items = []
     for band in ("medium", "hard"):
         items += _leaf_mcqs("des_open_ended_questions", "open", band,
@@ -236,7 +234,7 @@ def generate(seed=0):
         items += _case_outcome(band)
         if band == "medium":
             items += _moderation()
-    return items
+    return sorted(items, key=lambda item: item["id"])
 
 
 if __name__ == "__main__":

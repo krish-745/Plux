@@ -252,9 +252,9 @@ def visual_hierarchy_proximity():
 
 
 def generate(seed=0):
-    if seed != 0:
-        raise ValueError("quick_fd_c07 is deterministic and accepts seed=0 only")
-    return keyboard_navigation() + screen_readers() + transitions() + interactive_prototypes() + visual_hierarchy_proximity()
+    items = keyboard_navigation() + screen_readers() + transitions()
+    items += interactive_prototypes() + visual_hierarchy_proximity()
+    return sorted(items, key=lambda item: item["id"])
 
 
 if __name__ == "__main__":

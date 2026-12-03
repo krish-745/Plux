@@ -243,15 +243,13 @@ def _item(row, index):
 
 
 def generate(seed=0):
-    if seed != 0:
-        raise ValueError("quick_fd_c06 is deterministic and accepts seed=0 only")
     counts = {}
     items = []
     for row in CASES:
         skill, level = row[:2]
         counts[(skill, level)] = counts.get((skill, level), 0) + 1
         items.append(_item(row, counts[(skill, level)]))
-    return items
+    return sorted(items, key=lambda item: item["id"])
 
 
 if __name__ == "__main__":

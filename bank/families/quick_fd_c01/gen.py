@@ -247,9 +247,7 @@ def _build():
 
 
 def generate(seed=0):
-    if seed != 0:
-        raise ValueError("quick_fd_c01 is deterministic and accepts seed=0 only")
-    return _build()
+    return sorted(_build(), key=lambda item: item["id"])
 
 
 if __name__ == "__main__":
