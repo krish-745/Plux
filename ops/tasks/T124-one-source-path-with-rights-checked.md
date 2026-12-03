@@ -10,6 +10,8 @@ updated: 2026-12-02
 ---
 # T124: One source path, with rights checked and the corpus quarantined
 
+> **Product decision, 2026-12-03:** All data for the final product knowledge graph has already been obtained; no further data collection is planned. An approved manifest or source list is not a prerequisite for deep-goal work. Continue using the available data and apply the existing rights, provenance and privacy checks.
+
 **Why:** T009 and T041 are open. The source map says 6 sources are not usable and coverage says 3. The corpus branch has source files in Git, against T041's rule.
 
 **Do:**

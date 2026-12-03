@@ -9,6 +9,10 @@ The one live snapshot of where we are. Agents update it in place when a number o
 
 > **Sprint mode today (3 Dec, until 22:00 IST):** finish every PRD v2 ticket today, working fast and cheap. Rules: top of `CLAUDE.md`. Refining starts 4 Dec.
 
+## Knowledge graph data decision
+
+On 2026-12-03, the product lead confirmed that all data for the final product knowledge graph has already been obtained and no more data will be collected. Continue knowledge graph and deep-goal work with the available data; do not wait for T124, a new approved source list, or further collection. Existing source, licence and privacy restrictions still apply. See T124 and T126.
+
 ## Phase
 
 ```yaml
