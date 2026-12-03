@@ -185,3 +185,5 @@ Merge commit `fa84ba80` took `082b1d03` into `wbs/4.2-stream4-release`. Its tree
 Candidate `fa84ba80` includes bank v38, the verified seed additions and the current integration base. Every collected API test ID was accounted for. All 16 branch failures reproduced on the pinned base, and the refreshed reset telemetry failure reproduced on `082b1d03`. The full regen retains the known byte-format seed failure, while the keyed comparison verified all 199,902 rows across 96 files.
 
 Retrieval scored **67/86 on T103 and 68/86 on the pinned base**, with zero embedding fallbacks and a gate of **72/86**. The retrieval evaluator and packaged inputs match the tested candidate. Please decide whether to hold for a passing retrieval rerun or explicitly approve an exception, and review the note and goal status gap before merging. T104 follows the tech lead's merge into the base.
+
+The handoff is published on `wbs/4.2-stream4-release`. Direct posting to the Entire trail is pending because the current login lacks access to `et/funda`.
