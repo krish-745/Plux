@@ -191,7 +191,13 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         if session:  # in role play, numbers may come from the seeded brief or anything said in the session
             vctx["student_text"] = " ".join([brief or "", *(t["text"] for t in session.transcript)])
         for s in (x.strip() for x in SENTENCE.split(reply) if x.strip()):
-            if LEAK.search(s):
+            leaked = bool(LEAK.search(s))
+            item_id = page.get("item_id")
+            if item_id:
+                from prototype.api.professor import leak
+
+                leaked = leaked or bool(leak(s, item_id))
+            if leaked:
                 out.blocked.append({"validator": "leak", "sentence": s})
             elif not claims.check(s, vctx):
                 out.blocked.append({"validator": "claim", "sentence": s})
@@ -204,6 +210,9 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
                 switch.TALKS.record(inp.student_id, g, out.turn_id)
         if not out.sentences:
             out.sentences = [NO_NOTES if lane == "side" else _fallback_line(lane, page)]
+        if lane == "side" and not tc.cites:
+            out.blocked.append({"validator": "citation", "sentence": "side answer had no note citation"})
+            out.sentences = [NO_NOTES]
         out.writes = ledger.commit(tc.staged)
         out.shows, out.cites = tc.shows, tc.cites
     if session:
