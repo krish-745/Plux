@@ -1,0 +1,98 @@
+[
+  {
+    "id": "fr_designer_01_1",
+    "title": "Passing the lab bench",
+    "situation": "Students hand an experiment between afternoon and evening lab shifts. The next group has to reconstruct what happened from benches, notebooks, and a shared log.",
+    "skill_ids": ["des_problem_statements", "des_how_might_we_questions", "des_assumption_mapping", "des_synthesis_and_affinity_mapping"],
+    "goal_ids": ["goal_designer"],
+    "notes": [
+      {"id":"n01","text":"When our shift ends, I spend about fifteen minutes finding which samples are still usable; the next group asks me the same questions the next afternoon."},
+      {"id":"n02","text":"The handoff feels dated whenever I see plain notebook pages instead of animated status cards."},
+      {"id":"n03","text":"The tomato soup at the campus cafe was colder than usual yesterday."},
+      {"id":"n04","text":"I only joined for one make-up session from a visiting school and did not know where anything was kept."},
+      {"id":"n05","text":"Last week I repeated a calibration because the notebook said a sensor was ready but did not record its last reading."},
+      {"id":"n06","text":"I lost track of my pencil during setup and borrowed one from the next bench."},
+      {"id":"n07","text":"On three handoffs this month, I waited for a classmate to return before I could tell whether a sample had already been diluted."},
+      {"id":"n08","text":"I run the lab only during the annual open day, so the regular lab routine is unfamiliar to me."},
+      {"id":"n09","text":"It is frustrating that the log has no automatic voice transcription and color-coded icons for every instrument."},
+      {"id":"n10","text":"I now photograph the instrument screens before leaving because the next shift cannot tell which settings produced the samples."},
+      {"id":"n11","text":"Our class had to move one session because the building fire alarm was being tested."},
+      {"id":"n12","text":"I have used the same handoff log for two years and never had to ask what a reading meant; every shift has the same details."}
+    ],
+    "segment_options": {"a":"Students who pass unfinished experiment work between regular lab shifts","b":"Students starting experiments in the morning shift","c":"Students attending scheduled lab demonstrations","d":"Students responsible for ordering shared lab supplies"},
+    "need_options": {"a":"keep a personal record of which lab coats they borrow each week","b":"reserve enough time for the scheduled experiment period","c":"understand the current state and settings of work passed between lab shifts","d":"know where lecture notes are stored"},
+    "answer_key": {"tags":{"n01":"pain","n02":"feature_request","n03":"noise","n04":"outlier","n05":"pain","n06":"noise","n07":"pain","n08":"outlier","n09":"feature_request","n10":"pain","n11":"noise","n12":"outlier"},"segment":"a","need":"c","support_note_ids":["n01","n05","n07","n10"],"contradiction_note_id":"n12"}
+  },
+  {
+    "id": "fr_designer_01_2",
+    "title": "The last bus across campus",
+    "situation": "Commuter students arrive from several bus routes for early classes. They describe what happens when a route changes or a connection runs late.",
+    "skill_ids": ["des_problem_statements", "des_how_might_we_questions", "des_assumption_mapping", "des_synthesis_and_affinity_mapping"],
+    "goal_ids": ["goal_designer"],
+    "notes": [
+      {"id":"n01","text":"When the east route changes its stop, I walk between two gates before finding the bus, and I have missed the first ten minutes twice."},
+      {"id":"n02","text":"My phone battery died once after a long day, so I borrowed a charger at the library."},
+      {"id":"n03","text":"It feels behind the times that our routes lack a five-minute electric shuttle with live seat counts."},
+      {"id":"n04","text":"On rainy mornings I leave earlier, but I still cannot tell whether a replacement bus is using the old or new pickup point."},
+      {"id":"n05","text":"I am on campus for a weekend debate and have never used the weekday buses."},
+      {"id":"n06","text":"The route notice came after I reached the usual stop; last month I paid for a ride across campus to avoid missing a lab."},
+      {"id":"n07","text":"The library's printer jammed while I was submitting a reading response."},
+      {"id":"n08","text":"A map with every shuttle visible on my lock screen would solve this; it is annoying to open the route page."},
+      {"id":"n09","text":"I attend one evening workshop each term and usually get a ride with the organizer."},
+      {"id":"n10","text":"After two route diversions, I started asking classmates where to wait because the posted notice did not say which stop applied to my class."},
+      {"id":"n11","text":"The cafeteria had run out of the sandwich I wanted before noon."},
+      {"id":"n12","text":"I use the same route daily and have never had trouble finding the right stop, even during diversions."}
+    ],
+    "segment_options": {"a":"Students who walk between classes across a large campus","b":"Bus commuters facing changed campus stops","c":"Students living near campus who sometimes ride the bus","d":"Students who use the campus shuttle for occasional trips"},
+    "need_options": {"a":"keep a clear record of personal travel expenses throughout the academic term","b":"find a quiet place to study between their morning classes","c":"check the university event schedule before deciding which route to travel on","d":"find the right bus stop when a route changes"},
+    "answer_key": {"tags":{"n01":"pain","n02":"noise","n03":"feature_request","n04":"pain","n05":"outlier","n06":"pain","n07":"noise","n08":"feature_request","n09":"outlier","n10":"pain","n11":"noise","n12":"outlier"},"segment":"b","need":"d","support_note_ids":["n01","n04","n06","n10"],"contradiction_note_id":"n12"}
+  },
+  {
+    "id": "fr_designer_01_3",
+    "title": "Getting into the club event",
+    "situation": "Student clubs host talks and performances in rooms across campus. Organizers and attendees recount how they found and entered recent events.",
+    "skill_ids": ["des_problem_statements", "des_how_might_we_questions", "des_assumption_mapping", "des_synthesis_and_affinity_mapping"],
+    "goal_ids": ["goal_designer"],
+    "notes": [
+      {"id":"n01","text":"I followed the poster to the old hall, then found a handwritten note sending us to another building; I arrived after the first speaker."},
+      {"id":"n02","text":"The event feels second-rate when I can't buy a premium reserved seat from my phone."},
+      {"id":"n03","text":"My umbrella turned inside out in the wind on the way from the dining hall."},
+      {"id":"n04","text":"I came to one event as a guest speaker from another city and did not know the campus entrances."},
+      {"id":"n05","text":"At the last two events, the room sign was hidden behind a queue, so I asked three people which door led to the talk."},
+      {"id":"n06","text":"I lose interest in the event page when it just lists the events and has no live chat or personalized recommendations."},
+      {"id":"n07","text":"At two events I attended, the map led me to a locked side entrance, and I waited outside until another attendee showed me the open door."},
+      {"id":"n08","text":"I attended the event remotely from home and had no experience with its venue."},
+      {"id":"n09","text":"The club email said the event began at six, while the printed program showed half past six; I missed the introduction."},
+      {"id":"n10","text":"I usually carry my own water bottle because the venue did not have cups."},
+      {"id":"n11","text":"A friend forgot to bring a notebook for the discussion afterward."},
+      {"id":"n12","text":"I attend talks in different buildings most weeks. The advertised entrances and start times have always been right for me."}
+    ],
+    "segment_options": {"a":"Students who print club posters in the campus library","b":"Students who regularly organize and volunteer at events in several campus venues","c":"Students attending in-person club events at changing venues across campus","d":"Students taking evening classes near the changing event venues"},
+    "need_options": {"a":"find the correct event entrance and start time on arrival","b":"know which student societies are recruiting new members","c":"choose a preferred kind of club activity before the semester begins","d":"record volunteer hours for their student portfolio"},
+    "answer_key": {"tags":{"n01":"pain","n02":"feature_request","n03":"noise","n04":"outlier","n05":"pain","n06":"feature_request","n07":"pain","n08":"outlier","n09":"pain","n10":"noise","n11":"noise","n12":"outlier"},"segment":"c","need":"a","support_note_ids":["n01","n05","n07","n09"],"contradiction_note_id":"n12"}
+  },
+  {
+    "id": "fr_designer_01_4",
+    "title": "Repairs in the first-year hostel",
+    "situation": "First-year residents share corridors and report maintenance problems to hostel staff. Students describe what they did after a repair request.",
+    "skill_ids": ["des_problem_statements", "des_how_might_we_questions", "des_assumption_mapping", "des_synthesis_and_affinity_mapping"],
+    "goal_ids": ["goal_designer"],
+    "notes": [
+      {"id":"n01","text":"I reported a leaking tap before an exam week, but after four days I still did not know whether anyone had seen the request."},
+      {"id":"n02","text":"The repair process feels old-fashioned when there are no photos, reaction icons, or room rankings to browse."},
+      {"id":"n03","text":"I dropped my laundry card somewhere between the stairs and the courtyard."},
+      {"id":"n04","text":"I stayed in the hostel for a single summer program and did not learn the usual maintenance routine."},
+      {"id":"n05","text":"When the shower drain backed up, I asked the desk twice over three days because nobody could say if the work order was active."},
+      {"id":"n06","text":"I paid a small fee to replace a broken mug from the common kitchen."},
+      {"id":"n07","text":"The corridor light failed again; I spent my own money on a lamp after the first report seemed to disappear."},
+      {"id":"n08","text":"I am a parent visiting for move-in weekend, not a resident, and I have never filed a hostel request."},
+      {"id":"n09","text":"I have no idea why requests cannot include a live chat with a technician and a guaranteed same-day repair."},
+      {"id":"n10","text":"A broken window latch remained loose through two storms, and I kept checking with staff because no one could tell me when it would be fixed."},
+      {"id":"n11","text":"My roommate prefers a different laundry detergent than I do."},
+      {"id":"n12","text":"I have lived here all year and every maintenance request was acknowledged promptly, so I never had to follow up."}
+    ],
+    "segment_options": {"a":"Students who share kitchens and bathrooms in first-year hostels","b":"Students who attend summer programs in the hostel","c":"Students who live off campus","d":"First-year hostel residents relying on shared repair reports"},
+    "need_options": {"a":"keep common hostel rooms orderly and ready for all residents throughout the term each day","b":"know whether a hostel repair has been received and is being handled","c":"learn which staff member is on duty each evening","d":"save money for personal items in the hostel"},
+    "answer_key": {"tags":{"n01":"pain","n02":"feature_request","n03":"noise","n04":"outlier","n05":"pain","n06":"noise","n07":"pain","n08":"outlier","n09":"feature_request","n10":"pain","n11":"noise","n12":"outlier"},"segment":"d","need":"b","support_note_ids":["n01","n05","n07","n10"],"contradiction_note_id":"n12"}
+  }
+]
