@@ -34,3 +34,5 @@ updated: 2026-12-03
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T040 (kept for history, marked superseded).
+
+3 Dec: built on wbs/1.20-deep-goal-packs 9c6d05b9: six packs, 42 cards, 11 notes filled; Quant and GATE fully covered; deferrals listed in kg/packs/README.md (await the T124 manifest); label slots empty for people.
