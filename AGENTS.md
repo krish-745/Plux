@@ -8,7 +8,7 @@ Read .entire/agent-guide.md for this repository's workflow, source inspection, a
 - **Read `CLAUDE.md` first.** Every rule there applies to you: streams, never-list, anonymity, handles only, no outbound calls besides the LLM through LiteLLM.
 - **The target is PRD v2** (`docs/prd_v2/` on `origin/main`). Prototype 1.1 (`wbs/2.5-prototype-1-1`, `prototype/`) is frozen history. Read it to port logic; never build on it. Ignore any date, limit or plan you find only in old prototype docs or old tickets.
 - **The base is named in `ops/branches.md` on `origin/main`** (the integration base plus every live branch per stream). Fetch first. Branch from that base, never from another agent's branch.
-- **Branches are `wbs/<stream>.<package>-<slug>`** (D007), owned by the stream in `ops/streams.yaml`. Never name a branch `codex/...`. Run `scripts/base-check.sh` before your first commit and before every push.
+- **Branches are `wbs/<stream>.<package>-<slug>`** (D007), owned by the stream in `ops/streams.yaml`. Never name a branch `codex/...`. Run `scripts/base-check.sh` before your first commit and before every push. `scripts/install-hooks.sh` (once per clone) makes `git push` run it for you.
 - **Tickets and decisions live on `origin/main`** (`ops/tasks/`, `ops/decisions/`, `docs/prd_v2/10-decisions-and-questions.md`). The tech lead's decisions win over any ticket line. Never invent a limit, a date or a decision. If a ticket and a decision disagree, flag it in your handoff and follow the decision.
 - **Leave a handoff** in `ops/handoffs/` with the base SHA, branch, commits and what's unverified.
 
