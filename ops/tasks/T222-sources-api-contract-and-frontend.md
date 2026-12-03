@@ -11,6 +11,8 @@ updated: 2026-12-03
 ---
 # T222: Frontend reads the sources contract (learn this, citations, Quant formats)
 
+Run by: general_orch
+
 **Why:** the backend defines the contract and the frontend adapts. Codex never writes `frontend/`.
 
 **Backend contract (stream 4/5/6 builds it, documented in OpenAPI on the integration branch):**

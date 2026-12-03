@@ -11,6 +11,8 @@ updated: 2026-12-03
 ---
 # T217: Quant goal graph complete and its items served
 
+Run by: ext_orch
+
 **Why:** `goal_quant` (`kg/cs/goals.json:2414`) has 240 skills against the PRD's ~300 (03g:72) and lacks the new nodes the PRD names (estimation, market making, options basics). The ~560 Quant family items (probability 150, statistics 90, mental maths 120, sequences 60, estimation 40, options/Kelly 104, proof 30, plus quant_numeric 1-3) don't appear in the CS graph's served question data; they may reach students only through the mock (gap report 2026-12-03, gap 5). The product lead has decided Quant is in scope.
 
 **Do:** add the missing seed skills and the PRD's new nodes under D016; make sure every Quant family is in the served release through G1 and the quarantine gate, each item with skill ids and an answer key; links via T216.

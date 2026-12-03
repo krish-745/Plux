@@ -11,6 +11,8 @@ updated: 2026-12-03
 ---
 # T216: Every bank item gets a teaching source, and reverse sourcing for held items
 
+Run by: ext_orch
+
 **Why:** 3,010 of 14,629 served items (20.6%) have no note or resource on any tested skill; only 1,635 carry a direct link (gap report 2026-12-03, gap 4). DSY-01 (03e:56) needs a "learn this first" link on every item.
 
 **Do:**

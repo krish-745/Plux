@@ -11,6 +11,8 @@ updated: 2026-12-03
 ---
 # T211: Archive identity and licence on every held external file
 
+Run by: ext_orch
+
 **Why:** `kg/<g>/ext/sources.json` keeps a sha256 and a label but no zip path, licence or doc type (`pipeline/ext_apply.py:76-84`), so only 15 of 6,675 zip files can be traced to a held source (gap report 2026-12-03, gap 2). The two new zips carry full manifests (`More Data V2/_index/manifest.csv`: path, field, sub_area, doc_type, licence_id, status, nc, attribution, sha256, skills).
 
 **Do:** add `archive` (zip name), `archive_path`, `doc_type`, `licence_id`, `status` (`ship`/`ship_nc`/`link`), `attribution`, `sub_area` to each source row. Fill by sha256: hash the first zip's External members by streaming (`zipfile`, no full extract) and join; take V2 fields from its manifest. Never print file contents. Existing rows keep their ids.

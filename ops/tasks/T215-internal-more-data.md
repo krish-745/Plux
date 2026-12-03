@@ -11,6 +11,8 @@ updated: 2026-12-03
 ---
 # T215: Ingest the internal "More Data" zip (notes, slides, books, tutorials, PYQs)
 
+Run by: ext_orch
+
 **Why:** `More Data(Internal).zip` adds 9,949 files in the same layout as `Structured Raw Data(Internal)`. About 600 are teaching material: Notes 288, Lecture_Slides 235, Books 42, Tutorials 58, PYQ 44, Assignments 7. They fill courses with no notes (T203 §3) and add past papers.
 
 **Do:** run them through the existing internal notes and bank pipelines (same OCR rules: exam and PYQ files never leave the machine). Skip ME3101's 8,600 Code_and_Data files and the 393 lab and code files (not teaching text). Hold the 23 `review=yes` files (listed in the gap report §4) until a person checks them in the T208 queue. Run the anonymity check on everything derived (institute and people's names).

@@ -11,6 +11,8 @@ updated: 2026-12-03
 ---
 # T221: Agent tools, prompts and YAML that expose sources: "learn this", Studio and "make me notes"
 
+Run by: general_orch
+
 **Why:** surfaces don't read teaching sources: no "learn this" after a mock or in Arena, Studio has no external reader (`prototype/api/studio/*`), and Notebook has no source-grounded "make me notes" (NB-09, 03:324). Agent tool contracts call everything "course notes" (`prototype/api/tools.py:82-84,258-266`).
 
 **Do:** a `learn_this(item_id)` tool returning T216's teaching sources; a `source_passages(skill_id)` tool returning cited chunks with provenance (internal notes always; external per T220); goal YAML for Founder, Designer, Quant and UPSC naming their source sets; NB-09 drafting from cited chunks into Notebook citation blocks; Studio cases pulling Founder and Designer material.

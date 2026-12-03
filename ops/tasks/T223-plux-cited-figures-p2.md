@@ -12,6 +12,8 @@ updated: 2026-12-03
 ---
 # T223 (P2, build last): Plux shows a cited figure from its sources
 
+Run by: ext_orch
+
 **Why:** once text, linking and Quant are done, Plux should show a figure while talking ("Fig. 3.2, page 41") from a course note or an outside book.
 
 **Do:** share T203 step 2's image store and image field (coordinate, don't fork); retrieval returns figure chunks with caption and page; a Plux tool attaches one. Figures come only from local crops: the product lead's figure runs for internal files and an OCR batch they arrange for external books. Nothing goes to an outside service except what the product lead clears. A person checks every crop shown to students first (institute names and logos), as T203 says.

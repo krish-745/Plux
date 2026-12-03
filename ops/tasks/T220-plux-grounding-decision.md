@@ -11,6 +11,8 @@ updated: 2026-12-03
 ---
 # T220: Decision packet: may Plux answer from external sources?
 
+Run by: ext_orch
+
 **The question (tech lead's call):** Plux answers concept questions from course notes only. Its fallback paths are notes-only (`prototype/api/rag.py:303-345`, `prototype/api/professor.py:651-665`, `prototype/api/plux/kgdata.py:47-50`); the default KB path can show a resource's title and summary but no text. Should Plux ground answers in external chunks (T212) when notes are missing or thin?
 
 **Options:**

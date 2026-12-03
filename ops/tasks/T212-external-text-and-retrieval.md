@@ -11,6 +11,8 @@ updated: 2026-12-03
 ---
 # T212: Text for external files, chunked and retrievable with citations
 
+Run by: ext_orch
+
 **Why:** no external file's text was ever loaded. Retrieval indexes only resource titles and summaries (`kb/migrations/013_vectors.sql:43-54`, `kg/load_pg.py:304-321`), so goals with no course notes (Founder, Designer, Quant, UPSC) can't be answered from their own reading (gap report 2026-12-03, gap 1).
 
 **Do:**

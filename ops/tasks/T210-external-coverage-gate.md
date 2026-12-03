@@ -11,6 +11,8 @@ updated: 2026-12-03
 ---
 # T210: External-coverage gate (PS §6 completeness number)
 
+Run by: general_orch
+
 **Why:** PS §6 (`docs/PS.md`, line 229) asks for the data we collected from institute and open sources, cited, with a completeness check. Today nothing counts how much of the data zips reached the product (gap report 2026-12-03, gap 2). `evals/source_coverage.py` exists but nothing gates on external coverage.
 
 **Do:** extend T191's readiness crosswalk (`evals/readiness/` on `wbs/2.31-readiness-v55`) rather than starting a new report: add external-coverage rows that print, per graph and per zip folder (both External zips and the V2 `_index/manifest.csv`): files in the zip → held in `kg/<g>/ext/sources.json` (by sha256, after T211) → linked to ≥ 1 skill → text indexed (after T212) → licence recorded. Also per graph and item source: share of bank items with a teaching source by provenance (`internal`, `external_by_skill`, `external_by_search`) from T216. Write a JSON receipt the submission (T093/T159) can cite.

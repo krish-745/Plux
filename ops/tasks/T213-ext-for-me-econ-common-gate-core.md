@@ -11,6 +11,8 @@ updated: 2026-12-03
 ---
 # T213: External material for ME, Econ, common and GATE core
 
+Run by: ext_orch
+
 **Why:** ME, Econ and common have no `ext/` tree at all (gap report 2026-12-03, gap 3), though `C_Core_Mech` (3,059 PDFs) is the biggest External folder; 950 of their served items have no teaching source. The V2 zip adds GATE CE, CH, EE and EC (`H_Core_Engg`, 3,059 files) and more Core Mech (191 + 218 manual).
 
 **Do:** build `kg/me/ext`, `kg/econ/ext`, `kg/common/ext` with the same `pipeline/ext_apply.py` path the cs, design and founder trees use: C_Core_Mech (both zips) → me; A5 finance, B2 statistics, V2 F2 econometrics and G4 Indian economy → econ; engineering maths (C1, V2 H2), communication (A7) → common. Map `H_Core_Engg` H3-H21 to the graph D016 and T126 name for core branches (ask the tech lead if none; don't invent a graph). Tag skills under D016's four-skill cap (`kg/ext.py:17,60-61`); move the ~46 Core Mech files now in cs only if the tech lead agrees.

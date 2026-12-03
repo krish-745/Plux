@@ -11,6 +11,8 @@ updated: 2026-12-03
 ---
 # T214: Quant and UPSC reading material from the V2 zip
 
+Run by: ext_orch
+
 **Why:** Quant's goal and items exist but no Quant item links to a teaching source; UPSC had no material in the first zip (gap report 2026-12-03, gap 5 and §4). The V2 zip brings `F_Quant` F1-F11 (1,526 files: chapters, lecture notes, wiki, psets and exams with solutions) and `G_UPSC` G1-G13 (722 files; G6 Science and technology is empty). Its `_index/subarea_map.csv` maps sub-areas to the 164 V6 micro-skills.
 
 **Do:** load F_Quant as resources on `goal_quant` skills in `kg/cs/ext` (and on Econ skills where a sub-area is econometrics); load G_UPSC for the off-catalogue UPSC track (02:84) on the graph the tech lead names for it. Map V6 micro-skills to graph skill ids with a reviewed table (`kg/ext/v6_skill_map.csv`); unmapped micro-skills are listed, not guessed. Carry licence per row (T211). No new collection (product lead, 3 Dec: the data we hold is complete).
