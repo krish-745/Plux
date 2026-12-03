@@ -32,5 +32,3 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T011 (kept for history, marked superseded).
-
-**3 Dec:** step 1 and step 3 done on main (`fc66bc9d`: every listed drift fixed, 04i on main and indexed). Step 2: the round count is settled by the tech lead's Loop-2 (4 model calls, 5 tool calls) and the PRD now says so. Still open for the tech lead: does the 5 GB cap count the Postgres image (E13 vs D013 vs `04g`)?

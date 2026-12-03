@@ -101,7 +101,7 @@ Still unread, and each is the first task of its workstream rather than a guess: 
 
 ```
 request -> guard (code) -> lane and thread (code) -> context build (code, budgeted)
-        -> agent loop (model + tools, max 4 model calls, 5 tool calls; Loop-2) -> validators per sentence (code)
+        -> agent loop (model + tools, max 4 rounds) -> validators per sentence (code)
         -> ledger commit (one transaction) -> after-reply jobs (compaction, session note)
 ```
 

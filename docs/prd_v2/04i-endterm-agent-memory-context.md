@@ -22,7 +22,7 @@ Decided: **agent with tools**, as in 04c, not a fixed workflow. What it needs to
 | Tools | Fixed list with schemas and per-lane permissions (04c §3); ids checked against the graph before a tool runs | The model can only call known actions with valid inputs |
 | One validator for every LLM output | A single module checks every proposal before it counts: reply sentences (leak, numbers, claims, 04c §6), the session goal, memory notes, the summary form, question drafts, Board scenes | One place to prove "the agent proposes, code checks" |
 | Ledger | A turn's writes commit together or not at all (LLM_v2) | No half-applied turns |
-| Turn budget | At most 4 model calls per turn (up to 3 tool rounds and a reply) and 5 tool calls (Loop-2), the 04c deadlines, a token cap per turn [untested] | No loops, runaway cost or long waits |
+| Turn budget | At most 4 tool rounds, the 04c deadlines, a token cap per turn [untested] | No loops, runaway cost or long waits |
 | Fixed routes for common asks | "What's next?", "why is this here?", "show my plan" go to code paths (`explain_path`, the planner) without the model choosing | Same answer on every re-run |
 | Persona block | Plux's persona stays a fixed, versioned block (04c §5, block 1b), if the product lead keeps Plux | Character without drift |
 | Fallbacks | Every tool and every model call has a code-led path (§4) | Works when the model doesn't (PRN-12) |

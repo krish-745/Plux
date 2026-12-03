@@ -13,7 +13,7 @@ LLM_v2 is the base and stays as supplied (`llm_v2/`). This part adds what v2 nee
 
 ## 1. The turn, unchanged in shape
 
-`guard → lane → ground() → context build → loop (≤ 4 model calls: up to 3 tool rounds and a reply, ≤ 5 tool calls; Loop-2) → validators per sentence → ledger commit → after-reply jobs` (LLM_v2 §2). `ground()` uses the shared message vector (F3, `04d` §3, `04h` §4). Deadlines stay: first chunk 8 s, turn 12 s, no new round after 7 s, first sentence p50 under 2 s and p95 under 4 s. `parallel_tool_calls = false` (LLM_v2 §15). All tools are in-process Python; no MCP in the turn (LLM-05).
+`guard → lane → ground() → context build → loop (≤ 4 rounds) → validators per sentence → ledger commit → after-reply jobs` (LLM_v2 §2). `ground()` uses the shared message vector (F3, `04d` §3, `04h` §4). Deadlines stay: first chunk 8 s, turn 12 s, no new round after 7 s, first sentence p50 under 2 s and p95 under 4 s. `parallel_tool_calls = false` (LLM_v2 §15). All tools are in-process Python; no MCP in the turn (LLM-05).
 
 ## 2. Lanes
 
