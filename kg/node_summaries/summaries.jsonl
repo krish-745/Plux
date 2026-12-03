@@ -55,11 +55,14 @@
 {"id": "adt_interface_vs_implementation", "graph": "common", "summary": "Separate the operations an abstract data type promises from the internal structure used to implement them.", "from_note_ids": []}
 {"id": "advanced_vocabulary", "graph": "common", "summary": "Build a broader vocabulary and choose precise words to express ideas clearly in professional communication.", "from_note_ids": []}
 {"id": "agent_types", "graph": "cs", "summary": "Distinguish reflex, model-based, goal-based, utility-based, and learning agents by how they choose actions.", "from_note_ids": []}
+{"id": "ai_learning_intro", "graph": "cs", "summary": "Introduces Bayesian methods, decision trees, and least-squares estimation as different approaches to learning from data.", "from_note_ids": []}
+{"id": "algebraic_structures", "graph": "cs", "summary": "Explains algebraic structures in discrete mathematics through semigroups, monoids, cyclic groups, subgroups, and group properties.", "from_note_ids": []}
 {"id": "algorithm_specification", "graph": "cs", "summary": "Specify an algorithm with clear inputs, outputs, and pseudocode so its intended behavior can be checked.", "from_note_ids": []}
 {"id": "alu_design", "graph": "cs", "summary": "Combine arithmetic and logic circuits into an arithmetic logic unit that performs operations selected by control signals.", "from_note_ids": []}
 {"id": "amat", "graph": "cs", "summary": "Estimate average memory access time by combining cache hit time with miss probability and miss penalty.", "from_note_ids": []}
 {"id": "amortized_analysis", "graph": "cs", "summary": "Bound average cost per operation over a sequence by aggregating costs, assigning credits, or tracking a potential function.", "from_note_ids": []}
 {"id": "amplitude_estimation", "graph": "cs", "summary": "Estimate the probability of measuring a target outcome in a quantum state using quantum amplitude estimation.", "from_note_ids": []}
+{"id": "analysis_framework", "graph": "cs", "summary": "Covers algorithm analysis with asymptotic bounds, growth rates, amortized analysis, loop invariants, correctness, and clear input, output, and pseudocode specifications.", "from_note_ids": []}
 {"id": "anova", "graph": "cs", "summary": "Compare group means by separating variation within groups from variation between groups in an analysis of variance.", "from_note_ids": []}
 {"id": "approximation_ratio", "graph": "cs", "summary": "An approximation ratio compares an algorithm’s solution cost with the optimum and expresses its worst-case guarantee.", "from_note_ids": []}
 {"id": "area_volume_applications", "graph": "common", "summary": "Use multiple integrals to calculate surface area or volume for regions described by bounds and functions.", "from_note_ids": []}
@@ -75,6 +78,7 @@
 {"id": "avl_rotations", "graph": "common", "summary": "Measure AVL subtree imbalance with balance factors and use rotations to restore the height condition.", "from_note_ids": []}
 {"id": "b_trees", "graph": "common", "summary": "Maintain multiway search trees by splitting full nodes during insertion and merging or redistributing nodes during deletion.", "from_note_ids": []}
 {"id": "backpropagation", "graph": "cs", "summary": "Backpropagation computes loss gradients for network parameters by applying the chain rule backward through the network.", "from_note_ids": []}
+{"id": "backtracking", "graph": "cs", "summary": "Uses state-space trees and pruning to explain backtracking, with examples involving N-Queens and cycle construction problems.", "from_note_ids": []}
 {"id": "backup_recovery", "graph": "cs", "summary": "Protect database data with backups and logs, then restore a consistent state after failures.", "from_note_ids": []}
 {"id": "bagging", "graph": "cs", "summary": "Train models on bootstrap samples and combine their predictions to reduce variability in an ensemble.", "from_note_ids": []}
 {"id": "bankers_algorithm", "graph": "cs", "summary": "Check whether resource requests leave the system in a safe state before granting them to avoid deadlock.", "from_note_ids": []}
@@ -86,6 +90,8 @@
 {"id": "bayes_in_r", "graph": "cs", "summary": "Specify Bayesian models in R, combine prior assumptions with data, and draw samples to examine posterior uncertainty.", "from_note_ids": []}
 {"id": "bayes_minimax_estimators", "graph": "cs", "summary": "Compare estimators by their average risk under a prior and by their worst-case risk across parameter values.", "from_note_ids": []}
 {"id": "bayesian_case_studies", "graph": "cs", "summary": "Fit a Bayesian model, check its adequacy, and compare alternatives using predictive evidence and the problem context.", "from_note_ids": []}
+{"id": "bayesian_computation", "graph": "cs", "summary": "Covers Bayesian model computation with simulation, Markov chains, convergence checks, approximation, programming in R, and running Stan models.", "from_note_ids": []}
+{"id": "bayesian_foundations", "graph": "cs", "summary": "Introduces probability and inference for Bayesian analysis, including prior, likelihood, posterior, predictive distributions, and Bayesian and frequentist interpretations.", "from_note_ids": []}
 {"id": "bayesian_vs_frequentist", "graph": "cs", "summary": "Contrast probability as uncertainty about hypotheses with probability as long-run frequency under repeated sampling.", "from_note_ids": []}
 {"id": "bayesian_vs_nonbayesian_ml", "graph": "cs", "summary": "Compare methods that represent uncertainty with probability distributions to methods that estimate fixed parameters or predictions.", "from_note_ids": []}
 {"id": "bcd_adder_multiplier", "graph": "cs", "summary": "Explain and trace BCD addition, serial addition, and binary multiplication through their circuit operations.", "from_note_ids": []}
@@ -101,9 +107,13 @@
 {"id": "big_o", "graph": "common", "summary": "Describe an algorithm's asymptotic upper growth rate to compare how its resource needs scale with input size.", "from_note_ids": []}
 {"id": "big_omega", "graph": "common", "summary": "Use Big Omega notation to express an asymptotic lower bound on an algorithm's growth rate.", "from_note_ids": []}
 {"id": "big_theta", "graph": "common", "summary": "Use Big Theta notation to describe an asymptotically tight bound on an algorithm's growth rate.", "from_note_ids": []}
+{"id": "bigdata_analysis_viz", "graph": "cs", "summary": "Covers big data analysis and visualization through exploratory summaries, plots, dashboards, reports, and common visualization libraries.", "from_note_ids": []}
 {"id": "bigdata_applications", "graph": "cs", "summary": "Recognize how large datasets support applications in healthcare, finance, marketing, and internet-connected devices.", "from_note_ids": []}
+{"id": "bigdata_cloud_security", "graph": "cs", "summary": "Explores cloud data platforms with deployment, performance, privacy, anonymization, and regulatory topics, alongside big data applications in health, finance, marketing, and IoT.", "from_note_ids": []}
+{"id": "bigdata_ml", "graph": "cs", "summary": "Applies machine learning to large datasets with classification, clustering, recommendation, graph analysis, forecasting, sentiment analysis, and distributed deep network training.", "from_note_ids": []}
 {"id": "bigdata_time_series_text", "graph": "cs", "summary": "Analyze large time series and text collections to forecast trends and identify sentiment at scale.", "from_note_ids": []}
 {"id": "binary_arithmetic", "graph": "cs", "summary": "Add and subtract signed binary numbers, using representations and overflow checks to detect out of range results.", "from_note_ids": []}
+{"id": "binary_ga", "graph": "cs", "summary": "Studies binary-coded genetic algorithms, including solution encoding, fitness, selection, crossover, mutation, population simulation, and applications.", "from_note_ids": []}
 {"id": "binary_heap", "graph": "common", "summary": "Maintain a complete binary tree with heap order to support efficient insertion and removal of minimum or maximum values.", "from_note_ids": []}
 {"id": "binary_search", "graph": "common", "summary": "Find a target in sorted data by repeatedly eliminating half of the remaining search interval.", "from_note_ids": []}
 {"id": "binary_tree_representation", "graph": "common", "summary": "Store binary trees in linked nodes or arrays, choosing a representation suited to the tree shape and operations.", "from_note_ids": []}
@@ -138,6 +148,7 @@
 {"id": "c_data_types", "graph": "common", "summary": "Declare C variables with primitive types and account for the values and storage sizes those types support.", "from_note_ids": []}
 {"id": "c_enums", "graph": "common", "summary": "Define C enumerations to give names to integer constants and understand the default values assigned to members.", "from_note_ids": []}
 {"id": "c_error_handling", "graph": "common", "summary": "Check function return values, detect failed operations, and handle errors so a program can respond safely.", "from_note_ids": []}
+{"id": "c_expressions", "graph": "common", "summary": "Covers programming expressions, operator precedence, arithmetic and bitwise operations, comparisons, logical evaluation, and implicit or explicit type conversion.", "from_note_ids": []}
 {"id": "c_file_binary_io", "graph": "common", "summary": "Read and write binary data in C using file streams, tracking element sizes and counts with fread and fwrite.", "from_note_ids": []}
 {"id": "c_file_open_close", "graph": "common", "summary": "Open and close C file streams safely, choosing fopen modes that determine whether a file is read, written, or appended.", "from_note_ids": []}
 {"id": "c_file_text_io", "graph": "common", "summary": "Read formatted and line-based text from C files and write formatted output with standard file input and output functions.", "from_note_ids": []}
@@ -179,6 +190,8 @@
 {"id": "cascades_threshold_models", "graph": "cs", "summary": "Model how behaviour spreads through a network with threshold rules or independent activation probabilities.", "from_note_ids": []}
 {"id": "case_analysis", "graph": "common", "summary": "Compare best, worst, and average cases to describe how an algorithm's running time varies with its input.", "from_note_ids": []}
 {"id": "cayley_hamilton", "graph": "common", "summary": "Apply the Cayley Hamilton theorem, which states that a square matrix satisfies its own characteristic polynomial.", "from_note_ids": []}
+{"id": "cda_interpretation", "graph": "cs", "summary": "Examines data interpretation by handling missing values, corruption, and outliers, then applying interpolation, imputation, optimization methods, and sparse regularization.", "from_note_ids": []}
+{"id": "cda_models", "graph": "cs", "summary": "Connects data formation and analysis to acquisition noise, mathematical and probability models, inverse problems, regularization, and multiscale modeling.", "from_note_ids": []}
 {"id": "cdf", "graph": "common", "summary": "Describe the probability that a random variable is at or below each possible value using its cumulative distribution function.", "from_note_ids": []}
 {"id": "central_limit_theorem", "graph": "common", "summary": "The central limit theorem describes how sums or averages of many independent observations tend toward a normal distribution under suitable conditions.", "from_note_ids": []}
 {"id": "central_tendency_variability", "graph": "cs", "summary": "Summarize data with measures such as mean, median, mode, range, and variance to describe center and spread.", "from_note_ids": []}
@@ -198,13 +211,18 @@
 {"id": "class_np", "graph": "cs", "summary": "Describe decision problems whose proposed solutions can be checked in polynomial time, and relate this verification view to class NP.", "from_note_ids": []}
 {"id": "class_p", "graph": "cs", "summary": "Describe decision problems solvable in polynomial time and understand why this class captures efficiently decidable problems.", "from_note_ids": []}
 {"id": "classic_sync_problems", "graph": "cs", "summary": "Analyze synchronization patterns such as producer consumer and readers writers, where processes coordinate access to shared resources.", "from_note_ids": []}
+{"id": "classification", "graph": "cs", "summary": "Studies machine learning classification through decision trees, split criteria, pruning, nearest-neighbor methods, kernel approaches, support vector machines, and random forests.", "from_note_ids": []}
 {"id": "classification_metrics", "graph": "cs", "summary": "Evaluate classifier predictions with accuracy, precision, recall, F1, and a confusion matrix to summarize different kinds of errors.", "from_note_ids": []}
 {"id": "client_server_p2p", "graph": "cs", "summary": "Compare client-server systems, where clients request services, with peer-to-peer systems, where participants can both request and provide resources.", "from_note_ids": []}
 {"id": "clique_problem", "graph": "cs", "summary": "Define cliques in graphs and use polynomial-time reductions to show when the clique decision problem is NP-complete.", "from_note_ids": []}
 {"id": "closest_pair_of_points", "graph": "cs", "summary": "Find the nearest pair of points by dividing the set, solving smaller parts, and combining their results.", "from_note_ids": []}
+{"id": "cloud_platforms", "graph": "cs", "summary": "Covers industry cloud platforms and distributed services, including containers, Kubernetes orchestration, cloud deployment, coordination systems, distributed storage, and in-memory cluster computing.", "from_note_ids": []}
 {"id": "clr_lalr", "graph": "cs", "summary": "Construct LR(1) parser states with lookahead symbols and merge compatible states to form LALR parsing tables.", "from_note_ids": []}
 {"id": "cnf_gnf", "graph": "cs", "summary": "Transform a context free grammar into Chomsky or Greibach normal form while preserving the language it generates.", "from_note_ids": []}
+{"id": "co_additional", "graph": "cs", "summary": "Explores additional combinatorial optimization topics, including interior-point methods, matroids, online algorithms, T-joins, and zero-sum games.", "from_note_ids": []}
+{"id": "co_combinatorial", "graph": "cs", "summary": "Studies combinatorial optimization with flow networks, maximum flow, shortest paths, matching, primal-dual methods, integer polyhedra, and approximation algorithms.", "from_note_ids": []}
 {"id": "co_game_theory", "graph": "cs", "summary": "Relate optimal strategies in zero-sum games to linear programs and use duality to understand matching game values.", "from_note_ids": []}
+{"id": "co_lp_ip_modelling", "graph": "cs", "summary": "Covers linear and integer programming formulations, including mixed-integer models and the representation of combinatorial problems as integer programs.", "from_note_ids": []}
 {"id": "codes_bcd_gray_parity", "graph": "cs", "summary": "Represent decimal digits, Gray-code transitions, and parity information with common digital code schemes.", "from_note_ids": []}
 {"id": "coding_standards_reviews", "graph": "cs", "summary": "Apply shared coding conventions and review code changes for correctness, clarity, and maintainability.", "from_note_ids": []}
 {"id": "collision_free_protocols", "graph": "cs", "summary": "Explain polling, token passing, and bitmap protocols for coordinating access to a shared communication medium without collisions.", "from_note_ids": []}
@@ -218,6 +236,7 @@
 {"id": "compiler_vs_interpreter", "graph": "cs", "summary": "Compare interpreters and compilers by how they translate or execute programs and when translation occurs.", "from_note_ids": []}
 {"id": "complex_networks", "graph": "cs", "summary": "Small-world and scale-free models describe network structure, while community detection finds groups of densely connected nodes.", "from_note_ids": []}
 {"id": "complex_vector_spaces", "graph": "cs", "summary": "Work with vectors whose entries are complex numbers, including inner products and unitary transformations.", "from_note_ids": []}
+{"id": "complexity_basics", "graph": "common", "summary": "Explains algorithm time and space requirements using best, worst, and average cases, asymptotic bounds, growth rates, loop counts, and recursion space.", "from_note_ids": []}
 {"id": "computer_registers", "graph": "cs", "summary": "Describe the roles of the program counter, instruction register, accumulator, memory address register, and memory data register.", "from_note_ids": []}
 {"id": "concurrency_control_locking", "graph": "cs", "summary": "Use two phase locking to coordinate database transactions and understand how conflicting locks can lead to deadlocks.", "from_note_ids": []}
 {"id": "conditional_probability_bayes", "graph": "common", "summary": "Update probabilities using available evidence, account for event dependence, and apply Bayes' theorem to reverse conditional probabilities.", "from_note_ids": []}
@@ -230,42 +249,57 @@
 {"id": "context_switching", "graph": "cs", "summary": "Describe how an operating system saves one process's execution state and restores another's when switching between them.", "from_note_ids": []}
 {"id": "contiguous_allocation", "graph": "cs", "summary": "Allocate contiguous memory regions with first, best, or worst fit and identify the fragmentation that results.", "from_note_ids": []}
 {"id": "continuity_one_var", "graph": "common", "summary": "Check whether a function is continuous at a point by comparing its limit there with its function value.", "from_note_ids": []}
+{"id": "continuous_distributions", "graph": "common", "summary": "Introduces continuous probability distributions, including beta, gamma, normal, lognormal, uniform, and exponential families.", "from_note_ids": []}
 {"id": "control_hazards_branch_prediction", "graph": "cs", "summary": "Explain how branches disrupt a pipeline and how prediction or other control strategies reduce lost cycles.", "from_note_ids": []}
 {"id": "convex_functions", "graph": "cs", "summary": "Recognize convex functions, whose line segments lie above their graphs, and understand why they simplify optimization.", "from_note_ids": []}
 {"id": "convex_sets_geometry", "graph": "cs", "summary": "Use convex geometry to identify feasible regions and extreme points that contain optimal solutions to linear programs.", "from_note_ids": []}
+{"id": "convexity_optimization", "graph": "cs", "summary": "Studies convexity in statistical machine learning through convex functions, conjugates, constrained optimization, KKT conditions, and Lagrangian duality.", "from_note_ids": []}
 {"id": "cool_language", "graph": "cs", "summary": "COOL is a small object-oriented language used to illustrate how programming language syntax and meaning can be specified.", "from_note_ids": []}
 {"id": "correlation_covariance", "graph": "common", "summary": "Covariance measures how two variables vary together, while Pearson correlation standardizes that relationship to a value between -1 and 1.", "from_note_ids": []}
 {"id": "correlation_sampling", "graph": "cs", "summary": "Describe the sample-to-sample variability of correlation estimates and use it to support inference about association.", "from_note_ids": []}
 {"id": "cosine_similarity_ranking", "graph": "cs", "summary": "Rank documents or other items by comparing their feature vectors with a query using cosine similarity.", "from_note_ids": []}
 {"id": "countability", "graph": "cs", "summary": "Pair elements or construct enumerations to decide whether a set is finite, countably infinite, or uncountable.", "from_note_ids": []}
 {"id": "counters", "graph": "cs", "summary": "Design synchronous and asynchronous digital counters that advance through binary states on clock or ripple signals.", "from_note_ids": []}
+{"id": "counting", "graph": "cs", "summary": "Covers counting and combinatorics through permutations, combinations, binomial identities, inclusion-exclusion, the pigeonhole principle, and sum and product rules.", "from_note_ids": []}
 {"id": "counting_sort", "graph": "cs", "summary": "Sort items by counting occurrences of each key, then using those counts to place items in order.", "from_note_ids": []}
 {"id": "covariance_tests", "graph": "cs", "summary": "Assess hypotheses about relationships among variables by testing specified structures in a covariance matrix.", "from_note_ids": []}
 {"id": "cpu_performance_power", "graph": "cs", "summary": "Evaluate CPU performance using execution time, clock cycles, CPI, benchmark results, and power considerations.", "from_note_ids": []}
 {"id": "critical_points_hessian_test", "graph": "common", "summary": "Classify stationary points of a function of two variables using second derivatives and the Hessian matrix.", "from_note_ids": []}
 {"id": "critical_section_problem", "graph": "cs", "summary": "Identify race conditions and state the requirements for a correct solution to the critical section problem.", "from_note_ids": []}
+{"id": "crypto_math", "graph": "cs", "summary": "Provides mathematical foundations for cryptography with divisibility, primes, modular arithmetic, finite fields, elliptic curves, inverses, and congruences.", "from_note_ids": []}
 {"id": "csg", "graph": "cs", "summary": "Relate context-sensitive grammars to nondeterministic linear bounded automata, which recognize context-sensitive languages using tape space linear in input length.", "from_note_ids": []}
 {"id": "cyclic_groups", "graph": "cs", "summary": "Describe a group generated by repeated powers of one element and determine its cyclic structure.", "from_note_ids": []}
 {"id": "cyk_parsing", "graph": "cs", "summary": "Use the CYK table to test whether a string can be derived from a grammar in Chomsky normal form.", "from_note_ids": []}
 {"id": "da_acf_pacf", "graph": "cs", "summary": "Inspect lag correlations in a time series to help reveal its dependence structure and guide model selection.", "from_note_ids": []}
 {"id": "da_chart_selection", "graph": "cs", "summary": "Choose a chart type and visual encoding that make the data and intended comparison clear to a particular audience.", "from_note_ids": []}
+{"id": "da_eda_etl", "graph": "cs", "summary": "Covers exploratory analysis and ETL in data analytics, distinguishing exploration from presentation and using summary statistics, plots, and data transformation.", "from_note_ids": []}
 {"id": "da_logistic_classification", "graph": "cs", "summary": "Predict class probabilities with logistic regression by relating input features to a transformed linear score.", "from_note_ids": []}
+{"id": "da_regression", "graph": "cs", "summary": "Studies regression modeling for classification and prediction, including linear and logistic models, residual diagnostics, fit measures, and multicollinearity.", "from_note_ids": []}
 {"id": "da_regression_diagnostics", "graph": "cs", "summary": "Check regression residuals, fit statistics, and predictor relationships to spot assumptions or problems that affect model interpretation.", "from_note_ids": []}
 {"id": "da_simple_multiple_regression", "graph": "cs", "summary": "Fit and interpret linear relationships between an outcome and one or more predictors using regression models.", "from_note_ids": []}
+{"id": "da_time_series", "graph": "cs", "summary": "Introduces time series analysis through ARMA and ARIMA models, autocorrelation, forecasting accuracy, trends, seasonality, and stationarity.", "from_note_ids": []}
 {"id": "data_communication_basics", "graph": "cs", "summary": "Relate signal bandwidth and noise to transmission limits using Nyquist and Shannon capacity ideas.", "from_note_ids": []}
 {"id": "data_hazards_forwarding", "graph": "cs", "summary": "Detect data dependencies between pipeline instructions and use forwarding or stalls to avoid incorrect results.", "from_note_ids": []}
+{"id": "data_reduction_ensembles", "graph": "cs", "summary": "Covers machine learning data reduction and ensembles through feature selection, principal components, discriminant analysis, bagging, boosting, voting, and stacking.", "from_note_ids": []}
 {"id": "data_reduction_sampling", "graph": "cs", "summary": "Reduce dataset size or complexity through sampling, aggregation, or projection while preserving useful information.", "from_note_ids": []}
+{"id": "data_science_pipeline", "graph": "cs", "summary": "Outlines data science stages from collection and preparation through exploration, evaluation, validation, and checking model generalization.", "from_note_ids": []}
 {"id": "database_models", "graph": "cs", "summary": "Compare relational, document, key-value, and graph databases by how each model organizes data and supports different kinds of access.", "from_note_ids": []}
 {"id": "dataflow_framework", "graph": "cs", "summary": "Solve data-flow equations over a monotone framework by iterating a worklist until the facts stabilize.", "from_note_ids": []}
+{"id": "dav_eda", "graph": "common", "summary": "Covers exploratory data analysis with descriptive statistics, distributions, correlations, outliers, data cleaning, chart selection, and visual encoding.", "from_note_ids": []}
 {"id": "dav_hierarchical", "graph": "common", "summary": "Hierarchical clustering builds nested groups by repeatedly merging clusters or splitting them, often represented as a dendrogram.", "from_note_ids": []}
 {"id": "dav_logistic_regression", "graph": "common", "summary": "Logistic regression models class probabilities by applying a logistic link to a linear predictor, commonly for binary classification.", "from_note_ids": []}
 {"id": "dav_multiple_regression", "graph": "common", "summary": "Multiple linear regression relates a response to several predictors through a linear model, commonly estimating coefficients with ordinary least squares.", "from_note_ids": []}
 {"id": "dav_naive_bayes", "graph": "common", "summary": "Naive Bayes is a probabilistic classifier that combines Bayes' theorem with a conditional independence assumption among features.", "from_note_ids": []}
 {"id": "dav_simple_regression", "graph": "common", "summary": "Simple linear regression models the relationship between one predictor and a response with a straight line, often estimated by ordinary least squares.", "from_note_ids": []}
+{"id": "dav_statistical_modelling", "graph": "common", "summary": "Introduces statistical modeling through simple and multiple linear regression, covering concepts and analysis.", "from_note_ids": []}
+{"id": "dav_supervised", "graph": "common", "summary": "Surveys supervised data analysis methods, including decision trees, nearest neighbors, discriminant analysis, logistic regression, naive Bayesian methods, support vector machines, and classifier evaluation.", "from_note_ids": []}
+{"id": "db_administration", "graph": "cs", "summary": "Covers database administration with transactions, backup and recovery, query tuning, serializability, locking and deadlocks, and access control.", "from_note_ids": []}
 {"id": "db_architecture", "graph": "cs", "summary": "Explain external, conceptual, and internal database schemas and how data independence separates their changes.", "from_note_ids": []}
 {"id": "db_security_users", "graph": "cs", "summary": "Database user management assigns privileges, while GRANT and REVOKE commands give or remove access to database objects.", "from_note_ids": []}
 {"id": "dbms_vs_files", "graph": "cs", "summary": "Explain how a DBMS reduces common problems with separate files, such as duplication, inconsistent updates, and limited sharing.", "from_note_ids": []}
 {"id": "dbscan", "graph": "cs", "summary": "DBSCAN groups nearby points into dense clusters and marks points in sparse regions as noise or outliers.", "from_note_ids": []}
+{"id": "dc_case_studies", "graph": "cs", "summary": "Uses distributed computing cases to cover containers, orchestration, streaming logs, publish-subscribe systems, and MapReduce.", "from_note_ids": []}
+{"id": "dc_data_management", "graph": "cs", "summary": "Studies distributed data management through the CAP theorem, distributed databases and file systems, replication, and strong, eventual, and causal consistency models.", "from_note_ids": []}
 {"id": "dcf_pcf", "graph": "cs", "summary": "Describe how 802.11 DCF and PCF coordinate wireless access, including contention, backoff, and interframe spacing.", "from_note_ids": []}
 {"id": "ddpm_training_sampling", "graph": "cs", "summary": "Train a diffusion model to remove noise step by step and generate samples by reversing the noising process.", "from_note_ids": []}
 {"id": "deadlock_conditions", "graph": "cs", "summary": "Model processes and resource requests in allocation graphs and identify the conditions that can produce deadlock.", "from_note_ids": []}
@@ -362,19 +396,26 @@
 {"id": "des_wcag_guidelines", "graph": "design", "summary": "Apply the Web Content Accessibility Guidelines to make digital content more perceivable, operable, understandable, and robust.", "from_note_ids": []}
 {"id": "des_working_in_a_design_tool_styles", "graph": "design", "summary": "Define reusable visual properties such as color, typography, and effects so interface elements remain consistent.", "from_note_ids": []}
 {"id": "descriptive_statistics", "graph": "common", "summary": "Descriptive statistics summarize observed data with measures such as center, spread, and frequency, without by themselves modeling unobserved cases.", "from_note_ids": []}
+{"id": "design_paradigms", "graph": "cs", "summary": "Summarizes algorithm design paradigms through greedy selection, exhaustive search, branch-and-bound, activity selection, and fractional knapsack problems.", "from_note_ids": []}
 {"id": "determinants", "graph": "common", "summary": "Calculate determinants and use them to characterize square matrices, including whether they are invertible.", "from_note_ids": []}
+{"id": "development_verification", "graph": "cs", "summary": "Covers software development practice through coding standards, code reviews, Git version control, and black-box, white-box, unit, integration, system, and acceptance testing.", "from_note_ids": []}
 {"id": "dfa", "graph": "cs", "summary": "Model regular languages with finite states and deterministic transitions, accepting strings whose input-driven path ends in an accepting state.", "from_note_ids": []}
 {"id": "dfa_minimization", "graph": "cs", "summary": "Refine state partitions to merge equivalent DFA states while preserving the accepted language, producing a smaller equivalent automaton.", "from_note_ids": []}
 {"id": "dfs", "graph": "common", "summary": "Explore a graph by following one path as far as possible before backtracking to another unvisited vertex.", "from_note_ids": []}
 {"id": "dfs_iterative_deepening", "graph": "cs", "summary": "Explore search trees with depth-first search and repeat depth-limited searches to find shallow solutions with bounded memory.", "from_note_ids": []}
 {"id": "diagonalization", "graph": "common", "summary": "Express a diagonalizable matrix in an eigenvector basis to simplify powers and understand its transformation.", "from_note_ids": []}
 {"id": "diagonalization_halting", "graph": "cs", "summary": "Prove limits of computation by constructing a machine or language that differs from each enumerated candidate, establishing halting undecidability.", "from_note_ids": []}
+{"id": "differential_calculus", "graph": "common", "summary": "Introduces differential calculus through continuity of one-variable functions and the epsilon-delta definition of a limit.", "from_note_ids": []}
 {"id": "diffie_hellman", "graph": "cs", "summary": "Diffie-Hellman lets two parties derive a shared secret over a public channel, while a man-in-the-middle can interfere without authentication.", "from_note_ids": []}
+{"id": "diffusion_attention", "graph": "cs", "summary": "Explains diffusion and attention in generative models, including noising and denoising, latent and text-conditioned diffusion, and model training and sampling.", "from_note_ids": []}
 {"id": "digital_vs_analog", "graph": "cs", "summary": "Digital signals represent information with discrete values, while analog signals vary continuously; bits and bytes measure digital data.", "from_note_ids": []}
 {"id": "dijkstra", "graph": "common", "summary": "Find shortest paths from a start vertex in a graph with nonnegative edge weights.", "from_note_ids": []}
 {"id": "direct_contrapositive_proof", "graph": "cs", "summary": "Prove statements directly or prove a contrapositive by showing that a false conclusion forces a false premise.", "from_note_ids": []}
 {"id": "directory_structure", "graph": "cs", "summary": "Organize files in directories, resolve paths, mount file systems, and share directories while managing naming and access.", "from_note_ids": []}
+{"id": "discrete_distributions", "graph": "common", "summary": "Introduces discrete probability distributions through binomial, geometric, negative binomial, and Poisson models.", "from_note_ids": []}
 {"id": "discrete_expectation_linearity", "graph": "cs", "summary": "Simplify expected counts by summing the expectations of indicator variables, even when the underlying events are dependent.", "from_note_ids": []}
+{"id": "discrete_probability", "graph": "cs", "summary": "Covers elementary probability with sample spaces, events, probability axioms, conditional probability, independence, and expectation in counting problems.", "from_note_ids": []}
+{"id": "discrete_recurrences", "graph": "cs", "summary": "Studies recurrence relations for counting problems, including their formulation, solution with characteristic equations, and generating functions.", "from_note_ids": []}
 {"id": "disjoint_set_union", "graph": "common", "summary": "Maintain disjoint sets with find and union operations, often to track connected components or support Kruskal's algorithm.", "from_note_ids": []}
 {"id": "disk_scheduling", "graph": "cs", "summary": "Compare FCFS, SSTF, SCAN, C-SCAN, and LOOK policies for ordering disk requests and reducing head movement or waiting time.", "from_note_ids": []}
 {"id": "disk_structure", "graph": "cs", "summary": "Relate seek time, rotational latency, and transfer time to the components of magnetic disk access latency.", "from_note_ids": []}
@@ -382,8 +423,14 @@
 {"id": "distributed_caching", "graph": "cs", "summary": "Caching stores reusable data closer to users or services, reducing repeated work and improving response time under suitable workloads.", "from_note_ids": []}
 {"id": "distributed_file_systems", "graph": "cs", "summary": "Distributed file systems such as HDFS and GFS split and replicate data across machines so clients can access large files reliably.", "from_note_ids": []}
 {"id": "distributions_outliers", "graph": "common", "summary": "A data distribution describes values and their frequencies or probabilities; outliers are observations unusually distant from the overall pattern.", "from_note_ids": []}
+{"id": "divide_and_conquer", "graph": "cs", "summary": "Covers divide-and-conquer algorithms through problem decomposition and analysis, with examples from closest-pair, maximum-subarray, and matrix multiplication problems.", "from_note_ids": []}
 {"id": "divide_and_conquer_pattern", "graph": "cs", "summary": "Split a problem into subproblems, solve them recursively, combine results, and analyze the recurrence for time and space.", "from_note_ids": []}
 {"id": "divisibility_gcd", "graph": "cs", "summary": "Use divisibility, prime factorization, and the Euclidean algorithm to find greatest common divisors of integers.", "from_note_ids": []}
+{"id": "dl_ml_basics", "graph": "cs", "summary": "Introduces machine learning foundations for deep learning, including feature design, linear and logistic regression, gradient descent, and vector, matrix, and tensor representations.", "from_note_ids": []}
+{"id": "dl_optimization", "graph": "cs", "summary": "Covers deep learning optimization through adaptive learning rates, schedules, momentum methods, and multivariable series perspectives.", "from_note_ids": []}
+{"id": "dm_advanced", "graph": "cs", "summary": "Surveys advanced data mining across web, spatial, temporal, and text data, while addressing outlier detection, privacy, security, and ethics.", "from_note_ids": []}
+{"id": "dm_classification", "graph": "cs", "summary": "Covers data mining classification and prediction with rule-based, tree-based, and probabilistic classifiers, numeric prediction, split criteria, pruning, and stopping.", "from_note_ids": []}
+{"id": "dm_preprocessing", "graph": "cs", "summary": "Covers data mining preparation through cleaning, integration, the KDD process, data reduction, sampling, aggregation, scaling, and discretization.", "from_note_ids": []}
 {"id": "dma", "graph": "cs", "summary": "Transfer blocks between devices and memory through a DMA controller, letting the CPU initiate operations and handle completion instead of each byte.", "from_note_ids": []}
 {"id": "dns", "graph": "cs", "summary": "Resolve domain names through the DNS hierarchy using resource records and recursive or iterative queries to locate services and addresses.", "from_note_ids": []}
 {"id": "dominators_loops", "graph": "cs", "summary": "Use dominators to identify nodes every path must pass through and natural loops formed by back edges.", "from_note_ids": []}
@@ -394,12 +441,20 @@
 {"id": "ds_classification", "graph": "common", "summary": "Classify data structures by linearity and by whether their size or organization can change during use.", "from_note_ids": []}
 {"id": "ds_decision_trees", "graph": "common", "summary": "Decision trees predict outcomes by recursively splitting observations according to feature-based rules, forming branches that end in class labels or values.", "from_note_ids": []}
 {"id": "ds_gmm", "graph": "common", "summary": "A Gaussian mixture model represents a distribution as a weighted combination of Gaussian components, often used to describe clustered or multimodal data.", "from_note_ids": []}
+{"id": "ds_inferential_statistics", "graph": "common", "summary": "Introduces inferential statistics through populations and samples, estimation, confidence intervals, hypothesis tests, and error types.", "from_note_ids": []}
 {"id": "ds_linear_regression", "graph": "common", "summary": "Linear regression fits a model for a continuous response from input features; scikit-learn provides Python estimators for fitting and prediction.", "from_note_ids": []}
 {"id": "ds_naive_bayes", "graph": "common", "summary": "Naive Bayes is a probabilistic classifier that combines Bayes' theorem with a conditional independence assumption among features.", "from_note_ids": []}
 {"id": "ds_population_sample", "graph": "common", "summary": "A population is the full group of interest, while a sample is a subset observed to describe or make inferences about it.", "from_note_ids": []}
+{"id": "ds_probability_python", "graph": "common", "summary": "Covers probability for statistical programming, including random variables, distributions, expectation, variance, inequalities, simulation, and foundational probability rules.", "from_note_ids": []}
+{"id": "ds_supervised", "graph": "common", "summary": "Introduces supervised learning through decision trees, nearest neighbors, linear regression, naive Bayesian classification, and train-test evaluation.", "from_note_ids": []}
+{"id": "ds_unsupervised", "graph": "common", "summary": "Covers unsupervised learning with clustering and representation methods, including DBSCAN, Gaussian mixtures, k-means, and principal component analysis.", "from_note_ids": []}
 {"id": "dsge_simulated_moments", "graph": "cs", "summary": "Estimate parameters of a dynamic stochastic general equilibrium model by matching observed moments to moments from simulated data.", "from_note_ids": []}
+{"id": "duality_theory", "graph": "cs", "summary": "Studies optimization duality through dual formulations, simplex methods, sensitivity analysis, assignment, transportation, and traveling-salesperson problems.", "from_note_ids": []}
+{"id": "dynamic_programming", "graph": "cs", "summary": "Explains dynamic programming through optimal substructure, overlapping subproblems, memoization, tabulation, and applications to knapsack, scheduling, subsequences, and matrix chains.", "from_note_ids": []}
 {"id": "early_stopping", "graph": "cs", "summary": "Early stopping ends model training when validation performance stops improving, helping limit overfitting to the training data.", "from_note_ids": []}
 {"id": "edge_colouring", "graph": "cs", "summary": "Color graph edges so incident edges differ, and use Vizing's theorem to bound the edge chromatic number.", "from_note_ids": []}
+{"id": "edge_platforms", "graph": "cs", "summary": "Covers edge computing platforms through containers, storage, orchestration, distributed logs, publish-subscribe streaming, edge analytics topologies, and end-to-end pipelines.", "from_note_ids": []}
+{"id": "eigen", "graph": "common", "summary": "Introduces eigenvalues and eigenvectors through computation, matrix diagonalization, and a theorem relating a matrix to its characteristic polynomial.", "from_note_ids": []}
 {"id": "eigenvalues_eigenvectors", "graph": "common", "summary": "Compute eigenvalues and eigenvectors to describe directions that a linear transformation scales without changing their direction.", "from_note_ids": []}
 {"id": "elementary_row_operations", "graph": "common", "summary": "Use row swaps, scaling, and row replacement to transform matrices into echelon form while preserving solution sets for linear systems.", "from_note_ids": []}
 {"id": "email_protocols", "graph": "cs", "summary": "Compare SMTP for sending mail with POP3 and IMAP for retrieval, including how clients access messages stored on servers.", "from_note_ids": []}
@@ -463,6 +518,21 @@
 {"id": "fnd_l1_customers", "graph": "founder", "summary": "Covers customer interviews, framing customer problems, jobs to be done, and selecting a customer segment.", "from_note_ids": []}
 {"id": "fnd_l1_launch", "graph": "founder", "summary": "Covers preparing a first product version and practising a mock investor round as launch-related topics.", "from_note_ids": []}
 {"id": "fnd_l1_product", "graph": "founder", "summary": "Covers metrics, pricing tests, prioritisation, and prototyping across a broad set of product topics.", "from_note_ids": []}
+{"id": "fnd_l2_a_first_version", "graph": "founder", "summary": "Describes building an early product version through onboarding, defining a minimum viable product, collecting feedback, iterating, and shipping quickly.", "from_note_ids": []}
+{"id": "fnd_l2_customer_interviews", "graph": "founder", "summary": "Covers customer interviews through recruiting participants, using open-ended non-leading questions, and synthesizing findings into affinity maps.", "from_note_ids": []}
+{"id": "fnd_l2_framing_a_problem", "graph": "founder", "summary": "Helps frame customer problems through assumptions, pain prioritization, problem statements, solution fit, and identifying the riskiest assumption.", "from_note_ids": []}
+{"id": "fnd_l2_getting_users", "graph": "founder", "summary": "Covers user acquisition approaches including channel selection, outreach, communities, content, referrals, and tactics that do not scale.", "from_note_ids": []}
+{"id": "fnd_l2_jobs_to_be_done", "graph": "founder", "summary": "Explores customer jobs through job statements, competing alternatives, forces driving progress, and a framework for understanding customer choices.", "from_note_ids": []}
+{"id": "fnd_l2_market_sizing", "graph": "founder", "summary": "Introduces market sizing with top-down and bottom-up estimates, sanity checks, and total, serviceable, and obtainable market measures.", "from_note_ids": []}
+{"id": "fnd_l2_metrics", "graph": "founder", "summary": "Covers product metrics through activation, retention cohorts, funnel stages, a guiding north-star measure, and the distinction between vanity and actionable metrics.", "from_note_ids": []}
+{"id": "fnd_l2_mock_investor_round", "graph": "founder", "summary": "Prepares an investor presentation through common questions, follow-up responses, panel pitching, and a clear traction narrative.", "from_note_ids": []}
+{"id": "fnd_l2_picking_a_segment", "graph": "founder", "summary": "Covers customer segmentation through choosing a beachhead market, identifying early adopters, developing personas, and estimating market size.", "from_note_ids": []}
+{"id": "fnd_l2_pitching", "graph": "founder", "summary": "Covers business pitching with a deck structure, problem, solution, and traction slides, audience questions, and a coherent story.", "from_note_ids": []}
+{"id": "fnd_l2_pricing_tests", "graph": "founder", "summary": "Explores product pricing tests through fake-door experiments, pricing models, surveys, and measures of willingness to pay.", "from_note_ids": []}
+{"id": "fnd_l2_prioritising", "graph": "founder", "summary": "Covers product prioritization through impact and effort, value frameworks, roadmaps, and deciding which requests or ideas to decline.", "from_note_ids": []}
+{"id": "fnd_l2_prototyping", "graph": "founder", "summary": "Introduces product prototyping with paper sketches, clickable mockups, no-code tools, and lightweight minimum viable product experiments.", "from_note_ids": []}
+{"id": "fnd_l2_term_sheets", "graph": "founder", "summary": "Covers startup term sheet concepts, including capitalization tables, convertible notes, dilution, company valuation, SAFE agreements, and vesting arrangements.", "from_note_ids": []}
+{"id": "fnd_l2_unit_economics", "graph": "founder", "summary": "Covers startup unit economics through burn rate and runway, customer acquisition cost, gross margin, lifetime value, LTV-to-CAC ratio, and payback period.", "from_note_ids": []}
 {"id": "fnd_ltv_cac_ratio", "graph": "founder", "summary": "Compare expected customer lifetime value with acquisition cost to judge whether customer economics may support sustainable growth.", "from_note_ids": []}
 {"id": "fnd_market_segmentation", "graph": "founder", "summary": "Divide a broad market into groups with shared needs or traits to focus research and product decisions.", "from_note_ids": []}
 {"id": "fnd_metrics_activation", "graph": "founder", "summary": "Define the first meaningful action that shows a new user has received value, then track how often users reach it.", "from_note_ids": []}
@@ -518,14 +588,19 @@
 {"id": "functional_dependencies", "graph": "cs", "summary": "Represent attribute constraints with functional dependencies, compute closures, and apply Armstrong's axioms to derive implied dependencies.", "from_note_ids": []}
 {"id": "functions_discrete", "graph": "cs", "summary": "Classify functions as injective, surjective, or bijective, and compose mappings while tracking their domains and codomains.", "from_note_ids": []}
 {"id": "game_as_lp", "graph": "cs", "summary": "Formulate a matrix game as a linear program and use the simplex method to find optimal strategies.", "from_note_ids": []}
+{"id": "game_theory", "graph": "cs", "summary": "Covers two-person zero-sum games, including pure and mixed strategies, saddle points, graphical solutions, and linear-programming approaches to matrix games.", "from_note_ids": []}
 {"id": "gate_delay_simulation", "graph": "cs", "summary": "Simulate how gate delays affect signal changes through a logic circuit and help reveal timing behavior.", "from_note_ids": []}
+{"id": "generalization", "graph": "cs", "summary": "Covers generalisation in machine learning through task types, expected-error bias and variance, overfitting, underfitting, regularisation, and semi-supervised learning.", "from_note_ids": []}
 {"id": "generating_functions", "graph": "cs", "summary": "Encode a sequence as a formal power series so algebraic operations can help solve recurrence and counting problems.", "from_note_ids": []}
 {"id": "geometric_negative_binomial", "graph": "common", "summary": "Model the number of trials until one or several successes in repeated independent trials with fixed success probability.", "from_note_ids": []}
 {"id": "gibbs_sampling", "graph": "cs", "summary": "Sample from a joint distribution by repeatedly drawing each variable from its conditional distribution given the others.", "from_note_ids": []}
 {"id": "glove", "graph": "cs", "summary": "GloVe learns word vectors from global word co-occurrence statistics, representing words with positions in a shared vector space.", "from_note_ids": []}
+{"id": "gml_generative", "graph": "cs", "summary": "Covers random and evolving graph models, including scale-free, small-world, Kronecker, and block models, plus generative models for graphs.", "from_note_ids": []}
+{"id": "gml_network_analysis", "graph": "cs", "summary": "Covers graph structure and network analysis through degree, centrality, clustering, assortativity, motifs, paths, connected components, and graph diameter.", "from_note_ids": []}
 {"id": "gmm_em", "graph": "cs", "summary": "Represent clustered data as a mixture of Gaussian distributions and estimate its parameters with the EM algorithm.", "from_note_ids": []}
 {"id": "gradient_descent", "graph": "cs", "summary": "Iteratively adjust parameters opposite the gradient to reduce an objective, choosing a learning rate for step size.", "from_note_ids": []}
 {"id": "gradient_divergence_curl", "graph": "common", "summary": "Use gradient, divergence, and curl to describe how scalar and vector fields change across space.", "from_note_ids": []}
+{"id": "gradient_learning", "graph": "cs", "summary": "Covers gradient-based learning with computational graphs, backpropagation, stochastic and mini-batch descent, weight initialization, and unstable gradient behavior.", "from_note_ids": []}
 {"id": "gram_schmidt_qr", "graph": "common", "summary": "Build an orthogonal basis from vectors, then express the resulting basis as a QR factorisation of a matrix.", "from_note_ids": []}
 {"id": "grammar_transformations", "graph": "cs", "summary": "Transform grammars to address ambiguity, eliminate left recursion, and left-factor common prefixes to support top-down parsing.", "from_note_ids": []}
 {"id": "grammars_derivations", "graph": "cs", "summary": "Define grammars through terminals, nonterminals, productions, and start symbols; derive strings by applying production rules.", "from_note_ids": []}
@@ -536,12 +611,16 @@
 {"id": "graph_laplacian", "graph": "cs", "summary": "Build adjacency and Laplacian matrices for a graph and interpret their spectra in relation to its structure.", "from_note_ids": []}
 {"id": "graph_minors_wqo", "graph": "cs", "summary": "Graph minors arise by deleting or contracting edges and vertices, and well-quasi-ordering explains why finite forbidden patterns characterize many graph families.", "from_note_ids": []}
 {"id": "graph_terminology", "graph": "common", "summary": "Use terms for graph direction, weights, degrees, paths, cycles, and connectivity to describe graph structure precisely.", "from_note_ids": []}
+{"id": "graph_traversal", "graph": "common", "summary": "Covers graph traversal using breadth-first and depth-first search, along with topological sorting for directed acyclic graphs.", "from_note_ids": []}
 {"id": "graph_types", "graph": "cs", "summary": "Distinguish simple graphs from multigraphs and compare weighted and directed edges when classifying graph models.", "from_note_ids": []}
+{"id": "graphs", "graph": "common", "summary": "Use adjacency lists and matrices to represent graphs, then explore graph traversal, minimum spanning trees, and shortest paths.", "from_note_ids": []}
 {"id": "greedy_choice_property", "graph": "cs", "summary": "Justify a greedy algorithm by showing that some optimal solution begins with its locally best available choice.", "from_note_ids": []}
 {"id": "grid_approximation", "graph": "cs", "summary": "Approximate a distribution on a grid and draw samples directly from its discrete approximation.", "from_note_ids": []}
 {"id": "groups", "graph": "cs", "summary": "Describe groups as sets with an operation, check subgroup structure, and apply Lagrange's theorem to compare subgroup and group sizes.", "from_note_ids": []}
 {"id": "growth_rate_ordering", "graph": "common", "summary": "Compare logarithmic, linear, n-log-n, polynomial, and exponential growth to order algorithm resource use asymptotically.", "from_note_ids": []}
 {"id": "gru", "graph": "cs", "summary": "A gated recurrent unit uses update and reset gates to carry information through a sequence while controlling what changes.", "from_note_ids": []}
+{"id": "gt_review", "graph": "cs", "summary": "Reviews introductory graph theory concepts, including graph representations, isomorphism, incidence matrices, and terminology for graph types and properties.", "from_note_ids": []}
+{"id": "gt_shortest_paths", "graph": "cs", "summary": "Covers shortest-path methods for unweighted and weighted graphs, including cases with negative edges and all-pairs distance computation.", "from_note_ids": []}
 {"id": "hamiltonian_cycle", "graph": "cs", "summary": "Use backtracking to search for a cycle that visits each vertex exactly once and returns to its start.", "from_note_ids": []}
 {"id": "hamiltonian_monte_carlo", "graph": "cs", "summary": "Generate samples from complex probability distributions by simulating Hamiltonian motion and using the No-U-Turn sampler.", "from_note_ids": []}
 {"id": "hamming_code", "graph": "cs", "summary": "Represent data with Hamming code bits, use code distance to detect or correct errors, and examine parity relationships.", "from_note_ids": []}
@@ -568,12 +647,16 @@
 {"id": "imperative_paradigm", "graph": "cs", "summary": "Describe programs as sequences of state changes using assignments, conditionals, loops, and other control-flow operations.", "from_note_ids": []}
 {"id": "incidence_matrix", "graph": "cs", "summary": "Represent which vertices meet which edges in a graph using rows for vertices and columns for edges.", "from_note_ids": []}
 {"id": "inclusion_exclusion", "graph": "cs", "summary": "Count the union of overlapping sets by adding individual sizes and correcting for intersections that were counted repeatedly.", "from_note_ids": []}
+{"id": "information_diffusion", "graph": "cs", "summary": "Covers information spread in social networks through cascade and epidemic models, influence maximisation, network mining, and outbreak detection.", "from_note_ids": []}
+{"id": "informed_search", "graph": "cs", "summary": "Covers informed, local, and adversarial search through heuristic methods, A* and greedy search, hill climbing, and minimax with pruning.", "from_note_ids": []}
 {"id": "inorder_traversal", "graph": "common", "summary": "Visit a binary tree's left subtree, node, then right subtree to produce inorder output, including sorted keys in a BST.", "from_note_ids": []}
 {"id": "insertion_sort", "graph": "common", "summary": "Build a sorted prefix by inserting each next element at its proper position, with efficient behavior on small or nearly sorted arrays.", "from_note_ids": []}
 {"id": "instruction_codes_formats", "graph": "cs", "summary": "Describe instruction fields and formats that encode opcodes, operands, addresses, and addressing modes for a basic computer.", "from_note_ids": []}
 {"id": "instruction_cycle", "graph": "cs", "summary": "Trace fetch, decode, and execute phases, following control and data transfers as the processor completes one instruction.", "from_note_ids": []}
 {"id": "instruction_selection", "graph": "cs", "summary": "Choose target machine instructions for operations in an intermediate program while considering the capabilities and costs of the target architecture.", "from_note_ids": []}
+{"id": "integral_calculus", "graph": "common", "summary": "Covers integral calculus from single-variable Riemann integrals to multiple integrals, including order changes, variable changes, area, and volume.", "from_note_ids": []}
 {"id": "integrity_constraints", "graph": "cs", "summary": "Enforce entity integrity and referential integrity, and use CHECK and UNIQUE constraints to restrict valid database values.", "from_note_ids": []}
+{"id": "intelligent_agents", "graph": "cs", "summary": "Introduces artificial intelligence through agent types, environment descriptions, application examples, and definitions of human-like and rational action.", "from_note_ids": []}
 {"id": "interprocedural_analysis", "graph": "cs", "summary": "Analyze information across procedure calls with call graphs and account for how calling context affects computed results.", "from_note_ids": []}
 {"id": "interrupts", "graph": "cs", "summary": "Explain how devices or events signal the processor for attention, and how interrupt handling saves state, services the event, and resumes execution.", "from_note_ids": []}
 {"id": "intserv_diffserv", "graph": "cs", "summary": "IntServ uses RSVP to reserve resources for flows, while DiffServ groups packets into classes for differentiated network quality of service.", "from_note_ids": []}
@@ -582,6 +665,7 @@
 {"id": "ipc", "graph": "cs", "summary": "Compare pipes, shared memory, and message passing as process communication mechanisms, including data exchange and synchronization tradeoffs.", "from_note_ids": []}
 {"id": "ipv4_subnetting_cidr", "graph": "cs", "summary": "Calculate network and host ranges from IPv4 prefixes, apply subnet masks, and use CIDR notation to summarize address blocks.", "from_note_ids": []}
 {"id": "ipv6", "graph": "cs", "summary": "Read IPv6 addresses and explain how the protocol supports addressing and transition between IPv4 and IPv6 networks.", "from_note_ids": []}
+{"id": "ir_models", "graph": "cs", "summary": "Covers foundational information retrieval models, including Boolean and probabilistic approaches, vector-space ranking, language models, latent semantic indexing, and term weighting.", "from_note_ids": []}
 {"id": "jacobians", "graph": "common", "summary": "A Jacobian collects partial derivatives of a multivariable function and describes local change and coordinate transformations.", "from_note_ids": []}
 {"id": "kafka", "graph": "cs", "summary": "Use Kafka's distributed log and publish-subscribe model to move ordered streams of events between services.", "from_note_ids": []}
 {"id": "karger_min_cut", "graph": "cs", "summary": "Karger’s randomized min-cut algorithm repeatedly contracts graph edges to find a small cut, with repeated trials improving its success chance.", "from_note_ids": []}
@@ -617,11 +701,13 @@
 {"id": "linear_bounded_automata", "graph": "cs", "summary": "Relate linear bounded automata to context-sensitive grammars and reason about the languages each model can recognize.", "from_note_ids": []}
 {"id": "linear_homogeneous_recurrences", "graph": "cs", "summary": "Solve linear homogeneous recurrence relations by finding roots of the associated characteristic equation.", "from_note_ids": []}
 {"id": "linear_map_definition", "graph": "common", "summary": "Recognize linear transformations by how they preserve vector addition and scalar multiplication, and work through examples.", "from_note_ids": []}
+{"id": "linear_programming", "graph": "cs", "summary": "Covers linear programming formulation and solution, including graphical methods, simplex variants, two-phase methods, feasible-region geometry, and special cases.", "from_note_ids": []}
 {"id": "linear_regression_gradient_descent", "graph": "cs", "summary": "Fit a linear prediction model by repeatedly adjusting its coefficients to reduce prediction error with gradient descent.", "from_note_ids": []}
 {"id": "linear_regression_intro", "graph": "cs", "summary": "Represent an outcome as a linear function of predictors and use observed data to estimate the relationship.", "from_note_ids": []}
 {"id": "linear_search", "graph": "common", "summary": "Check array or list elements sequentially until a target is found or the collection ends, requiring no sorting.", "from_note_ids": []}
 {"id": "linear_systems", "graph": "common", "summary": "Solve simultaneous linear equations using row reduction, interpreting pivot variables, free variables, consistency, and solution sets.", "from_note_ids": []}
 {"id": "linear_time_selection", "graph": "cs", "summary": "Find the kth smallest element without fully sorting, using randomized selection or the deterministic median-of-medians method.", "from_note_ids": []}
+{"id": "linear_time_sorting", "graph": "cs", "summary": "Covers linear-time sorting methods, including bucket, counting, and radix sort, alongside lower bounds for comparison-based sorting.", "from_note_ids": []}
 {"id": "link_state_routing", "graph": "cs", "summary": "Flood link-state advertisements, build a topology database, and run Dijkstra's algorithm to compute shortest paths as in OSPF.", "from_note_ids": []}
 {"id": "linked_queue", "graph": "common", "summary": "Implement a FIFO queue with linked nodes, maintaining front and rear pointers for enqueue and dequeue operations.", "from_note_ids": []}
 {"id": "list_ranking", "graph": "cs", "summary": "Transform a linked list into ranks for its elements using parallel computation, supporting efficient operations on list structure.", "from_note_ids": []}
@@ -646,7 +732,9 @@
 {"id": "mapping_reductions", "graph": "cs", "summary": "Transform instances of one language problem into another to prove decidability or undecidability relationships while preserving yes/no answers.", "from_note_ids": []}
 {"id": "markov_chains_basics", "graph": "cs", "summary": "Represent a process that changes between states with transition probabilities, then study its long-run behavior.", "from_note_ids": []}
 {"id": "master_theorem", "graph": "cs", "summary": "Classify recurrences of the form T(n)=aT(n/b)+f(n) into three cases to derive asymptotic bounds on recursive algorithms.", "from_note_ids": []}
+{"id": "math_preliminaries_physics", "graph": "common", "summary": "Covers coordinate systems and vector calculus, including curvilinear coordinates, differential operators, vector products, and generalized position and velocity.", "from_note_ids": []}
 {"id": "mathematical_induction", "graph": "cs", "summary": "Prove statements about natural numbers by induction, including strong induction where a case may depend on all earlier cases.", "from_note_ids": []}
+{"id": "matrix_algebra", "graph": "common", "summary": "Covers matrix algebra operations and properties, including determinants, inverses, rank, special matrix classes, row reduction, and linear systems.", "from_note_ids": []}
 {"id": "matrix_chain_multiplication", "graph": "cs", "summary": "Choose how to group a sequence of matrix multiplications to reduce the number of scalar operations.", "from_note_ids": []}
 {"id": "matrix_factorization_embeddings", "graph": "cs", "summary": "Matrix-factorization embeddings represent nodes or users as vectors by decomposing observed relationships into lower-dimensional factors.", "from_note_ids": []}
 {"id": "matrix_inverse", "graph": "common", "summary": "Find the matrix that reverses a given matrix transformation when that matrix is square and invertible.", "from_note_ids": []}
@@ -659,20 +747,25 @@
 {"id": "mean_vector_sampling", "graph": "cs", "summary": "Describe how a sample mean vector varies across repeated samples using its multivariate sampling distribution.", "from_note_ids": []}
 {"id": "memoization_vs_tabulation", "graph": "cs", "summary": "Compare recursive caching with iterative table filling as ways to store and reuse dynamic programming results.", "from_note_ids": []}
 {"id": "memory_hierarchy", "graph": "cs", "summary": "Explain registers, caches, main memory, and storage as a hierarchy, relating locality to access speed, capacity, and cost.", "from_note_ids": []}
+{"id": "memory_organization", "graph": "cs", "summary": "Covers computer memory organisation through hierarchy and locality, cache mapping and performance, and the organisation and types of RAM and ROM.", "from_note_ids": []}
 {"id": "menger_theorem", "graph": "cs", "summary": "Connect vertex or edge connectivity with the number of disjoint paths between selected vertices using Menger’s theorem.", "from_note_ids": []}
 {"id": "merge_sort", "graph": "common", "summary": "Sort a sequence by dividing it into smaller parts, sorting them recursively, and merging the ordered results.", "from_note_ids": []}
 {"id": "merkle_trees", "graph": "cs", "summary": "Merkle trees combine hashes into a root that summarizes data and allows efficient proofs that an item belongs to a set.", "from_note_ids": []}
 {"id": "message_passing_dc", "graph": "cs", "summary": "Exchange information between distributed processes by sending messages and coordinating how they are received and interpreted.", "from_note_ids": []}
+{"id": "metaheuristics", "graph": "cs", "summary": "Covers meta-heuristic search, balancing exploration and exploitation, genetic algorithm operations, and nature-inspired methods for hard optimisation problems.", "from_note_ids": []}
 {"id": "metric_tsp_approx", "graph": "cs", "summary": "The metric TSP approximation builds a minimum spanning tree and uses a walk derived from it to produce a tour within a factor of two of optimal.", "from_note_ids": []}
 {"id": "microprogrammed_control", "graph": "cs", "summary": "Generate control signals by sequencing microinstructions from a control store, mapping machine instructions to microprogram routines.", "from_note_ids": []}
 {"id": "min_cost_perfect_matching", "graph": "cs", "summary": "A minimum-cost perfect matching pairs every vertex with exactly one partner while minimizing the total weight of chosen edges.", "from_note_ids": []}
 {"id": "minimax", "graph": "cs", "summary": "Choose a move in an adversarial search by assuming each player responds with the best available move.", "from_note_ids": []}
+{"id": "minimum_spanning_tree", "graph": "common", "summary": "Covers minimum spanning trees through disjoint-set operations and tree-building methods for connecting graph vertices at minimum total edge cost.", "from_note_ids": []}
 {"id": "mips_arithmetic_memory", "graph": "cs", "summary": "Use MIPS instructions to perform integer arithmetic and move values between registers and memory with load and store operations.", "from_note_ids": []}
 {"id": "mips_branches_procedures", "graph": "cs", "summary": "Write MIPS control flow with branches and loops, and use the stack to manage procedure calls and returns.", "from_note_ids": []}
 {"id": "mips_instruction_formats", "graph": "cs", "summary": "Read and encode MIPS R, I, and J instructions by identifying their fields and how each format represents an operation.", "from_note_ids": []}
 {"id": "misclassification_cost", "graph": "cs", "summary": "Compare classification rules by the probabilities and costs of assigning observations to the wrong class.", "from_note_ids": []}
 {"id": "ml_definition_tasks", "graph": "cs", "summary": "Distinguish classification, regression, prediction, and clustering, and identify when machine learning can solve a task from examples.", "from_note_ids": []}
+{"id": "ml_intro", "graph": "cs", "summary": "Introduces machine learning methods including clustering, tree-based models, dimensionality reduction, feature selection, nearest neighbours, regression, and learning paradigms.", "from_note_ids": []}
 {"id": "mlp_architecture", "graph": "cs", "summary": "A multilayer perceptron passes inputs through connected layers of neurons to model relationships and produce predictions.", "from_note_ids": []}
+{"id": "model_checking_evaluation", "graph": "cs", "summary": "Covers Bayesian model checking and evaluation through model fitting and comparison, predictive checks, and criteria based on information and cross-validation.", "from_note_ids": []}
 {"id": "modelling_with_recurrences", "graph": "cs", "summary": "Represent a counting problem as a recurrence by relating each case to smaller or earlier cases.", "from_note_ids": []}
 {"id": "modular_arithmetic_ops", "graph": "cs", "summary": "Calculate with congruences by treating integers as equivalent when they have the same remainder modulo a number.", "from_note_ids": []}
 {"id": "modular_inverse_crt", "graph": "cs", "summary": "Find modular inverses and use the Chinese remainder theorem to combine compatible congruences into a solution modulo a product.", "from_note_ids": []}
@@ -685,14 +778,20 @@
 {"id": "multilevel_logic_factoring", "graph": "cs", "summary": "Multi-level logic minimization factors and decomposes Boolean expressions into shared intermediate terms to reduce circuit complexity.", "from_note_ids": []}
 {"id": "multilevel_queue_scheduling", "graph": "cs", "summary": "Schedule processes in separate priority classes with fixed or feedback queues, describing interqueue policy and how feedback changes priority.", "from_note_ids": []}
 {"id": "multimodal_models", "graph": "cs", "summary": "Multimodal models combine information from text, images, and audio so a system can process or generate across modalities.", "from_note_ids": []}
+{"id": "multiparameter_models", "graph": "cs", "summary": "Covers Bayesian multiparameter models, including multinomial-Dirichlet and normal models, with nuisance parameter marginalisation.", "from_note_ids": []}
 {"id": "multiple_integrals", "graph": "common", "summary": "Integrate over two- and three-dimensional regions to accumulate quantities such as area, volume, or mass.", "from_note_ids": []}
 {"id": "multiplexing_ports", "graph": "cs", "summary": "Multiplex application data over transport connections using port numbers to identify sending and receiving processes.", "from_note_ids": []}
 {"id": "multivariable_chain_rule", "graph": "common", "summary": "The multivariable chain rule finds how a composed function changes by combining derivatives across its dependent variables.", "from_note_ids": []}
+{"id": "multivariate_normal", "graph": "cs", "summary": "Covers multivariate normal theory for random vectors, linear transformations, joint and conditional distributions, covariance structures, and quadratic forms.", "from_note_ids": []}
 {"id": "multivariate_regression", "graph": "cs", "summary": "Model several response variables together as linear functions of a shared set of explanatory variables.", "from_note_ids": []}
 {"id": "mutex_semaphores", "graph": "cs", "summary": "Protect critical sections with mutex locks and coordinate threads with semaphore counters that control access or signal events.", "from_note_ids": []}
 {"id": "mux_demux", "graph": "common", "summary": "Select one of many inputs onto an output with a multiplexer, or route one input to a chosen output with a demultiplexer.", "from_note_ids": []}
+{"id": "mv_correlation_regression", "graph": "cs", "summary": "Covers correlation, multivariate linear regression, and prediction, including linear prediction functions and simple, partial, and multiple correlations.", "from_note_ids": []}
+{"id": "mv_discriminant", "graph": "cs", "summary": "Covers classification with linear and quadratic discriminant methods under Gaussian assumptions, including misclassification probabilities and associated costs.", "from_note_ids": []}
+{"id": "mv_hypothesis_testing", "graph": "cs", "summary": "Covers multivariate hypothesis testing for parameter vectors, with confidence regions, mean and covariance estimation, covariance structure tests, and MANOVA.", "from_note_ids": []}
 {"id": "mv_mle", "graph": "cs", "summary": "Estimate the mean vector and covariance matrix of multivariate data by maximizing their likelihood.", "from_note_ids": []}
 {"id": "mv_probability_inequalities", "graph": "cs", "summary": "Bound probabilities of multivariate events using inequalities that relate random vectors to their moments.", "from_note_ids": []}
+{"id": "mv_sampling_distributions", "graph": "cs", "summary": "Covers multivariate sampling distributions for sample means, correlations, and covariance matrices, alongside quadratic statistics, probability inequalities, and variance decompositions.", "from_note_ids": []}
 {"id": "mvn_joint_marginal_conditional", "graph": "cs", "summary": "Work with the joint multivariate normal distribution and derive marginal or conditional distributions for subsets of variables.", "from_note_ids": []}
 {"id": "mvn_linear_functions", "graph": "cs", "summary": "Find distributions of linear transformations of multivariate normal variables using their means and covariance matrices.", "from_note_ids": []}
 {"id": "mvn_quadratic_forms", "graph": "cs", "summary": "Study quadratic expressions in multivariate normal variables and conditions under which they follow chi-square distributions.", "from_note_ids": []}
@@ -703,6 +802,7 @@
 {"id": "needleman_wunsch", "graph": "cs", "summary": "Needleman-Wunsch uses dynamic programming to align two sequences across their full lengths, scoring matches, mismatches, and gaps.", "from_note_ids": []}
 {"id": "nested_quantifiers", "graph": "cs", "summary": "Interpret quantifier scope and order in nested statements, determining truth conditions and how variable dependencies affect meaning.", "from_note_ids": []}
 {"id": "network_edge_core", "graph": "cs", "summary": "Distinguish end systems and access networks at the edge from the network core, and compare packet and circuit switching.", "from_note_ids": []}
+{"id": "network_models", "graph": "cs", "summary": "Covers random graph models and degree distributions, including evolving, small-world, scale-free, and block-structured networks.", "from_note_ids": []}
 {"id": "network_routing_fault_tolerance", "graph": "cs", "summary": "Use graphs to model network routes and failures, and examine how alternative paths affect connectivity and fault tolerance.", "from_note_ids": []}
 {"id": "network_topologies", "graph": "cs", "summary": "Compare physical or logical arrangements of network links and devices, such as star, bus, ring, and mesh.", "from_note_ids": []}
 {"id": "nfa_to_dfa", "graph": "cs", "summary": "Represent nondeterministic transitions and epsilon moves, then construct an equivalent DFA whose states are subsets of NFA states.", "from_note_ids": []}
@@ -715,18 +815,23 @@
 {"id": "nonmalicious_program_errors", "graph": "cs", "summary": "Program errors such as overflow, incomplete mediation, and time-of-check/time-of-use races can create security weaknesses without malicious code.", "from_note_ids": []}
 {"id": "nonparametric_bayes", "graph": "cs", "summary": "Model uncertainty over distributions or functions with flexible Bayesian approaches such as Dirichlet and Gaussian processes.", "from_note_ids": []}
 {"id": "nonparametric_density_estimation", "graph": "cs", "summary": "Estimate a data density without fixing its distributional shape by using Parzen windows or nearest neighbours.", "from_note_ids": []}
+{"id": "nonparametric_methods", "graph": "cs", "summary": "Covers non-parametric methods for density estimation, classification, regression, manifold learning, Bayesian models, and resampling techniques.", "from_note_ids": []}
 {"id": "nonparametric_regression", "graph": "cs", "summary": "Fit flexible relationships between inputs and responses with local kernel smoothing or spline functions.", "from_note_ids": []}
 {"id": "normal_distribution", "graph": "common", "summary": "Describe symmetric normal data or positive, right-skewed data whose logarithms follow a normal distribution.", "from_note_ids": []}
 {"id": "normal_forms_1nf_3nf", "graph": "cs", "summary": "Check relation schemas for 1NF, 2NF, and 3NF by analyzing attribute values and dependencies to reduce update anomalies.", "from_note_ids": []}
 {"id": "normal_unknown_mean_variance", "graph": "cs", "summary": "Estimate a normal model's unknown mean and variance from sample data, then account for both parameters in inference.", "from_note_ids": []}
 {"id": "np_complete", "graph": "cs", "summary": "Prove a problem NP-complete by showing it is in NP and reducing a known NP-complete problem to it.", "from_note_ids": []}
 {"id": "np_hard", "graph": "cs", "summary": "Distinguish NP-hard problems, which are at least as hard as every problem in NP, from NP-complete problems that also belong to NP.", "from_note_ids": []}
+{"id": "number_theory", "graph": "cs", "summary": "Covers modular arithmetic through congruences, divisibility, prime numbers, inverses, remainder systems, and foundational results for modular computations.", "from_note_ids": []}
 {"id": "object_lifecycle_memory", "graph": "cs", "summary": "Object lifecycle management covers allocation, initialization, use, cleanup, and garbage collection for memory used by objects.", "from_note_ids": []}
 {"id": "observer_pattern", "graph": "cs", "summary": "Use the Observer pattern to notify multiple dependents when an object's state changes.", "from_note_ids": []}
+{"id": "oo_design", "graph": "cs", "summary": "Covers object-oriented design through SOLID principles, factory, observer, and singleton patterns, and UML class and sequence diagrams.", "from_note_ids": []}
 {"id": "oop_multithreading", "graph": "cs", "summary": "Object-oriented multithreading coordinates concurrent threads through shared objects and synchronized methods to control access to shared state.", "from_note_ids": []}
 {"id": "open_addressing", "graph": "cs", "summary": "Resolve hash collisions within the table using linear or quadratic probes or double hashing to locate available slots.", "from_note_ids": []}
 {"id": "operational_semantics", "graph": "cs", "summary": "Operational semantics defines a language by describing how each program step changes its state during execution.", "from_note_ids": []}
+{"id": "optimization_for_ml", "graph": "cs", "summary": "Covers optimisation for AI and machine learning, including gradient descent, learning rates, mini-batch methods, convexity, and constrained optimality conditions.", "from_note_ids": []}
 {"id": "orthogonal_subspaces_projection", "graph": "common", "summary": "Project vectors onto a line or subspace and describe how orthogonal components relate to the projection.", "from_note_ids": []}
+{"id": "orthogonality", "graph": "common", "summary": "Covers orthogonal subspaces and projections, orthogonalisation and QR factorisation, and least-squares solutions to linear systems.", "from_note_ids": []}
 {"id": "orthonormal_states", "graph": "cs", "summary": "Check whether quantum states are orthogonal or orthonormal using inner products and normalization.", "from_note_ids": []}
 {"id": "os_objectives", "graph": "cs", "summary": "Describe the role of an operating system in managing computer resources and providing services for programs and users.", "from_note_ids": []}
 {"id": "os_types", "graph": "cs", "summary": "Compare batch, time-sharing, real-time, and distributed operating systems by how they schedule work and respond to users.", "from_note_ids": []}
@@ -739,6 +844,7 @@
 {"id": "parallel_performance_metrics", "graph": "cs", "summary": "Measure parallel program speedup, efficiency, work, and cost, and use Amdahl’s or Gustafson’s law to reason about scaling.", "from_note_ids": []}
 {"id": "parameter_passing_modes", "graph": "cs", "summary": "Compare pass-by-value, reference, name, and value-result semantics by tracing argument evaluation, aliasing, and updates across calls.", "from_note_ids": []}
 {"id": "parametric_density_estimation", "graph": "cs", "summary": "Estimate a probability density by choosing a Gaussian family and fitting its parameters to observed data.", "from_note_ids": []}
+{"id": "parametric_methods", "graph": "cs", "summary": "Covers parametric statistical learning through generalised linear, graphical, hidden-state, mixture, and structured prediction models, with model selection and estimation.", "from_note_ids": []}
 {"id": "parse_trees_ambiguity", "graph": "cs", "summary": "Build parse trees to represent grammatical derivations and identify ambiguity when one string has multiple distinct parses.", "from_note_ids": []}
 {"id": "parser_conflicts", "graph": "cs", "summary": "Explain shift-reduce and reduce-reduce conflicts in bottom-up parsing and resolve them with precedence, associativity, or grammar changes.", "from_note_ids": []}
 {"id": "partial_derivatives", "graph": "common", "summary": "Measure how a multivariable function changes in one input direction and distinguish differentiability from partial derivatives alone.", "from_note_ids": []}
@@ -767,6 +873,11 @@
 {"id": "posterior_predictive", "graph": "cs", "summary": "Predict future observations by averaging their conditional distributions over uncertainty in the posterior parameters.", "from_note_ids": []}
 {"id": "postorder_traversal", "graph": "common", "summary": "Traverse a tree by visiting left and right subtrees before the node, useful for expression evaluation and deletion.", "from_note_ids": []}
 {"id": "power_series_method", "graph": "common", "summary": "Find solutions to differential equations by expressing an unknown function as a power series around a point.", "from_note_ids": []}
+{"id": "power_series_solutions", "graph": "common", "summary": "Covers power-series solutions of ordinary differential equations, including equations associated with special functions and polynomial solutions.", "from_note_ids": []}
+{"id": "pr_classification", "graph": "cs", "summary": "Covers pattern classification using Bayesian decision rules, linear discriminants, perceptrons, Gaussian density models, and window- or neighbour-based density estimation.", "from_note_ids": []}
+{"id": "pr_clustering", "graph": "cs", "summary": "Covers clustering approaches and validation, including fuzzy clustering, Gaussian mixtures, genetic search operations, and internal and external validity indices.", "from_note_ids": []}
+{"id": "pr_feature_methods", "graph": "cs", "summary": "Covers feature extraction and selection through projection methods, sequential selection strategies, and branch-and-bound search.", "from_note_ids": []}
+{"id": "pram_algorithms", "graph": "cs", "summary": "Covers parallel PRAM algorithms for graph components, trees, list ranking, and sorting and searching.", "from_note_ids": []}
 {"id": "preorder_traversal", "graph": "common", "summary": "Visit each tree node before its children, enabling tree copying, prefix expression output, and reconstruction with inorder traversal.", "from_note_ids": []}
 {"id": "prim_mst", "graph": "common", "summary": "Grow a minimum spanning tree from a start vertex by repeatedly adding the cheapest edge to an unvisited vertex.", "from_note_ids": []}
 {"id": "primality_testing", "graph": "cs", "summary": "Fermat and Miller-Rabin tests use modular arithmetic and random choices to identify likely primes and detect many composite numbers.", "from_note_ids": []}
@@ -799,17 +910,22 @@
 {"id": "qos_service_classes", "graph": "cs", "summary": "CBR, VBR, ABR, and best-effort classes describe traffic service needs and how a network can allocate quality of service.", "from_note_ids": []}
 {"id": "quadtree_octree", "graph": "common", "summary": "Quadtrees and octrees recursively partition two-dimensional and three-dimensional space, respectively, into regions represented by tree structures.", "from_note_ids": []}
 {"id": "quantifiers", "graph": "cs", "summary": "Translate statements with universal and existential quantifiers, then negate them by switching quantifiers and negating the predicate.", "from_note_ids": []}
+{"id": "quantum_algorithms", "graph": "cs", "summary": "Covers quantum algorithms for oracle search, Fourier and phase estimation, amplitude estimation, factoring, and quantum parallelism.", "from_note_ids": []}
+{"id": "quantum_foundations", "graph": "cs", "summary": "Covers quantum states and wavefunctions, superposition, orthogonality, inner products, complex vector spaces, and unitary matrices.", "from_note_ids": []}
 {"id": "quantum_phase_estimation", "graph": "cs", "summary": "Estimate an eigenphase of a unitary operator with a quantum circuit, a building block for several quantum algorithms.", "from_note_ids": []}
 {"id": "query_optimization", "graph": "cs", "summary": "Read query plans and tune database queries by considering operations such as scans, joins, and the order they are performed.", "from_note_ids": []}
 {"id": "question_answering", "graph": "cs", "summary": "Question answering systems identify or generate responses to questions using information from text, documents, or a knowledge source.", "from_note_ids": []}
 {"id": "queue_operations", "graph": "common", "summary": "Manage a queue with enqueue, dequeue, and front operations, tracing which item enters and leaves at each step.", "from_note_ids": []}
+{"id": "queues", "graph": "common", "summary": "Covers queue operations and implementations using circular arrays, linked lists, and double-ended structures.", "from_note_ids": []}
 {"id": "quick_sort", "graph": "common", "summary": "Partition an array around a pivot, sort the resulting parts recursively, and explain how partition choices affect performance.", "from_note_ids": []}
 {"id": "quine_mccluskey", "graph": "cs", "summary": "Minimize Boolean expressions by grouping minterms, identifying prime implicants, and selecting a covering set from an implicant chart.", "from_note_ids": []}
 {"id": "rabin_karp", "graph": "cs", "summary": "Find pattern matches by comparing rolling hash values across text windows, then verify candidate matches to handle collisions.", "from_note_ids": []}
 {"id": "radix_sort", "graph": "cs", "summary": "Sort keys one digit at a time with a stable pass, preserving digit order as later passes refine the result.", "from_note_ids": []}
 {"id": "raid", "graph": "cs", "summary": "Compare RAID levels by how they distribute data and redundancy across disks to balance capacity, speed, and fault tolerance.", "from_note_ids": []}
 {"id": "ram_rom_types", "graph": "cs", "summary": "Compare RAM and ROM types and explain how memory chips organize data and retain it with or without power.", "from_note_ids": []}
+{"id": "random_variables", "graph": "common", "summary": "Covers random variables and distributions, including probability axioms, conditional probability, independence, distribution functions, expectation, variance, and inequalities.", "from_note_ids": []}
 {"id": "random_vectors_covariance", "graph": "cs", "summary": "Represent several random variables together and summarize their means and pairwise variation with a covariance matrix.", "from_note_ids": []}
+{"id": "randomized_approximation", "graph": "cs", "summary": "Covers randomized and approximation algorithms through graph tour, vertex cover and cut problems, approximation ratios, randomised testing, and expected-time analysis.", "from_note_ids": []}
 {"id": "randomized_quicksort", "graph": "cs", "summary": "Analyze randomized quicksort and explain how pivot choices affect its expected running time across different input orders.", "from_note_ids": []}
 {"id": "range_null_space", "graph": "common", "summary": "Find the range and null space of a linear map or matrix to describe its outputs and inputs mapped to zero.", "from_note_ids": []}
 {"id": "rank_nullity", "graph": "common", "summary": "Relate the dimension of a linear map's input space to the dimensions of its image and null space.", "from_note_ids": []}
@@ -817,6 +933,8 @@
 {"id": "reading_comprehension", "graph": "common", "summary": "Find main ideas, infer meaning, and evaluate claims in a passage by connecting interpretations to textual evidence.", "from_note_ids": []}
 {"id": "recognizable_decidable", "graph": "cs", "summary": "Distinguish recognizable from decidable languages and reason about which language operations preserve each property.", "from_note_ids": []}
 {"id": "recurrence_from_code", "graph": "cs", "summary": "Translate recursive calls in an algorithm into a recurrence that relates running time to smaller inputs.", "from_note_ids": []}
+{"id": "recurrences", "graph": "cs", "summary": "Covers recurrence relations for recursive algorithms, solved through substitution, recursion trees, and case-based asymptotic analysis.", "from_note_ids": []}
+{"id": "recursion_applications", "graph": "cs", "summary": "Covers recursive applications in searching, trees, encoding, selection, and subset sum, including binary search and ordered tree operations.", "from_note_ids": []}
 {"id": "recursion_base_and_recursive_case", "graph": "common", "summary": "Write recursive functions with a terminating base case and a recursive case that reduces the remaining problem.", "from_note_ids": []}
 {"id": "recursion_call_stack", "graph": "common", "summary": "Trace recursive calls and returns to see how each call's local state is stored on the run-time stack.", "from_note_ids": []}
 {"id": "recursion_tracing", "graph": "common", "summary": "Draw and follow a recursion call tree to track subproblems, their results, and the order of execution.", "from_note_ids": []}
@@ -828,6 +946,7 @@
 {"id": "regex_automata_equivalence", "graph": "cs", "summary": "Convert regular expressions to finite automata and back to describe the same set of strings.", "from_note_ids": []}
 {"id": "register_allocation", "graph": "cs", "summary": "Assign program variables to machine registers by coloring an interference graph while handling values that cannot share a register.", "from_note_ids": []}
 {"id": "registers_shift_registers", "graph": "cs", "summary": "Explain how flip-flop groups store bits and how shift registers move data over clock cycles.", "from_note_ids": []}
+{"id": "regression", "graph": "cs", "summary": "Covers regression models, including linear and nonlinear fitting, polynomial basis functions, logistic classification, gradient-based estimation, and least squares.", "from_note_ids": []}
 {"id": "regular_closure_properties", "graph": "cs", "summary": "Use closure properties and decision procedures to check whether operations on regular languages preserve regularity.", "from_note_ids": []}
 {"id": "regular_expressions", "graph": "cs", "summary": "Write regular expressions for sets of strings and interpret their operators, grouping, and precedence.", "from_note_ids": []}
 {"id": "regular_grammars", "graph": "cs", "summary": "Convert between regular grammars and finite automata to show they generate the same languages.", "from_note_ids": []}
@@ -857,6 +976,7 @@
 {"id": "schema_design_practice", "graph": "cs", "summary": "Plan and create a relational database by organizing tables, defining relationships, and implementing the design in a database system.", "from_note_ids": []}
 {"id": "sctp", "graph": "cs", "summary": "SCTP supports multiple streams in one association and can use multiple network addresses for resilience across endpoints.", "from_note_ids": []}
 {"id": "sdn", "graph": "cs", "summary": "Software-defined networking separates control decisions from packet forwarding, allowing network behavior to be configured through software.", "from_note_ids": []}
+{"id": "searching", "graph": "common", "summary": "Covers linear and binary search, including locating values in unsorted data and in sorted arrays.", "from_note_ids": []}
 {"id": "second_order_taylor_view", "graph": "cs", "summary": "Use first- and second-order Taylor approximations to understand how optimisation methods respond to local curvature.", "from_note_ids": []}
 {"id": "segmentation", "graph": "cs", "summary": "Translate logical addresses through segment tables and explain how segmentation uses bounds to protect memory.", "from_note_ids": []}
 {"id": "selection_operators", "graph": "cs", "summary": "Compare roulette-wheel, tournament, and rank selection methods for choosing candidates in a genetic algorithm.", "from_note_ids": []}
@@ -869,26 +989,34 @@
 {"id": "serializability", "graph": "cs", "summary": "Analyze database schedules for conflicting operations and decide whether each is equivalent to a serial order.", "from_note_ids": []}
 {"id": "set_operations", "graph": "cs", "summary": "Use set operations and Venn diagrams to combine, compare, and represent groups of elements.", "from_note_ids": []}
 {"id": "shell_commands_utilities", "graph": "cs", "summary": "Shell commands perform file and process tasks, while pipes connect command output and redirection sends input or output to files.", "from_note_ids": []}
+{"id": "shell_intro", "graph": "cs", "summary": "Covers shell scripting basics, command pipelines and redirection, Unix/Linux paths and permissions, and scripts using variables and arguments.", "from_note_ids": []}
 {"id": "shift_reduce", "graph": "cs", "summary": "Parse input by shifting symbols onto a stack and reducing recognized handles to grammar productions.", "from_note_ids": []}
+{"id": "shortest_paths", "graph": "common", "summary": "Covers shortest-distance algorithms for unweighted graphs and weighted graphs that may contain negative edges.", "from_note_ids": []}
 {"id": "sigmoid_log_loss", "graph": "cs", "summary": "Connect sigmoid outputs, log loss, and likelihood maximization when fitting models for binary outcomes.", "from_note_ids": []}
 {"id": "signed_number_representation", "graph": "cs", "summary": "Encode and decode signed integers with sign-magnitude and complement representations, identifying representable ranges and overflow.", "from_note_ids": []}
 {"id": "simple_partial_multiple_correlation", "graph": "cs", "summary": "Measure pairwise association, association adjusted for other variables, and the joint relationship among several variables.", "from_note_ids": []}
 {"id": "simulating_distributions", "graph": "common", "summary": "Probability distribution simulation uses random draws, often in repeated Monte Carlo trials, to approximate patterns or quantities from a probabilistic model.", "from_note_ids": []}
 {"id": "single_cycle_datapath", "graph": "cs", "summary": "Trace instructions through a single-cycle MIPS datapath and identify the paths used for data and control.", "from_note_ids": []}
+{"id": "single_parameter_models", "graph": "cs", "summary": "Covers Bayesian single-parameter models, conjugate priors, prior choices, beta-binomial inference, and credible intervals.", "from_note_ids": []}
 {"id": "singleton_pattern", "graph": "cs", "summary": "Use the Singleton pattern when an application needs one shared instance of a class and controlled access to it.", "from_note_ids": []}
 {"id": "singly_linked_list", "graph": "common", "summary": "Insert, delete, search, and reverse linked-list nodes while updating pointers without losing the remaining links.", "from_note_ids": []}
 {"id": "smith_waterman", "graph": "cs", "summary": "Smith-Waterman uses dynamic programming to find the best matching region between two sequences, allowing unmatched ends.", "from_note_ids": []}
 {"id": "smt_solvers", "graph": "cs", "summary": "Use SAT or SMT solvers to check whether logical constraints are satisfiable and support program verification.", "from_note_ids": []}
 {"id": "sn_data_bias", "graph": "cs", "summary": "Recognize how data collection and sampling choices can distort measurements of social networks and their structure.", "from_note_ids": []}
+{"id": "sn_intro", "graph": "cs", "summary": "Introduces social networks as graphs, with attention to data characteristics, sampling bias, mining tasks, and practical examples.", "from_note_ids": []}
+{"id": "sn_node_metrics", "graph": "cs", "summary": "Covers social network node metrics and ranking through centrality measures, web search ranking, and visual layouts.", "from_note_ids": []}
 {"id": "socket_programming", "graph": "cs", "summary": "Use TCP or UDP sockets to establish communication endpoints and exchange data between networked programs.", "from_note_ids": []}
 {"id": "softmax_multiclass", "graph": "cs", "summary": "Convert class scores into probabilities with softmax and fit a logistic regression model for multiple classes.", "from_note_ids": []}
 {"id": "sop_pos_forms", "graph": "common", "summary": "Write Boolean functions in canonical SOP or POS form, then simplify them using Boolean algebra.", "from_note_ids": []}
 {"id": "sort_properties", "graph": "common", "summary": "Compare sorting methods by stability, in-place storage, and best- or worst-case running time.", "from_note_ids": []}
+{"id": "sorting", "graph": "common", "summary": "Covers sorting algorithms, their stability and in-place properties, and best- and worst-case behavior across common methods.", "from_note_ids": []}
 {"id": "space_complexity", "graph": "common", "summary": "Estimate auxiliary memory growth, including recursive call stacks, to compare the space needs of algorithms.", "from_note_ids": []}
 {"id": "span_linear_independence", "graph": "common", "summary": "Determine whether vectors span a space and whether only the trivial linear combination sums to zero.", "from_note_ids": []}
 {"id": "sparc_arm", "graph": "cs", "summary": "Compare SPARC and ARM processor architectures and instruction sets as examples of designs for different computing platforms.", "from_note_ids": []}
 {"id": "spark_mllib", "graph": "cs", "summary": "Use Spark MLlib to train classification, regression, and clustering models on distributed data.", "from_note_ids": []}
 {"id": "special_matrices", "graph": "common", "summary": "Identify matrix classes by their transpose, conjugate transpose, and products, and relate these properties to transformations.", "from_note_ids": []}
+{"id": "spectral_graph_analysis", "graph": "cs", "summary": "Covers spectral graph analysis through adjacency and Laplacian matrices, graph features, prediction tasks, clustering, and partitioning.", "from_note_ids": []}
+{"id": "spectral_graph_theory", "graph": "cs", "summary": "Covers graph spectra and complex network structure, including Laplacian properties, eigenvalues, community detection, and small-world and scale-free patterns.", "from_note_ids": []}
 {"id": "spelling_correction", "graph": "cs", "summary": "Correct likely spelling errors by comparing edit distances and using surrounding word probabilities in a noisy-channel model.", "from_note_ids": []}
 {"id": "splay_trees", "graph": "common", "summary": "Keep frequently accessed search-tree values near the root by applying splaying rotations after accesses and updates.", "from_note_ids": []}
 {"id": "sql_aggregation", "graph": "cs", "summary": "Group query rows, compute aggregate values, and filter grouped results with GROUP BY and HAVING.", "from_note_ids": []}
@@ -910,6 +1038,8 @@
 {"id": "static_dynamic_typing", "graph": "cs", "summary": "Compare when programming languages check types, and use type inference to determine types from how expressions are used.", "from_note_ids": []}
 {"id": "static_vs_dynamic_analysis", "graph": "cs", "summary": "Compare static analysis without execution with dynamic analysis of runs, and describe soundness and completeness as analysis guarantees.", "from_note_ids": []}
 {"id": "statistical_outliers", "graph": "cs", "summary": "Find observations that differ markedly from the rest of a dataset using statistical outlier detection methods.", "from_note_ids": []}
+{"id": "statistical_theory", "graph": "cs", "summary": "Covers statistical decision theory, estimator selection, likelihood methods, Bayesian and non-Bayesian approaches, and parametric versus non-parametric methods.", "from_note_ids": []}
+{"id": "statistics", "graph": "common", "summary": "Covers statistical inference through estimation, confidence intervals, hypothesis tests, sampling distributions, goodness of fit, and tests of independence.", "from_note_ids": []}
 {"id": "step_counting", "graph": "common", "summary": "Count how often loop bodies execute, including nested loops, to describe an algorithm's growth with input size.", "from_note_ids": []}
 {"id": "stochastic_block_model", "graph": "cs", "summary": "Represent a network as groups of nodes with different connection probabilities to model community structure.", "from_note_ids": []}
 {"id": "stochastic_gradient_descent", "graph": "cs", "summary": "Update model parameters from individual or small batches of examples to reduce an objective without using the full dataset each time.", "from_note_ids": []}
@@ -923,6 +1053,7 @@
 {"id": "summarisation_precis", "graph": "common", "summary": "Condense a passage to its main ideas and write a precis that preserves the meaning in fewer words.", "from_note_ids": []}
 {"id": "superpipelining", "graph": "cs", "summary": "Increase instruction throughput by dividing pipeline stages into smaller stages, while considering timing and dependency limits.", "from_note_ids": []}
 {"id": "superscalar", "graph": "cs", "summary": "Explain how a processor can issue multiple independent instructions in one clock cycle using multiple execution units.", "from_note_ids": []}
+{"id": "swarm_hybrid", "graph": "cs", "summary": "Covers swarm intelligence, particle-based optimisation, hybrid methods, and memetic search that combines global and local approaches.", "from_note_ids": []}
 {"id": "symbol_tables", "graph": "cs", "summary": "Use symbol tables to record identifiers and scope information during semantic analysis and code translation.", "from_note_ids": []}
 {"id": "symmetric_crypto_basics", "graph": "cs", "summary": "Symmetric encryption uses a shared secret key to protect data, with block ciphers such as AES as a common example.", "from_note_ids": []}
 {"id": "system_calls_dual_mode", "graph": "cs", "summary": "Explain how system calls request operating-system services and how user mode differs from kernel mode.", "from_note_ids": []}
@@ -951,12 +1082,19 @@
 {"id": "travelling_salesman", "graph": "cs", "summary": "Find a low-cost tour that visits every city once and returns to the start, and compare exact and heuristic approaches.", "from_note_ids": []}
 {"id": "tree_from_traversals", "graph": "common", "summary": "Reconstruct a tree from traversal sequences by using their order to locate roots and divide subtrees.", "from_note_ids": []}
 {"id": "tree_terminology", "graph": "common", "summary": "Use root, leaf, height, depth, and degree to describe the structure and relationships in a tree.", "from_note_ids": []}
+{"id": "trees", "graph": "common", "summary": "Covers tree and binary tree concepts, traversals, representations, heap operations, priority queues, and core tree terminology.", "from_note_ids": []}
 {"id": "trees_properties", "graph": "cs", "summary": "Apply basic tree properties to reason about vertices, edges, paths, and the structure of a graph tree.", "from_note_ids": []}
+{"id": "ts_advanced_models", "graph": "cs", "summary": "Covers advanced time-series models for multivariate data, outliers, anomalies, state-space filtering, and transfer-function modelling.", "from_note_ids": []}
+{"id": "ts_forecasting", "graph": "cs", "summary": "Covers time-series forecasting, evaluating and backtesting forecasts, handling missing values, point predictions, and prediction intervals.", "from_note_ids": []}
 {"id": "ts_imputation", "graph": "cs", "summary": "Fill missing observations in a time series while accounting for the order and dependence of measurements over time.", "from_note_ids": []}
+{"id": "ts_ml", "graph": "cs", "summary": "Covers machine learning for time series using lag features, sliding windows, neural and probabilistic forecasts, and simulated method-of-moments estimation.", "from_note_ids": []}
+{"id": "ts_models", "graph": "cs", "summary": "Covers time-series models from autoregressive and moving-average forms to seasonal variants, smoothing, stationarity, trends, and model diagnostics.", "from_note_ids": []}
 {"id": "ts_neural_models", "graph": "cs", "summary": "Forecast time series with neural models that learn patterns from sequences and represent predictive uncertainty probabilistically.", "from_note_ids": []}
 {"id": "ts_outliers_anomalies", "graph": "cs", "summary": "Detect unusual observations or patterns in time series and distinguish them from ordinary variation over time.", "from_note_ids": []}
+{"id": "ts_statistics_review", "graph": "cs", "summary": "Covers descriptive and inferential statistics through data summaries, population and sample distinctions, ANOVA, chi-square tests, and hypothesis testing.", "from_note_ids": []}
 {"id": "tsp_as_lp", "graph": "cs", "summary": "Formulate the travelling salesman problem with binary edge variables and degree constraints, minimize tour cost, and exclude subtours to obtain an integer program.", "from_note_ids": []}
 {"id": "turing_machine_basics", "graph": "cs", "summary": "Model computation with a Turing machine by defining its tape, states, transition rules, and accepting behavior.", "from_note_ids": []}
+{"id": "two_variable_functions", "graph": "common", "summary": "Covers functions of two variables, including limits, continuity, partial derivatives, critical points, tangent planes, Taylor approximations, and constrained extrema.", "from_note_ids": []}
 {"id": "type_checking", "graph": "cs", "summary": "Check whether expressions and assignments obey type rules, applying conversions when different types interact.", "from_note_ids": []}
 {"id": "udp", "graph": "cs", "summary": "Describe UDP as a connectionless transport protocol and explain how it sends datagrams without guaranteed delivery.", "from_note_ids": []}
 {"id": "unification", "graph": "cs", "summary": "Find substitutions that make two logical expressions identical, supporting matching and inference in logic-based systems.", "from_note_ids": []}
@@ -966,10 +1104,12 @@
 {"id": "unix_filesystem_basics", "graph": "cs", "summary": "Navigate Linux filesystems, interpret paths and permissions, and change access rights for files and directories.", "from_note_ids": []}
 {"id": "unrestricted_grammars", "graph": "cs", "summary": "Relate unrestricted grammars to Turing machines by explaining how each formalism describes recursively enumerable languages.", "from_note_ids": []}
 {"id": "vae_variants", "graph": "cs", "summary": "Compare beta-VAE, conditional VAE, and vector-quantized VAE designs and how they shape latent representations or generation.", "from_note_ids": []}
+{"id": "vaes", "graph": "cs", "summary": "Covers variational autoencoders, their evidence lower bound, latent sampling, divergence-based training, common variants, and generated image or data examples.", "from_note_ids": []}
 {"id": "values_types", "graph": "cs", "summary": "Explain how programming languages represent values, classify data with types, and use type rules to check operations.", "from_note_ids": []}
 {"id": "vanishing_exploding_gradients", "graph": "cs", "summary": "Recognize vanishing or exploding gradients and understand how weight initialization can help neural networks train reliably.", "from_note_ids": []}
 {"id": "var_models", "graph": "cs", "summary": "Model several time series together by relating each variable to past values of all variables in the system.", "from_note_ids": []}
 {"id": "vector_space_axioms", "graph": "common", "summary": "Check whether a set with addition and scalar multiplication satisfies the axioms of a vector space or subspace.", "from_note_ids": []}
+{"id": "vector_spaces", "graph": "common", "summary": "Covers real vector spaces and subspaces, spanning and independence, basis and dimension, linear transformations, matrices, range, null spaces, and rank-nullity.", "from_note_ids": []}
 {"id": "vertex_colouring", "graph": "cs", "summary": "Color graph vertices so adjacent vertices differ and use degree or structure to bound the required colors.", "from_note_ids": []}
 {"id": "vertex_cover", "graph": "cs", "summary": "Choose a set of vertices that touches every edge, and reason about exact solutions and approximation methods.", "from_note_ids": []}
 {"id": "vertex_cover_2_approx", "graph": "cs", "summary": "A vertex cover selects vertices touching every edge; a two-approximation finds a cover at most twice the minimum size.", "from_note_ids": []}
@@ -1219,6 +1359,99 @@
 {"id": "x_l1_responsible_ai", "graph": "cs", "summary": "Covers responsible AI themes of explainability, fairness and bias, and privacy and safety.", "from_note_ids": []}
 {"id": "x_l1_security", "graph": "cs", "summary": "Covers authentication security, cryptography, and web security as three key areas within a broader security curriculum.", "from_note_ids": []}
 {"id": "x_l1_specialized_ml", "graph": "cs", "summary": "Covers specialized machine learning topics in recommender systems, reinforcement learning, and time series.", "from_note_ids": []}
+{"id": "x_l2_advanced", "graph": "cs", "summary": "Covers advanced data structures and operations, including bitwise shifts, Fenwick and segment trees, and tries.", "from_note_ids": []}
+{"id": "x_l2_apis", "graph": "cs", "summary": "Covers API design and use through versioning, pagination, REST, GraphQL, and remote procedure calls.", "from_note_ids": []}
+{"id": "x_l2_arrays_and_strings", "graph": "cs", "summary": "Covers array and string techniques using prefix sums, sliding windows, two-pointer scans, and efficient pattern matching.", "from_note_ids": []}
+{"id": "x_l2_auth", "graph": "cs", "summary": "Covers backend authentication with token mechanisms, OAuth, sessions, cookies, and single sign-on protocols.", "from_note_ids": []}
+{"id": "x_l2_auth_security", "graph": "cs", "summary": "Covers authentication security through password hashing, role-based access control, and protection of authentication tokens.", "from_note_ids": []}
+{"id": "x_l2_behavioural", "graph": "cs", "summary": "Covers behavioural interview preparation using leadership principles, project discussions, and a structured response method.", "from_note_ids": []}
+{"id": "x_l2_behavioural_ai", "graph": "cs", "summary": "Covers interview behaviours around collaboration and handling ambiguity, supported by a structured response method.", "from_note_ids": []}
+{"id": "x_l2_caching", "graph": "cs", "summary": "Covers backend caching strategies, including cache-aside and write-through patterns, time-to-live settings, and eviction policies.", "from_note_ids": []}
+{"id": "x_l2_caching_and_cdn", "graph": "cs", "summary": "Covers caching and content delivery networks through invalidation, edge caching, and in-memory caching systems.", "from_note_ids": []}
+{"id": "x_l2_calculus", "graph": "cs", "summary": "Covers calculus foundations through derivatives, partial derivatives, gradients, Jacobians, Hessians, and the chain rule.", "from_note_ids": []}
+{"id": "x_l2_ci_cd", "graph": "cs", "summary": "Covers continuous integration and deployment with automated workflows and blue-green release strategies.", "from_note_ids": []}
+{"id": "x_l2_class_uml_design", "graph": "cs", "summary": "Covers UML design through class diagrams, relationships between classes, and sequence diagrams.", "from_note_ids": []}
+{"id": "x_l2_cloud", "graph": "cs", "summary": "Covers cloud services for compute, identity and access, serverless functions, relational databases, and object storage.", "from_note_ids": []}
+{"id": "x_l2_coding_round", "graph": "cs", "summary": "Covers coding-round preparation through data-structure and algorithm practice under time limits and recognition of recurring problem patterns.", "from_note_ids": []}
+{"id": "x_l2_coding_round_ai", "graph": "cs", "summary": "Covers coding interviews involving data structures and algorithms plus implementing core machine learning methods from scratch.", "from_note_ids": []}
+{"id": "x_l2_complexity", "graph": "cs", "summary": "Covers algorithm complexity using Big-O notation, amortised analysis, and trade-offs between memory use and execution time.", "from_note_ids": []}
+{"id": "x_l2_computer_architecture", "graph": "cs", "summary": "Covers computer architecture through memory hierarchy, cache mapping and performance, multilevel caches, and instruction pipelining.", "from_note_ids": []}
+{"id": "x_l2_computer_networks", "graph": "cs", "summary": "Covers computer networking foundations, including DNS, web protocols, the OSI model, and TCP/IP.", "from_note_ids": []}
+{"id": "x_l2_concurrency", "graph": "cs", "summary": "Covers concurrency through multithreading, locks and mutexes, semaphores, and race-condition handling methods.", "from_note_ids": []}
+{"id": "x_l2_containers", "graph": "cs", "summary": "Covers container workflows using Docker, Dockerfiles, and Compose for defining multi-container applications.", "from_note_ids": []}
+{"id": "x_l2_containers_and_orchestration", "graph": "cs", "summary": "Covers containers and orchestration for machine learning deployment, including Docker, Kubernetes, and model workflow tooling.", "from_note_ids": []}
+{"id": "x_l2_cpp", "graph": "cs", "summary": "Covers C++ programming through pointers and memory management, resource lifetime practices, the standard library, and templates.", "from_note_ids": []}
+{"id": "x_l2_cross_platform", "graph": "cs", "summary": "Covers cross-platform mobile app development approaches using Flutter and React Native frameworks.", "from_note_ids": []}
+{"id": "x_l2_cryptography", "graph": "cs", "summary": "Covers cryptography foundations through hashing, symmetric and asymmetric encryption, and TLS security.", "from_note_ids": []}
+{"id": "x_l2_data_distribution", "graph": "cs", "summary": "Covers data distribution strategies for scalable systems, including partitioning, replication, and sharding.", "from_note_ids": []}
+{"id": "x_l2_debugging", "graph": "cs", "summary": "Covers software debugging through debugger use, log analysis, and performance profiling tools.", "from_note_ids": []}
+{"id": "x_l2_design_patterns", "graph": "cs", "summary": "Covers common software design patterns, including adapter, builder, decorator, factory, observer, singleton, and strategy.", "from_note_ids": []}
+{"id": "x_l2_design_problems", "graph": "cs", "summary": "Covers high-level system design through case problems involving chat, news feeds, ride services, URL shortening, and video platforms.", "from_note_ids": []}
+{"id": "x_l2_distributed_theory", "graph": "cs", "summary": "Covers distributed systems theory through CAP trade-offs, consensus protocols, and consistency models.", "from_note_ids": []}
+{"id": "x_l2_dynamic_programming", "graph": "cs", "summary": "Covers dynamic programming across one- and two-dimensional problems, knapsack, bitmask, grids and trees, subsequences, and implementation strategies.", "from_note_ids": []}
+{"id": "x_l2_ensemble_methods", "graph": "cs", "summary": "Covers ensemble learning through bagging, boosting, random forests, and stacking methods for combining models.", "from_note_ids": []}
+{"id": "x_l2_estimation", "graph": "cs", "summary": "Covers quantitative estimation using rough magnitude checks and structured estimates for uncertain values.", "from_note_ids": []}
+{"id": "x_l2_frameworks", "graph": "cs", "summary": "Covers backend frameworks across Python, JavaScript, and Java application stacks and ecosystems.", "from_note_ids": []}
+{"id": "x_l2_go", "graph": "cs", "summary": "Covers core Go programming through concurrency with goroutines and channels, plus interface-based abstractions.", "from_note_ids": []}
+{"id": "x_l2_graphs", "graph": "cs", "summary": "Covers graph algorithms for traversal, shortest paths, disjoint-set operations, spanning trees, and topological ordering.", "from_note_ids": []}
+{"id": "x_l2_greedy", "graph": "cs", "summary": "Covers greedy algorithm design through activity selection, exchange arguments, fractional knapsack, prefix coding, and jump-game choices.", "from_note_ids": []}
+{"id": "x_l2_hashing", "graph": "cs", "summary": "Covers hashing for frequency counting and map or set lookups, along with rolling hashes for sequence matching.", "from_note_ids": []}
+{"id": "x_l2_heaps", "graph": "cs", "summary": "Covers heap-based techniques for tracking a stream median, merging sorted sequences, and retrieving top-ranked items.", "from_note_ids": []}
+{"id": "x_l2_hld_round", "graph": "cs", "summary": "Covers high-level system design interviews through requirements gathering, capacity estimation, and explicit trade-off evaluation.", "from_note_ids": []}
+{"id": "x_l2_iac", "graph": "cs", "summary": "Covers infrastructure as code for cloud environments using declarative provisioning and repeatable configuration workflows.", "from_note_ids": []}
+{"id": "x_l2_indexing_and_transactions", "graph": "cs", "summary": "Covers database indexing and transactions through B-tree indexes, ACID properties, locking, and isolation levels.", "from_note_ids": []}
+{"id": "x_l2_java", "graph": "cs", "summary": "Covers Java language foundations through collections, generics, streams, and virtual machine memory management.", "from_note_ids": []}
+{"id": "x_l2_javascript_and_dom", "graph": "cs", "summary": "Covers JavaScript interaction with the document object model, browser rendering, and event handling.", "from_note_ids": []}
+{"id": "x_l2_javascript_typescript", "graph": "cs", "summary": "Covers JavaScript and TypeScript concepts including closures, the event loop, asynchronous promises, and static type systems.", "from_note_ids": []}
+{"id": "x_l2_linear_algebra", "graph": "cs", "summary": "Covers linear algebra through vectors and matrices, matrix multiplication, eigenvalues, principal components, and singular-value decomposition.", "from_note_ids": []}
+{"id": "x_l2_linked_lists", "graph": "cs", "summary": "Covers linked-list operations and techniques, including reversal, merging, cycle detection, and fast-and-slow pointer traversal.", "from_note_ids": []}
+{"id": "x_l2_linux_and_shell", "graph": "cs", "summary": "Covers Linux and shell basics through file systems, paths, permissions, processes, and Bash scripting.", "from_note_ids": []}
+{"id": "x_l2_lld_problems", "graph": "cs", "summary": "Covers low-level design exercises involving ticket booking, elevator control, parking, rate limiting, and expense sharing.", "from_note_ids": []}
+{"id": "x_l2_lld_round", "graph": "cs", "summary": "Covers low-level design interview rounds through class design and timed implementation exercises.", "from_note_ids": []}
+{"id": "x_l2_load_balancing", "graph": "cs", "summary": "Covers load balancing through consistent hashing, round-robin distribution, and transport- versus application-layer strategies.", "from_note_ids": []}
+{"id": "x_l2_market_making", "graph": "cs", "summary": "Covers market-making mechanics, including two-sided quotes, inventory management, and quote adjustments in response to order flow.", "from_note_ids": []}
+{"id": "x_l2_mental_arithmetic", "graph": "cs", "summary": "Covers mental arithmetic with fractions, percentages, number-sequence patterns, and fast calculation techniques.", "from_note_ids": []}
+{"id": "x_l2_message_queues", "graph": "cs", "summary": "Covers message queue and streaming patterns, including event-driven design, publish-subscribe, and distributed log systems.", "from_note_ids": []}
+{"id": "x_l2_microservices", "graph": "cs", "summary": "Covers microservice architecture through API gateways, service discovery, circuit breakers, and workflow coordination.", "from_note_ids": []}
+{"id": "x_l2_ml_system_design_round", "graph": "cs", "summary": "Covers machine learning system design interviews through end-to-end design, metric selection, and trade-off analysis.", "from_note_ids": []}
+{"id": "x_l2_ml_theory_round", "graph": "cs", "summary": "Covers machine learning theory interview topics spanning model concepts, core machine learning foundations, and statistical questions.", "from_note_ids": []}
+{"id": "x_l2_model_evaluation", "graph": "cs", "summary": "Covers machine learning model evaluation using data splits, cross-validation, and analysis of overfitting and the bias-variance trade-off.", "from_note_ids": []}
+{"id": "x_l2_native", "graph": "cs", "summary": "Covers native mobile app development for Android and iOS using their respective platform languages and tools.", "from_note_ids": []}
+{"id": "x_l2_nosql", "graph": "cs", "summary": "Covers NoSQL database systems and data stores, including document, key-value, and distributed database examples.", "from_note_ids": []}
+{"id": "x_l2_observability", "graph": "cs", "summary": "Covers application observability through logging, metrics monitoring, dashboards, and distributed tracing across services.", "from_note_ids": []}
+{"id": "x_l2_oop_principles", "graph": "cs", "summary": "Covers foundational object-oriented programming principles of abstraction, encapsulation, inheritance, and polymorphism in software design.", "from_note_ids": []}
+{"id": "x_l2_operating_systems", "graph": "cs", "summary": "Covers operating system concepts including processes and threads, memory management, scheduling, and deadlock handling.", "from_note_ids": []}
+{"id": "x_l2_optimization", "graph": "cs", "summary": "Covers optimisation methods for convex and constrained problems, including gradient descent, momentum, adaptive updates, and mini-batch learning.", "from_note_ids": []}
+{"id": "x_l2_options_and_betting", "graph": "cs", "summary": "Covers options and betting concepts through payoffs, profit calculations, put-call relationships, and position sizing under uncertainty.", "from_note_ids": []}
+{"id": "x_l2_orchestration", "graph": "cs", "summary": "Covers cloud and DevOps orchestration through application deployments, Helm, Kubernetes, and pod management.", "from_note_ids": []}
+{"id": "x_l2_performance_and_a11y", "graph": "cs", "summary": "Covers frontend performance and accessibility through code splitting, lazy loading, Core Web Vitals, and ARIA support.", "from_note_ids": []}
+{"id": "x_l2_privacy_and_safety", "graph": "cs", "summary": "Covers responsible AI privacy and safety through data and differential privacy, model security, and prompt injection risks.", "from_note_ids": []}
+{"id": "x_l2_probability", "graph": "cs", "summary": "Introduces probability foundations with random variables, common distributions, expectation and variance, and prior, likelihood, and posterior concepts.", "from_note_ids": []}
+{"id": "x_l2_process", "graph": "cs", "summary": "Covers engineering practice through Agile and Scrum, coding standards, code reviews, and technical documentation.", "from_note_ids": []}
+{"id": "x_l2_python", "graph": "cs", "summary": "Introduces Python language concepts through data structures, decorators, generators, and the global interpreter lock.", "from_note_ids": []}
+{"id": "x_l2_quantitative_aptitude", "graph": "cs", "summary": "Covers quantitative aptitude through numerical reasoning, interpreting data, working with fractions and percentages, and recognizing number sequences.", "from_note_ids": []}
+{"id": "x_l2_react_next_js", "graph": "cs", "summary": "Covers frontend development with React and Next.js through component lifecycles, hooks, routing, server-side rendering, and static generation.", "from_note_ids": []}
+{"id": "x_l2_recursion_and_backtracking", "graph": "cs", "summary": "Explores recursive and backtracking problem solving through permutations, subsets, N-Queens, and Sudoku puzzles.", "from_note_ids": []}
+{"id": "x_l2_regularization", "graph": "cs", "summary": "Covers machine learning regularization with early stopping, elastic net, L1 and L2 penalties, and hyperparameter search strategies.", "from_note_ids": []}
+{"id": "x_l2_reinforcement_learning", "graph": "cs", "summary": "Introduces reinforcement learning through Markov decision processes, bandits, policy gradients, proximal policy optimization, and value-based learning.", "from_note_ids": []}
+{"id": "x_l2_relational_dbs", "graph": "cs", "summary": "Covers relational databases through MySQL and PostgreSQL, with attention to query optimization.", "from_note_ids": []}
+{"id": "x_l2_rnns_and_sequence_models", "graph": "cs", "summary": "Covers recurrent neural networks and sequence models through gated units, long short-term memory, backpropagation, language applications, and vanishing gradients.", "from_note_ids": []}
+{"id": "x_l2_scalability", "graph": "cs", "summary": "Covers system design scalability through horizontal and vertical scaling approaches and stateless services.", "from_note_ids": []}
+{"id": "x_l2_scaling", "graph": "cs", "summary": "Studies machine learning system scaling through prediction caching, cost optimization, GPU utilization, and latency versus accuracy trade-offs.", "from_note_ids": []}
+{"id": "x_l2_schema_design", "graph": "cs", "summary": "Covers database schema design through entity-relationship modeling, normalization forms, and denormalization choices.", "from_note_ids": []}
+{"id": "x_l2_searching_and_sorting", "graph": "cs", "summary": "Covers DSA searching and sorting with binary search, answer-space search, counting sort, merge sort, and quicksort.", "from_note_ids": []}
+{"id": "x_l2_solid", "graph": "cs", "summary": "Covers object-oriented design through the SOLID principles, including single responsibility, open-closed design, substitution, interface segregation, and dependency inversion.", "from_note_ids": []}
+{"id": "x_l2_sql", "graph": "cs", "summary": "Covers relational SQL querying through aggregations, joins, subqueries, and window functions for data retrieval.", "from_note_ids": []}
+{"id": "x_l2_stacks_and_queues", "graph": "cs", "summary": "Covers stack and queue techniques through monotonic stacks, double-ended queues, next greater elements, and sliding-window maximums.", "from_note_ids": []}
+{"id": "x_l2_state_management", "graph": "cs", "summary": "Covers frontend state management through Context API, React Query, Redux, and Zustand.", "from_note_ids": []}
+{"id": "x_l2_statistics", "graph": "cs", "summary": "Covers statistical analysis through hypothesis tests, confidence intervals, p-values, parameter estimation, and A/B testing.", "from_note_ids": []}
+{"id": "x_l2_supervised_learning", "graph": "cs", "summary": "Covers supervised machine learning through Bayesian classifiers, decision trees, nearest neighbors, logistic and linear regression, and support vector machines.", "from_note_ids": []}
+{"id": "x_l2_testing", "graph": "cs", "summary": "Covers engineering testing through unit, integration, and end-to-end checks, test-driven development, and mocking.", "from_note_ids": []}
+{"id": "x_l2_trees_and_bst", "graph": "cs", "summary": "Covers trees and binary search trees through insertions, deletions, traversals, diameter calculations, lowest common ancestors, and serialization.", "from_note_ids": []}
+{"id": "x_l2_unsupervised_learning", "graph": "cs", "summary": "Covers unsupervised machine learning through k-means, density-based and hierarchical clustering, Gaussian mixture models, and expectation-maximization.", "from_note_ids": []}
+{"id": "x_l2_version_control", "graph": "cs", "summary": "Covers software version control through Git branching, pull request workflows, and choosing between rebasing and merging.", "from_note_ids": []}
+{"id": "x_l2_web_fundamentals", "graph": "cs", "summary": "Covers frontend web foundations through semantic HTML, responsive layouts, and CSS Flexbox and Grid.", "from_note_ids": []}
+{"id": "x_l2_web_security", "graph": "cs", "summary": "Covers web security through CSRF, SQL injection, cross-site scripting, and the OWASP Top 10 vulnerability categories.", "from_note_ids": []}
 {"id": "x_l4_vs_l7", "graph": "cs", "summary": "Layer 4 load balancing routes traffic using transport details, while layer 7 balancing can use application request content.", "from_note_ids": []}
 {"id": "x_latency_vs_accuracy", "graph": "cs", "summary": "Compare response time with prediction quality when choosing a model or system design for a particular workload.", "from_note_ids": []}
 {"id": "x_layer_norm", "graph": "cs", "summary": "Layer normalization scales activations within each example across features, helping stabilize the training of deep neural networks.", "from_note_ids": []}
