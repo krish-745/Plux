@@ -78,6 +78,13 @@ def test_goal_skills_for_a_cs_goal():
     assert retrieve.goal_skills("cs", "goal_ai_engineer")
 
 
+def test_shared_quick_checks_are_visible_in_all_common_graph_scopes():
+    expected = {f"g_quick_noncs_c01_normal_shear_stress_{variant:02d}" for variant in range(1, 7)}
+    for graph in ("me", "econ", "cs"):
+        rows = retrieve.questions_for(graph, "normal_shear_stress", limit=100, with_sources=False)
+        assert {row["id"]: row["graph"] for row in rows if row["id"] in expected} == dict.fromkeys(expected, "common")
+
+
 def test_graph_has_no_default():
     with pytest.raises(TypeError):
         retrieve.questions_for(skill="dfs")  # type: ignore[call-arg]
