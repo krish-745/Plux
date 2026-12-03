@@ -943,6 +943,7 @@ def apply_t123_pyq_repairs(conn, path=SEED):
     repairs = _json(HERE / "gates" / "pyq_repairs_t123.json")
     if not repairs:
         return
+    quarantined = release.serving_quarantine()
     rows = conn.execute(
         """SELECT q.id, n.graph, q.format, q.question_text, s.question_text,
                   q.needs_figure, a.answer, a.options
@@ -952,7 +953,7 @@ def apply_t123_pyq_repairs(conn, path=SEED):
            WHERE q.id = ANY(%s) AND q.bank_version <= 41 AND q.source = 'pyq'
              AND q.kind = 'question'
            ORDER BY q.id FOR UPDATE OF q, a""",
-        (sorted(repairs.keys() - release.serving_quarantine()),),
+        (sorted(repairs),),
     ).fetchall()
     if not rows or not path.is_dir():
         return
@@ -965,6 +966,12 @@ def apply_t123_pyq_repairs(conn, path=SEED):
                for row in release.read(graph, "kg_answer_grading", path)}
     for item, graph, fmt, question_text, stem_text, needs_figure, answer, options in rows:
         evidence = repairs[item]
+        if item in quarantined:
+            # A historical key normalization can update a held row in place.
+            # Require the serving guard and leave its format and hold intact.
+            if (not needs_figure or evidence["kind"] != "key_normalization"
+                    or evidence["before"]["format"] != evidence["after"]["format"]):
+                continue
         if graph != evidence["graph"] or not conn.execute(
             """SELECT 1 FROM kg_question_sources s JOIN documents d ON d.id = s.document_id
                WHERE s.question_id = %s AND d.sha256 = %s AND s.number = %s""",
