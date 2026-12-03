@@ -3,10 +3,10 @@
 Rules (docs/prd_v2/04e-engine-and-learning-math.md section 5, with ops/insights/I-507's proposal):
 
 * Beginner: 2 different questions passed at easy band or above (so any band), hints allowed, answer weight above 0.
-* Intermediate: the proof rule in force (D019). It is passed in as `proven`; this file never re-derives it, so
-  Intermediate equals Proven by construction and readiness keeps its meaning.
+* Checked Intermediate: the proof rule in force, passed in as `proven`. A viva can raise the displayed level
+  by one step up to Intermediate. Checked levels, practice offers, and readiness still use in-app evidence.
 * Advanced: Intermediate, plus 2 different hard-band passes, at least one timed or mock or in a mixed set.
-* A level the bank cannot back (fewer than 2 questions in its band) says "not checkable yet", never the level (MOD-06).
+* A checked level the bank cannot back (fewer than 2 questions in its band) says "not checkable yet" (MOD-06).
 * Bands 4-7 / 8-11 / 12-16 and the Advanced rule are marked untested (I-507: the bands come from a proxy and too few
   Advanced crossings happened to read a rate).
 
@@ -87,7 +87,9 @@ def _counted(passes: list[Pass]) -> dict[str, Pass]:
     return out
 
 
-def compute(passes: list[Pass], proven: bool, bank: Bank, goal_weight: float | None = None) -> dict:
+def compute(
+    passes: list[Pass], proven: bool, bank: Bank, goal_weight: float | None = None, *, outside_confirmed: bool = False,
+) -> dict:
     counted = _counted(passes)
     hard = [p for p in counted.values() if p.band == "hard"]
     beginner = len(counted) >= NEEDS
@@ -107,7 +109,7 @@ def compute(passes: list[Pass], proven: bool, bank: Bank, goal_weight: float | N
     levels["advanced"]["timed_or_mixed"] = any(p.modality in TIMED for p in hard)
     asks = goal_asks(goal_weight)
     want = ORDER.get(asks["level"], 0)
-    return {
+    result = {
         "level": level,
         "label": LABEL.get(level, "Not started"),
         "levels": levels,
@@ -116,6 +118,10 @@ def compute(passes: list[Pass], proven: bool, bank: Bank, goal_weight: float | N
         "offer": _offer(level, levels, want),
         "untested": list(UNTESTED),
     }
+    if outside_confirmed and ORDER[level] < ORDER["intermediate"]:
+        credited = "beginner" if level == "none" else "intermediate"
+        result.update(level=credited, label=LABEL[credited], checked_level=level)
+    return result
 
 
 def _offer(level: str, levels: dict, want: int) -> dict | None:

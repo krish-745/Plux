@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException
 
-from prototype.api import db, explain, views
+from prototype.api import db, explain, outside_work, views
 from prototype.api.engine import world
 from prototype.api.engine2 import events_v2, levels
 
@@ -48,12 +48,14 @@ def student_levels(sid: str) -> dict:
         raise HTTPException(404, f"unknown student {sid}")
     goal = w.kg.goals[w.profile(sid).goal_id]
     passes = _passes(events_v2.rows(sid))
-    topics = sorted(set(goal.targets) | set(passes))
+    confirmed = outside_work.confirmed_skills(sid) if outside_work.enabled() else set()
+    topics = sorted(set(goal.targets) | set(passes) | confirmed)
     bank = _bank_counts(topics)
     proven = views.proven_set(w, sid)
     units = []
     for t in topics:
-        r = levels.compute(passes.get(t, []), t in proven, bank[t], goal.weights.get(t))
+        r = levels.compute(passes.get(t, []), t in proven, bank[t], goal.weights.get(t),
+                           outside_confirmed=t in confirmed)
         units.append({"topic": t, "name": explain.topic_name(t), **r})
     return {"student": sid, "goal": goal.name, "units": units, "untested": list(levels.UNTESTED)}
 
@@ -62,4 +64,7 @@ def student_levels(sid: str) -> dict:
 def student_evidence(sid: str) -> dict:
     if sid not in world().student_ids:
         raise HTTPException(404, f"unknown student {sid}")
-    return {"student": sid, "rows": events_v2.evidence_rows(sid)}
+    result = {"student": sid, "rows": events_v2.evidence_rows(sid)}
+    if outside_work.enabled():
+        result["outside_work"] = outside_work.evidence(sid)
+    return result
