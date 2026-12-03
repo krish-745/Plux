@@ -17,6 +17,7 @@ from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
@@ -145,6 +146,16 @@ MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a fe
 
 
 UNTRACED = {"/api/health"}  # the Docker healthcheck hits it every 10 s
+
+
+@app.middleware("http")
+async def sync_viewer_edits(request: Request, call_next):
+    """T186: an edit made in the database viewer (Adminer) reaches the next request. One indexed query on the edit
+    queue; the full reprocessing only when something is waiting. Off the event loop: it may wait on the world's lock."""
+    path = request.url.path
+    if path.startswith("/api/") and path not in UNTRACED:
+        await run_in_threadpool(admin_edit.sync_pending)
+    return await call_next(request)
 
 
 @app.middleware("http")
