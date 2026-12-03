@@ -658,7 +658,7 @@ def jwt_items():
         hmac.new(secret, t.rsplit(".", 1)[0].encode(), hashlib.sha256).digest(), unb64(t.rsplit(".", 1)[1])))
     chk = sum(1 for t in toks if hmac_manual(secret, t.rsplit(".", 1)[0].encode()) == unb64(t.rsplit(".", 1)[1]))
     out.append(item("x_auth_jwt", 3,
-        f"The shared HS256 secret is the ASCII string funda-test-secret. A token is valid if its signature segment equals the base64url (no padding) of HMAC-SHA256 over the text 'header.payload' with that secret. Tokens: {toks}. How many are valid?",
+        f"The shared HMAC secret is the ASCII string funda-test-secret. A token is valid if its signature segment equals the base64url (no padding) of HMAC-SHA256 over the text 'header.payload' with that secret. Tokens: {toks}. How many are valid?",
         key, chk, "standard library HMAC versus RFC 2104 construction by hand",
         "Recompute HMAC-SHA256 over the first two segments and compare with the third segment.",
         "A tampered payload changes the MAC, so its stored signature no longer matches.",

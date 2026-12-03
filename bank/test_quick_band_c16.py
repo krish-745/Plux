@@ -8,7 +8,7 @@ from bank.families.quick_band_c16.gen import FAMILY, generate
 
 EXPECTED = {
     "modelling_with_recurrences": [34, 19, 64],
-    "multi_cycle_datapath": [108, 504, 118.5],
+    "multi_cycle_datapath": [108, 504, 158],
     "moore_mealy": [3, 3, 6],
 }
 

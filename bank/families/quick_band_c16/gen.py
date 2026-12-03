@@ -90,7 +90,7 @@ def generate(seed=0):
     timing = [
         ("A multi-cycle CPU uses 4 cycles for load, 3 for store, and 4 for each ALU instruction. A program has 5 loads, 2 stores, and 7 ALU instructions at 2 ns per cycle. Find execution time in ns.", [5, 2, 7], [4, 3, 4], 2),
         ("A multi-cycle processor uses 5 cycles per branch and 4 per other instruction. Of 30 instructions, 6 are branches; clock rate is 250 MHz. Find execution time in ns.", [6, 24], [5, 4], 4),
-        ("A processor's load, store, and ALU instructions take 5, 4, and 3 cycles. A workload has 8 loads, 3 stores, and 9 ALU operations at 1.5 ns per cycle. Find execution time in ns.", [8, 3, 9], [5, 4, 3], 1.5),
+        ("A processor's load, store, and ALU instructions take 5, 4, and 3 cycles. A workload has 8 loads, 3 stores, and 9 ALU operations at 2 ns per cycle. Find execution time in ns.", [8, 3, 9], [5, 4, 3], 2),
     ]
     items.extend(_timing_case(i, *case) for i, case in enumerate(timing, 1))
     traces = [
