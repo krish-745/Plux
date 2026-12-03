@@ -1,5 +1,5 @@
 ---
-id: T224
+id: T229
 type: task
 owner: tech-3
 status: open
@@ -9,7 +9,7 @@ links: [T145, T197, T196]
 assigned_by: tech-pm
 updated: 2026-12-03
 ---
-# T224: Answer questions the notes don't cover, and say so
+# T229: Answer questions the notes don't cover, and say so
 
 **Why:** In the T145 pilot, "What is a semaphore?" got "I have no notes on that. Ask me about a topic in your week…". The student is left stuck. `docs/product/why.md` says we never refuse help.
 
