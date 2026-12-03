@@ -13,7 +13,7 @@ updated: 2026-12-04
 
 **Why:** T033 step 3 adds five fields to every course: mode, course_type, semester_offered (odd, even or both), a masked source locator and as_of. The data is built in stream 3. The course table is yours, so this ticket asks you to load it, not us to edit `kg/`.
 
-**Data:** `seed/rules/course_columns.jsonl` on `wbs/3.6-rules-on-base` (3bc24b17). It has 782 rows, one per (course_code, programme): 487 Core, 253 DE, 48 IDE, 18 HSS, 23 SPEC (BS Economics tracks), and 1 that appears only in a minor. Codes there are real. `minor_of` lists the minors that use each course. `source` is a `sources.csv` key whose locator is already masked. Mode is `not published` everywhere because the PDFs don't state it. 10 rows have `verified_by: tech-3` and the rest are `proposed`. The format is described in `seed/rules/README.md`.
+**Data:** `seed/rules/course_columns.jsonl` on `wbs/3.6-rules-on-base` (3bc24b17). It has 782 rows, one per (course_code, programme): 463 Core, 229 DE, 48 IDE, 18 HSS, 23 SPEC (BS Economics tracks), and 1 that appears only in a minor. Codes there are real. `minor_of` lists the minors that use each course. `source` is a `sources.csv` key whose locator is already masked. Mode is `not published` everywhere because the PDFs don't state it. 10 rows have `verified_by: tech-3` and the rest are `proposed`. The format is described in `seed/rules/README.md`.
 
 **Do:**
 1. Map `course_code` to the alias with `pipeline/codes.py` `to_alias()`. List any codes with no alias; never invent one.
