@@ -2,7 +2,7 @@
 id: T203
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 1
 approver: product-lead
 links: [T136, T105, T054, O4, O8, D019]
@@ -56,6 +56,7 @@ choose? (b) which tricky turns matter most to you for the harder test?
 - **1. Advanced:** two different hard passes, one of them timed or mixed (`04e` §5).
 - **2. Figures:** the product lead wants the figures themselves shown where the source images exist, cropped locally (no exam paper goes to any outside service). DATA is checking which source files we have; the answer follows here.
   - DATA found (3 Dec): the 1,093 stay in the DB, seed and graph with their skills; only serving skips them (`kb/src/kb/retrieve.py:56`). The v34 descriptions are the OCR model's own "Figure:" blocks. The OCR page images (about 4,196, `work/<graph>/02_ocr/`) were never committed and aren't on the DATA machine; questions carry no page reference, and there is no image field yet. Showing images needs that folder from the OCR run (tech-1), a question-to-image match (an earlier attempt matched 0 of 1,088 with confidence), an image field and seeded images.
-- **3. Notes coverage:** DATA is counting notes per course for the goals; the order follows here.
+  - Later on 3 Dec: the product lead is running the figure crop on the original PDFs themselves, locally, in a separate session (DATA's kit: `/tmp/funda-orch-data/research/figure-run/`). The images and the match come from that run; nobody else starts one.
+- **3. Notes coverage:** DATA is counting notes per course for the goals; the order follows here. Still open: the product lead's call on which courses get notes first.
   - Counted on bank v53 (courses with notes of courses seeded): Mechanical about 15 of 36 (2,307 notes), Economics about 9 of 44 (480), CS about 15 of 372 (977), common about 12 of 78 (1,218), Design 0 of 41, Founder 0 of 52.
 - **4. Thinking level:** (a) students keep the low/medium/high picker in the chat dock. (b) The tricky turns are the tech lead's call, chosen from what the data, evals and course branches show.
