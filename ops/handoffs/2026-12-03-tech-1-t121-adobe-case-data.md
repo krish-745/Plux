@@ -45,9 +45,11 @@ from the branch run. Docker was not started.
 Independent review covered the integration-base diff and the pending
 changes, then verified the planner rule check and provenance wording.
 Existing code comments were retained. The repository-wide anonymity check
-still fails on existing history and tracked content. The current base check
-rejects this branch against the integration tip, which is 23 commits past
-`e1bab411`. The intervening commits leave the T121 paths untouched.
+still fails on existing history and tracked content. The current integration
+tip `9deb8a30` merged cleanly into the local T121 branch in `a6cc0dd8`.
+The base check now passes, the T121 file list is unchanged, and the offline
+regression counts in the table were reproduced after the merge. The two
+data-quality reports still match the detached baseline byte for byte.
 
 ## Stream 6 task draft for tech lead approval
 
