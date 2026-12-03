@@ -9,7 +9,8 @@ the same Postgres database as everything else, each in its own schema (`engine`,
 - `INSERT OR REPLACE INTO t` becomes an upsert on t's key (CONFLICT_KEYS);
 - `json_extract(col, '$.a')` becomes `jsonb_extract_path(col::jsonb, 'a')`, so numbers come back as numbers;
 - `sqlite_master` lookups read information_schema for the shim's schema;
-- `cursor.lastrowid` comes from `RETURNING id` on tables that have an id column.
+- `cursor.lastrowid` comes from `RETURNING id` on tables that have an id column;
+- `PRAGMA user_version` (read, or `= n`) lives in a one-row table `user_version_pragma`, 0 until set.
 
 Rows are fetched eagerly. A read that is not inside a write transaction ends its transaction at once, so an idle
 thread never holds a lock that a reset's DROP TABLE would wait on. Writes stay open until commit(), as in sqlite3.
@@ -76,6 +77,9 @@ class Cursor:
         return iter(self.fetchall())
 
 
+_PRAGMA_UV = re.compile(r"\s*PRAGMA\s+user_version\s*(?:=\s*(\d+))?\s*;?\s*$", re.I)
+
+
 def translate(sql: str, has_params: bool, schema: str) -> tuple[str, bool]:
     """sqlite SQL -> Postgres SQL; returns (sql, wants_id)."""
     if "sqlite_master" in sql:
@@ -134,7 +138,32 @@ class PgConn:
             self._local.dirty = False
         return c
 
+    def _user_version(self, set_to: int | None) -> Cursor:
+        """sqlite's `PRAGMA user_version`: the engine marks a one-off rebuild (the D019 proof states) with it."""
+        c = self._conn()
+        if set_to is None:
+            with c.cursor() as cur:
+                cur.execute("SELECT to_regclass('user_version_pragma') IS NOT NULL")
+                have = cur.fetchone()[0]
+                v = 0
+                if have:
+                    cur.execute("SELECT v FROM user_version_pragma WHERE id = 1")
+                    r = cur.fetchone()
+                    v = int(r[0]) if r else 0
+            if not self._local.dirty:
+                c.rollback()
+            return Cursor([Row((v,), ("user_version",))], 1, None)
+        with c.cursor() as cur:
+            cur.execute("CREATE TABLE IF NOT EXISTS user_version_pragma (id INTEGER PRIMARY KEY, v INTEGER NOT NULL)")
+            cur.execute("INSERT INTO user_version_pragma (id, v) VALUES (1, %s) "
+                        "ON CONFLICT (id) DO UPDATE SET v = EXCLUDED.v", (set_to,))
+        self._local.dirty = True
+        return Cursor([], 1, None)
+
     def execute(self, sql: str, params: Iterable[Any] | None = None) -> Cursor:
+        m = _PRAGMA_UV.match(sql)
+        if m:
+            return self._user_version(int(m.group(1)) if m.group(1) else None)
         c = self._conn()
         has = params is not None
         q, wants_id = translate(sql, has, self.schema)
