@@ -52,8 +52,11 @@ designer:
     units: [des_figma_frames, des_auto_layout, des_working_in_a_design_tool_styles]
     candidate: openly licensed design-tool practice guide
     practice: viva
-    prove_defer: Checking a synthetic record cannot establish how the learner built frames, responsive layouts and styles in their design file.
-    human_gate: STU-04 project viva on the learner's design file and export.
+    studio_assets: [design_ranges]
+    studio_units:
+      design_ranges: [des_components_and_variants, des_8pt_spacing_system, des_design_tokens, des_wcag_contrast_ratios, des_target_size, des_typography_readability, des_type_scale, des_layout_and_spacing_alignment, des_semantic_colours, des_layout_and_spacing_grids]
+    assessment_scope: Code checks measured Canvas exports and reusable component states. Evidence covers observable properties of the submitted artifact.
+    human_gate: STU-04 project viva for outside design work.
   case_study:
     units: [des_a_case_study_problem, des_a_case_study_process, des_a_case_study_outcome, des_a_case_study_storytelling]
     resources: [des_r_b9511bb01ea3]
@@ -70,9 +73,9 @@ designer:
   framing_a_problem:
     units: [des_problem_statements, des_assumption_mapping, des_how_might_we_questions]
     resources: [des_r_abc9c1b02c32]
-    studio_assets: [design_framing]
-    assessment_scope: Evidence-grounded problem, assumption and How Might We choices in bounded M18 cases.
-    human_gate: STU-03 human-labelled rubric for the quality of open-ended framing and justification.
+    studio_assets: [design_framing, framing_cases]
+    assessment_scope: Code checks evidence tags, segment selection and the slotted statement in bounded M18 cases.
+    human_gate: STU-03 human-labelled rubric for free-text rewording and justification, which stay in practice.
   prototyping:
     units: [des_interactive_prototypes, des_testing_with_prototypes]
     resources: [des_r_17c64e9401b9]
@@ -90,7 +93,11 @@ founder:
   framing_a_problem:
     units: [fnd_problem_statements, fnd_assumption_mapping, fnd_problem_solution_fit]
     resources: [fnd_r_6e5d7d223ae5, fnd_r_f6075f192f47]
-    studio_assets: [founder_cases]
+    studio_assets: [founder_cases, framing_cases]
+    studio_units:
+      framing_cases: [fnd_problem_solution_fit, fnd_pain_vs_nice_to_have, fnd_the_mom_test, fnd_early_adopters]
+    assessment_scope: Code checks evidence tags, segment selection and the slotted statement in bounded M18 cases.
+    human_gate: STU-03 human-labelled rubric for free-text rewording and justification, which stay in practice.
   customer_interviews:
     units: [fnd_open_ended_questions, fnd_avoiding_leading_questions, fnd_follow_ups]
     resources: [fnd_r_266881115d4f]
@@ -124,8 +131,11 @@ founder:
     units: [fnd_a_first_version_iterating, fnd_a_first_version_onboarding, fnd_scoping_an_mvp]
     resources: [fnd_r_fa2c6dca7e01]
     practice: viva
-    prove_defer: A synthetic scenario cannot establish whether the learner shipped, observed onboarding and iterated on an actual MVP.
-    human_gate: STU-04 project viva on the MVP and iteration evidence.
+    studio_assets: [first_version]
+    studio_units:
+      first_version: [fnd_a_first_version_onboarding, fnd_scoping_an_mvp]
+    assessment_scope: The offline visitor checks the first-viewport CTA, required fields, invalid and valid submission, single completion and funnel events.
+    human_gate: STU-04 project viva for outside MVP and iteration evidence.
   mock_investor_round:
     units: [fnd_pitching_to_a_panel, fnd_handling_q_and_a, fnd_common_investor_questions]
     notes: [mock_investor_round]

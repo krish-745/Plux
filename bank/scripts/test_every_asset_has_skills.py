@@ -10,6 +10,8 @@ SCRIPTS = ROOT / "bank/scripts"
 TASK_DIR = SCRIPTS / "design_ranges"
 DESIGN_GRAPH = ROOT / "kg/design"
 TASK_FILES = tuple(TASK_DIR.glob("tasks.json"))
+FRAMING_FILES = tuple(SCRIPTS.glob("framing_cases/cases_*.json"))
+FIRST_VERSION_FILES = tuple(SCRIPTS.glob("flows/first_version_briefs.json"))
 ASSET_FILES = sorted(path for path in SCRIPTS.glob("*/*.json") if path.name != "schema.json")
 
 
@@ -127,6 +129,19 @@ def test_design_range_assets_have_designer_skills():
             assert task["goal_ids"] == ["goal_designer"]
             assert task["kind"] == "design_tool" and task["modality"] == "M12"
             assert task["checks"] and set(task["checks"]) <= RULES.keys()
+
+
+def test_new_proof_assets_have_goal_links():
+    assert TASK_FILES and FRAMING_FILES and FIRST_VERSION_FILES
+    goals = {}
+    for graph in ("design", "founder"):
+        for goal in json.loads((ROOT / "kg" / graph / "goals.json").read_text()):
+            goals[goal["id"]] = {link["skill"] for link in goal["skills"]}
+    for path in (*TASK_FILES, *FRAMING_FILES, *FIRST_VERSION_FILES):
+        assert path in ASSET_FILES
+        for asset in records(json.loads(path.read_text())):
+            goal, = asset["goal_ids"]
+            assert asset["skill_ids"] and set(asset["skill_ids"]) <= goals[goal], asset["id"]
 
 
 def test_each_task_has_a_passing_reference():

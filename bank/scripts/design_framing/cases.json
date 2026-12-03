@@ -1,6 +1,7 @@
 [
   {
     "id": "framing_locker",
+    "goal_ids": ["goal_designer"],
     "skill_ids": ["des_assumption_mapping", "des_how_might_we_questions", "des_problem_statements"],
     "brief": "In eight observed visits to a community tool locker, five new borrowers arrived after the volunteer left. All five had a valid access code. Four could not tell which compartment held their reservation. The team has not tried showing compartment numbers in the reservation message.",
     "items": [
@@ -44,6 +45,7 @@
   },
   {
     "id": "framing_studio",
+    "goal_ids": ["goal_designer"],
     "skill_ids": ["des_assumption_mapping", "des_how_might_we_questions", "des_problem_statements"],
     "brief": "Apprentices in a shared print studio booked supplies correctly. During four handovers, the next shift began a second mix because the lid on the existing batch showed only its mixing time. The team proposes putting the usable-until time on that lid.",
     "items": [
@@ -87,6 +89,7 @@
   },
   {
     "id": "framing_ferry",
+    "goal_ids": ["goal_designer"],
     "skill_ids": ["des_assumption_mapping", "des_how_might_we_questions", "des_problem_statements"],
     "brief": "At a fictional ferry stop, three passengers left the boarding queue when they saw their printed ticket say Dock 1 and a board say Dock 2. Dock 2 was the correct dock after a change, and the tickets remained valid. The team proposes sending a berth update by text message.",
     "items": [
@@ -130,6 +133,7 @@
   },
   {
     "id": "framing_market",
+    "goal_ids": ["goal_designer"],
     "skill_ids": ["des_assumption_mapping", "des_how_might_we_questions", "des_problem_statements"],
     "brief": "At an indoor plant exchange, four visitors took trays labelled free to the payments desk, missing a separate pickup table. Desk staff redirected them. The team proposes a floor marker to guide visitors with free trays to the pickup table.",
     "items": [

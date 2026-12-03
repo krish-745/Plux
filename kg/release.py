@@ -27,6 +27,18 @@ OBJECTIVE = ("mcq", "msq", "numeric")
 NOT_BUILT = ["G2", "G5", "G6", "G7", "G8", "G9"]
 G3_PINS = HERE / "gates" / "g3_legacy_pins.json"
 COMPLETENESS_QUARANTINE = HERE / "gates" / "served_completeness_quarantine.json"
+STUDIO_ASSESSMENTS = (
+    "bank/mocks/blueprints/goal_designer.json",
+    "bank/mocks/build.py",
+    "bank/scripts/design_ranges/check.py",
+    "bank/scripts/design_ranges/schema.json",
+    "bank/scripts/design_ranges/tasks.json",
+    "bank/scripts/flows/first_version/harness.py",
+    "bank/scripts/flows/first_version/schema.json",
+    "bank/scripts/flows/first_version_briefs.json",
+    "bank/scripts/framing_cases/check.py",
+    "bank/scripts/framing_cases/cases_*.json",
+)
 
 sys.path.insert(0, str(HERE / "gates"))
 from g1_shape import check as g1, context_review_matches  # noqa: E402
@@ -58,6 +70,10 @@ def bank_sha(graphs, seed=SEED):
                    "gates/served_completeness_quarantine.json", "gates/g4_receipts.json", "release.py"):
         h.update(f"{policy}\n".encode())
         h.update((HERE / policy).read_bytes().replace(b"\r\n", b"\n"))
+    for pattern in STUDIO_ASSESSMENTS:
+        for path in sorted(ROOT.glob(pattern)):
+            h.update(f"{path.relative_to(ROOT)}\n".encode())
+            h.update(path.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
 

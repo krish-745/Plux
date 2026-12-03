@@ -1,6 +1,6 @@
 {
-  "bank_sha": "1a7c2c386edb1b2d7146c0ed17e6af5547a9d189495948fc686cd41b22b52f5b",
-  "bank_version": 51,
+  "bank_sha": "e3f42658086f90dcd4f800dc0f63debb6269661fcf4b075904160bacc222d936",
+  "bank_version": 54,
   "cards": {
     "u_csat": {
       "declared_proof": "code",
@@ -164,6 +164,16 @@
       "prove": {
         "assessment_scope": "Original known-answer items for polity, public finance and environment within GS prelims.",
         "evidence": "code_graded_studio_asset",
+        "skill_ids": [
+          "balanced_surplus_deficit_budget",
+          "carbon_pricing_global_warming",
+          "direct_indirect_taxes",
+          "emissions_cap_permit_price",
+          "government_unitary_federal",
+          "national_local_public_goods",
+          "social_private_costs_benefits",
+          "unconditional_conditional_grants"
+        ],
         "sources": [
           "studio:gs_prelims:gs_budget",
           "studio:gs_prelims:gs_cap",

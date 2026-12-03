@@ -1,6 +1,6 @@
 {
-  "bank_sha": "1a7c2c386edb1b2d7146c0ed17e6af5547a9d189495948fc686cd41b22b52f5b",
-  "bank_version": 51,
+  "bank_sha": "e3f42658086f90dcd4f800dc0f63debb6269661fcf4b075904160bacc222d936",
+  "bank_version": 54,
   "cards": {
     "h_gate_cs": {
       "declared_proof": "code",
@@ -1588,6 +1588,15 @@
         ],
         "church_turing_thesis": [
           {
+            "count": 6,
+            "sample_items": [
+              "g_quick_fd_c09_church_turing_thesis_hard_01",
+              "g_quick_fd_c09_church_turing_thesis_hard_02",
+              "g_quick_fd_c09_church_turing_thesis_hard_03"
+            ],
+            "source": "bank:quick_fd_c09"
+          },
+          {
             "count": 3,
             "sample_items": [
               "g_quick_rest_c01_church_turing_thesis_01",
@@ -2114,6 +2123,15 @@
           {
             "count": 3,
             "sample_items": [
+              "g_quick_fd_c09_csg_medium_01",
+              "g_quick_fd_c09_csg_medium_02",
+              "g_quick_fd_c09_csg_medium_03"
+            ],
+            "source": "bank:quick_fd_c09"
+          },
+          {
+            "count": 3,
+            "sample_items": [
               "g_quick_v42_c09_csg_01",
               "g_quick_v42_c09_csg_02",
               "g_quick_v42_c09_csg_03"
@@ -2219,6 +2237,15 @@
           {
             "count": 3,
             "sample_items": [
+              "g_quick_fd_c09_db_architecture_medium_01",
+              "g_quick_fd_c09_db_architecture_medium_02",
+              "g_quick_fd_c09_db_architecture_medium_03"
+            ],
+            "source": "bank:quick_fd_c09"
+          },
+          {
+            "count": 3,
+            "sample_items": [
               "g_quick_rest_c03_db_architecture_01",
               "g_quick_rest_c03_db_architecture_02",
               "g_quick_rest_c03_db_architecture_03"
@@ -2238,6 +2265,15 @@
           }
         ],
         "dbms_vs_files": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_fd_c09_dbms_vs_files_medium_01",
+              "g_quick_fd_c09_dbms_vs_files_medium_02",
+              "g_quick_fd_c09_dbms_vs_files_medium_03"
+            ],
+            "source": "bank:quick_fd_c09"
+          },
           {
             "count": 3,
             "sample_items": [
@@ -10363,7 +10399,7 @@
       }
     ],
     "origin": "project_original",
-    "selection": "generated_v51_only",
+    "selection": "generated_v54_only",
     "sources": [
       "mock:goal_gate_cs"
     ],
@@ -11042,6 +11078,14 @@
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band_c30.jsonl"
+    },
+    "bank:quick_fd_c09": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "quick_fd_c09",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_fd_c09.jsonl"
     },
     "bank:quick_graph_terminology": {
       "access_date": "2026-12-03",

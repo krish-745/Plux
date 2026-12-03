@@ -1,10 +1,10 @@
-"""Compare original mock form metadata from v37 with current v51 runtime forms."""
+"""Compare original v37 mock form metadata with the pinned pack release."""
 import json
 import subprocess
 
 from bank.mocks.build import build_form
 from bank.mocks.supply import load_supply
-from kg.packs.build import RELEASE, ROOT
+from kg.packs.build import BANK_VERSION, RELEASE, ROOT
 
 V37 = "a7034dca"
 GOALS = {"gate": "goal_gate_cs", "quant": "goal_quant"}
@@ -22,6 +22,7 @@ def metadata(form):
 
 def compare():
     supply = load_supply(RELEASE)
+    current_version = f"v{BANK_VERSION}"
     results = {}
     for name, goal in GOALS.items():
         results[name] = []
@@ -31,8 +32,8 @@ def compare():
             current = build_form(goal, index - 1, supply)
             old_sections, old_ids = metadata(old)
             new_sections, new_ids = metadata(current)
-            row = {"form": index, "v37": old_sections, "v51": new_sections,
-                   "shared_ids": len(old_ids & new_ids), "v51_short_slots": current["short_slots"]}
+            row = {"form": index, "v37": old_sections, current_version: new_sections,
+                   "shared_ids": len(old_ids & new_ids), f"{current_version}_short_slots": current["short_slots"]}
             if name == "gate":
                 old_technical = old["sections"][1]["items"]
                 row["v37_engineering_maths_marks"] = sum(
@@ -41,9 +42,9 @@ def compare():
                 row["v37_has_compiler_design"] = any(item["section"] == "Compiler Design" for item in old_technical)
             else:
                 row["v37_sprint_seconds"] = old["sections"][0]["time_limit_s"]
-                row["v51_sprint_seconds"] = current["sections"][0]["time_limit_s"]
+                row[f"{current_version}_sprint_seconds"] = current["sections"][0]["time_limit_s"]
             results[name].append(row)
-    return {"v37_commit": V37, "v51_bank_sha": supply.bank_sha, "forms": results}
+    return {"v37_commit": V37, f"{current_version}_bank_sha": supply.bank_sha, "forms": results}
 
 
 if __name__ == "__main__":

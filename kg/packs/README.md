@@ -1,6 +1,6 @@
 # T179 deep-goal content packs
 
-Run `uv run --project kb python -m kg.packs.build` from the repository root. Use `--check` to compare the tracked packs with a fresh build. The builder checks that the seed matches the v51 manifest before using any item. The six packs are indexed by the source map's card IDs, with higher studies split into MS and GATE. The GATE card includes the existing GATE CS skill units.
+Run `uv run --project kb python -m kg.packs.build` from the repository root. Use `--check` to compare the tracked packs with a fresh build. The builder checks that the seed matches the v54 manifest before using any item. The six packs are indexed by the source map's card IDs, with higher studies split into MS and GATE. The GATE card includes the existing GATE CS skill units.
 
 ## Schema version 1
 
@@ -8,7 +8,9 @@ Each card has `learn` and `prove` outcomes. A `covered` outcome references dated
 
 ## Code-graded studio proof
 
-The Designer color-contrast card can point to planted screens, and the Founder problem-framing card can point to known-answer decision cases. Each pointer records the source path and asset ID; eligible assets' `skill_ids` must collectively cover every skill on the card. The mapping rules and unmapped reasons live in `bank/scripts/skill_map.json`, with source skill IDs checked against authored and seeded KG skills. AX scenarios use the same metadata contract. Rubric-only pitch, role-play, viva, and SOP assets remain practice sources under PRD 03g STU-03.
+The Designer color-contrast card can point to planted screens, and the Founder problem-framing card can point to known-answer decision cases. Each pointer records the source path and asset ID. Eligible assets' `skill_ids` must collectively cover the skills declared for the assessment in `cards.yaml`, which defaults to the card's skills. The mapping rules and unmapped reasons live in `bank/scripts/skill_map.json`, with source skill IDs checked against authored and seeded KG skills. AX scenarios use the same metadata contract. Rubric-only pitch, role-play, viva, and SOP assets remain practice sources under PRD 03g STU-03.
+
+Bank v54 wires the Canvas range and reusable-component checks for Designer, structured framing for Designer and Founder, and the offline first-version visitor for Founder. The scored Designer mock has 12 quick checks and three structured framing steps. The range checks are available as studio proof. Free-text rewording remains practice.
 
 T179 adds evidence-grounded design framing cases and original GS prelims items for polity, public finance and environment. The M23, SOP and paper-summary checks measure the word limit, section structure and explicit prompt coverage. They appear under `practice_sources` while proof awaits the STU-03 κ gate. The counts track cards with eligible prove sources.
 
@@ -38,7 +40,7 @@ Four additional gap notes cover mental arithmetic, interface heuristics, investo
 
 ## Quant and GATE forms reconciliation
 
-`uv run --project kb python -m scripts.check_deep_goal_mocks` verifies the current runtime forms. `uv run --project kb python -m kg.packs.compare_forms` pairs the pinned v37 files at `a7034dca` with v51 runtime seeds 0, 1, and 2 on `ed284d0d`. It uses section metadata and item IDs only.
+`uv run --project kb python -m scripts.check_deep_goal_mocks` verifies the current runtime forms. `uv run --project kb python -m kg.packs.compare_forms` pairs the pinned v37 files at `a7034dca` with the current pack release's runtime seeds 0, 1, and 2. It uses section metadata and item IDs only. The v51 results below are from `ed284d0d`.
 
 | Forms | v37 | v51 | Shared item IDs per corresponding form |
 | --- | --- | --- | --- |

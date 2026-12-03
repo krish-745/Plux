@@ -16,8 +16,9 @@ ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 MAP = ROOT / "docs/sources/deep-goals/source-map.yaml"
 CARDS = ROOT / "evals/students/cards_deep_goals.yaml"
-RELEASE = ROOT / "kg/releases/bank_v51.json"
-RELEASE_DATE = "2026-12-03"  # date of ed284d0d, the pinned bank release
+BANK_VERSION = 54
+RELEASE = ROOT / f"kg/releases/bank_v{BANK_VERSION}.json"
+RELEASE_DATE = "2026-12-03"
 GOAL_IDS = {"quant": "goal_quant", "designer": "goal_designer", "founder": "goal_founder", "gate": "goal_gate_cs"}
 ORIGINAL = "project-original"
 ALLOWED_LICENCES = {
@@ -35,15 +36,18 @@ ASSETS = {
     "gre_quant": ("bank/out/gre_quant_set.json", "items", "bank/families/gre_quant/select.py"),
 }
 STUDIO_CODE_ASSETS = {
-    "planted_screens": ("bank/scripts/planted_screens", "bank/scripts/planted_screens/check.py"),
-    "ax": ("bank/scripts/ax", "bank/scripts/ax/check.py"),
-    "founder_cases": ("bank/scripts/founder_cases", "bank/scripts/founder_cases/check.py"),
-    "design_framing": ("bank/scripts/design_framing", "bank/scripts/design_framing/check.py"),
-    "gs_prelims": ("bank/scripts/gs_prelims", "bank/scripts/gs_prelims/check.py"),
+    "planted_screens": ("bank/scripts/planted_screens/screens_*.json", "bank/scripts/planted_screens/check.py"),
+    "ax": ("bank/scripts/ax/scenarios_*.json", "bank/scripts/ax/check.py"),
+    "founder_cases": ("bank/scripts/founder_cases/cases_*.json", "bank/scripts/founder_cases/check.py"),
+    "design_framing": ("bank/scripts/design_framing/cases.json", "bank/scripts/design_framing/check.py"),
+    "gs_prelims": ("bank/scripts/gs_prelims/items.json", "bank/scripts/gs_prelims/check.py"),
+    "design_ranges": ("bank/scripts/design_ranges/tasks.json", "bank/scripts/design_ranges/check.py"),
+    "framing_cases": ("bank/scripts/framing_cases/cases_*.json", "bank/scripts/framing_cases/check.py"),
+    "first_version": ("bank/scripts/flows/first_version_briefs.json", "bank/scripts/flows/first_version/harness.py"),
 }
 STUDIO_PRACTICE_ASSETS = {
-    "mains_writing": ("bank/scripts/mains_writing", "bank/scripts/mains_writing/check.py"),
-    "sop_structure": ("bank/scripts/sop_structure", "bank/scripts/sop_structure/check.py"),
+    "mains_writing": ("bank/scripts/mains_writing/prompts.json", "bank/scripts/mains_writing/check.py"),
+    "sop_structure": ("bank/scripts/sop_structure/prompts.json", "bank/scripts/sop_structure/check.py"),
 }
 STUDIO_ASSETS_BY_KIND = {
     "studio_code_asset": STUDIO_CODE_ASSETS,
@@ -173,9 +177,9 @@ def local_asset(key, sources, supply, units=(), card_id=None):
     return asset
 
 
-def studio_asset_rows(folder, verifier):
+def studio_asset_rows(pattern, verifier):
     rows = []
-    for path in sorted((ROOT / folder).glob("*.json")):
+    for path in sorted(ROOT.glob(pattern)):
         document = read_json(path)
         if not isinstance(document, list):
             raise ValueError(f"{relative(path)} must contain a JSON array")
@@ -183,19 +187,21 @@ def studio_asset_rows(folder, verifier):
     return rows
 
 
-def studio_sources_for_units(group, units, kind):
-    """Return metadata-only pointers whose combined skill IDs cover the card."""
+def studio_sources_for_units(group, units, kind, goal_id=None):
+    """Return metadata-only pointers whose combined skill IDs cover the assessment."""
     registry = STUDIO_ASSETS_BY_KIND[kind]
     if group not in registry:
         raise ValueError(f"unknown {kind} group: {group}")
     selected, covered_units = [], set()
     for path, row, verifier in studio_asset_rows(*registry[group]):
         skill_ids = set(row.get("skill_ids", ()))
-        if skill_ids.intersection(units):
+        goal_ids = row.get("goal_ids")
+        if skill_ids.intersection(units) and (goal_id is None or goal_ids is None or goal_id in goal_ids):
             source_id = f"studio:{group}:{row['id']}"
+            goal_link = {"goal_ids": goal_ids} if goal_ids is not None else {}
             selected.append((source_id, original(
                 path, kind, asset_group=group, asset_id=row["id"],
-                skill_ids=sorted(skill_ids), verifier=relative(ROOT / verifier),
+                skill_ids=sorted(skill_ids), verifier=relative(ROOT / verifier), **goal_link,
             )))
             covered_units.update(skill_ids)
     if not set(units) <= covered_units:
@@ -238,21 +244,21 @@ def make_mock(goal, supply, sources):
         ]}
         for form in forms
     ]
-    info = {"blueprint": source, "selection": "generated_v51_only", "forms": receipt}
+    info = {"blueprint": source, "selection": f"generated_v{BANK_VERSION}_only", "forms": receipt}
     if any(form["short_slots"] for form in forms):
         return defer("Original-only checked supply does not fill every blueprint slot.", "Original checked items for the recorded short slots", **info)
-    if goal in {"designer", "founder"}:
+    if goal == "founder":
         return defer("The original checked section exists; the full staged studio mock has unverified practice steps.",
                      "T195 studio assets and T196 human labels", **info)
     if goal == "gate":
         reports = [runtime_gate_report(form, original_supply) for form in forms]
         if not all(row["format"]["pass"] and row["items"]["pass"] for row in reports):
-            raise ValueError("original GATE selection fails the v51 mock check")
+            raise ValueError("original GATE selection fails the mock check")
     if goal == "quant":
         scenario_path = ROOT / ASSETS["market_game"][0]
         scenarios = {scenario["description"]: scenario for scenario in read_json(scenario_path)}
         if not all(quant_report(form, scenarios)["pass"] for form in forms):
-            raise ValueError("original Quant selection fails the v51 mock check")
+            raise ValueError("original Quant selection fails the mock check")
     return covered([source], origin="project_original", **info)
 
 
@@ -282,15 +288,14 @@ def make_card(goal, card_id, config, mapped, catalogue, notes, families, bank_un
         asset = mock["blueprint"]
     elif "asset" in config and config["asset"] != "mock":
         asset = local_asset(config["asset"], sources, supply, units, card_id)
-    studio_candidates = [
-        candidate
-        for group in config.get("studio_assets", ())
-        for candidate in studio_sources_for_units(group, units, "studio_code_asset")
-    ]
-    studio_skill_ids = {
-        skill_id for candidate in studio_candidates for skill_id in candidate[1]["skill_ids"]
-    }
-    studio_prove = bool(studio_candidates) and set(units) <= studio_skill_ids
+    studio_candidates = []
+    studio_assessed = set()
+    for group in config.get("studio_assets", ()):
+        group_units = config.get("studio_units", {}).get(group, units)
+        candidates = studio_sources_for_units(group, group_units, "studio_code_asset", GOAL_IDS.get(goal))
+        if candidates:
+            studio_candidates.extend(candidates)
+            studio_assessed.update(group_units)
     assessment = {key: config[key] for key in ("assessment_scope", "human_gate") if key in config}
     practice_ids = []
     if practice:
@@ -301,10 +306,10 @@ def make_card(goal, card_id, config, mapped, catalogue, notes, families, bank_un
             practice_ids.append(source_id)
     if practice_ids:
         assessment["practice_sources"] = sorted(set(practice_ids))
-    if studio_prove:
+    if studio_candidates:
         sources.update(dict(studio_candidates))
         prove = covered([source_id for source_id, _ in studio_candidates], evidence="code_graded_studio_asset",
-                        **assessment)
+                        skill_ids=sorted(studio_assessed), **assessment)
     elif "prove_defer" in config:
         prove = defer(config["prove_defer"], ", ".join(mapped.get("prove", ())) or card_id, **assessment)
     elif asset:
@@ -353,7 +358,7 @@ def build_packs():
             if row["goal"] == ({"ms": "higher_studies"}.get(goal, goal))
         }
         pack = {
-            "schema_version": 1, "goal": goal, "bank_version": 51, "bank_sha": supply.bank_sha,
+            "schema_version": 1, "goal": goal, "bank_version": BANK_VERSION, "bank_sha": supply.bank_sha,
             "external_source_status": "existing_kg_metadata_only_t124_manifest_pending",
             "cards": cards, "sources": sources, "links": link_records(source_map, link_keys),
             "mock": mock, "labels": {"labelled_by": None, "slots": label_sizes},
@@ -403,10 +408,10 @@ def validate_pack(pack, source_map):
             allowed = {"kind", "path", "licence", "access_date", "asset_group", "asset_id", "skill_ids", "verifier"}
             group = source.get("asset_group")
             registry = STUDIO_ASSETS_BY_KIND[source["kind"]]
-            if set(source) != allowed or group not in registry:
+            if set(source) - {"goal_ids"} != allowed or group not in registry:
                 raise ValueError(f"{key}: malformed studio asset metadata")
-            folder, verifier = registry[group]
-            if not path.is_relative_to((ROOT / folder).resolve()) or source["verifier"] != verifier:
+            pattern, verifier = registry[group]
+            if not path.relative_to(ROOT).match(pattern) or source["verifier"] != verifier:
                 raise ValueError(f"{key}: unapproved studio asset path or verifier")
             if not (ROOT / verifier).is_file() or key != f"studio:{group}:{source['asset_id']}" or not source["skill_ids"]:
                 raise ValueError(f"{key}: invalid studio asset pointer")
@@ -415,6 +420,8 @@ def validate_pack(pack, source_map):
             row = documents[path].get(source["asset_id"])
             if row is None or sorted(row.get("skill_ids", ())) != source["skill_ids"]:
                 raise ValueError(f"{key}: unresolved studio asset ID or mismatched skills")
+            if source.get("goal_ids") != row.get("goal_ids"):
+                raise ValueError(f"{key}: mismatched goal links")
     if links != link_records(source_map, links):
         raise ValueError("link-only records cannot redistribute material or alter source metadata")
     for name, slot in pack["labels"]["slots"].items():

@@ -73,10 +73,12 @@ def test_studio_prove_pointers_resolve_to_existing_assets(packs):
                 rows = read_json(HERE.parents[1] / source["path"])
                 assert source["asset_id"] in {row["id"] for row in rows}
                 row = next(row for row in rows if row["id"] == source["asset_id"])
-                assert source["skill_ids"] == row["skill_ids"]
+                assert source["skill_ids"] == sorted(row["skill_ids"])
+                assert source.get("goal_ids") == row.get("goal_ids")
                 studio_skills.update(source["skill_ids"])
             if studio_skills:
-                assert set(card["units"]) <= studio_skills
+                assert card["prove"]["skill_ids"]
+                assert set(card["prove"]["skill_ids"]) <= studio_skills
 
 
 def test_rubric_only_asset_is_never_a_prove_source(packs, source_map):
@@ -97,16 +99,16 @@ def test_rubric_only_asset_is_never_a_prove_source(packs, source_map):
         validate_pack(pack, source_map)
 
 
-@pytest.mark.parametrize(("goal", "card", "group", "gate"), [
-    ("designer", "framing_a_problem", "design_framing", "STU-03"),
-    ("upsc", "u_gs_prelims", "gs_prelims", None),
+@pytest.mark.parametrize(("goal", "card", "groups", "gate"), [
+    ("designer", "framing_a_problem", {"design_framing", "framing_cases"}, "STU-03"),
+    ("upsc", "u_gs_prelims", {"gs_prelims"}, None),
 ])
-def test_t179_code_checks_are_scoped_to_the_assessed_skills(packs, goal, card, group, gate):
+def test_t179_code_checks_are_scoped_to_the_assessed_skills(packs, goal, card, groups, gate):
     pack = packs[goal]
     prove = pack["cards"][card]["prove"]
     assert prove["status"] == "covered"
     assert prove["assessment_scope"]
-    assert {pack["sources"][source]["asset_group"] for source in prove["sources"]} == {group}
+    assert {pack["sources"][source]["asset_group"] for source in prove["sources"]} == groups
     if gate:
         assert prove["human_gate"].startswith(gate)
 
@@ -146,8 +148,6 @@ def test_rubric_gated_writing_assets_are_practice_only(packs, source_map, goal, 
 
 @pytest.mark.parametrize(("goal", "card", "gate"), [
     ("designer", "case_study", "STU-03"),
-    ("designer", "design_tool", "STU-04"),
-    ("founder", "first_version", "STU-04"),
     ("founder", "mock_investor_round", "STU-03"),
     ("founder", "pitching", "STU-03"),
     ("upsc", "u_interview", "STU-03"),
@@ -156,6 +156,25 @@ def test_t179_deferred_cards_name_the_required_human_gate(packs, goal, card, gat
     prove = packs[goal]["cards"][card]["prove"]
     assert prove["status"] == "deferred"
     assert prove["human_gate"].startswith(gate)
+
+
+@pytest.mark.parametrize(("goal", "card", "group", "gate"), [
+    ("designer", "design_tool", "design_ranges", "STU-04"),
+    ("founder", "first_version", "first_version", "STU-04"),
+    ("founder", "framing_a_problem", "framing_cases", "STU-03"),
+])
+def test_new_studio_proof_has_scoped_code_checks(packs, goal, card, group, gate):
+    pack = packs[goal]
+    proof = pack["cards"][card]["prove"]
+    assert proof["status"] == "covered"
+    assert proof["human_gate"].startswith(gate)
+    assert proof["assessment_scope"]
+    sources = [pack["sources"][source] for source in proof["sources"]
+               if pack["sources"][source]["asset_group"] == group]
+    assert sources
+    assert all(source["goal_ids"] == [f"goal_{goal}"] and source["skill_ids"] for source in sources)
+    if card == "design_tool":
+        assert any(source["asset_id"] == "design_reusable_control" for source in sources)
 
 
 @pytest.mark.parametrize("path", sorted((HERE / "notes").glob("*.md")), ids=lambda path: path.stem)
