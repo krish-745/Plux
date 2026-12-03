@@ -19,6 +19,8 @@ Run by: ext_orch
 
 **Text and licence (product lead, 3 Dec, later):** no OCR for these files. Use free local text extraction for notes, slides and books, and flag true scans only. The internal zips hold copyrighted textbooks (for example CLRS and two Silberschatz copies under CS Books): every internal Books file gets licence `internal_only`. They never ship in the PS §6 data list and are never quoted at length; if used at all, only as short cited passages, and only once T220 allows it.
 
+**Question PDFs (product lead, 3 Dec):** the product lead is OCR'ing the zip's 97 question PDFs (39 past papers, 53 tutorials, 5 assignments; ME 80, CS 16, HS 1; list in `/tmp/funda-orch-pl/ocr-batch2/more-data-questions.txt`). The output lands in the figure-run `out/More Data/Structured Raw Data(Internal)/` folder in the Tier 1 layout. Build bank questions from that output with the existing Tier 1 question path; don't OCR them again.
+
 **Selection rule (product lead, 3 Dec):** add a file only if it passes the five tests in the gap report §7 (PRD need, fills a gap, best per skill, no near-duplicate, earns its place on the retrieval gold set and bank-linking eval before and after each batch). Skipped files stay in the zips.
 
 **Check first:** a test that the notes count per course rises for every course the zip covers, no `review=yes` file is loaded, and new PYQ items pass G1 and the served-completeness quarantine like any bank version.
