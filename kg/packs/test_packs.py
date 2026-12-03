@@ -5,6 +5,7 @@ import runpy
 
 import pytest
 
+from kg import release as bank_release
 from kg.packs.build import (
     HERE, MAP, NOTE_GROUPS, RUBRIC_ONLY_ASSET_PATHS, build_packs, front_matter, note_catalogue,
     read_json, read_yaml, validate_pack,
@@ -28,6 +29,15 @@ def test_tracked_packs_rebuild_and_cover_the_frozen_cards(packs):
         assert read_json(HERE / f"{goal}.json") == pack
         assert pack["labels"]["labelled_by"] is None
         assert all(card["labelled_by"] is None for card in pack["cards"].values())
+
+
+def test_tracked_packs_bind_to_the_active_bank_release():
+    version, manifest_path = bank_release.latest()
+    manifest = read_json(manifest_path)
+    for goal in ("quant", "designer", "founder", "upsc", "ms", "gate"):
+        pack = read_json(HERE / f"{goal}.json")
+        assert pack["bank_version"] == version, goal
+        assert pack["bank_sha"] == manifest["bank_sha"], goal
 
 
 def test_rejects_unlisted_source_licence(packs, source_map):

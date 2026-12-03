@@ -1,4 +1,4 @@
-"""Build dated, metadata-only T179 packs with the v51 seed checked in locally."""
+"""Build dated, metadata-only T179 packs from the active bank release."""
 import argparse
 from collections import Counter, defaultdict
 from dataclasses import replace
@@ -10,14 +10,14 @@ import yaml
 
 from bank.mocks.build import build_form
 from bank.mocks.supply import load_supply
+from kg import release as bank_release
 from scripts.check_deep_goal_mocks import quant_report, runtime_gate_report
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 MAP = ROOT / "docs/sources/deep-goals/source-map.yaml"
 CARDS = ROOT / "evals/students/cards_deep_goals.yaml"
-BANK_VERSION = 54
-RELEASE = ROOT / f"kg/releases/bank_v{BANK_VERSION}.json"
+BANK_VERSION, RELEASE = bank_release.latest()
 RELEASE_DATE = "2026-12-03"
 GOAL_IDS = {"quant": "goal_quant", "designer": "goal_designer", "founder": "goal_founder", "gate": "goal_gate_cs"}
 ORIGINAL = "project-original"
