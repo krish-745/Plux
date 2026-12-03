@@ -34,8 +34,8 @@ TRIES = {"update_profile": PROFILE, "propose_change": SWITCH, "forget": {"id": 1
 
 def test_search_notes_uses_the_student_profile_and_one_turn_vector(monkeypatch):
     """T120-ALIGN: Plux searches on the one grounding path (retrieval_port.passages -> kb.ground.ground()) with the
-    student's own graphs. The student's words share the turn's one embedding; a reworded query lets ground() embed it
-    (None); a timed-out turn embedding means word match (False), not a second wait; off the record nothing is
+    student's own graphs. The student's words share the turn's one embedding; a reworded query is word match (False),
+    as the Professor's search tool does; a timed-out turn embedding means word match (False), not a second wait; off the record nothing is
     embedded and the port is told so (no retrieval event, no rerank)."""
     from prototype.api import engine, retrieval_port, vectors
 
@@ -62,7 +62,7 @@ def test_search_notes_uses_the_student_profile_and_one_turn_vector(monkeypatch):
 
     k = tools.NOTES_K
     assert embeds == [("test-student", "Explain a heap")]
-    assert lookups == [(profile, "Explain a heap", k, vector, False)] * 2 + [(profile, "heap invariant", k, None, False)]
+    assert lookups == [(profile, "Explain a heap", k, vector, False)] * 2 + [(profile, "heap invariant", k, False, False)]
     assert ctx.passages == {"n_example": note}  # what agent._cites reads for the done event's cites and sources
 
     monkeypatch.setattr(vectors, "message_vector", lambda sid, text: (embeds.append((sid, text)), (None, "fts_timeout"))[1])

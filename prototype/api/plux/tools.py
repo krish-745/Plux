@@ -148,23 +148,34 @@ class Ctx:
     rehearsed: list[str] = field(default_factory=list)  # G-7: goals costed this turn, recorded once it commits
     ledger: Any = None                         # T228: where memory lives (ledger.StoreLedger in the app)
     passages: dict[str, dict] = field(default_factory=dict)  # T228: this turn's searched passages by id, for cites
-    _turn_vector: tuple | None = None                         # the turn's one embedding try (see vector)
+    _vectors: dict[str, Any] = field(default_factory=dict)   # one embedding per text per turn (recall)
+    _turn_vector: tuple | None = None                        # the turn's one embedding try (note_vector)
 
-    def vector(self, query: str) -> list[float] | bool | None:
-        """The search vector for `query`, as the Professor's turn picks it (T120-ALIGN): the student's own words share
-        the turn's one embedding (vectors.message_vector, never stored), False when it timed out (word match, no second
-        wait); any other query is None, so ground() embeds it under its own timeout. Off the record, always False:
-        nothing goes to the embedding door with the student's id."""
+    def vector(self, text: str) -> list[float] | None:
+        """The text's embedding, made once per turn (None with vectors off): vectors.message_vector, never stored."""
+        if text not in self._vectors:
+            from prototype.api import vectors
+
+            self._vectors[text] = vectors.message_vector(self.student_id, text)[0]
+        return self._vectors[text]
+
+    def note_vector(self, query: str) -> list[float] | bool | None:
+        """The notes search vector, picked as the Professor's search tool picks it (prototype/api/tools.py
+        search_notes, T120): the student's own words share the turn's one embedding; a reworded query is word match
+        (False), so a turn waits for at most one embedding. A timed-out embedding is False too (no second wait);
+        None (vectors off here) lets ground() embed under its own timeout. Off the record, always False: nothing goes
+        to the embedding door with the student's id."""
         if self.lane == "offrecord":
             return False
         if query.strip() != re.sub(r"^\s*/btw\s*", "", self.text, flags=re.I).strip():
-            return None
+            return False
         if self._turn_vector is None:  # one try per turn
             from prototype.api import vectors
 
             vec, mode = vectors.message_vector(self.student_id, query)
-            self._turn_vector = ("vec", vec) if vec else ("none", False if mode == "fts_timeout" else None)
-        return self._turn_vector[1]
+            self._vectors.setdefault(query, vec)  # recall of the same words reuses it
+            self._turn_vector = (vec,) if vec else (False if mode == "fts_timeout" else None,)
+        return self._turn_vector[0]
 
 
 def run(name: str, args: dict, c: Ctx) -> dict:
@@ -244,7 +255,7 @@ def _search_notes(a: dict, c: Ctx) -> dict:
     from prototype.api import retrieval_port
 
     try:
-        notes = retrieval_port.passages(_profile(c.student_id), a["query"], NOTES_K, qvec=c.vector(a["query"]),
+        notes = retrieval_port.passages(_profile(c.student_id), a["query"], NOTES_K, qvec=c.note_vector(a["query"]),
                                         off_record=c.lane == "offrecord")
     except Exception:  # noqa: BLE001 - a failed search is said, not guessed around
         log.warning("plux search_notes failed", exc_info=True)
