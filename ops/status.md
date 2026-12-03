@@ -13,6 +13,8 @@ The one live snapshot of where we are. Agents update it in place when a number o
 
 On 2026-12-03, the product lead confirmed that all data for the final product knowledge graph has already been obtained and no more data will be collected. Continue knowledge graph and deep-goal work with the available data; do not wait for T124, a new approved source list, or further collection. Existing source, licence and privacy restrictions still apply. See T124 and T126.
 
+**Update, 3 Dec evening (product lead):** two more zips that had been collected earlier but never handed over arrived today and are in scope: `More Data V2(External)` (Quant, UPSC, GATE core branches; licence per file) and `More Data(Internal)` (about 600 teaching files: notes, slides, tutorials, past papers). Still no *new* collection. Use them selectively (gap report §7). tech-1's V2 intake on `wbs/4.1-knowledge-graphs` is the base for T213 and T214, so don't redo it. Internal copyrighted books are `internal_only` and never ship. Gap report: `ops/handoffs/2026-12-03-external-material-gap.md`; tickets T211-T224.
+
 ## Phase
 
 ```yaml
