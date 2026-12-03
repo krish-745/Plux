@@ -30,6 +30,7 @@ def test_reducing_study_time_replans_only_the_week(monkeypatch, tmp_path):
         monkeypatch.setenv("P1_DATA_DIR", str(path))
         w = engine.World()
         try:
+            w.reset()  # the engine store is Postgres and outlives the world: start each replay from the seed (was a fresh sqlite file)
             original = w.profile(sid)
             version, before = w.latest(sid)
             result = w.admin_set_profile(sid, {"weekly_hours_available": 2.0})
