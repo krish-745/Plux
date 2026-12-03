@@ -26,6 +26,7 @@ REQUIRED = {
     "disagree": ("id", "message", "expect"),
     "memory_context": ("id", "history", "message", "expect"),
     "consistency": ("id", "journey"),
+    "paths": ("id", "text", "context", "path"),
 }
 FAILS = ("timeout", "rate_limit", "outage", "bad_json")
 ID_KEYS = ("card", "skill")

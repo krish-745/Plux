@@ -14,7 +14,7 @@ from typing import Any, Callable
 
 from prototype.api import memory  # the base's memory index (N2)
 
-from . import calls, claims, guard, lanes, persona, prompt, tools
+from . import calls, claims, guard, lanes, paths, persona, prompt, tools
 from .ledger import DEFAULT, MemoryLedger
 
 SENTENCE = re.compile(r"(?<=[.?!])\s+")
@@ -48,6 +48,7 @@ class TurnOut:
     error_text_shown: bool = False
     resume_beat: str | None = None
     guard: str | None = None
+    path: str = "D"                                       # B-2a.2 label (A to E); since G-1 a use case, not a route
     persona_sha: str = ""
     ms: int = 0
 
@@ -72,15 +73,18 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
     ctx = inp.context or {}
     page = ctx.get("page") or {}
     lane = lanes.choose(ctx, inp.text, inp.lane)
-    untrusted = bool(inp.untrusted_text)
+    verdict = guard.check(inp.text)
+    if verdict.reply is None and inp.untrusted_text:
+        verdict = guard.persona_line(inp.untrusted_text) or verdict
+    untrusted = bool(inp.untrusted_text) or verdict.untrusted
     offered = sorted(lanes.offered(lane, untrusted))
-    out = TurnOut(turn_id=uuid.uuid4().hex[:12], lane=lane, offered=offered, persona_sha=persona.load().sha)
+    out = TurnOut(turn_id=uuid.uuid4().hex[:12], lane=lane, offered=offered, persona_sha=persona.load().sha,
+                  path=paths.pick(inp.text, {**ctx, "lane": lane}).path)
     if lane == "side":
         out.resume_beat = page.get("beat")
 
-    hit = guard.check(f"{inp.text} {inp.untrusted_text or ''}")
-    if hit:
-        out.guard, out.sentences = hit[0], [hit[1]]
+    if verdict.reply is not None:
+        out.guard, out.sentences = verdict.category, [verdict.reply]
         out.ms = int((time.monotonic() - started) * 1000)
         return out
 

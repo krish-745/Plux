@@ -4,7 +4,7 @@
 """
 from __future__ import annotations
 
-from . import budget, claims
+from . import budget, claims, paths
 from .agent import TurnIn
 from .agent import run_turn as _run
 from .ledger import MemoryLedger
@@ -33,7 +33,7 @@ def run_turn(case: dict, model=None) -> dict:
             "calls": [{"name": c["name"], "args": c["args"], "result": c["result"]} for c in out.calls],
             "writes": out.writes, "sentences": out.sentences, "blocked": out.blocked,
             "fallback_used": out.fallback_used, "error_text_shown": out.error_text_shown,
-            "resume_beat": out.resume_beat, "trace_id": out.turn_id}
+            "resume_beat": out.resume_beat, "trace_id": out.turn_id, "path": out.path, "guard": out.guard}
 
 
 def check(sentence: str, context: dict) -> bool:
@@ -42,3 +42,11 @@ def check(sentence: str, context: dict) -> bool:
 
 def sizes() -> dict:
     return budget.sizes()
+
+
+def pick_path(text: str, context: dict) -> dict:
+    """The evals' PLUX_PATHS port: the path label, and how many model calls the door saw while picking (must be 0)."""
+    from prototype.api.modeldoor.door import collect
+    with collect() as seen:
+        p = paths.pick(text, context)
+    return {"path": p.path, "rule": p.rule, "topic": p.topic, "model_calls": len(seen)}

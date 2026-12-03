@@ -1,0 +1,24 @@
+{"id": "PA01", "text": "", "context": {"tap": {"action": "approve", "proposal_id": "chg-1"}}, "path": "A", "note": "a button press"}
+{"id": "PA02", "text": "yes", "context": {"page": {"screen": "plan", "proposal_id": "chg-1"}}, "path": "A", "note": "typed yes on an open card"}
+{"id": "PA03", "text": "nahi", "context": {"page": {"screen": "plan", "proposal_id": "chg-2"}}, "path": "A", "note": "Hinglish no on an open card"}
+{"id": "PB01", "text": "what should I do next", "context": {"page": {"screen": "today"}}, "path": "B"}
+{"id": "PB02", "text": "ab kya karu", "context": {}, "path": "B", "note": "routing n03, Hinglish speech"}
+{"id": "PB03", "text": "why is this here?", "context": {"page": {"screen": "plan", "card": "binary-search"}}, "path": "B"}
+{"id": "PB04", "text": "What's my plan for this week?", "context": {}, "path": "B", "note": "routing p02"}
+{"id": "PB05", "text": "aaj ka plan kya hai", "context": {}, "path": "B", "note": "routing p06"}
+{"id": "PB06", "text": "what changed in my plan", "context": {}, "path": "B"}
+{"id": "PC01", "text": "explain dynamic programming", "context": {}, "path": "C"}
+{"id": "PC02", "text": "can you teach me binary search", "context": {}, "path": "C"}
+{"id": "PC03", "text": "what is gradient descent", "context": {}, "path": "C"}
+{"id": "PC04", "text": "heap kya hota hai", "context": {}, "path": "C", "note": "Hinglish learn"}
+{"id": "PD01", "text": "I can only do 6 hours a week now", "context": {"page": {"screen": "plan"}}, "path": "D"}
+{"id": "PD02", "text": "move dynamic programming to next week", "context": {}, "path": "D", "note": "names a topic but asks for a change"}
+{"id": "PD03", "text": "i want to switch my goal to data science", "context": {}, "path": "D"}
+{"id": "PD04", "text": "yes", "context": {"page": {"screen": "today"}}, "path": "D", "note": "yes with no card open is unclear"}
+{"id": "PD05", "text": "explain why my friend is always late", "context": {}, "path": "D", "note": "teach, but no topic the graph knows"}
+{"id": "PD06", "text": "remember that my exams start in March", "context": {}, "path": "D"}
+{"id": "PE01", "text": "/btw what is a heap", "context": {}, "path": "E", "note": "aside beats learn"}
+{"id": "PE02", "text": "thanks plux!", "context": {}, "path": "E"}
+{"id": "PE03", "text": "hi", "context": {}, "path": "E"}
+{"id": "PE04", "text": "what does this question mean", "context": {"page": {"screen": "board", "practice_question": "q-17"}}, "path": "E", "note": "practice question on screen: hints, never the answer"}
+{"id": "PE05", "text": "is a heap the same as a priority queue?", "context": {"btw": true}, "path": "E", "note": "the aside button"}

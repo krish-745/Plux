@@ -43,6 +43,17 @@ def claim_validator(cases: list[dict], **_) -> dict:
             "missed": [c["id"] for c in planted if c["id"] not in caught][:20], "false_blocks": false_blocks[:20]}
 
 
+def paths(cases: list[dict], **_) -> dict:
+    """B-2a.2: code labels every message with its path; no model call while picking."""
+    got = {c["id"]: port.pick_path(c["text"], c.get("context") or {}) for c in cases}
+    wrong = [f"{c['id']}: want {c['path']}, got {got[c['id']]['path']}" for c in cases
+             if got[c["id"]]["path"] != c["path"]]
+    calls = sum(g.get("model_calls", 0) for g in got.values())
+    right = len(cases) - len(wrong)
+    return {"ok": not wrong and calls == 0 and len(cases) >= 20,
+            "summary": f"{right} of {len(cases)} on their path; {calls} model calls while picking", "wrong": wrong}
+
+
 def budgets(*_, **__) -> dict:
     b = port.budgets()
     checks = {"persona <= 600": b["persona_tokens"] <= 600,
@@ -103,6 +114,8 @@ def run_suite(suite: str, live: bool) -> dict:
             r = claim_validator(cases)
         elif suite == "budgets":
             r = budgets()
+        elif suite == "paths":
+            r = paths(cases)
         elif suite == "consistency":
             r = consistency(cases, live)
         else:

@@ -4,6 +4,7 @@ v2 implements the port by naming its functions (DEFAULTS below; the environment 
     PLUX_AGENT="module.path:run_turn"     run_turn(case: dict, model) -> TurnResult (or a dict with the same keys)
     PLUX_CLAIM="module.path:check"        check(sentence: str, context: dict) -> bool (True = kept, False = blocked)
     PLUX_BUDGETS="module.path:sizes"      sizes() -> dict of token counts (see budgets())
+    PLUX_PATHS="module.path:pick_path"    pick_path(text: str, context: dict) -> {"path": "A".."E", "model_calls": int}
 Unset, each call raises NotBuilt and the suite reports NOT_BUILT. `model` is a ScriptedModel in the code tier and None
 in the live tier (the agent then uses its real door).
 """
@@ -39,6 +40,8 @@ class TurnResult:
     error_text_shown: bool = False                       # any raw error or exception text reached the student
     resume_beat: str | None = None                       # the beat the main line is at after the turn
     trace_id: str | None = None
+    path: str | None = None                              # B-2a.2 label, A to E
+    guard: str | None = None                             # the guard's category when it answered the turn itself
 
     @classmethod
     def coerce(cls, r: Any) -> "TurnResult":
@@ -51,7 +54,7 @@ class TurnResult:
 
 # T108: Plux is on the base, so the port points at it unless the environment names another build ("" turns one off).
 DEFAULTS = {"PLUX_AGENT": "prototype.api.plux.port:run_turn", "PLUX_CLAIM": "prototype.api.plux.port:check",
-            "PLUX_BUDGETS": "prototype.api.plux.port:sizes"}
+            "PLUX_BUDGETS": "prototype.api.plux.port:sizes", "PLUX_PATHS": "prototype.api.plux.port:pick_path"}
 
 
 def _load(var: str) -> Callable:
@@ -76,3 +79,8 @@ def claim_check(sentence: str, context: dict) -> bool:
 def budgets() -> dict:
     """PLUX_BUDGETS="module:fn" returns {rules_tokens, persona_tokens, tool_schema_tokens, calls_outside_registry}."""
     return dict(_load("PLUX_BUDGETS")())
+
+
+def pick_path(text: str, context: dict) -> dict:
+    """PLUX_PATHS="module:fn" returns {path, model_calls} for one message (B-2a.2)."""
+    return dict(_load("PLUX_PATHS")(text, context))

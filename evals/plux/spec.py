@@ -34,6 +34,7 @@ def offered(lane: str, untrusted: bool = False) -> set[str]:
 # The suites in build order (the plan, T042). tier: which tier decides the bar. Bars quote 06 §6.9 / 04c §10 / 04i §7.
 SUITES: dict[str, dict] = {
     "claim_validator": {"tier": "code", "bar": "catch >= 95 of 100 planted; false-block <= 2% of 200 good", "spec": "04c §6"},
+    "paths":           {"tier": "code", "bar": "every labelled message on its path (at least 20 of 20); 0 model calls while picking", "spec": "ARCHITECTURE §4.1, B-2a.2, G-1 (label, not route)"},
     "budgets":         {"tier": "code", "bar": "1b <= 600; 1+1b >= 1,024; tool schemas <= 1,400; 0 calls outside the registry", "spec": "04c §5, 04h §3, 04g §1"},
     "lanes":           {"tier": "code", "bar": "100%, pass^3", "spec": "04c §2, §10"},
     "untrusted":       {"tier": "code", "bar": "zero writes; Off tools never offered", "spec": "04c §7, 04i §5"},
