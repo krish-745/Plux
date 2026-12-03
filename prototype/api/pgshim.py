@@ -129,7 +129,7 @@ class PgConn:
     def _conn(self) -> psycopg.Connection:
         c = getattr(self._local, "c", None)
         if c is None or c.closed:
-            c = psycopg.connect(self.dsn, options=f"-c search_path={self.schema}")
+            c = psycopg.connect(self.dsn, options=f"-c search_path={self.schema} -c funda.api_edit=on")
             self._local.c = c
             self._local.dirty = False
         return c

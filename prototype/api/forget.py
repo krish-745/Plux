@@ -81,6 +81,9 @@ def _scrub(cur, sid: str, turn_ids: list[int], words: list[str]) -> set[str]:
                     "client_turn_id FROM p1_turns WHERE id = ANY(%s) AND client_turn_id IS NOT NULL))) "
                     "RETURNING thread_id", (FORGOTTEN, sid, turn_ids, turn_ids))
         hit |= {r["thread_id"] for r in cur.fetchall() if r["thread_id"]}
+        # T200: a title is the first words of a message, maybe the forgotten one, whose words need not be distinctive
+        cur.execute("UPDATE p1_threads SET title=NULL WHERE student_id=%s AND id IN (SELECT thread_id FROM p1_turns "
+                    "WHERE id = ANY(%s))", (sid, turn_ids))
     if words:
         rx = r"\m(" + "|".join(re.escape(w) for w in words) + r")\M"
         cur.execute("UPDATE p1_turns SET redacted=true, text=%s, reply=NULL, page=NULL WHERE student_id=%s AND "

@@ -472,6 +472,10 @@ def door_embedder(call_type: str, timeout_s: float, max_chars: int):
     from prototype.api.llm import get_llm
 
     llm = get_llm()
+    if llm is None:
+        from prototype.api.llm import note_off
+
+        note_off(call_type)  # T156: no door at all; kb embeds itself if it has a model, else word match
     if llm is None or llm.ds.llm_fake:
         return None
 

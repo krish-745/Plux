@@ -25,7 +25,7 @@ from fastapi import APIRouter, HTTPException
 from prototype.api import reasons, strength
 from prototype.api.engine import World, world
 from prototype.api.explain import goal_name, topic_name
-from prototype.api.llm import LLMUnavailable, get_llm
+from prototype.api.llm import LLMUnavailable, get_llm, note_off
 
 router = APIRouter(prefix="/api/admin/digest", tags=["admin console"])
 
@@ -320,6 +320,7 @@ def write(facts: dict) -> dict:
             "prompt_version": PROMPT_VERSION}
     llm = get_llm()
     if llm is None:
+        note_off(CALL)
         return {**base, **tmpl, "source": "template", "why_template": "no model is set"}
     if llm.s.llm_fake:  # the offline stand-in writes filler; never label filler as the model's words
         return {**base, **tmpl, "source": "template", "why_template": "the offline fake model is on (LLM_FAKE=1)"}
