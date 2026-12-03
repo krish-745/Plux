@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -12,6 +14,25 @@ from evals.economy.sim import ASSUMPTIONS, DAYS, DEFAULT_INPUTS, GAP_END, Assump
 
 OUT = Path(__file__).resolve().parent.parent / "out" / "economy.json"
 KINDS = ("steady", "light", "irregular", "lapsed", "crammer", "stayed")
+
+
+def add_rules_options(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--rules", choices=("prd", "engine"), default="prd")
+    parser.add_argument("--engine-root", type=Path, default=os.getenv("ECO14_ENGINE_ROOT"),
+                        help="checkout containing T166 challenges (or set ECO14_ENGINE_ROOT)")
+
+
+def load_rules(parser: argparse.ArgumentParser, args: argparse.Namespace):
+    if args.rules == "prd":
+        return PrdReference()
+    if args.engine_root is None:
+        parser.error("--rules engine requires --engine-root or ECO14_ENGINE_ROOT")
+    from evals.economy.engine_rules import EngineRules
+
+    try:
+        return EngineRules(args.engine_root)
+    except (ImportError, OSError, ValueError, subprocess.CalledProcessError) as exc:
+        parser.error(f"ENGINE rules unavailable: {exc}")
 
 
 def run_checks(seed: int = 7, rules=None, *, inputs: AssumptionInputs = DEFAULT_INPUTS) -> dict:
@@ -60,7 +81,7 @@ def run_checks(seed: int = 7, rules=None, *, inputs: AssumptionInputs = DEFAULT_
             "ok": lw <= tww and la.total() <= tw.total(),
             "measured": {"lapsed_return_window": lw, "stayed_same_days": tww, "lapsed_total": la.total(), "stayed_total": tw.total()}}
 
-    t10 = next((i + 1 for i, v in enumerate(long_steady.lifetime) if rules.tier(v) >= cfg.max_tier), None)
+    t10 = long_steady.tier_day(rules)
     verdicts["5_steady_tier_10_between_day_55_and_80"] = {
         "ok": t10 is not None and cfg.tier10_day_min <= t10 <= cfg.tier10_day_max,
         "measured": t10 if t10 is not None else "not reached in 200 days", "needs": f"{cfg.tier10_day_min} to {cfg.tier10_day_max}"}
@@ -82,10 +103,11 @@ def receipt(seed: int = 7, rules=None) -> dict:
         "suite": "economy ECO-14", "rules": rules.name, "seed": seed, "days": DAYS, "config_hash": DEFAULT.hash(),
         "weekly_points": {k: round(s.per_week(), 1) for k, s in r["sims"].items()},
         "points_per_check": {k: round(s.per_check(), 1) for k, s in r["sims"].items()},
+        "tier10_day_by_kind": {k: r["tier10_day"] if k == "steady" else s.tier_day(rules) for k, s in r["sims"].items()},
+        "tier10_observation_days": {k: 200 if k == "steady" else DAYS for k in KINDS},
         "verdicts": {k: {**v, "verdict": "PASS" if v["ok"] else "FAIL"} for k, v in r["verdicts"].items()},
-        "assumptions": ASSUMPTIONS,
+        "assumptions": getattr(rules, "assumptions", ASSUMPTIONS),
         "comebacks_by_kind": {k: s.comeback_days for k, s in r["sims"].items()},
-        "note": "Numbers come from the PRD reference rules, not the engine's T166 code; no tuning was done to pass.",
     }
 
 
@@ -104,8 +126,9 @@ def main(argv=None) -> int:
     ap.epilog = "Opt-in analyses: sweep and comebacks. Run either with --help for details."
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default=str(OUT))
+    add_rules_options(ap)
     a = ap.parse_args(argv)
-    rc = receipt(a.seed)
+    rc = receipt(a.seed, load_rules(ap, a))
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(rc, indent=2, sort_keys=True) + "\n")

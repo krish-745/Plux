@@ -75,6 +75,28 @@ def _plan(kind: str, day: int, r: random.Random) -> tuple:
     raise ValueError(kind)
 
 
+@dataclass(frozen=True)
+class PassDraw:
+    weight: str
+    probability: float
+    strength: str
+    past_stop: bool
+    level_up: bool
+
+
+def activity(kind: str, seed: int, day: int, inputs: AssumptionInputs) -> tuple[list[PassDraw], list[str]]:
+    """Draw the same synthetic checks and reviews for either rewards implementation."""
+    r = random.Random(f"{seed}:{day}:{'stayed' if kind in ('stayed', 'lapsed') else kind}")
+    n_checks, n_reviews, n_past = _plan(kind, day, r)
+    checks = []
+    for i in range(n_checks):
+        p = min(0.95, max(0.2, r.gauss(inputs.p_mean, 0.15)))
+        strength = "strong" if r.random() < 1 - inputs.hint_share else "medium"
+        weight = _wt(r)
+        checks.append(PassDraw(weight, p, strength, i >= n_checks - n_past, r.random() < inputs.level_up_chance))
+    return checks, [_wt(r) for _ in range(n_reviews)]
+
+
 @dataclass
 class Result:
     kind: str
@@ -99,6 +121,9 @@ class Result:
     def per_check(self) -> float:
         return self.total() / self.checks() if self.checks() else 0.0
 
+    def tier_day(self, rules, tier: int = DEFAULT.max_tier) -> int | None:
+        return next((day for day, total in enumerate(self.lifetime, 1) if rules.tier(total) >= tier), None)
+
 
 def simulate(
     kind: str,
@@ -109,6 +134,10 @@ def simulate(
     inputs: AssumptionInputs = DEFAULT_INPUTS,
     comeback_rule: ComebackRule = ComebackRule.DAY_DIFFERENCE,
 ) -> Result:
+    if rules is not None and hasattr(rules, "simulate"):
+        if comeback_rule is not ComebackRule.DAY_DIFFERENCE:
+            raise ValueError("CMB-01 overrides apply only to the PRD reference")
+        return rules.simulate(kind, seed, days, inputs=inputs)
     rules = rules or PrdReference()
     res = Result(kind, days)
     proof_days: list = []
@@ -122,10 +151,9 @@ def simulate(
     wallet = 0
     last_pack_week = -1
     for day in range(1, days + 1):
-        r = random.Random(f"{seed}:{day}:{'stayed' if kind in ('stayed', 'lapsed') else kind}")
-        n_checks, n_reviews, n_past = _plan(kind, day, r)
+        checks, reviews = activity(kind, seed, day, inputs)
         pts = cpts = 0
-        if n_checks + n_reviews > 0:
+        if checks or reviews:
             window = sum(1 for d in proof_days if d >= day - 6) + 1
             m = rules.momentum(window)
             if proof_days:
@@ -141,19 +169,17 @@ def simulate(
                 m = frozen
                 warm_left -= 1
                 res.warm_days.append(day)
-            for i in range(n_checks):
-                p = min(0.95, max(0.2, r.gauss(inputs.p_mean, 0.15)))
-                strength = "strong" if r.random() < 1 - inputs.hint_share else "medium"
-                cpts += rules.check_points(_wt(r), p, strength, m, past_stop=i >= n_checks - n_past)
+            for check in checks:
+                cpts += rules.check_points(check.weight, check.probability, check.strength, m, check.past_stop)
                 checks_total += 1
-                if r.random() < inputs.level_up_chance:
+                if check.level_up:
                     pts += rules.level_up_points(level_n)
                     level_n += 1
                 if checks_total % 60 == 0:
                     pts += rules.milestone_points()
-            for _ in range(n_reviews):
-                pts += rules.review_points(_wt(r))
-            if n_reviews:
+            for weight in reviews:
+                pts += rules.review_points(weight)
+            if reviews:
                 pts += rules.deck_finished_points()
             pts += cpts
             proof_days.append(day)
@@ -166,7 +192,7 @@ def simulate(
             last_pack_week = week
             res.wallet_packs.append(day)
         res.daily_points.append(pts)
-        res.daily_checks.append(n_checks)
+        res.daily_checks.append(len(checks))
         res.daily_check_points.append(cpts)
         res.lifetime.append(life)
     return res

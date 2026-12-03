@@ -10,7 +10,7 @@ from statistics import median
 
 from evals.economy.config import DEFAULT
 from evals.economy.points import PrdReference
-from evals.economy.run import KINDS, OUT, run_checks
+from evals.economy.run import KINDS, OUT, add_rules_options, load_rules, run_checks
 from evals.economy.sim import ASSUMPTIONS, DAYS, AssumptionInputs
 
 SWEEP_OUT = OUT.with_name("economy-sweep.json")
@@ -27,13 +27,16 @@ def distribution(values: list) -> dict:
     return {"n": len(values), "min": min(values), "median": median(values), "max": max(values)}
 
 
-def sweep_receipt(seeds: tuple[int, ...] = SEEDS) -> dict:
+def sweep_receipt(seeds: tuple[int, ...] = SEEDS, rules=None) -> dict:
     if not seeds:
         raise ValueError("sweep requires at least one seed")
 
-    rules = PrdReference()
+    rules = rules or PrdReference()
+    engine = hasattr(rules, "commit")
     measurements = defaultdict(lambda: defaultdict(list))
     weekly = {kind: [] for kind in KINDS}
+    tier_days = {kind: [] for kind in KINDS}
+    comebacks = {kind: [] for kind in KINDS}
     cells = []
     criterion_names = {}
     for combination in product(*GRID.values()):
@@ -52,6 +55,10 @@ def sweep_receipt(seeds: tuple[int, ...] = SEEDS) -> dict:
                         measurements[criterion][metric].append(value)
             for kind, sim in result["sims"].items():
                 weekly[kind].append(round(sim.per_week(), 1))
+                comebacks[kind].append(len(sim.comeback_days))
+                day = result["tier10_day"] if kind == "steady" else sim.tier_day(rules)
+                if day is not None:
+                    tier_days[kind].append(day)
         cells.append({"inputs": parameters, "runs": len(seeds), "passes": dict(passes)})
 
     runs = len(cells) * len(seeds)
@@ -82,11 +89,13 @@ def sweep_receipt(seeds: tuple[int, ...] = SEEDS) -> dict:
         "seeds": seeds,
         "grid": GRID,
         "runs": runs,
-        "fixed_assumptions": [a for a in ASSUMPTIONS if not a.startswith(("A2 ", "A3 ", "A4 "))],
+        "fixed_assumptions": [a for a in getattr(rules, "assumptions", ASSUMPTIONS)
+                              if not a.startswith(("A2 ", "A3 ", "A4 "))],
         "varied_assumptions": [
             "A2 p mean varies; standard deviation 0.15, clamp 0.2–0.95, weights 60/30/10",
             "A3 hint share varies; no answer-shown passes",
-            "A4 level-up chance varies; reward cycle and milestone frequency unchanged",
+            ("A4 level-up stamp chance varies" if engine else
+             "A4 level-up chance varies; reward cycle and milestone frequency unchanged"),
         ],
         "verdict": "PASS" if len(criteria) == 6 and all(c["verdict"] == "PASS" for c in criteria.values()) else "FAIL",
         "criteria": criteria,
@@ -95,6 +104,12 @@ def sweep_receipt(seeds: tuple[int, ...] = SEEDS) -> dict:
             kind: {**distribution(values), "prd_about": PRD_WEEKLY_ABOUT.get(kind)}
             for kind, values in weekly.items()
         },
+        "tier10_day_by_kind": {
+            kind: {"observed_through": 200 if kind == "steady" else DAYS,
+                   "reached": len(values), "runs": runs, "day": distribution(values) if values else None}
+            for kind, values in tier_days.items()
+        },
+        "comeback_count_by_kind": {kind: distribution(values) for kind, values in comebacks.items()},
     }
 
 
@@ -122,8 +137,9 @@ def markdown(report: dict) -> str:
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="python -m evals.economy sweep")
     parser.add_argument("--out", type=Path, default=SWEEP_OUT)
+    add_rules_options(parser)
     args = parser.parse_args(argv)
-    report = sweep_receipt()
+    report = sweep_receipt(rules=load_rules(parser, args))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(markdown(report))
