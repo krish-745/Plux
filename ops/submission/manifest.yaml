@@ -1,0 +1,49 @@
+{
+  "archive": {
+    "path": "{team_code}_endterm_submission.zip",
+    "format": "password-protected ZIP",
+    "tickets": ["T184", "T159"],
+    "status": "missing"
+  },
+  "limits": {
+    "platform": "linux/arm64",
+    "gpu": false,
+    "image_bytes_exclusive": 5000000000,
+    "seed_and_volumes_bytes_soft": 2000000000
+  },
+  "artifacts": [
+    {"id": "compose", "paths": ["prototype/docker-compose.yml"], "format": "Compose YAML", "tickets": ["T149", "T158", "T159"], "status": "draft", "evidence": "prototype/compose.yaml"},
+    {"id": "env", "paths": ["prototype/.env.example"], "format": "dotenv", "tickets": ["T158"], "status": "present", "evidence": "prototype/.env.example"},
+    {"id": "readme", "paths": ["prototype/README.md"], "format": "Markdown", "tickets": ["T149", "T158"], "status": "draft", "evidence": "prototype/README.md"},
+    {"id": "seed", "paths": ["prototype/seed_data/"], "format": "CSV/JSON with supporting data and generators", "tickets": ["T103", "T123", "T185"], "status": "present", "evidence": "seed_data/"},
+    {"id": "demo", "paths": ["demo/{team_code}_demo.mp4"], "format": "MP4", "min_seconds": 180, "max_seconds": 300, "tickets": ["T163", "T184"], "status": "missing"},
+    {"id": "knowledge_base", "paths": ["data/knowledge_base/"], "format": "knowledge base extract", "tickets": ["T103", "T123"], "status": "draft", "evidence": "seed_data/kg/"},
+    {"id": "schema", "paths": ["data/schema.pdf", "data/schema.md"], "format": "PDF or Markdown", "tickets": ["T103", "T123"], "status": "missing"},
+    {"id": "sources", "paths": ["data/sources.csv"], "format": "CSV", "tickets": ["T103", "T123"], "status": "missing"},
+    {"id": "quality", "paths": ["data/data_quality_report.pdf", "data/data_quality_report.md"], "format": "PDF or Markdown", "tickets": ["T035", "T123"], "status": "missing"},
+    {"id": "profiles", "paths": ["data/student_profiles.csv", "data/student_profiles.json"], "format": "CSV or JSON", "min_profiles": 50, "tickets": ["T185"], "status": "draft", "evidence": "evals/students/profiles/"},
+    {"id": "survey", "paths": ["data/survey_summary.pdf"], "format": "PDF", "tickets": ["T183"], "status": "missing"},
+    {"id": "ux", "paths": ["product/{team_code}_ux_design.pdf"], "format": "PDF", "tickets": ["T163", "T184"], "status": "missing"},
+    {"id": "report", "paths": ["report/{team_code}_endterm_report.pdf"], "format": "PDF", "max_main_pages": 20, "tickets": ["T149", "T158", "T187", "T184"], "status": "missing"}
+  ],
+  "prototype_support": [
+    "prototype/.dockerignore", "prototype/Dockerfile",
+    "prototype/__init__.py", "prototype/pyproject.toml",
+    "prototype/sources.csv", "prototype/up.sh", "prototype/reset.sh",
+    "prototype/api/", "prototype/web/", "prototype/voice/",
+    "prototype/app/", "prototype/engine/data/",
+    "prototype/experiments/kg/", "prototype/experiments/prototype_1_3/",
+    "prototype/kg/", "prototype/kb/migrations/", "prototype/kb/src/",
+    "prototype/bank/mocks/out/", "prototype/bank/out/", "prototype/bank/games/market_making/",
+    "prototype/evals/students/profiles/", "prototype/evals/students/named/",
+    "prototype/evals/students/memory_seed.json"
+  ],
+  "credits": {
+    "prototype_sources": "prototype/sources.csv",
+    "prototype_credits": "readme",
+    "data_credits": "quality",
+    "section": "Credits",
+    "models": ["LLM_MODEL", "EMBEDDING_MODEL"],
+    "readme_links": ["report", "ux", "survey", "quality"]
+  }
+}
