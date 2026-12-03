@@ -80,8 +80,9 @@ def skill_materials(graph: str, skill: str, notes: int = 3, resources: int = 3, 
             """SELECT m.item AS id, max(m.w) AS w, nn.kind, nn.graph
                FROM kg_skill_material m JOIN kg_nodes nn ON nn.id = m.item
                JOIN kg_nodes ns ON ns.id = m.skill AND ns.kind = 'skill'
+               LEFT JOIN kg_resources r ON r.id = nn.id
                WHERE m.skill = %s AND m.type = 'covers' AND nn.kind IN ('note', 'resource')
-                 AND nn.graph = ANY(%s) AND ns.graph = ANY(%s)
+                 AND nn.graph = ANY(%s) AND ns.graph = ANY(%s) AND r.licence IS DISTINCT FROM 'proprietary'
                GROUP BY m.item, nn.kind, nn.graph ORDER BY max(m.w) DESC NULLS LAST, m.item""",
             (skill, list(visible(graph)), list(visible(graph))),
         )
@@ -217,7 +218,7 @@ def _vector_ids(cur, qv, graphs, kinds, n=POOL, within=None) -> list[str]:
         """SELECT v.item_id FROM kg_vectors v JOIN kg_nodes n ON n.id = v.item_id
            WHERE v.model = %s AND n.graph = ANY(%s) AND n.kind = ANY(%s) AND (%s::text[] IS NULL OR v.item_id = ANY(%s))
              AND (n.kind <> 'resource' OR NOT EXISTS (
-                 SELECT 1 FROM kg_resources r WHERE r.id = n.id AND r.licence = 'link_only'))
+                 SELECT 1 FROM kg_resources r WHERE r.id = n.id AND r.licence IN ('link_only', 'proprietary')))
            ORDER BY v.embedding <=> %s::halfvec, v.item_id LIMIT %s""",
         (model, list(graphs), list(kinds), within, within, vec, n))
     return [r["item_id"] for r in cur.fetchall()]
@@ -386,8 +387,8 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
                      UNION ALL
                      SELECT x.id, ts_rank_cd(x.tsv, q) FROM kg_resources x JOIN kg_nodes n ON n.id = x.id,
                             to_tsquery('english', %(q)s) q
-                     WHERE x.tsv @@ q AND n.graph = ANY(%(g)s) AND x.licence IS DISTINCT FROM 'link_only'
-                       AND (%(w)s::text[] IS NULL OR x.id = ANY(%(w)s))) t
+                     WHERE x.tsv @@ q AND n.graph = ANY(%(g)s)
+                       AND coalesce(x.licence, '') NOT IN ('link_only', 'proprietary') AND (%(w)s::text[] IS NULL OR x.id = ANY(%(w)s))) t
                    ORDER BY r DESC, id LIMIT %(n)s""",
                 {"q": q, "g": graphs, "w": within, "n": POOL})
             words = [r["id"] for r in cur.fetchall()]

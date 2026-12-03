@@ -144,6 +144,11 @@ def test_link_only_resources_are_references_not_passages():
         assert retrieve.passages("cs", "auditfjord", skills=[skill], qv=False) == []
         assert retrieve.passages("cs", "", skills=[skill], qv=("test-reference", "[1,0]")) == []
 
+        cur.execute("UPDATE kg_resources SET licence = 'proprietary' WHERE id = %s", (resource,))
+        assert retrieve.skill_materials("cs", skill)["resources"] == []
+        assert retrieve.passages("cs", "auditfjord", skills=[skill], qv=False) == []
+        assert retrieve.passages("cs", "", skills=[skill], qv=("test-reference", "[1,0]")) == []
+
 
 def test_coverage_matches_direct_sql_counts(tmp_path):
     node = _q("SELECT id, graph FROM kg_nodes WHERE graph = 'cs' ORDER BY id LIMIT 1")[0]
