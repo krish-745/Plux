@@ -28,6 +28,7 @@ SHADOW_WAIT_S = 10.0  # a shadow job in flight finishes in well under a second; 
 def run() -> dict:
     from prototype.api import admin, admin_edit, course_changes, db, engine, memory_store, offrecord, timemachine, vectors
     from prototype.api.engine2 import store as engine2_store
+    from prototype.api.plux.ledger import DEFAULT as plux_ledger
 
     t0 = time.monotonic()
     dropped = _quiesce_shadow()
@@ -49,6 +50,7 @@ def run() -> dict:
         vectors._cache.clear()
     with offrecord._lock:
         offrecord._chats.clear()
+    plux_ledger.clear()
     with timemachine._reg_lock:
         timemachine._RUN.clear()
     admin._PROOFS.clear()

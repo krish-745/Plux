@@ -10,9 +10,11 @@ import json
 
 from psycopg import sql
 
+from evals.privacy.run import live_plux_memory, remember_plux
 from prototype.api import db, kg_read
 from prototype.api.engine import world
 from prototype.api.engine2 import shadow
+from prototype.api.plux.ledger import DEFAULT as plux_ledger
 
 SID = "S026"
 API = "/api/admin/course-changes"
@@ -139,13 +141,17 @@ def test_every_p1_and_p2_table_has_a_reset_rule(client):
     assert not unplaced, f"place these in a reset group in db.py: {unplaced}"
 
 
-def test_reset_after_edits_changes_and_a_chat_equals_a_fresh_seed(client):
+def test_reset_after_edits_changes_and_a_chat_equals_a_fresh_seed(client, monkeypatch):
+    monkeypatch.setenv("PLUX_AGENT_TOOLS", "1")
+    monkeypatch.setenv("PLUX_LANES_L", "0")
     _on_test_db()
     assert client.post("/api/admin/reset").status_code == 200
     fresh_counts, fresh_catalogue, fresh_plans = _counts(), _catalogue(), _plans()
     seed_credits = {c: k.credits for c, k in world().buddy.kg.courses.items()}
 
     _dirty(client)
+    plux = remember_plux(client, SID, "resetquill")
+    assert plux["status"] == 200 and not plux["fallback"] and live_plux_memory(SID, "resetquill")
     dirty_counts, dirty_catalogue, dirty_plans = _counts(), _catalogue(), _plans()
     changed = {k for k in fresh_counts if dirty_counts.get(k) != fresh_counts[k]}
     # the case really changed the stores the reset must restore, or equality below proves nothing
@@ -159,6 +165,8 @@ def test_reset_after_edits_changes_and_a_chat_equals_a_fresh_seed(client):
 
     r = client.post("/api/admin/reset")
     assert r.status_code == 200 and len(r.json()["course_changes_undone"]) == len(CHANGES), r.text
+    assert not live_plux_memory(SID, "resetquill")
+    assert not plux_ledger.rows
     after = _counts()
     assert {k: (fresh_counts[k], after.get(k)) for k in fresh_counts if after.get(k) != fresh_counts[k]} == {}
     assert after == fresh_counts
