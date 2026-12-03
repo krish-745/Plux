@@ -40,3 +40,17 @@ Every set above has both raters' labels, a recorded agreement score (κ and exac
 
 - v55's `kg/release.py` hashes paths with the OS separator, so the bank hash fails on Windows. `evals/release_scorecard.py` normalises to `/` for now. The proper fix is `as_posix()` in `kg/release.py` (stream 4).
 - On Windows, four pack tests fail because they expect Unix file modes (0600). They pass on Linux and macOS.
+
+## Results, 4 Dec 2026 (joint labels)
+
+tech-pm and the product lead labelled every item together, one consensus answer each, stored under tech-pm and marked `joint` (`review/sets.json`). There is no independent second rating, so agreement (κ) is not measured for these sets. The κ gates (Plux, T145 calibration) still need a second, independent pass.
+
+| Gate | Result |
+| --- | --- |
+| G-EDGE CSE | PASS, 45 of 50 sensible |
+| G-EDGE AI & DS | 48 of 50 sensible, 1 unsure, so BLOCKED until that one gets y or n |
+| G-EDGE Economics | FAIL, 41 of 50 (bar 45) |
+| G-EDGE Mechanical | FAIL, 38 of 50 (bar 45) |
+| G-TAG | PASS, 20 of 20 |
+| T190 ship | Waiting on 3 unlabelled drafts (491 of 494) |
+| T208 queue | Done on the page: 47 dated, 119 studio, 8 key fixes, 85 key clashes, 170 figures |

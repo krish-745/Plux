@@ -36,6 +36,7 @@ MAX_NOTE = 2000
 
 def load_config(path: Path = CONFIG) -> dict:
     config = json.loads(path.read_text(encoding="utf-8"))
+    JOINT[:] = config.get("joint", [])
     roster = config["roster"]
     if len(roster) != 2 or len(set(roster)) != 2 or not set(roster) <= ROLES:
         raise ValueError("roster must name two different team roles")
@@ -175,6 +176,9 @@ def load_items(entry: dict, repo: Path = REPO) -> list[dict]:
 
 # ---------- saving ----------
 
+JOINT: list[str] = []  # set from sets.json "joint": both people decided every answer together
+
+
 def save_label(entry: dict, rater: str, item: dict, label: str, note: str, repo: Path = REPO) -> dict:
     """Validate and store one decision. An empty label clears it (undo)."""
     if label and label not in {c["value"] for c in entry["choices"]}:
@@ -189,9 +193,12 @@ def save_label(entry: dict, rater: str, item: dict, label: str, note: str, repo:
         rows.pop(item["key"], None)
     else:
         row = {"key": item["key"], "label": label, "note": note}
+        if JOINT:
+            row["joint"] = list(JOINT)
         if entry["kind"] == "pack":
             rating = {**item["record"], "item_id": item["key"], "rater_handle": rater, "label": label,
-                      "label_detail": {"source": "review-page"}, "rationale": note}
+                      "label_detail": {"source": "review-page", **({"joint_review": list(JOINT)} if JOINT else {})},
+                      "rationale": note}
             validate_rating(rating)
             row["rating"] = rating
         rows[item["key"]] = row
@@ -226,7 +233,8 @@ def merge(config: dict, repo: Path = REPO) -> list[str]:
         for row in rows:
             a, b = stores[first].get(key(row), {}), stores[second].get(key(row), {})
             row["label"], row["label_b"] = a.get("label", ""), b.get("label", "")
-            row["note"] = " | ".join(f"{who}: {r['note']}" for who, r in ((first, a), (second, b)) if r.get("note"))
+            row["note"] = " | ".join(f"{'joint' if r.get('joint') else who}: {r['note']}"
+                                     for who, r in ((first, a), (second, b)) if r.get("note"))
         buffer = io.StringIO()
         writer = csv.DictWriter(buffer, fields, lineterminator="\n")
         writer.writeheader()

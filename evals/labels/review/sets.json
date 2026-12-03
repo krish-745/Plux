@@ -3,6 +3,11 @@
     "tech-pm",
     "product-lead"
   ],
+  "joint": [
+    "tech-pm",
+    "product-lead"
+  ],
+  "joint_note": "3-4 Dec 2026: tech-pm and the product lead labelled every item together, one consensus answer each, saved under tech-pm. No independent second rating, so agreement (kappa) is not measured for these.",
   "sets": [
     {
       "id": "g-edge-v55",

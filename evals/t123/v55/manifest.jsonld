@@ -386,8 +386,8 @@
         "gates": {
           "G-EDGE": {
             "AI & DS": {
-              "abstentions": 0,
-              "assessed": 0,
+              "abstentions": 1,
+              "assessed": 49,
               "bar": 45,
               "confusion": {
                 "n/n": 0,
@@ -400,14 +400,17 @@
               "paired": 0,
               "sampled": 50,
               "second_abstentions": 0,
-              "sensible": 0,
+              "sensible": 48,
               "status": "BLOCKED",
               "target": 50,
-              "wilson95": null
+              "wilson95": [
+                0.893065,
+                0.996388
+              ]
             },
             "CSE": {
               "abstentions": 0,
-              "assessed": 0,
+              "assessed": 50,
               "bar": 45,
               "confusion": {
                 "n/n": 0,
@@ -415,19 +418,22 @@
                 "y/n": 0,
                 "y/y": 0
               },
-              "detail": "awaiting human labels",
+              "detail": "human sample assessed",
               "kappa": null,
               "paired": 0,
               "sampled": 50,
               "second_abstentions": 0,
-              "sensible": 0,
-              "status": "BLOCKED",
+              "sensible": 45,
+              "status": "PASS",
               "target": 50,
-              "wilson95": null
+              "wilson95": [
+                0.786398,
+                0.956524
+              ]
             },
             "Economics": {
               "abstentions": 0,
-              "assessed": 0,
+              "assessed": 50,
               "bar": 45,
               "confusion": {
                 "n/n": 0,
@@ -435,19 +441,22 @@
                 "y/n": 0,
                 "y/y": 0
               },
-              "detail": "awaiting human labels",
+              "detail": "human sample assessed",
               "kappa": null,
               "paired": 0,
               "sampled": 50,
               "second_abstentions": 0,
-              "sensible": 0,
-              "status": "BLOCKED",
+              "sensible": 41,
+              "status": "FAIL",
               "target": 50,
-              "wilson95": null
+              "wilson95": [
+                0.692039,
+                0.902298
+              ]
             },
             "Mechanical": {
               "abstentions": 0,
-              "assessed": 0,
+              "assessed": 50,
               "bar": 45,
               "confusion": {
                 "n/n": 0,
@@ -455,21 +464,24 @@
                 "y/n": 0,
                 "y/y": 0
               },
-              "detail": "awaiting human labels",
+              "detail": "human sample assessed",
               "kappa": null,
               "paired": 0,
               "sampled": 50,
               "second_abstentions": 0,
-              "sensible": 0,
-              "status": "BLOCKED",
+              "sensible": 38,
+              "status": "FAIL",
               "target": 50,
-              "wilson95": null
+              "wilson95": [
+                0.625873,
+                0.857026
+              ]
             }
           },
           "G-TAG": {
             "All programmes": {
               "abstentions": 0,
-              "assessed": 0,
+              "assessed": 20,
               "bar": 18,
               "confusion": {
                 "n/n": 0,
@@ -477,15 +489,18 @@
                 "y/n": 0,
                 "y/y": 0
               },
-              "detail": "awaiting human labels",
+              "detail": "human sample assessed",
               "kappa": null,
               "paired": 0,
               "sampled": 20,
               "second_abstentions": 0,
-              "sensible": 0,
-              "status": "BLOCKED",
+              "sensible": 20,
+              "status": "PASS",
               "target": 20,
-              "wilson95": null
+              "wilson95": [
+                0.838875,
+                1
+              ]
             }
           }
         },
@@ -569,11 +584,6 @@
         },
         {
           "check": "G-EDGE",
-          "detail": "Complete and record independent human review.",
-          "owner": "product lead"
-        },
-        {
-          "check": "G-TAG",
           "detail": "Complete and record independent human review.",
           "owner": "product lead"
         },

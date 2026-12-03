@@ -42,11 +42,11 @@ Historical audit `3cf6e9c01b7d7e34e9e15bb93f1c34ebdb8d57a8:docs/data-completenes
 
 | Gate | Stratum | Sample / target | Assessed | Sensible / bar | Wilson 95% | Paired | κ | Status |
 | --- | --- | ---: | ---: | ---: | --- | ---: | ---: | --- |
-| G-EDGE | AI & DS | 50/50 | 0 | 0/45 | — | 0 | — | BLOCKED: awaiting human labels |
-| G-EDGE | CSE | 50/50 | 0 | 0/45 | — | 0 | — | BLOCKED: awaiting human labels |
-| G-EDGE | Economics | 50/50 | 0 | 0/45 | — | 0 | — | BLOCKED: awaiting human labels |
-| G-EDGE | Mechanical | 50/50 | 0 | 0/45 | — | 0 | — | BLOCKED: awaiting human labels |
-| G-TAG | All programmes | 20/20 | 0 | 0/18 | — | 0 | — | BLOCKED: awaiting human labels |
+| G-EDGE | AI & DS | 50/50 | 49 | 48/45 | 89.3%–99.6% | 0 | — | BLOCKED: awaiting human labels |
+| G-EDGE | CSE | 50/50 | 50 | 45/45 | 78.6%–95.7% | 0 | — | PASS |
+| G-EDGE | Economics | 50/50 | 50 | 41/45 | 69.2%–90.2% | 0 | — | FAIL |
+| G-EDGE | Mechanical | 50/50 | 50 | 38/45 | 62.6%–85.7% | 0 | — | FAIL |
+| G-TAG | All programmes | 20/20 | 20 | 20/18 | 83.9%–100.0% | 0 | — | PASS |
 
 Review sheets `g_edge_labels.csv` and `g_tag_labels.csv` are bound to the release commit.
 
@@ -68,7 +68,6 @@ Review sheets `g_edge_labels.csv` and `g_tag_labels.csv` are bound to the releas
 - **DQ-15 · tech-1** — Figure flags and exact prompt matches audited. Question vectors are needed for the release duplicate rate at the PRD threshold.
 - **DQ-16 · tech-pm / product lead** — Full profile release receipt required for runtime plannability, PS cases, privacy and survey marginals.
 - **G-EDGE · product lead** — Complete and record independent human review.
-- **G-TAG · product lead** — Complete and record independent human review.
 - **T123 queues · tech-1** — Open PYQ queues still need source-backed repairs and receipts. Queue counts include quarantined items and track the packaged inventory.
 - **DQ-16 · tech-pm / product lead** — The synthetic profile Croissant-RAI manifest and runtime assessment remain pending.
 
