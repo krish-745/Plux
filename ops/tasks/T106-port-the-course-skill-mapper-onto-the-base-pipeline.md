@@ -2,15 +2,22 @@
 id: T106
 type: task
 owner: tech-1
-status: open
+status: done
 stream: 4
 approver: tech-lead
 replaces: [T063]
 links: [T103, T186]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 # T106: Port the course-skill mapper onto the base's course-change pipeline
+
+
+**Completed on 6.4 Unified Backend (4 Dec).** Merged as `e7be55df` in
+`wbs/6.4-unified-backend`. The course-change regression and live same-thread
+reply passed. The tested move covers a change of semester. Use the course-change
+lab or API to add, remove or hide courses and the admin retirement control to
+take a question out of use.
 
 **Why:** The base already runs the course-change pipeline (E15, `6959c0a9`). The mapper on `4.1-course-skill-mapping` targets the old path and conflicts in 6 places.
 

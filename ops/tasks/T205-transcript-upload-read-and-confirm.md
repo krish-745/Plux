@@ -2,12 +2,12 @@
 id: T205
 type: task
 owner: tech-3
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 links: [T198, T199, T133, T186, T206, T207]
 assigned_by: tech-pm
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 # T205: Upload your transcript, check it, done
 
@@ -127,3 +127,5 @@ Only come back to OCR if the organisers say images are blocked in judging. If th
 **Streams:** 5 for the record and API, 1 for the screens. Base: `origin/wbs/6.4-unified-backend`. Run `scripts/base-check.sh` before the first commit. Merges go through the tech lead's windows.
 
 **3 Dec, tech-3:** built on `wbs/5.48-t205-transcript-upload` (base + T198). The model reads page images through `litellm.completion`; upload and confirm routes are built, and nothing saves without Confirm. Made-up eval: clean PDFs 100%, photos 100% (bars 95/85), about $0.012 and 3 to 6 s a page. Open: screens (product lead), egress test fails on chat routing on the base too (tech lead). Notes: `evals/t205/README.md`.
+
+**4 Dec, tech-3:** status doing. Results for the tech lead are in `evals/t205/results/RESULTS.md`, with saved model replies so they can be checked without credit. Made-up transcripts 100% on PDFs and photos. Hard photos: dust, upside down, dark and EXIF 99 to 100%; sideways 83 to 87.5%; blur and 600 px fail and produce made-up rows. Public real phone photos (CORD v2 receipts): upright prices and totals are right; the model corrects spellings, and sideways photos misread names. Next, about $0.10: a "copy exactly" instruction, a blur and small-photo retake check, and a second read for sideways pages. Still open: screens (product lead), real-transcript accuracy (needs a hand-labelled answer key), and a merge window (tech lead). Last commit ebf896a0.
