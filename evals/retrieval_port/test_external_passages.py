@@ -106,3 +106,22 @@ def test_public_port_preserves_legacy_callers_and_external_citations(monkeypatch
     assert check_gold.external_hit(external, "xsrc_example", [2], ["design_skill"])
     assert not check_gold.external_hit(external, "xsrc_example", [3], ["design_skill"])
     assert not check_gold.external_hit(external, "xsrc_example", [2], ["wrong_skill"])
+
+
+def test_external_only_checks_the_dedicated_gold_file(monkeypatch):
+    rows = check_gold._rows(check_gold.GOLD_EXTERNAL)
+    assert rows
+    expected = {}
+    for _, row, _ in rows:
+        assert row is not None and row.get("source_id")
+        expected[(row["graph"], row["query"])] = row
+
+    def search(graphs, query, *, k):
+        assert k == 5
+        [graph] = graphs
+        row = expected.pop((graph, query))
+        return [{"source_id": row["source_id"], "pages": row["pages"], "skill_ids": row["skills"]}]
+
+    monkeypatch.setattr(retrieval_port, "external_passages", search)
+    assert check_gold.main(["--external-only"]) == 0
+    assert not expected
