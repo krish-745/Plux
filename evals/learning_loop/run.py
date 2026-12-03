@@ -30,7 +30,7 @@ STUDY_GAP_DAYS = 21
 
 
 def _snapshot(world, student: str, topic: str) -> dict:
-    from experiments.prototype_1.verify import verify_plan
+    from experiments.prototype_1_3.verify import verify_plan
 
     version, plan = world.latest(student)
     week = plan["week"]
@@ -73,7 +73,7 @@ def _fresh_review_pool(world, student: str, topic: str) -> set[str]:
 @contextmanager
 def _prefer_fresh_review(world, student: str, topic: str):
     """Filter only the target's due review before the real planner applies time and review caps."""
-    from experiments.prototype_1 import micro
+    from experiments.prototype_1_3 import micro
 
     with world.lock:
         now = world.clock(student)

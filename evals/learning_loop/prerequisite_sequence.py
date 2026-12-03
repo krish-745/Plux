@@ -12,7 +12,7 @@ from evals.learning_loop.bank_comparison import _new_world, _waves
 from evals.learning_loop.candidate_bank import staged_generated_questions
 from evals.learning_loop.proof import _fork, _holds, _inventory, replay_prerequisite
 from evals.metamorphic import run as meta
-from experiments.prototype_1 import micro, orchestrator
+from experiments.prototype_1_3 import micro, orchestrator
 
 FIRST = "programming_paradigms_overview"
 SECOND = "c_struct_basics"

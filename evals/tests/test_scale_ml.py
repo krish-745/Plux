@@ -1,4 +1,7 @@
+import os
 from collections import Counter
+
+import pytest
 
 from evals.learning_loop.scale_ml import FORMS, SKILLS, generate
 
@@ -64,9 +67,7 @@ def test_fixed_reference_keys_and_multiple_seed_outputs():
         assert len({row["question_text"] for row in generated}) == 72
 
 
-def test_all_candidates_pass_stage_validator_and_actual_disposable_loader_audit():
-    from evals.learning_loop.question_wave import audit_wave
-    from evals.metamorphic import run as meta
+def test_all_candidates_pass_shape_and_grading_checks():
     from kg.gates.g1_shape import check as g1
     from prototype.api.grading import parse_key
 
@@ -75,8 +76,16 @@ def test_all_candidates_pass_stage_validator_and_actual_disposable_loader_audit(
     for row in groups["cs"]:
         assert not g1({**row, "kind": "question"}, row)
         assert parse_key("mcq", row["answer"], row["options"]).gradable
+
+
+def test_all_candidates_pass_disposable_loader_audit():
+    if not os.environ.get("P1_TEST_DB_ADMIN") or not os.environ.get("P1_TEST_DB", "").startswith("funda_test_"):
+        pytest.skip("Set a disposable P1_TEST_DB_ADMIN and a funda_test_ database for ML candidate admission")
+    from evals.learning_loop.question_wave import audit_wave
+    from evals.metamorphic import run as meta
+
     assert meta._ensure_env_and_db()
-    report = audit_wave(groups)
+    report = audit_wave(generate(31))
     assert report["draft_questions"] == 72
     assert set(report["skills"]) == set(SKILLS)
     for skill, result in report["skills"].items():

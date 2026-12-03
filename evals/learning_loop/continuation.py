@@ -5,7 +5,7 @@ from collections import Counter
 from unittest.mock import patch
 
 from evals.learning_loop.proof import replay_prerequisite
-from experiments.prototype_1 import divergence, micro, verify
+from experiments.prototype_1_3 import divergence, micro, verify
 
 
 def _waiting(week: dict) -> dict:

@@ -12,7 +12,7 @@ from evals.learning_loop.bank_comparison import _new_world, _waves
 from evals.learning_loop.candidate_bank import staged_generated_questions
 from evals.learning_loop.continuation import _trial, replay_continuation
 from evals.metamorphic import run as meta
-from experiments.prototype_1 import micro, settings
+from experiments.prototype_1_3 import micro, settings
 from prototype.api import db, engine, kg_read, llm
 
 PREREQUISITE = "programming_paradigms_overview"

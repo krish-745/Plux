@@ -17,8 +17,8 @@ import yaml
 from evals.learning_loop.cohort import MINIMUM_POOL, _first_week
 from evals.metamorphic import run as meta
 from evals.students.records import counted, open_backlogs
-from experiments.prototype_1 import macro, ordinance, realdata, transcript_rules
-from experiments.prototype_1.schemas import StudentProfile
+from experiments.prototype_1_3 import macro, ordinance, realdata, transcript_rules
+from experiments.prototype_1_3.schemas import StudentProfile
 
 RECORDS = meta.ROOT / "evals" / "students" / "records"
 STUDENTS = tuple(f"R{n:03d}" for n in range(1, 32))
@@ -160,7 +160,7 @@ def _adapt_profile(world, raw, aliases, row):
 
 
 def _load_and_plan(world, profile, row):
-    from experiments.prototype_1 import orchestrator
+    from experiments.prototype_1_3 import orchestrator
 
     # Observe the stock solver and verifier calls so a rejected candidate can be audited too.
     solve, verify = world.buddy._macro, orchestrator.verify_plan

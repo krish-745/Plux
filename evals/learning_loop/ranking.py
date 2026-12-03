@@ -10,11 +10,11 @@ from dataclasses import replace
 from math import fsum
 from pathlib import Path
 
-from experiments.prototype_1 import macro, micro, realdata, transcript_rules, verify
-from experiments.prototype_1.event_store import Store
-from experiments.prototype_1.graph import Goal, KnowledgeGraph
-from experiments.prototype_1.rules import DEFAULT_RULES, REAL_RULES
-from experiments.prototype_1.schemas import Calibration, SkillKTState, StudentProfile
+from experiments.prototype_1_3 import macro, micro, realdata, transcript_rules, verify
+from experiments.prototype_1_3.event_store import Store
+from experiments.prototype_1_3.graph import Goal, KnowledgeGraph
+from experiments.prototype_1_3.rules import DEFAULT_RULES, REAL_RULES
+from experiments.prototype_1_3.schemas import Calibration, SkillKTState, StudentProfile
 from prototype.api import programmes
 from prototype.api.engine2 import fit_band
 

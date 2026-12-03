@@ -24,7 +24,7 @@ MAX_REPLAYS = 24
 
 
 def _profile_metadata(world, raw: dict, row: dict) -> None:
-    from experiments.prototype_1 import realdata
+    from experiments.prototype_1_3 import realdata
     from prototype.api import goal_graphs, programmes
 
     programme = raw["programme"]
@@ -172,7 +172,7 @@ def _rank_targets(rows: list[dict], coverage: dict) -> list[dict]:
 
 def _intake_profile(world, sid, raw, row, pool, names, aliases) -> None:
     from evals.learning_loop.proof import _exposures
-    from experiments.prototype_1 import orchestrator
+    from experiments.prototype_1_3 import orchestrator
 
     # Capture rejected plans too, while preserving the planner's verifier and rejection.
     verify = orchestrator.verify_plan
@@ -214,7 +214,7 @@ def _intake_profile(world, sid, raw, row, pool, names, aliases) -> None:
 
 
 def build_intake(world, *, students: tuple[str, ...] = (), progress: bool = False) -> dict:
-    from experiments.prototype_1 import realdata
+    from experiments.prototype_1_3 import realdata
     from prototype.api import kg_read
 
     discovered = dict(meta.discover_dev_students())

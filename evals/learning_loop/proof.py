@@ -8,9 +8,9 @@ from contextlib import ExitStack, closing, contextmanager, nullcontext
 from copy import copy
 from unittest.mock import patch
 
-from experiments.prototype_1 import micro, settings, triggers
-from experiments.prototype_1.orchestrator import PlanInvalid
-from experiments.prototype_1.stats import sigmoid
+from experiments.prototype_1_3 import micro, settings, triggers
+from experiments.prototype_1_3.orchestrator import PlanInvalid
+from experiments.prototype_1_3.stats import sigmoid
 from prototype.api import db, flags, grading, kg_read
 from prototype.api.engine import PROOF_TRUST, World
 

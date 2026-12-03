@@ -14,7 +14,7 @@ from evals.learning_loop.proof import (
     replay_prerequisite,
 )
 from evals.metamorphic import run as meta
-from experiments.prototype_1 import micro, settings
+from experiments.prototype_1_3 import micro, settings
 from prototype.api import db, engine, grading, kg_read, llm
 
 
