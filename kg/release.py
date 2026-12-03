@@ -30,7 +30,7 @@ COMPLETENESS_QUARANTINE = HERE / "gates" / "served_completeness_quarantine.json"
 
 sys.path.insert(0, str(HERE / "gates"))
 from g1_shape import check as g1, context_review_matches  # noqa: E402
-from keygates import receipt_matches  # noqa: E402
+from keygates import g4_receipts, prompt_fingerprint, receipt_matches  # noqa: E402
 
 
 def read(graph, name, seed=SEED):
@@ -55,7 +55,7 @@ def bank_sha(graphs, seed=SEED):
     for policy in ("gates/g1_shape.py", "gates/pyq_context_review.json",
                    "gates/pyq_source_metadata.json", "gates/pyq_key_normalizations.json", "gates/keygates.py",
                    "gates/g3_legacy_pins.json", "gates/g3_serving_quarantine.json",
-                   "gates/served_completeness_quarantine.json", "release.py"):
+                   "gates/served_completeness_quarantine.json", "gates/g4_receipts.json", "release.py"):
         h.update(f"{policy}\n".encode())
         h.update((HERE / policy).read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
@@ -89,6 +89,7 @@ def judge(g, seed=SEED):
     grading = {r["question_id"]: r for r in read(g, "kg_answer_grading", seed)}
     stems = {q["id"]: q for q in qs}
     receipts = g3_receipts(g)
+    generated_receipts = g4_receipts()
     quarantined = serving_quarantine()
     historical_pins = json.loads(G3_PINS.read_text(encoding="utf-8"))["by_graph"].get(g, {})
     for q in sorted(qs, key=lambda x: x["id"]):
@@ -97,7 +98,8 @@ def judge(g, seed=SEED):
         answer = by_q.get(q["id"]) or {}
         stem = stems.get(q.get("stem_id"))
         fails = g1(q, answer, stem)
-        code_key = q["source"] == "generated" and grading.get(q["id"], {}).get("checked_by") not in (None, "anchor")
+        has_marker = q["source"] == "generated" and grading.get(q["id"], {}).get("checked_by") not in (None, "anchor")
+        code_key = has_marker and generated_receipts.get(q["id"]) == prompt_fingerprint(q, answer, stem)
         receipt = receipts.get(q["id"])
         agreed = receipt_matches(q, answer, stem, receipt, historical_pins.get(q["id"]))
         eligible = q["id"] not in quarantined and not fails and q["format"] in OBJECTIVE
@@ -126,7 +128,7 @@ def manifest(version):
         for q, fails, code_key, agreed, tier in judge(g):
             gates["G1"]["pass" if not fails else "fail"] += 1
             if q["source"] == "generated":
-                gates["G4"]["pass" if code_key else "not run (hand-anchored key)"] += 1
+                gates["G4"]["pass" if code_key else "no matching code receipt"] += 1
             if agreed:
                 gates["G3"]["pass"] += 1
                 validated += 1
