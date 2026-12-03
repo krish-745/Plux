@@ -5,6 +5,7 @@ It re-checks every rule from the catalogue and the profile alone. An empty list 
 
 from __future__ import annotations
 
+from app.planner.transcript_config import CONFIG
 from experiments.prototype_1_3.graph import KnowledgeGraph, fixed_load
 from experiments.prototype_1_3.schemas import SkillKTState, StudentProfile
 
@@ -31,6 +32,7 @@ def verify_plan(
     v: list[str] = []
     sems = {int(s): cs for s, cs in plan.get("semesters", {}).items()}
     placed: dict[str, int] = {}
+    near_floor = profile.cgpa_known and profile.cgpa < CONFIG.cgpa_floor + CONFIG.near_floor_margin
     v += _ide_violations(sems, kg)
     if profile.registered_courses and "semesters" in plan:  # no change to a registered semester until it ends
         now = set(sems.get(profile.current_semester, []))
@@ -55,13 +57,17 @@ def verify_plan(
             credits += 0 if c in own else course.credits  # the programme's own courses do not use the extra headroom
             if not _runs_in(course, s, profile.current_semester):
                 v.append(f"{c} is not offered in semester {s} (programme semester {course.semester})")
-            if profile.cgpa < course.min_cgpa:
+            if not profile.cgpa_known and course.min_cgpa > 0:
+                v.append(f"{c}: CGPA_UNKNOWN (min_cgpa {course.min_cgpa})")
+            elif profile.cgpa_known and profile.cgpa < course.min_cgpa:
                 v.append(f"{c} needs CGPA {course.min_cgpa}")
             if c in profile.completed_courses:
                 v.append(f"{c} already completed")
             if c in profile.locked_out_nodes:
                 v.append(f"{c} was rejected by the student")
         cap = profile.next_sem_credit_headroom if s == profile.current_semester else rules.get("max_credits_per_sem", 8)
+        if cap is not None and near_floor:
+            cap = min(cap, CONFIG.normal_load_credits)
         if cap is not None and credits > cap:
             v.append(f"semester {s}: {credits} credits over the cap of {cap}")
     tot_cap, hrs_cap = rules.get("max_total_credits_per_sem"), rules.get("max_contact_hours_per_sem")
@@ -87,8 +93,11 @@ def verify_plan(
     electives = sum(
         1 for c in placed if c in kg.courses and kg.courses[c].course_type == "Open_Elective" and c not in own
     )
-    if electives > profile.remaining_open_electives:
-        v.append(f"{electives} open electives, only {profile.remaining_open_electives} slots")
+    slots = profile.remaining_open_electives
+    if near_floor:
+        slots = min(slots, CONFIG.max_electives_near_floor)
+    if electives > slots:
+        v.append(f"{electives} open electives, only {slots} slots")
     by_slot: dict[str, list[str]] = {}
     for c in sorted(placed):
         if c in kg.courses and kg.courses[c].elective_slot:

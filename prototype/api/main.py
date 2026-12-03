@@ -459,8 +459,7 @@ class GoalReq(BaseModel):
 
 @app.post("/api/students/{sid}/goal", response_model=dict)
 def change_goal(sid: str, body: GoalReq) -> dict | JSONResponse:
-    """6.4: a tap applies through `_ui_change` (change log, undo). Codex: an unknown goal is 422, and a goal no valid
-    plan can meet comes back as the blocked answer instead of an error."""
+    """Apply a goal tap through the change log and undo path, or return the planner's refusal."""
     try:
         out = _ui_change(sid, "change_goal", {"goal_id": body.goal_id})
     except KeyError as e:
@@ -470,6 +469,8 @@ def change_goal(sid: str, body: GoalReq) -> dict | JSONResponse:
     except PlanInvalid:
         blocked = levers_router.blocked_answer("plan_invalid", "The proposed plan failed verification.", None)
         return JSONResponse(blocked, status_code=409)
+    if isinstance(out, JSONResponse):
+        return out
     if out.get("changed"):  # memory v2 (Part 3 §3.8): goals memories learned before the change ask "Still true?"
         from prototype.api import memory_store
 
@@ -503,11 +504,13 @@ def profile_update(sid: str, body: onboarding.ProfileUpdate) -> dict:
         return _ui_change(sid, "set_hours", {"hours_per_week": body.hours_per_week})
     before = planlog.inputs_of(w, _sid(sid))
     out = onboarding.profile_update(w, sid, body)
+    if "error" in out:
+        return levers_router.refusal_response(out)
     planlog.record(w, sid, out, origin="student_ui", kind="profile", control="log_only", before=before)
     return {**reasons.scrub(out), "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}
 
 
-def _ui_change(sid: str, kind: str, payload: dict) -> dict:
+def _ui_change(sid: str, kind: str, payload: dict) -> dict | JSONResponse:
     """A direct tap on a plan screen (Part 4 §4.7.1 case 3): the tap is the decision, so it applies at once, with Undo
     where an inverse exists. Every change gets a change-log row."""
     from prototype.api import control
@@ -516,14 +519,16 @@ def _ui_change(sid: str, kind: str, payload: dict) -> dict:
     sid = _sid(sid)
     if kind == "reject_course" and payload.get("code") not in w.kg.courses:
         raise HTTPException(404, f"unknown course {payload.get('code')!r}")
-    before = planlog.inputs_of(w, sid)
+    before = None if kind == "change_goal" and w.store.latest_plan(sid) is None else planlog.inputs_of(w, sid)
     out = w.apply(sid, kind, payload)
     if not out.get("valid"):
+        if kind in ("change_goal", "set_hours") and "error" in out:
+            return levers_router.refusal_response({"error": out["error"], "detail": out["detail"]})
         raise HTTPException(422, out.get("blocked_by") or "that change isn't allowed")
     ctl, _ = control.decide(kind, "student_ui")
     planlog.record(w, sid, out, origin="student_ui", kind=kind, control=ctl, before=before, payload=payload)
     return {**reasons.scrub(out), "control": ctl, "undo": {"version": out["version"]} if out.get("changed")
-            and ctl == "apply_undo" else None,
+            and before is not None and ctl == "apply_undo" else None,
             "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}
 
 

@@ -17,16 +17,20 @@ import copy
 
 from experiments.prototype_1_3 import coverage, divergence, macro, micro, ordinance, settings, triggers
 from experiments.prototype_1_3.event_store import Store
-from experiments.prototype_1_3.graph import Course, KnowledgeGraph
+from experiments.prototype_1_3.graph import Course, Goal, KnowledgeGraph
 from experiments.prototype_1_3.narrate import narrate
 from experiments.prototype_1_3.normalizer import normalize_signal
+from experiments.prototype_1_3.outcomes import blocked_answer, missing_rule, planning_answer, unpublished_note
 from experiments.prototype_1_3.rules import DEFAULT_RULES, T3_UNLOCK_MODES
-from experiments.prototype_1_3.schemas import EvidenceEvent, PlanDelta, SkillKTState
+from experiments.prototype_1_3.schemas import EvidenceEvent, PlanDelta, SkillKTState, StudentProfile
 from experiments.prototype_1_3.verify import verify_plan
 
 
 class PlanInvalid(RuntimeError):
     pass
+
+
+GOAL_PLANNING_MAP = "goal_planning_map"
 
 
 class Buddy:
@@ -53,11 +57,14 @@ class Buddy:
 
     def _macro(self, student_id: str, requests=None) -> macro.MacroResult:
         p = self.store.profile(student_id)
+        return self._solve(p, self.store.planning_states(student_id), requests)
+
+    def _solve(self, profile: StudentProfile, states: dict[str, SkillKTState], requests=None) -> macro.MacroResult:
         return macro.solve_macro(
-            p,
-            self.kg.goals[p.goal_id],
+            profile,
+            self.kg.goals[profile.goal_id],
             self.kg,
-            self.store.planning_states(student_id),
+            states,
             requests=requests,
             rules=self.rules,
         )
@@ -73,14 +80,17 @@ class Buddy:
             programme=old.get("programme", {}),
         )
 
-    def _compose(self, student_id: str, mres: macro.MacroResult, remediation: dict, decisions: dict) -> dict:
-        p = self.store.profile(student_id)
-        states = self.store.planning_states(student_id)
+    def _compose(self, student_id: str, mres: macro.MacroResult, remediation: dict, decisions: dict, *,
+                 profile: StudentProfile | None = None, states: dict[str, SkillKTState] | None = None) -> dict:
+        p = self.store.profile(student_id) if profile is None else profile
+        states = self.store.planning_states(student_id) if states is None else states
         goal = self.kg.goals[p.goal_id]
         decisions = divergence.settle(decisions, goal, states)
         gaps = divergence.gap_paths(decisions, goal, self.kg, states)
+        notes = self._goal_notes(goal)
         return {
             "goal_id": p.goal_id,
+            **({"notes": notes} if notes else {}),
             "coverage": coverage.coverage(goal, self.kg, p, mres.semesters, mres.excluded),
             "standing": ordinance.standing(p.cgpa if p.cgpa_known else None, p.consecutive_low_cpi_semesters),
             "semesters": {str(s): cs for s, cs in mres.semesters.items()},
@@ -105,6 +115,17 @@ class Buddy:
             "method": self.method,
         }
 
+    def _goal_notes(self, goal: Goal) -> list[dict]:
+        missing_courses = sorted(set(goal.courses).difference(self.kg.courses))
+        has_source = (
+            self.kg.ext_goal_targets.get(goal.id)
+            or any(code in self.kg.courses for code in goal.courses)
+            or any(self.kg.courses_teaching(t) or self.kg.resources_for(t) for t in goal.targets)
+        )
+        notes = [] if has_source else [unpublished_note(GOAL_PLANNING_MAP, "this goal")]
+        notes.extend(unpublished_note(code, code) for code in missing_courses)
+        return notes
+
     def _option_details(self, student_id: str, plan: dict, topics=None) -> dict:
         p = self.store.profile(student_id)
         states = self.store.planning_states(student_id)
@@ -119,6 +140,47 @@ class Buddy:
     def options(self, student_id: str) -> dict:
         """The T4 offers open right now, with current evidence and the cost of each option."""
         return self._option_details(student_id, self._current(student_id))
+
+    def valid_candidate(self, plan: dict, profile: StudentProfile, states: dict[str, SkillKTState]) -> bool:
+        return not verify_plan(plan, profile, self.kg, states, self.rules)
+
+    def _macro_plan(self, profile: StudentProfile, states: dict[str, SkillKTState], old: dict,
+                    result: macro.MacroResult) -> dict:
+        return self._compose(profile.student_id, result, _prune_remediation(old.get("remediation", {}), states),
+                             old.get("decisions", {}), profile=profile, states=states)
+
+    def _solve_profile(self, profile: StudentProfile, states: dict[str, SkillKTState]) -> tuple[dict, macro.MacroResult]:
+        latest = self.store.latest_plan(profile.student_id)
+        result = self._solve(profile, states)
+        plan = self._macro_plan(profile, states, latest[1] if latest else {}, result)
+        return plan, result
+
+    def prepare_profile(self, profile: StudentProfile, states: dict[str, SkillKTState]) -> tuple[dict, list[str]]:
+        """Solve and verify a proposed profile before persisting any of it."""
+        plan, result = self._solve_profile(profile, states)
+        violations = verify_plan(plan, profile, self.kg, states, self.rules)
+        if violations:
+            gates = [f"{code}: {result.excluded[code]}" for code in sorted(profile.registered_courses)
+                     if result.excluded.get(code, "").startswith("CGPA_BELOW_MIN")]
+            if gates:
+                raise macro.RulesInfeasible(gates)
+            raise PlanInvalid(str(violations))
+        return plan, result.mus
+
+    def _horizon_refusal(self, profile: StudentProfile, plan: dict, states: dict[str, SkillKTState]) -> dict | None:
+        if plan["coverage"]["level"] != "none" or plan["week"].get("self_study"):
+            return None
+        goal = self.kg.goals[profile.goal_id]
+        if any(states[t].proficiency_demonstrated for t in goal.targets):
+            return None
+        courses = sorted(set(goal.courses) | {c for t in goal.targets for c in self.kg.courses_teaching(t)})
+        pending = [c for c in courses if c in self.kg.courses and c not in profile.completed_courses]
+        horizon = macro.semesters(profile)
+        if pending and not any(macro.allowed_in(self.kg.courses[c], term, profile.current_semester)
+                               for c in pending for term in horizon):
+            return blocked_answer("PLANNING_HORIZON",
+                                  f"{', '.join(pending)} cannot be offered by semester {profile.last_semester}.")
+        return None
 
     def _finish(
         self,
@@ -157,11 +219,29 @@ class Buddy:
             "explanation": explanation,
         }
 
-    def initial_plan(self, student_id: str) -> dict:
-        plan = self._compose(student_id, self._macro(student_id), {}, {})
+    def prepare_initial_plan(self, profile: StudentProfile, states: dict[str, SkillKTState]) -> dict:
+        if profile.current_semester > profile.last_semester:
+            return blocked_answer("PLANNING_HORIZON", "There are no semesters left in the planning horizon.")
+        try:
+            plan = self._compose(profile.student_id, self._solve(profile, states), {}, {},
+                                 profile=profile, states=states)
+        except (macro.RulesInfeasible, macro.PlanningTimeout) as error:
+            return planning_answer(error)
+        if outcome := self._horizon_refusal(profile, plan, states):
+            return outcome
+        if not self.valid_candidate(plan, profile, states):
+            return blocked_answer("plan_invalid", "The first plan failed verification.")
+        return {"plan": plan}
+
+    def save_initial_plan(self, student_id: str, plan: dict) -> dict:
         out = self._finish(student_id, plan, "INIT", "first plan", None, {}, [])
         self.register(student_id)
         return out
+
+    def initial_plan(self, student_id: str) -> dict:
+        profile = self.store.profile(student_id)
+        out = self.prepare_initial_plan(profile, self.store.planning_states(student_id))
+        return out if "error" in out else self.save_initial_plan(student_id, out["plan"])
 
     def register(self, sid: str) -> None:
         """Fix the current semester's courses as the student's registration (electives and IDE included)."""
@@ -351,9 +431,125 @@ class Buddy:
         return self._finish(sid, plan, triggers.T5, f"student put back the choice for {topic}", None, {}, [])
 
     def request_placement(self, sid: str, requests: list[macro.Request]) -> dict:
-        return self._replan_macro(sid, triggers.T5, "student asked for a placement", requests=requests)
+        out = self.preview_placement(sid, requests)
+        if "error" in out:
+            return out
+        return self._finish(sid, out["plan"], triggers.T5, "student asked for a placement", None, {}, out["mus"])
 
-    def change_goal(self, sid: str, goal_id: str) -> dict:
+    def preview_placement(self, sid: str, requests: list[macro.Request]) -> dict:
+        profile = self.store.profile(sid)
+        horizon = macro.semesters(profile)
+        if not horizon:
+            return blocked_answer("PLANNING_HORIZON", "There are no semesters left in the planning horizon.")
+        states = self.store.planning_states(sid)
+        latest = self.store.latest_plan(sid)
+        old = latest[1] if latest else {}
+        for req in requests:
+            if req.course not in self.kg.courses:
+                return missing_rule(req.course)
+        try:
+            result = self._solve(profile, states, requests)
+            denied = [r for r in requests if r.course not in result.semesters.get(r.semester, [])]
+            if not denied:
+                plan = self._macro_plan(profile, states, old, result)
+                if not self.valid_candidate(plan, profile, states):
+                    return blocked_answer("plan_invalid", "The proposed placement failed verification.")
+                return {"plan": plan, "mus": result.mus}
+        except (macro.RulesInfeasible, macro.PlanningTimeout) as error:
+            return planning_answer(error)
+
+        rule = ", ".join(result.mus) or ", ".join(r.group for r in denied)
+        if any(r.semester not in horizon or not any(
+            macro.allowed_in(self.kg.courses[r.course], s, profile.current_semester) for s in horizon
+        ) for r in denied):
+            rule = f"PLANNING_HORIZON, {rule}"
+        if any((r.course in profile.registered_courses and r.semester != profile.current_semester)
+               or (profile.registered_courses and r.course not in profile.registered_courses
+                   and r.semester == profile.current_semester) for r in denied):
+            rule = f"SEMESTER_REGISTRATION, {rule}"
+        asked = ", ".join(f"{r.course} in semester {r.semester}" for r in denied)
+        nearest = self._nearest_placement(profile, states, old, requests[0]) if len(requests) == 1 else None
+        return blocked_answer(rule, f"The plan cannot place {asked}.", nearest)
+
+    def _nearest_placement(self, profile: StudentProfile, states: dict[str, SkillKTState], old: dict,
+                           asked: macro.Request) -> str | None:
+        course = self.kg.courses[asked.course]
+        terms = sorted(macro.semesters(profile), key=lambda s: (abs(s - asked.semester), s))
+        for term in terms:
+            if term == asked.semester or not macro.allowed_in(course, term, profile.current_semester):
+                continue
+            try:
+                result = self._solve(profile, states, [macro.Request(asked.course, term)])
+            except macro.RulesInfeasible:
+                continue
+            except macro.PlanningTimeout:
+                return None  # a closer term is still unresolved
+            if asked.course in result.semesters.get(term, []):
+                plan = self._macro_plan(profile, states, old, result)
+                if self.valid_candidate(plan, profile, states):
+                    verb = "stays in" if asked.course in old.get("semesters", {}).get(str(term), []) else "in"
+                    return f"{asked.course} {verb} semester {term}"
+        return None
+
+    def preview_goal(self, sid: str, goal_id: str) -> dict:
+        goal = self.kg.goals.get(goal_id)
+        if goal is None:
+            return missing_rule("this goal")
+        profile = self.store.profile(sid)
+        states = self.store.planning_states(sid)
+        proposed = profile.model_copy(update={"goal_id": goal_id})
+        try:
+            plan, result = self._solve_profile(proposed, states)
+        except macro.PlanningTimeout as error:
+            return planning_answer(error)
+        except macro.RulesInfeasible as error:
+            return planning_answer(error, self._keep_goal(profile, states))
+        # Without a goal map, a feasible catalogue plan can still record unfilled programme slots.
+        has_goal_map = goal.courses or goal.targets or self.kg.ext_goal_targets.get(goal_id)
+        if has_goal_map and plan["coverage"]["level"] == "none" and not plan["week"].get("self_study") and not any(
+            states[t].proficiency_demonstrated for t in goal.targets
+        ):
+            refusal = self._horizon_refusal(proposed, plan, states)
+            coverage_rules = [limit["reason"] for limit in plan["coverage"]["limits"]] or result.mus
+            unpublished_map = any(note["rule"] == GOAL_PLANNING_MAP for note in plan.get("notes", []))
+            if refusal is None and (coverage_rules or not unpublished_map):
+                refusal = blocked_answer(", ".join(coverage_rules) or "GOAL_COVERAGE",
+                                         f"The available plan cannot cover {goal.name}.")
+            if refusal is not None:
+                refusal["detail"]["nearest"] = self._keep_goal(profile, states)
+                return refusal
+        if not self.valid_candidate(plan, proposed, states):
+            return blocked_answer("plan_invalid", "The proposed goal plan failed verification.",
+                                  self._keep_goal(profile, states))
+        return {"plan": plan, "mus": result.mus}
+
+    def _keep_goal(self, profile: StudentProfile, states: dict[str, SkillKTState]) -> str | None:
+        latest = self.store.latest_plan(profile.student_id)
+        if latest and self.valid_candidate(latest[1], profile, states):
+            return f"Keep {self.kg.goals[profile.goal_id].name}"
+        return None
+
+    def change_goal(self, sid: str, goal_id: str, *, require_route: bool = False) -> dict:
+        if require_route:
+            out = self.preview_goal(sid, goal_id)
+            if "error" in out:
+                return out
+            profile = self.store.profile(sid)
+            old = profile.goal_id
+            self.store.update_profile(profile.model_copy(update={"goal_id": goal_id}))
+            plan = out["plan"]
+            try:
+                if self.store.latest_plan(sid) is None:
+                    applied = self.save_initial_plan(sid, plan)
+                else:
+                    applied = self._finish(sid, plan, triggers.T6, f"goal changed from {old} to {goal_id}",
+                                           None, {}, out["mus"])
+            except PlanInvalid:
+                self.store.update_profile(profile)
+                raise
+            if notes := plan.get("notes"):
+                return {**applied, "plan": plan, "notes": notes}
+            return applied
         if goal_id not in self.kg.goals:
             raise KeyError(goal_id)
         p = self.store.profile(sid)
@@ -362,7 +558,10 @@ class Buddy:
         self.store.update_profile(p)  # skill states are untouched: everything learned carries over
         try:
             if self.store.latest_plan(sid) is None:
-                return self.initial_plan(sid)
+                out = self.initial_plan(sid)
+                if "error" in out:
+                    self.store.update_profile(p.model_copy(update={"goal_id": old}))
+                return out
             return self._replan_macro(sid, triggers.T6, f"goal changed from {old} to {goal_id}")
         except (PlanInvalid, macro.RulesInfeasible, macro.PlanningTimeout):
             self.store.update_profile(p.model_copy(update={"goal_id": old}))
