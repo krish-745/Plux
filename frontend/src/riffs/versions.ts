@@ -1,0 +1,11 @@
+import type { RiffVersion } from 'visual-riffs'
+
+/**
+ * Every riff of the onboarding, oldest first; the last one is the latest. The archive: never edit a version
+ * that's here. A new riff copies the latest folder (src/riffs/onboarding/vN and app/riffs/onboarding/vN),
+ * changes only the copy, and appends one line here. Workflow: frontend/CLAUDE.md, "Riffs".
+ */
+export const versions: RiffVersion[] = [
+  { label: 'Card steps', note: 'The onboarding as built on /mvp: teach first, test-out, goal, rapid fire, in one card.', url: '/riffs/onboarding/v1' },
+  { label: 'Lanyard talk', note: 'Splash with Plux, a guided chat that builds your lanyard, then the diagnostic.', url: '/riffs/onboarding/v2' }
+]

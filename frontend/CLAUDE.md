@@ -55,6 +55,18 @@ Style: 2 spaces, single quotes, no semicolons.
 - **Craft numbers come from the `ui-craft` skill** (`.claude/skills/ui-craft/`). Load it with `design` before
   writing CSS, motion or copy, and run its review before calling UI done.
 
+## Riffs (design versions)
+
+`visual-riffs` (dev only, mounted in `app/RiffsMount.tsx`) shows a pager bottom left for flipping between versions
+of a design. The list is `src/riffs/versions.ts`; the last entry is the latest.
+
+- **A new riff or version:** copy the latest version's folders (`src/riffs/<thing>/vN/` and `app/riffs/<thing>/vN/`)
+  to `vN+1`, append one entry to `versions` (short label, one-line note, its url), and make the change only in the copy.
+- **Never edit an existing version.** They are the archive. Shared code a riff needs goes in the copy, not in `src/base/`.
+- **Don't use git branches or commits to represent versions.** Versions are folders.
+- Config stays: `theme: 'dark'`, `mode: 'popover'`, `search: true`, `quickLinks: false`, `showPagination: true`, pager
+  in its default bottom-left corner. Add `actions` only when the product lead asks.
+
 ## No outbound calls (PS section 5)
 
 - Fonts come from `@fontsource` packages and `src/base/fonts/`. Never `next/font/google`.

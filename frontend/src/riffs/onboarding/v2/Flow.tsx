@@ -1,0 +1,502 @@
+/**
+ * Riff v2: Lanyard talk. The splash, then a guided chat with Plux that fills in the student's pass, the checks on the
+ * left with Plux large, a named-step loader, then the sweep into Today. Plux is one avatar for the whole flow and
+ * moves between places, so the splash's Plux is the chat's Plux.
+ *
+ * Order (PRD v2 03c §3.1): name, consent, a strength and its test-out, the goal, the degree, grades if they want,
+ * rapid fire, the week, the voice, their own line, then the plan. Step shapes follow the backend contract; nothing
+ * here calls it yet (script.ts holds the samples).
+ */
+import '@/funda/register'
+import '@/funda/tokens.css'
+import '@/base/transitions.css'
+import '@/base/base.css'
+import '@/base/ui.css'
+import '@/base/look-ascii.css'
+import '@/base/assets.css'
+import { theme } from '@/base/theme'
+import '@/base/look'
+import '@/mvp/mvp.css'
+import './flow.css'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import Guide, { type GuideHandle } from '@/base/Guide'
+import Sky from '@/base/Sky'
+import { useDials } from '@/base/dials'
+import { DONT } from '@/mvp/onboard'
+import Splash, { type SplashPhase } from './Splash'
+import Talk, { type Composer, type Msg } from './Talk'
+import Pass from './Pass'
+import Diagnostic, { type DiagView } from './Diagnostic'
+
+/* The theme boots on the first palette (Walnut, brown) and the dials only switch it once they mount, so the splash
+   flashed brown. Pin the app's default before the first paint. */
+theme.paletteId = 'Chalkboard'
+import Loader from './Loader'
+import { Background, Consent, Cores, Goals, Grades, Offer, One, Results, Review, Sharpen, Skip, Teach, Time, Voice } from './Cards'
+import { t } from './copy'
+import type { CardFace } from './badge'
+import {
+  EMPTY, GOALS, NOT_SURE, TEACHABLE, TESTOUT_N, answerLine, describe, gapOf, goal, isRight, parseCgpa, parseName,
+  parseProgramme, pastCores, planGoalOf, programme, rapidDone, rapidQueue, summary, termLabel, testoutProof,
+  testoutQueue, type Answer, type Item, type Profile
+} from './script'
+
+type Stage = 'splash' | 'talk' | 'diag' | 'load' | 'out'
+export type PluxAt = 'splash' | 'hero' | 'chat' | 'diag' | 'load'
+
+const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
+const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
+/** Plux "types" for about as long as reading the line takes, clamped so it never drags. */
+const typingFor = (s: string) => (reduced() ? 80 : Math.min(1100, Math.max(420, s.length * 16)))
+
+/** Sample transcript rows for the upload path: the riff reads no file (T205 reads it server-side, once wired). */
+const SAMPLE_ROWS = [
+  { term: 1, course: 'Calculus', grade: 'A' },
+  { term: 1, course: 'Programming and Data Structures', grade: 'A-' },
+  { term: 2, course: 'Discrete Mathematics', grade: 'B' }
+]
+const RAPID_SECS = 60
+const LESSON_MINS = 3
+const CGPA_MAX = 10
+
+/** The proof days a week the plan aims at: sittings that fit the hours, 2 to 7. */
+const daysFor = (hours: number, session: number) => Math.min(7, Math.max(2, Math.round((hours * 60) / session)))
+
+export default function Flow() {
+  const [stage, setStage] = useState<Stage>('splash')
+  const [phase, setPhase] = useState<SplashPhase>('pre')
+  const [at, setAt] = useState<PluxAt>('splash')
+  const [rise, setRise] = useState<'pre' | 'up' | 'done'>('pre')
+  const guide = useRef<GuideHandle>(null)
+  const skipped = useRef(false)
+  /* Resolves when the splash field has drawn its first frames; Flow waits on it (900 ms at most) before the rise. */
+  const drawn = useRef<{ done: boolean; wake?: () => void }>({ done: false })
+  const onDrawn = useCallback(() => {
+    drawn.current.done = true
+    drawn.current.wake?.()
+  }, [])
+
+  /* the conversation */
+  const [mode, setMode] = useState<'hero' | 'split'>('hero')
+  const [heroNote, setHeroNote] = useState<string | null>(null)
+  const [msgs, setMsgs] = useState<Msg[]>([])
+  const [typing, setTyping] = useState(false)
+  const [face, setFace] = useState<CardFace>({ term: termLabel() })
+  const [changed, setChanged] = useState<string | null>(null)
+  const [composer, setComposer] = useState<Omit<Composer, 'onSend'>>({ placeholder: t('helloHint'), off: true })
+  const [diag, setDiag] = useState<DiagView | null>(null)
+  const [loadSteps, setLoadSteps] = useState<string[] | null>(null)
+  const p = useRef<Profile>({ ...EMPTY })
+  const cards = useRef(new Map<string, () => ReactNode>())
+  const listen = useRef<((text: string) => boolean) | null>(null)
+  const answerQ = useRef<((pick: string, sure: boolean) => void) | null>(null)
+  const loaded = useRef<(() => void) | null>(null)
+  const ids = useRef(0)
+  const id = () => `m${++ids.current}`
+
+  /* The app's own look, exactly as /mvp#welcome sets it: the same dials (Chalkboard palette, the sky, motion curves,
+     Plux's hover wake), the ascii look, the welcome screen. Nothing riff-local. */
+  useDials(true)
+  useEffect(() => {
+    document.documentElement.dataset.edition = 'mvp'
+    document.documentElement.dataset.screen = 'welcome'
+  }, [])
+
+  /* ── the conversation's verbs ─────────────────────────────────────────── */
+
+  const me = (text: string) => setMsgs((m) => [...m, { id: id(), from: 'me', text }])
+
+  const say = useCallback(async (text: string) => {
+    setTyping(true)
+    await wait(typingFor(text))
+    setTyping(false)
+    setMsgs((m) => [...m, { id: id(), from: 'plux', text }])
+    await wait(reduced() ? 0 : 160)
+  }, [])
+
+  /** Puts a card in the chat and waits for it. Answered, the card leaves and the answer stays as the student's words. */
+  function ask<T>(draw: (done: (v: T, said?: string) => void) => ReactNode, typed?: (text: string) => T | undefined, placeholder = t('typeHint')): Promise<T> {
+    return new Promise((resolve) => {
+      const key = id()
+      let open = true
+      const done = (v: T, said?: string) => {
+        if (!open) return
+        open = false
+        cards.current.delete(key)
+        listen.current = null
+        setMsgs((m) => m.filter((x) => x.id !== key))
+        if (said) me(said)
+        setComposer((c) => ({ ...c, off: true, suggestions: undefined }))
+        resolve(v)
+      }
+      cards.current.set(key, () => draw(done))
+      setMsgs((m) => [...m, { id: key, from: 'plux', card: key }])
+      listen.current = typed
+        ? (text) => {
+            const v = typed(text)
+            if (v === undefined) return false
+            done(v, text)
+            return true
+          }
+        : null
+      setComposer({ placeholder, off: !typed })
+    })
+  }
+
+  /** A free answer in the composer, with optional chips under it. */
+  function hear<T>(placeholder: string, parse: (text: string) => T | undefined, suggestions?: string[]): Promise<T> {
+    return new Promise((resolve) => {
+      listen.current = (text) => {
+        const v = parse(text)
+        if (v === undefined) return false
+        listen.current = null
+        me(text)
+        setComposer((c) => ({ ...c, off: true, suggestions: undefined }))
+        resolve(v)
+        return true
+      }
+      setComposer({ placeholder, suggestions, off: false })
+    })
+  }
+
+  /** The pass changes in front of them, with a caption naming what changed, and Plux notices. */
+  function stamp(patch: Partial<CardFace>, caption: string, mood: 'right' | 'firstTry' | 'saved' = 'saved') {
+    setFace((f) => ({ ...f, ...patch }))
+    setChanged(caption)
+    guide.current?.feel(mood)
+  }
+  async function redescribe() {
+    const d = await describe(p.current)
+    setFace((f) => ({ ...f, intro: d.intro || f.intro, tags: d.tags }))
+  }
+
+  /** A run of questions on the left, Plux large beside them. Returns the answers. */
+  async function check(queue: Item[], label: (i: number, item: Item) => string, stop?: (as: Answer[]) => boolean): Promise<Answer[]> {
+    const answers: Answer[] = []
+    setAt('diag')
+    setStage('diag')
+    guide.current?.settle('asking')
+    let line = t('checkFirst')
+    for (let n = 0; n < queue.length; n++) {
+      const item = queue[n]!
+      setDiag({ q: item, where: label(n, item), say: line })
+      const [pick, sure] = await new Promise<[string, boolean]>((r) => (answerQ.current = (a, b) => r([a, b])))
+      const a: Answer = { item, pick, dontKnow: pick === DONT, sure }
+      answers.push(a)
+      line = answerLine(a)
+      guide.current?.feel(isRight(a) ? (sure ? 'firstTry' : 'right') : a.dontKnow ? 'saved' : 'notYet')
+      if (stop?.(answers)) break
+    }
+    setDiag({ q: queue[Math.min(answers.length, queue.length) - 1]!, where: '', say: line })
+    await wait(reduced() ? 0 : 900)
+    setDiag(null)
+    setStage('talk')
+    setAt('chat')
+    guide.current?.settle(null)
+    await wait(reduced() ? 0 : 520)
+    return answers
+  }
+
+  /* ── the script ───────────────────────────────────────────────────────── */
+
+  async function conversation() {
+    /* who: the hero ask. The first answer moves the conversation left and drops the pass in. */
+    const name = await new Promise<string>((resolve) => {
+      listen.current = (text) => {
+        const n = parseName(text)
+        if (!n) {
+          setHeroNote(t('nameBad'))
+          return true
+        }
+        listen.current = null
+        resolve(n)
+        return true
+      }
+      setComposer({ placeholder: t('helloHint'), off: false })
+    })
+    p.current.name = name
+    setMsgs([{ id: id(), from: 'plux', text: t('hello') }, { id: id(), from: 'me', text: name }])
+    setComposer({ placeholder: t('typeHint'), off: true })
+    setMode('split')
+    setAt('chat')
+    await wait(reduced() ? 0 : 700)
+    stamp({ name }, t('capName'), 'right')
+    await say(t('passDrop', { name }))
+
+    /* consent */
+    await say(t('consentAsk'))
+    await ask<void>((done) => <Consent onDone={() => done(undefined, t('consentGo'))} />)
+    p.current.consent = true
+
+    /* a strength first, then its test-out */
+    await say(t('teachAsk'))
+    const topic = await ask<string | null>(
+      (done) => <Teach onDone={(s) => done(s, s ?? t('teachNone'))} />,
+      (text) => TEACHABLE.find((s) => s.toLowerCase().includes(text.toLowerCase().trim()) || text.toLowerCase().includes(s.toLowerCase().split(' ')[0]!))
+    )
+    if (topic) {
+      p.current.teach = topic
+      stamp({ teach: { topic, proven: false } }, t('capTrying', { topic }))
+      await say(t('teachOffer', { n: TESTOUT_N, topic }))
+      const go = await ask<boolean>((done) => <Offer go={t('teachGo')} later={t('teachLater')} onPick={(g) => done(g, g ? t('teachGo') : t('teachLater'))} />)
+      if (go) {
+        const answers = await check(testoutQueue(topic), (i) => t('checkWhere', { subject: topic, at: i + 1, n: TESTOUT_N }))
+        const proof = testoutProof(answers)
+        p.current.proof = proof
+        const right = answers.filter(isRight).length
+        if (proof === 'proven') {
+          stamp({ teach: { topic, proven: true } }, t('capProven', { topic }), 'firstTry')
+          await say(t('teachProven', { topic }))
+        } else if (proof === 'practising') {
+          await say(t('teachClose', { right_n: right, n: answers.length, topic }))
+        } else {
+          setFace((f) => ({ ...f, teach: undefined }))
+          await say(t('teachFresh', { topic }))
+        }
+      }
+    } else {
+      await say(t('teachNoneSaid', { lesson_mins: LESSON_MINS }))
+    }
+
+    /* the goal, now that they hold something */
+    await say(t('goalAsk'))
+    const [lead, others] = await ask<[string, string[]]>(
+      (done) => <Goals onDone={(l, o) => done([l, o], [l, ...o].map((g) => goal(g)?.name ?? t('goalNotSure')).join(', '))} />,
+      (text) => {
+        const g = GOALS.find((x) => text.toLowerCase().includes(x.short.toLowerCase()) || text.toLowerCase().includes(x.name.toLowerCase()))
+        if (g) return [g.id, []]
+        if (/not sure|no idea|idk|don'?t know/i.test(text)) return [NOT_SURE, []]
+        return undefined
+      }
+    )
+    p.current.lead = lead
+    p.current.others = others
+    if (lead === NOT_SURE) {
+      await say(t('sharpenAsk'))
+      p.current.planGoal = await ask<string>((done) => <Sharpen onDone={(g) => done(g, goal(g)?.name)} />)
+    }
+    const heading = goal(planGoalOf(p.current))?.name
+    if (heading) stamp({ heading }, t('capGoal', { goal: heading }))
+    await redescribe()
+
+    /* the degree it has to fit */
+    await say(t('progAsk'))
+    const [prog, sem] = await ask<[string, number]>(
+      (done) => <Background onDone={(pr, s) => done([pr, s], `${programme(pr)?.short}, semester ${s}`)} />,
+      (text) => {
+        const pr = parseProgramme(text)
+        const s = Number(text.match(/\b([1-8])\b/)?.[1])
+        return pr && s ? [pr, s] : undefined
+      }
+    )
+    p.current.programme = prog
+    p.current.semester = sem
+    stamp({ line: `${programme(prog)?.short} · Semester ${sem}` }, t('capProg'))
+    await redescribe()
+    if (prog === 'econ') await say(t('progEcon'))
+    if (prog === 'other') await say(t('progOther'))
+    const cores = pastCores(prog, sem)
+    if (cores.length) {
+      await say(t('coresAsk', { cores_n: cores.length }))
+      p.current.notPassed = await ask<string[]>((done) => <Cores programme={prog} semester={sem} onDone={(off) => done(off, t('coresGo'))} />)
+    } else await say(t('coresNone'))
+
+    /* grades: optional, never on the pass */
+    await say(t('gradesAsk'))
+    const [way, file] = await ask<['upload' | 'type' | 'skip', string | undefined]>((done) => (
+      <Grades onPick={(w, f) => done([w, f], w === 'upload' ? f : w === 'type' ? t('gradesType') : t('gradesSkip'))} />
+    ))
+    if (way === 'type') {
+      await say(t('cgpaAsk', { cgpa_max: CGPA_MAX }))
+      const cgpa = await hear(t('cgpaHint', { cgpa_eg: '8.2' }), (text) => parseCgpa(text), ['Not sure'])
+      p.current.cgpa = cgpa
+      await say(cgpa === 'unknown' ? t('cgpaUnknown') : t('cgpaKept', { cgpa }))
+    } else if (way === 'upload') {
+      await say(t('readSaid', { file_name: file ?? 'the file', rows_n: SAMPLE_ROWS.length }))
+      await ask<void>((done) => <Review rows={SAMPLE_ROWS} onDone={() => done(undefined, t('readGo'))} />)
+      await say(t('readKept', { rows_n: SAMPLE_ROWS.length }))
+    }
+
+    /* rapid fire on the goal's top subjects */
+    const queue = rapidQueue(planGoalOf(p.current), p.current.teach)
+    let gap: string | null = null
+    let rapidN = 0
+    if (queue.length) {
+      await say(t('checkOffer', { rapid_secs: RAPID_SECS, rapid_n: Math.min(queue.length, 5) }))
+      const go = await ask<boolean>((done) => <Offer go={t('checkGo')} later={t('checkSkip')} onPick={(g) => done(g, g ? t('checkGo') : t('checkSkip'))} />)
+      if (go) {
+        const answers = await check(queue, (i, item) => t('checkWhere', { subject: item.subject, at: i + 1, n: queue.length }), (as) => rapidDone(as, queue))
+        const rows = summary(answers)
+        const right = answers.filter(isRight).length
+        gap = gapOf(answers)
+        rapidN = rows.length
+        stamp({}, t('capCheck', { subjects_n: rows.length }))
+        await say(gap ? t('checkDone', { right_n: right, asked_n: answers.length, gap }) : t('checkClean', { right_n: right, asked_n: answers.length }))
+        await ask<void>((done) => (
+          <>
+            <Results rows={rows} />
+            <One label={t('checkNext')} onClick={() => done(undefined)} />
+          </>
+        ))
+      } else await say(t('checkSkipped'))
+    }
+
+    /* the week */
+    await say(t('timeAsk'))
+    const [hours, session, learnBy] = await ask<[number, number, string[]]>((done) => (
+      <Time onDone={(h, s, by) => done([h, s, by], `${h} hours a week, ${s} minutes at a time`)} />
+    ))
+    Object.assign(p.current, { hours, session, learnBy })
+    const days = daysFor(hours, session)
+    stamp({ days: { kept: 0, target: days } }, t('capWeek', { days_n: days }))
+    await redescribe()
+
+    /* the voice: heard, not described */
+    await say(t('voiceAsk'))
+    p.current.voice = await ask<string>((done) => (
+      <Voice onHear={() => guide.current?.feel('right')} onDone={(v) => done(v, t('voiceGo'))} />
+    ))
+
+    /* their own line, optional */
+    await say(t('aboutAsk'))
+    const about = await ask<string>(
+      (done) => <Skip label={t('aboutSkip')} onClick={() => done('', t('aboutSkip'))} />,
+      (text) => text.trim().slice(0, 120) || undefined,
+      t('aboutHint')
+    )
+    if (about) {
+      p.current.about = about
+      await redescribe()
+      setChanged(t('capLine'))
+      guide.current?.feel('right')
+      await say(t('aboutKept'))
+    }
+
+    /* finish */
+    await say(t('finishAsk', { name }))
+    await ask<void>((done) => <One label={t('finishGo')} onClick={() => done(undefined, t('finishGo'))} />)
+    const subject = gap ?? p.current.teach ?? (planGoalOf(p.current) ? goal(planGoalOf(p.current))?.name : null) ?? 'the basics'
+    setAt('load')
+    setStage('load')
+    guide.current?.settle('thinking')
+    const checked = (p.current.proof && p.current.proof !== 'new' ? 1 : 0) + rapidN
+    setLoadSteps([
+      t('loadSave'),
+      ...(checked ? [t('loadChecked', { subjects_n: checked })] : []),
+      t('loadWeek', { subject }),
+      t('loadHours', { hours }),
+      t('loadToday')
+    ])
+    await new Promise<void>((r) => (loaded.current = r))
+    guide.current?.settle(null)
+    setStage('out')
+    await wait(reduced() ? 0 : 900)
+    window.location.assign('/mvp#today')
+  }
+
+  /* ── the splash, as a script ─────────────────────────────────────────── */
+  /* Ribbons in, Plux rises sharp out of the glow, grins, holds half a second past the grin, then everything whips up
+     and Plux settles above the first question. */
+  const started = useRef(false)
+  const begin = useCallback(() => {
+    if (started.current) return
+    started.current = true
+    setStage('talk')
+    void conversation()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  useEffect(() => {
+    let live = true
+    const run = async () => {
+      if (reduced()) {
+        setPhase('out')
+        setRise('done')
+        setAt('hero')
+        begin()
+        return
+      }
+      /* The field rises from the bottom edge and streams for a beat, then pulls in and collapses into Plux's centre;
+         Plux resolves out of the collapse, so the light becomes the character. */
+      await Promise.race([wait(900), new Promise<void>((r) => (drawn.current.done ? r() : (drawn.current.wake = r)))])
+      if (!live) return
+      /* The beam swoops up from the bottom left (820 ms, flow.css v2-swoop). Plux starts coming in before it lands,
+         so the two arrive together rather than in turn. */
+      setPhase('in')
+      await wait(560)
+      if (!live || skipped.current) return
+      setRise('up')
+      await wait(300)
+      if (!live || skipped.current) return
+      setRise('done')
+      setPhase('hold')
+      /* Plux emotes with the beam still pouring into it; then the beam converges into Plux as the grin ends. */
+      guide.current?.feel('firstTry', 950)
+      await wait(620)
+      if (!live || skipped.current) return
+      setPhase('gather')
+      await wait(520)
+      if (!live || skipped.current) return
+      setPhase('out')
+      setAt('hero')
+      await wait(300)
+      if (!live || skipped.current) return
+      begin()
+    }
+    void run()
+    return () => {
+      live = false
+    }
+  }, [begin])
+
+  const skip = useCallback(() => {
+    if (skipped.current || started.current) return
+    skipped.current = true
+    setPhase('out')
+    setRise('done')
+    setAt('hero')
+    begin()
+  }, [begin])
+
+  const onSend = useCallback((text: string) => {
+    setHeroNote(null)
+    if (listen.current?.(text)) return
+    me(text)
+    void say(t('typeTap'))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [say])
+
+  return (
+    <div className="v2" data-stage={stage} data-mode={mode}>
+      {/* The welcome screen's ground (OnboardingScreen): the deep chalkboard ground and the sky's glow masked to rise from
+          below. No wordmark (product lead). Once the chat opens, the ground is clipped into the product's frame (agent.css). */}
+      <div className="v2-ground" aria-hidden="true">
+        <div className="stg">
+          <div className="stg-glow">
+            <Sky still />
+          </div>
+        </div>
+      </div>
+      <div className="v2-frame" aria-hidden="true" />
+      <Splash phase={phase} onSkip={skip} onReady={onDrawn} />
+      <div className="v2-plux" data-at={at} data-rise={rise === 'done' ? undefined : rise}>
+        <Guide ref={guide} size={200} tone="Paper" />
+      </div>
+      {stage !== 'splash' && (
+        <Talk
+          mode={mode}
+          hero={t('hello')}
+          heroNote={heroNote}
+          msgs={msgs}
+          typing={typing}
+          composer={{ ...composer, onSend }}
+          renderCard={(m) => (m.card ? cards.current.get(m.card)?.() : null)}
+          aside={face.name ? <Pass face={face} changed={changed} /> : null}
+          tail={loadSteps && <Loader steps={loadSteps} onDone={() => loaded.current?.()} />}
+        />
+      )}
+      {diag && <Diagnostic view={diag} onAnswer={(pick, sure) => answerQ.current?.(pick, sure)} />}
+      <div className="v2-sweep" aria-hidden="true" />
+    </div>
+  )
+}
