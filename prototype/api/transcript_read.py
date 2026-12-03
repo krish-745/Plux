@@ -267,7 +267,11 @@ def supports_vision(model: str | None) -> bool:
     return False
 
 
-def read_page(image: bytes, model: str, completion: Any = None) -> tuple[list[dict], Any]:
+def read_page(
+    image: bytes, model: str, completion: Any = None, *, system: str = SYSTEM, schema: dict = SCHEMA,
+    name: str = "transcript", ask: str = "Read this transcript page and return the JSON.", key: str | None = "rows",
+) -> tuple[Any, Any]:
+    """One image, one model call. Returns the `key` list (or the whole JSON when key is None) and the raw reply."""
     import litellm
 
     completion = completion or litellm.completion
@@ -278,23 +282,24 @@ def read_page(image: bytes, model: str, completion: Any = None) -> tuple[list[di
     resp = completion(
         model=model,
         messages=[
-            {"role": "system", "content": SYSTEM},
+            {"role": "system", "content": system},
             {"role": "user", "content": [
-                {"type": "text", "text": "Read this transcript page and return the JSON."},
+                {"type": "text", "text": ask},
                 {"type": "image_url", "image_url": {"url": url}},
             ]},
         ],
         temperature=0,
         drop_params=True,
         response_format={"type": "json_schema",
-                         "json_schema": {"name": "transcript", "strict": True, "schema": SCHEMA}},
+                         "json_schema": {"name": name, "strict": True, "schema": schema}},
         max_tokens=int(os.environ.get("TRANSCRIPT_MAX_TOKENS", "4000")),  # else it reserves the whole window
         timeout=float(os.environ.get("TRANSCRIPT_TIMEOUT_S", "90")),
         **kwargs,
     )
     content = resp.choices[0].message.content or "{}"
     content = re.sub(r"^```(?:json)?|```$", "", content.strip()).strip()
-    return json.loads(content).get("rows", []), resp
+    data = json.loads(content)
+    return (data if key is None else data.get(key, [])), resp
 
 
 def _usage(resp: Any) -> tuple[int, int, float | None]:

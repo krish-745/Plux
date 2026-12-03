@@ -49,6 +49,8 @@ def score_file(expected: list[dict], rows: list) -> tuple[int, int, int]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", choices=["pdf", "photo"])
+    ap.add_argument("--set", choices=["normal", "hard"], default="normal")
+    ap.add_argument("--match", nargs="*", default=[], help="only files whose name contains one of these")
     ap.add_argument("--env", default=str(ROOT / "prototype" / ".env"))
     args = ap.parse_args()
     load_env(Path(args.env))
@@ -58,10 +60,15 @@ def main() -> int:
     from prototype.api.transcript_read import read_transcript
 
     totals = {k: [0, 0, 0, 0.0, 0.0] for k in BARS}  # right, fields, extra, cost, seconds
-    for exp_path in sorted((HERE / "files").glob("*.expected.json")):
+    folder = HERE / "files" / ("hard" if args.set == "hard" else "")
+    for exp_path in sorted(folder.glob("*.expected.json")):
         name = exp_path.name.removesuffix(".expected.json")
-        kind = "pdf" if "-pdf-" in name else "photo"
+        kind = name.split("-")[1] if args.set == "hard" else ("pdf" if "-pdf-" in name else "photo")
+        if kind not in totals:
+            totals[kind] = [0, 0, 0, 0.0, 0.0]
         if args.only and kind != args.only:
+            continue
+        if args.match and not any(m in name for m in args.match):
             continue
         src = next(p for p in exp_path.parent.glob(name + ".*") if not p.name.endswith(".json"))
         r = read_transcript(src.read_bytes(), mimetypes.guess_type(src.name)[0])
@@ -79,9 +86,10 @@ def main() -> int:
     for kind, (right, fields, extra, cost, secs) in totals.items():
         if fields:
             acc = right / fields
-            ok &= acc >= BARS[kind]
+            bar = BARS.get(kind, BARS["photo"])
+            ok &= acc >= bar
             print(
-                f"{kind}: {acc:.1%} of fields right (bar {BARS[kind]:.0%}) extra_rows={extra} "
+                f"{kind}: {acc:.1%} of fields right (bar {bar:.0%}) extra_rows={extra} "
                 f"cost=${cost:.4f} time={secs:.1f}s"
             )
     return 0 if ok else 1
