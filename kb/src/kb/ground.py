@@ -16,7 +16,7 @@ import time
 
 from pydantic import BaseModel
 
-from kb import db, retrieve
+from kb import db, node_contract, retrieve
 
 log = logging.getLogger("kb.ground")
 SKILLS = 10      # skills handed to passages and the caller
@@ -92,6 +92,9 @@ def ground(graphs: str | list[str], text: str, frontier: list[str] | None = None
     near = neighbourhood(graphs, frontier or [])
     if near and (words or vec):
         nodes = retrieve.node_rows(retrieve.rrf([words, vec, near])[:retrieve.POOL])
+    if nodes:
+        with db.cursor() as cur:
+            nodes = node_contract.enrich_rows(cur.connection, nodes)
     reason = None
     if not nodes:
         reason = "no_node"
