@@ -1,5 +1,5 @@
 ---
-id: T205
+id: T210
 type: task
 owner: tech-1
 status: open
@@ -9,7 +9,7 @@ links: [T101, T103]
 assigned_by: tech-lead
 updated: 2026-12-03
 ---
-# T205: Fill the 34 missing whole-note vectors
+# T210: Fill the 34 missing whole-note vectors
 
 **Why:** T101's vector-gap audit (`evals/kb/vector_gaps.py`, branch `wbs/6.26-vector-gaps`, report
 `SOL-D5`) found that the shipped `text-embedding-3-large@768` seed covers 27,756 of 27,790 searchable rows and note
