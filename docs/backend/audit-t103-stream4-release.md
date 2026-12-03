@@ -60,13 +60,13 @@ Proposed fix (not applied; it changes ranking for the whole product, so it belon
 
 The first comparison had intermittent embedding failures (R5 in `audit-2026-12-01.md`). Section 10 records the paired rerun with zero embedding fallbacks, which also fell below 72.
 
-## 7. Open before merging
+## 7. Open checks for the v38 candidate
 
 - Retrieval scored 67/86 at the shipped floors, below T103's 72/86 bar. The tech lead and retrieval owner decide whether to require a passing rerun or approve a release exception. The branch's additional miss is `g032`.
 - The real regen reached the seed tests after completing graph, seed, vector, gate and release phases. The isolated seed checks confirmed graph parity and reproduced the pre-existing byte-for-byte round-trip failure (section 10).
 - The API comparison covered every collected test ID on both trees. The failures that remain on the T103 branch all reproduced on the pinned base (section 11).
 - The full reset check reproduced its `p1_degraded` row-count failure on the integration base (section 12). The release gate also requires the tech lead's review of note and goal status (section 5).
-- T104 (Codex v38) builds on this tree and starts after the merge.
+- Main records the product lead's selection of v51 as the stream 4 release. See the handoff below for the decision record.
 
 ## 8. Rollback
 
@@ -182,8 +182,10 @@ Merge commit `fa84ba80` took `082b1d03` into `wbs/4.2-stream4-release`. Its tree
 
 ## Tech lead handoff
 
+Main records the product lead's selection of bank v51 (`wbs/4.5-bank-v51` at `ed284d0d`) as the stream 4 release in `ops/handoffs/2026-12-03-product-lead-stream4-signoff.md`. The evidence below applies to the v38 candidate. The v51 merge decision remains with the tech lead.
+
 Candidate `fa84ba80` includes bank v38, the verified seed additions and the current integration base. Every collected API test ID was accounted for. All 16 branch failures reproduced on the pinned base, and the refreshed reset telemetry failure reproduced on `082b1d03`. The full regen retains the known byte-format seed failure, while the keyed comparison verified all 199,902 rows across 96 files.
 
-Retrieval scored **67/86 on T103 and 68/86 on the pinned base**, with zero embedding fallbacks and a gate of **72/86**. The retrieval evaluator and packaged inputs match the tested candidate. Please decide whether to hold for a passing retrieval rerun or explicitly approve an exception, and review the note and goal status gap before merging. T104 follows the tech lead's merge into the base.
+Retrieval scored **67/86 on v38 and 68/86 on the pinned base**, with zero embedding fallbacks and a gate of **72/86**. The retrieval evaluator and packaged inputs match the tested v38 candidate. A passing rerun or explicit exception would be needed to release v38. The tech lead's note and goal status review remains open in this audit.
 
 The handoff is published on `wbs/4.2-stream4-release`. Direct posting to the Entire trail is pending because the current login lacks access to `et/funda`.
