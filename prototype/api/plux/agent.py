@@ -119,12 +119,14 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | DbLedger | N
     elif picked.path == "E" and page.get("practice_question"):
         extra["Practice question"] = HINTS_ONLY
 
+    shared = stores.context(inp.student_id, inp.text, page, picked.topic) if lane != "offrecord" else {}
     mems = ledger.memories(inp.student_id)
     tc = tools.Ctx(inp.student_id, lane, untrusted, page, mems, stores=stores, text=inp.text)
     text = re.sub(r"^\s*/btw\s*", "", inp.text, flags=re.I)
     index = "\n".join(memory.index(mems))
     messages = [{"role": "system", "content": prompt.system_prompt(lane)},
-                {"role": "user", "content": prompt.user_block(text, ctx, index, inp.untrusted_text, lane, extra)}]
+                {"role": "user", "content": prompt.user_block(text, ctx, index, inp.untrusted_text, lane, extra,
+                                                              shared)}]
     model = model if model is not None else _default_model(lane)
     reply, failed, retries, results = None, False, 0, []
 

@@ -56,6 +56,7 @@ class Stores(Protocol):
     def on_file(self, sid: str) -> dict: ...
     def check(self, sid: str, kind: str, unit: str | None) -> dict: ...
     def modality(self, sid: str, kind: str, card: str | None) -> dict: ...
+    def context(self, sid: str, text: str, page: dict, topic: str | None) -> dict[str, str]: ...
     def answer_card(self, sid: str, proposal_id: Any, yes: bool) -> dict: ...
     def fixed(self, sid: str, text: str, page: dict) -> dict: ...
     def ground(self, sid: str, text: str, topic: str | None, k: int = 5) -> list[dict]: ...
@@ -90,6 +91,9 @@ class SeedStores:
 
     def modality(self, sid: str, kind: str, card: str | None) -> dict:
         return {"staged": True}
+
+    def context(self, sid: str, text: str, page: dict, topic: str | None) -> dict[str, str]:
+        return {}  # no record here: blocks 2b, 3b, 6 and 7 come from the base's stores
 
     def open_card(self, sid: str) -> Any:
         return None  # no proposals table here: only the page can say a card is open
@@ -193,6 +197,50 @@ class BaseStores:
             if it["activity"] in views.ASSESSED and (pub := kg_read.item_public(it["id"])):
                 return {"topic": b["topic"], "name": b["topic_name"], "question": pub}
         return {"blocked": "that topic has no question to check this week", "nearest": topics[:3]}
+
+    def context(self, sid: str, text: str, page: dict, topic: str | None) -> dict[str, str]:
+        """Context blocks from the base's shared code (ARCHITECTURE §4.4; the tech lead's 3 Dec handoff):
+        2b skill map (views.semester), 3b session goal (session_goal), 6 recalled past chat and 7 extra context
+        (context.recall, context.extra_for). Each is optional; a failing block is left out, never the turn."""
+        from prototype.api import context as ctx
+        from prototype.api import session_goal, views
+        out: dict[str, str] = {}
+        try:
+            sem = views.semester(self.w, sid)
+            now = next((s for s in sem["semesters"] if s["current"]), None)
+            lines = []
+            if now:
+                lines.append(f"Now, semester {now['semester']}: "
+                             + "; ".join(f"{c['code']} {c['name']}" for c in now["courses"][:6]))
+                skills = [t for c in now["courses"][:6] for t in c["feeds"][:2]]
+                if skills:
+                    lines.append("Skills these teach: " + ", ".join(list(dict.fromkeys(skills))[:8]))
+            done = sem.get("completed_named") or []
+            if done:
+                lines.append("Done recently: " + "; ".join(f"{c['code']} {c['name']}" for c in done[-3:]))
+            if lines:
+                out["2b"] = "\n".join(lines)
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            out["3b"] = session_goal.render(session_goal.propose(self.w, sid))
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            got = ctx.recall(sid, None, text)
+            if got:
+                out["6"] = "\n".join(f"day {r.get('day')}: {r.get('role')}: {r.get('text')}" for r in got)
+        except Exception:  # noqa: BLE001
+            pass
+        try:
+            facts = {"intent": "explain_topic", "topic": {"id": topic}} if topic else {}
+            extra = ctx.extra_for(self.w, sid, facts, page)
+            if extra:
+                import json as _json
+                out["7"] = _json.dumps(extra, ensure_ascii=False)
+        except Exception:  # noqa: BLE001
+            pass
+        return {k: v for k, v in out.items() if v}
 
     def modality(self, sid: str, kind: str, card: str | None) -> dict:
         """Mock only (B-2a.5): M4 is the timed mock test across this week's topics (mock.py). Others come in phase L."""

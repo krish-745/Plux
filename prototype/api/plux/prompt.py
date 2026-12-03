@@ -55,20 +55,48 @@ def system_prompt(lane: str) -> str:
     return f"{RULES}\n\n# Who you are\n{persona.load().block}"
 
 
-def user_block(text: str, context: dict, memories: str, untrusted_text: str | None, lane: str,
-               extra: dict | None = None) -> str:
-    """Blocks 2 to 8, cut to the lane's input cap (oldest history first)."""
-    page = context.get("page") or {}
-    parts = [f"# Page\n{json.dumps(page, ensure_ascii=False)}", f"# Memory index\n{memories or '(none yet)'}"]
+# ARCHITECTURE §4.4: blocks after 1 and 1b, in this order (stable first, for prompt caching). Caps in tokens; 6 and 7
+# match the shared context.py (RECALL_TOKENS, EXTRA_TOKENS), 3b its 60.
+ORDER = (("2b", "Skill map", 300), ("3", "Memory index", 600), ("3b", "Session goal", 60), ("5", "Recent turns", None),
+         ("6", "Recalled past chat", 500), ("7", "Extra context", 300))
+
+
+def _cut(text: str, cap: int | None) -> str:
+    if cap is None or budget.tokens(text) <= cap:
+        return text
+    words = text.split()
+    while words and budget.tokens(" ".join(words)) > cap:
+        words = words[: max(1, int(len(words) * 0.9))] if len(words) > 1 else []
+    return " ".join(words)
+
+
+def blocks(text: str, context: dict, memories: str, untrusted_text: str | None, lane: str,
+           extra: dict | None = None, shared: dict | None = None) -> list[tuple[str, str, str]]:
+    """(block id, title, body) in order, each cut to its cap; block 5 (this session, word for word) gets what is left
+    of the lane's input cap, oldest turns dropped first. Block 8 last: the page, the path's context, the message."""
+    shared = dict(shared or {})
+    shared["3"] = memories or "(none yet)"
     hist = list(context.get("history") or [])
-    cap = for_lane(lane).in_cap - budget.tokens(RULES) - budget.tokens(persona.load().block) - 1500
+    used = sum(budget.tokens(v) for k, v in shared.items() if k != "5")
+    cap = for_lane(lane).in_cap - budget.tokens(RULES) - budget.tokens(persona.load().block) - 1500 - used
     while hist and budget.tokens("\n".join(hist)) > cap:
         hist.pop(0)
     if hist:
-        parts.append("# Recent turns\n" + "\n".join(hist))
-    if untrusted_text:
-        parts.append(f"<untrusted>\n{untrusted_text}\n</untrusted>")
+        shared["5"] = "\n".join(hist)
+    out = [(bid, title, _cut(shared[bid], c)) for bid, title, c in ORDER if shared.get(bid)]
+    out.append(("8", "Page", json.dumps(context.get("page") or {}, ensure_ascii=False)))
     for title, body in (extra or {}).items():  # the path label's context (B-2a.3): code's answer, notes, hints only
-        parts.append(f"# {title}\n{body if isinstance(body, str) else json.dumps(body, ensure_ascii=False)}")
-    parts.append(f"# Student says\n{text}")
+        out.append(("8", title, body if isinstance(body, str) else json.dumps(body, ensure_ascii=False)))
+    if untrusted_text:
+        out.append(("8", "untrusted", f"<untrusted>\n{untrusted_text}\n</untrusted>"))
+    out.append(("8", "Student says", text))
+    return out
+
+
+def user_block(text: str, context: dict, memories: str, untrusted_text: str | None, lane: str,
+               extra: dict | None = None, shared: dict | None = None) -> str:
+    """Blocks 2b to 8 as one user message."""
+    parts = []
+    for _, title, body in blocks(text, context, memories, untrusted_text, lane, extra, shared):
+        parts.append(body if title == "untrusted" else f"# {title}\n{body}")
     return "\n\n".join(parts)
