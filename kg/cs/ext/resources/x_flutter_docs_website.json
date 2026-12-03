@@ -9562,6 +9562,10 @@
     {
      "skill": "android_ui_xml_layouts",
      "w": 0.2
+    },
+    {
+     "skill": "aliasing_antialiasing",
+     "w": 0.25
     }
    ],
    "review": {

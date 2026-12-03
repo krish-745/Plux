@@ -5658,5 +5658,12 @@
 {"id":"me_r_f9b8c1e19fd5","kind":"resource","origin":"external","graph":"me"},
 {"id":"me_r_fbd5ef9fd7df","kind":"resource","origin":"external","graph":"me"},
 {"id":"me_r_fd8267fb4400","kind":"resource","origin":"external","graph":"me"},
-{"id":"me_r_ffb1c484fcb2","kind":"resource","origin":"external","graph":"me"}
+{"id":"me_r_ffb1c484fcb2","kind":"resource","origin":"external","graph":"me"},
+{"id":"me_x_reconciled_source_references","kind":"course","origin":"external","graph":"me"},
+{"id":"me_r_791d6ceb4313","kind":"resource","origin":"external","graph":"me"},
+{"id":"me_r_80720b51e46d","kind":"resource","origin":"external","graph":"me"},
+{"id":"me_r_8872c0bc4020","kind":"resource","origin":"external","graph":"me"},
+{"id":"me_r_adf28419ecd0","kind":"resource","origin":"external","graph":"me"},
+{"id":"me_r_b24d8773268f","kind":"resource","origin":"external","graph":"me"},
+{"id":"me_r_e5ab6c0515de","kind":"resource","origin":"external","graph":"me"}
 ]

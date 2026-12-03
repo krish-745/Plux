@@ -1,0 +1,312 @@
+{
+ "course": {
+  "id": "econ_x_reconciled_source_references",
+  "name": "Attributed source references"
+ },
+ "resources": [
+  {
+   "id": "econ_r_144c24d3d0da",
+   "title": "antialiasing",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/perf/antialiasing.md",
+   "licence": "CC-BY-3.0",
+   "nc": false,
+   "attribution": "Flutter documentation (github.com/flutter/website), CC-BY-3.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "aliasing_antialiasing",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_4c454e09ba61",
+   "title": "data centric model centric",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/dcai-course/dcai-course/blob/f9703eafa93b5845e9f14aba028d64fe29bc3386/_2023/data-centric-model-centric.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT Introduction to Data-Centric AI (github.com/dcai-course/dcai-course), CC-BY-NC-SA-4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dav_decision_trees",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_759c32641e8e",
+   "title": "data centric model centric",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/dcai-course/dcai-course/blob/f9703eafa93b5845e9f14aba028d64fe29bc3386/_2024/data-centric-model-centric.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT Introduction to Data-Centric AI (github.com/dcai-course/dcai-course), CC-BY-NC-SA-4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dav_decision_trees",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_a173de336490",
+   "title": "A Shift to Active Learning",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/a-shift-to-active-learning/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.05 Introduction to Probability and Statistics, Spring 2022. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "group_discussions",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_ecd606dcb00e",
+   "title": "1 An Introduction to Analytics",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.071 The Analytics Edge, Spring 2017. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "data_driven_decisions",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_80720b51e46d",
+   "title": "2 Linear Regression",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.071 The Analytics Edge, Spring 2017. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dav_multiple_regression",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_379bf7441e61",
+   "title": "Unit I: First Order Differential Equations",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.03SC Differential Equations, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "exact_equations_integrating_factor",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_8872c0bc4020",
+   "title": "Graph traversal",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikipedia.org/wiki/Graph_traversal",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "level_order_traversal",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_b24d8773268f",
+   "title": "Statistical inference",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://en.wikipedia.org/wiki/Statistical_inference",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "descriptive_statistics",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_683444b40248",
+   "title": "Eigenvalues and eigenvectors",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "cayley_hamilton",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_3df74be13eec",
+   "title": "special",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/scipy/scipy/blob/1e2e5031529d8b2595fd868f1d52e973798eb54f/doc/source/tutorial/special.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "SciPy Tutorial Documentation (repo) (github.com/scipy/scipy), BSD-3-Clause.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "bessel_functions",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_8e34422ebc57",
+   "title": "gettingstarted",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/statsmodels/statsmodels/blob/444c32c48d2165c5c7a5a824de21b41a024104fa/docs/source/gettingstarted.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "statsmodels Documentation (repo) (github.com/statsmodels/statsmodels), BSD-3-Clause.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_791d6ceb4313",
+   "title": "Waveguide",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikipedia.org/wiki/Waveguide",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "waves_2d_3d",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_ab3ed198a4bc",
+   "title": "Flip-flop (electronics)",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikipedia.org/wiki/Flip-flop_(electronics)",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "sequential_intro_ee",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_e5ab6c0515de",
+   "title": "Data visualization",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://en.wikipedia.org/wiki/Data_visualization",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.5
+    },
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.5
+    }
+   ]
+  }
+ ]
+}

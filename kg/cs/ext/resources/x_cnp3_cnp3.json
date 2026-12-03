@@ -286,7 +286,11 @@
    "covers": [
     {
      "skill": "email_protocols",
-     "w": 1.0
+     "w": 0.8
+    },
+    {
+     "skill": "e_communication",
+     "w": 0.2
     }
    ],
    "review": {

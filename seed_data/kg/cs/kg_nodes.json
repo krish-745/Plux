@@ -25124,5 +25124,11 @@
 {"id":"r_fe3372cfdf9c","kind":"resource","origin":"external","graph":"cs"},
 {"id":"r_fef358428996","kind":"resource","origin":"external","graph":"cs"},
 {"id":"r_ff2a843e3316","kind":"resource","origin":"external","graph":"cs"},
-{"id":"r_ffb3832088e6","kind":"resource","origin":"external","graph":"cs"}
+{"id":"r_ffb3832088e6","kind":"resource","origin":"external","graph":"cs"},
+{"id":"x_reconciled_source_references","kind":"course","origin":"external","graph":"cs"},
+{"id":"r_3df74be13eec","kind":"resource","origin":"external","graph":"cs"},
+{"id":"r_46bc28f2869e","kind":"resource","origin":"external","graph":"cs"},
+{"id":"r_56f682be8625","kind":"resource","origin":"external","graph":"cs"},
+{"id":"r_95a4f5ddc4fb","kind":"resource","origin":"external","graph":"cs"},
+{"id":"r_ab3ed198a4bc","kind":"resource","origin":"external","graph":"cs"}
 ]
