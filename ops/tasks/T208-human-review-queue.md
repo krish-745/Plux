@@ -19,6 +19,8 @@ updated: 2026-12-03
 4. **T179 packs:** fill the empty `labels` slots in `kg/packs/*.json` on `wbs/1.20-deep-goal-packs`.
 5. **T196 label sprint:** G-EDGE (50 direct prerequisite edges per programme, with 45 judged sensible) and G-TAG (18 of 20). Also the rubric labels for the κ gates (50 per task type). EVALS' label packs are on `wbs/2.20-label-packs`.
 6. **T190 drafts:** a people review of the code-pass drafts before they ship as practice. This is the gate on `wbs/2.21`.
+7. **T230 answer keys the swarm couldn't settle (added 3 Dec):** 783 bank items, plus 12 new T215 candidates, are held with a reason each: no usable key format (mostly MCQs without a stored option list), existing-key conflict, needs outside data, needs a figure, G1 shape, low confidence, or open-ended against an objective format. For each one: fix and accept, or leave it held. The queues are `kg/gates/t230_t208_review.jsonl` and `t230_repaired_t208_review.jsonl` on `wbs/5.37-answer-keys`. Sort by reason: conflicts first, because they may mean our old key is wrong.
+8. **Figure matches (S5 round 5, added 3 Dec):** 193 high-confidence question-to-figure matches that clear every other gate. Look at each crop (is it the right figure, and is there no institute name or logo?), then accept or reject it. Verdicts are in `/tmp/funda-orch-pl/figures/verdicts_r5.jsonl` (product lead's machine). Accepted crops become the image field that T203 step (d) adds.
 
 **Done when:**
 - Each item has a named reviewer and a date, and the verified fields are set by people.
