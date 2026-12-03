@@ -614,7 +614,7 @@
    "number": "23(i)",
    "marks": 2,
    "paper_marks": 100,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1106,7 +1106,7 @@
    "number": "3(b)",
    "marks": 5,
    "paper_marks": null,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1647,7 +1647,7 @@
    "number": "5(a)",
    "marks": 3,
    "paper_marks": 70,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"

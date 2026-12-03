@@ -137,11 +137,12 @@ def test_policy_and_distinct_support(supply):
 
 
 def test_eligibility_and_explicit_tolerance(tmp_path):
-    for name, qid in (("held_generated_items", "held"), ("g3_serving_quarantine", "g3"),
-                      ("served_completeness_quarantine", "missing")):
+    for name, qid in (("held_generated_items", "held"), ("g3_serving_quarantine", "g3")):
         (tmp_path / f"{name}.json").write_text(json.dumps({"ids": [qid]}))
+    (tmp_path / "served_completeness_quarantine.json").write_text(
+        json.dumps({"groups": [{"ids": ["missing"]}, {"ids": ["missing", "another"]}]}))
     assert _blocked_ids(tmp_path, {"g3_receipts": {"quarantined_item_ids": ["manifest"]}}) == {
-        "held", "g3", "missing", "manifest"}
+        "held", "g3", "missing", "another", "manifest"}
     assert _item({"format": "numeric"}, {"answer": "1; 2"}, 5, {}) is None
     item = _item({"format": "numeric"}, {"answer": "100"}, 5, {"tolerance": 0.1})
     assert _grade_item(item, "100.1")
