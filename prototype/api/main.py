@@ -165,6 +165,11 @@ if config.sharing_enabled():
 if config.note_uploads_enabled():
     app.include_router(uploads.router)  # T175: local-only Notebook uploads, separately gated
 
+if config.board_runtime_enabled():
+    from prototype.api.board.routes import mount_board
+
+    mount_board(app)
+
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
 

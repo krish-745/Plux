@@ -154,6 +154,10 @@ def note_uploads_enabled() -> bool:
     return _flag("FUNDA_NOTE_UPLOADS")
 
 
+def board_runtime_enabled() -> bool:
+    return _flag("FUNDA_BOARD_RUNTIME")
+
+
 @dataclass(frozen=True)
 class DoorSettings:
     llm_model: str
