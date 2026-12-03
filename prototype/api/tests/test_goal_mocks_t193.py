@@ -22,9 +22,50 @@ def test_availability_uses_the_active_release_form(client, goal):
     assert all("items" not in section for section in form["sections"])
     for section in expected["sections"]:
         for item in section["items"]:
-            assert release.supply.items[item["id"]].key.gradable
+            if section["modality"] == "framing":
+                assert item["id"].startswith(section["case"]["id"] + ":")
+            else:
+                assert release.supply.items[item["id"]].key.gradable
     if expected["status"] != "full":
         assert client.post(f"{BASE}/{goal}/attempt").status_code == 409
+
+
+def test_designer_scores_the_full_form_with_canvas_disabled(client, monkeypatch):
+    from bank.scripts.framing_cases.check import load_cases, reference_answer
+    from prototype.api.mock_bank import active_bank
+
+    monkeypatch.setenv("FUNDA_CANVAS_GRADING", "0")
+    release = active_bank()
+    assert release.version >= 54
+    for seed in range(3):
+        form = release.form("goal_designer", seed)
+        assert form["status"] == "full" and form["level_bearing"]
+        assert form["max_marks"] == form["available_marks"] == 15
+        assert form["time_limit_s"] == 2700 and not form["short_slots"]
+        assert [len(section["items"]) for section in form["sections"]] == [12, 3]
+
+    url = f"{BASE}/GOAL_DESIGNER/attempt"
+    reply = client.post(url)
+    assert reply.status_code == 200
+    state = reply.json()
+    token = {"attempt_id": state["attempt_id"]}
+    prompt, = [section["case"] for section in state["sections"] if "case" in section]
+    assert "answer_key" not in prompt
+    reference = reference_answer(next(case for case in load_cases() if case["id"] == prompt["id"]))
+    assert len(state["questions"]) == 15
+    keyed_question = state["questions"][0]["id"]
+    assert client.put(f"{url}/answers/{keyed_question}",
+                      json={**token, "response": reference["tags"]}).status_code == 422
+    for item in state["questions"]:
+        qid = item["id"]
+        response = (min(release.supply.items[qid].key.correct) if item["format"] == "mcq"
+                    else reference[item["format"]])
+        assert "key" not in item
+        answer = client.put(f"{url}/answers/{qid}", json={**token, "response": response})
+        assert answer.status_code == 200, answer.text
+    done = client.post(f"{url}/submit", json=token)
+    assert done.status_code == 200
+    assert done.json()["result"]["marks"] == "15"
 
 
 def test_mock_uses_postgres_clock_and_server_grading(client, monkeypatch):

@@ -4,7 +4,6 @@ Seed students only (S-ids from evals/students/profiles); the hidden truth is nev
 from __future__ import annotations
 
 import json
-from contextlib import closing
 
 import pytest
 from ortools.sat.python import cp_model
@@ -13,8 +12,8 @@ from app.planner.transcript_config import CONFIG
 from evals.adobe import receipt
 from experiments.prototype_1_3 import transcript_rules as tr, verify
 from prototype.api import admin
-from prototype.api.engine import P1Store, world
-from prototype.api.tests.test_adobe_levers_persisted import SCHEMA, lever, logged, snapshot, tap, undo
+from prototype.api.engine import world
+from prototype.api.tests.test_adobe_levers_persisted import lever, logged, snapshot, tap, undo
 
 SID = "S014"  # registered courses: CSX10 and CSX21. Only CSX21 depends on CEX01.
 PRE = "CEX01"
@@ -173,14 +172,14 @@ def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(lever, monkeyp
     course = "SYN100"
 
     def persisted(w):
-        with closing(P1Store(w.kg, w.store.calib, schema=SCHEMA).db) as conn:
-            (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id=?", (sid,)).fetchone()
-            ledger = conn.execute(
-                "SELECT payload_json FROM evidence_log WHERE student_id=? ORDER BY event_id", (sid,),
-            ).fetchall()
-            plan = conn.execute(
-                "SELECT version,plan_json FROM plan_versions WHERE student_id=? ORDER BY version DESC LIMIT 1", (sid,),
-            ).fetchone()
+        conn = w.store.db  # the engine store is Postgres behind pgshim (6.4), which takes these queries as written
+        (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id=?", (sid,)).fetchone()
+        ledger = conn.execute(
+            "SELECT payload_json FROM evidence_log WHERE student_id=? ORDER BY event_id", (sid,),
+        ).fetchall()
+        plan = conn.execute(
+            "SELECT version,plan_json FROM plan_versions WHERE student_id=? ORDER BY version DESC LIMIT 1", (sid,),
+        ).fetchone()
         return profile, ledger, (plan[0], json.loads(plan[1])) if plan else None
 
     def replay():

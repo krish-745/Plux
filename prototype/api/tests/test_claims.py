@@ -68,9 +68,15 @@ def test_each_neighbouring_pair_is_judged():
     assert Claims(SKILLS, REQ).check(s).status == "block"  # the second claim has no edge
 
 
-def test_off_by_default_and_silent_without_a_graph(monkeypatch):
+def test_on_by_default_off_with_zero_and_silent_without_a_graph(monkeypatch):
     monkeypatch.delenv("CLAIM_CHECK", raising=False)
-    assert claims.bad("Recursion and call stacks requires dynamic programming.") == []
+    assert claims.enabled()
+    monkeypatch.setenv("CLAIM_CHECK", "")
+    assert claims.enabled()
+    for off in ("0", "false", "no", "OFF"):
+        monkeypatch.setenv("CLAIM_CHECK", off)
+        assert not claims.enabled()
+        assert claims.bad("Recursion and call stacks requires dynamic programming.") == []
     monkeypatch.setenv("CLAIM_CHECK", "1")
     monkeypatch.setattr(claims, "load", lambda: (_ for _ in ()).throw(RuntimeError("no db")))
     claims.reset()

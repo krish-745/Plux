@@ -245,10 +245,10 @@ def _items():
         "The recorded actions are open page, click save, and wait for confirmation. Including the last action gives 3."))
 
     # Mocking: count calls and arguments from explicit interaction traces.
-    calls = [("get", "/users/4"), ("post", "/audit"), ("get", "/health")]
+    calls = [("get", "/accounts/4"), ("post", "/audit"), ("get", "/health")]
     items.append(_record(
         "x_testing_mocking", "01",
-        'A mock HTTP client records calls [("get","/users/4"),("post","/audit"),("get","/health")]. How many times was the mock called?',
+        'A mock HTTP client records calls [("get","/accounts/4"),("post","/audit"),("get","/health")]. How many times was the mock called?',
         len(calls), lambda: sum(1 for _method, _path in calls), 0,
         ("Each tuple represents one invocation of the mock.",
          "Count all recorded tuples, regardless of HTTP method or path."),

@@ -1,0 +1,213 @@
+[
+  {
+    "id": "screen_06",
+    "title": "Trail Condition Report",
+    "brief": "Review the trail conditions and post the report for today's visitors.",
+    "expected_action": "Publish trail report",
+    "reference": {
+      "text_color": "#202020",
+      "surface_color": "#f5f1e8",
+      "target_size": [
+        48,
+        48
+      ],
+      "column_starts": [
+        24,
+        240,
+        416
+      ],
+      "error_message": "Choose a trail section before publishing.",
+      "primary_labels": [
+        "Publish trail report"
+      ],
+      "status_message": "Report saved and ready to publish.",
+      "back_label": "Back to trail list"
+    },
+    "planting": {
+      "text_color": "#aaaaaa",
+      "target_size": [
+        20,
+        48
+      ],
+      "column_starts": [
+        18,
+        240,
+        416
+      ],
+      "status_message": ""
+    },
+    "skill_ids": [
+      "des_error_identification",
+      "des_target_size",
+      "des_visual_hierarchy_proximity",
+      "des_wcag_contrast_ratios"
+    ]
+  },
+  {
+    "id": "screen_07",
+    "title": "Music Room Booking",
+    "brief": "Choose a practice slot and reserve the music room.",
+    "expected_action": "Book music room",
+    "reference": {
+      "text_color": "#18222b",
+      "surface_color": "#eaf3f5",
+      "target_size": [
+        48,
+        40
+      ],
+      "column_starts": [
+        32,
+        256,
+        448
+      ],
+      "error_message": "Select an available time slot to continue.",
+      "primary_labels": [
+        "Book music room"
+      ],
+      "status_message": "Checking room availability.",
+      "back_label": "Return to room list"
+    },
+    "planting": {
+      "error_message": "",
+      "primary_labels": [
+        "Confirm"
+      ],
+      "status_message": "",
+      "back_label": ""
+    },
+    "skill_ids": [
+      "des_error_identification",
+      "des_user_flows",
+      "des_visual_hierarchy_proximity"
+    ]
+  },
+  {
+    "id": "screen_08",
+    "title": "Bakery Batch Labels",
+    "brief": "Enter a batch code and print labels for the prepared loaves.",
+    "expected_action": "Print batch labels",
+    "reference": {
+      "text_color": "#292018",
+      "surface_color": "#f7eee4",
+      "target_size": [
+        48,
+        48
+      ],
+      "column_starts": [
+        16,
+        224,
+        400
+      ],
+      "error_message": "Enter a batch code before printing labels.",
+      "primary_labels": [
+        "Print batch labels"
+      ],
+      "status_message": "Labels are queued for printing.",
+      "back_label": "Back to batch list"
+    },
+    "planting": {
+      "text_color": "#b3a9a2",
+      "target_size": [
+        32,
+        16
+      ],
+      "column_starts": [
+        16,
+        230,
+        400
+      ],
+      "primary_labels": [
+        "OK"
+      ]
+    },
+    "skill_ids": [
+      "des_target_size",
+      "des_visual_hierarchy_proximity",
+      "des_wcag_contrast_ratios"
+    ]
+  },
+  {
+    "id": "screen_09",
+    "title": "Repair Bench Intake",
+    "brief": "Record the item and describe the repair request for the bench queue.",
+    "expected_action": "Add repair request",
+    "reference": {
+      "text_color": "#1e2520",
+      "surface_color": "#eff4ec",
+      "target_size": [
+        44,
+        48
+      ],
+      "column_starts": [
+        24,
+        232,
+        424
+      ],
+      "error_message": "Describe the issue before adding this request.",
+      "primary_labels": [
+        "Add repair request"
+      ],
+      "status_message": "Repair request added to the bench queue.",
+      "back_label": "Return to intake list"
+    },
+    "planting": {
+      "error_message": "",
+      "primary_labels": [
+        "Add repair request",
+        "Save draft"
+      ],
+      "status_message": "",
+      "back_label": ""
+    },
+    "skill_ids": [
+      "des_error_identification",
+      "des_user_flows",
+      "des_visual_hierarchy_proximity"
+    ]
+  },
+  {
+    "id": "screen_10",
+    "title": "Mobile Produce Pickup",
+    "brief": "Select a pickup window and confirm the produce order is ready.",
+    "expected_action": "Confirm pickup",
+    "reference": {
+      "text_color": "#20291c",
+      "surface_color": "#f0f5e8",
+      "target_size": [
+        48,
+        48
+      ],
+      "column_starts": [
+        32,
+        248,
+        432
+      ],
+      "error_message": "Choose a pickup window before confirming.",
+      "primary_labels": [
+        "Confirm pickup"
+      ],
+      "status_message": "Pickup window selected and order ready.",
+      "back_label": "Back to pickup options"
+    },
+    "planting": {
+      "text_color": "#b8c5ae",
+      "target_size": [
+        20,
+        36
+      ],
+      "column_starts": [
+        32,
+        250,
+        432
+      ],
+      "primary_labels": [
+        "Continue"
+      ]
+    },
+    "skill_ids": [
+      "des_target_size",
+      "des_visual_hierarchy_proximity",
+      "des_wcag_contrast_ratios"
+    ]
+  }
+]

@@ -33,6 +33,9 @@ CALLS: dict[str, Call] = {
     # 04c §2: role play's input cap is 6,000. 04g names a `roleplay` call type, but the base registry has none yet (the
     # tech lead's path), so it runs as `turn` with its own prompt version until that row exists (T172 handoff).
     "roleplay": Call("turn", "plux-roleplay-1", 6_000, "text", "code_led"),
+    # T201: the one agent (PLUX_AGENT_TOOLS), on the same registry row with its own prompt versions
+    "agent": Call("turn", "plux-agent-1", int(_f("CHAT_CONTEXT_TARGET", 50_000)), "tools+text", "code_led"),
+    "agent_roleplay": Call("turn", "plux-agent-roleplay-1", 6_000, "tools+text", "code_led"),
 }
 
 TURN_DEADLINE_S = _f("TURN_DEADLINE_S", 12.0)         # 04g, llm_v2_a
@@ -42,4 +45,4 @@ MAX_RETRIES = 2                                       # 04i §4: two retries ins
 
 
 def for_lane(lane: str) -> Call:
-    return CALLS[lane] if lane in ("side", "roleplay") else CALLS["turn"]
+    return CALLS[lane] if lane in ("side", "roleplay", "agent", "agent_roleplay") else CALLS["turn"]

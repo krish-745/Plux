@@ -1,81 +1,91 @@
 {
   "label": {
-    "value": "Measured design exercise",
-    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-28,55,57,73",
-    "chosen_because": "Use the declared goal's assessment format for the timed mock."
+    "value": "Designer scored assessment",
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+    "chosen_because": "Use the checked portion of the Designer assessment."
   },
   "time_limit_s": {
     "value": 2700,
-    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-28,55,57,73",
-    "chosen_because": "Keep the PRD's 45-minute design exercise across measurable tasks. Rubric feedback stays Practised."
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:73",
+    "chosen_because": "Share the 45-minute assessment window across quick checks, structured framing and Canvas."
   },
   "level_bearing": {
     "value": true,
-    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-28,55,57,73",
-    "chosen_because": "Only code-gradable sections can contribute to a level. A short form reports its supply gaps."
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+    "chosen_because": "Use only code-graded responses for marks."
   },
   "sections": {
     "value": [
       {
         "name": {
-          "value": "Measured screen fix",
-          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:55,73",
-          "chosen_because": "Reserve one measurable screen-fix task and 30 minutes. Surface a short slot until the release provides a checked artefact."
+          "value": "Designer quick checks",
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Group the selected-response questions for scoring."
         },
         "modality": {
-          "value": "measured_artifact",
-          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:55,73",
-          "chosen_because": "Route this section to its declared scoring modality."
+          "value": "objective",
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Use deterministic server-side keys."
         },
         "time_limit_s": {
-          "value": 1800,
-          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:55,73",
-          "chosen_because": "Reserve one measurable screen-fix task and 30 minutes. Surface a short slot until the release provides a checked artefact."
+          "value": null,
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Share the assessment clock across sections."
         },
         "slots": {
           "value": [
             {
-              "item_count": 1,
+              "item_count": 12,
               "marks": 1,
               "formats": [
-                "measured_screen"
+                "mcq"
               ],
               "negative_fraction_by_format": {
-                "measured_screen": "0"
+                "mcq": "0"
               }
             }
           ],
-          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:55,73",
-          "chosen_because": "Reserve one measurable screen-fix task and 30 minutes. Surface a short slot until the release provides a checked artefact."
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Award one point per fully correct item without deductions."
         },
         "topic_quotas": {
           "value": {
-            "group_by": "section"
+            "group_by": "section",
+            "id_prefixes": [
+              "g_quick_fd_"
+            ],
+            "option_count": 4,
+            "allowed_sources": [
+              "generated"
+            ]
           },
-          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:55,73",
-          "chosen_because": "Allocate seats by the sum of current needs weights among eligible goal units, independent of checked-item availability."
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Select four-option Designer quick checks from the checked release."
         },
         "band_mix": {
-          "value": null,
-          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:55",
-          "chosen_because": "Use the measured checks of the screen task."
+          "value": {
+            "medium": 6,
+            "hard": 6
+          },
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Use six medium and six hard items from the released Designer MCQ pool."
         }
       },
       {
         "name": {
-          "value": "Measured flow checks",
-          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:57,73",
-          "chosen_because": "Reserve a 15-minute measured flow check. Keep written critique and rationale as practice."
+          "value": "Structured problem framing",
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Group the linked framing steps for scoring."
         },
         "modality": {
-          "value": "measured_artifact",
-          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:57,73",
-          "chosen_because": "Route this section to its declared scoring modality."
+          "value": "framing",
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Use deterministic server-side keys."
         },
         "time_limit_s": {
-          "value": 900,
-          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:57,73",
-          "chosen_because": "Reserve a 15-minute measured flow check. Keep written critique and rationale as practice."
+          "value": null,
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Share the assessment clock across sections."
         },
         "slots": {
           "value": [
@@ -83,39 +93,67 @@
               "item_count": 1,
               "marks": 1,
               "formats": [
-                "measured_flow"
+                "tags"
               ],
               "negative_fraction_by_format": {
-                "measured_flow": "0"
+                "tags": "0"
+              }
+            },
+            {
+              "item_count": 1,
+              "marks": 1,
+              "formats": [
+                "segment"
+              ],
+              "negative_fraction_by_format": {
+                "segment": "0"
+              }
+            },
+            {
+              "item_count": 1,
+              "marks": 1,
+              "formats": [
+                "problem_statement"
+              ],
+              "negative_fraction_by_format": {
+                "problem_statement": "0"
               }
             }
           ],
-          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:57,73",
-          "chosen_because": "Reserve a 15-minute measured flow check. Keep written critique and rationale as practice."
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Award one point per fully correct item without deductions."
         },
         "topic_quotas": {
           "value": {
             "group_by": "section"
           },
-          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:57,73",
-          "chosen_because": "Allocate seats by the sum of current needs weights among eligible goal units, independent of checked-item availability."
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Use three linked steps from the same Designer case."
         },
         "band_mix": {
-          "value": null,
-          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:57",
-          "chosen_because": "Use the measured checks of the flow task."
+          "value": {},
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Score the structured steps from one case without a difficulty quota."
         }
       }
     ],
-    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-28,55,57,73",
-    "chosen_because": "Keep section order and scoring rules in the blueprint."
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+    "chosen_because": "Define the bank questions and objective framing steps that accompany the Canvas practical."
+  },
+  "canvas_range_checks": {
+    "value": [
+      {"id": "design_reusable_control", "marks": 4},
+      {"id": "design_repair_supply_card", "marks": 2},
+      {"id": "design_build_form", "marks": 2}
+    ],
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-27,37,55,73",
+    "chosen_because": "Assess measurable Canvas work through reusable variants, grid alignment and token use, and accessible form controls. Weight the multi-screen component task at twice either single-screen task."
   },
   "practice": {
     "value": [
-      "Heuristic critique",
-      "Written rationale"
+      "Reword the checked problem statement in your own words"
     ],
-    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-28,55,57,73",
-    "chosen_because": "Keep rubric and open work as Practised, with no level contribution."
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-28,59",
+    "chosen_because": "Leave free-text rewording as practice."
   }
 }

@@ -1,0 +1,135 @@
+[
+  {
+    "id": "term_break_rides",
+    "card_id": "first_version",
+    "default": true,
+    "title": "Term-break ride-share",
+    "problem": "At term break, students leaving your campus for the airport or railway station look for someone to split a cab with. Scattered messages make it hard to find someone heading the same way on the same date.",
+    "task": "Build a page where a student requests a shared ride by entering a travel date and destination. Confirm a match or tell the student they will be notified.",
+    "metric": "Completed ride-match requests",
+    "skill_ids": [
+      "fnd_a_first_version_onboarding",
+      "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
+      "fnd_scoping_an_mvp",
+      "fnd_shipping_fast"
+    ],
+    "goal_ids": [
+      "goal_founder"
+    ],
+    "fields": {
+      "travel_date": {
+        "type": "date",
+        "valid": "2026-12-18",
+        "invalid": "2026-02-30"
+      },
+      "destination": {
+        "type": "choice",
+        "valid": "Railway station",
+        "invalid": "Dining hall"
+      }
+    },
+    "confirmation_phrases": [
+      "match found",
+      "we'll notify you"
+    ]
+  },
+  {
+    "id": "hostel_marketplace",
+    "card_id": "first_version",
+    "default": false,
+    "title": "Hostel second-hand marketplace",
+    "problem": "Students moving out have cycles, books and coolers to sell. Students arriving next term need the same things and would rather pick them up on campus.",
+    "task": "Build a page where a student posts an item with a category and short title. Confirm that the listing was posted.",
+    "metric": "Completed item listings",
+    "skill_ids": [
+      "fnd_a_first_version_onboarding",
+      "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
+      "fnd_scoping_an_mvp",
+      "fnd_shipping_fast"
+    ],
+    "goal_ids": [
+      "goal_founder"
+    ],
+    "fields": {
+      "item_title": {
+        "type": "text",
+        "valid": "Single-speed cycle",
+        "invalid": "   "
+      },
+      "category": {
+        "type": "choice",
+        "valid": "Cycles",
+        "invalid": "Groceries"
+      }
+    },
+    "confirmation_phrases": [
+      "listing posted"
+    ]
+  },
+  {
+    "id": "exam_week_study_group",
+    "card_id": "first_version",
+    "default": false,
+    "title": "Exam-week study-group finder",
+    "problem": "In the week before exams, students want a small group to work through difficult problems. Class chats make it hard to see who is revising the same subject and free at the same time.",
+    "task": "Build a page where a student requests a group for one subject and study slot. Confirm that their request was saved.",
+    "metric": "Completed study-group requests",
+    "skill_ids": [
+      "fnd_a_first_version_onboarding",
+      "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
+      "fnd_scoping_an_mvp",
+      "fnd_shipping_fast"
+    ],
+    "goal_ids": [
+      "goal_founder"
+    ],
+    "fields": {
+      "subject": {
+        "type": "text",
+        "valid": "Signals and systems",
+        "invalid": ""
+      },
+      "study_slot": {
+        "type": "choice",
+        "valid": "After dinner",
+        "invalid": "During the exam"
+      }
+    },
+    "confirmation_phrases": [
+      "study request saved"
+    ]
+  },
+  {
+    "id": "mess_menu_feedback",
+    "card_id": "first_version",
+    "default": false,
+    "title": "Mess-menu feedback board",
+    "problem": "When a dish is too oily, runs out early or is especially good, students mention it in hostel chats. A meal-specific note gives the mess committee something concrete to act on.",
+    "task": "Build a page where a student submits a note about one meal. Confirm that their feedback was submitted.",
+    "metric": "Completed meal feedback entries",
+    "skill_ids": [
+      "fnd_a_first_version_onboarding",
+      "fnd_mvp_types_landing_page_concierge_wizard_of_oz",
+      "fnd_scoping_an_mvp",
+      "fnd_shipping_fast"
+    ],
+    "goal_ids": [
+      "goal_founder"
+    ],
+    "fields": {
+      "meal": {
+        "type": "choice",
+        "valid": "Lunch",
+        "invalid": "Midnight snack"
+      },
+      "feedback": {
+        "type": "text",
+        "valid": "The dal ran out before the second lunch slot.",
+        "invalid": ""
+      }
+    },
+    "confirmation_phrases": [
+      "feedback submitted"
+    ]
+  }
+]

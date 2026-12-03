@@ -108,7 +108,7 @@ def test_v35_pyq_review_upgrades_only_matching_runtime_items(client, tmp_path):
             normalized_id = "q_csx20_ese2013_19d33e_1_a_i"
             normalizations = course_notes.read_json(release.HERE / "gates" / "pyq_key_normalizations.json")
             previous_answer = normalizations[normalized_id]["previous"]
-            conn.execute("UPDATE kg_questions SET bank_version = 35 WHERE id = %s", (normalized_id,))
+            conn.execute("UPDATE kg_questions SET bank_version = 35, trust = 'proposed' WHERE id = %s", (normalized_id,))
             conn.execute("UPDATE kg_answers SET answer = %s WHERE question_id = %s", (previous_answer, normalized_id))
 
             load_pg.apply_pyq_review(conn)
