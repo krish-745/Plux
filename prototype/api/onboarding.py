@@ -816,6 +816,14 @@ def profile_update(w: World, sid: str, body: ProfileUpdate, offer: bool = True) 
         w.store.replay(sid)
         try:
             out = w.buddy._replan_macro(sid, triggers.T5, "you added your grades and limits")
+            if body.credit_headroom == 0 and not any(w.latest(sid)[1].get("semesters", {}).values()):
+                w.store.update_profile(before)
+                w.store.replay(sid)
+                raise HTTPException(
+                    422,
+                    "No valid plan exists with that credit limit. Nothing was changed. "
+                    "The lowest credit limit that gives a valid plan is 1; you can set that instead.",
+                )
         except RuntimeError as e:  # PlanInvalid, or the planner's "rules alone are infeasible"
             from prototype.api.engine import infeasible_groups, infeasible_words
 
