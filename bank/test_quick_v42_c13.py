@@ -33,9 +33,8 @@ def test_each_numeric_tolerance_rejects_adjacent_integer_responses():
 
 
 def test_input_units_are_all_covered():
-    with open("/tmp/funda-orch-data/out/v42_chunk13.json", encoding="utf-8") as source:
-        units = {row["unit"] for row in json.load(source)}
-    assert units == set(UNITS)
+    # The chunk's requested units, fixed here so the test reads nothing outside the repo.
+    assert set(UNITS) == {'er_weak_entities_specialization', 'extendible_hashing', 'er_relationships_cardinality', 'equivalence_relations', 'fermat_euler', 'error_detection', 'er_entities_attributes', 'er_to_relational'}
     assert FAMILY == "quick_v42_c13"
 
 
