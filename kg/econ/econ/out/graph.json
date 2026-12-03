@@ -21515,7 +21515,7 @@
       "type": "question",
       "course_id": "EEX02",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 1,
       "status": "proposed"
     },
@@ -21551,7 +21551,7 @@
       "type": "question",
       "course_id": "EEX02",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 1,
       "status": "proposed"
     },
@@ -23594,7 +23594,7 @@
       "type": "question",
       "course_id": "MAX01",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 3,
       "status": "proposed"
     },
@@ -23603,7 +23603,7 @@
       "type": "question",
       "course_id": "MAX01",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 3,
       "status": "proposed"
     },
@@ -43898,7 +43898,7 @@
       "type": "question",
       "course_id": "CSX24",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 6,
       "status": "proposed"
     },

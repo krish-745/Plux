@@ -427,7 +427,7 @@
    "number": "5",
    "marks": 3,
    "paper_marks": 24,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -453,7 +453,7 @@
    "number": "6",
    "marks": 3,
    "paper_marks": 24,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"

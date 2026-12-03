@@ -7737,7 +7737,7 @@
   {
     "question_id": "q_eex02_ese2025_784b41_1_xv",
     "parent_node_id": "EEX02_M6",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "base_conversion"
     ],
@@ -7773,7 +7773,7 @@
   {
     "question_id": "q_eex02_ese2025_784b41_1_xix",
     "parent_node_id": "EEX02_M6",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "base_conversion"
     ],
@@ -9886,7 +9886,7 @@
   {
     "question_id": "q_max01_ese2025_d21d57_5",
     "parent_node_id": "MAX01_M5",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "matrix_inverse",
       "elementary_row_operations"
@@ -9896,7 +9896,7 @@
   {
     "question_id": "q_max01_ese2025_d21d57_6",
     "parent_node_id": "MAX01_M4",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "range_null_space",
       "matrix_rank",
@@ -22772,7 +22772,7 @@
   {
     "question_id": "q_csx24_mse2015_54a6d2_4",
     "parent_node_id": "CSX24_M2",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "transforms_2d"
     ],

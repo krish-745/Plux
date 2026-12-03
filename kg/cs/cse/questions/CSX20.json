@@ -1666,7 +1666,7 @@
    "number": "14",
    "marks": 10,
    "paper_marks": null,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1710,7 +1710,7 @@
    "number": "16",
    "marks": 10,
    "paper_marks": null,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"

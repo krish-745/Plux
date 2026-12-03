@@ -1647,7 +1647,7 @@
    "number": "5(a)",
    "marks": 3,
    "paper_marks": 70,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"

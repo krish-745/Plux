@@ -72,7 +72,7 @@
    "number": "2(b)",
    "marks": 3,
    "paper_marks": 100,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -99,7 +99,7 @@
    "number": "2(c)",
    "marks": 2,
    "paper_marks": 100,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"

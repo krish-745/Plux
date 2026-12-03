@@ -14984,7 +14984,7 @@
       "type": "question",
       "course_id": "CSX28",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 3,
       "status": "proposed"
     },
@@ -14993,7 +14993,7 @@
       "type": "question",
       "course_id": "CSX28",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 2,
       "status": "proposed"
     },
@@ -22589,7 +22589,7 @@
       "type": "question",
       "course_id": "EEX02",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 1,
       "status": "proposed"
     },
@@ -22625,7 +22625,7 @@
       "type": "question",
       "course_id": "EEX02",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 1,
       "status": "proposed"
     },
@@ -24668,7 +24668,7 @@
       "type": "question",
       "course_id": "MAX01",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 3,
       "status": "proposed"
     },
@@ -24677,7 +24677,7 @@
       "type": "question",
       "course_id": "MAX01",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 3,
       "status": "proposed"
     },
@@ -39986,7 +39986,7 @@
       "type": "question",
       "course_id": "CSX07",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 12,
       "status": "proposed"
     },
@@ -39995,7 +39995,7 @@
       "type": "question",
       "course_id": "CSX07",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 12,
       "status": "proposed"
     },
@@ -40004,7 +40004,7 @@
       "type": "question",
       "course_id": "CSX07",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 2,
       "status": "proposed"
     },
@@ -46655,7 +46655,7 @@
       "type": "question",
       "course_id": "CSX12",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 3,
       "status": "proposed"
     },
@@ -46853,7 +46853,7 @@
       "type": "question",
       "course_id": "CSX13",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 5,
       "status": "proposed"
     },
@@ -48050,7 +48050,7 @@
       "type": "question",
       "course_id": "CSX20",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 10,
       "status": "proposed"
     },
@@ -48068,7 +48068,7 @@
       "type": "question",
       "course_id": "CSX20",
       "source_kind": "pyq",
-      "format": "numeric",
+      "format": "short",
       "marks": 10,
       "status": "proposed"
     },

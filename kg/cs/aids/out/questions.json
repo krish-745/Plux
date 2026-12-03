@@ -900,7 +900,7 @@
   {
     "question_id": "q_csx28_ese2025_81be9e_2_b",
     "parent_node_id": "CSX28_M2",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "transforms_2d",
       "homogeneous_coordinates"
@@ -910,7 +910,7 @@
   {
     "question_id": "q_csx28_ese2025_81be9e_2_c",
     "parent_node_id": "CSX28_M2",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "transforms_2d"
     ],
@@ -8805,7 +8805,7 @@
   {
     "question_id": "q_eex02_ese2025_784b41_1_xv",
     "parent_node_id": "EEX02_M6",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "base_conversion"
     ],
@@ -8841,7 +8841,7 @@
   {
     "question_id": "q_eex02_ese2025_784b41_1_xix",
     "parent_node_id": "EEX02_M6",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "base_conversion"
     ],
@@ -10954,7 +10954,7 @@
   {
     "question_id": "q_max01_ese2025_d21d57_5",
     "parent_node_id": "MAX01_M5",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "matrix_inverse",
       "elementary_row_operations"
@@ -10964,7 +10964,7 @@
   {
     "question_id": "q_max01_ese2025_d21d57_6",
     "parent_node_id": "MAX01_M4",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "range_null_space",
       "matrix_rank",
@@ -26891,7 +26891,7 @@
   {
     "question_id": "q_csx07_mse_7b0d72_8",
     "parent_node_id": "CSX07_M7",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "instruction_codes_formats",
       "assembly_basics"
@@ -26901,7 +26901,7 @@
   {
     "question_id": "q_csx07_mse_7b0d72_9",
     "parent_node_id": "CSX07_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "assembly_basics",
       "floating_point_ieee754"
@@ -26911,7 +26911,7 @@
   {
     "question_id": "q_csx07_mse_67c1a7_1",
     "parent_node_id": "CSX07_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "base_conversion"
     ],
@@ -33820,7 +33820,7 @@
   {
     "question_id": "q_csx12_mse2023_c32fb4_5_a",
     "parent_node_id": "CSX12_M4",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "functional_dependencies"
     ],
@@ -34033,7 +34033,7 @@
   {
     "question_id": "q_csx13_mse2023_f5735f_3_b",
     "parent_node_id": "CSX13_M6",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "least_squares_normal_equation",
       "dm_prediction_regression"
@@ -35269,7 +35269,7 @@
   {
     "question_id": "q_csx20_other_3eb3fa_14",
     "parent_node_id": "CSX20_M4",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "ip_forwarding_datagram"
     ],
@@ -35287,7 +35287,7 @@
   {
     "question_id": "q_csx20_other_3eb3fa_16",
     "parent_node_id": "CSX20_M5",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "ipv4_subnetting_cidr"
     ],
