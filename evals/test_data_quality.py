@@ -42,6 +42,13 @@ RELEASE_EXPECTATIONS = {
         "notes_with_text": 4987,
         "pyq_review": {"key_only": 304, "missing_context": 670, "objective_with_stored_key": 39},
     },
+    "bank v55": {
+        "questions_by_source": {"assignment": 756, "derived": 1635, "generated": 10224, "pyq": 3268, "tutorial": 507},
+        "recorded_code_keys": 9757,
+        "machine_checked_pyqs": 306,
+        "notes_with_text": 4987,
+        "pyq_review": {"key_only": 304, "missing_context": 670, "objective_with_stored_key": 39},
+    },
 }
 
 
