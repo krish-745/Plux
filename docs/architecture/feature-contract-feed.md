@@ -1,6 +1,6 @@
 # Feature contract feed
 
-Base: `a25d2c3f`
+Base: `9deb8a30`
 
 ## 1. Counts
 
