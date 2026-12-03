@@ -896,6 +896,22 @@
   "sub_area": "F2_Statistics_and_econometrics"
  },
  {
+  "id": "xsrc_c64b0a879f71",
+  "sha256": "c64b0a879f7104f2bf26f1bc3b62cd427b97b71cecafeacbe5f32a4e2c2f13c1",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Macroeconomics/Inflation",
+  "pages": null,
+  "archive": "More Data V2(External).zip",
+  "archive_path": "More Data V2/Structured Raw Data(External)/G_UPSC/G4_Indian_economy/Wikibooks - Macroeconomics/wiki_page/Inflation.wiki",
+  "doc_type": "wiki_page",
+  "licence_id": "CC-BY-SA-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Macroeconomics, en.wikibooks.org contributors. CC BY-SA. Page history lists authors.",
+  "sub_area": "G4_Indian_economy"
+ },
+ {
   "id": "xsrc_c9de63bdeade",
   "sha256": "c9de63bdeade3237a16ed4e7964b7c1fdcad21f2d6e7c6118dcf438b594a9e45",
   "kind": "lecture_notes",

@@ -44,4 +44,4 @@ def test_loaded_quant_files_have_packaged_teaching_links():
             if graph != "econ":
                 assert edges[rid] <= quant_skills
             areas.add(source["sub_area"].split("_")[0])
-    assert {"F1", "F2", "F6", "F8", "F10"} <= areas
+    assert {"F1", "F2", "F4", "F6", "F8", "F10"} <= areas

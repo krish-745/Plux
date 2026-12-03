@@ -20192,6 +20192,22 @@
   "sub_area": "B24_LLM_engineering"
  },
  {
+  "id": "xsrc_1c14a50865e9",
+  "sha256": "1c14a50865e90f3c542241bd06fee57f3171f0cfc6ccdfdaaf6c456860167d22",
+  "kind": "wiki_page",
+  "course_id": null,
+  "label": "Financial Derivatives/Basic Derivatives Contracts",
+  "pages": null,
+  "archive": "More Data V2(External).zip",
+  "archive_path": "More Data V2/Structured Raw Data(External)/F_Quant/F4_Derivatives_pricing/Wikibooks - Financial Derivatives/wiki_page/Basic_Derivatives_Contracts.wiki",
+  "doc_type": "wiki_page",
+  "licence_id": "CC-BY-SA-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Financial Derivatives, en.wikibooks.org contributors. CC BY-SA. Page history lists authors.",
+  "sub_area": "F4_Derivatives_pricing"
+ },
+ {
   "id": "xsrc_1c1c01b6d105",
   "sha256": "1c1c01b6d1055cedb4d0a44ba61422dce2c5dc183cfacf9b95e59598dca59af7",
   "kind": "exercise",
