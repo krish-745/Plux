@@ -337,3 +337,20 @@ def test_drop_params_is_on(monkeypatch, tmp_path):
     litellm.drop_params = False
     _shim(monkeypatch, tmp_path, Recorder(response("x")))
     assert litellm.drop_params is True
+
+
+def test_every_chat_call_type_is_low_by_default_and_the_pick_wins_on_the_reply(settings, store, monkeypatch):
+    """D3 (I-606): every chat call type defaults to low; the student's pick still changes the reply they read."""
+    from prototype.api.config import get_door_settings
+    from prototype.api.modeldoor import registry
+    for k in ("LLM_EFFORT_BY_CALL", "LLM_REASONING_EFFORT"):
+        monkeypatch.delenv(k, raising=False)
+    ds = replace(settings, llm_effort_by_call=get_door_settings().llm_effort_by_call)
+    door, _, _ = door_with(ds, store)
+    chat = [n for n, c in registry.CALLS.items() if c.kind == "chat"]
+    assert chat and all(door.effort_for(n) == "low" for n in chat)
+    with effort_override("high"):
+        for n in chat:
+            expect = "high" if registry.CALLS[n].student_effort else "low"
+            assert door.effort_for(n) == expect, n
+        assert door.effort_for("turn") == "high"
