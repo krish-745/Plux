@@ -6,13 +6,14 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from math import isclose
 
+from evals.learning_loop.database import is_replay_database
 from kg.release import g1
 
 
 def _validate_database(cursor) -> int:
     test_db = os.environ.get("P1_TEST_DB", "")
-    if not os.environ.get("P1_TEST_DB_ADMIN") or not test_db.startswith("funda_test_"):
-        raise ValueError("Set the disposable PostgreSQL admin DSN and a funda_test_ database name")
+    if not os.environ.get("P1_TEST_DB_ADMIN") or not (test_db.startswith("funda_test_") or is_replay_database(test_db)):
+        raise ValueError("Set the disposable PostgreSQL admin DSN and a test database name")
     cursor.execute("SELECT current_database() AS name, max(version) AS bank_version FROM bank_releases")
     active = cursor.fetchone()
     if active["name"] != test_db or active["bank_version"] is None:

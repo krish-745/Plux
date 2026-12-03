@@ -2,29 +2,31 @@
 
 from __future__ import annotations
 
-import sqlite3
 from collections import Counter
-from contextlib import ExitStack, closing, contextmanager, nullcontext
+from contextlib import ExitStack, contextmanager, nullcontext
 from copy import copy
 from unittest.mock import patch
 
+from evals.learning_loop.database import checkpoint_dsn, close_connections, replay_database
 from experiments.prototype_1_3 import micro, settings, triggers
 from experiments.prototype_1_3.orchestrator import PlanInvalid
 from experiments.prototype_1_3.stats import sigmoid
-from prototype.api import db, flags, grading, kg_read
+from prototype.api import db, engine, flags, grading, kg_read
 from prototype.api.engine import PROOF_TRUST, World
+from prototype.api.pgshim import PgConn
 
 
 @contextmanager
-def _fork(world: World, checkpoint: sqlite3.Connection, day: float):
-    # Keep the learner ID, event IDs, cached state and saved plans identical to the input.
-    # The scorer reads the learner's existing PG exposures and flags. Only its clock writes
-    # and SQLite writes are redirected, so the two replays cannot influence the source.
-    with closing(sqlite3.connect(":memory:")) as connection:
-        checkpoint.backup(connection)
+def _fork(world: World):
+    # The database copy includes the public tables used by the scorer as well as the engine state.
+    dsn = checkpoint_dsn(world)
+    source = world.store.db
+    source.close()
+    close_connections()
+    with replay_database(template_dsn=dsn) as arm_dsn:
         arm = copy(world)
         arm.store = copy(world.store)
-        arm.store.db = connection
+        arm.store.db = PgConn(arm_dsn, source.schema)
         arm.store._gen = {}
         arm.store._raw_cache = {}
         arm.store._plan_cache = {}
@@ -33,16 +35,11 @@ def _fork(world: World, checkpoint: sqlite3.Connection, day: float):
         arm.buddy.explanations = []
         arm.buddy.narration = Counter()
 
-        def clock(_sid):
-            return day
-
-        def set_clock(_sid, days):
-            nonlocal day
-            day = days
-
-        arm.clock = clock
-        arm.set_clock = set_clock
-        yield arm
+        with patch.object(engine, "_world", arm):
+            try:
+                yield arm
+            finally:
+                arm.store.db.close()
 
 
 def _inventory(world, topic):
@@ -332,16 +329,16 @@ def compare_prerequisite(world: World, sid: str, topic: str, *, max_answers: int
     persisted dependent and fresh checked material exists. This is a reachability probe.
     """
     _validate(world, max_answers)
-    with world.lock, closing(sqlite3.connect(":memory:")) as checkpoint:
+    checkpoint_dsn(world)
+    with world.lock:
         version, persisted = world.latest(sid)
         baseline_holds = _holds(persisted["week"], topic)
         day = world.clock(sid)
         bank_version, inventory = _inventory(world, topic)
         seen, prior_answers = _exposures(world, sid)
-        world.store.db.backup(checkpoint)
         arms = {}
         for name in ("stock", "candidate"):
-            with _fork(world, checkpoint, day) as arm:
+            with _fork(world) as arm:
                 arms[name] = _replay(
                     arm, sid, topic, inventory, seen.copy(), baseline_holds, max_answers,
                     candidate=name == "candidate",

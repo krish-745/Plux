@@ -7,17 +7,15 @@ import json
 import os
 import sys
 from collections import Counter, defaultdict
-from contextlib import ExitStack, contextmanager
+from contextlib import ExitStack
 from dataclasses import asdict
 from pathlib import Path
-from tempfile import TemporaryDirectory
-from unittest.mock import patch
 
 from evals.learning_loop.candidate_bank import staged_generated_questions
 from evals.learning_loop.cohort import _stratified_scenarios, build_intake
+from evals.learning_loop.database import new_world as _new_world, replay_database, seeded_database
 from evals.learning_loop.question_wave import WAVES, generate_wave
 from evals.learning_loop.run import Scenario, build_report
-from evals.metamorphic import run as meta
 
 
 def _held_pools(row: dict) -> list[dict]:
@@ -57,16 +55,6 @@ def _fixed_scenarios(world, rows: list[dict], targets: set[str]) -> tuple[list[S
             scenario = Scenario(scenario.student, selected["skill"], scenario.next_goal)
         scenarios.append(scenario)
     return scenarios, eligibility
-
-
-@contextmanager
-def _new_world():
-    with TemporaryDirectory(prefix="funda-bank-arm-") as data_dir, patch.dict(os.environ, {"P1_DATA_DIR": data_dir}):
-        world = meta.build_world()
-        try:
-            yield world
-        finally:
-            world.store.db.close()
 
 
 def _replays(world, cases: list[Scenario], *, progress: bool) -> dict[str, dict]:
@@ -115,11 +103,11 @@ def _replay_summary(results: dict[str, dict]) -> dict:
     return {**counts, "cleared_dependent_outcomes": dict(sorted(dependent_outcomes.items()))}
 
 
-def _staged_arm(groups, students, cases, *, include_transcripts, progress):
-    with ExitStack() as stack:
+def _staged_arm(seed_dsn, groups, students, cases, *, include_transcripts, progress):
+    with replay_database(template_dsn=seed_dsn), ExitStack() as stack:
         for graph, items in sorted(groups.items()):
             stack.enter_context(staged_generated_questions(items, graph=graph))
-        world = stack.enter_context(_new_world())
+        world = stack.enter_context(_new_world(seed=False))
         if include_transcripts:
             from evals.learning_loop.transcripts import build_intake as transcript_intake
 
@@ -151,21 +139,22 @@ def compare_banks(
     if include_transcripts:
         from evals.learning_loop.transcripts import build_intake as transcript_intake
 
-    with _new_world() as shipped:
-        transcript_before = transcript_intake(shipped, progress=progress) if include_transcripts else None
-        source = build_intake(shipped, students=students, progress=progress)
-        cases, eligibility = _fixed_scenarios(shipped, source["profiles"], targets)
-        run = cases if replay_limit < 0 else cases[:replay_limit]
-        run = run[index::shards]
-        before = _replays(shipped, run, progress=progress)
-    outcomes = {"shipped": (source, before, transcript_before)}
-    if reference_groups:
-        outcomes["reference_drafts"] = _staged_arm(
-            reference_groups, students, run, include_transcripts=include_transcripts, progress=progress,
+    with seeded_database() as seed_dsn:
+        with replay_database(template_dsn=seed_dsn), _new_world(seed=False) as shipped:
+            transcript_before = transcript_intake(shipped, progress=progress) if include_transcripts else None
+            source = build_intake(shipped, students=students, progress=progress)
+            cases, eligibility = _fixed_scenarios(shipped, source["profiles"], targets)
+            run = cases if replay_limit < 0 else cases[:replay_limit]
+            run = run[index::shards]
+            before = _replays(shipped, run, progress=progress)
+        outcomes = {"shipped": (source, before, transcript_before)}
+        if reference_groups:
+            outcomes["reference_drafts"] = _staged_arm(
+                seed_dsn, reference_groups, students, run, include_transcripts=include_transcripts, progress=progress,
+            )
+        outcomes["with_drafts"] = _staged_arm(
+            seed_dsn, groups, students, run, include_transcripts=include_transcripts, progress=progress,
         )
-    outcomes["with_drafts"] = _staged_arm(
-        groups, students, run, include_transcripts=include_transcripts, progress=progress,
-    )
     arms = tuple(outcomes)
     by_stratum = defaultdict(list)
     details = {}
@@ -239,21 +228,17 @@ def main() -> None:
     replay.add_argument("--replay-all", action="store_true")
     parser.add_argument("--shard", nargs=2, type=int, metavar=("INDEX", "COUNT"), default=(0, 1))
     args = parser.parse_args()
-    if not os.environ.get("P1_TEST_DB", "").startswith("funda_test_") or not os.environ.get("P1_TEST_DB_ADMIN"):
-        parser.error("set the disposable PostgreSQL admin DSN and a funda_test_ database name")
+    if not os.environ.get("P1_TEST_DB_ADMIN"):
+        parser.error("set the disposable PostgreSQL admin DSN")
     if args.replay_limit < 0:
         parser.error("--replay-limit must be nonnegative")
     groups = _waves(args.wave, args.seed)
     reference_groups = _waves(args.reference_wave, args.seed)
-    with TemporaryDirectory(prefix="funda-bank-comparison-") as data_dir:
-        os.environ["P1_DATA_DIR"] = data_dir
-        if not meta._ensure_env_and_db():
-            parser.error("could not connect to the disposable PostgreSQL server")
-        report = compare_banks(
-            groups, students=tuple(args.student), reference_groups=reference_groups,
-            replay_limit=-1 if args.replay_all else args.replay_limit,
-            shard=tuple(args.shard), include_transcripts=args.transcripts, progress=True,
-        )
+    report = compare_banks(
+        groups, students=tuple(args.student), reference_groups=reference_groups,
+        replay_limit=-1 if args.replay_all else args.replay_limit,
+        shard=tuple(args.shard), include_transcripts=args.transcripts, progress=True,
+    )
     args.out.write_text(json.dumps(report, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
 
 

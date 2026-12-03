@@ -7,7 +7,6 @@ import os
 from contextlib import contextmanager, nullcontext
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import yaml
@@ -259,20 +258,18 @@ def build_report(
 def evaluate_bank_and_policy(items: list[dict], *, graph: str, scenario: Scenario) -> dict:
     """Compare all four bank/policy combinations in a dedicated seeded development DB."""
     from evals.learning_loop.candidate_bank import staged_generated_questions
+    from evals.learning_loop.database import new_world, replay_database, seeded_database
 
-    world = meta.build_world()
-    arms = {
-        "stock": build_report(world, scenarios=(scenario,), prerequisite_policy=False)["journeys"][0],
-        "policy_only": build_report(world, scenarios=(scenario,), prerequisite_policy=True)["journeys"][0],
-    }
-    with staged_generated_questions(items, graph=graph) as staged:
-        with_bank = meta.build_world()
-        arms["bank_only"] = build_report(
-            with_bank, scenarios=(scenario,), prerequisite_policy=False,
-        )["journeys"][0]
-        arms["bank_and_policy"] = build_report(
-            with_bank, scenarios=(scenario,), prerequisite_policy=True,
-        )["journeys"][0]
+    arms = {}
+    with seeded_database() as seed_dsn:
+        for name, has_bank, policy in (
+            ("stock", False, False), ("policy_only", False, True),
+            ("bank_only", True, False), ("bank_and_policy", True, True),
+        ):
+            with replay_database(template_dsn=seed_dsn):
+                with staged_generated_questions(items, graph=graph) if has_bank else nullcontext(0) as staged:
+                    with new_world(seed=False) as world:
+                        arms[name] = build_report(world, scenarios=(scenario,), prerequisite_policy=policy)["journeys"][0]
     return {
         "scenario": asdict(scenario),
         "assumed_admission_draft_questions": staged,
@@ -282,6 +279,9 @@ def evaluate_bank_and_policy(items: list[dict], *, graph: str, scenario: Scenari
 
 
 def main() -> None:
+    from evals.learning_loop.candidate_bank import staged_generated_questions
+    from evals.learning_loop.database import new_world, replay_database, seeded_database
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True, help="Write the JSON receipt here")
     parser.add_argument("--prerequisite-policy", choices=("stock", "candidate"),
@@ -301,35 +301,24 @@ def main() -> None:
         parser.error("--factorial requires --draft-bank and --scenario normal-stress")
     if args.factorial and (args.coverage or args.ranking or args.prerequisite_policy or args.fresh_review):
         parser.error("--factorial runs only the four bank and prerequisite policy arms")
-    if not os.environ.get("P1_TEST_DB", "").startswith("funda_test_"):
-        parser.error("set P1_TEST_DB to a dedicated database whose name starts with funda_test_")
     if not os.environ.get("P1_TEST_DB_ADMIN"):
         parser.error("set P1_TEST_DB_ADMIN to the disposable PostgreSQL admin DSN")
-    with TemporaryDirectory(prefix="funda-learning-loop-state-") as data_dir:
-        os.environ["P1_DATA_DIR"] = data_dir
-        if not meta._ensure_env_and_db():
-            parser.error("could not connect to the disposable PostgreSQL server")
-        scenarios = SCENARIOS if args.scenario == "default" else (
-            Scenario("C001", "normal_shear_stress", "GOAL_AI"),
-        )
-        items = []
-        if args.draft_bank:
-            lines = args.draft_bank.read_text(encoding="utf-8").splitlines()
-            items = [json.loads(line) for line in lines if line.strip()]
-        if args.factorial:
-            report = evaluate_bank_and_policy(items, graph=args.draft_graph, scenario=scenarios[0])
-        else:
-            draft = nullcontext(0)
-            if args.draft_bank:
-                from evals.learning_loop.candidate_bank import staged_generated_questions
-                from prototype.api import db
-
-                db.ensure_ready()
-                draft = staged_generated_questions(items, graph=args.draft_graph)
-            policy = None if args.prerequisite_policy is None else args.prerequisite_policy == "candidate"
-            with draft as staged:
+    scenarios = SCENARIOS if args.scenario == "default" else (
+        Scenario("C001", "normal_shear_stress", "GOAL_AI"),
+    )
+    items = []
+    if args.draft_bank:
+        lines = args.draft_bank.read_text(encoding="utf-8").splitlines()
+        items = [json.loads(line) for line in lines if line.strip()]
+    if args.factorial:
+        report = evaluate_bank_and_policy(items, graph=args.draft_graph, scenario=scenarios[0])
+    else:
+        policy = None if args.prerequisite_policy is None else args.prerequisite_policy == "candidate"
+        with seeded_database() as seed_dsn, replay_database(template_dsn=seed_dsn):
+            draft = staged_generated_questions(items, graph=args.draft_graph) if args.draft_bank else nullcontext(0)
+            with draft as staged, new_world(seed=False) as world:
                 report = build_report(
-                    meta.build_world(), include_coverage=args.coverage, scenarios=scenarios,
+                    world, include_coverage=args.coverage, scenarios=scenarios,
                     include_ranking=args.ranking, prerequisite_policy=policy, fresh_review=args.fresh_review,
                 )
             report["assumed_admission_draft_questions"] = staged

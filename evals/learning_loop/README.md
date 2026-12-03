@@ -2,7 +2,7 @@
 
 This development eval runs the PostgreSQL-backed planner on named synthetic profiles. The replay takes learner state through a real proof attempt, goal switch, a 21-day study gap, and a 25% cut in available study time. It records plan versions, evidence counts, eligible quiz pools, holds, verifier results, and the first due review after the return replan. The two journeys use the same fixed inputs across candidate runs.
 
-Use a disposable PostgreSQL instance and the same prototype dependencies and local graph support files as the metamorphic eval. Set `P1_TEST_DB_ADMIN` to its admin DSN and `P1_TEST_DB` to a dedicated name starting with `funda_test_`.
+Use a disposable PostgreSQL instance and the same prototype dependencies and local graph support files as the metamorphic eval. Set `P1_TEST_DB_ADMIN` to a DSN with permission to create and drop databases on that instance. The learner replay and bank comparison create a seeded `funda_t_cxr_*` database, copy it for each run and drop those databases when they exit. Paired proof and second-prerequisite checks also copy their checkpoint, including the learner's exposure and clock records. These replays require PostgreSQL. The older opt-in loader tests still take a dedicated `P1_TEST_DB` starting with `funda_test_`.
 
 ```sh
 python -m evals.learning_loop.run --coverage --out /tmp/funda-learning-loop.json

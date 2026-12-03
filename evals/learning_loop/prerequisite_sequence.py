@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-import sqlite3
-from contextlib import ExitStack, closing
+from contextlib import ExitStack
 from copy import deepcopy
 
 import yaml
 
-from evals.learning_loop.bank_comparison import _new_world, _waves
+from evals.learning_loop.bank_comparison import _waves
 from evals.learning_loop.candidate_bank import staged_generated_questions
+from evals.learning_loop.database import new_world, replay_database, seeded_database
 from evals.learning_loop.proof import _fork, _holds, _inventory, replay_prerequisite
 from evals.metamorphic import run as meta
 from experiments.prototype_1_3 import micro, orchestrator
@@ -133,10 +133,9 @@ def _case(world, sid, eligible):
     if not first_only["proven"][FIRST] or report["first_check"]["result"]["error"]:
         return report
 
-    with closing(sqlite3.connect(":memory:")) as checkpoint:
-        world.store.db.backup(checkpoint)
+    with world.lock:
         for name, candidate in (("stock_second", False), ("targeted_second", True)):
-            with _fork(world, checkpoint, world.clock(sid)) as arm:
+            with _fork(world) as arm:
                 report[name] = {
                     "before": snapshot(arm),
                     "check": _check(arm, sid, SECOND, candidate=candidate),
@@ -149,13 +148,12 @@ def compare_sequence() -> dict:
     """Run the three fixed profiles serially in a seeded, disposable Postgres database."""
     groups = _waves(["first", "priority", "scale"], seed=0)
     profiles = dict(meta.discover_dev_students())
-    with ExitStack() as stack:
+    with seeded_database() as seed_dsn, replay_database(template_dsn=seed_dsn), ExitStack() as stack:
         staged = sum(
             stack.enter_context(staged_generated_questions(items, graph=graph))
             for graph, items in sorted(groups.items())
         )
-        world = stack.enter_context(_new_world())
-        stack.callback(world._stack.close)
+        world = stack.enter_context(new_world(seed=False))
         _, inventory = _inventory(world, SECOND)
         eligible = {item for item, row in inventory.items() if not row["rejections"]}
         cases = {}
