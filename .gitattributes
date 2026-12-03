@@ -10,3 +10,4 @@ kg/gates/*.json text eol=lf
 kg/releases/*.json text eol=lf
 # a CRLF shell script does not run
 kg/regen.sh text eol=lf
+kg/regen_all.sh text eol=lf
