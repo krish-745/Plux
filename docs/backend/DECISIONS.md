@@ -146,4 +146,4 @@ server, PPR, LLM rerank (measured worse on 30 Nov).
 | 4 Dec | **D8b stays later.** Add `set_exam` and `book_session` after the core product is built | Tech lead |
 | 4 Dec | **T151 cut-over is to the one agent with tools.** Keep `PLUX_AGENT_TOOLS` on by default and `PLUX_LANES_L` off as the fallback. Forward the Professor routes only after the cut-over receipts and parity checks pass | Tech lead |
 | 4 Dec | **D6: merge the architecture document** | Tech lead |
-| 4 Dec | **D8 follow-up: handle “I learnt X today” inside `start_check`, with no new tool.** Hints are not a chat ask for now | Tech lead |
+| 4 Dec | **D8 follow-up: handle "I learnt X today" inside `start_check`, with no new tool.** Hints are not a chat ask for now | Tech lead |
