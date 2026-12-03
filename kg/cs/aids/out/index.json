@@ -12050,14 +12050,17 @@
       "n_csx11_f15733_56e4a870",
       "n_csx11_f15733_d6068504",
       "n_csx11_f15733_527c4bd8",
-      "n_csx11_f15733_9e96343d"
+      "n_csx11_f15733_9e96343d",
+      "n_more_dda832ac0e2f9e8d6f95"
     ],
     "pda_cfg_equivalence": [
-      "n_csx11_f15733_bcccc1a2"
+      "n_csx11_f15733_bcccc1a2",
+      "n_more_286e8672980ba331509d"
     ],
     "dpda": [
       "n_csx11_f15733_56e4a870",
-      "n_csx11_f15733_d6068504"
+      "n_csx11_f15733_d6068504",
+      "n_more_dda832ac0e2f9e8d6f95"
     ],
     "regular_grammars": [
       "n_csx11_1f9663_900f63e7"
@@ -12414,6 +12417,7 @@
     ],
     "priority_round_robin": [
       "n_csx19_d1e4d4_db5176f5",
+      "n_more_3ca9ae0d0aaddc4d9455",
       "note_course_os_scheduling"
     ],
     "multilevel_queue_scheduling": [
@@ -12614,7 +12618,8 @@
       "n_csx44_5b71d4_de5c3653",
       "n_csx44_5b71d4_6126dc57",
       "n_csx44_5b71d4_67cb17e7",
-      "n_csx44_5b71d4_9bfc20dd"
+      "n_csx44_5b71d4_9bfc20dd",
+      "n_more_d9dbd728ba3ae19ea8b1"
     ],
     "bitcoin_transactions_utxo": [
       "n_csx44_5b71d4_9892844e",
@@ -12640,7 +12645,8 @@
       "n_csx44_5b71d4_de092aae",
       "n_csx44_5b71d4_4c012098",
       "n_csx44_5b71d4_aad89220",
-      "n_csx44_5b71d4_9163ccc9"
+      "n_csx44_5b71d4_9163ccc9",
+      "n_more_d9dbd728ba3ae19ea8b1"
     ],
     "blocks_chaining": [
       "n_csx44_5b71d4_3a0eb414",
@@ -12793,6 +12799,36 @@
     "group_discussions": [
       "n_hsx05_304138_6c779ff4",
       "n_hsx05_5cae6f_ac18c62d"
+    ],
+    "connectives_truth_tables": [
+      "n_more_3145632d0e90b32732a2"
+    ],
+    "functions_discrete": [
+      "n_more_42e018fe14d25fe741aa"
+    ],
+    "csg": [
+      "n_more_dda832ac0e2f9e8d6f95"
+    ],
+    "recognizable_decidable": [
+      "n_more_dda832ac0e2f9e8d6f95"
+    ],
+    "unrestricted_grammars": [
+      "n_more_dda832ac0e2f9e8d6f95"
+    ],
+    "tm_variants": [
+      "n_more_bb01568f59ee4ebf2b18"
+    ],
+    "functional_dependencies": [
+      "n_more_8f809a22fc9ba5b42956"
+    ],
+    "os_objectives": [
+      "n_more_3ca9ae0d0aaddc4d9455"
+    ],
+    "pthreads": [
+      "n_more_3ca9ae0d0aaddc4d9455"
+    ],
+    "disk_structure": [
+      "n_more_8de3d867cbc8f986110c"
     ],
     "digital_image_representation": [
       "note_course_cv_image_filters"

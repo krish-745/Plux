@@ -10014,6 +10014,45 @@
     ],
     "india_gdp_limits_welfare": [
       "n_hsx40_5808f7_0afde956"
+    ],
+    "simplex_method": [
+      "n_more_17cbf334b84f62833225"
+    ],
+    "contingency_table_structure": [
+      "note_course_categorical_tables_odds"
+    ],
+    "independence_expected_counts": [
+      "note_course_categorical_tables_odds"
+    ],
+    "odds_ratio_association": [
+      "note_course_categorical_tables_odds"
+    ],
+    "ar_process": [
+      "note_course_econometrics_ar_stationarity"
+    ],
+    "unit_root_process": [
+      "note_course_econometrics_ar_stationarity"
+    ],
+    "poisson_process_definition": [
+      "note_course_probability_poisson_arrivals"
+    ],
+    "exponential_interarrival_times": [
+      "note_course_probability_poisson_arrivals"
+    ],
+    "poisson_superposition_thinning": [
+      "note_course_probability_poisson_arrivals"
+    ],
+    "one_factor_production_frontier": [
+      "note_course_trade_comparative_advantage"
+    ],
+    "ricardian_comparative_advantage": [
+      "note_course_trade_comparative_advantage"
+    ],
+    "ricardian_terms_of_trade": [
+      "note_course_trade_comparative_advantage"
+    ],
+    "specialisation_gains_from_trade": [
+      "note_course_trade_comparative_advantage"
     ]
   },
   "question_to_skills": {

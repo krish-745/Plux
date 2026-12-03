@@ -57855,6 +57855,55 @@
       "status": "proposed"
     },
     {
+      "id": "n_more_e58a1f883f6a31d09c4e",
+      "type": "note",
+      "course_id": "MEX05",
+      "title": "MEX05 \u00b7 lecture notes \u00b7 e58a1f88",
+      "status": "proposed"
+    },
+    {
+      "id": "n_more_a4aae642960a02944703",
+      "type": "note",
+      "course_id": "MEX12",
+      "title": "MEX12 \u00b7 lecture notes \u00b7 a4aae642",
+      "status": "proposed"
+    },
+    {
+      "id": "n_more_662e43fbd2123d8e62c2",
+      "type": "note",
+      "course_id": "MEX13",
+      "title": "MEX13 \u00b7 lecture notes \u00b7 662e43fb",
+      "status": "proposed"
+    },
+    {
+      "id": "n_more_59d5fda9de15ba7c5369",
+      "type": "note",
+      "course_id": "MEX13",
+      "title": "MEX13 \u00b7 lecture notes \u00b7 59d5fda9",
+      "status": "proposed"
+    },
+    {
+      "id": "n_more_3e5a3aa021599a8ed1d0",
+      "type": "note",
+      "course_id": "MEX14",
+      "title": "MEX14 \u00b7 lecture notes \u00b7 3e5a3aa0",
+      "status": "proposed"
+    },
+    {
+      "id": "n_more_2026499416c9a9595b1f",
+      "type": "note",
+      "course_id": "MEX25",
+      "title": "MEX25 \u00b7 lecture notes \u00b7 20264994",
+      "status": "proposed"
+    },
+    {
+      "id": "n_more_4d71f34827a827a594a0",
+      "type": "note",
+      "course_id": "MEX26",
+      "title": "MEX26 \u00b7 lecture notes \u00b7 4d71f348",
+      "status": "proposed"
+    },
+    {
       "id": "n_mex13_0acdd8_f21935b6",
       "type": "note",
       "course_id": "MEX13",
@@ -138425,6 +138474,84 @@
       "type": "covers",
       "to": "statement_of_purpose",
       "w": 1.0
+    },
+    {
+      "from": "n_more_e58a1f883f6a31d09c4e",
+      "type": "covers",
+      "to": "rectilinear_motion_kinematics",
+      "w": 0.495
+    },
+    {
+      "from": "n_more_e58a1f883f6a31d09c4e",
+      "type": "covers",
+      "to": "sdof_equation_of_motion",
+      "w": 0.495
+    },
+    {
+      "from": "n_more_a4aae642960a02944703",
+      "type": "covers",
+      "to": "carnot_cycle_efficiency",
+      "w": 0.495
+    },
+    {
+      "from": "n_more_a4aae642960a02944703",
+      "type": "covers",
+      "to": "saturation_phase_change",
+      "w": 0.495
+    },
+    {
+      "from": "n_more_662e43fbd2123d8e62c2",
+      "type": "covers",
+      "to": "buckingham_pi_count",
+      "w": 0.33
+    },
+    {
+      "from": "n_more_662e43fbd2123d8e62c2",
+      "type": "covers",
+      "to": "velocity_potential",
+      "w": 0.33
+    },
+    {
+      "from": "n_more_662e43fbd2123d8e62c2",
+      "type": "covers",
+      "to": "von_karman_momentum_integral",
+      "w": 0.33
+    },
+    {
+      "from": "n_more_59d5fda9de15ba7c5369",
+      "type": "covers",
+      "to": "fluid_density_specific_weight",
+      "w": 0.99
+    },
+    {
+      "from": "n_more_3e5a3aa021599a8ed1d0",
+      "type": "covers",
+      "to": "nucleation_undercooling",
+      "w": 0.99
+    },
+    {
+      "from": "n_more_2026499416c9a9595b1f",
+      "type": "covers",
+      "to": "cfd_solution_schemes_solvers",
+      "w": 0.99
+    },
+    {
+      "from": "n_more_4d71f34827a827a594a0",
+      "type": "covers",
+      "to": "composite_trapezoid_simpson",
+      "w": 0.33
+    },
+    {
+      "from": "n_more_4d71f34827a827a594a0",
+      "type": "covers",
+      "to": "lu_decomposition_inversion",
+      "w": 0.33
+    },
+    {
+      "from": "n_more_4d71f34827a827a594a0",
+      "type": "covers",
+      "to": "regula_falsi_method",
+      "w": 0.33
     },
     {
       "from": "n_mex13_0acdd8_f21935b6",

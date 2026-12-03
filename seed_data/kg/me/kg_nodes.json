@@ -5783,5 +5783,12 @@
 {"id":"me_x_wikipedia_glossary_r2_c3","kind":"course","origin":"external","graph":"me"},
 {"id":"me_x_wikipedia_glossary_r2_c4","kind":"course","origin":"external","graph":"me"},
 {"id":"me_x_wikipedia_glossary_r2_c6","kind":"course","origin":"external","graph":"me"},
-{"id":"me_x_wikipedia_glossary_r2_c7","kind":"course","origin":"external","graph":"me"}
+{"id":"me_x_wikipedia_glossary_r2_c7","kind":"course","origin":"external","graph":"me"},
+{"id":"n_more_4d71f34827a827a594a0","kind":"note","origin":"internal","graph":"me"},
+{"id":"n_more_662e43fbd2123d8e62c2","kind":"note","origin":"internal","graph":"me"},
+{"id":"n_more_e58a1f883f6a31d09c4e","kind":"note","origin":"internal","graph":"me"},
+{"id":"n_more_59d5fda9de15ba7c5369","kind":"note","origin":"internal","graph":"me"},
+{"id":"n_more_a4aae642960a02944703","kind":"note","origin":"internal","graph":"me"},
+{"id":"n_more_2026499416c9a9595b1f","kind":"note","origin":"internal","graph":"me"},
+{"id":"n_more_3e5a3aa021599a8ed1d0","kind":"note","origin":"internal","graph":"me"}
 ]

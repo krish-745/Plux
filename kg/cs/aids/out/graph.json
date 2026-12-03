@@ -74560,6 +74560,69 @@
       "status": "proposed"
     },
     {
+      "id": "n_more_3145632d0e90b32732a2",
+      "type": "note",
+      "course_id": "CSX09",
+      "title": "CSX09 \u00b7 lecture notes \u00b7 3145632d",
+      "status": "proposed"
+    },
+    {
+      "id": "n_more_42e018fe14d25fe741aa",
+      "type": "note",
+      "course_id": "CSX09",
+      "title": "CSX09 \u00b7 lecture notes \u00b7 42e018fe",
+      "status": "proposed"
+    },
+    {
+      "id": "n_more_dda832ac0e2f9e8d6f95",
+      "type": "note",
+      "course_id": "CSX11",
+      "title": "CSX11 \u00b7 lecture notes \u00b7 dda832ac",
+      "status": "proposed"
+    },
+    {
+      "id": "n_more_286e8672980ba331509d",
+      "type": "note",
+      "course_id": "CSX11",
+      "title": "CSX11 \u00b7 lecture notes \u00b7 286e8672",
+      "status": "proposed"
+    },
+    {
+      "id": "n_more_bb01568f59ee4ebf2b18",
+      "type": "note",
+      "course_id": "CSX11",
+      "title": "CSX11 \u00b7 lecture notes \u00b7 bb01568f",
+      "status": "proposed"
+    },
+    {
+      "id": "n_more_8f809a22fc9ba5b42956",
+      "type": "note",
+      "course_id": "CSX12",
+      "title": "CSX12 \u00b7 lecture notes \u00b7 8f809a22",
+      "status": "proposed"
+    },
+    {
+      "id": "n_more_3ca9ae0d0aaddc4d9455",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "CSX19 \u00b7 lecture notes \u00b7 3ca9ae0d",
+      "status": "proposed"
+    },
+    {
+      "id": "n_more_8de3d867cbc8f986110c",
+      "type": "note",
+      "course_id": "CSX19",
+      "title": "CSX19 \u00b7 lecture notes \u00b7 8de3d867",
+      "status": "proposed"
+    },
+    {
+      "id": "n_more_d9dbd728ba3ae19ea8b1",
+      "type": "note",
+      "course_id": "CSX44",
+      "title": "CSX44 \u00b7 lecture notes \u00b7 d9dbd728",
+      "status": "proposed"
+    },
+    {
       "id": "note_course_automata_finite_state",
       "type": "note",
       "course_id": "CSX11",
@@ -163290,6 +163353,102 @@
       "type": "covers",
       "to": "statement_of_purpose",
       "w": 1.0
+    },
+    {
+      "from": "n_more_3145632d0e90b32732a2",
+      "type": "covers",
+      "to": "connectives_truth_tables",
+      "w": 0.99
+    },
+    {
+      "from": "n_more_42e018fe14d25fe741aa",
+      "type": "covers",
+      "to": "functions_discrete",
+      "w": 0.99
+    },
+    {
+      "from": "n_more_dda832ac0e2f9e8d6f95",
+      "type": "covers",
+      "to": "csg",
+      "w": 0.198
+    },
+    {
+      "from": "n_more_dda832ac0e2f9e8d6f95",
+      "type": "covers",
+      "to": "dpda",
+      "w": 0.198
+    },
+    {
+      "from": "n_more_dda832ac0e2f9e8d6f95",
+      "type": "covers",
+      "to": "pda",
+      "w": 0.198
+    },
+    {
+      "from": "n_more_dda832ac0e2f9e8d6f95",
+      "type": "covers",
+      "to": "recognizable_decidable",
+      "w": 0.198
+    },
+    {
+      "from": "n_more_dda832ac0e2f9e8d6f95",
+      "type": "covers",
+      "to": "unrestricted_grammars",
+      "w": 0.198
+    },
+    {
+      "from": "n_more_286e8672980ba331509d",
+      "type": "covers",
+      "to": "pda_cfg_equivalence",
+      "w": 0.99
+    },
+    {
+      "from": "n_more_bb01568f59ee4ebf2b18",
+      "type": "covers",
+      "to": "tm_variants",
+      "w": 0.99
+    },
+    {
+      "from": "n_more_8f809a22fc9ba5b42956",
+      "type": "covers",
+      "to": "functional_dependencies",
+      "w": 0.99
+    },
+    {
+      "from": "n_more_3ca9ae0d0aaddc4d9455",
+      "type": "covers",
+      "to": "os_objectives",
+      "w": 0.33
+    },
+    {
+      "from": "n_more_3ca9ae0d0aaddc4d9455",
+      "type": "covers",
+      "to": "priority_round_robin",
+      "w": 0.33
+    },
+    {
+      "from": "n_more_3ca9ae0d0aaddc4d9455",
+      "type": "covers",
+      "to": "pthreads",
+      "w": 0.33
+    },
+    {
+      "from": "n_more_8de3d867cbc8f986110c",
+      "type": "covers",
+      "to": "disk_structure",
+      "w": 0.99
+    },
+    {
+      "from": "n_more_d9dbd728ba3ae19ea8b1",
+      "type": "covers",
+      "to": "bitcoin_transaction_structure",
+      "w": 0.495
+    },
+    {
+      "from": "n_more_d9dbd728ba3ae19ea8b1",
+      "type": "covers",
+      "to": "ethereum_evm_gas",
+      "w": 0.495
     },
     {
       "from": "note_course_automata_finite_state",

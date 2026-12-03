@@ -5169,5 +5169,6 @@
 {"src":"econ_r_fb76bd5c19be","dst":"ar_process","type":"covers","w":1.0},
 {"src":"econ_r_fb76bd5c19be","dst":"econ_x_statsmodels_docs_statsmodels","type":"part_of","w":null},
 {"src":"econ_r_fbea07956bb5","dst":"ar_process","type":"covers","w":1.0},
-{"src":"econ_r_fbea07956bb5","dst":"econ_x_statsmodels_docs_statsmodels","type":"part_of","w":null}
+{"src":"econ_r_fbea07956bb5","dst":"econ_x_statsmodels_docs_statsmodels","type":"part_of","w":null},
+{"src":"n_more_17cbf334b84f62833225","dst":"simplex_method","type":"covers","w":0.99}
 ]

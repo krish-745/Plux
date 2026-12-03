@@ -314,5 +314,6 @@
 {"sha256":"f651e97b6d8e70457cc5db5a5a49c09ed55ff9a640112b6bc1c2ed44fe37e410","title":"version0.10","doc_type":"chapter","bucket":"kg_seed","department":null,"course_code":null,"exam_year":null,"semester":null,"exam_kind":null,"page_count":null},
 {"sha256":"f8d816431ca0d6d9cb9447b7d40ef4b915ece7f8cc18024f5c6c5fdbfe8dad95","title":"statespace","doc_type":"chapter","bucket":"kg_seed","department":null,"course_code":null,"exam_year":null,"semester":null,"exam_kind":null,"page_count":null},
 {"sha256":"fb76bd5c19be079bec1d15bc3635234f85b5916333f272b9911d5638741025a8","title":"old changes","doc_type":"chapter","bucket":"kg_seed","department":null,"course_code":null,"exam_year":null,"semester":null,"exam_kind":null,"page_count":null},
-{"sha256":"fbea07956bb51dd984cf8801dd509fd1bfa14535e9da656c1c8789218c55f6be","title":"version0.14.1","doc_type":"chapter","bucket":"kg_seed","department":null,"course_code":null,"exam_year":null,"semester":null,"exam_kind":null,"page_count":null}
+{"sha256":"fbea07956bb51dd984cf8801dd509fd1bfa14535e9da656c1c8789218c55f6be","title":"version0.14.1","doc_type":"chapter","bucket":"kg_seed","department":null,"course_code":null,"exam_year":null,"semester":null,"exam_kind":null,"page_count":null},
+{"sha256":"17cbf334b84f628332251949896dc184d0875b5713eabc01ee8b88f304e78c44","title":"HSX45 · lecture notes · 17cbf334","doc_type":"lecture_notes","bucket":"kg_seed","department":null,"course_code":"HSX45","exam_year":null,"semester":null,"exam_kind":null,"page_count":null}
 ]

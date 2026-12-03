@@ -3471,5 +3471,6 @@
 {"id":"econ_x_a_entrepreneurship_a5_finance_and_fundraising_mit_ocw_15_401_finance_theory_i","kind":"course","origin":"external","graph":"econ"},
 {"id":"econ_x_arch_docs_arch","kind":"course","origin":"external","graph":"econ"},
 {"id":"econ_x_statsmodels_docs_statsmodels","kind":"course","origin":"external","graph":"econ"},
-{"id":"econ_x_wikimedia_enwikibooks_macroeconomics","kind":"course","origin":"external","graph":"econ"}
+{"id":"econ_x_wikimedia_enwikibooks_macroeconomics","kind":"course","origin":"external","graph":"econ"},
+{"id":"n_more_17cbf334b84f62833225","kind":"note","origin":"internal","graph":"econ"}
 ]
