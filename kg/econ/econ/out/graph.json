@@ -60684,6 +60684,20 @@
       "course_id": "HSX05",
       "title": "untitled",
       "status": "proposed"
+    },
+    {
+      "id": "n_hsx05_20d413_0cb67cdc",
+      "type": "note",
+      "course_id": "HSX05",
+      "title": "untitled",
+      "status": "proposed"
+    },
+    {
+      "id": "n_hsx40_5808f7_0afde956",
+      "type": "note",
+      "course_id": "HSX40",
+      "title": "Core concepts and worked examples",
+      "status": "proposed"
     }
   ],
   "edges": [
@@ -128654,6 +128668,18 @@
       "from": "n_hsx05_de86ad_1c52c226",
       "type": "covers",
       "to": "statement_of_purpose",
+      "w": 1.0
+    },
+    {
+      "from": "n_hsx05_20d413_0cb67cdc",
+      "type": "covers",
+      "to": "anchoring_adjustment",
+      "w": 1.0
+    },
+    {
+      "from": "n_hsx40_5808f7_0afde956",
+      "type": "covers",
+      "to": "india_gdp_limits_welfare",
       "w": 1.0
     }
   ]

@@ -185,6 +185,19 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
                 progs[c].add(p["program_id"])
     qtext, ntext, answers = _text("questions"), _text("notes"), _text("answers")
     ntext.update(bank_notes()[2])
+    recovered = {note["id"] for path, notes in nfiles.items() if path.startswith("intake/notes/")
+                 for note in notes}
+    if recovered:
+        for graph_name in (GRAPH, "common") if GRAPH in ("cs", "me", "econ") else (GRAPH,):
+            seed_notes = HERE.parent / "seed_data" / "kg" / graph_name / "kg_notes.json"
+            with seed_notes.open(encoding="utf-8") as stream:
+                for line in stream:
+                    if line.startswith("{"):
+                        row = json.loads(line.rstrip().rstrip(","))
+                        if row["id"] in recovered:
+                            ntext[row["id"]] = row["note_text"]
+        if not recovered <= ntext.keys():
+            raise ValueError("Recovered note text is missing from the seed")
     bank = bank_items()
     hint = hints()
     # generated items carry their raw score on the same 4-part rubric as the model ratings, so they rank on one scale

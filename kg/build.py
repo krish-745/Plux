@@ -301,7 +301,9 @@ def prune_shared(qfiles, nfiles, leaf_ids):
     weight for every graph; such a question's tests then sum to less than 1 (tech-1, 2026-11-16).
     Returns (links left out, ids of questions that lost a link)."""
     shared = set(graph_files("*/questions/*.json", COMMON)) | set(graph_files("*/notes/*.json", COMMON))
-    if ROOT == HERE / "cs" or not shared:
+    if ROOT == HERE / "cs":
+        shared = {key for key in shared if key.startswith("intake/notes/")}
+    if not shared:
         return 0, set()
     n, gone, partial = 0, set(), set()
     for key in shared & set(nfiles):
@@ -328,6 +330,10 @@ def prune_shared(qfiles, nfiles, leaf_ids):
 def load_items():
     """Read the active graph's sources.json, */questions/*.json and */notes/*.json (see SCHEMA.md)."""
     sources = [s for r in roots() if (r / "sources.json").exists() for s in json.loads((r / "sources.json").read_text(encoding="utf-8"))]
+    for root in roots():
+        intake_sources = root / "intake" / "note_sources.json"
+        if intake_sources.exists():
+            sources.extend(json.loads(intake_sources.read_text(encoding="utf-8")))
     sources.sort(key=lambda s: s["id"])
     qfiles = {k: json.loads(p.read_text(encoding="utf-8")) for k, p in graph_files("*/questions/*.json").items()}
     nfiles = {k: json.loads(p.read_text(encoding="utf-8")) for k, p in graph_files("*/notes/*.json").items()}

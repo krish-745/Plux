@@ -5014,5 +5014,10 @@
 {"id":"wood_pattern_making","kind":"skill","origin":null,"graph":"common"},
 {"id":"work_energy_conservation","kind":"skill","origin":null,"graph":"common"},
 {"id":"z_buffer","kind":"skill","origin":null,"graph":"common"},
-{"id":"zeroth_first_law","kind":"skill","origin":null,"graph":"common"}
+{"id":"zeroth_first_law","kind":"skill","origin":null,"graph":"common"},
+{"id":"n_common_unassigned_049e61_81683c07","kind":"note","origin":"internal","graph":"common"},
+{"id":"n_common_unassigned_049e61_1498b846","kind":"note","origin":"internal","graph":"common"},
+{"id":"n_common_unassigned_8aaa0f_e893c6f4","kind":"note","origin":"internal","graph":"common"},
+{"id":"n_common_unassigned_a7d4c7_81683c07","kind":"note","origin":"internal","graph":"common"},
+{"id":"n_common_unassigned_a7d4c7_569a9dfe","kind":"note","origin":"internal","graph":"common"}
 ]

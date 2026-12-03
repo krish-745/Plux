@@ -2673,5 +2673,9 @@
 {"src":"des_r_e9af23035c24","dst":"des_x_attributed_source_references","type":"part_of","w":null},
 {"src":"des_r_e9af23035c24","dst":"des_think_aloud","type":"covers","w":0.3},
 {"src":"des_r_e9af23035c24","dst":"des_error_identification","type":"covers","w":0.2},
-{"src":"des_r_e9af23035c24","dst":"des_testing_with_prototypes","type":"covers","w":0.2}
+{"src":"des_r_e9af23035c24","dst":"des_testing_with_prototypes","type":"covers","w":0.2},
+{"src":"des_r_0b64d919a473","dst":"des_x_manual_source_references","type":"part_of","w":null},
+{"src":"des_r_0b64d919a473","dst":"des_a_case_study_problem","type":"covers","w":1.0},
+{"src":"des_r_b52898bd6c17","dst":"des_x_manual_source_references","type":"part_of","w":null},
+{"src":"des_r_b52898bd6c17","dst":"des_a_case_study_problem","type":"covers","w":1.0}
 ]

@@ -315,5 +315,8 @@
 {"sha256":"f87f0964bccaab11e824471875a05961b0c0c3b6d8f0373232f3f42b87de3804","title":"MEX04 notes","doc_type":"notes","bucket":"kg_seed","department":null,"course_code":"MEX04","exam_year":null,"semester":null,"exam_kind":null,"page_count":29},
 {"sha256":"f8f4894c5b3198a0e3f754cf35f5f41b029270e3c3e2b022b51437ec21ad430e","title":"MAX02 notes","doc_type":"notes","bucket":"kg_seed","department":null,"course_code":"MAX02","exam_year":null,"semester":null,"exam_kind":null,"page_count":64},
 {"sha256":"fb1728d26ca59202686c72fe233eb31637b4eb150be3fd9e5afbfb6112b20100","title":"CSX02 notes","doc_type":"notes","bucket":"kg_seed","department":null,"course_code":"CSX02","exam_year":null,"semester":null,"exam_kind":null,"page_count":47},
-{"sha256":"fc506c96b8caad06b658375e411d0eeb0570f3bc6e06b2c8b4c0cdb86ea88790","title":"CSX02 notes","doc_type":"notes","bucket":"kg_seed","department":null,"course_code":"CSX02","exam_year":null,"semester":null,"exam_kind":null,"page_count":93}
+{"sha256":"fc506c96b8caad06b658375e411d0eeb0570f3bc6e06b2c8b4c0cdb86ea88790","title":"CSX02 notes","doc_type":"notes","bucket":"kg_seed","department":null,"course_code":"CSX02","exam_year":null,"semester":null,"exam_kind":null,"page_count":93},
+{"sha256":"049e61795313b132b56811b19e9edb1ea343b8cc709548b61fadb0f67e5e31f7","title":"Course notes","doc_type":"notes","bucket":"kg_seed","course_code":null,"page_count":2},
+{"sha256":"8aaa0fde9b083b5a48f875dfcb257a29017100aedc3890b2fac34aeff30574f1","title":"Course notes","doc_type":"notes","bucket":"kg_seed","course_code":null,"page_count":99},
+{"sha256":"a7d4c7b7f1db2b30609fb465b99111a60ca64c4e14b8de060e031078577fa56f","title":"Course notes","doc_type":"notes","bucket":"kg_seed","course_code":null,"page_count":4}
 ]

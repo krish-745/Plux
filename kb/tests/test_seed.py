@@ -52,7 +52,7 @@ def test_seed_is_anonymous(graph):
 
 
 def json_counts():
-    from build import build, graph_files, load_items
+    from build import build, graph_files, load_items, prune_shared
     from load_pg import rows
     kg = REPO / "kg" / "cs"
     courses = [json.loads(p.read_text(encoding="utf-8")) for p in graph_files("*/courses/*.json", kg).values()]  # with kg/common
@@ -60,10 +60,14 @@ def json_counts():
     assert not errors
     programs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(kg.glob("*/program.json"))]
     sources, qfiles, nfiles = load_items()
+    common_intake = {note["id"] for path, notes in nfiles.items()
+                     if path.startswith("intake/notes/common_") for note in notes}
+    prune_shared(qfiles, nfiles, {n["id"] for n in graph["nodes"] if n["is_leaf"]})
     goals = json.loads((kg / "goals.json").read_text(encoding="utf-8")) if (kg / "goals.json").exists() else []
     d = rows(courses, graph, programs, sources, qfiles, nfiles, goals)
-    return {"kg_nodes": len(d["nodes"]), "kg_edges": len(d["edges"]), "kg_skills": len(d["skills"]),
-            "kg_questions": len(d["questions"]), "kg_notes": len(d["notes"]), "kg_goals": len(d["goals"]),
+    other_common_notes = common_intake - {row[0] for row in d["notes"]}
+    return {"kg_nodes": len(d["nodes"]) + len(other_common_notes), "kg_edges": len(d["edges"]), "kg_skills": len(d["skills"]),
+            "kg_questions": len(d["questions"]), "kg_notes": len(d["notes"]) + len(other_common_notes), "kg_goals": len(d["goals"]),
             "kg_programme_slots": len(d["slots"])}
 
 

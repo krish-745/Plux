@@ -820,5 +820,7 @@
 {"sha256":"fe2e7a30fa9972d26a9934922e287c6ce1e0b489f62b76a0b6e0c1c77d8996e5","title":"MEX23 lab","doc_type":"lab","bucket":"kg_seed","department":null,"course_code":"MEX23","exam_year":null,"semester":null,"exam_kind":null,"page_count":1},
 {"sha256":"fe6c7e73199131df2cb7bc7d2233ab84c348c0c5b624076ed23a71ae962c53be","title":"MEX18 Tutorial","doc_type":"tutorial","bucket":"kg_seed","department":null,"course_code":"MEX18","exam_year":null,"semester":null,"exam_kind":null,"page_count":1},
 {"sha256":"fe8c29e99d4052e19026265a5c45641e943f54375d70ffeeee6d7418a9a72286","title":"MEX33 notes","doc_type":"notes","bucket":"kg_seed","department":null,"course_code":"MEX33","exam_year":null,"semester":null,"exam_kind":null,"page_count":7},
-{"sha256":"ff7b949896bfe21543eb7a26a71bbc0789b1ea766629898d3c11e39d086c074a","title":"MEX32 Other","doc_type":"exam_paper","bucket":"kg_seed","department":null,"course_code":"MEX32","exam_year":null,"semester":null,"exam_kind":null,"page_count":2}
+{"sha256":"ff7b949896bfe21543eb7a26a71bbc0789b1ea766629898d3c11e39d086c074a","title":"MEX32 Other","doc_type":"exam_paper","bucket":"kg_seed","department":null,"course_code":"MEX32","exam_year":null,"semester":null,"exam_kind":null,"page_count":2},
+{"sha256":"6434e338efef84c3ac92a6035ba25be6216f5a6ca50d5b5200c0bd513b04924b","title":"Course notes","doc_type":"notes","bucket":"kg_seed","course_code":null,"page_count":11},
+{"sha256":"931cf4739ae3c16cdac37d1937799d39547594c3d0f6b9eff789de9f3e7268bd","title":"Course notes","doc_type":"notes","bucket":"kg_seed","course_code":null,"page_count":54}
 ]

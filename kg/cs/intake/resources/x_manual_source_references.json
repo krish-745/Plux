@@ -1,0 +1,48 @@
+{
+ "course": {
+  "id": "x_manual_source_references",
+  "name": "Attributed source references"
+ },
+ "resources": [
+  {
+   "id": "r_b81a6876a2b3",
+   "title": "Assignment problem",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Assignment_problem",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Assignment problem\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Assignment_problem). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "min_cost_perfect_matching",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "r_e03c0d6200c3",
+   "title": "Photogrammetry",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Photogrammetry",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Photogrammetry\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Photogrammetry). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "photogrammetry_basics",
+     "w": 1.0
+    }
+   ]
+  }
+ ]
+}

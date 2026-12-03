@@ -236,5 +236,8 @@
 {"sha256":"fcd6f5798732663b5a02f03527efaa988d8b733eac82454635603468f45510b6","title":"HSX36 MSE 2026","doc_type":"exam_paper","bucket":"kg_seed","department":null,"course_code":"HSX36","exam_year":null,"semester":null,"exam_kind":null,"page_count":2},
 {"sha256":"fda9be8ae589b4ec27708a23a300db9ccce7d592d17f48cb88065c1c0c58c5a2","title":"HSX38 notes","doc_type":"notes","bucket":"kg_seed","department":null,"course_code":"HSX38","exam_year":null,"semester":null,"exam_kind":null,"page_count":21},
 {"sha256":"fde376171f099e74ed5a4ef53a6493193890a8a75e464a4a93d06da5e403dc85","title":"HSX42 notes","doc_type":"notes","bucket":"kg_seed","department":null,"course_code":"HSX42","exam_year":null,"semester":null,"exam_kind":null,"page_count":7},
-{"sha256":"fefb287016a4da0ddf866447dc7e902f42995e6e634378b4b5e423ad94d9bccf","title":"HSX36 notes","doc_type":"notes","bucket":"kg_seed","department":null,"course_code":"HSX36","exam_year":null,"semester":null,"exam_kind":null,"page_count":8}
+{"sha256":"fefb287016a4da0ddf866447dc7e902f42995e6e634378b4b5e423ad94d9bccf","title":"HSX36 notes","doc_type":"notes","bucket":"kg_seed","department":null,"course_code":"HSX36","exam_year":null,"semester":null,"exam_kind":null,"page_count":8},
+{"sha256":"20d413ecbdf2bed95bd44f2f1ee93d0cd754227c14aac9aae6d0de378d5d7cbb","title":"HSX05 notes","doc_type":"notes","bucket":"kg_seed","course_code":"HSX05","page_count":74},
+{"sha256":"5808f71f380d69d74d1d3105c77c32cbe61c53de5bf3c03f5294b94ba7a809eb","title":"HSX40 notes","doc_type":"notes","bucket":"kg_seed","course_code":"HSX40","page_count":10},
+{"sha256":"839cf1685e55d223fe2cb462213251aad00ebfe546f919850d553940b38ef914","title":"HSX18 notes","doc_type":"notes","bucket":"kg_seed","course_code":"HSX18","page_count":20}
 ]

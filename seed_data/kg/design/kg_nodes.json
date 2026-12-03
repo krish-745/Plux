@@ -1292,5 +1292,8 @@
 {"id":"des_r_ae498a1e4498","kind":"resource","origin":"external","graph":"design"},
 {"id":"des_r_c151b27398aa","kind":"resource","origin":"external","graph":"design"},
 {"id":"des_r_c96c8fd97024","kind":"resource","origin":"external","graph":"design"},
-{"id":"des_r_e9af23035c24","kind":"resource","origin":"external","graph":"design"}
+{"id":"des_r_e9af23035c24","kind":"resource","origin":"external","graph":"design"},
+{"id":"des_x_manual_source_references","kind":"course","origin":"external","graph":"design"},
+{"id":"des_r_0b64d919a473","kind":"resource","origin":"external","graph":"design"},
+{"id":"des_r_b52898bd6c17","kind":"resource","origin":"external","graph":"design"}
 ]

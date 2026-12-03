@@ -25130,5 +25130,8 @@
 {"id":"r_46bc28f2869e","kind":"resource","origin":"external","graph":"cs"},
 {"id":"r_56f682be8625","kind":"resource","origin":"external","graph":"cs"},
 {"id":"r_95a4f5ddc4fb","kind":"resource","origin":"external","graph":"cs"},
-{"id":"r_ab3ed198a4bc","kind":"resource","origin":"external","graph":"cs"}
+{"id":"r_ab3ed198a4bc","kind":"resource","origin":"external","graph":"cs"},
+{"id":"x_manual_source_references","kind":"course","origin":"external","graph":"cs"},
+{"id":"r_b81a6876a2b3","kind":"resource","origin":"external","graph":"cs"},
+{"id":"r_e03c0d6200c3","kind":"resource","origin":"external","graph":"cs"}
 ]

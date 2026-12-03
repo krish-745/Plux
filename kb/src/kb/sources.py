@@ -79,7 +79,9 @@ def _resource_source(r: dict) -> dict:
     s["doc_sha"] = r["sha256"]
     s["licence"] = r["licence"]
     if r.get("nc"):
-        s.update(nc=True, attribution=r["attribution"])
+        s["nc"] = True
+    if r.get("attribution"):
+        s["attribution"] = r["attribution"]
     if r["url"]:
         s["recorded"] = True
         s["label"] = f"Link · {_host(r['url'])}"

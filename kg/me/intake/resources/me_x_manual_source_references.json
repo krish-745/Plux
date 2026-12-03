@@ -1,0 +1,240 @@
+{
+ "course": {
+  "id": "me_x_manual_source_references",
+  "name": "Attributed source references"
+ },
+ "resources": [
+  {
+   "id": "me_r_5ab6c83e3c22",
+   "title": "1.3: Kinds of Fluids",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://eng.libretexts.org/Bookshelves/Civil_Engineering/Fluid_Mechanics_(Bar-Meir",
+   "licence": "GFDL-1.3",
+   "nc": false,
+   "attribution": "Dr. Genick Bar-Meir, Potto Project, hosted on Engineering LibreTexts. GNU Free Documentation License 1.3 (Version 1.2 or later).",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "fluid_classification",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_d6ba39bbb955",
+   "title": "1.5.1: General Discussion",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://eng.libretexts.org/Bookshelves/Civil_Engineering/Fluid_Mechanics_(Bar-Meir",
+   "licence": "GFDL-1.3",
+   "nc": false,
+   "attribution": "Dr. Genick Bar-Meir, Potto Project, hosted on Engineering LibreTexts. GNU Free Documentation License 1.3 (Version 1.2 or later).",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "viscosity_temperature_pressure",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_21b466f3628e",
+   "title": "1.7.1.1: Capillarity",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://eng.libretexts.org/Bookshelves/Civil_Engineering/Fluid_Mechanics_(Bar-Meir",
+   "licence": "GFDL-1.3",
+   "nc": false,
+   "attribution": "Dr. Genick Bar-Meir, Potto Project, hosted on Engineering LibreTexts. GNU Free Documentation License 1.3 (Version 1.2 or later).",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "contact_surface_geometry",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_a612c9418b69",
+   "title": "2.3: Thermodynamics First Law",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://eng.libretexts.org/Bookshelves/Civil_Engineering/Fluid_Mechanics_(Bar-Meir",
+   "licence": "GFDL-1.3",
+   "nc": false,
+   "attribution": "Dr. Genick Bar-Meir, Potto Project, hosted on Engineering LibreTexts. GNU Free Documentation License 1.3 (Version 1.2 or later).",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "thermo_control_volume",
+     "w": 0.5
+    },
+    {
+     "skill": "thermo_states_properties",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "me_r_699b83310fe3",
+   "title": "2.4: Thermodynamics Second Law",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://eng.libretexts.org/Bookshelves/Civil_Engineering/Fluid_Mechanics_(Bar-Meir",
+   "licence": "GFDL-1.3",
+   "nc": false,
+   "attribution": "Dr. Genick Bar-Meir, Potto Project, hosted on Engineering LibreTexts. GNU Free Documentation License 1.3 (Version 1.2 or later).",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "clausius_inequality",
+     "w": 0.5
+    },
+    {
+     "skill": "entropy_property_reversible",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "me_r_eccc502526e1",
+   "title": "3.4.1 Moment of Inertia for Mass",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://eng.libretexts.org/Bookshelves/Civil_Engineering/Fluid_Mechanics_(Bar-Meir",
+   "licence": "GFDL-1.3",
+   "nc": false,
+   "attribution": "Dr. Genick Bar-Meir, Potto Project, hosted on Engineering LibreTexts. GNU Free Documentation License 1.3 (Version 1.2 or later).",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "radius_of_gyration",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_a3ca2765725e",
+   "title": "7.1: The First Law of Thermodynamics",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://eng.libretexts.org/Bookshelves/Civil_Engineering/Fluid_Mechanics_(Bar-Meir",
+   "licence": "GFDL-1.3",
+   "nc": false,
+   "attribution": "Dr. Genick Bar-Meir, Potto Project, hosted on Engineering LibreTexts. GNU Free Documentation License 1.3 (Version 1.2 or later).",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "first_law_closed_applications",
+     "w": 0.5
+    },
+    {
+     "skill": "usuf_energy_equation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "me_r_5bd0d4daed13",
+   "title": "9.1 Introductory Remarks",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://eng.libretexts.org/Bookshelves/Civil_Engineering/Fluid_Mechanics_(Bar-Meir",
+   "licence": "GFDL-1.3",
+   "nc": false,
+   "attribution": "Dr. Genick Bar-Meir, Potto Project, hosted on Engineering LibreTexts. GNU Free Documentation License 1.3 (Version 1.2 or later).",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "cfd_method_criteria",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_f7955f53b81e",
+   "title": "9.4.3: Examples for Dimensional Analysis",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://eng.libretexts.org/Bookshelves/Civil_Engineering/Fluid_Mechanics_(Bar-Meir",
+   "licence": "GFDL-1.3",
+   "nc": false,
+   "attribution": "Dr. Genick Bar-Meir, Potto Project, hosted on Engineering LibreTexts. GNU Free Documentation License 1.3 (Version 1.2 or later).",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "pump_similitude_scaling",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_22ff98e37679",
+   "title": "Critical path method",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Critical_path_method",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Critical path method\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Critical_path_method). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "pert_cpm_critical_path",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_c7650047f684",
+   "title": "Queueing theory",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikipedia.org/wiki/Queueing_theory",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Queueing theory\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Queueing_theory). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "markovian_queue_models",
+     "w": 1.0
+    }
+   ]
+  }
+ ]
+}
