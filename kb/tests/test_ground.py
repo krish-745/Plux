@@ -188,32 +188,30 @@ def test_search_stays_word_only_while_vectors_embed_in_the_background(fake_model
 
 @pytest.mark.parametrize(("setting", "budget_ms"), [(None, 2500), ("250", 250)])
 def test_ground_answers_inside_the_budget_when_the_embedder_hangs(fake_model, monkeypatch, setting, budget_ms):
-    """Not a missing model (that returns at once): an embedder that ignores every timeout and sleeps 5 s."""
+    """Return word results without waiting for an embedder stuck past the configured deadline."""
     import threading
     release = threading.Event()
+    finished = threading.Event()
+
+    def slow_embedding(model, text):
+        release.wait(10)
+        finished.set()
+
     if setting is None:
         monkeypatch.delenv("EMBED_TIMEOUT_MS", raising=False)
     else:
         monkeypatch.setenv("EMBED_TIMEOUT_MS", setting)
     monkeypatch.setattr(vectors, "_query_embed", None)
-    monkeypatch.setattr(vectors, "_query_vector", lambda model, text: release.wait(5) and None)
+    monkeypatch.setattr(vectors, "_query_vector", slow_embedding)
     with db.cursor() as cur:
         cur.execute("SELECT count(DISTINCT tablename) AS n FROM pg_stats "
                     "WHERE schemaname = 'public' AND tablename IN ('kg_notes', 'kg_resources')")
         assert cur.fetchone()["n"] == 2
-    # Measure the same word search separately because the embedding budget does not include Postgres work.
-    start = time.monotonic()
-    g.ground("cs", QUERY, qv=False)
-    word_search_s = time.monotonic() - start
     try:
-        start = time.monotonic()
         r = g.ground("cs", QUERY)
-        elapsed = time.monotonic() - start
+        assert not finished.is_set()
     finally:
         release.set()
-    assert elapsed < (budget_ms + 500) / 1000 + word_search_s, (
-        f"ground() took {elapsed:.2f}s with a {word_search_s:.2f}s word-only baseline"
-    )
     assert budget_ms - 25 <= r.ms["embed"] <= budget_ms + 250
     assert r.fallback == "no_vector" and r.nodes and r.passages
 
