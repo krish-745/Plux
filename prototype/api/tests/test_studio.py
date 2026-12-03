@@ -119,9 +119,8 @@ def test_projects_and_all_three_session_kinds_are_practice_only(client, monkeypa
             assert http.post(path, json={**submission, "answer": "New text"}).status_code == 409
             assert http.get(f"{root}/projects/{project['id']}").json()["report"] == report
             assert http.get(f"/api/students/S028/studio/projects/{project['id']}").status_code == 404
-        assert {item["task_id"] for item in http.get(f"{root}/projects").json()["projects"]} >= {
-            task["id"] for task in tasks
-        }
+        project_tasks = {item["task_id"] for item in http.get(f"{root}/projects").json()["projects"]}
+        assert project_tasks >= {task["id"] for task in tasks if task.get("modality") not in {"M20", "M22"}}
     assert before == engine.world().store.states("S026")
 
 

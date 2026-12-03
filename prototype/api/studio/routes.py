@@ -1,15 +1,18 @@
 """Student-scoped projects and immutable practice report cards."""
 
 from contextlib import asynccontextmanager
+import time
 from typing import Annotated
-from uuid import UUID
+from uuid import NAMESPACE_URL, UUID, uuid5
 
 from fastapi import APIRouter, HTTPException, Query
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, StringConstraints
 
-from prototype.api import db
+from prototype.api import db, notebook
 from prototype.api.gate_mock import _student
+from prototype.api.quant_mock import Quote, _scenarios
+from prototype.api.studio.quant import MARKET_SECONDS, market_state, proof_report
 from prototype.api.studio import classifier, marking
 from prototype.api.studio.catalog import TASKS, Task
 
@@ -23,7 +26,8 @@ CREATE TABLE IF NOT EXISTS p1_studio_projects (
     submission jsonb,
     report jsonb,
     PRIMARY KEY (student_id, id)
-)
+);
+ALTER TABLE p1_studio_projects ADD COLUMN IF NOT EXISTS market_state jsonb;
 """
 
 
@@ -36,6 +40,7 @@ async def _startup(_app):
 
 
 router = APIRouter(prefix="/api/students/{sid}/studio", tags=["studio"], lifespan=_startup)
+_clock = time.time
 
 
 class Project(BaseModel):
@@ -59,8 +64,9 @@ def _task(task_id: str) -> Task:
     return task
 
 
-def _project(conn, sid: str, project_id: UUID, *, lock=False) -> dict:
-    query = "SELECT id, task_id, title, created_at, submission, report FROM p1_studio_projects WHERE student_id = %s AND id = %s"
+def _project(conn, sid: str, project_id: UUID, *, lock=False, market=False) -> dict:
+    fields = "id, task_id, title, created_at, submission, report" + (", market_state" if market else "")
+    query = f"SELECT {fields} FROM p1_studio_projects WHERE student_id = %s AND id = %s"
     row = conn.execute(query + (" FOR UPDATE" if lock else ""), (sid, project_id)).fetchone()
     if row is None:
         raise HTTPException(404, "Studio project not found")
@@ -71,6 +77,18 @@ def _existing(project, submission):
     if project["submission"] != submission:
         raise HTTPException(409, "This project was already submitted")
     return project
+
+
+def _save_report_card(conn, sid, project_id, task, report):
+    """Save the code-authored card in the same transaction as project completion."""
+    block_id = uuid5(NAMESPACE_URL, f"funda:studio:{project_id}")
+    with conn.cursor() as cur:
+        notebook._lock_student(cur, sid)
+        cur.execute("""INSERT INTO p1_notebook_versions
+                       (student_id, block_id, version, kind, source_id, author, content)
+                       VALUES (%s, %s, 1, 'scene', %s, 'verbatim', %s) ON CONFLICT DO NOTHING""",
+                    (sid, block_id, task.id, Jsonb({"title": task.title, "report": report,
+                                                  "studio_project_id": str(project_id)})))
 
 
 @router.get("/tasks")
@@ -112,6 +130,8 @@ def get(sid: str, project_id: UUID) -> dict:
 
 
 def _report(task: Task, body: Submission) -> dict:
+    if task.modality == "M22":
+        return proof_report(task, body.answer, body.artefact.get("final_answer"))
     result = marking.mark(body.answer, task.reference)
     next_step = "Explain why each point matters in this case."
     if result["stuffing_capped"]:
@@ -137,8 +157,11 @@ def submit(sid: str, project_id: UUID, body: Submission) -> dict:
     if row["report"] is not None:
         return _existing(row, submission)
 
+    task = _task(row["task_id"])
+    if task.modality == "M20":
+        raise HTTPException(409, "complete the market round through the quote endpoint")
     # Optional provider work must not hold a world or database lock.
-    report = _report(_task(row["task_id"]), body)
+    report = _report(task, body)
     with _student(sid), db.connect(autocommit=False) as conn:
         current = _project(conn, sid, project_id, lock=True)
         if current["created_at"] != row["created_at"]:
@@ -149,4 +172,47 @@ def submit(sid: str, project_id: UUID, body: Submission) -> dict:
             "UPDATE p1_studio_projects SET submission = %s, report = %s WHERE student_id = %s AND id = %s",
             (Jsonb(submission), Jsonb(report), sid, project_id),
         )
+        if task.modality == "M22":
+            _save_report_card(conn, sid, project_id, task, report)
         return {**current, "submission": submission, "report": report}
+
+
+def _market(sid: str, project_id: UUID, quote: Quote | None = None, *, start=False) -> dict:
+    with _student(sid), db.connect(autocommit=False) as conn:
+        row = _project(conn, sid, project_id, lock=True, market=True)
+        task = _task(row["task_id"])
+        if task.modality != "M20":
+            raise HTTPException(404, "Studio market project not found")
+        if row["market_state"] is None and not start:
+            if quote is not None:
+                raise HTTPException(409, "start the market round before quoting")
+            return {"status": "ready", "time_limit_s": MARKET_SECONDS,
+                    "turns": _scenarios()[task.title]["turns"]}
+        now = _clock()
+        saved = row["market_state"] or {"started_at": now, "quotes": []}
+        state = market_state(_scenarios()[task.title], saved, now, quote)
+        report = state.get("report")
+        if row["market_state"] is None or quote is not None or report != row["report"]:
+            conn.execute("UPDATE p1_studio_projects SET market_state = %s, report = %s WHERE student_id = %s AND id = %s",
+                         (Jsonb(saved), Jsonb(report) if report is not None else None, sid, project_id))
+        if report is not None and row["report"] is None:
+            _save_report_card(conn, sid, project_id, task, report)
+        return state
+
+
+@router.get("/projects/{project_id}/market")
+def read_market(sid: str, project_id: UUID) -> dict:
+    """Read an M20 market round and its latest fills without starting its clock."""
+    return _market(sid, project_id)
+
+
+@router.post("/projects/{project_id}/market")
+def start_market(sid: str, project_id: UUID) -> dict:
+    """Start or resume an eight-minute M20 market round."""
+    return _market(sid, project_id, start=True)
+
+
+@router.post("/projects/{project_id}/market/quote")
+def quote_market(sid: str, project_id: UUID, quote: Quote) -> dict:
+    """Submit the current two-sided quote and receive fills or the final report card."""
+    return _market(sid, project_id, quote)
