@@ -34,7 +34,7 @@ freeze: by readiness # D022: each part freezes when its gate is green; the submi
 | --- | --- | --- | --- |
 | Architecture | ARCHITECTURE and PLAN cover the whole project, memory first; a seam for every phase L item | T149 (tech lead, highest) | Audit running 2 Dec |
 | Backend | Merge gate (PLAN §3.1) and cut-over gate (ARCHITECTURE §4.9) green on the base | T101, T150, T151 | Base at `a25d2c3f`: Merge-1 took prototype 1.1 and the Codex line on 2 Dec; gate checks B-1.6 to B-1.9 open |
-| Data | One stream 4 release on the base: seed parity, gates, manifest | T103, T104 | The base has Codex's bank v37; tech-1's v34 line is separate; seed parity fails (27,188 vs 28,917) |
+| Data | One stream 4 release on the base: seed parity, gates, manifest | T103, T104 | The base has Codex's bank v37; tech-1's v34 line is separate; seed parity fails (27,188 vs 28,917). **Reserved: bank v56 = ext Quant release** (T217, `wbs/4.10-quant-serve`, ext_orch, 3 Dec); nobody else cuts a v56 |
 | Evals | One registry and bundle on the base, failing closed | T143, T109 | Codex's evals are on the base (Merge-1); T089 and T090 still outside; one lever hides NOT_IMPLEMENTED under PASS |
 | Frontend | Wires frozen, every screen on routes, Vitest green | T160, T162, T163 | `/mvp` on sample data, zero API calls, 3 Vitest failures |
 | Submission | PLAN §3.3 | T157, T158, T159 | — |
