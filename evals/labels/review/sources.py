@@ -197,6 +197,8 @@ def answer_keys(repo: Path, entry: dict) -> list[dict]:
             proposals[row["item_id"]] = row
             queue.append({"item_id": row["item_id"], "graph": row.get("graph"), "reason": "new_t215_candidate",
                           "source": row.get("origin"), "queue": "t230_t215_new_candidates.jsonl"})
+    if entry.get("reasons"):
+        queue = [r for r in queue if r["reason"] in entry["reasons"]]
     rank = {r: n for n, r in enumerate(["existing_key_conflict", "new_t215_candidate"] + REASON_ORDER[1:])}
     queue.sort(key=lambda r: (rank.get(r["reason"], 99), r["item_id"]))
     items = []
@@ -208,7 +210,9 @@ def answer_keys(repo: Path, entry: dict) -> list[dict]:
             qid, [("Why it's held", REASON_TEXT.get(row["reason"], row["reason"]))] + _question_fields(questions, qid) + [
                 ("Options", current.get("options") or proposal.get("options")),
                 ("Key now", current.get("answer") or "(no key stored)"),
-                ("Proposed key", proposal.get("answer") or "(none: the agents couldn't settle one)"),
+                ("Proposed key", proposal.get("answer") or (
+                    "(the agents' different answer wasn't saved to the repo; judge the old key yourself)"
+                    if row["reason"] == "existing_key_conflict" else "(none: the agents couldn't settle one)")),
                 ("Proposed solution", proposal.get("solution")),
                 ("Agent confidence", receipt.get("confidence"))],
             badges=[row["reason"].replace("_", " "), row.get("graph"), row.get("source")])})

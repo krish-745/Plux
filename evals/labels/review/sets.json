@@ -519,7 +519,7 @@
     },
     {
       "id": "t208-answer-keys",
-      "title": "7 · Answer keys held for people (T230)",
+      "title": "7 · Key clashes (T230)",
       "task": "T208 / T230",
       "kind": "answer_keys",
       "ref": "origin/wbs/5.37-answer-keys",
@@ -532,16 +532,16 @@
         "kg/gates/t230_repaired_answer_candidates.jsonl"
       ],
       "new_candidates": "kg/gates/t230_t215_new_candidates.jsonl",
-      "question": "Key clashes come first. Is the proposed key right? Fix it if you can, or leave it held.",
+      "question": "The agents got a different answer from our stored key. Is the old key right? If not, write the right key in the note.",
       "choices": [
         {
-          "value": "accept",
-          "text": "Accept proposed key",
+          "value": "keep_old",
+          "text": "Old key is right",
           "key": "1"
         },
         {
           "value": "fixed",
-          "text": "Fixed (key in note)",
+          "text": "Old key wrong (fix in note)",
           "key": "2"
         },
         {
@@ -555,8 +555,11 @@
           "key": "4"
         }
       ],
-      "note_placeholder": "If fixed: write the correct key here. If held: why, in a few words.",
-      "group": "T208 · review queue, one reviewer"
+      "note_placeholder": "If the old key is wrong: write the correct key here.",
+      "group": "T208 · review queue, one reviewer",
+      "reasons": [
+        "existing_key_conflict"
+      ]
     },
     {
       "id": "t208-figures",
