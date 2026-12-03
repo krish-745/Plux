@@ -1,4 +1,5 @@
-"""The graph as Plux's tools and claim validator read it: seed_data/kg/<graph>/*.json, loaded once."""
+"""The graph as Plux's tools and claim validator read it: seed_data/kg/<graph>/*.json, loaded once, no database.
+Notes are not searched here: search_notes uses the decided retrieval, retrieval_port.passages (T228)."""
 from __future__ import annotations
 
 import json
@@ -64,3 +65,4 @@ def around(i: str, steps: int) -> list[str]:
         edge = {x for n in edge for x in prereqs(n) + dependents(n)} - seen
         seen |= edge
     return sorted(seen)[:6]
+

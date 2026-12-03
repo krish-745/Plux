@@ -17,8 +17,9 @@ def test_privacy_receipt_on_both_routes(client, monkeypatch):
     print("PROFESSOR", json.dumps({"results": base, "gates": base_gates}))
     print("PLUX", json.dumps({"results": plux, "gates": plux_gates}))
     assert all(base_gates.values())
-    # These are the current candidate gates; the full CLI returns nonzero for the open gates.
-    assert all(plux_gates[key] for key in ("local_save", "local_forget", "off_record", "isolation"))
+    # T228: Plux memory is the shared store, so shared memory and shared Forget pass too. Session ownership is open.
+    assert all(plux_gates[key] for key in ("local_save", "local_forget", "off_record", "isolation", "shared_memory",
+                                           "forget")), plux_gates
 
 
 def test_fake_latency_harness(client, monkeypatch):

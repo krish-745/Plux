@@ -41,7 +41,7 @@ def events(body: TurnBody) -> Iterator[str]:
                                   session_id=body.session_id))
     except Exception:  # noqa: BLE001 - never an error after the stream opens
         yield _ev("text", delta="I'll have that in a moment. Ask me again.")
-        yield _ev("done", turn_id=None, lane=body.lane or "main", cites=[], fallback=True)
+        yield _ev("done", turn_id=None, lane=body.lane or "main", cites=[], sources=[], fallback=True)
         return
     for c in out.calls:
         yield _ev("tool", name=c["name"], result=c["result"])
@@ -53,7 +53,8 @@ def events(body: TurnBody) -> Iterator[str]:
         yield _ev("resume")
     if out.roleplay:  # turns left, or how it ended and the transcript's hand-off to grade_open
         yield _ev("roleplay", **out.roleplay)
-    yield _ev("done", turn_id=out.turn_id, lane=out.lane, cites=out.cites, fallback=out.fallback_used)
+    yield _ev("done", turn_id=out.turn_id, lane=out.lane, cites=out.cites, sources=out.sources,
+              fallback=out.fallback_used)
 
 
 @router.post("/turn")
