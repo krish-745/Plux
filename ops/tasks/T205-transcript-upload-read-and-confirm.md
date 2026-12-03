@@ -125,3 +125,5 @@ Only come back to OCR if the organisers say images are blocked in judging. If th
 - **For the product lead:** are phone photos in scope for the demo, or only PDFs?
 
 **Streams:** 5 for the record and API, 1 for the screens. Base: `origin/wbs/6.4-unified-backend`. Run `scripts/base-check.sh` before the first commit. Merges go through the tech lead's windows.
+
+**3 Dec, tech-3:** built on `wbs/5.48-t205-transcript-upload` (base + T198). The model reads page images through `litellm.completion`; upload and confirm routes are built, and nothing saves without Confirm. Made-up eval: clean PDFs 100%, photos 100% (bars 95/85), about $0.012 and 3 to 6 s a page. Open: screens (product lead), egress test fails on chat routing on the base too (tech lead). Notes: `evals/t205/README.md`.
