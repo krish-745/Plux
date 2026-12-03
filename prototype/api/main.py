@@ -35,6 +35,7 @@ from prototype.api import (
     explain,
     gate_mock,
     goal_graphs,
+    goal_mocks,
     grading,
     kg_read,
     lab,
@@ -132,6 +133,7 @@ app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
 app.include_router(livesim.router)  # live journey: simulated weeks on the real student
 app.include_router(gate_mock.router)  # R-368: opt-in GATE draft session
 app.include_router(quant_mock.router)  # R-363: compound Quant practice test
+app.include_router(goal_mocks.router)
 app.include_router(levels_router.router)  # R-024 levels, R-031 evidence view
 app.include_router(loop_router.router)  # R-020 rapid fire, R-022 fit band
 app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap model, checked by code
