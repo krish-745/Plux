@@ -1,0 +1,29 @@
+{
+ "course": {
+  "id": "x_wikipedia_glossary_r2_d1",
+  "name": "Wikipedia glossary R2 (D1 - Discrete maths probability algorithms)",
+  "item": "wikipedia:glossary_r2_d1"
+ },
+ "resources": [
+  {
+   "id": "r_3becc9d544f8",
+   "title": "Graph theory",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Graph_theory",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_3becc9d544f8",
+   "covers": [
+    {
+     "skill": "groups",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

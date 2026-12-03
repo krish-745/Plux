@@ -1,0 +1,29 @@
+{
+ "course": {
+  "id": "me_x_wikipedia_glossary_r2_c7",
+  "name": "Wikipedia glossary R2 (C7 - Materials manufacturing and IE)",
+  "item": "wikipedia:glossary_r2_c7"
+ },
+ "resources": [
+  {
+   "id": "me_r_cc28576cac7a",
+   "title": "Stress–strain curve",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Stress%E2%80%93strain_curve",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_cc28576cac7a",
+   "covers": [
+    {
+     "skill": "fatigue_sn_curve_metals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

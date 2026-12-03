@@ -15,7 +15,7 @@ LEAK = re.compile(r'[✓✔]\s*\(?[a-eA-E][).]|(?<![A-Za-z])(?:Ans|Answer|Correc
 FIGURE = re.compile(r'\bfigure\b|\bfig\.|\bcircuit below\b|\bdiagram\b(?!\s+efficiency)|\bgraph below\b', re.I)
 TABLE = re.compile(r'\btable below\b', re.I)
 PART = re.compile(r'\bpart\s*\(a\)', re.I)
-IMAGE = re.compile(r'!\[[^\]]*\]\([^)]+\)|<img\b[^>]*>|data:image/|^>\s*\*\*Figure:\*\*', re.I | re.M)  # a written figure description counts (OCR keeps the description, not the picture)
+IMAGE = re.compile(r'!\[[^\]]*\]\([^)]+\)|<img\b[^>]*>|data:image/', re.I)
 TABLE_CONTENT = re.compile(r'<table\b|(?:^|\n)\s*\|[^\n]+\|\s*\n\s*\|[\s:|\-]+\|', re.I)
 PYQ_CONTEXT_REVIEW = json.loads((HERE / 'pyq_context_review.json').read_text(encoding='utf-8'))
 

@@ -29,6 +29,8 @@ LEDGER = REPO / "work" / "ext" / "ledger.jsonl"
 ARCHIVE_INDEX = REPO / "pipeline" / "ext_archive_index.csv"
 DIR = WORK / "ext"
 CODE = re.compile(r"(?<![0-9A-Za-z])(CE|CH|CS|EE|HS|IK|MA|ME|PH)(\d{3,4})(?![0-9A-Za-z])")
+TEACHING_TYPES = {"article", "book", "chapter", "guide", "lecture_notes", "notes", "slides", "transcript",
+                  "tutorial", "wiki_page"}
 
 
 def scrub(s):
@@ -89,6 +91,8 @@ def apply_selected(root, graph, jobs, tags, archive_index, leaf_ids, handles):
         member = archive_index[digest]
         if member["status"] not in {"ship", "ship_nc"} or member["archive_path"] != row["archive_path"]:
             raise ValueError(f"archive member is not eligible or does not match: {sid}")
+        if member["doc_type"] not in TEACHING_TYPES:
+            continue
         if sid in sources and sources[sid]["sha256"] != digest:
             raise ValueError(f"source ID collision: {sid}")
         sources[sid] = source_with_provenance(

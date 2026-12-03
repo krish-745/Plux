@@ -21,7 +21,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "usability",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/pagination/guidance/usability.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_013e5ba7b54f",
@@ -237,7 +245,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "an introduction to trust",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/an-introduction-to-trust.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_073d40d33ee5",
@@ -373,7 +389,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "implementation",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/input-mask/guidance/implementation.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_0ac6ba11d818",
@@ -429,7 +453,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "overview",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/about/research/overview.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_0ce0b6be5f45",
@@ -453,7 +485,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "government usability case studies",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/government-usability-case-studies.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_0e15a33a4e99",
@@ -461,7 +501,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "search",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/search/search.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_0e1847a6d36e",
@@ -565,7 +613,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "maturity model",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/documentation/maturity-model.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_105c1032060c",
@@ -621,7 +677,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "overview",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/documentation/guidance/performance/overview.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_14987825919e",
@@ -629,7 +693,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "research",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/documentation/guidance/performance/research.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_1548690c6792",
@@ -733,7 +805,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "phone number",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/create-a-profile/phone-number.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_16d543a79abf",
@@ -821,7 +901,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "an introduction to analytics",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/an-introduction-to-analytics.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_1a1bb810e64f",
@@ -829,7 +917,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/GOV.UK Design System/guide/src/patterns/problem-with-the-service-pages/index.md",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "GOV.UK Design System (github.com/alphagov/govuk-design-system), OGL-UK-3.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_1a29df604f9a",
@@ -869,7 +965,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "federal plain language guidelines",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/federal-plain-language-guidelines.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_1ac86ba2074d",
@@ -1005,7 +1109,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "should i use an accessibility overlay",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E7_Accessibility/The A11Y Project/guide/src/posts/should-i-use-an-accessibility-overlay.md",
+  "doc_type": "guide",
+  "licence_id": "Apache-2.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "The A11Y Project (github.com/a11yproject/a11yproject.com), Apache-2.0.",
+  "sub_area": "E7_Accessibility"
  },
  {
   "id": "xsrc_1e2471bf4fcd",
@@ -1157,7 +1269,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "validation",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/validation/validation.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_22ebfe469c65",
@@ -1165,7 +1285,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "check comprehension level",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E7_Accessibility/The A11Y Project/guide/src/posts/check-comprehension-level.md",
+  "doc_type": "guide",
+  "licence_id": "Apache-2.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "The A11Y Project (github.com/a11yproject/a11yproject.com), Apache-2.0.",
+  "sub_area": "E7_Accessibility"
  },
  {
   "id": "xsrc_232335028820",
@@ -1269,7 +1397,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "overview",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/select-language/overview.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_25bfd8e2359a",
@@ -1373,7 +1509,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "language preferences",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/select-language/language-preferences.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_275fc13c901e",
@@ -1461,7 +1605,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "two languages",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/select-language/two-languages.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_2a87414b8aff",
@@ -1677,7 +1829,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "site alert",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/site-alert/site-alert.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_2e4a62560ffc",
@@ -1717,7 +1877,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "product roadmap",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/whats-new/product-roadmap.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_2eefb48c51ba",
@@ -1773,7 +1941,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/GOV.UK Design System/guide/src/patterns/bank-details/index.md",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "GOV.UK Design System (github.com/alphagov/govuk-design-system), OGL-UK-3.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_322369747ff6",
@@ -1845,7 +2021,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "language selector",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/language-selector/language-selector.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_33bfd520bfad",
@@ -1885,7 +2069,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "accessibility seo",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E7_Accessibility/The A11Y Project/guide/src/posts/accessibility-seo.md",
+  "doc_type": "guide",
+  "licence_id": "Apache-2.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "The A11Y Project (github.com/a11yproject/a11yproject.com), Apache-2.0.",
+  "sub_area": "E7_Accessibility"
  },
  {
   "id": "xsrc_35307b70f807",
@@ -2021,7 +2213,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "selected content",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/select-language/selected-content.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_39302f2b1acd",
@@ -2077,7 +2277,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/GOV.UK Design System/guide/src/patterns/names/index.md",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "GOV.UK Design System (github.com/alphagov/govuk-design-system), OGL-UK-3.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_3ac507b32f54",
@@ -2117,7 +2325,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "service delivery transition plan",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/service-delivery-transition-plan.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_3bb97cee22bd",
@@ -2205,7 +2421,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "research findings",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/link/guidance/research-findings.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_3f911e78618e",
@@ -2213,7 +2437,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "general fed",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/about/research/recruitment/general-fed.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_400834a9cf7f",
@@ -2237,7 +2469,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "how to write accessible forms",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E7_Accessibility/The A11Y Project/guide/src/posts/how-to-write-accessible-forms.md",
+  "doc_type": "guide",
+  "licence_id": "Apache-2.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "The A11Y Project (github.com/a11yproject/a11yproject.com), Apache-2.0.",
+  "sub_area": "E7_Accessibility"
  },
  {
   "id": "xsrc_421aef14c722",
@@ -2325,7 +2565,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "an introduction to structured content",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/an-introduction-to-structured-content.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_4423c578db0e",
@@ -2333,7 +2581,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "introduction to federal web standards",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/introduction-to-federal-web-standards.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_449532097f05",
@@ -2421,7 +2677,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "when to use",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/pagination/guidance/when-to-use.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_46b36cf75c18",
@@ -2477,7 +2741,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "when to consider something else",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/table/guidance/when-to-consider-something-else.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_47369c69b0b2",
@@ -2485,7 +2757,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "how track performance",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/how-track-performance.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_4802858c157a",
@@ -2541,7 +2821,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "digitalgov user experience resources",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/digitalgov-user-experience-resources.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_488ef9e4759f",
@@ -2549,7 +2837,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "never use auto play",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E7_Accessibility/The A11Y Project/guide/src/posts/never-use-auto-play.md",
+  "doc_type": "guide",
+  "licence_id": "Apache-2.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "The A11Y Project (github.com/a11yproject/a11yproject.com), Apache-2.0.",
+  "sub_area": "E7_Accessibility"
  },
  {
   "id": "xsrc_492bdb64b21f",
@@ -2701,7 +2997,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "race and ethnicity",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/create-a-profile/race-and-ethnicity.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_4f963eb14374",
@@ -2773,7 +3077,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "address",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/create-a-profile/address.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_524d61d1bfe3",
@@ -2893,7 +3205,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "implementation",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/language-selector/guidance/variants/three-or-more/implementation.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_585993e28de3",
@@ -2901,7 +3221,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "style guides by government agencies",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/style-guides-by-government-agencies.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_58e5ce4d5fe1",
@@ -2925,7 +3253,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "how to build an analytics strategy",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/how-to-build-an-analytics-strategy.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_5956db918213",
@@ -3029,7 +3365,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "when to consider something else",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/modal/guidance/when-to-consider-something-else.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_5cc8a3651bd3",
@@ -3069,7 +3413,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "when to consider something else",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/input-prefix-suffix/guidance/when-to-consider-something-else.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_5cf81adf648f",
@@ -3077,7 +3429,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "modal",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/modal/modal.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_5d7c65b027f8",
@@ -3133,7 +3493,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "pagination",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/pagination/pagination.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_5ed4f0fa085d",
@@ -3157,7 +3525,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "contact preferences",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/create-a-profile/contact-preferences.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_60885c555b74",
@@ -3325,7 +3701,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "language selector  two languages",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/language-selector/language-selector--two-languages.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_6322f52893e9",
@@ -3413,7 +3797,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "18f research guidelines",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/18f-research-guidelines.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_661559fde650",
@@ -3421,7 +3813,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/GOV.UK Design System/guide/src/patterns/dates/index.md",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "GOV.UK Design System (github.com/alphagov/govuk-design-system), OGL-UK-3.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_661bc335dde1",
@@ -3509,7 +3909,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "omb circular a11 section 280",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/omb-circular-a11-section-280.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_6ad2e0963e70",
@@ -3517,7 +3925,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "overview",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/documentation/overview.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_6b0a484f6c71",
@@ -3525,7 +3941,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "an introduction to search",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/an-introduction-to-search.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_6b41ced3a2c9",
@@ -3565,7 +3989,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "usability",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/banner/guidance/variants/default/usability.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_6cb82991947e",
@@ -3605,7 +4037,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "usability",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/process-list/guidance/usability.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_6e1d63ae3ff2",
@@ -3789,7 +4229,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "usability",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/select/guidance/usability.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_744c9e430b29",
@@ -3797,7 +4245,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/GOV.UK Design System/guide/src/patterns/addresses/index.md",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "GOV.UK Design System (github.com/alphagov/govuk-design-system), OGL-UK-3.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_744d59b679b1",
@@ -3997,7 +4453,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "step indicator",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/step-indicator/step-indicator.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_7b6503c2e991",
@@ -4117,7 +4581,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "usability",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/text-input/guidance/usability.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_7e08bda219a1",
@@ -4141,7 +4613,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "usability",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/time-picker/guidance/usability.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_7eb1f2ec594a",
@@ -4197,7 +4677,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/GOV.UK Design System/guide/src/patterns/validation/index.md",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "GOV.UK Design System (github.com/alphagov/govuk-design-system), OGL-UK-3.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_804b865276c1",
@@ -4301,7 +4789,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "link",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/link/link.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_82a798c88262",
@@ -4341,7 +4837,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "implementation",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/pagination/guidance/implementation.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_832051e94101",
@@ -4349,7 +4853,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "input prefix suffix",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/input-prefix-suffix/input-prefix-suffix.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_83e48bc6ebf9",
@@ -4405,7 +4917,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "when to consider something else",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/radio-buttons/guidance/when-to-consider-something-else.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_84cab79e73cd",
@@ -4541,7 +5061,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "language",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_patterns/language/language.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_8cbee2f94cb0",
@@ -4597,7 +5125,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "an introduction to inclusion",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/an-introduction-to-inclusion.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_8f04587fda35",
@@ -4605,7 +5141,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "federal it dashboard",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/federal-it-dashboard.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_8f14a7f48f78",
@@ -4821,7 +5365,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "when to use",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/modal/guidance/when-to-use.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_9331adcde445",
@@ -4957,7 +5509,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/GOV.UK Design System/guide/src/patterns/exit-a-page-quickly/index.md",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "GOV.UK Design System (github.com/alphagov/govuk-design-system), OGL-UK-3.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_9801ae82faca",
@@ -5045,7 +5605,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "customer experience toolkit",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/customer-experience-toolkit.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_9b2e276d3422",
@@ -5133,7 +5701,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "overview",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/overview.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_9d26ff4534e8",
@@ -5141,7 +5717,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "18f de risking guides",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/18f-de-risking-guides.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_9d456bf3fe4b",
@@ -5149,7 +5733,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "when to consider something else",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/process-list/guidance/when-to-consider-something-else.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_9d7aaccf526e",
@@ -5189,7 +5781,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "an introduction to customer experience",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/an-introduction-to-customer-experience.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_9e5b2333236a",
@@ -5213,7 +5813,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "usability",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/modal/guidance/usability.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_9ea585791ed2",
@@ -5333,7 +5941,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "an introduction to plain language",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/an-introduction-to-plain-language.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_a3814d127b6a",
@@ -5357,7 +5973,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "usability",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/radio-buttons/guidance/usability.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_a47601b392c4",
@@ -5381,7 +6005,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "overview",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/complex-form/overview.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_a5a86fd0b3d1",
@@ -5453,7 +6085,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "usability",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/alert/guidance/usability.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_a84c64388b4b",
@@ -5669,7 +6309,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/GOV.UK Design System/guide/src/patterns/phone-numbers/index.md",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "GOV.UK Design System (github.com/alphagov/govuk-design-system), OGL-UK-3.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_b03d0d1c5564",
@@ -5677,7 +6325,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "introduction",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/introduction.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_b06fc254fa52",
@@ -5733,7 +6389,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "radio buttons",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/radio-buttons/radio-buttons.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_b1654ed6adcb",
@@ -5741,7 +6405,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "using firefox for accessibility testing",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E7_Accessibility/The A11Y Project/guide/src/posts/using-firefox-for-accessibility-testing.md",
+  "doc_type": "guide",
+  "licence_id": "Apache-2.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "The A11Y Project (github.com/a11yproject/a11yproject.com), Apache-2.0.",
+  "sub_area": "E7_Accessibility"
  },
  {
   "id": "xsrc_b182765a44be",
@@ -5797,7 +6469,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "usability",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/table/guidance/usability.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_b33eaf98c54c",
@@ -5805,7 +6485,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "banner",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/banner/banner.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_b39c0afc1187",
@@ -5893,7 +6581,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "service delivery project reflection",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/service-delivery-project-reflection.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_b706aa07d7bc",
@@ -6013,7 +6709,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "cdc clear communication index",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/cdc-clear-communication-index.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_bd96e8f104fe",
@@ -6037,7 +6741,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "keep a record",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/complex-form/keep-a-record.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_bdfbed2b0dc0",
@@ -6045,7 +6757,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "language selector  three or more",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/language-selector/language-selector--three-or-more.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_be7f2db2ff25",
@@ -6069,7 +6789,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "sex",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/create-a-profile/sex.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_bf119f187ce0",
@@ -6109,7 +6837,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "implementation",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/validation/guidance/implementation.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_c01f400db631",
@@ -6133,7 +6869,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "using caption services with html5 video",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E7_Accessibility/The A11Y Project/guide/src/posts/using-caption-services-with-html5-video.md",
+  "doc_type": "guide",
+  "licence_id": "Apache-2.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "The A11Y Project (github.com/a11yproject/a11yproject.com), Apache-2.0.",
+  "sub_area": "E7_Accessibility"
  },
  {
   "id": "xsrc_c132b07bee75",
@@ -6141,7 +6885,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "overview",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/create-a-profile/overview.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_c21f65d172dd",
@@ -6357,7 +7109,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/GOV.UK Design System/guide/src/patterns/cookies-page/index.md",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "GOV.UK Design System (github.com/alphagov/govuk-design-system), OGL-UK-3.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_c8ca441be207",
@@ -6477,7 +7237,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "date of birth",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/create-a-profile/date-of-birth.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_cc15be89f78a",
@@ -6533,7 +7301,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "data visualizations",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/data-visualizations/data-visualizations.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_cd701d4e30bb",
@@ -6813,7 +7589,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "when to use",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/input-prefix-suffix/guidance/when-to-use.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_d670e51b12dd",
@@ -6869,7 +7653,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "usability",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/range-slider/guidance/usability.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_d827b244c2d7",
@@ -6925,7 +7717,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "performance gov",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/performance-gov.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_dc489d6c1e44",
@@ -6965,7 +7765,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "website standards",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/website-standards.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_dd12531334fe",
@@ -6989,7 +7797,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "establish trust",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/complex-form/establish-trust.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_de834897d2ca",
@@ -6997,7 +7813,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "how to conduct a project reflection",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/how-to-conduct-a-project-reflection.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_df564730982f",
@@ -7021,7 +7845,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "managing research projects remotely",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/managing-research-projects-remotely.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_dff1a44a41e8",
@@ -7109,7 +7941,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "range slider",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/range-slider/range-slider.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_e1a4d7b401eb",
@@ -7229,7 +8069,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/GOV.UK Design System/guide/src/patterns/page-not-found-pages/index.md",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "GOV.UK Design System (github.com/alphagov/govuk-design-system), OGL-UK-3.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_e6dd800f3930",
@@ -7301,7 +8149,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "overview",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/link/guidance/overview.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_e8d25336cfcd",
@@ -7373,7 +8229,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "general public",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/about/research/recruitment/general-public.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_eaa2b473c253",
@@ -7413,7 +8277,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/GOV.UK Design System/guide/src/patterns/contact-a-department-or-service-team/index.md",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "GOV.UK Design System (github.com/alphagov/govuk-design-system), OGL-UK-3.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_ec0d0f139dc0",
@@ -7709,7 +8581,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "email address",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/create-a-profile/email-address.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_f5d507943983",
@@ -7797,7 +8677,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "do dont table",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/do-dont-table.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_f817a5d27a1b",
@@ -7805,7 +8693,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "key benefits",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/about/key-benefits.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_f88046f002d6",
@@ -7877,7 +8773,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "language selector  unstyled",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/_components/language-selector/language-selector--unstyled.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_fa344f8eaa86",
@@ -8029,7 +8933,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "three or more languages",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/U.S. Web Design System (site)/guide/pages/patterns/select-language/three-or-more-languages.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "U.S. Web Design System (site) (github.com/uswds/uswds-site), CC0-1.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_fc7d9488ff96",
@@ -8069,7 +8981,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E9_Design_systems/GOV.UK Design System/guide/src/patterns/service-unavailable-pages/index.md",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "GOV.UK Design System (github.com/alphagov/govuk-design-system), OGL-UK-3.0.",
+  "sub_area": "E9_Design_systems"
  },
  {
   "id": "xsrc_fe00cd616694",
@@ -8093,7 +9013,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "an introduction to data visualization",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/an-introduction-to-data-visualization.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_fe96f357ccac",

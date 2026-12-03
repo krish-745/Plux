@@ -21,7 +21,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "the big picture",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/the-big-picture.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_0201f858c5f0",
@@ -29,7 +37,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "group planning",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/group-planning.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_02ad6a354b4a",
@@ -37,7 +53,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "open decision making",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/open-decision-making.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_02b27adb9d22",
@@ -45,7 +69,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "product ownership",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/blog/product-ownership.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_035bc92baf01",
@@ -85,7 +117,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "weighted shortest job first",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/weighted-shortest-job-first.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_0444110bec35",
@@ -93,7 +133,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "wardley mapping",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/wardley-mapping.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_04babf8e3318",
@@ -165,7 +213,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "100 prioritisation",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/100-prioritisation.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_0717840be1cc",
@@ -189,7 +245,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "niko niko board",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/niko-niko-board.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_08007575e96d",
@@ -197,7 +261,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "definition of done",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/definition-of-done.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_08498c0a9242",
@@ -205,7 +277,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Set up and manage user support",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/helping-people-to-use-your-service__set-up-and-manage-user-support.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_08c46b14603f",
@@ -213,7 +293,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "raison detre",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/raison-detre.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_08e0e83a6b37",
@@ -221,7 +309,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "User research community",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/communities__user-research-community.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_09beaf70f8bc",
@@ -229,7 +325,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "systemic consensing",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/systemic-consensing.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_0b676cbb92d2",
@@ -237,7 +341,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "ice breakers",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/ice-breakers.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_0b8ec1c683c5",
@@ -245,7 +357,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "3 tips for smooth hassle free software rollouts",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/blog/3-tips-for-smooth-hassle-free-software-rollouts.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_0bae2738e9b5",
@@ -253,7 +373,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "example mapping",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/example-mapping.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_0cdc70ebc5bf",
@@ -277,7 +405,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "facilitation tips for remote sessions",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/blog/facilitation-tips-for-remote-sessions.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_0daae6b2e15c",
@@ -285,7 +421,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "government usability case studies",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/government-usability-case-studies.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_0ea7a894ef11",
@@ -325,7 +469,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "confidence voting",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/confidence-voting.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_11bff89a9a5a",
@@ -381,7 +533,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "strategic pre mortem",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/strategic-pre-mortem.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_161f2c19884d",
@@ -405,7 +565,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "swot analysis strengths weaknesses opportunities threats",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/swot-analysis-strengths-weaknesses-opportunities-threats.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_17d5b1bcd637",
@@ -413,7 +581,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "stop the world event",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/stop-the-world-event.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_190edac416fd",
@@ -437,7 +613,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "priority sliders",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/priority-sliders.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_199618d5084f",
@@ -461,7 +645,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "an introduction to analytics",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/an-introduction-to-analytics.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_1a077936e268",
@@ -469,7 +661,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "the art gallery",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/the-art-gallery.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_1b0374f68133",
@@ -477,7 +677,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "measuring psychological safety",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/measuring-psychological-safety.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_1bad1b5dc1c8",
@@ -517,7 +725,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "action steps",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/action-steps.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_1e98208fa89a",
@@ -525,7 +741,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "motivation mapping",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/motivation-mapping.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_1e9fe8b5253c",
@@ -533,7 +757,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "dissent cards",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/dissent-cards.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_1f629f38dfe9",
@@ -541,7 +773,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "one word story",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/one-word-story.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_1fa32c77bbdc",
@@ -565,7 +805,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "dominating forces",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/dominating-forces.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_2103bc62b295",
@@ -589,7 +837,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "ncts narrative commitment task",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/ncts-narrative-commitment-task.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_215f6695d9e1",
@@ -629,7 +885,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "interaction design for team collaboration",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/interaction-design-for-team-collaboration.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_24499cbc287c",
@@ -653,7 +917,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "lego labs",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/lego-labs.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_254dbee67500",
@@ -661,7 +933,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "risk radar monitoring and controlling risks",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/risk-radar-monitoring-and-controlling-risks.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_258cab994502",
@@ -669,7 +949,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "daily standup",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/daily-standup.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_266881115d4f",
@@ -709,7 +997,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "dot voting",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/dot-voting.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_28bc948a63b1",
@@ -717,7 +1013,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "comparing concept maps",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/comparing-concept-maps.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_29a0ecd53350",
@@ -757,7 +1061,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "team empowerment agreement",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/team-empowerment-agreement.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_2fe53145e38a",
@@ -781,7 +1093,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "4ls retrospective",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/4ls-retrospective.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_3177ef58998b",
@@ -821,7 +1141,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "rose chart",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/rose-chart.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_3320eb4cbd5f",
@@ -829,7 +1157,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "open decision framework",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/blog/open-decision-framework.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_33825cb68fd5",
@@ -837,7 +1173,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "i have a dream",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/i-have-a-dream.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_33f113b249bb",
@@ -845,7 +1189,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "target outcomes",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/target-outcomes.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_3432fcccc5f8",
@@ -965,7 +1317,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "kanban priorities",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/kanban-priorities.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_3a70ed94eae1",
@@ -973,7 +1333,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "opportunity solution tree",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/opportunity-solution-tree.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_3bb5a3f0a8de",
@@ -981,7 +1349,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "service delivery transition plan",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/service-delivery-transition-plan.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_3be3c575ba4b",
@@ -989,7 +1365,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Working across organisational boundaries with service communities",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/design__working-across-organisational-boundaries.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_3c57482e73cd",
@@ -997,7 +1381,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "social contract",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/social-contract.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_3c642ff8a5fb",
@@ -1005,7 +1397,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "open decision framework",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/open-decision-framework.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_3c972bb3ea0c",
@@ -1029,7 +1429,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "means to end",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/means-to-end.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_3daf3d23ded6",
@@ -1053,7 +1461,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "definition of ready",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/definition-of-ready.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_3eedfe72515e",
@@ -1061,7 +1477,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "10 for 10",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/10-for-10.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_405082f17588",
@@ -1069,7 +1493,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Artificial intelligence (AI) for government knowledge and information management community",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/communities__ai-for-government-knowledge-information-management-community.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_41435f53685a",
@@ -1093,7 +1525,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Performance analysis community",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/communities__performance-and-data-analysis-community.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_426c2a19d106",
@@ -1149,7 +1589,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "world coffee",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/world-coffee.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_45f01e4a5ce7",
@@ -1157,7 +1605,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "objectives key results okrs",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/objectives-key-results-okrs.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_46031e4224c0",
@@ -1181,7 +1637,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "how track performance",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/how-track-performance.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_48e36040c338",
@@ -1189,7 +1653,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "where to start",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/where-to-start.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_4919fb44e943",
@@ -1197,7 +1669,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "1 2 4 all",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/1-2-4-all.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_49219a8d8d80",
@@ -1205,7 +1685,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "seven so whats",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/seven-so-whats.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_4c4615d05a3a",
@@ -1213,7 +1701,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "five whys 5 whys",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/five-whys-5-whys.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_4daee9e145ed",
@@ -1221,7 +1717,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Designing how GOV.UK content and transactions work together",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/design__govuk-content-transactions.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_4ede1ec446e3",
@@ -1229,7 +1733,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "split testing a b testing",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/split-testing-a-b-testing.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_4f04ce572c42",
@@ -1237,7 +1749,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "business priorities exercise",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/business-priorities-exercise.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_4f966ec39937",
@@ -1261,7 +1781,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "team canvas",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/team-canvas.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_4fb5206e7dd0",
@@ -1333,7 +1861,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "spaghetti wall",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/spaghetti-wall.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_5398fc8ca3ae",
@@ -1341,7 +1877,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "15 5 reports",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/15-5-reports.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_53fd39bf33ea",
@@ -1365,7 +1909,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "stakeholders interview",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/stakeholders-interview.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_5870c1c4c281",
@@ -1373,7 +1925,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "remote af backlog filter",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/remote-af-backlog-filter.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_590cc1e786f1",
@@ -1381,7 +1941,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "how to build an analytics strategy",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/how-to-build-an-analytics-strategy.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_5a4fe65361db",
@@ -1389,7 +1957,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "collaboration pathways",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/collaboration-pathways.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_5ace17f2ea85",
@@ -1397,7 +1973,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Content community",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/communities__content-community.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_5cad7433850f",
@@ -1405,7 +1989,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Find agile training, learning and support",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/the-team__agile-training-learning-and-support.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_5cf7e590baf5",
@@ -1413,7 +2005,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "How the discovery phase works",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/agile-delivery__how-the-discovery-phase-works.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_5d917b9f2b67",
@@ -1437,7 +2037,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Making services in an emergency",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/agile-delivery__making-services-in-an-emergency.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_5e457a521943",
@@ -1445,7 +2053,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "mbos management by objective",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/mbos-management-by-objective.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_5e935ceb7dbb",
@@ -1469,7 +2085,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "monte carlo simulation",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/monte-carlo-simulation.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_60a27e48f834",
@@ -1493,7 +2117,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "scenario casting",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/scenario-casting.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_62409b43354b",
@@ -1533,7 +2165,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "the open organization definition",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/blog/the-open-organization-definition.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_657c3cf26664",
@@ -1541,7 +2181,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "lean value tree",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/lean-value-tree.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_659ec4af778f",
@@ -1565,7 +2213,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "18f research guidelines",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/18f-research-guidelines.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_673fb085b6e1",
@@ -1573,7 +2229,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "lightning talks",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/lightning-talks.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_68629c9431bc",
@@ -1581,7 +2245,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "team identity",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/team-identity.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_689a42c8603f",
@@ -1589,7 +2261,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "start with why",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/start-with-why.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_695b10394db1",
@@ -1613,7 +2293,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "relative estimation",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/relative-estimation.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_6a0468a2b7ac",
@@ -1621,7 +2309,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "agile health check",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/agile-health-check.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_6abe2c60d238",
@@ -1629,7 +2325,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "omb circular a11 section 280",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/omb-circular-a11-section-280.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_6c1b54061895",
@@ -1637,7 +2341,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Naming your service",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/design__naming-your-service.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_6c479e4bc2ad",
@@ -1645,7 +2357,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "establish shared principles",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/establish-shared-principles.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_6c935a000367",
@@ -1669,7 +2389,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "change agenda",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/change-agenda.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_6df941b5379f",
@@ -1677,7 +2405,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "eisenhower box or urgent important matrix",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/eisenhower-box-or-urgent-important-matrix.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_6e5e67e24e88",
@@ -1685,7 +2421,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "vue your priorities",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/vue-your-priorities.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_6fb2842e17df",
@@ -1693,7 +2437,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "outcome mapping",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/outcome-mapping.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_6fc1b1c60d02",
@@ -1733,7 +2485,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "why do we exist",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/why-do-we-exist.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_759417575ced",
@@ -1741,7 +2501,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "roam boards",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/roam-boards.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_762df12f56d1",
@@ -1749,7 +2517,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "mentorship",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/mentorship.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_7640ef7fc894",
@@ -1789,7 +2565,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "lean coffee",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/lean-coffee.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_7b3183ad4a4e",
@@ -1797,7 +2581,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "disagree and commit",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/disagree-and-commit.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_7c8cf9f7bec5",
@@ -1805,7 +2597,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Data you must publish",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/measuring-success__data-you-must-publish.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_7e809b64950d",
@@ -1813,7 +2613,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "tribute wall",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/tribute-wall.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_7ed93e007c15",
@@ -1885,7 +2693,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "what if",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/what-if.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_820c501de22c",
@@ -1893,7 +2709,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "silent brainstorming brainwriting",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/silent-brainstorming-brainwriting.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_8218c9ffcb15",
@@ -1949,7 +2773,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "impact mapping",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/impact-mapping.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_8683f724d4ca",
@@ -1957,7 +2789,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Structuring forms",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/design__form-structure.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_868b0f33d60d",
@@ -2013,7 +2853,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "celebrating failure",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/celebrating-failure.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_88f5c0368b73",
@@ -2053,7 +2901,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "team story tracing the evolution of teams",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/team-story-tracing-the-evolution-of-teams.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_8c8c9ff67498",
@@ -2061,7 +2917,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "bhags big hairy audacious goals",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/bhags-big-hairy-audacious-goals.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_8ce4e8ec84c4",
@@ -2101,7 +2965,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "hello world event",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/hello-world-event.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_8e6fc93e507b",
@@ -2125,7 +2997,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "emotional journey",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/emotional-journey.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_8f04587fda35",
@@ -2133,7 +3013,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "federal it dashboard",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/federal-it-dashboard.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_8f3df039d7ee",
@@ -2141,7 +3029,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Designing good government services: an introduction",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/design__introduction-designing-government-services.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_8fd10569ac94",
@@ -2181,7 +3077,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "User-centred design: training and events",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/design__user-centred-design-training-and-events.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_90db2565f7a7",
@@ -2189,7 +3093,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "split testing multivari testing",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/split-testing-multivari-testing.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_91247dca1124",
@@ -2197,7 +3109,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "heuristic evaluation",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/heuristic-evaluation.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_927c212a8f2d",
@@ -2205,7 +3125,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "stakeholder map",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/stakeholder-map.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_927e2c476742",
@@ -2213,7 +3141,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "stakeholder mapping",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/stakeholder-mapping.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_93a035efc540",
@@ -2253,7 +3189,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "hopes and fears",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/hopes-and-fears.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_978bb49fdd0e",
@@ -2277,7 +3221,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "fly on the wall",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/fly-on-the-wall.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_98ca0b282704",
@@ -2285,7 +3237,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "experience mapping",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/experience-mapping.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_98d76c9b1736",
@@ -2325,7 +3285,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "customer experience toolkit",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/customer-experience-toolkit.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_99b85b0f4720",
@@ -2333,7 +3301,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Designing assisted digital support",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/helping-people-to-use-your-service__designing-assisted-digital.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_99bae8f8e151",
@@ -2341,7 +3317,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "network mapping",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/network-mapping.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_9a3663cfdcfd",
@@ -2365,7 +3349,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "manage flow",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/manage-flow.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_9a6524015540",
@@ -2373,7 +3365,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Change the size of a service team",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/the-team__change-size-of-service-team.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_9b10901d69f5",
@@ -2429,7 +3429,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "agile agenda",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/agile-agenda.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_9c4584043156",
@@ -2437,7 +3445,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "decision jam",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/decision-jam.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_9ca6f5735427",
@@ -2445,7 +3461,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "lean canvas",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/lean-canvas.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_9d26ff4534e8",
@@ -2453,7 +3477,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "18f de risking guides",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/18f-de-risking-guides.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_9f547429857f",
@@ -2493,7 +3525,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "empathy mapping",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/empathy-mapping.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_a0bedfff35bf",
@@ -2501,7 +3541,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "vision statement",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/vision-statement.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_a112dfeba71c",
@@ -2509,7 +3557,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "accelerate metrics software delivery performance measurement",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/blog/accelerate-metrics-software-delivery-performance-measurement.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_a18cd4aa88ca",
@@ -2517,7 +3573,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "gems",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/gems.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_a28ba27b5793",
@@ -2525,7 +3589,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "idea cyclone",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/idea-cyclone.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_a293dc54ff89",
@@ -2549,7 +3621,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "plan your trip",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/plan-your-trip.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_a4acb7eab81e",
@@ -2557,7 +3637,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "one pager",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/one-pager.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_a4ce79454467",
@@ -2565,7 +3653,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "showcase",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/showcase.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_a5035651a59b",
@@ -2573,7 +3669,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "group launch facilitation",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/group-launch-facilitation.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_a59118fbb0aa",
@@ -2597,7 +3701,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "leadership map",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/leadership-map.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_a74527611e28",
@@ -2653,7 +3765,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Measuring cost per transaction",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/measuring-success__measuring-cost-per-transaction.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_ab6a62b1fa47",
@@ -2677,7 +3797,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "yes and",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/yes-and.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_ae219380825c",
@@ -2733,7 +3861,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Technical writing community",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/communities__technical-writing-community.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_b17f3b2ad659",
@@ -2821,7 +3957,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "mission statements",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/mission-statements.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_b855b207c668",
@@ -2829,7 +3973,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Choosing digital analytics tools",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/measuring-success__choosing-digital-analytics-tools.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_b864d01b2fa7",
@@ -2837,7 +3989,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "virtual obeya design studio",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/virtual-obeya-design-studio.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_b899f903f5b1",
@@ -2877,7 +4037,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Measuring digital take-up",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/measuring-success__measuring-digital-take-up.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_bd4b07b4cfa3",
@@ -2885,7 +4053,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "mood marbles",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/mood-marbles.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_bd63987d0905",
@@ -2893,7 +4069,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "candy or swag",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/candy-or-swag.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_bd68da984f23",
@@ -2949,7 +4133,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "alternative worlds",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/alternative-worlds.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_c04d6b6a3c83",
@@ -2973,7 +4165,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "mspots mission strategy plays omissions targets",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/mspots-mission-strategy-plays-omissions-targets.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_c0e66fd122db",
@@ -2997,7 +4197,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "rose thorn bud",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/rose-thorn-bud.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_c1bf65faf6e2",
@@ -3005,7 +4213,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "burnup chart",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/burnup-chart.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_c4a3663fbdd4",
@@ -3013,7 +4229,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "build the bridges",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/build-the-bridges.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_c4c44caff0f9",
@@ -3021,7 +4245,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "personal user manuals",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/personal-user-manuals.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_c4e70953c1b5",
@@ -3029,7 +4261,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "cognitive walkthrough",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/cognitive-walkthrough.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_c5781dca01d3",
@@ -3037,7 +4277,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "What a service is",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/service-assessments__what-a-service-is.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_c58ce2d7db88",
@@ -3061,7 +4309,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "futurespective",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/futurespective.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_c614729e54d8",
@@ -3085,7 +4341,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "8 ways anyone can contribute to the open practice library",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/blog/8-ways-anyone-can-contribute-to-the-open-practice-library.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_c8ab61bf27b7",
@@ -3093,7 +4357,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "virtual office",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/virtual-office.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_c9472b061240",
@@ -3117,7 +4389,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "6 dimensions of discovery",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/6-dimensions-of-discovery.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_caa01fb43eca",
@@ -3141,7 +4421,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "team success beacon",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/team-success-beacon.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_cdd3da968e54",
@@ -3165,7 +4453,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "force field analysis force field map",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/force-field-analysis-force-field-map.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_d29f9014eb06",
@@ -3189,7 +4485,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "leadership launch",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/leadership-launch.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_d2f595ac03ca",
@@ -3197,7 +4501,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Product and service community",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/communities__product-and-service-community.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_d2fce0a39971",
@@ -3237,7 +4549,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "dual track development",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/dual-track-development.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_d42f11f6b192",
@@ -3245,7 +4565,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "backcasting pre mortem premortem",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/backcasting-pre-mortem-premortem.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_d4382fb92a5e",
@@ -3253,7 +4581,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "aeiou observation framework",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/aeiou-observation-framework.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_d43b7fa9512d",
@@ -3261,7 +4597,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "creativity warmups",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/creativity-warmups.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_d49590839fb6",
@@ -3269,7 +4613,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "moving motivators",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/moving-motivators.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_d50cc9316332",
@@ -3277,7 +4629,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "knowledge sharing",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/knowledge-sharing.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_d572d4bad973",
@@ -3285,7 +4645,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "guerilla testing",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/guerilla-testing.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_d670e51b12dd",
@@ -3325,7 +4693,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "pmi",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/pmi.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_d7ed02a9461b",
@@ -3397,7 +4773,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "chase the state",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/chase-the-state.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_db67f5fa739d",
@@ -3405,7 +4789,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "check ins",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/check-ins.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_df36c56811ef",
@@ -3429,7 +4821,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "smart goals",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/smart-goals.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_e11c93a1b631",
@@ -3437,7 +4837,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "mood board",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/mood-board.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_e1c64f66984c",
@@ -3445,7 +4853,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "risk issue management",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/risk-issue-management.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_e29c658cc411",
@@ -3453,7 +4869,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "strategy design",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/strategy-design.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_e2c5132fc876",
@@ -3461,7 +4885,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "design the box",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/design-the-box.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_e619c09f4a75",
@@ -3485,7 +4917,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "usr",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/usr.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_e7257ec1e5d8",
@@ -3493,7 +4933,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "elephant in the room",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/elephant-in-the-room.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_e78db9930900",
@@ -3501,7 +4949,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "backlog refinement",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/backlog-refinement.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_e84b91248453",
@@ -3557,7 +5013,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Agile delivery community",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/communities__agile-delivery-community.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_ec421bf97a90",
@@ -3565,7 +5029,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "scrum",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/scrum.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_eda520174697",
@@ -3589,7 +5061,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "team sentiment",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/team-sentiment.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_f0bdb2706b37",
@@ -3597,7 +5077,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "purpose to practice p2p",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/purpose-to-practice-p2p.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_f1bdbb8cf2ab",
@@ -3637,7 +5125,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "pick play pass",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/pick-play-pass.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_f412d95fb6ea",
@@ -3645,7 +5141,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Measuring the benefits of your service",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/measuring-success__measuring-service-benefits.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_f59216bf2b05",
@@ -3669,7 +5173,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "v2moms vision values methods obstacles measures",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/v2moms-vision-values-methods-obstacles-measures.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_f68bd5058f2b",
@@ -3693,7 +5205,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "quote wall",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/quote-wall.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_f72f6db64bb7",
@@ -3701,7 +5221,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "do dont table",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/E_Design_UX/E6_Laws_of_UX_and_usability_testing/Digital.gov resources (incl. usability.gov material)/guide/content/resources/do-dont-table.md",
+  "doc_type": "guide",
+  "licence_id": "CC0-1.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+  "sub_area": "E6_Laws_of_UX_and_usability_testing"
  },
  {
   "id": "xsrc_f7a42451aac8",
@@ -3709,7 +5237,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "burndown",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/burndown.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_f7b55e23da3d",
@@ -3717,7 +5253,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "hackathon",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/hackathon.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_f80071f17470",
@@ -3725,7 +5269,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "Services for government users",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/GOV.UK Service Manual/guide/design__services-for-government-users.html",
+  "doc_type": "guide",
+  "licence_id": "OGL-UK-3.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_f906ec8ee3bf",
@@ -3749,7 +5301,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "pestel analysis",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/pestel-analysis.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_f940d1525b71",
@@ -3805,7 +5365,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "realtime retrospective",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/realtime-retrospective.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_fc8151c9ebb2",
@@ -3813,7 +5381,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "iteration planning",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/iteration-planning.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_fcf6d29502b7",
@@ -3821,7 +5397,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "retrospectives",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/retrospectives.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_fd2b48f8d0ee",
@@ -3829,7 +5413,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "parking lot car park",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/parking-lot-car-park.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_fdb16fe548b5",
@@ -3837,7 +5429,15 @@
   "kind": "guide",
   "course_id": null,
   "label": "whole product plotting",
-  "pages": null
+  "pages": null,
+  "archive": "data.zip",
+  "archive_path": "Data/Structured Raw Data(External)/A_Entrepreneurship/A3_Product_design_and_management/Open Practice Library/guide/src/pages/practice/whole-product-plotting.md",
+  "doc_type": "guide",
+  "licence_id": "CC-BY-4.0",
+  "status": "ship",
+  "nc": false,
+  "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+  "sub_area": "A3_Product_design_and_management"
  },
  {
   "id": "xsrc_fdb8ae346549",

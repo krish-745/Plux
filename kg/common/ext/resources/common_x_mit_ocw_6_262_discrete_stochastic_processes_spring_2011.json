@@ -1,0 +1,389 @@
+{
+ "course": {
+  "id": "common_x_mit_ocw_6_262_discrete_stochastic_processes_spring_2011",
+  "name": "Discrete Stochastic Processes",
+  "item": "mit_ocw:6-262-discrete-stochastic-processes-spring-2011"
+ },
+ "resources": [
+  {
+   "id": "common_r_0383054a80f4",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/mit6_262s11_lec04/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_0383054a80f4",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_03b048a8385f",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/mit6_262s11_chap07/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_03b048a8385f",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_06be87ade103",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/mit6_262s11_front/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_06be87ade103",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_111a8b77a784",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/mit6_262s11_chap01/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_111a8b77a784",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_13a4b32f0082",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/mit6_262s11_lec03/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_13a4b32f0082",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_4ef058e96711",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/mit6_262s11_lec14/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_4ef058e96711",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_581fc3978d68",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/mit6_262s11_chap04/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_581fc3978d68",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_61335910aaf7",
+   "title": "Stochastic Processes: Theory for Applications",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/6_262_s_11_coursetextbookpdf_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_61335910aaf7",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_ac1aa77177e8",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/mit6_262s11_lec02/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_ac1aa77177e8",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_e00dd4936d2d",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/mit6_262s11_lec11/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_e00dd4936d2d",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_f737627c820c",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/mit6_262s11_chap05/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_f737627c820c",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_16ec0d525b8e",
+   "title": "Lecture 5: Poisson Combining and Splitting (transcript)",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/ct0qgoi3n4q-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_16ec0d525b8e",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_482b7d4fdc2c",
+   "title": "Lecture 2: More Review; The Bernoulli Process (transcript)",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/d4xfax4_iww-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_482b7d4fdc2c",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_5d8f433602da",
+   "title": "Lecture 3: Law of Large Numbers, Convergence (transcript)",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/k0uznzwpo8q-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_5d8f433602da",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_7832647f7ed1",
+   "title": "Lecture 21: Hypothesis Testing and Random Walks (transcript)",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/got94bhep3e-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_7832647f7ed1",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_c0211b4ccfeb",
+   "title": "Lecture 14: Review (transcript)",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/py9ol9so2yw-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_c0211b4ccfeb",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_c11f8162c52c",
+   "title": "Lecture 4: Poisson (The Perfect Arrival Process) (transcript)",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/qxabddib9_a-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_c11f8162c52c",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_d4d4dbe21b3e",
+   "title": "Lecture 12: Renewal Rewards, Stopping Trials, and Wald's Inequality (transcript)",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/8kqr4nal3iw-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_d4d4dbe21b3e",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_ec0161c2af0d",
+   "title": "Lecture 11: Renewals: Strong Law and Rewards (transcript)",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/6-262-discrete-stochastic-processes-spring-2011/resources/qwhtrr1jmeq-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.262 Discrete Stochastic Processes, Spring 2011. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_ec0161c2af0d",
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}
