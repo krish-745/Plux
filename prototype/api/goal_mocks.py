@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import time
-from typing import Annotated
+from typing import Annotated, Any
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException
@@ -11,10 +11,11 @@ from fastapi.responses import RedirectResponse
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StringConstraints
 
-from prototype.api import db, grading, mock_bank, retrieve
+from prototype.api import canvas_grading, db, grading, mock_bank, retrieve
 from prototype.api.gate_mock import _student
 
 router = APIRouter(prefix="/api/students/{sid}/mock/goals", tags=["goal mocks"])
+canvas_routes = APIRouter()
 
 
 class AttemptRef(BaseModel):
@@ -31,6 +32,10 @@ FramingResponse = Annotated[
 
 class Answer(AttemptRef):
     response: StrictInt | Annotated[list[StrictInt], Field(max_length=8)] | Choice | FramingResponse | None
+
+
+class CanvasAnswer(AttemptRef):
+    response: Any = None
 
 
 def _now():
@@ -109,12 +114,12 @@ def _state(form, attempt, *, release, now):
         return {**public, "status": "complete", "remaining_s": 0, "reason": attempt["reason"],
                 "result": attempt["result"]}
     return {**public, "status": "in_progress", "questions": [
-        {**({} if section["modality"] == "framing" else release.question(spec["id"])),
+        {**({} if section["modality"] in ("framing", canvas_grading.MODALITY) else release.question(spec["id"])),
          **spec, "section": section["name"]}
         for section in form["sections"] for spec in section["items"]]}
 
 
-def _operate(sid, goal, *, start=False, ref=None, answer=None, submit=False):
+def _operate(sid, goal, *, start=False, ref=None, answer=None, submit=False, canvas=False):
     late = False
     with _student(sid), db.connect(autocommit=False) as conn:
         seed_goal = _seed_goal(goal)
@@ -161,7 +166,11 @@ def _operate(sid, goal, *, start=False, ref=None, answer=None, submit=False):
                 if match is None:
                     raise HTTPException(422, "question does not belong to this attempt")
                 section, spec = match
-                if section["modality"] == "framing":
+                if canvas != (section["modality"] == canvas_grading.MODALITY):
+                    raise HTTPException(422, "use the answer endpoint for this task")
+                if canvas:
+                    value = canvas_grading.storable_document(value)
+                elif section["modality"] == "framing":
                     _validate_framing(section["case"], spec["format"], value)
                 else:
                     _validate(release.question(qid), value)
@@ -192,3 +201,12 @@ def save_answer(sid: str, goal: str, qid: str, body: Answer):
 @router.post("/{goal}/attempt/submit")
 def submit_attempt(sid: str, goal: str, body: AttemptRef):
     return _operate(sid, goal, ref=body, submit=True)
+
+
+@canvas_routes.put("/{goal}/attempt/canvas/{qid}")
+def save_canvas_answer(sid: str, goal: str, qid: str, body: CanvasAnswer):
+    return _operate(sid, goal, ref=body, answer=(qid, body.response), canvas=True)
+
+
+if canvas_grading.enabled():
+    router.include_router(canvas_routes)
