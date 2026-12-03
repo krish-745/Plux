@@ -30,6 +30,7 @@ from app.validator.check import validate_plan
 # Rule-table kinds the credits lever reads. They are limits, not planning rules (problem.load_rules skips them).
 MIN_CREDITS_ROW = "min_remaining_credits"
 MIN_ELECTIVES_ROW = "min_elective_slots"
+MINOR_MIN_CPI_ROW = "minor_cgpa"
 
 
 # --- the edits ------------------------------------------------------------------------------------------
@@ -44,6 +45,11 @@ class Credits(BaseModel):  # case 2
     kind: Literal["credits"] = "credits"
     remaining_credits: int | None = None
     elective_slots: int | None = None
+
+
+class Minor(BaseModel):  # case 3
+    kind: Literal["minor"] = "minor"
+    name: str
 
 
 class OfferingTerm(BaseModel):  # case 4
@@ -65,7 +71,7 @@ class Goal(BaseModel):  # case 7
     goal_ids: list[str]
 
 
-Edit = StudyTime | Credits | OfferingTerm | SkillScore | Goal
+Edit = StudyTime | Credits | Minor | OfferingTerm | SkillScore | Goal
 
 
 class LeverResult(BaseModel):
@@ -151,9 +157,8 @@ def diff_text(old: PlanContent, new: PlanContent) -> tuple[dict[str, Any], str]:
     return changes, ("; ".join(parts) if parts else "no course changed")
 
 
-def _limit(session: Session, kind: str) -> int | None:
-    row = session.scalars(select(Rule).where(Rule.kind == kind, Rule.scope == "institute").order_by(Rule.id)).first()
-    return int(row.params["value"]) if row is not None else None
+def _institute_rule(session: Session, kind: str) -> Rule | None:
+    return session.scalars(select(Rule).where(Rule.kind == kind, Rule.scope == "institute").order_by(Rule.id)).first()
 
 
 def _blocked(card: str, blocked: dict) -> LeverResult:
@@ -162,6 +167,21 @@ def _blocked(card: str, blocked: dict) -> LeverResult:
 
 def apply_edit(session: Session, graph: GraphStore, req: PlanRequest, edit: Edit) -> LeverResult:
     """Re-plan from the snapshot with one edit. The card names the edit; the plan is valid or the answer is blocked."""
+    if isinstance(edit, Minor):
+        row = _institute_rule(session, MINOR_MIN_CPI_ROW)
+        minimum = row.params.get("value") if row is not None else None
+        if minimum is None:
+            reason = f"The '{MINOR_MIN_CPI_ROW}' rule for minor eligibility is not published (T033)."
+        else:
+            reason = f"The rule table sets minimum CPI at {minimum}. Minor course requirements are not published (T033)."
+        return _blocked(f"Edit: minor {edit.name}.", blocked_answer(MINOR_MIN_CPI_ROW, reason, None))
+
+    limits = []
+    if isinstance(edit, Credits):
+        limits = _credit_limits(session, edit)
+        if isinstance(limits, LeverResult):
+            return limits
+
     base, blocked = plan_or_blocked(session, graph, req)
     if base is None:
         return _blocked("The plan before the edit was already blocked.", blocked)
@@ -176,7 +196,7 @@ def apply_edit(session: Session, graph: GraphStore, req: PlanRequest, edit: Edit
     new_req = req
     with scratch(session):
         if isinstance(edit, Credits):
-            res = _credits(session, graph, req, edit, base)
+            res = _credits(session, graph, req, edit, base, limits)
             if isinstance(res, LeverResult):
                 return res
             plan, words = res
@@ -208,19 +228,26 @@ def apply_edit(session: Session, graph: GraphStore, req: PlanRequest, edit: Edit
     return LeverResult(ok=True, card=f"Edit: {words}. Plan: {text}.", plan=plan, study=study, changes=changes)
 
 
-def _credits(session: Session, graph: GraphStore, req: PlanRequest, edit: Credits,
-             base: PlanContent) -> LeverResult | tuple[PlanContent, str]:
-    asked = {"credits": (edit.remaining_credits, MIN_CREDITS_ROW),
-             "electives": (edit.elective_slots, MIN_ELECTIVES_ROW)}
-    words = []
-    for name, (value, row_kind) in asked.items():
+def _credit_limits(session: Session, edit: Credits) -> LeverResult | list[tuple[str, int, str, Rule]]:
+    asked = (("remaining credits", edit.remaining_credits, MIN_CREDITS_ROW),
+             ("elective slots", edit.elective_slots, MIN_ELECTIVES_ROW))
+    limits = []
+    for label, value, row_kind in asked:
         if value is None:
             continue
-        limit = _limit(session, row_kind)
-        label = "remaining credits" if name == "credits" else "elective slots"
-        if limit is None:
+        row = _institute_rule(session, row_kind)
+        if row is None:
             return _blocked(f"Edit: {label} to {value}.", blocked_answer(
-                row_kind, f"The rule table has no '{row_kind}' row, so the limit on {label} is unknown (T033).", None))
+                row_kind, f"The '{row_kind}' rule for {label} is not published (T033).", None))
+        limits.append((label, value, row_kind, row))
+    return limits
+
+
+def _credits(session: Session, graph: GraphStore, req: PlanRequest, edit: Credits,
+             base: PlanContent, limits: list[tuple[str, int, str, Rule]]) -> LeverResult | tuple[PlanContent, str]:
+    words = []
+    for label, value, row_kind, row in limits:
+        limit = int(row.params["value"])
         if value < limit:
             return _blocked(f"Edit: {label} to {value}.", blocked_answer(
                 row_kind, f"At least {limit} {label} are required (rule table).", f"{label} {limit}"))
