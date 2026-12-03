@@ -1,14 +1,15 @@
 """POST /api/ground and GET /api/ground/events (docs/architecture/v2-contracts-2026-12-01.md section 3.2).
 
 For the admin eval lab and the retrieval evals only: the agent calls kb.ground.ground() in-process (04h section 4).
-A slow or failed embedding never becomes a 5xx: kb.ground answers word-only inside its 1.2 s budget.
+A slow or failed embedding falls back to word search. kb.ground waits for the embedding up to EMBED_TIMEOUT_MS
+(2,500 ms by default).
 """
 from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
-from prototype.api import retrieve as _wired  # noqa: F401  puts kb/src on sys.path and points kb at the prototype's cursor
+from prototype.api import retrieve as _wired  # noqa: F401  points kb at the prototype's cursor
 
 router = APIRouter(prefix="/api/ground", tags=["ground"])
 
@@ -32,7 +33,7 @@ def post_ground(body: GroundIn) -> dict:
 
 @router.get("/events")
 def get_events(student_id: str | None = None, limit: int = Query(50, ge=1, le=500)) -> list[dict]:
-    """Newest first. retrieval_events (04h section 5) has no student column, so `student_id` cannot filter yet."""
+    """Newest first. `student_id` is accepted and ignored because retrieval_events (04h section 5) has no student column."""
     from kb import db
     try:
         with db.cursor() as cur:
