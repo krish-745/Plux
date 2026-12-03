@@ -137,3 +137,13 @@ server, PPR, LLM rerank (measured worse on 30 Nov).
 | 3 Dec | **D4: fix the stale test data and trace the egress-test failure** (real leak or stale test) | Tech lead |
 | 3 Dec | **D5: a worker runs the `prototype/web` type check now** (T101 B-1.11) and reports, with the access it needs | Tech lead |
 | 3 Dec | **D7: submission waits until everything is built and working.** When it comes, leave out `ops/`, `.claude/`, `.entire/`, `team.yaml` and `docs/anonymity.md`, and the tech lead writes `.anonymity-local` (parked until then) | Tech lead |
+| 4 Dec | **T220: choose option B.** When the chat needs institute material, answers come mainly from the institute's notes, lectures and PDFs. It may add outside sources on the same topic when they are labelled as outside the institute's notes and listed with their sources | Tech lead |
+| 4 Dec | **Student note uploads stay in Phase L.** Build them after the core product runs well. Use local CPU-only OCR, keep the image under 5 GB, clear uploads on reset, support per-student Forget, label answers as from the student's uploaded notes, refuse exam papers, and reuse T205's upload-and-review flow | Tech lead |
+| 4 Dec | **D5 is done.** The `prototype/web` type check ran and finished with 0 errors (T101 B-1.11) | Tech lead |
+| 4 Dec | **D7 stays later.** Wait to submit until everything is built and working. At submission, leave out `ops/`, `.claude/`, `.entire/`, `team.yaml` and `docs/anonymity.md`; the tech lead writes `.anonymity-local` then | Tech lead |
+| 4 Dec | **D10/T210: fill the 34 whole-note vectors** (about $0.003); tech-1 owns the ticket | Tech lead |
+| 4 Dec | **D3: use low effort for every call type now.** Keep the student's effort picker, which wins for `turn`, `reply` and `side_question`. Recheck after the product lead names the tricky turns, and keep low only if it still works there | Tech lead |
+| 4 Dec | **D8b stays later.** Add `set_exam` and `book_session` after the core product is built | Tech lead |
+| 4 Dec | **T151 cut-over is to the one agent with tools.** Keep `PLUX_AGENT_TOOLS` on by default and `PLUX_LANES_L` off as the fallback. Forward the Professor routes only after the cut-over receipts and parity checks pass | Tech lead |
+| 4 Dec | **D6: merge the architecture document** | Tech lead |
+| 4 Dec | **D8 follow-up: handle “I learnt X today” inside `start_check`, with no new tool.** Hints are not a chat ask for now | Tech lead |
