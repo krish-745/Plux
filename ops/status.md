@@ -67,7 +67,7 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 | What | Count |
 | --- | --- |
 | Interviews coded | 0 |
-| Survey responses | 0 |
+| Survey responses | 97 received, 92 usable |
 
 ## Open questions
 
