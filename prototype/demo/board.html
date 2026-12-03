@@ -122,7 +122,7 @@ svg text { font-family: var(--board); fill: var(--text); text-anchor: middle; fo
 .face.bob { transform: translateY(-2px) scale(1.03); }
 .say { font-size: 17px; line-height: 1.5; min-height: 1.5em; text-wrap: pretty; max-width: 62em; }
 .say .f { color: var(--blue); text-decoration: underline; text-decoration-color: rgb(150 197 249 / 0.45); text-underline-offset: 4px; }
-.ask { display: grid; gap: 10px; animation: rise 320ms var(--ease-up) both; }
+.ask { display: grid; gap: 10px; animation: slide 320ms var(--ease-up); }
 .ask .q { font-weight: 700; font-size: 16px; }
 .ask .hint { color: var(--faint); font-size: 13px; font-weight: 400; margin-left: 8px; }
 .opts { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -134,7 +134,7 @@ svg text { font-family: var(--board); fill: var(--text); text-anchor: middle; fo
 .pill[disabled] { opacity: 0.5; cursor: default; transform: none; }
 .fill { display: flex; gap: 8px; align-items: center; }
 .fill input { width: 140px; height: 40px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); padding: 0 12px; font: 600 15px var(--ui); font-variant-numeric: tabular-nums; }
-.verdict { display: flex; gap: 10px; align-items: center; font-size: 15px; animation: rise 260ms var(--ease-up) both; }
+.verdict { display: flex; gap: 10px; align-items: center; font-size: 15px; animation: slide 260ms var(--ease-up); }
 .verdict .badge { height: 26px; padding: 0 10px; border-radius: 99px; display: inline-flex; align-items: center; font-weight: 700; font-size: 13px; }
 .verdict.right .badge { background: var(--pis); color: var(--pis-ink); }
 .verdict.wrong .badge { background: rgb(242 163 138 / 0.18); color: var(--bad); border: 1px solid rgb(242 163 138 / 0.5); }
@@ -154,6 +154,13 @@ aside.chat { border-left: 1px solid var(--line); display: grid; grid-template-ro
 .msg.me { justify-items: end; }
 .msg.me .bubble { background: var(--blue); color: var(--blue-ink); border-radius: 18px 18px 6px 18px; }
 .bubble { padding: 10px 14px; border-radius: 18px 18px 18px 6px; background: var(--panel-2); max-width: 100%; text-wrap: pretty; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bubble.rich { white-space: normal; display: grid; gap: 8px; }
+.bubble.rich p, .bubble.rich ul { margin: 0; }
+.bubble.rich ul { padding-left: 18px; }
+.bubble.rich pre { margin: 0; padding: 10px 12px; border-radius: 10px; background: rgb(0 0 0 / 0.3); font: 12.5px/1.45 var(--mono); overflow-x: auto; white-space: pre; }
+.bubble.rich code { font: 12.5px var(--mono); background: rgb(0 0 0 / 0.25); padding: 1px 5px; border-radius: 5px; }
+.cref { color: var(--lav); font-size: 11px; margin-left: 2px; cursor: help; }
+.src .n { color: var(--lav); font-variant-numeric: tabular-nums; margin-right: 6px; }
 .msg.err .bubble { border: 1px solid rgb(242 163 138 / 0.5); color: var(--bad); background: transparent; }
 .srcs { display: grid; gap: 6px; }
 .srcs .lbl { font-size: 11.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--faint); }
@@ -196,6 +203,8 @@ details.call summary::-webkit-details-marker { display: none; }
 @keyframes fill-in { from { fill-opacity: 0; } to { fill-opacity: 1; } }
 @keyframes write-in { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 @keyframes rise { from { opacity: 0; transform: translateY(6px) scale(0.97); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+/* the answer controls never wait on a fade: if an animation stalls they are still there to tap */
+@keyframes slide { from { transform: translateY(6px); } to { transform: none; } }
 @keyframes dots { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 @keyframes pulse { 0% { opacity: 0.9; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.5); } }
 @media (prefers-reduced-motion: reduce) {
@@ -302,7 +311,9 @@ function s(tag, attrs, ...kids) {
   const e = document.createElementNS(SVG, tag);
   for (const [k, v] of Object.entries(attrs || {})) {
     if (v === undefined || v === null) continue;
-    if (k === "text") e.textContent = v; else if (k === "style" && typeof v === "object") Object.assign(e.style, v); else e.setAttribute(k, v);
+    if (k === "text") e.textContent = v;
+    else if (k === "style" && typeof v === "object") { for (const [sk, sv] of Object.entries(v)) if (sv !== undefined && sv !== null) { if (sk.startsWith("--")) e.style.setProperty(sk, sv); else e.style[sk] = sv; } }
+    else e.setAttribute(k, v);
   }
   for (const c of kids.flat()) if (c) e.append(c);
   return e;
@@ -737,8 +748,40 @@ function land(el, cmd, response, res) {
 }
 
 /* ── chat, sources and the trace row ───────────────────────────────────────────────────────────────────────── */
+/* Plux writes light markdown: fenced code, `code`, **bold**, "- " lists and [note ids]. Built as DOM nodes, never HTML. */
+function inline(text) {
+  const frag = document.createDocumentFragment();
+  for (const bit of text.split(/(`[^`]+`|\*\*[^*]+\*\*|\[n_[a-z0-9_]+\])/)) {
+    if (!bit) continue;
+    if (/^`[^`]+`$/.test(bit)) frag.append(h("code", { text: bit.slice(1, -1) }));
+    else if (/^\*\*[^*]+\*\*$/.test(bit)) frag.append(h("strong", { text: bit.slice(2, -2) }));
+    else if (/^\[n_[a-z0-9_]+\]$/.test(bit)) { const i = S.sources.findIndex((x) => x.id === bit.slice(1, -1)); frag.append(h("sup", { class: "cref", text: i >= 0 ? `[${i + 1}]` : "[note]", title: i >= 0 ? S.sources[i].title : bit.slice(1, -1) })); }
+    else frag.append(bit);
+  }
+  return frag;
+}
+function richText(text) {
+  const box = h("div", { class: "bubble rich" });
+  const parts = text.split(/```[a-zA-Z]*\n?/);
+  parts.forEach((part, i) => {
+    if (i % 2) { box.append(h("pre", { text: part.replace(/\n$/, "") })); return; }
+    let list = null;
+    for (const para of part.split(/\n{2,}/)) {
+      const lines = para.split("\n").filter((l) => l.trim());
+      if (!lines.length) continue;
+      if (lines.every((l) => /^\s*[-*]\s+/.test(l))) {
+        list = h("ul"); lines.forEach((l) => list.append(h("li", {}, inline(l.replace(/^\s*[-*]\s+/, ""))))); box.append(list);
+      } else {
+        const p = h("p");
+        lines.forEach((l, j) => { if (j) p.append(h("br")); if (/^\s*[-*]\s+/.test(l)) p.append("• ", inline(l.replace(/^\s*[-*]\s+/, ""))); else p.append(inline(l)); });
+        box.append(p);
+      }
+    }
+  });
+  return box;
+}
 function addMsg(who, text, extra) {
-  const m = h("div", { class: `msg ${who}` }, h("span", { class: "who", text: who === "me" ? "You" : who === "err" ? "Couldn't reach Plux" : "Plux" }), h("div", { class: "bubble", text }));
+  const m = h("div", { class: `msg ${who}` }, h("span", { class: "who", text: who === "me" ? "You" : who === "err" ? "Couldn't reach Plux" : "Plux" }), who === "plux" ? richText(text) : h("div", { class: "bubble", text }));
   if (extra) m.append(extra);
   $("log").append(m);
   $("log").scrollTop = $("log").scrollHeight;
@@ -747,9 +790,9 @@ function addMsg(who, text, extra) {
 function sourcesBlock(sources, cites) {
   if (!sources.length) return null;
   const read = new Set(cites || []);
-  return h("div", { class: "srcs" }, h("span", { class: "lbl", text: read.size ? "Sources Plux read" : "Sources from the notes" }),
-    sources.map((x) => h("div", { class: "src" },
-      h("div", {}, h("b", { text: x.title }), x.pages && x.pages.length ? h("span", { class: "pg", text: `  p. ${x.pages.join(", ")}` }) : null, x.course ? h("span", { class: "pg", text: `  · ${x.course}` }) : null),
+  return h("div", { class: "srcs" }, h("span", { class: "lbl", text: read.size ? "Sources Plux read" : "Notes behind the Board (Plux didn't search them)" }),
+    sources.map((x, i) => h("div", { class: "src" },
+      h("div", {}, h("span", { class: "n", text: `[${i + 1}]` }), h("b", { text: x.title }), x.pages && x.pages.length ? h("span", { class: "pg", text: `  p. ${x.pages.join(", ")}` }) : null, x.course ? h("span", { class: "pg", text: `  · ${x.course}` }) : null),
       x.snippet ? h("div", { class: "snip", text: x.snippet }) : null)));
 }
 function addRecord(record) {

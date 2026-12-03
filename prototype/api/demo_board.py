@@ -21,6 +21,7 @@ import re
 import threading
 import time
 from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -190,7 +191,7 @@ def _source(p: dict) -> dict:
             "snippet": re.sub(r"\s+", " ", p.get("text") or "")[:320]}
 
 
-def _ground(student_id: str, text: str) -> tuple[Any, list[dict], str | None]:
+def _ground(student_id: str, text: str) -> tuple[Any, list[dict], str | None, list[str]]:
     """ground() over the student's visible graphs: (Grounding or None, shaped passages, error)."""
     from kb.ground import ground
 
@@ -201,13 +202,19 @@ def _ground(student_id: str, text: str) -> tuple[Any, list[dict], str | None]:
         graphs = retrieve.graphs_for(profile)
         g = ground(graphs, text, k=3)
         rows = [] if g.fallback in NO_SOURCES else retrieval_port._shape(g.passages[:3])
-        return g, rows, None
+        try:  # the skills under the top nodes (a topic stands for its skills), as ground() scopes its passages
+            from kb import retrieve as kb_retrieve
+
+            near = kb_retrieve._skills_of(graphs, g.nodes[:8])
+        except Exception:  # noqa: BLE001
+            near = []
+        return g, rows, None, near
     except Exception as e:  # noqa: BLE001  the Board still draws its stock scene without notes
         log.warning("demo ground failed", exc_info=True)
-        return None, [], type(e).__name__
+        return None, [], type(e).__name__, []
 
 
-def _pick_skill(out, grounding) -> tuple[str | None, str]:
+def _pick_skill(out, grounding, near: list[str] = ()) -> tuple[str | None, str]:
     """Which skill to draw, and why. Agent first (a lesson it opened, then cards it showed), then ground()."""
     from prototype.api.board.runtime import base_skill_ids
     from prototype.api.board.stock import stock_scenes
@@ -222,7 +229,9 @@ def _pick_skill(out, grounding) -> tuple[str | None, str]:
         elif s["kind"] in ("cards", "map"):
             agent += list(s["data"].get("ids") or [])
     grounded = list(grounding.skills) if grounding is not None else []
-    for source, ids in (("agent", agent), ("ground", grounded)):
+    # A skill the Board has checked components for beats a closer skill it would have to improvise: "binary search
+    # trees" grounds to binary_search first, but bst_search_insert sits under the same top nodes.
+    for source, ids in (("agent", agent), ("ground", grounded), ("ground_near", near)):
         for i in ids:
             if i in stock:
                 return i, source
@@ -280,6 +289,18 @@ def turn(body: TurnBody) -> dict:
     started = time.monotonic()
     steps: list[dict] = []
     out = None
+
+    def early() -> tuple:
+        """ground() and the scene for ground's pick, while the agent runs: the two model calls overlap."""
+        t = time.monotonic()
+        g, rows, gerr, near = _ground(body.student_id, body.text)
+        gms = int((time.monotonic() - t) * 1000)
+        skill, _ = _pick_skill(None, g, near)
+        drawn = _scene(skill, rows, body.text) if skill else (None, None)
+        return g, rows, gerr, near, gms, skill, drawn
+
+    pool = ThreadPoolExecutor(max_workers=1)
+    pending = pool.submit(early)
     try:
         ctx = {"page": {"screen": "board"}, "btw": False, "end": False, "off_record": False}  # as plux/router.py
         with call_meta(off_record=False):
@@ -288,18 +309,22 @@ def turn(body: TurnBody) -> dict:
     except Exception:  # noqa: BLE001  the page never sees an error, as on /api/plux/turn
         log.warning("demo agent turn failed", exc_info=True)
         reply = "I'll have that in a moment. Ask me again."
-
-    t = time.monotonic()
-    grounding, rows, gerr = _ground(body.student_id, body.text)
+    try:
+        grounding, rows, gerr, near, gms, early_skill, drawn = pending.result(timeout=90)
+    except Exception as e:  # noqa: BLE001
+        log.warning("demo board side failed", exc_info=True)
+        grounding, rows, gerr, near, gms, early_skill, drawn = None, [], type(e).__name__, [], 0, None, (None, None)
+    finally:
+        pool.shutdown(wait=False)
     steps.append({"name": "ground", "args": {"text": body.text[:120]}, "result": {
         "skills": list(grounding.skills[:5]) if grounding else [], "fallback": grounding.fallback if grounding else gerr,
-        "passages": len(rows), "ms": int((time.monotonic() - t) * 1000)}})
+        "passages": len(rows), "ms": gms}})
 
-    skill, picked_by = _pick_skill(out, grounding)
+    skill, picked_by = _pick_skill(out, grounding, near)  # the agent's lesson or cards win over ground's guess
     scene_out = None
     if skill:
-        scene, info = _scene(skill, rows, body.text)
-        info["picked_by"] = picked_by
+        scene, info = drawn if skill == early_skill and drawn[1] is not None else _scene(skill, rows, body.text)
+        info = {**info, "picked_by": picked_by}
         steps.append({"name": "board_scene", "args": {"skill": skill}, "result": info})
         if scene is not None:
             scene_out = _scene_payload(scene, STORE.put(scene, body.student_id))
