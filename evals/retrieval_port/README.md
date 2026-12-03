@@ -22,7 +22,7 @@ You run everything by hand or through the eval runner. Nothing runs inside the a
 2. **Measure** (needs the compose db and `EMBEDDING_MODEL`): `python -m evals.retrieval_port`. It uses all four files and reports:
    - hits at k = 2 to 5;
    - pool recall, meaning the right item is anywhere in kb's first 15;
-   - leaks;
+   - off-topic leaks out of all 60 rows and hits@3 by programme, at the shipped floors when available;
    - right pages;
    - results by graph and by tag;
    - for `multi` rows, whether every note made it in.
@@ -31,6 +31,10 @@ You run everything by hand or through the eval runner. Nothing runs inside the a
 3. **Re-measure the floors:** `python -m evals.retrieval_port --write` writes the chosen floors to `prototype/api/retrieval_floors.json`. It refuses to write when the chosen floors leak on any off-topic row.
 4. **Compare the LLM re-rank:** `python -m evals.retrieval_port --rerank`. It makes about 150 model calls, so check the key's spend first.
 5. **Run it as a suite:** `retrieval_port` in `evals/suites.py`, through `python -m evals --suite retrieval_port`. It reports SKIP when there's no database or no vectors.
+
+### Original 50 KB queries
+
+Run `python -m evals.retrieval_port.legacy` for coverage by source line in `evals/kb/gold/queries.jsonl`. It reads the checked references and the seed files. `--replay` also scores rows with complete checked note and skill targets on a seeded database, using I-405's skill and item recall@5. `LLM_FAKE=1` makes that replay word-only. The report gives the scored denominator alongside the coverage of all 50 rows.
 
 ### Langfuse
 
@@ -47,13 +51,13 @@ Measured 2026-11-30 at the shipped floors (note 0.43, link 0.59) on all four fil
 
 | Check | Bar | Last measured |
 | --- | --- | --- |
-| Right item in the top 3 | ≥ 69 of 86 | 69 (common 12/12, cs 21/22, me 13/16, econ 7/10, design 9/13, founder 7/13) |
+| Right item in the top 3 | ≥ 72 of 86 | 69 (common 12/12, cs 21/22, me 13/16, econ 7/10, design 9/13, founder 7/13) |
 | Right item in kb's first 15 | ≥ 80 of 86 | 80 |
-| Off-topic rows answered | ≤ 1 of 60 | 1: `o45` |
+| Off-topic rows answered | 0 of 60 | 1: `o45` |
 | Right page cited (not a bar yet) | | 41 of 53 |
 | `multi` rows with both notes in the top 3 (not a bar yet) | | 1 of 4 |
 
-The leak bar is 1, not 0, because of `o45`: "what is the bitcoin price in USD right now today" gets the blockchain course's Bitcoin notes. A reviewer decides whether that row is off topic. If it is, the bar goes to 0. If not, move the row out of the off-topic file.
+The acceptance bars for hits and leaks come from T120 (`docs/backend/PLAN.md`, B-2b.2 and B-2b.5). The last measurement's leak was `o45`, a live-price query that returned blockchain course notes.
 
 ## Before a number counts
 

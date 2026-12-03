@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import json
 import re
-import sys
 from functools import lru_cache
 
 from prototype.api import db, sources
@@ -295,14 +294,13 @@ def find_skills(graph: str | list[str], text: str, limit: int = 5, config: str |
 # find_nodes, resolve and skills_under live in kb/src/kb/retrieve.py: L1/L2/L3 rows from the
 # kg_search_rows view (kb/migrations/013_vectors.sql), keyword + vectors fused by RRF once vectors exist. kb reads
 # through the prototype's per-thread cursor (kb.db.use_cursor), so both use the prototype's database.
-sys.path.insert(0, str(ROOT / "kb" / "src"))
 from kb import db as _kb_db, retrieve as _kb  # noqa: E402
 
 _kb_db.use_cursor(db.cursor)
 find_nodes, resolve, skills_under = _kb.find_nodes, _kb.resolve, _kb.skills_under
 
 
-def find_skill(graph: str | list[str], text: str) -> str | None:
+def find_skill(graph: str | list[str], text: str, qv=None) -> str | None:
     """Resolve an explicit alias first, then search skills, topics and courses."""
     if query := (text or "").strip():
         requested = [graph] if isinstance(graph, str) else graph
@@ -316,7 +314,7 @@ def find_skill(graph: str | list[str], text: str) -> str | None:
             )
             if row := cur.fetchone():
                 return row["id"]
-    return _kb.find_skill(graph, text)
+    return _kb.find_skill(graph, text, qv=qv)
 
 
 # ---------------- L6: course facts ----------------

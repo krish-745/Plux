@@ -613,6 +613,9 @@ def load_seed(conn, path=SEED, reset=False, only=None, *, commit=True):
         _clear(conn, False, g)
         counts[g] = _load_block(conn, blocks[g])
     stamp(conn, graphs, path)
+    if graphs:
+        # Searches start before autovacuum has collected statistics for the seed.
+        conn.execute("ANALYZE kg_nodes, kg_edges, kg_notes, kg_resources, kg_note_parts")
     if commit:
         conn.commit()
     return counts
