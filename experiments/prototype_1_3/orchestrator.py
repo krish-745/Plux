@@ -121,9 +121,14 @@ class Buddy:
         focus = None
         if sprint:
             targets = p.last_mock_misses
+            weight = max((goal.weights.get(t, 0) for t in goal.targets), default=0)
+            exam_targets = [t for t in goal.targets if goal.weights.get(t, 0) == weight]
             if sprint == "days_to_exam":
-                weight = max((goal.weights.get(t, 0) for t in goal.targets), default=0)
-                targets = [t for t in goal.targets if goal.weights.get(t, 0) == weight]
+                targets = exam_targets
+            else:
+                # A weak mock adds its missed topics to the exam focus; it must not remove
+                # the goal's highest-weight exam topics from the sprint.
+                targets = [*targets, *exam_targets]
             core = {t for c in current_courses if self.kg.courses[c].course_type == "Core"
                     for t in self.kg.courses[c].teaches}
             focus = {p for t in (set(targets) | core) & self.kg.micro.keys() for p in (*self.kg.prereqs(t), t)}
