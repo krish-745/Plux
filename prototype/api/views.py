@@ -51,7 +51,11 @@ def progress(s) -> dict:
 
 
 def _profile_goal(w: World, p):
-    """Resolve profiles with no mapped goal to the planner's catalogue-only goal object."""
+    """Resolve profiles with no mapped goal to the planner's catalogue-only goal object.
+    A mapped goal is read from the graph, so a World built without a Buddy (the show-cards test) still resolves."""
+    goal = w.kg.goals.get(p.goal_id)
+    if goal is not None:
+        return goal
     return w.buddy._goal(p)
 
 
