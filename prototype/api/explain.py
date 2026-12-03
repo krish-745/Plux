@@ -20,7 +20,7 @@ from experiments.prototype_1_3.schemas import PlanDelta
 from prototype.api import db, kg_read, reasons
 from prototype.api.reasons import BLOCK_WHY
 from prototype.api.engine import world
-from prototype.api.llm import get_llm
+from prototype.api.llm import get_llm, note_off
 
 PROMPT_VERSION = "explain-v2"
 SYSTEM = (
@@ -120,6 +120,7 @@ def humanize(text: str) -> str:
 def _narrate(d: PlanDelta) -> dict:
     llm = get_llm()
     if llm is None:
+        note_off("explain")
         return {"text": N.template(d), "source": "template"}
     f = N.facts(d)
     for_model = {k: v for k, v in f.items() if k not in N.CODE_ONLY}

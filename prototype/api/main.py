@@ -64,7 +64,8 @@ from prototype.api.engine import world
 from prototype.api.ground import router as ground_router
 from prototype.api.engine2 import events_v2, levels_router, levers_router, loop_router
 from prototype.api.engine2.router import router as engine2_router
-from prototype.api.llm import get_llm, preflight
+from prototype.api.llm import budget as llm_budget
+from prototype.api.llm import get_llm, note_off, preflight
 from prototype.api.modeldoor import effort_override
 
 log = logging.getLogger("funda.api")
@@ -421,6 +422,8 @@ def hint(item_id: str, body: HintReq) -> dict:
         return {"rung": body.rung, "text": stored, "source": "stored"}
     if body.rung == 1:
         llm = get_llm()
+        if llm is None and pub["source"] == "derived":
+            note_off("hint")  # T156: no model, so the first solution step stands in for the nudge
         if llm and pub["source"] == "derived":
             try:
                 import json as _json
@@ -1266,6 +1269,8 @@ def admin_status() -> dict:
             # 6.4 audit leaks: what quietly did less than it should (search, embedding, memory, jobs, slots, dropped
             # parameters, unknown cost, removed personal details), last 24 h, and jobs that gave up
             "degraded": degraded.summary(), "failed_jobs": jobs.failed(10),
+            # T156 (F2): today's real calls, embeddings and dollars against the caps, and the students nearest theirs
+            "budget": llm_budget(),
             "engine": {"preset": w.preset, "proof_rule": engine_settings.PRESETS[w.preset]["proof_rule"]},
             "tracing": {"on": on, "why": why},
             "explanations": expl, "flags": flags,

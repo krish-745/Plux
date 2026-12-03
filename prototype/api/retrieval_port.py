@@ -170,10 +170,12 @@ def _body(r: dict, summaries: dict[str, str]) -> str:
 
 def rerank(question: str, rows: list[dict], summaries: dict[str, str]) -> list[dict]:
     """The same rows, the first RERANK_MAX in the model's order where it checks out; kb's order on any failure."""
-    from prototype.api.llm import get_llm
+    from prototype.api.llm import get_llm, note_off
     from prototype.api.modeldoor import effort_override
 
     llm = get_llm()
+    if llm is None and len(rows) >= 2:
+        note_off("rerank")  # RERANK=llm was asked for, but there is no model: kb's order stands
     if llm is None or llm.ds.llm_fake or len(rows) < 2:
         return rows
     head = rows[:RERANK_MAX]
