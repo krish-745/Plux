@@ -23,7 +23,7 @@ The PS beats everything else, and a dated decision beats an older doc line until
 - **Send reading to Haiku.** Web research, paper and page extraction, and broad searches of the codebase or docs go to subagents with `model: haiku` (Explore for the repo, general-purpose for the web). Run several at once, and have each return its conclusions with sources, not raw dumps. Judgement, writing and edits stay in the main session. Interview recordings and transcripts never go to any agent in a repo session.
 - **Recall, then read.** Ask the brain first (`entire brain recall "<question>" --json`, free and local), then open only the file you need. `scripts/context-budget.sh` keeps every doc loadable.
 - **Stay in your stream** (D007). Each path has one owning stream (`ops/streams.yaml`). Work on a `wbs/<stream>.<package>-<slug>` branch, link it to your stream's trail (`entire trail link`), and run `scripts/overlap-check.sh` before opening one. To change another stream's paths, file a task to its owner.
-- **Two checks on your work.** Run `/advisor opus` once per session: it reviews the whole session before you commit to an approach and again before you call something done. It never gives the score. Scores come from evals (`evals/`, tech-pm's trail findings) and, for taste, the blind `fresh-eyes` reviewer.
+- **Verify your work.** Scores come from evals (`evals/`, tech-pm's trail findings) and, for taste, the blind `fresh-eyes` reviewer.
 - **UI work loads the design floor on its own.** Before any edit to `frontend/` screens or styles, read the `design` skill and `.claude/skills/impeccable/reference/craft-floor.md` without being asked (the one exception to "skills run by name only"). `scripts/slop-hook.sh` checks every UI edit after the fact. Never run impeccable's launcher.
 - **Take a task** from `ops/tasks/`. It says when it's done. Find or write the check first (a test or eval), then build in small steps until it passes.
 - **Link, don't copy.** Skills, tasks and notes point to the doc that holds a fact. Never restate it.
@@ -36,7 +36,7 @@ The PS beats everything else, and a dated decision beats an older doc line until
 - **Judge-facing words** (pitch, deck, report, README, demo script, in-product copy) get a `/humanizer` pass (suggest it; skills run by name only).
 - **Escalate early.** Product, design, frontend, survey and team systems: the product lead. Architecture, backend, models, data and evals: the tech lead. Scope or rubric trade-offs: both.
 
-Skills run by name only (`/name`); to use one mid-task, read its `SKILL.md`. `/team-ops` (start, end, tasks), `/pulse` (a lead's check-in), `/product` (ideas, research, thinking), `/engineering` (code, LLM calls, evals, learning and memory logic), `/design` (screens and copy). Background reading: `docs/reading/`.
+Skills run by name only (`/name`); to use one mid-task, read its `SKILL.md`. Two narrow exceptions are automatic: explicit requests to ask Codex, Sol or Astra load `codex-consult`, and a Claudex session loads `claudex-engineering` for natural-language engineering work. Neither exception routes product or visual-design work. `/team-ops` (start, end, tasks), `/pulse` (a lead's check-in), `/product` (ideas, research, thinking), `/engineering` (code, LLM calls, evals, learning and memory logic), `/design` (screens and copy). Background reading: `docs/reading/`.
 
 ## Never
 
