@@ -261,9 +261,10 @@ class Store:
             state = state.model_copy(update={"check_belief": None})
         if e.assessment_edit is not None:
             updated = kt.update_skill(state, y, w, None, e.timestamp_days, calib)
-            # A reported result informs planning but contributes no bank pass or proof Elo.
+            # A reported result informs planning without changing the proof state.
             return updated.model_copy(update={name: getattr(state, name) for name in (
-                "elo_theta", "passed_items", "proficiency_demonstrated", "next_review_day", "review_k",
+                "elo_theta", "elo_var", "passed_items", "proof_checks", "proof_latest_pass",
+                "proof_timestamp_days", "proficiency_demonstrated", "next_review_day", "review_k",
             )})
         if e.proof is None:
             return kt.update_skill(state, y, w, e.item_id, e.timestamp_days, calib)

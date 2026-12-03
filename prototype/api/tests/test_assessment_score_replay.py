@@ -165,6 +165,8 @@ def test_prerequisite_check_serves_the_remaining_unpassed_item(client, monkeypat
     assert (last.item_id, last.signal_type, last.raw_score, last.attempts) == (third, "diagnostic_quiz", 100, 1)
     if rule == "trusted_fast_elo":
         assert last.proof and last.proof.eligible and last.proof.strong
+    elif rule == "confident_elo":
+        assert last.proof and last.proof.eligible and last.proof.confident_eligible
     else:
         assert last.proof is None
     assert not verify.verify_plan(stored_plan, w.profile(LEARNER), w.kg, w.states(LEARNER), w.buddy.rules)

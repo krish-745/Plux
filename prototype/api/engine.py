@@ -162,7 +162,9 @@ class P1Store(Store):
                         update={"proficiency_demonstrated": False, "next_review_day": None, "review_k": 0})
         return states
 
-    def _assessment_proof(self, e: EvidenceEvent, pending: list[EvidenceEvent]) -> AssessmentProof:
+    def _assessment_proof(
+        self, e: EvidenceEvent, pending: list[EvidenceEvent], *, unhinted_only: bool = False,
+    ) -> AssessmentProof:
         question = kg_read.question_id(e.item_id)
         with db.cursor() as cur:
             cur.execute("SELECT trust, needs_figure FROM kg_questions WHERE id = %s", (question,))
@@ -171,13 +173,16 @@ class P1Store(Store):
             key = kg_read.key_for(question) if trust in PROOF_TRUST else None
             eligible = bool(key and key[0].gradable and not row["needs_figure"])
             if not eligible:
-                return AssessmentProof(question_id=question, trust=trust, eligible=False, strong=False, unseen=False)
+                return AssessmentProof(question_id=question, trust=trust, eligible=False, strong=False, unseen=False,
+                                       confident_eligible=False if unhinted_only else None)
+            hint_items = [question, f"quiz_{question}__{e.node_id}", f"ex_{question}__{e.node_id}"]
+            if unhinted_only:
+                hint_items.append(e.item_id)
             cur.execute(
                 "SELECT EXISTS (SELECT 1 FROM p1_shown WHERE student_id = %s AND question_id = %s) AS revealed, "
                 "MAX(data->>'rung') AS rung FROM p1_events WHERE student_id = %s AND kind = 'hint_given' "
                 "AND data->>'item' = ANY(%s)",
-                (e.student_id, question, e.student_id,
-                 [question, f"quiz_{question}__{e.node_id}", f"ex_{question}__{e.node_id}"]),
+                (e.student_id, question, e.student_id, hint_items),
             )
             exposure = cur.fetchone()
         prior_answers = self.db.execute(
@@ -192,15 +197,19 @@ class P1Store(Store):
         unseen = not (exposure["rung"] or revealed or seen_days)
         this_week = e.timestamp_days // DAYS_PER_WEEK
         eligible = not revealed and not any(day is None or day // DAYS_PER_WEEK == this_week for day in seen_days)
+        confident_eligible = (eligible and not exposure["rung"] and e.attempts == 1) if unhinted_only else None
         strong = (e.signal_type in {"diagnostic_quiz", "final_exam"} and e.attempts == 1
                   and unseen)
-        return AssessmentProof(question_id=question, trust=trust, eligible=eligible, strong=strong, unseen=unseen)
+        return AssessmentProof(question_id=question, trust=trust, eligible=eligible, strong=strong, unseen=unseen,
+                               confident_eligible=confident_eligible)
 
     def prepare_event(self, event: EvidenceEvent, pending: list[EvidenceEvent]) -> EvidenceEvent:
         e = event
-        if (engine_settings.ACTIVE["proof_rule"] == "trusted_fast_elo" and e.proof is None and not e.calibration_check
+        rule = engine_settings.ACTIVE["proof_rule"]
+        if (rule in {"trusted_fast_elo", "confident_elo"} and e.proof is None and not e.calibration_check
                 and e.item_id and e.signal_type != "module_completion"):
-            return e.model_copy(update={"proof": self._assessment_proof(e, pending)})
+            proof = self._assessment_proof(e, pending, unhinted_only=rule == "confident_elo")
+            return e.model_copy(update={"proof": proof})
         return e
 
     def append_event(self, e, *, commit: bool = True):
@@ -230,6 +239,12 @@ class P1Store(Store):
         self.db.executescript(ENGINE_SCHEMA)
         self.db.executescript(ACADEMIC_RECORD_VIEW_SCHEMA)
 
+
+def _proof_preset_record(preset: str) -> str:
+    # Rebuild older confident records with eligible passes and all observed misses.
+    return "confident:asymmetric-v2" if preset == "confident" else preset
+
+
 def sync_proof_states(store, buddy, preset: str, at=lambda sid: None) -> list[str]:
     """Proof-3: the stored topic states are only as good as the proof preset they were computed under. When the store's
     record differs from `preset` (or is missing), replay every student with evidence under the active preset, re-plan
@@ -237,7 +252,8 @@ def sync_proof_states(store, buddy, preset: str, at=lambda sid: None) -> list[st
     already made `preset` the active one. Returns the students replayed."""
     from experiments.prototype_1_3 import triggers
 
-    if store.proof_preset() == preset:
+    record = _proof_preset_record(preset)
+    if store.proof_preset() == record:
         return []
     rule = engine_settings.PRESETS[preset]["proof_rule"]
     students = [r[0] for r in store.db.execute(
@@ -249,7 +265,7 @@ def sync_proof_states(store, buddy, preset: str, at=lambda sid: None) -> list[st
         store.replay(sid)
         if store.latest_plan(sid) is not None:
             buddy._replan_macro(sid, triggers.T7, f"replayed evidence under the {preset} proof rule ({rule})")
-    store.set_proof_preset(preset)
+    store.set_proof_preset(record)
     return students
 
 
@@ -400,7 +416,7 @@ class World:
         # back to the seed: the engine drops every student (onboarded ones too) and our tables are emptied,
         # p1_onboarding included, so a reset restores exactly the original state (PS 6.1)
         self.buddy.reset_all([self.profiles[s] for s in self.seed_ids])
-        self.store.set_proof_preset(self.preset)  # seed states are priors: nothing to replay on the next start
+        self.store.set_proof_preset(_proof_preset_record(self.preset))  # reset states already use the active rule
         # the engine's reset builds a fresh graph for the planner and the store; point the world at that same one,
         # so the screens, the admin console and the planner never read two different graphs after a reset
         self.kg = self.buddy.kg
