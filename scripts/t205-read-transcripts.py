@@ -36,6 +36,9 @@ def main() -> int:
     ap.add_argument("--env", default=str(ROOT / "prototype" / ".env"), help="env file with LLM_MODEL and LLM_API_KEY")
     args = ap.parse_args()
     load_env(Path(args.env))
+    import litellm
+
+    litellm.suppress_debug_info = True
 
     from prototype.api.transcript_read import (
         model_name,

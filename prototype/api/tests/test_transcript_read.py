@@ -9,9 +9,9 @@ import pytest
 PIL = pytest.importorskip("PIL")
 pytest.importorskip("pypdfium2")
 
-from PIL import Image
+from PIL import Image  # noqa: E402
 
-from prototype.api import transcript_read as tr
+from prototype.api import transcript_read as tr  # noqa: E402
 
 CAT = tr.load_catalogue()
 
@@ -75,6 +75,7 @@ def test_vision_rows_checked_against_catalogue(monkeypatch):
     assert r.route == "vision" and r.pages == 1 and len(calls) == 1
     call = calls[0]
     assert call["temperature"] == 0 and call["response_format"]["type"] == "json_schema"
+    assert 0 < call["max_tokens"] <= 8000
     assert call["messages"][1]["content"][1]["image_url"]["url"].startswith("data:image/jpeg;base64,")
     cs101, ma101, unknown = r.rows
     assert cs101.credits == 4 and cs101.confidence == "high"  # credits from the catalogue, not the model's 9

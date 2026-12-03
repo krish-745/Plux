@@ -279,7 +279,9 @@ def read_page(image: bytes, model: str, completion: Any = None) -> tuple[list[di
         ],
         temperature=0,
         drop_params=True,
-        response_format={"type": "json_schema", "json_schema": {"name": "transcript", "strict": True, "schema": SCHEMA}},
+        response_format={"type": "json_schema",
+                         "json_schema": {"name": "transcript", "strict": True, "schema": SCHEMA}},
+        max_tokens=int(os.environ.get("TRANSCRIPT_MAX_TOKENS", "4000")),  # else it reserves the whole window
         timeout=float(os.environ.get("TRANSCRIPT_TIMEOUT_S", "90")),
         **kwargs,
     )
