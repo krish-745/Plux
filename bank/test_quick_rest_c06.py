@@ -13,6 +13,7 @@ def test_leaves_keys_shape_and_tolerance():
     expected = {
         "des_how_might_we_questions": [2, 3, 3],
         "des_low_fidelity_sketches": [2, 2, 2],
+        "des_material_design_and_apple_hig": [2, 3, 1],
         "des_moderated_vs_unmoderated": [2, 3, 3],
         "des_open_ended_questions": [2, 2, 2],
         "des_problem_statements": [2, 2, 3],

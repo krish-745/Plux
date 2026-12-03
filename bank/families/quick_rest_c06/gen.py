@@ -205,9 +205,33 @@ def screen_reader_cases():
         )
 
 
+def platform_target_cases():
+    # The Android 48 dp and iOS 44 pt targets are the selected guidance
+    # baselines for these fixtures, with no exceptions or alternate touch area.
+    minimum = {"Android": 48, "iOS": 44}
+    fixtures = (
+        ((("Android", 48, 40), ("iOS", 44, 44), ("Android", 52, 48), ("iOS", 42, 60)), (2, 3)),
+        ((("iOS", 48, 40), ("Android", 50, 49), ("iOS", 44, 45), ("Android", 44, 44), ("iOS", 56, 45)), (2, 3, 5)),
+        ((("Android", 47, 60), ("iOS", 46, 44), ("Android", 48, 45)), (2,)),
+    )
+    for bounds, reference in fixtures:
+        passing = [i for i, (platform, width, height) in enumerate(bounds, 1)
+                   if min(width, height) >= minimum[platform]]
+        yield Case(
+            "A mobile design review uses a 48 × 48 dp minimum touch target on Android and a 44 × 44 pt target on iOS. "
+            f"The measured tap bounds are (platform, width, height), in that platform's units: {bounds}. "
+            "How many controls meet the touch-target guidance for their platform?",
+            f"Both dimensions must reach that platform's target. Controls at positions {passing} do so.",
+            len(passing), len(reference), "apply platform-specific touch-target dimensions",
+            "Select the minimum dimensions for the control's own platform.",
+            "Both width and height must meet the minimum, even if the other dimension is bigger.",
+        )
+
+
 BUILDERS = {
     "des_how_might_we_questions": how_might_we_cases,
     "des_low_fidelity_sketches": low_fidelity_cases,
+    "des_material_design_and_apple_hig": platform_target_cases,
     "des_problem_statements": problem_statement_cases,
     "des_moderated_vs_unmoderated": moderated_cases,
     "des_open_ended_questions": open_ended_cases,
