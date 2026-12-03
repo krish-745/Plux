@@ -128,10 +128,10 @@ def fermat_euler():
 
 def fol_inference():
     cases = (
-        ({("parent", "ada", "ben"), ("parent", "ben", "cy")}, "grandparent", 1),
+        ({("parent", "p1", "p2"), ("parent", "p2", "p3")}, "grandparent", 1),
         ({("edge", "a", "b"), ("edge", "b", "c"), ("edge", "c", "d")}, "reach", 3),
-        ({("enrolled", "lee", "math"), ("enrolled", "lee", "logic"),
-          ("enrolled", "ana", "logic")}, "coenrolled", 1),
+        ({("enrolled", "s1", "math"), ("enrolled", "s1", "logic"),
+          ("enrolled", "s2", "logic")}, "coenrolled", 1),
     )
     for i, (facts, target, depth) in enumerate(cases, 1):
         fact_text = ", ".join(sorted(f"{predicate}({','.join(args)})" for predicate, *args in facts))
@@ -196,12 +196,12 @@ def fol_inference():
 def fol_representation():
     cases = (
         {
-            "domain": {"all": ("ari", "bo", "ceu", "Prereq", "Other", "Advanced"),
-                       "student": ("ari", "bo", "ceu")},
-            "facts": {"Student": {("ari",), ("bo",), ("ceu",)},
-                      "Enrolled": {("ari",), ("bo",)},
-                      "Completed": {("ari", "Prereq"), ("bo", "Prereq"), ("ceu", "Other")},
-                      "MayTake": {("ari", "Advanced"), ("bo", "Advanced")}},
+            "domain": {"all": ("s1", "s2", "s3", "Prereq", "Other", "Advanced"),
+                       "student": ("s1", "s2", "s3")},
+            "facts": {"Student": {("s1",), ("s2",), ("s3",)},
+                      "Enrolled": {("s1",), ("s2",)},
+                      "Completed": {("s1", "Prereq"), ("s2", "Prereq"), ("s3", "Other")},
+                      "MayTake": {("s1", "Advanced"), ("s2", "Advanced")}},
             "query_vars": (("x", "student"),),
             "query": ("and", ("pred", "Student", "x"), ("pred", "Enrolled", "x"),
                       ("pred", "Completed", "x", "Prereq")),
@@ -212,11 +212,11 @@ def fol_representation():
                                                    for x in domains["student"]),
         },
         {
-            "domain": {"all": ("ada", "ben", "d1", "d2", "d3"), "person": ("ada", "ben"),
+            "domain": {"all": ("p1", "p2", "d1", "d2", "d3"), "person": ("p1", "p2"),
                        "device": ("d1", "d2", "d3")},
-            "facts": {"Person": {("ada",), ("ben",)}, "Device": {("d1",), ("d2",), ("d3",)},
-                      "Owns": {("ada", "d1"), ("ada", "d2"), ("ben", "d3")},
-                      "Registered": {("ada", "d1"), ("ada", "d2"), ("ben", "d3")}},
+            "facts": {"Person": {("p1",), ("p2",)}, "Device": {("d1",), ("d2",), ("d3",)},
+                      "Owns": {("p1", "d1"), ("p1", "d2"), ("p2", "d3")},
+                      "Registered": {("p1", "d1"), ("p1", "d2"), ("p2", "d3")}},
             "query_vars": (("x", "person"), ("d", "device")),
             "query": ("and", ("pred", "Person", "x"), ("pred", "Device", "d"),
                       ("pred", "Owns", "x", "d"), ("pred", "Registered", "x", "d")),

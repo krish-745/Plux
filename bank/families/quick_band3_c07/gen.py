@@ -139,7 +139,7 @@ def combinational_design_process():
 def directory_structure():
     medium = (
         ("A directory tree has /home with 2 regular files and /home/team as a mount point containing one hidden placeholder file. Bind-mount /srv/team there; /srv/team contains 3 files and a /docs subdirectory with 2 files. Mounting hides the placeholder. How many regular-file paths are visible below /home?", 7, "The two /home files remain, and the mount exposes 3 team files plus 2 docs files; the placeholder is hidden.", "mounted-subtree replacement"),
-        ("Under /users, alice has 2 files and a mountpoint /users/alice/shared. The source /exports/shared contains 4 files in its root and 3 in /reports. After a bind mount, how many file paths are visible under /users/alice?", 9, "Alice's two ordinary files remain; the mount exposes 4+3 source files, for 9 paths.", "bind-mount path expansion"),
+        ("Directory /srv/u1 contains 2 files and a mountpoint /srv/u1/shared. The source /exports/shared contains 4 files in its root and 3 in its reports subdirectory. After binding /exports/shared onto /srv/u1/shared, how many file paths are visible under /srv/u1?", 9, "The two ordinary files in /srv/u1 remain. The mount exposes 4+3 source files, for 9 paths.", "bind-mount path expansion"),
         ("A filesystem has /data with 3 files outside /data/team. The team mountpoint has 2 files before mounting; its source /srv/team contains 5 files plus 2 inside /archive. After binding /srv/team onto /data/team, how many file paths are visible below /data?", 10, "The original two team files are hidden; visible count is 3+(5+2)=10.", "mountpoint visibility count"),
     )
     for index, (prompt, result, work, method) in enumerate(medium, 1):
