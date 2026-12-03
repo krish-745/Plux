@@ -58,6 +58,7 @@ services:
       LLM_DAILY_CAP: ${LLM_DAILY_CAP:-500}
       LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-2}
       LLM_EFFORT_BY_CALL: ${LLM_EFFORT_BY_CALL:-route=low,chat_summarize=low,memory_extract=low}
+      CLAIM_CHECK: ${CLAIM_CHECK:-1}  # on: a reply naming a prerequisite the graph lacks is blocked (O7); 0 turns it off
       LLM_CONTEXT_WINDOW: ${LLM_CONTEXT_WINDOW:-0}  # the model's window when LiteLLM's map doesn't know it; 0 = unset
       OPENROUTER_DATA_COLLECTION: ${OPENROUTER_DATA_COLLECTION:-deny}
       FUNDA_TRACING: ${FUNDA_TRACING:-off}
