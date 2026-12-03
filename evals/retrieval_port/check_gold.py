@@ -2,6 +2,7 @@
 
     PYTHONPATH=. python -m evals.retrieval_port.check_gold evals/retrieval_port/gold_v2.jsonl [more files]
     PYTHONPATH=. python -m evals.retrieval_port.check_gold --off evals/retrieval_port/offtopic_v2.jsonl
+    PYTHONPATH=. python -m evals.retrieval_port.check_gold --external-only
 
 Reads the database at DATABASE_URL (the compose db, localhost:5433). Prints one line per problem, `file:line: what`,
 and exits 1 if any row fails; a WARN line does not fail. On-topic rows:
@@ -26,6 +27,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+GOLD_EXTERNAL = Path(__file__).resolve().with_name("gold_external.jsonl")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 ON_KEYS = {"id", "graph", "query", "skills", "notes", "resources", "source_id", "pages", "tags", "review", "written_by",
            "reviewed_by"}
@@ -208,9 +210,12 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("files", nargs="*", type=Path, help="on-topic gold files (jsonl)")
     ap.add_argument("--off", action="append", default=[], type=Path, help="off-topic files (jsonl), repeatable")
-    ap.add_argument("--external-only", action="store_true", help="check only external source/page cases")
+    ap.add_argument("--external-only", action="store_true",
+                    help="check only external source/page cases (defaults to gold_external.jsonl)")
     args = ap.parse_args(argv)
     paths = [p.resolve() for p in args.files]
+    if args.external_only and not paths:
+        paths = [GOLD_EXTERNAL]
     offs = [p.resolve() for p in args.off]
     missing = [str(p) for p in paths + offs if not p.exists()]
     if missing or not (paths or offs):

@@ -4,6 +4,7 @@ from types import SimpleNamespace
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from psycopg import OperationalError
 
 from prototype.api import config, vectors
 from prototype.api.ground import router as ground_router
@@ -30,6 +31,13 @@ def test_post_ground_maps_no_vector_to_words_only(monkeypatch):
 
 def test_post_ground_clean_is_none(monkeypatch):
     from kb import ground as kb_ground
+
+    try:
+        with kb_ground.db.cursor():
+            pass
+    except OperationalError:
+        pytest.skip("Postgres not running (prototype/up.sh)")
+
     monkeypatch.setattr(kb_ground, "_embed", lambda text: ("fake@3", "[1,0,0]"))
     monkeypatch.setattr(kb_ground.retrieve, "find_nodes", lambda *a, **kw: {
         "hits": [{"id": "n", "level": 3}], "words": ["n"], "vec": ["n"],
