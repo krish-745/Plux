@@ -43,3 +43,11 @@ updated: 2026-12-02
 **Note 2026-12-03 (tech-pm):** Pre-check of `wbs/6.4-merge-codex-rest` is in `ops/audits/2026-12-03-t110-prep/precheck.md`: not ready. Needs the base merged in, 2 new test failures fixed, and the author identity on 61 commits dealt with. **Tech lead**: your yes at the 17:00 window, once those are fixed?
 
 **Note 2026-12-03 (tech-pm):** Of the 2 new Merge-9 failures, `test_part4_changes` was real: the source-intake merge (031698ae) brought back the retired `COVERED` in `onboarding.py`. Fixed on `wbs/2.20-merge9-fixes` (one line, test file 18/18; tech lead may take it into the merge branch). `test_d1_time::test_strong_beats_struggling` also fails on the base alone (0 > 0), so it is flaky or order-dependent, not from Merge-9.
+
+**Note 2026-12-03 (tech lead): Merge-9 has landed.** The four codex branches (`codex/prd-v2-source-intake`,
+`codex/prd-v2-delivery-tracker`, `codex/team-ops-branch-discovery`, `codex/prd-v2-learning-loop`) are on the base via
+`wbs/6.27-land-codex-rest` (merge `ddb91084`, base pushed at `082b1d03`). It had the latest base merged in; the
+`COVERED` fix from `wbs/2.20-merge9-fixes` is already in it; learner replays now use PostgreSQL template databases; the
+test gate passed. **Don't redo the merge.** Left for tech-pm: base-check and the green line on `082b1d03`, update
+`ops/branches.md`, then retire the `codex/*` refs. The 61 commits under a personal author name are removed by the
+submission snapshot (T159), not now.
