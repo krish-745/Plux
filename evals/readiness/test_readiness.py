@@ -9,6 +9,8 @@ from evals.readiness.crosswalk import Graph, build_row
 
 RELEASE = "ed284d0d8293807ad291bfeecae5f261ac03fdf4"
 BASE = "9deb8a30f865bcf0bab1337d9d146349522395a5"
+RELEASE_V55 = "ad0d660a587a8b9444e527128b79684c8a0afdf9"
+BASE_V55 = "7dbf34ca0a939d70e71f8a0006a8339bdabe1df1"
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -31,10 +33,27 @@ def test_cli_rebuilds_byte_identically_and_covers_every_feature(tmp_path):
     assert len(report["release_routes"]) == sum(r["units"] for r in report["goal_unit_supply"])
     assert any(r["card"] == "first_version" and r["skill_or_topic"] == "fnd_l2_a_first_version"
                and r["practice_units"] for r in report["crosswalk"])
+    assert_feature_verdicts(report)
+
+
+def test_cli_rebuilds_v55_with_every_feature(tmp_path):
+    out = tmp_path / "v55.json"
+    subprocess.run(
+        [sys.executable, "-m", "evals.readiness", "--release", RELEASE_V55, "--base", BASE_V55,
+         "--out", str(out)],
+        check=True, cwd=ROOT, env={**os.environ, "LLM_FAKE": "1"}, timeout=600,
+    )
+    report = json.loads(out.read_bytes())
+    assert report["inputs"]["bank_version"] == "bank v55"
+    assert_feature_verdicts(report)
+
+
+def assert_feature_verdicts(report):
     assert {feature["feature"] for feature in report["features"]} == {
         "Onboarding", "Today and Plan", "Board", "Arena", "Notebook",
         "You", "Dock", "Studio", "Deep goals", "Phase L",
     }
+    assert len(report["features"]) == 10
     for feature in report["features"]:
         assert feature["verdict"] in {"complete", "thin", "missing"}
         assert feature["assets"]

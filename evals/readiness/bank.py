@@ -35,15 +35,12 @@ def archive_paths(paths):
         "kg/release.py", "kg/cards.json", "engine/data/cards.sample.json",
         "evals/cohort/crosswalk.yaml", "prototype/api/grading.py",
         "kg/gates/g1_shape.py", "kg/gates/keygates.py", "kg/cs/gate_ratings.jsonl",
+        "bank/__init__.py",
     }
+    # Mock code and its fixtures can also be inputs to the release's bank SHA.
+    # Keep those package trees together as they evolve across release refs.
     files.update(p for p in paths if (
-        p.startswith(("seed_data/kg/", "bank/mocks/blueprints/"))
-        or p in {
-            "bank/mocks/__init__.py", "bank/mocks/bands.py", "bank/mocks/supply.py",
-            "bank/mocks/build.py", "bank/games/market_making/engine.py",
-            "bank/games/market_making/scenarios.json", "bank/scripts/roleplay/briefs.json",
-            "bank/scripts/viva/briefs.json", "bank/scripts/sim_customers/customers.json",
-        }
+        p.startswith(("seed_data/kg/", "bank/mocks/", "bank/games/", "bank/scripts/"))
         or p.startswith("bank/notes/") and p.endswith(".md")
         or p.startswith("kg/gates/") and p.rsplit("/", 1)[-1] in {
             "pyq_context_review.json", "pyq_source_metadata.json", "pyq_key_normalizations.json",
