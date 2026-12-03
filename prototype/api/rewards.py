@@ -218,20 +218,24 @@ def evaluate(
     }
 
 
-def challenge_awards(days: list[dict], today: int) -> int:
+def challenge_awards(days: list[dict], today: int, review_deck_days: set[int] | None = None) -> int:
     """Pay recorded daily challenge completion and solved chocolate cards once per student-day."""
     total = 0
+    review_deck_days = review_deck_days or set()
+    challenge_deck_days = set()
     for row in days:
         if row["day"] > today:
             continue
         cards = row["cards"] or []
         results = row["results"] or {}
-        if cards and all(card["question_id"] in results for card in cards):
+        if (cards and all(card["question_id"] in results for card in cards)
+                and row["day"] not in review_deck_days and row["day"] not in challenge_deck_days):
             total += 10
+            challenge_deck_days.add(row["day"])
         for card in cards:
             result = results.get(card["question_id"], {})
             if card.get("kind") == "chocolate" and result.get("correct") is True:
-                total += 40
+                total += 20 if result.get("hinted") is True else 40
     return total
 
 
@@ -348,7 +352,8 @@ def compute(w, sid: str, purchases: list[dict]) -> dict:
     with db.cursor() as cur:
         cur.execute("SELECT day, cards, results FROM p1_challenge_days WHERE student_id=%s AND day<=%s",
                     (sid, today))
-        result["chalk"]["total"] += challenge_awards(cur.fetchall(), today)
+        review_deck_days = {check.day for check in checks if check.review_held}
+        result["chalk"]["total"] += challenge_awards(cur.fetchall(), today, review_deck_days)
     result["chalk"].update(tier_of(result["chalk"]["total"]))
     result["wallet"] = max(0, result["chalk"]["total"] - sum(p["price"] for p in purchases))
     result["shop"] = [{**item, "blocked_reason": cant_buy(item["id"], result["wallet"], purchases, now)}
