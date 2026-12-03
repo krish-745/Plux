@@ -6,8 +6,10 @@ import psycopg
 import pytest
 from psycopg.conninfo import conninfo_to_dict
 
+from evals.learning_loop.bank_comparison import compare_banks
 from evals.learning_loop.database import new_world, replay_database, seeded_database
 from evals.learning_loop.proof import _fork, compare_prerequisite
+from evals.learning_loop.question_wave import generate_wave
 from prototype.api import db
 from prototype.api.engine2 import store as engine2_store
 
@@ -44,6 +46,20 @@ def test_checkpoint_keeps_saved_state_and_cleans_failed_arm(monkeypatch):
         for dsn in (seed_dsn, run_dsn):
             name = conninfo_to_dict(dsn)["dbname"]
             assert admin.execute("SELECT 1 FROM pg_database WHERE datname = %s", (name,)).fetchone() is None
+
+
+def test_bank_comparison_runs_the_same_journey_in_each_database(monkeypatch):
+    monkeypatch.setenv("P1_PRESET", "d019")
+    monkeypatch.setenv("ENGINE2_SHADOW", "0")
+    sid = "S026"
+    report = compare_banks(
+        generate_wave(wave="priority"), students=(sid,),
+        reference_groups=generate_wave(wave="first"), replay_limit=1,
+    )
+    scenario, = report["selection"]["selected"]
+    results = report["journeys"][sid]
+    assert results.keys() == {"shipped", "reference_drafts", "with_drafts"}
+    assert all(arm.get("scenario") == scenario for arm in results.values()), results
 
 
 @pytest.mark.parametrize("name", ["funda", "funda_conv", "funda_t_cxr"])
