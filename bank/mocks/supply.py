@@ -23,7 +23,8 @@ def _blocked_ids(gates, manifest):
         if path.is_file():
             data = read_json(path)
             if isinstance(data, dict):
-                data = data["ids"]
+                data = ([qid for group in data["groups"] for qid in group["ids"]]
+                        if "groups" in data else data["ids"])
             if not isinstance(data, list) or not all(isinstance(qid, str) for qid in data):
                 raise ValueError(f"invalid blocked item list: {path}")
             blocked.update(data)

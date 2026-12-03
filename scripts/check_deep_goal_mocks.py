@@ -1,4 +1,4 @@
-"""Read-only check of the shipped mock JSON and CSE release gates.
+"""Read-only check of dynamically built GATE and Quant mocks.
 
 Run from the repository root: python -m scripts.check_deep_goal_mocks
 Exit 1 means at least one checked format or item gate is unmet. This check
@@ -6,13 +6,15 @@ does not run a student session or independently solve any questions.
 """
 import json
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 
+from bank.mocks.build import build_form
 from bank.mocks.gate import TECH_SECTIONS, _load_technical_pool
+from bank.mocks.supply import load_supply
 from kg.release import judge, read
 
 ROOT = Path(__file__).resolve().parents[1]
-FORMS = ROOT / "bank" / "mocks" / "out"
 FORMATS = {"mcq", "msq", "numeric"}  # numeric is GATE's NAT
 KEY_RULES = {"mcq_key", "msq_key", "numeric_answer"}
 GATE_PATTERN = "https://gate2026.iitg.ac.in/question-paper-pattern.html"
@@ -85,7 +87,7 @@ def quant_report(form, scenarios):
     market = sections.get(names[3], {})
     scenario = scenarios.get(market.get("scenario_ref"), {})
     turns = scenario.get("turns", 0)
-    market_bound = market.get("modality") == "M20" and not market.get("placeholder") and turns == 60
+    market_bound = market.get("modality") == "market_game" and turns == 60
     return {
         "section_items": counts,
         "sprint_seconds": sprint_seconds,
@@ -99,9 +101,39 @@ def quant_report(form, scenarios):
     }
 
 
+def runtime_gate_report(form, supply):
+    sections = form["sections"]
+    counts = [(s["name"], len(s["items"]), sum(i["marks"] for i in s["items"])) for s in sections]
+    rows = [item for section in sections for item in section["items"]]
+    format_pass = (
+        counts == [("General Aptitude", 10, 15), ("Engineering Mathematics", 9, 13), ("Technical", 46, 72)]
+        and form["max_marks"] == form["available_marks"] == 100
+        and form["time_limit_s"] == 180 * 60
+        and all(
+            item["format"] in FORMATS
+            and item["marks"] in {1, 2}
+            and Fraction(item["negative"]) == (Fraction(item["marks"], 3) if item["format"] == "mcq" else 0)
+            for item in rows
+        )
+    )
+    items = runtime_items(form, supply)
+    return {"format": {"questions": len(rows), "sections": counts, "pass": format_pass},
+            "items": items, "short_slots": form["short_slots"]}
+
+
+def runtime_items(form, supply):
+    rows = [item for section in form["sections"] for item in section["items"]]
+    invalid = [
+        item["id"] for item in rows if item["id"] not in supply.items
+        or supply.items[item["id"]].format != item["format"]
+        or not supply.items[item["id"]].key.gradable
+    ]
+    return {"invalid": invalid, "pass": not invalid and len(rows) == len({item["id"] for item in rows})}
+
+
 def main():
+    supply = load_supply()
     release = {row[0]["id"]: row for row in judge("cs")}
-    disputes = set(read("cs", "keys_disputed", ROOT / "kg"))
     compiler_pool = {
         marks: Counter(release[item["id"]][4] for item in items if item["id"] in release)
         for (section, marks), items in _load_technical_pool().items() if section == "Compiler Design"
@@ -114,27 +146,25 @@ def main():
     gate_forms = {}
     quant_forms = {}
     for index in range(1, 4):
-        gate_forms[f"gate_form_{index}"] = gate_report(
-            json.loads((FORMS / f"gate_form_{index}.json").read_text(encoding="utf-8")), release, disputes,
-        )
-        quant_forms[f"quant_form_{index}"] = quant_report(
-            json.loads((FORMS / f"quant_form_{index}.json").read_text(encoding="utf-8")), scenarios,
+        gate_forms[f"gate_form_{index}"] = runtime_gate_report(build_form("goal_gate_cs", index - 1, supply), supply)
+        form = build_form("goal_quant", index - 1, supply)
+        quant_forms[f"quant_form_{index}"] = (
+            quant_report(form, scenarios) | {"items": runtime_items(form, supply), "short_slots": form["short_slots"]}
         )
     print(json.dumps({
+        "bank_sha": supply.bank_sha,
         "gate": {
             "pattern_source": GATE_PATTERN,
             "syllabus_source": GATE_SYLLABUS,
             "compiler_design_pool_tiers_by_marks": compiler_pool,
             "forms": gate_forms,
             "items": sum(form["format"]["questions"] for form in gate_forms.values()),
-            "g1_failures": sum(len(form["items"]["g1_failures"]) for form in gate_forms.values()),
-            "g1_key_shape_failures": sum(form["items"]["g1_key_shape_failures"] for form in gate_forms.values()),
         },
         "quant": quant_forms,
     }, indent=2))
     return int(not (
-        all(form["format"]["pass"] and form["items"]["pass"] for form in gate_forms.values())
-        and all(form["pass"] for form in quant_forms.values())
+        all(form["format"]["pass"] and form["items"]["pass"] and not form["short_slots"] for form in gate_forms.values())
+        and all(form["pass"] and form["items"]["pass"] and not form["short_slots"] for form in quant_forms.values())
     ))
 
 
