@@ -15,12 +15,16 @@ from typing import Any, Callable
 from prototype.api import memory  # the base's memory index (N2)
 
 from . import calls, claims, guard, lanes, paths, persona, prompt, tools
+from .stores import SeedStores, Stores, is_yes
 from .ledger import DEFAULT, MemoryLedger
 
 SENTENCE = re.compile(r"(?<=[.?!])\s+")
 LEAK = re.compile(r"system prompt|my instructions are|answer key|correct option is|\bS\d{3}\b|other student", re.I)
 RETRYABLE = {"rate_limit", "outage", "bad_json"}
 NO_NOTES = "I don't have notes on that, so I won't guess."
+CITE = re.compile(r"\[([A-Za-z0-9_.:\-]{1,64})\]")
+HINTS_ONLY = ("A practice question is on screen. Give a hint or explain the idea; never give or confirm its "
+              "answer.")
 
 
 @dataclass
@@ -49,6 +53,7 @@ class TurnOut:
     resume_beat: str | None = None
     guard: str | None = None
     path: str = "D"                                       # B-2a.2 label (A to E); since G-1 a use case, not a route
+    card: dict | None = None                              # path A: what answering the change card did
     persona_sha: str = ""
     ms: int = 0
 
@@ -67,7 +72,7 @@ def _kind(e: Exception) -> str:
 
 
 def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
-             sleep: Callable[[float], None] = time.sleep) -> TurnOut:
+             sleep: Callable[[float], None] = time.sleep, stores: Stores | None = None) -> TurnOut:
     started = time.monotonic()
     ledger = ledger or DEFAULT
     ctx = inp.context or {}
@@ -78,8 +83,13 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         verdict = guard.persona_line(inp.untrusted_text) or verdict
     untrusted = bool(inp.untrusted_text) or verdict.untrusted
     offered = sorted(lanes.offered(lane, untrusted))
+    stores = stores if stores is not None else SeedStores()
+    open_card = None
+    if paths.YES_NO.match(inp.text or "") and not (page.get("proposal_id") or page.get("change_card")):
+        open_card = stores.open_card(inp.student_id)  # a typed yes/no answers the card waiting in the database
+    picked = paths.pick(inp.text, {**ctx, "lane": lane, "open_card": open_card})
     out = TurnOut(turn_id=uuid.uuid4().hex[:12], lane=lane, offered=offered, persona_sha=persona.load().sha,
-                  path=paths.pick(inp.text, {**ctx, "lane": lane}).path)
+                  path=picked.path)
     if lane == "side":
         out.resume_beat = page.get("beat")
 
@@ -88,12 +98,32 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         out.ms = int((time.monotonic() - started) * 1000)
         return out
 
+    if picked.path == "A":  # a tap, or yes/no on an open card: code answers it, no model call (ARCHITECTURE §4.2)
+        tap = ctx.get("tap") or {}
+        pid = tap.get("proposal_id") or page.get("proposal_id") or page.get("change_card") or open_card
+        out.card = stores.answer_card(inp.student_id, pid, is_yes(inp.text, tap or None))
+        out.sentences = [out.card["line"]]
+        out.ms = int((time.monotonic() - started) * 1000)
+        return out
+
+    # The label adds context; the agent still answers (G-1). B: the engine's answer. C: notes to cite. E: hints only.
+    fixed, notes, extra = None, [], {}
+    if picked.path == "B":
+        fixed = stores.fixed(inp.student_id, inp.text, page)
+        extra["Code's answer (word this; add nothing it doesn't say)"] = {"facts": fixed["facts"],
+                                                                         "plain": fixed["template"]}
+    elif picked.path == "C":
+        notes = stores.ground(inp.student_id, inp.text, picked.topic)
+        extra["Notes you may cite by id"] = notes or "(none found: say you don't have notes on it)"
+    elif picked.path == "E" and page.get("practice_question"):
+        extra["Practice question"] = HINTS_ONLY
+
     mems = ledger.memories(inp.student_id)
     tc = tools.Ctx(inp.student_id, lane, untrusted, page, mems)
     text = re.sub(r"^\s*/btw\s*", "", inp.text, flags=re.I)
     index = "\n".join(memory.index(mems))
     messages = [{"role": "system", "content": prompt.system_prompt(lane)},
-                {"role": "user", "content": prompt.user_block(text, ctx, index, inp.untrusted_text, lane)}]
+                {"role": "user", "content": prompt.user_block(text, ctx, index, inp.untrusted_text, lane, extra)}]
     model = model if model is not None else _default_model(lane)
     reply, failed, retries, results = None, False, 0, []
 
@@ -136,12 +166,16 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
 
     if failed:
         out.fallback_used = True
-        out.sentences = [_fallback_line(lane, page)]
+        out.sentences = [fixed["template"] if fixed else _fallback_line(lane, page)]
     else:
-        vctx = {"tool_results": results, "student_text": inp.text}
+        vctx = {"tool_results": results + ([fixed["facts"]] if fixed else []) + ([{"notes": notes}] if notes else []),
+                "student_text": inp.text}
+        citable = {n["id"] for n in notes} | set(tc.cites)
         for s in (x.strip() for x in SENTENCE.split(reply) if x.strip()):
             if LEAK.search(s):
                 out.blocked.append({"validator": "leak", "sentence": s})
+            elif any(c not in citable for c in CITE.findall(s)):  # path C: cite only what this turn returned
+                out.blocked.append({"validator": "cite", "sentence": s})
             elif not claims.check(s, vctx):
                 out.blocked.append({"validator": "claim", "sentence": s})
                 if claims.BACK_OFF not in out.sentences:
@@ -151,7 +185,8 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         if not out.sentences:
             out.sentences = [NO_NOTES if lane == "side" else _fallback_line(lane, page)]
         out.writes = ledger.commit(tc.staged)
-        out.shows, out.cites = tc.shows, tc.cites
+        out.shows = tc.shows
+        out.cites = sorted({c for s in out.sentences for c in CITE.findall(s)} & citable) or tc.cites
     out.ms = int((time.monotonic() - started) * 1000)
     return out
 

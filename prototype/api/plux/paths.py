@@ -96,7 +96,7 @@ def pick(text: str, context: dict | None = None) -> Path:
     t = (text or "").strip()
     if ctx.get("tap"):
         return Path("A", 1, "came from a button or tap")
-    if YES_NO.match(t) and (page.get("proposal_id") or page.get("change_card")):
+    if YES_NO.match(t) and (page.get("proposal_id") or page.get("change_card") or ctx.get("open_card")):
         return Path("A", 2, "typed yes or no while a change card is open")
     if FIXED.search(t) and (not CHANGE_ASK.search(t) or ASKED_US.search(t)):
         return Path("B", 3, "a fixed question")

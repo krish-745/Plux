@@ -55,7 +55,8 @@ def system_prompt(lane: str) -> str:
     return f"{RULES}\n\n# Who you are\n{persona.load().block}"
 
 
-def user_block(text: str, context: dict, memories: str, untrusted_text: str | None, lane: str) -> str:
+def user_block(text: str, context: dict, memories: str, untrusted_text: str | None, lane: str,
+               extra: dict | None = None) -> str:
     """Blocks 2 to 8, cut to the lane's input cap (oldest history first)."""
     page = context.get("page") or {}
     parts = [f"# Page\n{json.dumps(page, ensure_ascii=False)}", f"# Memory index\n{memories or '(none yet)'}"]
@@ -67,5 +68,7 @@ def user_block(text: str, context: dict, memories: str, untrusted_text: str | No
         parts.append("# Recent turns\n" + "\n".join(hist))
     if untrusted_text:
         parts.append(f"<untrusted>\n{untrusted_text}\n</untrusted>")
+    for title, body in (extra or {}).items():  # the path label's context (B-2a.3): code's answer, notes, hints only
+        parts.append(f"# {title}\n{body if isinstance(body, str) else json.dumps(body, ensure_ascii=False)}")
     parts.append(f"# Student says\n{text}")
     return "\n\n".join(parts)
