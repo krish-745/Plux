@@ -1685,7 +1685,11 @@
   "covers": [
    {
     "skill": "predictor_corrector_method",
-    "w": 1.0
+    "w": 0.8
+   },
+   {
+    "skill": "fem_second_order_1d_bvp",
+    "w": 0.2
    }
   ],
   "review": {
@@ -2061,11 +2065,15 @@
   "covers": [
    {
     "skill": "finite_difference_bvp",
-    "w": 0.5
+    "w": 0.4
    },
    {
     "skill": "shooting_method",
-    "w": 0.5
+    "w": 0.4
+   },
+   {
+    "skill": "fdm_thomas_direct_solver",
+    "w": 0.2
    }
   ],
   "review": {

@@ -10,15 +10,19 @@
   "covers": [
    {
     "skill": "steady_cornering_understeer",
-    "w": 0.4
+    "w": 0.347826
    },
    {
     "skill": "quasi_static_rollover_suspended",
-    "w": 0.3
+    "w": 0.26087
    },
    {
     "skill": "ackermann_steering_geometry",
-    "w": 0.2
+    "w": 0.173913
+   },
+   {
+    "skill": "yaw_roll_transient_rollover",
+    "w": 0.217391
    }
   ],
   "review": {

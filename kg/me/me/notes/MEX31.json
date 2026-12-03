@@ -4114,11 +4114,19 @@
   "covers": [
    {
     "skill": "air_standard_cycles",
-    "w": 0.5
+    "w": 0.333333
    },
    {
     "skill": "engine_emissions",
-    "w": 0.5
+    "w": 0.333333
+   },
+   {
+    "skill": "petroleum_fuel_characteristics",
+    "w": 0.166667
+   },
+   {
+    "skill": "stoichiometric_adiabatic_flame_temp",
+    "w": 0.166667
    }
   ],
   "review": {
@@ -4166,11 +4174,19 @@
   "covers": [
    {
     "skill": "francis_turbine_design",
-    "w": 0.5
+    "w": 0.333333
    },
    {
     "skill": "turbine_performance_test",
-    "w": 0.5
+    "w": 0.333333
+   },
+   {
+    "skill": "pelton_components",
+    "w": 0.166667
+   },
+   {
+    "skill": "pelton_velocity_triangles",
+    "w": 0.166667
    }
   ],
   "review": {
@@ -4350,11 +4366,19 @@
   "covers": [
    {
     "skill": "turbine_performance_test",
-    "w": 0.8
+    "w": 0.533333
    },
    {
     "skill": "turbine_specific_speed",
-    "w": 0.2
+    "w": 0.133333
+   },
+   {
+    "skill": "pump_main_characteristics",
+    "w": 0.166667
+   },
+   {
+    "skill": "turbine_main_characteristics",
+    "w": 0.166667
    }
   ],
   "review": {
@@ -4506,11 +4530,15 @@
   "covers": [
    {
     "skill": "turbojet_turbofan_thrust",
-    "w": 0.5
+    "w": 0.4
    },
    {
     "skill": "axial_compressor_stage_loading",
-    "w": 0.5
+    "w": 0.4
+   },
+   {
+    "skill": "gas_turbine_plant_layout",
+    "w": 0.2
    }
   ],
   "review": {
@@ -4702,11 +4730,19 @@
   "covers": [
    {
     "skill": "turbine_specific_speed",
-    "w": 0.5
+    "w": 0.333333
    },
    {
     "skill": "turbine_performance_test",
-    "w": 0.5
+    "w": 0.333333
+   },
+   {
+    "skill": "npsh_cavitation_pumps",
+    "w": 0.166667
+   },
+   {
+    "skill": "piston_acceleration_discharge",
+    "w": 0.166667
    }
   ],
   "review": {
@@ -4726,11 +4762,15 @@
   "covers": [
    {
     "skill": "turbine_performance_test",
-    "w": 0.5
+    "w": 0.4
    },
    {
     "skill": "pump_performance_test",
-    "w": 0.5
+    "w": 0.4
+   },
+   {
+    "skill": "turbine_operating_characteristics",
+    "w": 0.2
    }
   ],
   "review": {
@@ -4750,7 +4790,11 @@
   "covers": [
    {
     "skill": "impact_of_jet_force",
-    "w": 1.0
+    "w": 0.8
+   },
+   {
+    "skill": "jet_force_vanes",
+    "w": 0.2
    }
   ],
   "review": {

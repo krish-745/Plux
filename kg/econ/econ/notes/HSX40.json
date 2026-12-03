@@ -2193,7 +2193,11 @@
   "covers": [
    {
     "skill": "globalisation_trade_growth",
-    "w": 1.0
+    "w": 0.8
+   },
+   {
+    "skill": "growth_terms_of_trade",
+    "w": 0.2
    }
   ],
   "review": {
@@ -2257,7 +2261,11 @@
   "covers": [
    {
     "skill": "role_of_institutions",
-    "w": 1.0
+    "w": 0.8
+   },
+   {
+    "skill": "inst_nie_rules_of_game",
+    "w": 0.2
    }
   ],
   "review": {

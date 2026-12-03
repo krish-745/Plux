@@ -13081,7 +13081,11 @@
   "covers": [
    {
     "skill": "cutting_tool_materials",
-    "w": 1.0
+    "w": 0.8
+   },
+   {
+    "skill": "hard_coatings_wear_resistance",
+    "w": 0.2
    }
   ],
   "review": {
@@ -13952,11 +13956,15 @@
   "covers": [
    {
     "skill": "cnc_machine_principle",
-    "w": 0.5
+    "w": 0.4
    },
    {
     "skill": "tool_geometry_ors_asa",
-    "w": 0.5
+    "w": 0.4
+   },
+   {
+    "skill": "automation_benefits_tradeoffs",
+    "w": 0.2
    }
   ],
   "review": {

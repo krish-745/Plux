@@ -3957,11 +3957,15 @@
   "covers": [
    {
     "skill": "normal_distribution",
-    "w": 0.5
+    "w": 0.4
    },
    {
     "skill": "poisson_distribution",
-    "w": 0.5
+    "w": 0.4
+   },
+   {
+    "skill": "halton_quasi_random_sequence",
+    "w": 0.2
    }
   ],
   "review": {

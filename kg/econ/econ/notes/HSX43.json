@@ -533,11 +533,15 @@
   "covers": [
    {
     "skill": "fgls_estimator",
-    "w": 0.5
+    "w": 0.4
    },
    {
     "skill": "gls_estimator",
-    "w": 0.5
+    "w": 0.4
+   },
+   {
+    "skill": "sur_model",
+    "w": 0.2
    }
   ],
   "review": {

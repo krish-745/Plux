@@ -983,15 +983,19 @@
   "covers": [
    {
     "skill": "cfd_discretisation_methods",
-    "w": 0.4
+    "w": 0.333333
    },
    {
     "skill": "cfd_grid_generation",
-    "w": 0.4
+    "w": 0.333333
    },
    {
     "skill": "cfd_postprocessing_validation_grid_independence",
-    "w": 0.15
+    "w": 0.125
+   },
+   {
+    "skill": "fvm_staggered_grid",
+    "w": 0.208333
    }
   ],
   "review": {

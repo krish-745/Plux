@@ -1019,11 +1019,15 @@
   "covers": [
    {
     "skill": "utility_function",
-    "w": 0.5
+    "w": 0.4
    },
    {
     "skill": "nash_equilibrium",
-    "w": 0.5
+    "w": 0.4
+   },
+   {
+    "skill": "pure_mixed_strategies",
+    "w": 0.2
    }
   ],
   "review": {
@@ -1083,7 +1087,11 @@
   "covers": [
    {
     "skill": "budget_constraint",
-    "w": 1.0
+    "w": 0.8
+   },
+   {
+    "skill": "adverse_selection_game",
+    "w": 0.2
    }
   ],
   "review": {
@@ -1243,7 +1251,11 @@
   "covers": [
    {
     "skill": "utility_function",
-    "w": 1.0
+    "w": 0.8
+   },
+   {
+    "skill": "intuitive_criterion",
+    "w": 0.2
    }
   ],
   "review": {
