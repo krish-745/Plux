@@ -2,7 +2,7 @@
 id: T218
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 links: [T217, T039, T173, M4, M20, M21, M22, MOCK-01]
@@ -25,3 +25,5 @@ Run by: general_orch
 - M20 market-making results **count toward mastery**, like the other formats.
 - The GRE section-2 bands are accepted: easy under 5, medium 5 to 8, hard 9 and up (ours, not ETS's; label them as our estimate).
 - Built on `wbs/5.36-quant-formats` (local, 104 offline tests, then 258 after merging 5.27); DB checks are queued until Docker is back.
+
+**Built (3 Dec):** on `wbs/5.36-quant-formats` (`cdacc43a`, pushed, carries 5.27 `2c7e2a47`): GRE mock, Arena M21, Studio M20/M22 with M20 counting toward mastery, MOCK-01; Plux tests 242 pass. Waits on the DB checks in the queue, then the tech lead's merge.

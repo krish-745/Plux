@@ -2,7 +2,7 @@
 id: T219
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 links: [T212, T216, DAT-10, 04b, OUT-01]
@@ -20,3 +20,5 @@ Run by: general_orch
 **Check first:** an engine test: for a Founder, a Designer and a Quant skill with no notes, the to-do generator returns a sourced Learn step and a sourced practice step, never the default.
 
 **Done when:** the test passes and `evals/` to-do eval shows the share of default steps falling for the deep-goal cards.
+
+**Built (3 Dec):** on `wbs/6.17-source-todos-and-tools` (`3b3dcb18`, pushed, carries 5.27): Learn and practice to-dos drawn from resources with chapter, page and timestamps. Waits on the DB checks and the tech lead's merge.

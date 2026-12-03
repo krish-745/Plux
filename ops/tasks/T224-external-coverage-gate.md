@@ -2,7 +2,7 @@
 id: T224
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 2
 approver: tech-lead
 links: [T093, T124, T211, T216, KG-02, PS-6]
@@ -20,3 +20,5 @@ Run by: general_orch
 **Check first:** `evals/test_external_coverage.py` on a 10-file fixture zip index and a 3-graph fixture: asserts each funnel count and that a held file without a licence fails the gate.
 
 **Done when:** the gate runs on the integration branch, prints before numbers today (cs, design, founder only; me, econ, common 0), fails on any held file without a licence, and its JSON receipt is listed in the submission data list.
+
+**Built (3 Dec):** on `wbs/2.32-external-coverage-gate` (`7505c228`, pushed, carries 5.27): the external-coverage gate and its offline tests. The DB numbers wait for Docker.

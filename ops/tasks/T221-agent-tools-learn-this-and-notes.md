@@ -2,7 +2,7 @@
 id: T221
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 6
 approver: tech-lead
 links: [T216, T220, NB-09, MOCK-01, 03g]
@@ -20,3 +20,5 @@ Run by: general_orch
 **Check first:** tool tests (contract shape, provenance and citation present, `link`-only sources return a URL and no text) and a Plux eval case per deep goal.
 
 **Done when:** the tests pass and the cases pass in `evals/plux/`.
+
+**Built (3 Dec):** on `wbs/6.17-source-todos-and-tools` (`3b3dcb18`): learn_this, source_passages and make_notes on Plux and Professor, with external text behind P1_EXTERNAL_GROUNDING (off, T220). Tool descriptions were trimmed to stay under the 1,400-token budget, so the T225 cap decision now matters. Waits on the tech lead's merge.
