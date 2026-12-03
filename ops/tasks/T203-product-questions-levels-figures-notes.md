@@ -33,3 +33,21 @@ The tech lead wants the product lead's view on each before deciding. Until then 
   two semesters. Your call on the order and who writes them.
 
 **Done when:** each question has the product lead's answer recorded here or as a decision row.
+
+## 4. The model's thinking level (added 3 Dec): your opinion, please
+The tech lead wants your view on how much the model should "think" per reply (low, medium or high effort).
+**What we measured** (`gpt-5.6-terra`, 3 Dec, $0.44, insight I-606 on branch `wbs/6.16-tune-plan`):
+
+| Call | What it does | Low | Medium |
+| --- | --- | --- | --- |
+| guard | flags injected or off-topic messages | 20/20 | 20/20 |
+| memory | pulls facts to remember | found 86%, 0 wrong | same |
+| summary | folds an old chat | kept 11/11 changed facts | same |
+| reply | the answer the student reads | 10/10 then 8/10 | 8/10 then 10/10 |
+
+**Why medium didn't win:** the tests were too easy (low already scored full marks), and on short tasks the model
+doesn't use the extra thinking at all (0 extra thinking tokens on guard and memory; about 25 more on replies).
+**Next:** a harder test (about 20 tricky turns: vague multi-step requests, impossible requests with the nearest option,
+messy Hinglish, "why did my plan change" with several causes), low vs medium vs high on replies, about $0.20.
+**Questions for you:** (a) do students keep the low/medium/high "thinking" picker in the chat dock, or does the app
+choose? (b) which tricky turns matter most to you for the harder test?
