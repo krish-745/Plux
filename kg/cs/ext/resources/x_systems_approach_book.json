@@ -375,6 +375,10 @@
     {
      "skill": "dns",
      "w": 0.7
+    },
+    {
+     "skill": "discovery_protocols",
+     "w": 0.25
     }
    ],
    "review": {
@@ -493,11 +497,15 @@
    "covers": [
     {
      "skill": "mac_protocols",
-     "w": 0.6
+     "w": 0.48
     },
     {
      "skill": "lan_ethernet_switching",
-     "w": 0.4
+     "w": 0.32
+    },
+    {
+     "skill": "hidden_terminal_rts_cts",
+     "w": 0.2
     }
    ],
    "review": {

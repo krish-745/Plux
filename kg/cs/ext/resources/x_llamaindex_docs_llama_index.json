@@ -3182,11 +3182,15 @@
    "covers": [
     {
      "skill": "x_agent_frameworks_langchain_llamaindex",
-     "w": 0.6
+     "w": 0.48
     },
     {
      "skill": "retrieval_augmented_generation",
-     "w": 0.4
+     "w": 0.32
+    },
+    {
+     "skill": "relation_extraction",
+     "w": 0.2
     }
    ],
    "review": {

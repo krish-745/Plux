@@ -3742,14 +3742,18 @@
    "covers": [
     {
      "skill": "fp_growth",
-     "w": 0.5
+     "w": 0.4
     },
     {
      "skill": "association_rules_intro",
-     "w": 0.3
+     "w": 0.24
     },
     {
      "skill": "spark_mllib",
+     "w": 0.16
+    },
+    {
+     "skill": "text_apriori",
      "w": 0.2
     }
    ],
@@ -4257,10 +4261,14 @@
    "covers": [
     {
      "skill": "spark_mllib",
-     "w": 0.8
+     "w": 0.64
     },
     {
      "skill": "x_spark_pyspark",
+     "w": 0.16
+    },
+    {
+     "skill": "spark",
      "w": 0.2
     }
    ],

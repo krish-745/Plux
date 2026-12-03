@@ -982,11 +982,15 @@
    "covers": [
     {
      "skill": "risk_management",
-     "w": 0.6
+     "w": 0.571429
     },
     {
      "skill": "software_reliability",
-     "w": 0.2
+     "w": 0.190476
+    },
+    {
+     "skill": "hardware_security",
+     "w": 0.238095
     }
    ],
    "review": {

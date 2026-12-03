@@ -1689,6 +1689,10 @@
     {
      "skill": "software_architecture_styles",
      "w": 0.2
+    },
+    {
+     "skill": "protein_structure_levels",
+     "w": 0.25
     }
    ],
    "review": {

@@ -1452,6 +1452,10 @@
     {
      "skill": "divide_and_conquer_pattern",
      "w": 0.2
+    },
+    {
+     "skill": "parallel_divide_conquer",
+     "w": 0.25
     }
    ],
    "review": {

@@ -10831,6 +10831,9 @@
       "n_mex22_f24006_ca080278",
       "n_mex22_f24006_8bc0f2ff"
     ],
+    "halton_quasi_random_sequence": [
+      "n_mex22_6c65a7_bb655d0b"
+    ],
     "descriptive_statistics": [
       "n_mex22_82c8ee_8c1e95dc"
     ],
@@ -11357,6 +11360,9 @@
       "n_mex25_5e35b2_abca67b6",
       "n_mex25_6344e0_9b2b7ecc"
     ],
+    "fvm_staggered_grid": [
+      "n_mex25_840087_ff350aa5"
+    ],
     "newton_difference_interpolation": [
       "n_mex26_1050ef_3442c56c",
       "n_mex26_1050ef_51e7a5bf",
@@ -11556,8 +11562,14 @@
       "n_mex26_0f9c4f_37dd0672",
       "n_mex26_237e4c_755db6ff"
     ],
+    "fem_second_order_1d_bvp": [
+      "n_mex26_19c6f7_f93fb4e5"
+    ],
     "sor_boundary_value": [
       "n_mex26_237e4c_755db6ff"
+    ],
+    "fdm_thomas_direct_solver": [
+      "n_mex26_c6f19b_01946eab"
     ],
     "engine_combustion_injection": [
       "n_mex31_2ce14d_4121dacb",
@@ -11990,6 +12002,24 @@
       "n_mex46_757314_bf9febb3",
       "n_mex46_757314_19010e23"
     ],
+    "petroleum_fuel_characteristics": [
+      "n_mex31_3f7661_5fdef626"
+    ],
+    "stoichiometric_adiabatic_flame_temp": [
+      "n_mex31_3f7661_5fdef626"
+    ],
+    "pelton_components": [
+      "n_mex31_4e703f_fd1c0120"
+    ],
+    "pelton_velocity_triangles": [
+      "n_mex31_4e703f_fd1c0120"
+    ],
+    "pump_main_characteristics": [
+      "n_mex31_702f3e_6571e36c"
+    ],
+    "turbine_main_characteristics": [
+      "n_mex31_702f3e_6571e36c"
+    ],
     "refrigerant_properties": [
       "n_mex31_852086_8406c2b7",
       "n_mex46_757314_c8f6f3f1",
@@ -11998,10 +12028,25 @@
     "axial_compressor_stage_loading": [
       "n_mex31_996619_92638d4e"
     ],
+    "gas_turbine_plant_layout": [
+      "n_mex31_996619_92638d4e"
+    ],
     "carnot_refrigeration_cop": [
       "n_mex31_9c0c0d_4798811d",
       "n_mex31_9d7cc7_b43acdfa",
       "n_mex46_757314_3a09839c"
+    ],
+    "npsh_cavitation_pumps": [
+      "n_mex31_c13abf_17abdd04"
+    ],
+    "piston_acceleration_discharge": [
+      "n_mex31_c13abf_17abdd04"
+    ],
+    "turbine_operating_characteristics": [
+      "n_mex31_cff929_acb8a31b"
+    ],
+    "jet_force_vanes": [
+      "n_mex31_d1a0f3_5bdf5b79"
     ],
     "pid_controller_introduction": [
       "n_mex32_07e351_cde2475e",
@@ -13437,6 +13482,12 @@
       "n_mex33_30e8bc_a0caaf6f",
       "n_mex33_30e8bc_4d4490cb"
     ],
+    "hard_coatings_wear_resistance": [
+      "n_mex33_12498c_41ed7cfb"
+    ],
+    "automation_benefits_tradeoffs": [
+      "n_mex33_492386_03dd44a2"
+    ],
     "product_design_principles_tolerance": [
       "n_mex34_157d42_3fac58f3",
       "n_mex34_157d42_b187a1a6",
@@ -13761,6 +13812,9 @@
       "n_mex42_0311fd_16c8e0dd",
       "n_mex42_5c6431_04ead0e6",
       "n_mex42_63fb69_a6f73cc8"
+    ],
+    "yaw_roll_transient_rollover": [
+      "n_mex42_0311fd_16c8e0dd"
     ],
     "quarter_car_suspension_model": [
       "n_mex42_0ae05d_f9cb14ef",

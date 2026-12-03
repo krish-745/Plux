@@ -9627,6 +9627,10 @@
     {
      "skill": "android_databases_content_providers",
      "w": 0.2
+    },
+    {
+     "skill": "key_value_stores",
+     "w": 0.25
     }
    ],
    "review": {
@@ -10017,11 +10021,15 @@
    "covers": [
     {
      "skill": "x_cross_platform_flutter",
-     "w": 0.6
+     "w": 0.571429
     },
     {
      "skill": "android_ui_xml_layouts",
-     "w": 0.2
+     "w": 0.190476
+    },
+    {
+     "skill": "x_design_problems_youtube",
+     "w": 0.238095
     }
    ],
    "review": {
@@ -10632,6 +10640,10 @@
     {
      "skill": "android_databases_content_providers",
      "w": 0.2
+    },
+    {
+     "skill": "cloud_latency_rtt_limits",
+     "w": 0.25
     }
    ],
    "review": {

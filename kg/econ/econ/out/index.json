@@ -9387,8 +9387,14 @@
       "n_hsx40_ae5a30_6a730715",
       "n_hsx40_e47161_176f21e6"
     ],
+    "growth_terms_of_trade": [
+      "n_hsx40_3fba8e_031ec145"
+    ],
     "import_substitution_export_orientation": [
       "n_hsx40_58a1c4_810908b0"
+    ],
+    "inst_nie_rules_of_game": [
+      "n_hsx40_59e17b_ed55a30d"
     ],
     "normal_form_games": [
       "n_hsx41_b8a21c_ce3c649b",
@@ -9526,6 +9532,15 @@
     ],
     "shutdown_rule": [
       "n_hsx41_0d1ef9_58c7f1e4"
+    ],
+    "pure_mixed_strategies": [
+      "n_hsx41_1c15cd_dcc04f70"
+    ],
+    "adverse_selection_game": [
+      "n_hsx41_5d082c_79e6be39"
+    ],
+    "intuitive_criterion": [
+      "n_hsx41_c66641_59eb7b40"
     ],
     "gdp_definition": [
       "n_hsx42_f4f22a_0cf4b877",
@@ -9753,6 +9768,9 @@
     "simultaneous_equations_bias": [
       "n_hsx43_a4d601_b81cc0c2",
       "n_hsx43_b7f274_421d137b"
+    ],
+    "sur_model": [
+      "n_hsx43_1e3e36_283c636c"
     ],
     "gls_blue": [
       "n_hsx43_20a93d_ab543b5b"

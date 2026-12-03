@@ -146377,13 +146377,19 @@
       "from": "n_mex22_6c65a7_bb655d0b",
       "type": "covers",
       "to": "normal_distribution",
-      "w": 0.5
+      "w": 0.4
     },
     {
       "from": "n_mex22_6c65a7_bb655d0b",
       "type": "covers",
       "to": "poisson_distribution",
-      "w": 0.5
+      "w": 0.4
+    },
+    {
+      "from": "n_mex22_6c65a7_bb655d0b",
+      "type": "covers",
+      "to": "halton_quasi_random_sequence",
+      "w": 0.2
     },
     {
       "from": "n_mex22_6ce31a_29dfcd93",
@@ -149593,19 +149599,25 @@
       "from": "n_mex25_840087_ff350aa5",
       "type": "covers",
       "to": "cfd_discretisation_methods",
-      "w": 0.4
+      "w": 0.333333
     },
     {
       "from": "n_mex25_840087_ff350aa5",
       "type": "covers",
       "to": "cfd_grid_generation",
-      "w": 0.4
+      "w": 0.333333
     },
     {
       "from": "n_mex25_840087_ff350aa5",
       "type": "covers",
       "to": "cfd_postprocessing_validation_grid_independence",
-      "w": 0.15
+      "w": 0.125
+    },
+    {
+      "from": "n_mex25_840087_ff350aa5",
+      "type": "covers",
+      "to": "fvm_staggered_grid",
+      "w": 0.208333
     },
     {
       "from": "n_mex25_852dc1_038846d4",
@@ -150349,7 +150361,13 @@
       "from": "n_mex26_19c6f7_f93fb4e5",
       "type": "covers",
       "to": "predictor_corrector_method",
-      "w": 1.0
+      "w": 0.8
+    },
+    {
+      "from": "n_mex26_19c6f7_f93fb4e5",
+      "type": "covers",
+      "to": "fem_second_order_1d_bvp",
+      "w": 0.2
     },
     {
       "from": "n_mex26_2283c9_b84e8447",
@@ -150505,13 +150523,19 @@
       "from": "n_mex26_c6f19b_01946eab",
       "type": "covers",
       "to": "finite_difference_bvp",
-      "w": 0.5
+      "w": 0.4
     },
     {
       "from": "n_mex26_c6f19b_01946eab",
       "type": "covers",
       "to": "shooting_method",
-      "w": 0.5
+      "w": 0.4
+    },
+    {
+      "from": "n_mex26_c6f19b_01946eab",
+      "type": "covers",
+      "to": "fdm_thomas_direct_solver",
+      "w": 0.2
     },
     {
       "from": "n_mex26_d2fd3e_76847755",
@@ -152197,13 +152221,25 @@
       "from": "n_mex31_3f7661_5fdef626",
       "type": "covers",
       "to": "air_standard_cycles",
-      "w": 0.5
+      "w": 0.333333
     },
     {
       "from": "n_mex31_3f7661_5fdef626",
       "type": "covers",
       "to": "engine_emissions",
-      "w": 0.5
+      "w": 0.333333
+    },
+    {
+      "from": "n_mex31_3f7661_5fdef626",
+      "type": "covers",
+      "to": "petroleum_fuel_characteristics",
+      "w": 0.166667
+    },
+    {
+      "from": "n_mex31_3f7661_5fdef626",
+      "type": "covers",
+      "to": "stoichiometric_adiabatic_flame_temp",
+      "w": 0.166667
     },
     {
       "from": "n_mex31_49cc55_7726cf46",
@@ -152227,13 +152263,25 @@
       "from": "n_mex31_4e703f_fd1c0120",
       "type": "covers",
       "to": "francis_turbine_design",
-      "w": 0.5
+      "w": 0.333333
     },
     {
       "from": "n_mex31_4e703f_fd1c0120",
       "type": "covers",
       "to": "turbine_performance_test",
-      "w": 0.5
+      "w": 0.333333
+    },
+    {
+      "from": "n_mex31_4e703f_fd1c0120",
+      "type": "covers",
+      "to": "pelton_components",
+      "w": 0.166667
+    },
+    {
+      "from": "n_mex31_4e703f_fd1c0120",
+      "type": "covers",
+      "to": "pelton_velocity_triangles",
+      "w": 0.166667
     },
     {
       "from": "n_mex31_4ed4af_628ab2b3",
@@ -152311,13 +152359,25 @@
       "from": "n_mex31_702f3e_6571e36c",
       "type": "covers",
       "to": "turbine_performance_test",
-      "w": 0.8
+      "w": 0.533333
     },
     {
       "from": "n_mex31_702f3e_6571e36c",
       "type": "covers",
       "to": "turbine_specific_speed",
-      "w": 0.2
+      "w": 0.133333
+    },
+    {
+      "from": "n_mex31_702f3e_6571e36c",
+      "type": "covers",
+      "to": "pump_main_characteristics",
+      "w": 0.166667
+    },
+    {
+      "from": "n_mex31_702f3e_6571e36c",
+      "type": "covers",
+      "to": "turbine_main_characteristics",
+      "w": 0.166667
     },
     {
       "from": "n_mex31_785c8c_e1ca40f4",
@@ -152377,13 +152437,19 @@
       "from": "n_mex31_996619_92638d4e",
       "type": "covers",
       "to": "turbojet_turbofan_thrust",
-      "w": 0.5
+      "w": 0.4
     },
     {
       "from": "n_mex31_996619_92638d4e",
       "type": "covers",
       "to": "axial_compressor_stage_loading",
-      "w": 0.5
+      "w": 0.4
+    },
+    {
+      "from": "n_mex31_996619_92638d4e",
+      "type": "covers",
+      "to": "gas_turbine_plant_layout",
+      "w": 0.2
     },
     {
       "from": "n_mex31_9c0c0d_4798811d",
@@ -152479,31 +152545,55 @@
       "from": "n_mex31_c13abf_17abdd04",
       "type": "covers",
       "to": "turbine_specific_speed",
-      "w": 0.5
+      "w": 0.333333
     },
     {
       "from": "n_mex31_c13abf_17abdd04",
       "type": "covers",
       "to": "turbine_performance_test",
-      "w": 0.5
+      "w": 0.333333
+    },
+    {
+      "from": "n_mex31_c13abf_17abdd04",
+      "type": "covers",
+      "to": "npsh_cavitation_pumps",
+      "w": 0.166667
+    },
+    {
+      "from": "n_mex31_c13abf_17abdd04",
+      "type": "covers",
+      "to": "piston_acceleration_discharge",
+      "w": 0.166667
     },
     {
       "from": "n_mex31_cff929_acb8a31b",
       "type": "covers",
       "to": "turbine_performance_test",
-      "w": 0.5
+      "w": 0.4
     },
     {
       "from": "n_mex31_cff929_acb8a31b",
       "type": "covers",
       "to": "pump_performance_test",
-      "w": 0.5
+      "w": 0.4
+    },
+    {
+      "from": "n_mex31_cff929_acb8a31b",
+      "type": "covers",
+      "to": "turbine_operating_characteristics",
+      "w": 0.2
     },
     {
       "from": "n_mex31_d1a0f3_5bdf5b79",
       "type": "covers",
       "to": "impact_of_jet_force",
-      "w": 1.0
+      "w": 0.8
+    },
+    {
+      "from": "n_mex31_d1a0f3_5bdf5b79",
+      "type": "covers",
+      "to": "jet_force_vanes",
+      "w": 0.2
     },
     {
       "from": "n_mex31_d1e750_f92de602",
@@ -159853,7 +159943,13 @@
       "from": "n_mex33_12498c_41ed7cfb",
       "type": "covers",
       "to": "cutting_tool_materials",
-      "w": 1.0
+      "w": 0.8
+    },
+    {
+      "from": "n_mex33_12498c_41ed7cfb",
+      "type": "covers",
+      "to": "hard_coatings_wear_resistance",
+      "w": 0.2
     },
     {
       "from": "n_mex33_130a51_77587403",
@@ -160225,13 +160321,19 @@
       "from": "n_mex33_492386_03dd44a2",
       "type": "covers",
       "to": "cnc_machine_principle",
-      "w": 0.5
+      "w": 0.4
     },
     {
       "from": "n_mex33_492386_03dd44a2",
       "type": "covers",
       "to": "tool_geometry_ors_asa",
-      "w": 0.5
+      "w": 0.4
+    },
+    {
+      "from": "n_mex33_492386_03dd44a2",
+      "type": "covers",
+      "to": "automation_benefits_tradeoffs",
+      "w": 0.2
     },
     {
       "from": "n_mex33_4cd8f8_7810f8ef",
@@ -162367,19 +162469,25 @@
       "from": "n_mex42_0311fd_16c8e0dd",
       "type": "covers",
       "to": "steady_cornering_understeer",
-      "w": 0.4
+      "w": 0.347826
     },
     {
       "from": "n_mex42_0311fd_16c8e0dd",
       "type": "covers",
       "to": "quasi_static_rollover_suspended",
-      "w": 0.3
+      "w": 0.26087
     },
     {
       "from": "n_mex42_0311fd_16c8e0dd",
       "type": "covers",
       "to": "ackermann_steering_geometry",
-      "w": 0.2
+      "w": 0.173913
+    },
+    {
+      "from": "n_mex42_0311fd_16c8e0dd",
+      "type": "covers",
+      "to": "yaw_roll_transient_rollover",
+      "w": 0.217391
     },
     {
       "from": "n_mex42_0ae05d_f9cb14ef",

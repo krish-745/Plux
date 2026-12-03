@@ -125426,7 +125426,13 @@
       "from": "n_hsx40_3fba8e_031ec145",
       "type": "covers",
       "to": "globalisation_trade_growth",
-      "w": 1.0
+      "w": 0.8
+    },
+    {
+      "from": "n_hsx40_3fba8e_031ec145",
+      "type": "covers",
+      "to": "growth_terms_of_trade",
+      "w": 0.2
     },
     {
       "from": "n_hsx40_546c81_9b04f1bc",
@@ -125450,7 +125456,13 @@
       "from": "n_hsx40_59e17b_ed55a30d",
       "type": "covers",
       "to": "role_of_institutions",
-      "w": 1.0
+      "w": 0.8
+    },
+    {
+      "from": "n_hsx40_59e17b_ed55a30d",
+      "type": "covers",
+      "to": "inst_nie_rules_of_game",
+      "w": 0.2
     },
     {
       "from": "n_hsx40_5a6def_a060d0f3",
@@ -126086,13 +126098,19 @@
       "from": "n_hsx41_1c15cd_dcc04f70",
       "type": "covers",
       "to": "utility_function",
-      "w": 0.5
+      "w": 0.4
     },
     {
       "from": "n_hsx41_1c15cd_dcc04f70",
       "type": "covers",
       "to": "nash_equilibrium",
-      "w": 0.5
+      "w": 0.4
+    },
+    {
+      "from": "n_hsx41_1c15cd_dcc04f70",
+      "type": "covers",
+      "to": "pure_mixed_strategies",
+      "w": 0.2
     },
     {
       "from": "n_hsx41_591ba1_1756f67d",
@@ -126110,7 +126128,13 @@
       "from": "n_hsx41_5d082c_79e6be39",
       "type": "covers",
       "to": "budget_constraint",
-      "w": 1.0
+      "w": 0.8
+    },
+    {
+      "from": "n_hsx41_5d082c_79e6be39",
+      "type": "covers",
+      "to": "adverse_selection_game",
+      "w": 0.2
     },
     {
       "from": "n_hsx41_6c913f_bc637d8d",
@@ -126182,7 +126206,13 @@
       "from": "n_hsx41_c66641_59eb7b40",
       "type": "covers",
       "to": "utility_function",
-      "w": 1.0
+      "w": 0.8
+    },
+    {
+      "from": "n_hsx41_c66641_59eb7b40",
+      "type": "covers",
+      "to": "intuitive_criterion",
+      "w": 0.2
     },
     {
       "from": "n_hsx41_d66378_054007b9",
@@ -127022,13 +127052,19 @@
       "from": "n_hsx43_1e3e36_283c636c",
       "type": "covers",
       "to": "fgls_estimator",
-      "w": 0.5
+      "w": 0.4
     },
     {
       "from": "n_hsx43_1e3e36_283c636c",
       "type": "covers",
       "to": "gls_estimator",
-      "w": 0.5
+      "w": 0.4
+    },
+    {
+      "from": "n_hsx43_1e3e36_283c636c",
+      "type": "covers",
+      "to": "sur_model",
+      "w": 0.2
     },
     {
       "from": "n_hsx43_20a93d_ab543b5b",
