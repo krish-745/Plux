@@ -125,3 +125,17 @@ def test_a_two_title_code_waits_until_noted(tmp_path):
     edit(p, "open_elective.jsonl", lambda rows: [dict(r, parse_note=None) if r["course_code"] == "ME4103" else r for r in rows])
     _, waiting = check.check(here=p)
     assert any("ME4103 has 2 titles" in w for w in waiting)
+
+
+def test_open_elective_rows_drift_fails(tmp_path):
+    p = copy(tmp_path)
+    edit(p, "rule.jsonl", lambda rows: [r for r in rows if r["rule_id"] != "OE-CS2207"])
+    errors, _ = check.check(here=p)
+    assert any("OE- open_elective rows" in e for e in errors)
+
+
+def test_minor_semesters_are_code_derived():
+    minors = check.load("minor.jsonl")
+    assert all(isinstance(m["earliest_start_sem"], int) for m in minors)
+    cbe = {c["code"]: c for s in minors[0]["slots"] for c in s["courses"]}
+    assert cbe["CB2202"]["semester"] == 4 and cbe["CB2202"]["printed_semester"] == 6

@@ -165,6 +165,8 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
     csv_path = here / "rule.csv"
     if not csv_path.exists() or csv_path.read_text() != export_planner.render(rules):
         errors.append("rule.csv is out of date; run python3 seed/rules/export_planner.py")
+    if electives and export_planner.with_oe(rules, electives) != rules:
+        errors.append("the OE- open_elective rows in rule.jsonl are out of date; run python3 seed/rules/export_planner.py")
 
     if release:
         errors += [f"DQ-06: {w} has no verified_by" for w in waiting]

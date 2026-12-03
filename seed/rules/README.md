@@ -1,6 +1,6 @@
 # Minor, rule and elective tables (T033)
 
-The academic rules and minors, as data the planner and the graph can read. The human-readable reference they come from is `docs/rules/BTech_Ordinance.md`. When the two disagree, fix the reference first, then the row.
+The academic rules and minors, as data the planner and the graph can read. The human-readable reference they come from is `docs/rules/BTech_Ordinance.md`. The latest reconciled reference, with the team's semester planner rules, is `Ordinances_Rules.md` on `wbs/5.1-research` (source `P`). When the two disagree, fix the reference first, then the row.
 
 | File | What |
 | --- | --- |
@@ -21,6 +21,8 @@ Run `python3 seed/rules/check.py`. Its tests are in `test_check.py` and `test_el
 - The institute's name and web host never appear. Quotes that name the institute say `[the institute]`, and locators use `<institute-host>/…`. Real addresses stay in the private manifest under `docs/sources/private/`, which git ignores.
 
 ## For the planner
+
+The planner's rule loader (`academic_rules.py`, `wbs/5.16-t199-real-rules`) reads `rule.jsonl` and `minor.jsonl` from this folder. Every minor has a numeric `earliest_start_sem`; minor course semesters follow P's code rule, 2 x (year - 1) + term (`printed_semester` keeps the PDF's value where it differs). The `open_elective` rows (`OE-<code>`, 278) are generated from `open_elective.jsonl` by `export_planner.py`; edit that file, never the rows. ME4103 has no permission row: the PDFs use it for a Mechanical DE and for an IDE closed to Mechanical. Rules R051 to R059 are the team's planner rules from P (`status: team-confirmed`).
 
 `rule.csv` holds the rows the backend planner can enforce today: R001 `max_credits_per_term` 28, R002 `min_credits_per_term` 16, R003 `max_weekly_hours` 32 and R018 `max_online_credits` 8. Copy it over the sample `seed/rule.csv` rows when the tables move to the backend. Every other kind (minor CPI, overload, lecture and lab counts, backlog routes, summer limits and so on) has no `RuleKind` yet, so it stays in `rule.jsonl` for the loader and the agent. `check.py` fails if `rule.csv` drifts from `rule.jsonl`.
 
