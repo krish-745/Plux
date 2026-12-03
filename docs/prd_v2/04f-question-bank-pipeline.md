@@ -93,7 +93,7 @@ A release runs every gate on every new or changed item and on a stored key when 
 Proof needs `machine-checked` items, and today none are. So:
 
 - **By 25 Nov, a fast lane for keyed past-paper and `derived` items:** G1 + G3 + G4 only grants `machine-checked`. G5 to G7 run after and can demote. This puts proof on screen in S2.
-- **27 Nov go/no-go** (tech-pm and tech-1): the release report's share of deep-goal units at 3 or more machine-checked quick items. At 60% or more, the D019 switch applies (`04e` §1). Below it, fast-K stays, thin units show DAT-02's honest card, and the demo leads with the units that pass.
+- The release report tracks the share of deep-goal units with at least three machine-checked quick items. Proof-3 sets the proof rule (R-025). Thin units show DAT-02's honest card.
 - **29 Nov** stays the date for R-027 on every deep-goal unit.
 
 ## 6. Founder and Designer

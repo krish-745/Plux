@@ -15,7 +15,7 @@ Part of track 3. The index, interview evidence, decisions, requirements, questio
 | Starting guess redesign (population prior plus precision-weighted pulls), adaptive diagnostic, prerequisite spreading | Design only | ONBOARDING.md |
 | Practice difficulty targeting (70–85% band), confidence, ease-down ladder, time and attempts | Proposal | `engine/ADAPTIVE_DIFFICULTY.md` |
 | Review timing: the fixed ladder 1, 3, 7, 14, 30, 60, 120 days | Agreed (D017), backed by I-505 | `engine/review.py` |
-| Proof rule while the bank is thin | Proposed, not decided (D019 recommends fast-K bar + Elo) | D019 |
+| Proof rule while the bank is thin | Historical D019 proposal: fast-K bar + Elo. Proof-3 sets the current rule (`04e` §1) | D019 |
 | Synthetic students: 63 profiles (60 generated plus 3 personas) with hidden truth, 21 edge tags, 99% pairwise coverage | Built | `evals/students/` on `wbs/2.1-synthetic-profiles` |
 | Eval harness: 12 bars (calibration, monotonic, decay, recovery, determinism and others), proposed scorecard with 10 hard gates | Built, scorecard proposed | `evals/` on `wbs/2.2-harness` |
 | Langfuse: harness traces, backend spans, LLM generations; off without keys | Built, no live server yet; no app code attaches scores | D015, `wbs/7.1-tracing`, `wbs/6.1-llm-tracing` |
@@ -161,7 +161,7 @@ Each modality has an evidence weight, a cap, and a rule for who gets offered it.
 | Daily problem set (10–15 mixed questions, Kota-style DPP) | Standard, interleaved across 2–3 skills; interleaving helps (Brunmair and Richter 2019) | Yes | Everyone; size from bite length |
 | Revision card swipe (done or not) | Self-report: schedules a review, never moves θ | No | Everyone |
 | Timed mock test | Item-level, flagged timed; counts toward Hard | Yes, Hard needs it | Goals with a timed exam: placement tests, GATE, UPSC prelims |
-| Mock interview (voice) | LLM rubric score → weak to medium weight, capped until the judge agrees with people (3.5) | Not alone | SDE, AI and PM goals; UPSC (personality test) |
+| Mock interview (voice) | Historical model-rubric proposal. E8 uses a fixed code recipe (`04e` §9) | Not alone | SDE, AI and PM goals; UPSC (personality test) |
 | Role play (voice, e.g., a founder pitch or a stakeholder) | As mock interview | Not alone | PM, founder, UPSC |
 | Build or project | Rubric plus a short viva on their own work (CARD-14) | Milestone | SDE, AI |
 | Say-back | Existing browser checklist | Medium | Everyone |

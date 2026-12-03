@@ -20,7 +20,7 @@ Questions the Professor writes during a conversation are allowed for **practice 
 | Q1 | Past papers, tutorials, assignments | A model solves it, then checks G3 and G4 confirm | ME and Econ: 2,214 department questions waiting for an answer key (*computed*) |
 | Q2 | **Parametric variants** of a numeric or code question: the same structure with new numbers, answer computed by code | Code, not a model | Turns one good past-paper numeric into 5 to 10 clean variants. The isomorphic-bank literature pairs the model with code because models get numbers wrong (arXiv 2602.05114) |
 | Q3 | Derived from one note or one licensed resource (today's `derived`) | Model, grounded in the cited chunk | Empty units that have notes |
-| Q4 | Scenario and rubric tasks for Founder and Designer: "Here is a pricing page. Which metric would you track first?", or "Critique this screen against three of the laws of UX" | Rubric scored by a model judge, checked on a gold set | The 0-question goals |
+| Q4 | Scenario and rubric tasks for Founder and Designer: "Here is a pricing page. Which metric would you track first?", or "Critique this screen against three of the laws of UX" | Historical model-rubric proposal. E8 replaces it with fixed code marking and feedback after scoring (`04e` §9) | The 0-question goals |
 | Q5 | Live, during a conversation | Model | Practice only, never proof |
 
 **Targets per practice unit** [untested, set from the PS depth target and the 5-question floor]: 5 or more gradable questions, at least 1 per difficulty band, at least 2 auto-gradable. For the SDE and AI goal-needed units in CSE that means about 1,500 to 2,500 new or newly keyed questions, mostly Q1 and Q2. That is affordable offline on the low-effort model.
@@ -222,7 +222,7 @@ So the policy below can be used once the timed transcripts are found and their l
 | KG-12 | P1 | Students can report a question as wrong, and 2 reports quarantine it | Report one question twice from two profiles. It disappears from selection and appears in the admin review queue |
 | KG-13 | P1 | Video citations show a timestamp only after an entailment check, otherwise the whole video | On the 50-claim gold set, 90% of shown timestamps fall in the gold segment, and failed checks show the whole video |
 | KG-14 | P2 | Model-examinee calibration (G7) gives each item a difficulty and discrimination before launch | The release report shows, per item, how many of the 9 model and effort combinations answered it right |
-| KG-15 | P2 | Founder and Designer units have rubric tasks scored by a judge checked on a gold set | The judge agrees with the hand-scored gold set on at least 80% of items |
+| KG-15 | P2 | Founder and Designer open work uses fixed code marking (E8, M1) | Check agreement with team marks before freezing thresholds (`04e` §9) |
 | KG-16 | P2 | A unit drops one level when a review is missed | Skip a due review in the admin time-travel control. The unit's level drops by one |
 | KG-17 | P0 | Questions that need a figure or an earlier part are flagged at build time and never served without it | In the admin page, filter by `needs_figure`. None of those items appears in a student's practice unless a figure is attached |
 | KG-18 | P1 | Each profile shows its branch-to-goal fit: the share of the goal's weighted skills its own timetable can teach for credit | Create an ME and a CSE profile with the same goal. The admin page shows different fit numbers, and the plans differ in self-study share |

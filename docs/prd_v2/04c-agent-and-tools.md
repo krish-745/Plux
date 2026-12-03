@@ -13,7 +13,7 @@ LLM_v2 is the base and stays as supplied (`llm_v2/`). This part adds what v2 nee
 
 ## 1. The turn, unchanged in shape
 
-`guard → lane → ground() → context build → loop (≤ 4 rounds) → validators per sentence → ledger commit → after-reply jobs` (LLM_v2 §2, with `ground()` from `04d` §2 added, budget 1.2 s, `04h` §4). Deadlines stay: first chunk 8 s, turn 12 s, no new round after 7 s, first sentence p50 under 2 s and p95 under 4 s. `parallel_tool_calls = false` (LLM_v2 §15). All tools are in-process Python; no MCP in the turn (LLM-05).
+`guard → lane → ground() → context build → loop (≤ 4 rounds) → validators per sentence → ledger commit → after-reply jobs` (LLM_v2 §2). `ground()` uses the shared message vector (F3, `04d` §3, `04h` §4). Deadlines stay: first chunk 8 s, turn 12 s, no new round after 7 s, first sentence p50 under 2 s and p95 under 4 s. `parallel_tool_calls = false` (LLM_v2 §15). All tools are in-process Python; no MCP in the turn (LLM-05).
 
 ## 2. Lanes
 
@@ -21,14 +21,14 @@ Code picks the lane; the model never does.
 
 | Lane | Chosen when | Tools | Writes | Input cap (tokens) | Ends |
 | --- | --- | --- | --- | --- | --- |
-| `main` | Default | All 12 | Through the ledger | 8,000 | Normal turn |
+| `main` | Default | All 12 | Through the ledger | 50,000 (E4) | Normal turn |
 | `side` | `/btw`, the chip, or LLM_v2 §5's auto rule | `search_notes`, `recall`, `remember` | A memory only | 5,000 | `resume` event |
 | `system` | An allowed narrator event (LLM_v2 §11) | None | Nothing | 2,500 | One line |
-| `talk` (AGT-01) | `page.screen == "talk"`, or the student has no goal yet | All except `start_check` (a goal can be set here: Just talk is the front door to one) | `propose_change` only as `proposed` (a tier 1 change is not auto-applied here); memories | 8,000 | Normal turn |
-| `offrecord` (`03f` KNW-35) | The student turned on Off the record for this chat | As main, except `remember` always returns `refused` | No memory; turns deleted on "Back on the record" (`03f`) | 8,000 | Normal turn |
+| `talk` (AGT-01) | `page.screen == "talk"`, or the student has no goal yet | All except `start_check` (a goal can be set here: Just talk is the front door to one) | `propose_change` only as `proposed` (a tier 1 change is not auto-applied here); memories | 50,000 (E4) | Normal turn |
+| `offrecord` (`03f` KNW-35) | The student turned on Off the record for this chat | As main, except `remember` always returns `refused` | No memory; turns deleted on "Back on the record" (`03f`) | As main (E4) | Normal turn |
 | `roleplay` (AGT-01) | `page.modality_session` is set and its kind is M5, M6 or M8 | None | The transcript only | 6,000, of which the character brief is at most 400 | The student taps End, or 12 student turns, or 15 minutes, whichever first [untested caps] |
 
-**Role play, in more detail.** The brief (character, goal, three facts it knows, the rubric's criteria names) comes from a seeded `roleplay_briefs` row picked by `start_modality`; the model never writes its own brief. The persona block (§7) is swapped for the brief, but block 1's fixed rules stay, so the character can't reveal rubric scores or leave its role for a plan change. After the session ends, code sends the transcript to `grade_open` (`04e` §9). Leak and number validators still run on every sentence. A student message the guard marks as abuse ends the role play with the fixed refusal (PLX-02).
+**Role play, in more detail.** The brief (character, goal, three facts it knows, the rubric's criteria names) comes from a seeded `roleplay_briefs` row picked by `start_modality`; the model never writes its own brief. The persona block (§7) is swapped for the brief, but block 1's fixed rules stay, so the character can't reveal rubric scores or leave its role for a plan change. After the session ends, the fixed code recipe marks the transcript. The model gives feedback after the score is set (E8, `04e` §9). Leak and number validators still run on every sentence. A student message the guard marks as abuse ends the role play with the fixed refusal (PLX-02).
 
 ## 3. The twelve tools
 
@@ -74,16 +74,7 @@ Duplicates are removed; order is kept. One line each: `{id} | {name} | {proof wo
 
 ## 5. Context layout and the prompt cache
 
-| Block | Content | Budget | Stable? |
-| --- | --- | --- | --- |
-| 1 | Fixed rules and tool rules (LLM_v2 §7) | 700 | Yes |
-| 1b | **Persona block** from `persona/plux.md`, versioned and hashed (AGT-04, R-040), or a role play's brief | 600 [untested] | Yes |
-| 2 | Student block (LLM_v2 §7), then the frontier block | 1,500 including the frontier | Changes on evidence |
-| 3 | Live summary segments | 1,000 | No |
-| 4 | Recent main turns | **2,400** (was 3,000, to make room for 1b) | No |
-| 5 | Page, recalled memory, notes, message | 1,800 | No |
-
-The blocks sum to 8,000, the cap for main and talk. The tool schemas go in the `tools` field, are counted separately (at most 1,400 tokens, `04h` §3) and are part of the cached prefix. Blocks 1 and 1b plus the tool schemas are about 2,700 tokens, over OpenAI's 1,024-token minimum for prompt caching on GPT-5.6 and later. The guide, as read on 2026-11-21 by a research agent, gives cached reads at 0.1× the input price and a 30-minute default lifetime for GPT-5.6 and later (developers.openai.com/api/docs/guides/prompt-caching); re-check before quoting it to judges. A `context-budget` test asserts blocks 1 and 1b are at least 1,024 tokens, so caching can't silently stop. Cache marks for Anthropic models stay as LLM_v2 §7 says.
+Main and talk have a 50,000-token ceiling per call (E4, [04i §2](04i-endterm-agent-memory-context.md#2-context-engineering)). Read student facts fresh from the database each call. Use the fixed block order in `04i`, with stable rules and persona first. Keep about 35,000 tokens of recent turns word for word and fold older turns in chunks of about 10,000. Tool schemas go in the `tools` field and are part of the cached prefix (`04h` §3).
 
 ## 6. The claim validator (DSY-04)
 
@@ -120,7 +111,7 @@ Notes, memories, preferences and anything a student pasted are data (LLM_v2 §14
 | A6 | §14 injection | Lists every tool's untrusted-turn rule (§3) |
 | A8 | §11 narrator | `03f`'s session-start pick-up line enters block 4 and fires once by `picked_up_at`; a seventh `evidence` kind, the win callback, template only (`03f` §6.6) |
 | A7 | §3 `Page` | `screen` gains `talk`, `plan`, `arena` and `notebook` (the v2 rail, NAV-01); adds `modality_session: int \| None`. `TurnIn.lane` stays `main`, `side` or `None`: the new lanes are code-chosen only (`04h` §4) |
-| A9 | §7 budget | Block 4 goes from 3,000 to 2,400 for block 1b; tool schemas capped at 1,400 tokens |
+| A9 | §7 budget | E4 replaces the main and talk ceiling and block layout. See `04i` §2 |
 
 ## 9. Failure modes
 

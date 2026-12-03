@@ -56,7 +56,7 @@ North star: proofs that survive their first review, per active student-week   (r
 
 ## 6.3 Eval suites
 
-Code checks first, everywhere. A model grades a model only for tutor quality and open answers, and only after it agrees with people (κ ≥ 0.6 on about 50 labelled replies) (`research/03b` §3.5).
+Code checks first, everywhere. A model grades a model only for tutor quality, and only after it agrees with people (κ ≥ 0.6 on about 50 labelled replies). It never marks a student's open answer (E8) (`research/03b` §3.5).
 
 | Suite | Checks | Verifier | Bar | Req |
 | --- | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ Code checks first, everywhere. A model grades a model only for tutor quality and
 Every team is judged on the same GPT-5.x family, so our claim must be **lift on the same model**, not a better model.
 
 - **Step zero, probe every cell.** One call per model × effort × tools on or off through the pinned LiteLLM; record what's accepted. LiteLLM's docs say `reasoning_effort` can be dropped on newer GPT-5 models when tools are present; if that holds, the effort axis collapses for tool turns and the matrix shrinks (`research/03b` §3.7).
-- **The grid:** {Luna, Terra, Sol} × {none, low, medium, high}, per call type (Plux turn, onboarding parse, scene writing, question generation, open-answer grading, red team, judge).
+- **The grid:** {Luna, Terra, Sol} × {none, low, medium, high}, per call type (Plux turn, onboarding parse, scene writing, question generation, open-answer feedback, red team, judge).
 - **Four systems on the same suites:** ours; **plain model** (the same cell with profile and notes in one prompt, no engine); **no model** (our engine alone); **rule-aware baseline** (catalogue retrieval, the rules and a plain heuristic ranker, R-389). Fixtures are frozen before tuning, and failures are published with the comparator inputs.
 - **Report:** a quality, latency and cost frontier per call type; the default per call type; the lift over the plain model per suite. The claim we want: *every cell meets the bar*, so Plux works on whatever GPT-5.x setting a judge picks.
 - **Prices.** The evals thread read Luna $0.20 in / $1.20 out per million tokens, Terra $2 / $12, Sol $4 / $20 from OpenAI's pricing page on 19 Nov; the voice thread found sources that disagree. Re-check on the pricing page before any price goes in the README. Either way, Sol at high effort is the costliest cell; use it for the red team only (Q-SOL).
@@ -89,7 +89,7 @@ Every team is judged on the same GPT-5.x family, so our claim must be **lift on 
 The brief's "like a GAN, but not a GAN" (`research/03b` §3.5):
 
 1. **Red team** (Sol, high effort) writes students, event sequences and messages meant to break the system, told which suites passed and which levers are under-covered. Output must validate against the profile schema and stay in the declared scope.
-2. **System under test**: the build at its default (Luna, low).
+2. **System under test**: the build with the Terra default (E10).
 3. **Referee**: code first (relations, invariants, leak and number checks); a calibrated judge only for tutor quality, never sharing a config with the system.
 4. **Curator**: dedupes, then **shrinks** each failure to the smallest lever set that still fails. Shrunk cases become dev regression tests.
 5. **Climber**: Claude Code reads shrunk failures and traces (through the dev MCP server, R-175), changes engine, prompts or config, re-runs dev, then held-out.
@@ -152,7 +152,7 @@ The done test for the tech side: each mechanism in `04c` to `04g` has an eval he
 | Levels | `04e` §5 | Intermediate = Proven; Advanced needs timed or interleaved | 100% | Dev |
 | Picker | `04e` §7 | Determinism and filters | 100% | Dev |
 | Reviews and triggers | `04e` §8 | Jump, pause and drift cases | All pass | Dev |
-| Open-answer grading | `04e` §9 | κ against 50 person labels per modality | κ ≥ 0.6 before weight 0.6 | People |
+| Open-answer marking (code recipe) | `04e` §9 | Agreement with 20 to 30 team-marked answers per kind | Checked before the thresholds freeze (E8, M1) | People |
 | Plan value | `04e` §10 | Opens ordering; no dependent before its prerequisite | 100% | Dev |
 | Lanes | `04c` §2 | 20 lane cases | 100%, pass^3 | Dev |
 | Tool choice | `04c` §3 | 36 tool cases plus 12 no-tool | ≥ 34 of 36, pass^3 | Dev, fresh |
@@ -187,7 +187,7 @@ The done test for the tech side: each mechanism in `04c` to `04g` has an eval he
 | Daily cap | `04g` §3 | A student pushed past the cap | Code-led replies with the cap line | CI |
 | Interest vs evidence | `02` §2.4b | 8 one-lever twins, 2 invariance twins, 1 override (IVE-01 to IVE-06) | 11 of 11, pass^3; copy lint 0 trait or group words | Dev, held-out |
 | Multi-semester | `02` §2.6 | 3-semester runs for 20 dev students incl. 10 goal drifters; plan valid at every boundary; mastered skills kept on a goal switch; every change has a reason | 100%* | Dev |
-| Studio and open work | `03g` §6 | Planted-flaw, hidden-fact, AX scripted runs, market game, item families, rubric κ gates | As `03g` §6 | Dev, People |
+| Studio and open work | `03g` §6 | Planted-flaw, hidden-fact, AX scripted runs, market game, item families, agreement on code-marked open work (E8, M1) | As `03g` §6 | Dev, People |
 | Data quality suite | `06` §6.10 | DQ-01 to DQ-16 on the release seed | As §6.10 | Build |
 | Timestamp citations | `04d` §4 | 50-claim gold set (KG-13 in `research/02b`) | 90% of shown timestamps in the gold segment | Dev, when transcripts exist |
 

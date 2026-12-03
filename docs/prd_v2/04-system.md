@@ -10,7 +10,7 @@ depth: "This part fixes what each system must do and the split between code and 
 
 ## 4.1 What code does and what the model does
 
-The PS asks us to justify the split (§5). v2 keeps v0.2's rule, **the agent proposes, code checks, the student decides** (PRN-03), and sharpens it: **numbers, rules, answers and state belong to code; words, voice, character and judgement calls on open answers belong to the model.**
+The PS asks us to justify the split (§5). v2 keeps v0.2's rule, **the agent proposes, code checks, the student decides** (PRN-03), and sharpens it: **numbers, rules, answers and state belong to code; the model supplies words, voice, character and feedback after the score (E8).**
 
 | Job | Code | Model | Why |
 | --- | --- | --- | --- |
@@ -19,7 +19,7 @@ The PS asks us to justify the split (§5). v2 keeps v0.2's rule, **the agent pro
 | Next step, change cards and their numbers | All | Writes the one-line reason, checked for numbers not in the facts [built] | Explanations must not invent |
 | Fit band, CPI runway, readiness, oracle ceiling | All | None | Deterministic and explainable |
 | Grading objective items | All [built] | None | "Answers are worked out by code" (v0.2 BRD-12) |
-| Grading open answers (interviews, role plays, answer writing, vivas, say-back) | Scores the matches against a reference list and applies the threshold; same answer, same score | Classifies the student's text against the reference list; never assigns a score | Organisers: no LLM-only grading (`04e` §9, R-391) |
+| Grading open answers (interviews, role plays, answer writing, vivas, say-back) | Marks with a fixed recipe made when the item is created: required points, structure checks, wrong-idea phrases, closeness to model answers, one formula; same answer, same score | Plays the interviewer or character and gives feedback after the score is set; never scores or classifies (E8, M1; `04i` §6) | Organisers: no LLM-only grading (`04e` §9, R-391) |
 | Writing Board scenes | Validator, component answers, cache, stock fallback | Writes the scene JSON | Variety needs a model; correctness needs code |
 | Generating questions | Gates (§4.3) | Drafts items and distractors | The bank must grow; keys must be right |
 | Conversation, Just talk, role plays, voice | Guard, lanes, tool permissions, validators, ledger (LLM_v2 §2) | Talks, picks tools | Character lives here |
@@ -30,13 +30,13 @@ The PS asks us to justify the split (§5). v2 keeps v0.2's rule, **the agent pro
 Today (MVP 1.1, `experiments/prototype_1/` behind `prototype/api/engine.py`) [built]:
 
 - **Belief:** Beta grade buckets plus a hidden-Markov mastery probability with forgetting, and an Elo ability with item difficulty from a frozen calibration. Pure functions: the same events give the same state.
-- **Proof rule:** preset `d017`: at least 3 checks, two passes on different items, the latest not a miss, Elo at least 0.85 (D017). D019 proposes a faster Elo step while the bank is thin.
+- **Proof rule:** Proof-3 sets `confident_elo`. Proven needs two right answers on different questions, a latest answer that is not a miss, and a 90% confidence lower bound of at least 0.75. Revert to `d017` if an eval reports false Proven above 1%.
 - **Struggle:** wheel-spin, 10 tries without 3 right in a row (D017).
 - **Reviews:** fixed ladder 1, 3, 7, 14, 30, 60, 120 days, at most 8 a week (D017).
 - **Triggers:** admin edit, goal switch, student override, struggle, completed but unproven, proven, goal out of reach.
 - **Planner:** CP-SAT with programme core and slots, odd and even offerings, prerequisites, credit caps, mutex pairs, and a minimal conflict set when nothing fits; an independent `verify.py`.
 
-v2 asks the engine for more. Each is a requirement in `05`. **Mechanism: `04e`** (one model with two branches for Q-ENGINE, belief, practice units, evidence weights, levels, item selection, reviews, triggers, plan ordering).
+v2 asks the engine for more. Each is a requirement in `05`. **Mechanism: `04e`** (the current engine and optional admin shadow (N5, F5), belief, practice units, evidence weights, levels, item selection, reviews, triggers, plan ordering).
 
 | ID | Engine capability | Why |
 | --- | --- | --- |
@@ -58,7 +58,7 @@ Requirements (method in `research/02_knowledge_graph.md`; **mechanism: `04f`**, 
 - **QB-01 Item families with computed answers [new].** A template plus a small program that generates fresh values and computes the key (a tree insert, a SQL query on a seeded table, a probability, a contrast ratio). Infinite unseen variants, keys guaranteed by code. This is how the bank grows **without giving up the deterministic loop**.
 - **QB-02 Generated items pass gates before any student sees them.** At minimum: the key is recomputed or independently solved; several model solvers agree; distractors are each wrong for a stated reason; no near-duplicate; mapped to a skill and a difficulty estimate; a human samples a share. Items that fail stay `proposed` and unused.
 - **QB-03 Past papers first.** Institute past-paper questions (about half the bank) are the most trusted source and are labelled with their year (v0.2 LOOP-18).
-- **QB-04 Coverage target for the demo goals:** at least 3 quick questions on **every** topic the deep goals need, before 29 Nov. D019 says to switch the proof rule back to plain bar + Elo at 60% coverage of 3 or more.
+- **QB-04 Coverage target for the demo goals:** at least 3 quick questions on **every** topic the deep goals need, before 29 Nov. Proof-3 settles D019 with a confidence rule (R-025).
 - **QB-05 Pre-generated answers are checked.** Every stored key, including old ones, goes through the same gates (the brief's OQ: "how can we ensure our answers are correct?"). A key that fails is retired, not fixed silently.
 - **QB-06 Calibration from use.** Item difficulty moves with real and simulated answers; badly behaving items (everyone gets it right, or strong students fail it) are flagged in admin.
 
@@ -90,14 +90,14 @@ Plux's turn architecture is specified in `LLM_v2` ("Plux, live", supplied by the
 
 ## 4.6 Voice
 
-Product requirements are in `03` §3.4 (VOX-01 to VOX-06). Constraints for the build: inside the compose project, no GPU, total images under 5 GB, models baked in at build time and passing with no network, permissive licences recorded, and every model call (including speech, where possible) routed through LiteLLM. LLM_v2 §12 picked a cascade with push-to-talk and a spike first; the v2 brief asks for a two-stream, realtime-like design. Choice, latency budget and fallback: `research/04_voice_tech_genui.md`; its call types, budgets and degraded mode sit with every other call in `04g`.
+Product requirements are in `03` §3.4 (VOX-01 to VOX-06). Constraints for the build: inside the compose project, no GPU, total images under 5 GB, models baked in at build time and passing with no network, permissive licences recorded, and every model call (including speech, where possible) routed through LiteLLM. LLM_v2 §12 picked a cascade with push-to-talk and a spike first; the v2 brief asks for a two-stream, realtime-like design. Choice, latency budget and fallback: `research/04_voice_tech_genui.md`; its call types, budgets and degraded mode sit with every other call in `04g`. Voice is back in scope. The speech model and image contents are open (Voice-1, supersedes E14).
 
 ## 4.7 The model layer
 
 **Mechanism: `04g`** (every call type with its default, caps, timeout, schema and fallback; latency and cost budgets; the egress allowlist; degraded modes).
 
 - **LLM-01** Every model call goes through LiteLLM, configured by `LLM_MODEL`, `LLM_API_KEY`, `LLM_API_BASE` and `EMBEDDING_MODEL` (PS §5) [built]. No model names in code or image (I-503 found one in the image; to fix).
-- **LLM-02** Default **GPT-5.6 Luna at low effort**, stated in the README and `.env.example` as the model we tuned on (judges' answer). Luna, Terra and Sol at none, low, medium and high are the benchmark grid. The evaluation uses **GPT 5.x models with a context window of at least 200K** (endterm guidelines), so every default and benchmark cell must be a GPT-5.x id; `gpt-6-luna` in the MVP's `.env.example` is wrong and is replaced. A start-up probe records each model's context window and hides any under 200K. Exact id strings still to confirm (`10` Q-MODEL).
+- **LLM-02** The backend default is `openrouter/openai/gpt-5.6-terra` through LiteLLM 1.109.1 (E10). State the tested model in the README and `.env.example`. Luna, Terra and Sol at none, low, medium and high remain the benchmark grid. The endterm guidelines require GPT-5.x with at least 200K context. Verify the other aliases and supported settings with the probe (`10` Q-MODEL).
 - **LLM-03** **Model and effort per call type**, set in admin, overridable per request by the picker (MDL-01 to MDL-03) [built in part: `LLM_MODEL_BY_CALL` and effort per call].
 - **LLM-04** **Tool calling, structured outputs, streaming, usage and cost per call**, through LiteLLM (LLM_v2 §15).
 - **LLM-05** **MCP.** The brief wants MCP; LLM_v2 §15 ruled it out for the turn loop (it adds a process and a protocol for in-process tools). Recommendation (`research/04` §3.2): keep in-process tools for the student's turn, and add a **dev-only MCP server** inside compose, under a profile that is off by default, wrapping the admin and eval API, so Claude Code can hill-climb against the real system. It never runs in the judged build, so the egress test is unchanged (R-175, Q-MCP). Detail and the LiteLLM audit: `research/04_voice_tech_genui.md`.

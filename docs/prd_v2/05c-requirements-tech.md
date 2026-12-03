@@ -15,14 +15,14 @@ Written 2026-11-21 under the product lead's delegation ("whatever you feel, put 
 
 | ID | Requirement | Acceptance check | Part | Sources | Stream | Slice |
 | --- | --- | --- | --- | --- | --- | --- |
-| R-246 | **Engine branch A with a shadow** (Q-ENGINE): fast-K bar + Elo ships (R-025); prototype 2's cautious-bound rule runs on the same events and is logged beside it; the switch needs the e12 harness to show false Proven ≤ 5% and checks per proof ≤ arm c's on both cohorts | Admin shows both rules' verdicts per unit; the e12 report has arm d; no student-facing state reads the shadow | `04e` §1 | D017, D019, `research/03a` | 5 | S2 |
+| R-246 | **Current engine and optional shadow** (N5, F5). Proof-3 sets the live proof rule (R-025). Prototype 2 is off by default and admin-only when enabled | Enabling `ENGINE2_SHADOW` exposes comparison results in the admin lab. Student proof and plans read only the live engine | `04e` §1 | N5, F4, F5 | 5 | S2 |
 | R-247 | **Practice units as states**: each answer updates the tagged skills and each of their units once; unit ids are a hash of members; with Q-UNIT no, every unit is one skill | Replay with Q-UNIT on and off gives the same skill states; unit ids are unchanged when the bank is; every goal-needed skill sits in exactly one unit | `04e` §3 | `research/02` §4.2 | 4, 5 | S1 |
 | R-248 | **Evidence weight in named factors**: source, mode, hints, time, confidence and `tests` weight, each stored on the evidence row | The "why" view lists each factor for one answer; a live conversation question writes w ≤ 0.3 and never proves | `04e` §4 | `research/03a` §2.5, §2.10 | 5 | S1 |
 | R-249 | **One picker for every intent** with hard filters (loaded bank version, trust for proof, no `needs_figure`, not seen in 14 days, not Notebook-saved) and a hashed tie-break | Same state, same pick on 120 students; an empty set returns a reason, never a relaxed filter | `04e` §7 | `research/03a` §2.3 | 5 | S2 |
 | R-250 | **Calibration and percentile**: nightly batch per item; `calibrated` at 30 answers; percentile shown only with 5+ calibrated items in the unit | A replayed log gives the same b values; a unit with 4 calibrated items shows no percentile | `04e` §6 | `calibrate.py`; arXiv 2601.09953 | 5 | S2 |
 | R-251 | **FSRS-6 in shadow** on the ladder (D017); the switch needs 1,000 real reviews and a lower held-out log loss | Each review row carries the ladder's recall and FSRS's; the switch report runs from admin | `04e` §8 | srs-benchmark | 5 | S2 |
 | R-252 | **Triggers with their inputs logged**: CUSUM drift (k 0.1, h 1.5), forgetting, gap, T8 to T11; a declared pause suppresses them | The trigger log row for each firing lists its inputs; the CUSUM sim case fires; a declared exam week fires nothing | `04e` §8 | `research/03a` §2.4 | 5 | S2 |
-| R-253 | **Open answers graded 3 times** with the agreement rule (within 1 point on every criterion), weight 0.3 until κ ≥ 0.6 on 50 person labels | An answer where one grading differs by 2 is `ungraded`; the weight in force is shown per modality in admin | `04e` §9 | `research/03a` §2.9 | 6, 2 | S3 |
+| R-253 | **Open answers marked by the code recipe** (E8, M1; no model in the grading), partial weight. Tune thresholds on 20 to 30 team-marked answers per kind, then freeze them | The same answer marked 10 times gives one score; the model's feedback arrives after the score and cannot change it; the weight in force is shown per modality in admin | `04e` §9 | `research/03a` §2.9 | 6, 2 | S3 |
 | R-254 | **Plan value score with its factors stored** (need, gap, opens, urgency, due); exam mode orders by marks | A change card names the factor that moved; two cards equal but for opens keep the higher first | `04e` §10 | DSY-06, DAT-01 | 5 | S2 |
 
 ## 5c.2 The agent (`04c`)
@@ -116,9 +116,9 @@ Sizes are working days for one agent-paired engineer [untested estimates]. S1 ha
 
 **Critical paths** (a slip on any line moves the demo):
 
-1. **Bank → proof:** R-026 trust column → R-278 fast lane (25 Nov) → release report → **27 Nov go/no-go** (`04f` §5b) → R-027 coverage (29 Nov). If it misses: fast-K stays, thin units show the honest card, the demo leads with units that pass.
+1. **Bank → proof:** R-026 trust column → R-278 fast lane (25 Nov) → release report → **27 Nov go/no-go** (`04f` §5b) → R-027 coverage (29 Nov). Proof-3 sets the live proof rule (R-025). Thin units show the honest card.
 2. **Agent:** LLM_v2 W1 → R-256 strict tools → R-257 and R-259 (paths, claim validator) → R-255 lanes → R-253 grading.
-3. **Engine:** R-247 and R-248 → R-249 picker → R-246 shadow → the e12 arm d run → the Q-ENGINE call by 28 Nov.
+3. **Engine:** N5 keeps the current engine. R-246 covers the optional admin shadow (F5).
 4. **Retrieval:** T030 merged → R-260 → R-261 and R-263.
 
 Stream 6's 8.25 days across S1 to S3 is the tightest load; if it slips, the proposed cut order is R-255 (role play, `start_modality` falls back to text mocks), then R-261 (the fuse), then R-274, each saving 0.5 to 1.5 days. Nothing is cut without the product lead's yes.

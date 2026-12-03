@@ -145,7 +145,7 @@ WHERE c.summary <> '' AND NOT EXISTS (SELECT 1 FROM student_summary_segments s W
 
 ## 7. Context window and budget
 
-**Layout of every chat call.** Stable parts first, so a provider's prompt cache can hit.
+**Earlier prompt layout.** E4 supersedes this layout for main and talk. Use the fixed block order in [04i §2](../04i-endterm-agent-memory-context.md#2-context-engineering). The table records the earlier LLM_v2 allocations.
 
 | #   | Role   | Content                                                                                                                                    | Budget (tokens) | When over                                         |
 | --- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------- | ------------------------------------------------- |
@@ -155,7 +155,7 @@ WHERE c.summary <> '' AND NOT EXISTS (SELECT 1 FROM student_summary_segments s W
 | 4   | turns  | Recent main turns                                                                                                                          | 3,000           | Oldest dropped, never below 4 turns               |
 | 5   | user   | `<page>` block, recalled memory bodies (400), retrieved notes (1,200), then the message                                                    | 1,800           | Notes first, then memory bodies                   |
 
-- **Total cap 8,000 input tokens for a main turn**, 5,000 for a side turn, 2,500 for an unprompted line, 4,000 for onboarding. Reasons: lower latency and cost, and the long-context evidence (LongMemEval: 0.870 with only the needed evidence against 0.606 with full history).
+- **Main and talk ceiling: 50,000 tokens** (E4, [04i §2](../04i-endterm-agent-memory-context.md#2-context-engineering)). The side turn stays at 5,000, an unprompted line at 2,500 and onboarding at 4,000.
 - **Everything that changes per turn goes in block 5.** No timestamps or counters in blocks 1 to 3.
 - [new, `03f` §3.5] **Inside block 2's 1,500:** profile, goal and constraints 250; plan head 250; preferences 150; frontier (DSY-02) 150; core card (the 8 newest active `about` and `learning` rows, one line each) 250; this semester's arc 150; memory index 300. **Inside block 5's 1,800:** `<page>` and today's date 150; due follow-ups (at most 3, each with an absolute date) 150; recalled bodies 400; notes 850; the message at least 250. When block 2 is over: index first, then core-card rows by recall score, then the arc down to its wins line. `episode`, `life` and `followup` rows stay out of the index (a 32-row index measured about 600 tokens) and come back through recall and the due list. Estimated at chars ÷ 4 on a mock profile; R-310 measures it with `token_counter`.
 - [new, `03f` §6.6] **The visit's session-start line enters block 4** as its first assistant turn, so a reply to "How did {skill} go?" has its referent. Other `system` lines stay out (§11; drift row in `10`).
@@ -252,8 +252,8 @@ def save_memory(self, sid, type_, name, description, body, source, turn_id=None,
 
 **Read path**
 
-- **Index, always in block 2:** `name: description` for every active, unexpired row, locked first, then by `last_used_at`.
-- **Bodies, on demand:** code runs `websearch_to_tsquery('simple', message)` against `search`, takes the top 3 by `ts_rank` above 0.05, and puts their bodies in block 5. It sets `last_used_at`. The `recall` tool does the same for a query the model writes.
+- **Index, in the memory index block (E4, `04i` §2):** `name: description` for every active, unexpired row, locked first, then by `last_used_at`.
+- **Bodies, on demand:** code runs `websearch_to_tsquery('simple', message)` against `search`, takes the top 3 by `ts_rank` above 0.05, and puts their bodies in the page and matching-memory block (E4, `04i` §2). It sets `last_used_at`. The `recall` tool does the same for a query the model writes.
 - **No embeddings.** Add them only if the `memory` eval set shows a miss that full-text search cannot fix, and then through `EMBEDDING_MODEL` and the door.
 - [new, `03f` §6.4] **Ranked, not just matched.** `score = 0.45·relevance + 0.20·recency + 0.20·importance + 0.15·frontier`, where relevance is `ts_rank` normalised over the student's rows, recency is `exp(-days / half_life)` (14 days for `episode`, 60 for the rest; `goals` and locked rows don't decay), importance is fixed by type (goals 1.0, followup 0.9, life 0.7, learning and confusion 0.6, about 0.5, pointers and episode 0.4), and frontier is 1 when `skills` meets the frontier or its direct neighbours (DSY-05). The top 3 at 0.35 or more go to block 5, and one of the 3 slots is kept for the best graph match (frontier, resolved skill or a direct neighbour), exempt from the floor (Q-RECALL-AGE). All weights [untested]; the continuity eval sweeps them (`03f` §8 E1).
 - [new, `03f` §6.6] **Due follow-ups,** read lazily on the visit's first `GET /thread`: active rows with `due_at <= now()` and `picked_up_at IS NULL`, plus calendar exams 1 to 7 days past, TODO-03 returns and the last episode's `stuck_at`. Code picks at most one for the session-start line by `03f` §4.1's order and KNW-NEVER, and sets `picked_up_at` when it's shown. The **arc** is rebuilt lazily at the week's first open (LOOP-10): one `complete_json(call_type="arc")` call, 200 tokens out, counts code-filled.
