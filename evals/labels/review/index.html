@@ -71,6 +71,20 @@ h1 { font-size: 22px; letter-spacing: -.015em; margin: 0; }
 .pill.accent:hover { background: var(--brand-hover); }
 .pill.accent .kbd { background: transparent; color: var(--white); border-color: rgb(255 255 255 / .5); }
 .flag { background: var(--butter); color: var(--maroon); border-radius: var(--r-sm); padding: 6px 10px; font-size: 13px; font-weight: 560; }
+.nobj { display: grid; gap: 6px; }
+.nobj.inner { border-left: 2px solid var(--g100); padding-left: 10px; }
+.nrow { display: grid; grid-template-columns: 170px 1fr; gap: 10px; align-items: baseline; }
+.nkey { font-size: 13px; font-weight: 600; color: var(--g700); }
+.nlist { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.muted { color: var(--g500); font-style: italic; }
+.cmp { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--g100); }
+.cmp tbody th { width: 160px; font-size: 13px; color: var(--g700); font-weight: 600; }
+.cmp thead th.good { color: var(--pine); } .cmp thead th.bad { color: var(--danger); }
+.cmp tr.diff td { background: #fffbe6; }
+.opts2 { display: grid; gap: 8px; }
+.opt2 { border: 1px solid var(--g100); background: var(--n50); border-radius: var(--r-md); padding: 10px 14px; }
+.opt2.expert { border-color: var(--pine); background: var(--mint); }
 .text.muted { color: var(--g500); font-style: italic; }
 .opts { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
 .opts li { border: 1px solid var(--g100); border-radius: var(--r-sm); padding: 8px 12px; background: var(--n50); }
@@ -201,7 +215,7 @@ function tex(src) {
 function inline(text) {
   const nodes = [];
   for (const part of text.split(/(\$\$?[^$]+\$\$?)/g)) {
-    if (/^\$/.test(part)) { nodes.push($("span", { class: "math" }, tex(part.replace(/^\$\$?|\$\$?$/g, "").trim()))); continue; }
+    if (/^\$/.test(part) && !/^\$\$?[\d.,]/.test(part)) { nodes.push($("span", { class: "math" }, tex(part.replace(/^\$\$?|\$\$?$/g, "").trim()))); continue; }
     for (const bit of part.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/g)) {
       if (/^\*\*.+\*\*$/.test(bit)) nodes.push($("b", {}, bit.slice(2, -2)));
       else if (/^`.+`$/.test(bit)) nodes.push($("code", {}, bit.slice(1, -1)));
@@ -261,15 +275,54 @@ function viewTag(v) {
         $("span", { class: "w" }, t.weight || "—"))))),
     v.stem ? field("Shared stem", v.stem) : null, field("Question", v.question)];
 }
+function human(key) { const k = String(key).replace(/_/g, " "); return k.charAt(0).toUpperCase() + k.slice(1); }
+function nice(v, depth = 0) {
+  if (v === null || v === undefined || v === "") return $("span", { class: "muted" }, "(none)");
+  if (typeof v === "boolean") return $("span", { class: "badge" }, v ? "Yes" : "No");
+  if (typeof v !== "object") return $("span", { class: "text" }, rich(String(v)));
+  if (Array.isArray(v)) {
+    if (!v.length) return $("span", { class: "muted" }, "(none)");
+    return $("ul", { class: "nlist" }, v.map(x => $("li", {}, nice(x, depth + 1))));
+  }
+  return $("div", { class: "nobj" + (depth ? " inner" : "") }, Object.entries(v).map(([k, x]) =>
+    $("div", { class: "nrow" }, $("div", { class: "nkey" }, human(k)), $("div", { class: "nval" }, nice(x, depth + 1)))));
+}
+function flat(obj, prefix = "") {
+  const out = {};
+  for (const [k, v] of Object.entries(obj || {})) {
+    if (v && typeof v === "object" && !Array.isArray(v)) Object.assign(out, flat(v, prefix + human(k) + " › "));
+    else out[prefix + human(k)] = v;
+  }
+  return out;
+}
+function compare(good, bad) {
+  const g = flat(good), b = flat(bad);
+  const keys = [...new Set([...Object.keys(g), ...Object.keys(b)])];
+  return $("div", { class: "field" }, $("div", { class: "label" }, "Good vs bad, side by side (differences highlighted)"),
+    $("table", { class: "cmp" }, $("thead", {}, $("tr", {}, $("th", {}, ""), $("th", { class: "good" }, "Good"), $("th", { class: "bad" }, "Bad"))),
+      $("tbody", {}, keys.map(k => $("tr", { class: JSON.stringify(g[k]) === JSON.stringify(b[k]) ? "" : "diff" },
+        $("th", {}, k), $("td", {}, nice(g[k], 1)), $("td", {}, nice(b[k], 1)))))));
+}
+function choiceList(options, expert) {
+  const pick = expert && expert.decision;
+  const entries = Array.isArray(options) ? options.map((o, n) => [o.id || String(n + 1), o.text || o.label || o]) : Object.entries(options);
+  return $("div", { class: "field" }, $("div", { class: "label" }, "Options"),
+    $("div", { class: "opts2" }, entries.map(([id, text]) => $("div", { class: "opt2" + (id === pick ? " expert" : "") },
+      $("div", { class: "nkey" }, human(id), id === pick ? " · ★ expert's choice" : ""), nice(text, 1)))));
+}
 function viewRecord(v) {
   const out = [$("div", { class: "field" }, $("div", { class: "rtitle" }, v.title), " ",
     ...v.badges.map(b => $("span", { class: "badge" }, b)))];
   if (v.image) out.push($("div", { class: "field" }, $("div", { class: "label" }, "Figure crop"),
     $("img", { class: "crop", src: v.image + "&t=" + encodeURIComponent(TOKEN), alt: "Figure crop for this question" })));
+  const byLabel = Object.fromEntries(v.fields);
+  const paired = byLabel.Good && byLabel.Bad && typeof byLabel.Good === "object";
   for (const [label, value] of v.fields) {
+    if (paired && label === "Good") { out.push(compare(byLabel.Good, byLabel.Bad)); continue; }
+    if (paired && label === "Bad") continue;
+    if (label === "Options" && value && typeof value === "object") { out.push(choiceList(value, byLabel.Expert)); continue; }
     if (value !== null && typeof value === "object") {
-      out.push($("div", { class: "field" }, $("div", { class: "label" }, label),
-        $("pre", { class: "json" }, JSON.stringify(value, null, 2))));
+      out.push($("div", { class: "field" }, $("div", { class: "label" }, label), nice(value)));
     } else out.push(field(label, String(value)));
   }
   if (v.links.length) out.push($("div", { class: "field" }, $("div", { class: "label" }, "Check against"),
