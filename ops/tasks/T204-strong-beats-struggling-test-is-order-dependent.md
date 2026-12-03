@@ -25,3 +25,5 @@ updated: 2026-12-03
 **Base:** `origin/wbs/6.4-unified-backend`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18).
 
 **Note 2026-12-03 (tech-pm): BLOCKED, engine gap.** Test now resets to the seeded student itself (`wbs/2.21-t204-d1-twins`), yet alone and in the full file (2 runs each, own DB) strong and struggling twins both end with 0 proven (answers 44 vs 68), so `0 > 0` fails. It only passed before by leftover state from earlier tests. Engine code is stream 5; tech lead to decide: fix the engine or change what the test asserts.
+
+**Correction (tech-pm):** the first run above missed the edit; rerun with the reset in place (`wbs/2.21-t204-d1-twins`, 9f9d9833): alone x2 and whole file x2 on own DB all fail the same way (0 vs 0 proven, 44 vs 68 answers; the other 6 tests pass). Still blocked, engine gap.
