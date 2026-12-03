@@ -72,9 +72,10 @@ def family_rows(items, graph, bands):
 
 def pending_rows(families, verified_only=False):
     by_graph = defaultdict(list)
+    held = load_pg.held_generated_ids()
     for family in sorted(set(families)):
         graph = graph_of(family)
-        items = checked_items(family)
+        items = [item for item in checked_items(family) if item["id"] not in held]
         if verified_only:
             receipts = release.g3_receipts(graph)
             items = [
@@ -113,7 +114,7 @@ def pending_rows(families, verified_only=False):
         raw = dict(load_pg.ratings()) if graph == load_pg.GRAPH else {}
         for path in sorted(load_pg.BANK.glob("*.jsonl")):
             if graph_of(path.stem) == graph:
-                raw.update({item["id"]: item["difficulty_raw"] for item in stored(path.stem)})
+                raw.update({item["id"]: item["difficulty_raw"] for item in stored(path.stem) if item["id"] not in held})
         bands = load_pg.frozen_ranks(raw)
         for table, rows in family_rows(items, graph, bands).items():
             path = target / f"{table}.json"
