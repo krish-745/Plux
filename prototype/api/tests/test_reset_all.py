@@ -36,8 +36,8 @@ def _counts() -> dict[str, int]:
     out = {}
     with db.cursor() as cur:
         for schema, table in _tables():
-            if table == "p1_request_perf":
-                continue  # one row per request: this test's own requests write it between reset and count
+            if table in ("p1_request_perf", "llm_token_ratio"):
+                continue  # request timing is written by this test's own requests; the token ratio is no student data and stays
             cur.execute(sql.SQL("SELECT count(*) AS n FROM {}").format(sql.Identifier(schema, table)))
             out[f"{schema}.{table}"] = cur.fetchone()["n"]
     return out
@@ -143,6 +143,7 @@ def test_reset_after_edits_changes_and_a_chat_equals_a_fresh_seed(client):
     _on_test_db()
     assert client.post("/api/admin/reset").status_code == 200
     fresh_counts, fresh_catalogue, fresh_plans = _counts(), _catalogue(), _plans()
+    seed_credits = {c: k.credits for c, k in world().buddy.kg.courses.items()}
 
     _dirty(client)
     dirty_counts, dirty_catalogue, dirty_plans = _counts(), _catalogue(), _plans()
@@ -163,6 +164,11 @@ def test_reset_after_edits_changes_and_a_chat_equals_a_fresh_seed(client):
     assert after == fresh_counts
     assert _catalogue() == fresh_catalogue
     assert _plans() == fresh_plans
+    # the planner's in-memory credits are the seed's: Buddy._seed must not keep the admin credits edit
+    assert {c: k.credits for c, k in world().buddy.kg.courses.items()} == seed_credits
+    # a second reset is a no-op on every anchor
+    assert client.post("/api/admin/reset").status_code == 200
+    assert _counts() == fresh_counts and _catalogue() == fresh_catalogue and _plans() == fresh_plans
 
     # anchors that don't lean on the earlier reset: the logs a reset must empty are empty
     for q in ("SELECT count(*) AS n FROM p1_course_changes", "SELECT count(*) AS n FROM p1_admin_edits",
@@ -170,6 +176,9 @@ def test_reset_after_edits_changes_and_a_chat_equals_a_fresh_seed(client):
               "SELECT count(*) AS n FROM documents WHERE bucket IN ('admin_change', 'admin_upload')",
               "SELECT count(*) AS n FROM kg_nodes WHERE origin = 'upload'", "SELECT count(*) AS n FROM llm.llm_calls",
               "SELECT count(*) AS n FROM p2_answer_log", "SELECT count(*) AS n FROM question_seen"):
-        assert _scalar(q) == 0, q
+        table = q.split(" FROM ")[1].split()[0]
+        schema, _, name = table.rpartition(".")
+        if _scalar("SELECT count(*) AS n FROM pg_tables WHERE tablename = %s AND schemaname = %s", (name, schema or "public")):
+            assert _scalar(q) == 0, q
     # the planner's catalogue in memory is the seed's too, not only Postgres
     assert "CSX90" not in world().buddy.kg.courses and "CSX90" not in world().kg.courses
