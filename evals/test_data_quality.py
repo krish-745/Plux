@@ -28,6 +28,7 @@ RELEASE_EXPECTATIONS = {
         "pyq_review": {"key_only": 376, "missing_context": 677, "objective_with_stored_key": 61},
     },
     "bank v53": {
+        # Recounted after revising the quick-check choices. Inventory and trust counts are unchanged.
         "questions_by_source": {"assignment": 756, "derived": 1635, "generated": 10224, "pyq": 3268, "tutorial": 507},
         "recorded_code_keys": 9757,
         "machine_checked_pyqs": 306,
