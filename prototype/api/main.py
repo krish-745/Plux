@@ -632,9 +632,57 @@ def goals_order(sid: str) -> dict:
     from experiments.prototype_1_3 import goals_view
 
     w = world()
-    ids = goals_view.goal_order(w.profile(_sid(sid)))
-    return {"goals": [{"goal_id": g, "name": w.kg.goals[g].name, "primary": i == 0}
-                      for i, g in enumerate(ids) if g in w.kg.goals]}
+    with w.lock:
+        ids = goals_view.goal_order(w.profile(_sid(sid)))
+        return {"goals": [{"goal_id": g, "name": w.kg.goals[g].name, "primary": i == 0}
+                          for i, g in enumerate(ids) if g in w.kg.goals]}
+
+
+class GoalOrderReq(BaseModel):
+    goal_ids: list[str]
+
+
+def _profile_blocked(rule: str, message: str, nearest: str) -> JSONResponse:
+    return levers_router.refusal_response(levers_router.blocked_answer(rule, message, nearest))
+
+
+@app.put("/api/students/{sid}/goals/order", response_model=dict)
+def set_goals_order(sid: str, body: GoalOrderReq) -> dict | JSONResponse:
+    w = world()
+    sid = _sid(sid)
+    goal_ids = list(dict.fromkeys(body.goal_ids))
+    with w.lock:
+        primary = w.profile(sid).goal_id
+        nearest = f"Keep your current goal ({w.kg.goals[primary].name})."
+        if not goal_ids:
+            return _profile_blocked("primary_goal_required", "Choose at least one goal.", nearest)
+        unknown = next((g for g in goal_ids if g not in w.kg.goals), None)
+        if unknown is not None:
+            return _profile_blocked("unknown_goal", f"{unknown!r} is not in the goal catalogue.", nearest)
+        out = _ui_change(sid, "change_goal", {"goal_id": goal_ids[0], "goal_ids": goal_ids})
+        return out if isinstance(out, JSONResponse) else {**out, **goals_order(sid)}
+
+
+class InterestsReq(BaseModel):
+    micro_ids: list[str]
+
+
+@app.put("/api/students/{sid}/interests", response_model=dict)
+def set_interests(sid: str, body: InterestsReq) -> dict | JSONResponse:
+    w = world()
+    sid = _sid(sid)
+    micro_ids = list(dict.fromkeys(body.micro_ids))
+    with w.lock:
+        unknown = next((m for m in micro_ids if m not in w.kg.micro), None)
+        if unknown is not None:
+            return _profile_blocked("unknown_micro", f"{unknown!r} is not in the topic catalogue.",
+                                    "Choose a topic from your plan or clear your interests.")
+        before = planlog.inputs_of(w, sid)
+        out = w.apply(sid, "set_interests", {"micro_ids": micro_ids})
+        if not out["valid"]:
+            return _profile_blocked("interest_order", out["blocked_by"], "Keep your current interests.")
+        planlog.record(w, sid, out, origin="student_ui", kind="set_interests", control="log_only", before=before)
+        return {**reasons.scrub(out), "micro_ids": micro_ids}
 
 
 @app.get("/api/students/{sid}/goals/{goal_id}/neighbourhood")
@@ -656,7 +704,8 @@ def goals_next_horizon(sid: str) -> dict:
 
     w = world()
     sid = _sid(sid)
-    return {"offer": goals_view.next_horizon(w.kg, w.profile(sid), w.states(sid))}
+    with w.lock:
+        return {"offer": goals_view.next_horizon(w.kg, w.profile(sid), w.states(sid))}
 
 
 @app.get("/api/students/{sid}/mock")
