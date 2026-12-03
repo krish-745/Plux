@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "blocks": [
+    {"kind":"headline","text":"Mess-menu feedback board","events":["page_view"]},
+    {"kind":"value","text":"Tell the mess committee what worked or what to change for one meal."},
+    {"kind":"cta","text":"Give meal feedback","events":["cta_click"]},
+    {"kind":"form","submit_label":"Submit feedback","fields":[{"name":"feedback","label":"Feedback","type":"text","required":true,"error":"Describe one thing about the meal."}],"events":["submit"]},
+    {"kind":"confirmation","text":"Feedback submitted. Your note has been saved for the mess committee.","events":["done"]},
+    {"kind":"list","items":["Breakfast","Lunch","Dinner"]}
+  ]
+}

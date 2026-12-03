@@ -30,6 +30,11 @@ COPY bank/mocks/__init__.py bank/mocks/bands.py bank/mocks/build.py bank/mocks/s
 COPY bank/mocks/blueprints ./bank/mocks/blueprints
 COPY bank/out/*.jsonl ./bank/out/
 COPY bank/games/market_making/engine.py bank/games/market_making/scenarios.json ./bank/games/market_making/
+COPY bank/scripts/framing_cases/check.py bank/scripts/framing_cases/cases_*.json ./bank/scripts/framing_cases/
+# The v54 release hash covers these checker inputs even when practical grading is off.
+COPY bank/scripts/design_ranges/check.py bank/scripts/design_ranges/schema.json bank/scripts/design_ranges/tasks.json ./bank/scripts/design_ranges/
+COPY bank/scripts/flows/first_version/harness.py bank/scripts/flows/first_version/schema.json ./bank/scripts/flows/first_version/
+COPY bank/scripts/flows/first_version_briefs.json ./bank/scripts/flows/
 COPY prototype/__init__.py ./prototype/__init__.py
 COPY prototype/api ./prototype/api
 # the real-code -> graph-alias map the seed students need (built by experiments.prototype_1_3.course_alias from git

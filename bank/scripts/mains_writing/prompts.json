@@ -1,0 +1,38 @@
+[
+  {
+    "id": "mains_water_alert",
+    "skill_ids": ["reading_comprehension", "summarisation_precis"],
+    "instruction": "Write 130–150 words in three named fields, introduction, body and conclusion. Residents of a fictional district report that its flood alert reached households with mobile data but missed users of basic phones. Introduce the flood alert and the data-access gap. In the body, contrast SMS and local notice boards, including a limitation of each. Conclude by proposing a pilot and a measure of reach. Use at least 12 words in each field.",
+    "min_words": 130,
+    "max_words": 150,
+    "min_section_words": 12,
+    "sections": {
+      "introduction": [["flood alert", "flood warning"], ["mobile data", "data access"]],
+      "body": [["sms", "text messages"], ["notice boards", "noticeboards"]],
+      "conclusion": [["pilot", "trial"], ["reach", "households reached"]]
+    },
+    "reference": {
+      "introduction": "The district's flood alert reached people with mobile data but left some households without timely warning. The case calls for channels that work on ordinary phones and remain visible to residents who cannot rely on a device.",
+      "body": "SMS could reach basic phones promptly wherever cellular service remains available. Outages and outdated contact lists still limit delivery. Local notice boards provide a shared physical channel that needs neither a handset nor a subscription. They can miss people who stay indoors and may take longer to update. Staff should use both channels, with one person responsible for issuing a consistent message.",
+      "conclusion": "Run a pilot in two comparable neighbourhoods and measure reach by asking a sample of households when they first received the warning. Record which households learned nothing so that delivery totals do not hide gaps."
+    }
+  },
+  {
+    "id": "mains_grant_recusal",
+    "skill_ids": ["reading_comprehension", "summarisation_precis"],
+    "instruction": "Write 210–250 words in three named fields, introduction, body and conclusion. In a fictional grants committee, an evaluator's relative has applied for a grant. Introduce the conflict of interest and the need for fair treatment. In the body, discuss disclosure and recusal and propose an independent review. In the conclusion, state the decision and propose an audit record that protects privacy. Use at least 18 words in each field.",
+    "min_words": 210,
+    "max_words": 250,
+    "min_section_words": 18,
+    "sections": {
+      "introduction": [["conflict of interest"], ["fair treatment", "fair process"]],
+      "body": [["disclosure", "disclose"], ["recusal", "recuse"], ["independent review", "independent reviewer"]],
+      "conclusion": [["audit record", "audit trail"], ["privacy", "confidentiality"]]
+    },
+    "reference": {
+      "introduction": "The evaluator faces a conflict of interest because a relative is competing for a grant. Fair treatment requires that the relationship neither improve nor damage that applicant's position. An ordinary observer should also be able to see that the same scoring procedure applied to every proposal.",
+      "body": "The evaluator should make a disclosure to the committee chair as soon as the relationship becomes known. The chair should record it privately and arrange recusal from discussion, scoring and decisions concerning that application. A replacement evaluator can use the published criteria and the same evidence available to the other reviewers. The committee should also examine whether the original evaluator saw competing applications or influenced the shortlist before stepping aside. If that happened, an independent reviewer should replay the affected decision stage with the original evidence and record any correction. Excluding the applicant solely because of the relationship would penalise someone who may have met every eligibility condition. Leaving the evaluator in place would give the committee little basis for addressing a complaint.",
+      "conclusion": "Keep the application eligible and assign a replacement evaluator before any final vote. Preserve an audit record of disclosure, reassignment and scoring. Protect privacy by limiting access to the relationship details while publishing the process and the applicable review route. Notify all applicants about the review timetable at the same time."
+    }
+  }
+]

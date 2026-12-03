@@ -22,9 +22,15 @@ class AttemptRef(BaseModel):
     attempt_id: UUID
 
 
+Choice = Annotated[str, StringConstraints(max_length=80, strict=True)]
+FramingResponse = Annotated[
+    dict[Choice, Choice | Annotated[list[Choice], Field(max_length=32)]],
+    Field(max_length=32),
+]
+
+
 class Answer(AttemptRef):
-    response: StrictInt | Annotated[list[StrictInt], Field(max_length=8)] | Annotated[
-        str, StringConstraints(max_length=80, strict=True)] | None
+    response: StrictInt | Annotated[list[StrictInt], Field(max_length=8)] | Choice | FramingResponse | None
 
 
 def _now():
@@ -71,6 +77,27 @@ def _validate(question, response):
         raise HTTPException(422, "response does not match the question format")
 
 
+def _validate_framing(case, step, response):
+    if response is None:
+        return
+    notes = {note["id"] for note in case["notes"]}
+    if step == "tags":
+        valid = isinstance(response, dict) and response.keys() <= notes and all(
+            isinstance(tag, str) and tag in case["tag_options"] for tag in response.values()
+        )
+    elif step == "segment":
+        valid = isinstance(response, str) and response in case["segment_options"]
+    else:
+        valid = (
+            isinstance(response, dict) and response.keys() == {"user", "need", "note_ids"}
+            and isinstance(response["user"], str) and response["user"] in case["segment_options"]
+            and isinstance(response["need"], str) and response["need"] in case["need_options"]
+            and isinstance(response["note_ids"], list) and set(response["note_ids"]) <= notes
+        )
+    if not valid:
+        raise HTTPException(422, "response does not match the framing step")
+
+
 def _state(form, attempt, *, release, now):
     public = {**_summary(form), "bank_release": release.version, "status": "ready"}
     if attempt is None:
@@ -82,7 +109,8 @@ def _state(form, attempt, *, release, now):
         return {**public, "status": "complete", "remaining_s": 0, "reason": attempt["reason"],
                 "result": attempt["result"]}
     return {**public, "status": "in_progress", "questions": [
-        {**release.question(spec["id"]), **spec, "section": section["name"]}
+        {**({} if section["modality"] == "framing" else release.question(spec["id"])),
+         **spec, "section": section["name"]}
         for section in form["sections"] for spec in section["items"]]}
 
 
@@ -128,9 +156,15 @@ def _operate(sid, goal, *, start=False, ref=None, answer=None, submit=False):
             qid, value = answer
             late = attempt["result"] is not None
             if not late:
-                if qid not in {item["id"] for section in form["sections"] for item in section["items"]}:
+                match = next(((section, spec) for section in form["sections"] for spec in section["items"]
+                              if spec["id"] == qid), None)
+                if match is None:
                     raise HTTPException(422, "question does not belong to this attempt")
-                _validate(release.question(qid), value)
+                section, spec = match
+                if section["modality"] == "framing":
+                    _validate_framing(section["case"], spec["format"], value)
+                else:
+                    _validate(release.question(qid), value)
                 attempt["responses"][qid] = value
                 conn.execute("UPDATE p1_goal_mock SET responses = %s WHERE student_id = %s AND goal = %s",
                              (Jsonb(attempt["responses"]), *params))

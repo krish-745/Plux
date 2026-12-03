@@ -9,6 +9,7 @@ from pathlib import Path
 from fastapi import HTTPException
 
 from bank.mocks import bands, build, supply
+from bank.scripts.framing_cases import check as framing
 from kg import release as packaged
 from prototype.api import db, grading
 
@@ -48,7 +49,8 @@ class ActiveBank:
 def _policy_digest():
     # The active bank hash covers keys and prompts. Grader, blueprint and simulation changes also invalidate attempts.
     files = (Path(build.__file__), Path(bands.__file__), Path(supply.__file__), Path(grading.__file__), build.MARKET_SCENARIOS,
-             build.MARKET_SCENARIOS.with_name("engine.py"), *sorted(supply.BLUEPRINTS.glob("*.json")))
+             build.MARKET_SCENARIOS.with_name("engine.py"), Path(framing.__file__),
+             *sorted(framing.HERE.glob("cases_*.json")), *sorted(supply.BLUEPRINTS.glob("*.json")))
     return _digest([(path.name, hashlib.sha256(path.read_bytes()).hexdigest()) for path in files])
 
 
