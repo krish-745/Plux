@@ -1,0 +1,96 @@
+from copy import deepcopy
+from datetime import date
+from itertools import permutations
+import runpy
+
+import pytest
+
+from kg.packs.build import (
+    HERE, MAP, NOTE_GROUPS, build_packs, front_matter, note_catalogue, read_json, read_yaml, validate_pack,
+)
+
+
+@pytest.fixture(scope="module")
+def source_map():
+    return read_yaml(MAP)
+
+
+@pytest.fixture(scope="module")
+def packs():
+    return build_packs()
+
+
+def test_tracked_packs_rebuild_and_cover_the_frozen_cards(packs):
+    assert set(packs) == {"quant", "designer", "founder", "upsc", "ms", "gate"}
+    assert sum(len(pack["cards"]) for pack in packs.values()) == 42
+    for goal, pack in packs.items():
+        assert read_json(HERE / f"{goal}.json") == pack
+        assert pack["labels"]["labelled_by"] is None
+        assert all(card["labelled_by"] is None for card in pack["cards"].values())
+
+
+def test_rejects_unlisted_source_licence(packs, source_map):
+    pack = deepcopy(packs["quant"])
+    next(iter(pack["sources"].values()))["licence"] = "All rights reserved"
+    with pytest.raises(ValueError, match="licence is not allowed"):
+        validate_pack(pack, source_map)
+
+
+@pytest.mark.parametrize(("goal", "key"), [
+    ("upsc", "upsc_question_papers"), ("gate", "gate_official_papers"), ("upsc", "nios_material"),
+])
+def test_link_only_source_cannot_be_redistributed(packs, source_map, goal, key):
+    pack = deepcopy(packs[goal])
+    pack["links"][key]["redistributed"] = True
+    with pytest.raises(ValueError, match="link-only"):
+        validate_pack(pack, source_map)
+    pack = deepcopy(packs[goal])
+    allowed = next(iter(pack["sources"].values()))
+    pack["sources"]["relabelled"] = {**allowed, "map_key": key}
+    with pytest.raises(ValueError, match="link-only source cannot enter"):
+        validate_pack(pack, source_map)
+
+
+def test_external_source_metadata_is_verbatim(packs, source_map):
+    pack = deepcopy(packs["quant"])
+    source = next(row for row in pack["sources"].values() if row["kind"] == "resource")
+    source["licence"] = "CC BY 4.0" if source["licence"] != "CC BY 4.0" else "CC BY 2.5 CA"
+    with pytest.raises(ValueError, match="metadata differs"):
+        validate_pack(pack, source_map)
+
+
+@pytest.mark.parametrize("path", sorted((HERE / "notes").glob("*.md")), ids=lambda path: path.stem)
+def test_original_note_structure(path):
+    meta, body = front_matter(path)
+    assert meta["id"] == f"note_{path.stem}"
+    assert meta["licence"] == "CC BY 4.0"
+    assert meta["title"]
+    date.fromisoformat(str(meta["as_of"]))
+    headings = ["\n## Worked example\n", "\n## Check yourself\n", "\n### Answers\n"]
+    positions = [body.index(heading) for heading in headings]
+    assert positions == sorted(positions)
+    assert 220 <= len(body.split()) <= 450
+    assert "https://" not in body
+
+
+def test_original_numeric_notes():
+    for checker in sorted((HERE / "notes").glob("check_*.py")):
+        runpy.run_path(str(checker), run_name="__main__")
+    orders = [order for order in permutations("PQR") if order[0] == "Q" and order.index("P") < order.index("R")]
+    assert orders == [("Q", "P", "R")]
+    order = front_matter(HERE / "notes/csat_ordering_constraints.md")[1]
+    assert "A. Q, P, R satisfies both rules" in order
+    counts = [(red, 12 - red) for red in range(13) if red == 2 * (12 - red)]
+    assert counts == [(8, 4)]
+    sufficiency = front_matter(HERE / "notes/csat_sufficiency.md")[1]
+    assert "the red count is 8" in sufficiency
+
+
+def test_note_reconcile_uses_each_map_group(source_map):
+    catalogue = note_catalogue()
+    expected = {key: int(row["items"].split()[0]) for key, row in source_map["gen"].items() if key.startswith("notes_")}
+    assert sum(len(catalogue[key]) for key in NOTE_GROUPS.values()) == 20
+    assert {key: len(catalogue[key]) for key in expected} == expected
+    assert sum(expected.values()) == 31
+    ids = [key for group in catalogue.values() for key in group]
+    assert len(ids) == len(set(ids))
