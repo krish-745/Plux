@@ -103,6 +103,12 @@ class Store:
         s = self.rows.get(str(session_id)) if session_id else None
         return s if s and s.student_id == student_id else None  # another student's session reads as missing
 
+    def live_for(self, student_id: str) -> Session | None:
+        """The student's live session (tapped, not ended), newest first. The one agent reads role play from here, not
+        only from the page, so a page that leaves the session out still gets no write tools (T201)."""
+        live = [s for s in self.rows.values() if s.student_id == student_id and s.status == "live"]
+        return max(live, key=lambda s: s.started_at) if live else None
+
     def count(self, student_id: str, kind: str) -> int:
         return sum(1 for s in self.rows.values() if s.student_id == student_id and s.kind == kind)
 
