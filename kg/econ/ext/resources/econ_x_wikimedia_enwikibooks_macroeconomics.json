@@ -1,0 +1,29 @@
+{
+ "course": {
+  "id": "econ_x_wikimedia_enwikibooks_macroeconomics",
+  "name": "Wikibooks: Macroeconomics",
+  "item": "wikimedia:enwikibooks/Macroeconomics"
+ },
+ "resources": [
+  {
+   "id": "econ_r_c64b0a879f71",
+   "title": "Macroeconomics/Inflation",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikibooks.org/wiki/Macroeconomics/Inflation",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Macroeconomics, en.wikibooks.org contributors. CC BY-SA. Page history lists authors.",
+   "from_source": "xsrc_c64b0a879f71",
+   "covers": [
+    {
+     "skill": "inflation_definition",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "course": {
+  "id": "me_x_mit_ocw_6_302_feedback_systems_spring_2007",
+  "name": "Feedback Systems",
+  "item": "mit_ocw:6-302-feedback-systems-spring-2007"
+ },
+ "resources": [
+  {
+   "id": "me_r_0187bf96198a",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/resources/6_302rec8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.302 Feedback Systems, Spring 2007. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_0187bf96198a",
+   "covers": [
+    {
+     "skill": "open_closed_loop_feedback",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_0418f81f2306",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/resources/6_302rec17/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.302 Feedback Systems, Spring 2007. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_0418f81f2306",
+   "covers": [
+    {
+     "skill": "open_closed_loop_feedback",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_25127d77fe1c",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/resources/6_302rec9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.302 Feedback Systems, Spring 2007. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_25127d77fe1c",
+   "covers": [
+    {
+     "skill": "open_closed_loop_feedback",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_372e48bf0bea",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/resources/6_302rec15/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.302 Feedback Systems, Spring 2007. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_372e48bf0bea",
+   "covers": [
+    {
+     "skill": "open_closed_loop_feedback",
+     "w": 0.5
+    },
+    {
+     "skill": "state_feedback_pole_placement",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_3c161a57702d",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/resources/6_302rec23/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.302 Feedback Systems, Spring 2007. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_3c161a57702d",
+   "covers": [
+    {
+     "skill": "open_closed_loop_feedback",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_5f736ec0e76e",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/resources/6_302rec14/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.302 Feedback Systems, Spring 2007. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_5f736ec0e76e",
+   "covers": [
+    {
+     "skill": "open_closed_loop_feedback",
+     "w": 0.5
+    },
+    {
+     "skill": "state_feedback_pole_placement",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_6275d85a744e",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/resources/6_302rec11/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.302 Feedback Systems, Spring 2007. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_6275d85a744e",
+   "covers": [
+    {
+     "skill": "open_closed_loop_feedback",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_805155962af1",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/resources/6_302rec26/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.302 Feedback Systems, Spring 2007. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_805155962af1",
+   "covers": [
+    {
+     "skill": "open_closed_loop_feedback",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_bbab521cb578",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/resources/6_302rec6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.302 Feedback Systems, Spring 2007. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_bbab521cb578",
+   "covers": [
+    {
+     "skill": "open_closed_loop_feedback",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_cf6433a9f034",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/resources/6_302rec24/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.302 Feedback Systems, Spring 2007. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_cf6433a9f034",
+   "covers": [
+    {
+     "skill": "open_closed_loop_feedback",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_de89d58c3e81",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/resources/6_302rec2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.302 Feedback Systems, Spring 2007. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_de89d58c3e81",
+   "covers": [
+    {
+     "skill": "open_closed_loop_feedback",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "me_r_f269511b47b3",
+   "title": "Lecture 6 notes",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/6-302-feedback-systems-spring-2007/resources/6_302rec25/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 6.302 Feedback Systems, Spring 2007. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_f269511b47b3",
+   "covers": [
+    {
+     "skill": "open_closed_loop_feedback",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

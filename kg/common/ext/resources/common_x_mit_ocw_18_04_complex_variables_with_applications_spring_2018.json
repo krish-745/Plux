@@ -1,0 +1,49 @@
+{
+ "course": {
+  "id": "common_x_mit_ocw_18_04_complex_variables_with_applications_spring_2018",
+  "name": "Complex Variables with Applications ",
+  "item": "mit_ocw:18-04-complex-variables-with-applications-spring-2018"
+ },
+ "resources": [
+  {
+   "id": "common_r_863040082d59",
+   "title": "18.04 S18 Topic 13: Analytic continuation and the Gamma function",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic13/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.04 Complex Variables with Applications , Spring 2018. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_863040082d59",
+   "covers": [
+    {
+     "skill": "euler_cauchy_reduction_of_order",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_c84e4d14b2ef",
+   "title": "18.04 S18 Topic 1: Complex algebra and the complex plane",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/resources/mit18_04s18_topic1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.04 Complex Variables with Applications , Spring 2018. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_c84e4d14b2ef",
+   "covers": [
+    {
+     "skill": "euler_cauchy_reduction_of_order",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}
