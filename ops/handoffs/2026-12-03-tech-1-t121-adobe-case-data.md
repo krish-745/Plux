@@ -1,6 +1,6 @@
 # T121 handoff: data behind the Adobe cases (tech-1, 3 Dec)
 
-**State:** recon only. No code or data changed yet. Branch `wbs/4.8-adobe-case-data` is cut from the base tip `e1bab411`; `scripts/base-check.sh` says OK.
+**State (3 Dec, 06:00):** course-facts layer, case 3 blocked, reply guard helper built and tested (28 tests pass). Minors still parked. Branch `wbs/4.8-adobe-case-data` is cut from the base tip `e1bab411`; `scripts/base-check.sh` says OK.
 
 **Decision (product lead, 3 Dec):** leave minors for now. Cases 2 and 3 report blocked until T033's rows are on the base. tech-3's rows are on `wbs/3.6-rules-tables` (`1a455d68`, 62 rows, none verified by a person) and are not cherry-picked.
 
@@ -17,3 +17,16 @@
 4. Credit scale: use tech-3's R001 (28) and R002 (16); tech-3 confirms against the ordinance PDF.
 
 **Next:** write the checks first (missing row returns "not published"; unknown course code rejected; unknown stays unknown, never a numeric default), then add the missing course facts as new sourced rows.
+
+## Built (3 Dec)
+- `seed_data/course_facts.json` (217 internal courses, six graphs): semester stated; Odd/Even derived from it with basis; delivery mode and effective date `not published` (no local file carries them); prerequisites derived from skill edges (125) or `not published` (92); registry source ids. Built by `kg/build_course_facts.py`, read through `kg/course_facts.py` (`fact`, `is_known`; unknown code raises `KeyError`). Kept outside `seed_data/kg` because `kb/tests/test_seed.py` walks every json there.
+- `kg/course_guard.py`: `unknown_codes(text)` for the reply path. Stream 6 wires it in (not done here).
+- `app/planner/cases.py`: `Minor` edit (case 3) returns blocked, "not published", until a `minor_min_cpi` rule row exists. Edit in stream 5's file authorised by the product lead.
+- Baseline before edits: app cases 11 passed; prototype_1_3 tests 228 passed, 23 skipped; `evals data_quality` INCOMPLETE (DQ-10, 13, 14 fail, existing).
+- Not run: the Postgres round-trip test (`kb/tests/test_seed.py::test_seed_round_trip`); path set checked statically instead. Run it before merge.
+- `scripts/anonymity-check.sh` exits 1 on existing history and tracked files (git identity, co-author lines, private terms), not on the new files.
+
+## Still open
+- Wire `unknown_codes` into the reply path (stream 6, tech lead): task needed.
+- Delivery mode, effective date: no local source. Needs tech-3's snapshots or a person.
+- Minors and rules (T033) parked; goal graphs and bank trust wait on T103.
