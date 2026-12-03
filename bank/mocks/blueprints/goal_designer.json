@@ -1,27 +1,150 @@
 {
   "label": {
-    "value": "Design exercise",
-    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:73",
-    "chosen_because": "Keep the declared Designer exercise available as practice."
+    "value": "Designer scored assessment",
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+    "chosen_because": "Use the checked portion of the Designer assessment."
   },
   "time_limit_s": {
     "value": 2700,
     "source": "docs/prd_v2/03g-studio-and-deep-goals.md:73",
-    "chosen_because": "Keep the 45-minute design exercise."
+    "chosen_because": "Keep the Designer assessment window."
   },
   "level_bearing": {
-    "value": false,
-    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-28,55-57,73",
-    "chosen_because": "Enable level-bearing only when checked artefacts and their measures ship."
+    "value": true,
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+    "chosen_because": "Use only code-graded responses for marks."
   },
   "sections": {
-    "value": [],
-    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-28,73",
-    "chosen_because": "There is no released measured artefact slot that the server can score."
+    "value": [
+      {
+        "name": {
+          "value": "Designer quick checks",
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Separate the two response types for scoring."
+        },
+        "modality": {
+          "value": "objective",
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Use deterministic server-side keys."
+        },
+        "time_limit_s": {
+          "value": null,
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Share the assessment clock across sections."
+        },
+        "slots": {
+          "value": [
+            {
+              "item_count": 12,
+              "marks": 1,
+              "formats": [
+                "mcq"
+              ],
+              "negative_fraction_by_format": {
+                "mcq": "0"
+              }
+            }
+          ],
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Award one point per fully correct item without deductions."
+        },
+        "topic_quotas": {
+          "value": {
+            "group_by": "section",
+            "id_prefixes": [
+              "g_quick_fd_"
+            ],
+            "option_count": 4,
+            "allowed_sources": [
+              "generated"
+            ]
+          },
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Select four-option Designer quick checks from the checked release."
+        },
+        "band_mix": {
+          "value": {
+            "medium": 6,
+            "hard": 6
+          },
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Use six medium and six hard items from the released Designer MCQ pool."
+        }
+      },
+      {
+        "name": {
+          "value": "Structured problem framing",
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Separate the two response types for scoring."
+        },
+        "modality": {
+          "value": "framing",
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Use deterministic server-side keys."
+        },
+        "time_limit_s": {
+          "value": null,
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Share the assessment clock across sections."
+        },
+        "slots": {
+          "value": [
+            {
+              "item_count": 1,
+              "marks": 1,
+              "formats": [
+                "tags"
+              ],
+              "negative_fraction_by_format": {
+                "tags": "0"
+              }
+            },
+            {
+              "item_count": 1,
+              "marks": 1,
+              "formats": [
+                "segment"
+              ],
+              "negative_fraction_by_format": {
+                "segment": "0"
+              }
+            },
+            {
+              "item_count": 1,
+              "marks": 1,
+              "formats": [
+                "problem_statement"
+              ],
+              "negative_fraction_by_format": {
+                "problem_statement": "0"
+              }
+            }
+          ],
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Award one point per fully correct item without deductions."
+        },
+        "topic_quotas": {
+          "value": {
+            "group_by": "section"
+          },
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Use three linked steps from the same Designer case."
+        },
+        "band_mix": {
+          "value": {},
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+          "chosen_because": "Score the structured steps from one case without a difficulty quota."
+        }
+      }
+    ],
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
+    "chosen_because": "Combine checked bank questions and the three objective framing steps."
   },
   "practice": {
-    "value": ["Heuristic critique", "Measured screen fix", "Measured flow checks", "Written rationale"],
-    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:55-57,73",
-    "chosen_because": "Keep the critique and rationale as feedback and stage the screen and flow work as practice pending checked artefacts."
+    "value": [
+      "Reword the checked problem statement in your own words"
+    ],
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-28,59",
+    "chosen_because": "Leave free-text rewording as practice."
   }
 }

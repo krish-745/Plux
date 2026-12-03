@@ -19,7 +19,7 @@ from typing import Any
 
 from prototype.api.config import get_door_settings, get_p1_settings  # sets LITELLM_LOCAL_MODEL_COST_MAP first
 from prototype.api.modeldoor import CallResult, ModelDoor, registry
-from prototype.api.modeldoor.door import current_request
+from prototype.api.modeldoor.door import current_request, off_record
 from prototype.api.modeldoor.store import make_store, now_iso
 
 
@@ -99,11 +99,12 @@ class P1LLM:
         req = current_request()
         if req:
             req.fallback()
+        ids = req if req and not off_record() else None  # T154/T156: an off-the-record fallback keeps no ids
         try:  # kept in SQLite too, so a restart doesn't lose the count (V8); never lets the caller's fallback fail
             self.door.store.log_fallback({
                 "created_at": now_iso(), "call_type": kind, "reason": why[:120],
-                "request_id": req.request_id if req else None, "route": req.route if req else None,
-                "student_id": req.student_id if req else None, "session_id": req.session_id if req else None})
+                "request_id": ids.request_id if ids else None, "route": req.route if req else None,
+                "student_id": ids.student_id if ids else None, "session_id": ids.session_id if ids else None})
         except Exception:  # noqa: BLE001
             pass
 
@@ -217,12 +218,62 @@ def get_llm() -> P1LLM | None:
     return _llm
 
 
+def note_off(call_type: str) -> None:
+    """T156 (E7): no model is set (get_llm() is None), so a caller's template, rule or word match stood in. There is
+    no door to log it to, so it is counted in `degraded`: kind "model" for a chat call, "embedding" for an embedding."""
+    from prototype.api import degraded
+
+    spec = registry.get(call_type)
+    degraded.note("embedding" if spec and spec.kind == "embed" else "model", f"off:{call_type}")
+
+
+_budget_store = None
+
+
+def budget(top: int = 5) -> dict:
+    """T156 (F2): today's model use against the caps, for the admin status. Read from the door's own call log, so it
+    shows even with no model set (the log of earlier calls is still there). Days are UTC, as the caps count them."""
+    from prototype.api.config import get_chat_settings, get_memory_settings
+
+    global _budget_store
+    llm = get_llm()
+    if llm is not None:
+        store = llm.door.store
+    else:
+        if _budget_store is None:
+            _budget_store = make_store(get_door_settings().data_dir)
+        store = _budget_store
+    ds, cap_s = get_door_settings(), get_chat_settings().student_daily_cap
+    embed_cap = get_memory_settings().embed_daily_cap
+    real, emb = store.real_calls_today(), store.embed_calls_today()
+    spend = store.spend_today()
+
+    def left(n: int, cap: int) -> int | None:
+        return max(cap - n, 0) if cap else None
+
+    return {
+        "day": now_iso()[:10],
+        "calls": {"today": real, "cap": ds.llm_daily_cap, "left": max(ds.llm_daily_cap - real, 0),
+                  "env": "LLM_DAILY_CAP"},
+        "embeddings": {"today": emb, "cap": embed_cap or None, "left": left(emb, embed_cap),
+                       "env": "LLM_EMBED_DAILY_CAP"},
+        "per_student": {"cap": cap_s or None, "env": "LLM_STUDENT_DAILY_CAP",
+                        "nearest": [{**r, "left": left(r["calls"], cap_s)} for r in store.students_today(top)]},
+        "spend_usd": {"today": round(spend["chat"] + spend["embed"], 6), "chat": round(spend["chat"], 6),
+                      "embed": round(spend["embed"], 6),
+                      "unpriced_calls": int(store.summary_today().get("unpriced_calls") or 0)},
+    }
+
+
 def preflight(force: bool = False) -> dict:
     global _preflight
     if _preflight is None or force:
         llm = get_llm()
+        if llm is None:
+            note_off("preflight")
         _preflight = llm.preflight() if llm else {"ok": False, "error": "LLM_MODEL is not set"}
     return _preflight
 
 
-__all__ = ["LLMUnavailable", "NarrateAdapter", "P1LLM", "get_llm", "get_p1_settings", "preflight"]
+__all__ = ["LLMUnavailable", "NarrateAdapter", "P1LLM", "budget", "get_llm", "get_p1_settings", "note_off",
+           "preflight"]

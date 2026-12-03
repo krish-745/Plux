@@ -1,0 +1,452 @@
+{
+  "bank_sha": "e3f42658086f90dcd4f800dc0f63debb6269661fcf4b075904160bacc222d936",
+  "bank_version": 54,
+  "cards": {
+    "h_gre_quant": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "note_csat_argument_assumptions",
+          "note_csat_counting",
+          "note_csat_ordering_constraints",
+          "note_csat_passage_inference",
+          "note_csat_percentages_ratios",
+          "note_csat_rates",
+          "note_csat_sufficiency",
+          "note_csat_tables",
+          "note_mental_arithmetic"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "code_or_known_answer",
+        "sources": [
+          "local:gre_quant"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "area_volume_applications": [
+          {
+            "count": 19,
+            "sample_items": [
+              "g_gre_geometry_0012",
+              "g_gre_geometry_0014",
+              "g_gre_geometry_0015"
+            ],
+            "source": "bank:gre_geometry"
+          }
+        ],
+        "linear_systems": [
+          {
+            "count": 24,
+            "sample_items": [
+              "g_gre_algebra_0001",
+              "g_gre_algebra_0002",
+              "g_gre_algebra_0003"
+            ],
+            "source": "bank:gre_algebra"
+          }
+        ],
+        "x_data_interpretation": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_gate_numeric6_0031",
+              "g_gate_numeric6_0032",
+              "g_gate_numeric6_0033"
+            ],
+            "source": "bank:gate_numeric6"
+          }
+        ],
+        "x_fractions_and_percentages": [
+          {
+            "count": 19,
+            "sample_items": [
+              "g_gre_algebra_0016",
+              "g_gre_algebra_0017",
+              "g_gre_algebra_0018"
+            ],
+            "source": "bank:gre_algebra"
+          },
+          {
+            "count": 60,
+            "sample_items": [
+              "g_mental_maths_0061",
+              "g_mental_maths_0062",
+              "g_mental_maths_0063"
+            ],
+            "source": "bank:mental_maths"
+          },
+          {
+            "count": 100,
+            "sample_items": [
+              "g_mental_maths_sprint_0049",
+              "g_mental_maths_sprint_0050",
+              "g_mental_maths_sprint_0051"
+            ],
+            "source": "bank:mental_maths_sprint"
+          }
+        ],
+        "x_number_sequence_patterns": [
+          {
+            "count": 60,
+            "sample_items": [
+              "g_sequences_0001",
+              "g_sequences_0002",
+              "g_sequences_0003"
+            ],
+            "source": "bank:sequences"
+          }
+        ],
+        "x_numerical_aptitude": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_gate_numeric6_0013",
+              "g_gate_numeric6_0014",
+              "g_gate_numeric6_0015"
+            ],
+            "source": "bank:gate_numeric6"
+          }
+        ]
+      }
+    },
+    "h_research_and_sop": {
+      "declared_proof": "kappa",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "note_research_and_sop"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [
+        "openstax_writing_guide"
+      ],
+      "prove": {
+        "assessment_scope": "SOP and paper-summary word limits, section structure and prompted coverage.",
+        "candidate": "sop_prompts, roleplay_briefs",
+        "human_gate": "STU-03 κ-gated human-labelled rubric for interpretation, research fit and writing quality.",
+        "practice_sources": [
+          "local:sop",
+          "studio:sop_structure:sop_structure_paper",
+          "studio:sop_structure:sop_structure_transit"
+        ],
+        "reason": "Proving research interpretation, faculty fit and writing quality requires agreement with human ratings.",
+        "status": "deferred"
+      },
+      "units": {
+        "reading_comprehension": [
+          {
+            "count": 7,
+            "sample_items": [
+              "g_gate_verbal_0027",
+              "g_gate_verbal_0028",
+              "g_gate_verbal_0029"
+            ],
+            "source": "bank:gate_verbal"
+          }
+        ],
+        "statement_of_purpose": [],
+        "summarisation_precis": []
+      }
+    }
+  },
+  "external_source_status": "existing_kg_metadata_only_t124_manifest_pending",
+  "goal": "ms",
+  "labels": {
+    "labelled_by": null,
+    "slots": {
+      "sop_labels": {
+        "entries": [],
+        "labelled_by": null,
+        "required": 50
+      }
+    }
+  },
+  "links": {
+    "openstax_writing_guide": {
+      "access_date": "2026-11-29",
+      "licence": "CC BY-NC-SA 4.0 (preface; search results said CC BY)",
+      "locator": null,
+      "mode": "link_only",
+      "path": "docs/sources/deep-goals/source-map.yaml",
+      "redistributed": false,
+      "url": "https://openstax.org/books/writing-guide/pages/preface"
+    }
+  },
+  "mock": {
+    "candidate": "Validated GRE selection",
+    "reason": "The GRE selection is not fully present in the checked seed.",
+    "status": "deferred"
+  },
+  "schema_version": 1,
+  "sources": {
+    "bank:gate_numeric6": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "gate_numeric6",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/gate_numeric6.jsonl"
+    },
+    "bank:gate_verbal": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "gate_verbal",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/gate_verbal.jsonl"
+    },
+    "bank:gre_algebra": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "gre_algebra",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/gre_algebra.jsonl"
+    },
+    "bank:gre_geometry": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "gre_geometry",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/gre_geometry.jsonl"
+    },
+    "bank:mental_maths": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "mental_maths",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/mental_maths.jsonl"
+    },
+    "bank:mental_maths_sprint": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "mental_maths_sprint",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/mental_maths_sprint.jsonl"
+    },
+    "bank:sequences": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "sequences",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/sequences.jsonl"
+    },
+    "local:gre_quant": {
+      "access_date": "2026-12-03",
+      "count": 94,
+      "item_ids": [
+        "g_mental_maths_0001",
+        "g_mental_maths_0012",
+        "g_mental_maths_0023",
+        "g_mental_maths_0028",
+        "g_mental_maths_0031",
+        "g_mental_maths_0034",
+        "g_mental_maths_0056",
+        "g_mental_maths_0077",
+        "g_mental_maths_0078",
+        "g_mental_maths_0094",
+        "g_mental_maths_0107",
+        "g_mental_maths_0109",
+        "g_mental_maths_0110",
+        "g_sequences_0014",
+        "g_sequences_0018",
+        "g_sequences_0019",
+        "g_sequences_0021",
+        "g_sequences_0030",
+        "g_sequences_0037",
+        "g_sequences_0042",
+        "g_sequences_0044",
+        "g_sequences_0046",
+        "g_sequences_0048",
+        "g_sequences_0051",
+        "g_sequences_0057",
+        "g_gre_algebra_0003",
+        "g_gre_algebra_0007",
+        "g_gre_algebra_0009",
+        "g_gre_algebra_0023",
+        "g_gre_algebra_0025",
+        "g_gre_algebra_0027",
+        "g_gre_algebra_0028",
+        "g_gre_algebra_0029",
+        "g_gre_algebra_0032",
+        "g_gre_algebra_0034",
+        "g_gre_algebra_0035",
+        "g_gre_algebra_0038",
+        "g_gre_algebra_0043",
+        "g_gre_algebra_0046",
+        "g_gre_algebra_0047",
+        "g_gre_algebra_0050",
+        "g_gre_algebra_0053",
+        "g_gre_algebra_0056",
+        "g_gre_algebra_0057",
+        "g_gre_algebra_0063",
+        "g_gre_algebra_0064",
+        "g_gre_algebra_0065",
+        "g_gre_algebra_0067",
+        "g_gre_algebra_0068",
+        "g_gre_geometry_0002",
+        "g_gre_geometry_0004",
+        "g_gre_geometry_0006",
+        "g_gre_geometry_0010",
+        "g_gre_geometry_0012",
+        "g_gre_geometry_0013",
+        "g_gre_geometry_0014",
+        "g_gre_geometry_0015",
+        "g_gre_geometry_0016",
+        "g_gre_geometry_0025",
+        "g_gre_geometry_0030",
+        "g_gre_geometry_0031",
+        "g_gre_geometry_0032",
+        "g_gre_geometry_0033",
+        "g_gre_geometry_0034",
+        "g_gre_geometry_0037",
+        "g_gre_geometry_0042",
+        "g_gre_geometry_0043",
+        "g_gre_geometry_0044",
+        "g_gre_geometry_0047",
+        "g_gre_geometry_0050",
+        "g_gre_geometry_0052",
+        "g_gre_geometry_0054",
+        "g_gre_geometry_0055",
+        "g_gre_geometry_0059",
+        "g_probability_0071",
+        "g_probability_0079",
+        "g_probability_0112",
+        "g_probability_0128",
+        "g_probability_0130",
+        "g_probability_0131",
+        "g_probability_0133",
+        "g_statistics_0002",
+        "g_statistics_0010",
+        "g_statistics_0011",
+        "g_statistics_0014",
+        "g_statistics_0015",
+        "g_statistics_0035",
+        "g_statistics_0049",
+        "g_statistics_0054",
+        "g_statistics_0060",
+        "g_statistics_0076",
+        "g_statistics_0081",
+        "g_statistics_0085",
+        "g_statistics_0088"
+      ],
+      "kind": "practice_asset",
+      "licence": "project-original",
+      "path": "bank/out/gre_quant_set.json",
+      "verifier": "bank/families/gre_quant/select.py"
+    },
+    "local:sop": {
+      "access_date": "2026-12-03",
+      "count": 10,
+      "kind": "practice_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/sop/prompts.json",
+      "verifier": "bank/scripts/sop/check.py"
+    },
+    "note_csat_argument_assumptions": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/csat_argument_assumptions.md",
+      "title": "Testing an Argument's Assumptions"
+    },
+    "note_csat_counting": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/csat_counting.md",
+      "title": "Small arrangement counts"
+    },
+    "note_csat_ordering_constraints": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/csat_ordering_constraints.md",
+      "title": "Solving Ordering Constraints"
+    },
+    "note_csat_passage_inference": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/csat_passage_inference.md",
+      "title": "Distinguishing Inference from Extrapolation"
+    },
+    "note_csat_percentages_ratios": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/csat_percentages_ratios.md",
+      "title": "Percentages and ratios"
+    },
+    "note_csat_rates": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/csat_rates.md",
+      "title": "Work and travel rates"
+    },
+    "note_csat_sufficiency": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/csat_sufficiency.md",
+      "title": "Deciding Whether Information Is Sufficient"
+    },
+    "note_csat_tables": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/csat_tables.md",
+      "title": "Weighted means and tables"
+    },
+    "note_mental_arithmetic": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/mental_arithmetic.md",
+      "title": "Timed fraction and percentage checks"
+    },
+    "note_research_and_sop": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/research_and_sop.md",
+      "title": "Reading research and planning a statement"
+    },
+    "studio:sop_structure:sop_structure_paper": {
+      "access_date": "2026-12-03",
+      "asset_group": "sop_structure",
+      "asset_id": "sop_structure_paper",
+      "kind": "studio_practice_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/sop_structure/prompts.json",
+      "skill_ids": [
+        "reading_comprehension",
+        "summarisation_precis"
+      ],
+      "verifier": "bank/scripts/sop_structure/check.py"
+    },
+    "studio:sop_structure:sop_structure_transit": {
+      "access_date": "2026-12-03",
+      "asset_group": "sop_structure",
+      "asset_id": "sop_structure_transit",
+      "kind": "studio_practice_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/sop_structure/prompts.json",
+      "skill_ids": [
+        "statement_of_purpose"
+      ],
+      "verifier": "bank/scripts/sop_structure/check.py"
+    }
+  }
+}
