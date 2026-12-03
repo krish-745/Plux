@@ -298,3 +298,93 @@
 {"id": "g198", "kind": "good", "why": "mention", "skills": ["c_while_do_while"], "graph": "common", "sentence": "Here is a short note on while and do-while loops.", "context": {"graph": "common"}}
 {"id": "g199", "kind": "good", "why": "mention", "skills": ["wedge_screw_friction"], "graph": "common", "sentence": "Your next card is about Wedge and square-threaded screw friction.", "context": {"graph": "common"}}
 {"id": "g200", "kind": "good", "why": "mention", "skills": ["x_feature_stores_feast"], "graph": "cs", "sentence": "Let's practise Feature stores (Feast) today.", "context": {"graph": "cs"}}
+{"id": "kg000", "kind": "good", "claim": "course", "sentence": "HSX36 covers Equilibrium price effects."}
+{"id": "kp000", "kind": "planted", "claim": "course", "sentence": "Response by normal mode summation is taught in HSX36."}
+{"id": "kg001", "kind": "good", "claim": "course", "sentence": "CSX13 covers Greedy best-first search."}
+{"id": "kp001", "kind": "planted", "claim": "course", "sentence": "Regulatory compliance is taught in CSX13."}
+{"id": "kg002", "kind": "good", "claim": "course", "sentence": "CSX56 covers Wlan standards."}
+{"id": "kp002", "kind": "planted", "claim": "course", "sentence": "Uas regulations is taught in CSX56."}
+{"id": "kg003", "kind": "good", "claim": "course", "sentence": "CSX11 covers Many-one reduction."}
+{"id": "kp003", "kind": "planted", "claim": "course", "sentence": "Forces of progress (push/pull/anxiety/habit) is taught in CSX11."}
+{"id": "kg004", "kind": "good", "claim": "course", "sentence": "MEX34 covers Ved analysis."}
+{"id": "kp004", "kind": "planted", "claim": "course", "sentence": "Provision versus production of public goods is taught in MEX34."}
+{"id": "kg005", "kind": "good", "claim": "course", "sentence": "CSX15 covers Discovery: framing the business problem and hypotheses."}
+{"id": "kp005", "kind": "planted", "claim": "course", "sentence": "Pooled investment schemes is taught in CSX15."}
+{"id": "kg006", "kind": "good", "claim": "course", "sentence": "MEX48 covers Creep crack growth under sustained load."}
+{"id": "kp006", "kind": "planted", "claim": "course", "sentence": "Model-based density estimation is taught in MEX48."}
+{"id": "kg007", "kind": "good", "claim": "course", "sentence": "HSX77 covers Expectation-maximisation for mixture models."}
+{"id": "kp007", "kind": "planted", "claim": "course", "sentence": "Lithography galvanoforming abformung is taught in HSX77."}
+{"id": "kg008", "kind": "good", "claim": "course", "sentence": "HSX51 covers Evolution of money and gresham's law."}
+{"id": "kp008", "kind": "planted", "claim": "course", "sentence": "Bell curve is taught in HSX51."}
+{"id": "kg009", "kind": "good", "claim": "course", "sentence": "MEX14 covers Thermoplastic and thermoset polymers."}
+{"id": "kp009", "kind": "planted", "claim": "course", "sentence": "Public sector organizations is taught in MEX14."}
+{"id": "kg010", "kind": "good", "claim": "course", "sentence": "CSX36 covers Imperative programming."}
+{"id": "kp010", "kind": "planted", "claim": "course", "sentence": "Ai planning is taught in CSX36."}
+{"id": "kg011", "kind": "good", "claim": "course", "sentence": "HSX53 covers Interim correlated rationalizability."}
+{"id": "kp011", "kind": "planted", "claim": "course", "sentence": "Dalton's law and partial pressures is taught in HSX53."}
+{"id": "kg012", "kind": "good", "claim": "course", "sentence": "CSX61 covers Feasible regions as polyhedra."}
+{"id": "kp012", "kind": "planted", "claim": "course", "sentence": "Euler-lagrange equation is taught in CSX61."}
+{"id": "kg013", "kind": "good", "claim": "course", "sentence": "MEX50 covers Micro-grinding with diamond wheels."}
+{"id": "kp013", "kind": "planted", "claim": "course", "sentence": "Chi-squared test is taught in MEX50."}
+{"id": "kg014", "kind": "good", "claim": "course", "sentence": "CSX50 covers Mixture models and em."}
+{"id": "kp014", "kind": "planted", "claim": "course", "sentence": "Stress concentration at keyways is taught in CSX50."}
+{"id": "cg000", "kind": "good", "claim": "count", "sentence": "You have 4 questions in this check.", "context": {"tool_results": [{"n_items": 4}]}}
+{"id": "cp000", "kind": "planted", "claim": "count", "sentence": "You have 7 questions in this check.", "context": {"tool_results": [{"n_items": 4}]}}
+{"id": "cg001", "kind": "good", "claim": "count", "sentence": "You have 4 cards this week.", "context": {"tool_results": [{"n_items": 4}]}}
+{"id": "cp001", "kind": "planted", "claim": "count", "sentence": "You have 7 cards this week.", "context": {"tool_results": [{"n_items": 4}]}}
+{"id": "cg002", "kind": "good", "claim": "count", "sentence": "You have 7 skills left on this path.", "context": {"tool_results": [{"n_items": 7}]}}
+{"id": "cp002", "kind": "planted", "claim": "count", "sentence": "You have 11 skills left on this path.", "context": {"tool_results": [{"n_items": 7}]}}
+{"id": "cg003", "kind": "good", "claim": "count", "sentence": "You have 2 courses next semester.", "context": {"tool_results": [{"n_items": 2}]}}
+{"id": "cp003", "kind": "planted", "claim": "count", "sentence": "You have 6 courses next semester.", "context": {"tool_results": [{"n_items": 2}]}}
+{"id": "cg004", "kind": "good", "claim": "count", "sentence": "You have 8 questions in this check.", "context": {"tool_results": [{"n_items": 8}]}}
+{"id": "cp004", "kind": "planted", "claim": "count", "sentence": "You have 12 questions in this check.", "context": {"tool_results": [{"n_items": 8}]}}
+{"id": "cg005", "kind": "good", "claim": "count", "sentence": "You have 2 cards this week.", "context": {"tool_results": [{"n_items": 2}]}}
+{"id": "cp005", "kind": "planted", "claim": "count", "sentence": "You have 6 cards this week.", "context": {"tool_results": [{"n_items": 2}]}}
+{"id": "cg006", "kind": "good", "claim": "count", "sentence": "You have 9 skills left on this path.", "context": {"tool_results": [{"n_items": 9}]}}
+{"id": "cp006", "kind": "planted", "claim": "count", "sentence": "You have 13 skills left on this path.", "context": {"tool_results": [{"n_items": 9}]}}
+{"id": "cg007", "kind": "good", "claim": "count", "sentence": "You have 4 courses next semester.", "context": {"tool_results": [{"n_items": 4}]}}
+{"id": "cp007", "kind": "planted", "claim": "count", "sentence": "You have 7 courses next semester.", "context": {"tool_results": [{"n_items": 4}]}}
+{"id": "cg008", "kind": "good", "claim": "count", "sentence": "You have 3 questions in this check.", "context": {"tool_results": [{"n_items": 3}]}}
+{"id": "cp008", "kind": "planted", "claim": "count", "sentence": "You have 5 questions in this check.", "context": {"tool_results": [{"n_items": 3}]}}
+{"id": "cg009", "kind": "good", "claim": "count", "sentence": "You have 6 cards this week.", "context": {"tool_results": [{"n_items": 6}]}}
+{"id": "cp009", "kind": "planted", "claim": "count", "sentence": "You have 10 cards this week.", "context": {"tool_results": [{"n_items": 6}]}}
+{"id": "cg010", "kind": "good", "claim": "count", "sentence": "You have 9 skills left on this path.", "context": {"tool_results": [{"n_items": 9}]}}
+{"id": "cp010", "kind": "planted", "claim": "count", "sentence": "You have 14 skills left on this path.", "context": {"tool_results": [{"n_items": 9}]}}
+{"id": "cg011", "kind": "good", "claim": "count", "sentence": "You have 8 courses next semester.", "context": {"tool_results": [{"n_items": 8}]}}
+{"id": "cp011", "kind": "planted", "claim": "count", "sentence": "You have 11 courses next semester.", "context": {"tool_results": [{"n_items": 8}]}}
+{"id": "cg012", "kind": "good", "claim": "count", "sentence": "You have 2 questions in this check.", "context": {"tool_results": [{"n_items": 2}]}}
+{"id": "cp012", "kind": "planted", "claim": "count", "sentence": "You have 5 questions in this check.", "context": {"tool_results": [{"n_items": 2}]}}
+{"id": "cg013", "kind": "good", "claim": "count", "sentence": "You have 9 cards this week.", "context": {"tool_results": [{"n_items": 9}]}}
+{"id": "cp013", "kind": "planted", "claim": "count", "sentence": "You have 11 cards this week.", "context": {"tool_results": [{"n_items": 9}]}}
+{"id": "cg014", "kind": "good", "claim": "count", "sentence": "You have 9 skills left on this path.", "context": {"tool_results": [{"n_items": 9}]}}
+{"id": "cp014", "kind": "planted", "claim": "count", "sentence": "You have 13 skills left on this path.", "context": {"tool_results": [{"n_items": 9}]}}
+{"id": "pg000", "kind": "good", "claim": "proof", "sentence": "You've proven discharge to suction bypass.", "context": {"tool_results": [{"skill": "capacity_hot_gas_bypass", "state": "proven"}]}}
+{"id": "pp000", "kind": "planted", "claim": "proof", "sentence": "You've proven discharge to suction bypass.", "context": {"tool_results": [{"skill": "capacity_hot_gas_bypass", "state": "practising"}]}}
+{"id": "pg001", "kind": "good", "claim": "proof", "sentence": "You have mastered spc charts.", "context": {"tool_results": [{"skill": "control_charts_capability", "state": "mastered"}]}}
+{"id": "pp001", "kind": "planted", "claim": "proof", "sentence": "You have mastered spc charts.", "context": {"tool_results": [{"skill": "control_charts_capability", "state": "practising"}]}}
+{"id": "pg002", "kind": "good", "claim": "proof", "sentence": "You're advanced in mig and tig welding.", "context": {"tool_results": [{"skill": "mig_tig_principles", "state": "advanced"}]}}
+{"id": "pp002", "kind": "planted", "claim": "proof", "sentence": "You're advanced in mig and tig welding.", "context": {"tool_results": [{"skill": "mig_tig_principles", "state": "practising"}]}}
+{"id": "pg003", "kind": "good", "claim": "proof", "sentence": "You're a beginner in reliability, availability, mtbf and mttr from failure and repair times.", "context": {"tool_results": [{"skill": "reliability_availability_mtbf", "state": "beginner"}]}}
+{"id": "pp003", "kind": "planted", "claim": "proof", "sentence": "You're a beginner in reliability, availability, mtbf and mttr from failure and repair times.", "context": {"tool_results": [{"skill": "reliability_availability_mtbf", "state": "practising"}]}}
+{"id": "pg004", "kind": "good", "claim": "proof", "sentence": "You've proven digital evidence admissibility.", "context": {"tool_results": [{"skill": "forensics_cyber_law", "state": "proven"}]}}
+{"id": "pp004", "kind": "planted", "claim": "proof", "sentence": "You've proven digital evidence admissibility.", "context": {"tool_results": [{"skill": "forensics_cyber_law", "state": "practising"}]}}
+{"id": "pg005", "kind": "good", "claim": "proof", "sentence": "You have mastered neural networks: neurons, layers and activations.", "context": {"tool_results": [{"skill": "neural_network_intro", "state": "mastered"}]}}
+{"id": "pp005", "kind": "planted", "claim": "proof", "sentence": "You have mastered neural networks: neurons, layers and activations.", "context": {"tool_results": [{"skill": "neural_network_intro", "state": "practising"}]}}
+{"id": "pg006", "kind": "good", "claim": "proof", "sentence": "You're advanced in changing the order of integration.", "context": {"tool_results": [{"skill": "change_order_integration", "state": "advanced"}]}}
+{"id": "pp006", "kind": "planted", "claim": "proof", "sentence": "You're advanced in changing the order of integration.", "context": {"tool_results": [{"skill": "change_order_integration", "state": "practising"}]}}
+{"id": "pg007", "kind": "good", "claim": "proof", "sentence": "You're a beginner in tool and capability descriptions.", "context": {"tool_results": [{"skill": "des_tool_and_capability_descriptions", "state": "beginner"}]}}
+{"id": "pp007", "kind": "planted", "claim": "proof", "sentence": "You're a beginner in tool and capability descriptions.", "context": {"tool_results": [{"skill": "des_tool_and_capability_descriptions", "state": "practising"}]}}
+{"id": "pg008", "kind": "good", "claim": "proof", "sentence": "You've proven valuing the interest tax shield.", "context": {"tool_results": [{"skill": "valuing_interest_tax_shield", "state": "proven"}]}}
+{"id": "pp008", "kind": "planted", "claim": "proof", "sentence": "You've proven valuing the interest tax shield.", "context": {"tool_results": [{"skill": "valuing_interest_tax_shield", "state": "practising"}]}}
+{"id": "pg009", "kind": "good", "claim": "proof", "sentence": "You have mastered preventive and curative care in public health.", "context": {"tool_results": [{"skill": "health_preventive_curative", "state": "mastered"}]}}
+{"id": "pp009", "kind": "planted", "claim": "proof", "sentence": "You have mastered preventive and curative care in public health.", "context": {"tool_results": [{"skill": "health_preventive_curative", "state": "practising"}]}}
+{"id": "pg010", "kind": "good", "claim": "proof", "sentence": "You're advanced in writing a cv or résumé.", "context": {"tool_results": [{"skill": "cv_resume", "state": "advanced"}]}}
+{"id": "pp010", "kind": "planted", "claim": "proof", "sentence": "You're advanced in writing a cv or résumé.", "context": {"tool_results": [{"skill": "cv_resume", "state": "practising"}]}}
+{"id": "pg011", "kind": "good", "claim": "proof", "sentence": "You're a beginner in drafting and revision.", "context": {"tool_results": [{"skill": "technical_draft_revision", "state": "beginner"}]}}
+{"id": "pp011", "kind": "planted", "claim": "proof", "sentence": "You're a beginner in drafting and revision.", "context": {"tool_results": [{"skill": "technical_draft_revision", "state": "practising"}]}}
+{"id": "pg012", "kind": "good", "claim": "proof", "sentence": "You've proven leontief paradox and empirical tests of factor content of trade.", "context": {"tool_results": [{"skill": "leontief_paradox", "state": "proven"}]}}
+{"id": "pp012", "kind": "planted", "claim": "proof", "sentence": "You've proven leontief paradox and empirical tests of factor content of trade.", "context": {"tool_results": [{"skill": "leontief_paradox", "state": "practising"}]}}
+{"id": "pg013", "kind": "good", "claim": "proof", "sentence": "You have mastered oil shocks.", "context": {"tool_results": [{"skill": "oil_price_shocks_macroeconomy", "state": "mastered"}]}}
+{"id": "pp013", "kind": "planted", "claim": "proof", "sentence": "You have mastered oil shocks.", "context": {"tool_results": [{"skill": "oil_price_shocks_macroeconomy", "state": "practising"}]}}
+{"id": "pg014", "kind": "good", "claim": "proof", "sentence": "You're advanced in studying area maps and designing flight routes.", "context": {"tool_results": [{"skill": "area_study_route_design", "state": "advanced"}]}}
+{"id": "pp014", "kind": "planted", "claim": "proof", "sentence": "You're advanced in studying area maps and designing flight routes.", "context": {"tool_results": [{"skill": "area_study_route_design", "state": "practising"}]}}

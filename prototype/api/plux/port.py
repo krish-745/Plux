@@ -4,7 +4,7 @@
 """
 from __future__ import annotations
 
-from . import budget, claims, paths
+from . import budget, paths
 from .agent import TurnIn
 from .agent import run_turn as _run
 from .ledger import MemoryLedger
@@ -37,7 +37,10 @@ def run_turn(case: dict, model=None) -> dict:
 
 
 def check(sentence: str, context: dict) -> bool:
-    return claims.check(sentence, context)
+    """The evals' PLUX_CLAIM port: the one validator, with the prerequisite tier forced on (it is off in the app until
+    the tech lead signs the lexicon, CLAIM_CHECK)."""
+    from . import validate
+    return validate.check("sentence", sentence, {**(context or {}), "force_claims": True})["ok"]
 
 
 def sizes() -> dict:

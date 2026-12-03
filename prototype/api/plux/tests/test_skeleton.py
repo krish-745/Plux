@@ -10,7 +10,8 @@ from pathlib import Path
 
 import pytest
 
-from prototype.api.plux import budget, calls, claims, lanes, persona, tools
+from prototype.api.plux import budget, calls, kgdata, lanes, persona, tools
+from prototype.api.plux.port import check as claim_ok  # the one validator (B-2a.6)
 from prototype.api.plux.agent import TurnIn, run_turn
 from prototype.api.plux.ledger import MemoryLedger
 
@@ -133,20 +134,20 @@ def test_failed_turn_commits_nothing():
 
 # -- the claim validator (R-259) ----------------------------------------------------------------------------
 def test_reversed_prerequisite_is_blocked():
-    g = claims.graph()
+    g = kgdata.graph()
     a, b = sorted(e for e in g.requires if (e[1], e[0]) not in g.requires)[0]
     na, nb = g.names[a], g.names[b]
-    assert claims.check(f"{na} builds on {nb}.", {})
-    assert not claims.check(f"{nb} builds on {na}.", {})
+    assert claim_ok(f"{na} builds on {nb}.", {})
+    assert not claim_ok(f"{nb} builds on {na}.", {})
 
 
 def test_a_mention_is_not_a_claim():
-    g = claims.graph()
+    g = kgdata.graph()
     some = next(iter(g.names.values()))
-    assert claims.check(f"Let's practise {some} today.", {})
+    assert claim_ok(f"Let's practise {some} today.", {})
 
 
 def test_numbers_must_come_from_tool_results():
     ctx = {"tool_results": [{"n_items": 3}]}
-    assert claims.check("You have 3 questions in this check.", ctx)
-    assert not claims.check("You have 7 questions in this check.", ctx)
+    assert claim_ok("You have 3 questions in this check.", ctx)
+    assert not claim_ok("You have 7 questions in this check.", ctx)

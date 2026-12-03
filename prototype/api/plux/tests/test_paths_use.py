@@ -71,7 +71,7 @@ def test_c_cites_only_the_notes_this_turn_returned():
                                                           f"It always runs in linear time [{bad}]."))
     assert out.path == "C"
     assert any(good in s for s in out.sentences) and not any(bad in s for s in out.sentences)
-    assert {"validator": "cite", "sentence": f"It always runs in linear time [{bad}]."} in out.blocked
+    assert any(b["validator"] == "cite" and bad in b["sentence"] for b in out.blocked)
     assert out.cites == [good]
 
 

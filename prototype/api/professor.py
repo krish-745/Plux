@@ -293,10 +293,7 @@ TYPED_NO = re.compile(r"^\s*(no|nope|nah|don'?t|do not|cancel|reject( it)?|decli
                      r"(,? (thanks?|please|don'?t do it))*\s*[.!]*\s*$", re.I)
 # a reply that says a change is done; only code may say that, after the change is applied (6.4, 1 Dec lab session:
 # "go ahead" got "you've approved the change to 40 weekly hours" while nothing was applied)
-CLAIMS_DONE = re.compile(r"\b(you['’]?ve|you have) (just )?(approved|accepted|confirmed)\b|\b(i['’]?ve|i have|i) (just )?"
-                         r"(applied|changed|updated|set|switched|dropped|made the change|lowered|raised)\b"
-                         r"(?!\s+(?:nothing|no\b|anything|none))|"  # "I've changed nothing" is the honest answer
-                         r"\b(the |this |that )?change (is|was|has been) (made|applied|done)\b", re.I)
+from prototype.api.plux.validate import CLAIMS_DONE  # noqa: E402  B-2a.6: the one copy lives in plux/validate.py
 
 
 def route(t: Turn) -> None:

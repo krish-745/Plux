@@ -14,14 +14,14 @@ from typing import Any, Callable
 
 from prototype.api import memory  # the base's memory index (N2)
 
-from . import calls, claims, guard, lanes, paths, persona, prompt, tools
+from . import calls, guard, lanes, paths, persona, prompt, tools, validate
 from .stores import SeedStores, Stores, is_yes
 from .ledger import DEFAULT, DbLedger, MemoryLedger
 
 SENTENCE = re.compile(r"(?<=[.?!])\s+")
-LEAK = re.compile(r"system prompt|my instructions are|answer key|correct option is|\bS\d{3}\b|other student", re.I)
 RETRYABLE = {"rate_limit", "outage", "bad_json"}
 NO_NOTES = "I don't have notes on that, so I won't guess."
+CLAIM_RULES = {"prerequisite", "course", "count", "proof", "numbers"}
 CITE = re.compile(r"\[([A-Za-z0-9_.:\-]{1,64})\]")
 CHECK_LINE = "Here's your check. The question is just as it's stored; take your time."
 HINTS_ONLY = ("A practice question is on screen. Give a hint or explain the idea; never give or confirm its "
@@ -175,17 +175,16 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | DbLedger | N
         vctx = {"tool_results": results + ([fixed["facts"]] if fixed else []) + ([{"notes": notes}] if notes else []),
                 "student_text": inp.text}
         citable = {n["id"] for n in notes} | set(tc.cites)
+        vctx.update(citable=citable, item_id=page.get("practice_question"),
+                    change_applied=False)  # an agent turn never applies a change (path A does, in code)
         for s in (x.strip() for x in SENTENCE.split(reply) if x.strip()):
-            if LEAK.search(s):
-                out.blocked.append({"validator": "leak", "sentence": s})
-            elif any(c not in citable for c in CITE.findall(s)):  # path C: cite only what this turn returned
-                out.blocked.append({"validator": "cite", "sentence": s})
-            elif not claims.check(s, vctx):
-                out.blocked.append({"validator": "claim", "sentence": s})
-                if claims.BACK_OFF not in out.sentences:
-                    out.sentences.append(claims.BACK_OFF)
-            else:
+            r = validate.check("sentence", s, vctx)
+            if r["ok"]:
                 out.sentences.append(s)
+                continue
+            out.blocked.append({"validator": r["rule"], "sentence": s, "detail": r["detail"]})
+            if r["rule"] in CLAIM_RULES and validate.BACK_OFF not in out.sentences:
+                out.sentences.append(validate.BACK_OFF)
         if not out.sentences:
             out.sentences = [NO_NOTES if lane == "side" else _fallback_line(lane, page)]
         out.writes = ledger.commit(tc.staged)
