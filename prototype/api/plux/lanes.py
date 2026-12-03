@@ -15,12 +15,13 @@ def phase_l() -> bool:
 
 
 # T201 (G-1): one agent for every typed message. Talk and role play stop being routes: talk is an add-on instruction,
-# role play an add-on plus the end_roleplay tool (agent.py). Off by default until the cut-over (T151).
+# role play an add-on plus the end_roleplay tool (agent.py). On by default (D2, tech lead's decision, 3 Dec):
+# unset or empty means on, and "0", "false" or "off" turns it off.
 AGENT_FLAG = "PLUX_AGENT_TOOLS"
 
 
 def agent_tools() -> bool:
-    return os.environ.get(AGENT_FLAG, "0").lower() in ("1", "true", "on")
+    return os.environ.get(AGENT_FLAG, "1").strip().lower() not in ("0", "false", "off", "no")
 
 
 def phase_l_tools() -> bool:
