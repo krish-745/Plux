@@ -1,0 +1,162 @@
+[
+  {
+    "id": "fr_founder_03_1",
+    "title": "Returning project gear",
+    "situation": "A student-run campus service lends project equipment. Recent renters describe what happened around pickup and return.",
+    "skill_ids": ["fnd_problem_solution_fit", "fnd_pain_vs_nice_to_have", "fnd_the_mom_test", "fnd_early_adopters"],
+    "goal_ids": ["goal_founder"],
+    "notes": [
+      {"id": "n01", "text": "A student rented a camera twice this term and waited four days for the deposit; they delayed buying lab supplies until it arrived."},
+      {"id": "n02", "text": "A student who rents a camera each week said the stairwell clock was ten minutes slow on Tuesday."},
+      {"id": "n03", "text": "A student said it is frustrating that the desk does not send an automatic deposit-release message with a return photo."},
+      {"id": "n04", "text": "A visiting student rented a tripod once for a weekend event and returned it through a separate department."},
+      {"id": "n05", "text": "A student renting audio kits for weekly club recordings postponed a group purchase because two deposits were still held after inspection."},
+      {"id": "n06", "text": "A student who rents project tools every month said the campus shuttle was crowded after class."},
+      {"id": "n07", "text": "A student needed a borrowed light meter for a project but paid for a replacement after the return deposit was not released before the shop closed."},
+      {"id": "n08", "text": "A student working as a gear desk assistant said weekend renters often returned items before the desk opened, so staff could not inspect them."},
+      {"id": "n09", "text": "A student complained that there is no premium checkout tier that lets renters reserve gear without a deposit."},
+      {"id": "n10", "text": "A student renting tools for several assignments used a short-term loan to cover groceries while waiting for a checked-in tool deposit."},
+      {"id": "n11", "text": "A student noticed fresh paint on the benches near the design building."},
+      {"id": "n12", "text": "A student who rents a microphone every week said the deposit was returned the same afternoon after every check, and they had never needed to delay a purchase."}
+    ],
+    "segment_options": {
+      "a": "students borrowing gear for occasional project events",
+      "b": "students who rent project gear repeatedly and count on timely deposit refunds",
+      "c": "students staffing the gear desk during regular hours",
+      "d": "student clubs owning equipment for group projects"
+    },
+    "need_options": {
+      "a": "choose gear before project work starts",
+      "b": "return borrowed gear during desk hours",
+      "c": "recover a deposit promptly after returning borrowed project gear",
+      "d": "check which project gear is available"
+    },
+    "answer_key": {
+      "tags": {"n01": "pain", "n02": "noise", "n03": "feature_request", "n04": "outlier", "n05": "pain", "n06": "noise", "n07": "pain", "n08": "outlier", "n09": "feature_request", "n10": "pain", "n11": "noise", "n12": "outlier"},
+      "segment": "b",
+      "need": "c",
+      "support_note_ids": ["n01", "n05", "n07", "n10"],
+      "contradiction_note_id": "n12"
+    }
+  },
+  {
+    "id": "fr_founder_03_2",
+    "title": "Finding course materials",
+    "situation": "Students in several courses talk about how they obtained required reading and practice materials before classes began.",
+    "skill_ids": ["fnd_problem_solution_fit", "fnd_pain_vs_nice_to_have", "fnd_the_mom_test", "fnd_early_adopters"],
+    "goal_ids": ["goal_founder"],
+    "notes": [
+      {"id": "n01", "text": "A student taking a required economics course borrowed a copy from three classmates before finding one for sale the evening before class."},
+      {"id": "n02", "text": "A student who already had all their materials said the lecture room lights were too bright."},
+      {"id": "n03", "text": "A student said it is annoying that listings do not include a built-in edition scanner and instant compatibility badge."},
+      {"id": "n04", "text": "A student auditing one lecture while visiting campus found the reading in the library and did not look for a copy to keep."},
+      {"id": "n05", "text": "A student on a tight monthly budget paid for photocopies during the first week after two sellers replied only after the course had started."},
+      {"id": "n06", "text": "A student said the campus café stopped selling the pastry they liked."},
+      {"id": "n07", "text": "A student in a required statistics class borrowed an outdated edition for a week because the current course copy was not available before the first problem set."},
+      {"id": "n08", "text": "A student working at a campus resale counter said most buyers came during the final week, after their courses had ended."},
+      {"id": "n09", "text": "A student felt resale listings looked dated without a one-click delivery subscription with free returns."},
+      {"id": "n10", "text": "A student spent two evenings messaging classmates and paid extra for overnight shipping to get a required workbook before its first graded exercise."},
+      {"id": "n11", "text": "A student noticed the library clock was ten minutes fast."},
+      {"id": "n12", "text": "A student who regularly bought course copies said they always found the required edition before the first class and had not missed an assignment while searching."}
+    ],
+    "segment_options": {
+      "a": "students selling used course books after a term ends",
+      "b": "students browsing optional books for their personal interest",
+      "c": "students staffing the campus course materials resale counter",
+      "d": "students seeking required course books before class"
+    },
+    "need_options": {
+      "a": "obtain required course materials before class",
+      "b": "compare condition and edition details before choosing a seller",
+      "c": "sell course materials after completing the term",
+      "d": "carry purchased materials between campus buildings safely"
+    },
+    "answer_key": {
+      "tags": {"n01": "pain", "n02": "noise", "n03": "feature_request", "n04": "outlier", "n05": "pain", "n06": "noise", "n07": "pain", "n08": "outlier", "n09": "feature_request", "n10": "pain", "n11": "noise", "n12": "outlier"},
+      "segment": "d",
+      "need": "a",
+      "support_note_ids": ["n01", "n05", "n07", "n10"],
+      "contradiction_note_id": "n12"
+    }
+  },
+  {
+    "id": "fr_founder_03_3",
+    "title": "Collecting a late meal",
+    "situation": "A campus meal counter has pickup hours that overlap with some students' evening commitments. Students describe recent meals.",
+    "skill_ids": ["fnd_problem_solution_fit", "fnd_pain_vs_nice_to_have", "fnd_the_mom_test", "fnd_early_adopters"],
+    "goal_ids": ["goal_founder"],
+    "notes": [
+      {"id": "n01", "text": "A student leaving an evening lab found the meal counter closed and spent part of their grocery budget on a late delivery."},
+      {"id": "n02", "text": "A student eating lunch between morning lectures said the dining hall tables were uncomfortable."},
+      {"id": "n03", "text": "A student said it is frustrating there is no heated locker that texts a pickup code when dinner is ready."},
+      {"id": "n04", "text": "A student visiting campus for an afternoon workshop bought a snack before the meal counter's evening service."},
+      {"id": "n05", "text": "A student finishing a supervised lab after the counter closed skipped dinner and bought breakfast food with money set aside for the week."},
+      {"id": "n06", "text": "A student passed the campus print room and saw a queue for poster printing."},
+      {"id": "n07", "text": "A student whose evening placement ran late missed the last meal pickup and spent forty minutes finding an open shop."},
+      {"id": "n08", "text": "A student assigned to close the meal counter said customers usually collected orders before the evening staff left."},
+      {"id": "n09", "text": "A student complained that meal plans lack a paid priority lane for skipping the queue."},
+      {"id": "n10", "text": "A student leaving a project studio after regular service bought a costly takeaway meal because their prepaid dinner was no longer available."},
+      {"id": "n11", "text": "A student said the rain made the walk between two lecture buildings unpleasant."},
+      {"id": "n12", "text": "A student finishing lab work after the posted service time said they had always collected dinner and never had to find another meal."}
+    ],
+    "segment_options": {
+      "a": "students regularly leaving labs, placements, or project studios after meal service",
+      "b": "students collecting lunch between morning classes",
+      "c": "students who are responsible for closing the meal counter after late evening service",
+      "d": "students buying snacks during one-off campus visits"
+    },
+    "need_options": {
+      "a": "choose affordable meals for the week",
+      "b": "get an evening meal after late campus commitments",
+      "c": "collect lunch between morning classes quickly",
+      "d": "learn which meals are on offer during weekday lunch service"
+    },
+    "answer_key": {
+      "tags": {"n01": "pain", "n02": "noise", "n03": "feature_request", "n04": "outlier", "n05": "pain", "n06": "noise", "n07": "pain", "n08": "outlier", "n09": "feature_request", "n10": "pain", "n11": "noise", "n12": "outlier"},
+      "segment": "a",
+      "need": "b",
+      "support_note_ids": ["n01", "n05", "n07", "n10"],
+      "contradiction_note_id": "n12"
+    }
+  },
+  {
+    "id": "fr_founder_03_4",
+    "title": "Scheduling a study session",
+    "situation": "Students in a shared course have been trying to meet in small groups outside their scheduled classes.",
+    "skill_ids": ["fnd_problem_solution_fit", "fnd_pain_vs_nice_to_have", "fnd_the_mom_test", "fnd_early_adopters"],
+    "goal_ids": ["goal_founder"],
+    "notes": [
+      {"id": "n01", "text": "A student in a weekly problem-solving group sent messages for two days before finding a time all four could attend."},
+      {"id": "n02", "text": "A student in a weekly study group said the rain made the walk across campus slower yesterday."},
+      {"id": "n03", "text": "A student said it is a pain that the group cannot use an automatic calendar poll that books a room once everyone votes."},
+      {"id": "n04", "text": "A student visiting for one guest lecture joined a single revision meeting and had no further group sessions."},
+      {"id": "n05", "text": "A student in a recurring project team missed a shared study session after the group settled on a time that conflicted with a required tutorial."},
+      {"id": "n06", "text": "A student in a regular study group said the campus cafe's tea was lukewarm last Tuesday."},
+      {"id": "n07", "text": "A student coordinating weekly exam practice spent an evening changing plans after two members discovered overlapping class and work shifts."},
+      {"id": "n08", "text": "A student working as a library room attendant said most study groups booked the same room well ahead of exam week."},
+      {"id": "n09", "text": "A student complained that there is no paid membership tier that reserves the best study rooms for their group."},
+      {"id": "n10", "text": "A student in a regular course group used a meal break to negotiate a new session time after a member's placement schedule changed."},
+      {"id": "n11", "text": "A student said their backpack zipper broke on the bus."},
+      {"id": "n12", "text": "A student who meets weekly with the same course group said they have always found a time everyone can attend without rescheduling."}
+    ],
+    "segment_options": {
+      "a": "students reserving rooms for solo exam revision",
+      "b": "students attending one-off guest lectures and occasional revision sessions",
+      "c": "students in recurring study groups facing schedule conflicts",
+      "d": "students who staff the library room desk throughout busy exam periods"
+    },
+    "need_options": {
+      "a": "book a room for group revision",
+      "b": "understand a difficult concept before the next class",
+      "c": "share course notes with classmates before the next group session",
+      "d": "find a study time that fits the whole group"
+    },
+    "answer_key": {
+      "tags": {"n01": "pain", "n02": "noise", "n03": "feature_request", "n04": "outlier", "n05": "pain", "n06": "noise", "n07": "pain", "n08": "outlier", "n09": "feature_request", "n10": "pain", "n11": "noise", "n12": "outlier"},
+      "segment": "c",
+      "need": "d",
+      "support_note_ids": ["n01", "n05", "n07", "n10"],
+      "contradiction_note_id": "n12"
+    }
+  }
+]

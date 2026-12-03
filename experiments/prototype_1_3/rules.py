@@ -1,8 +1,9 @@
-"""Rules an admin can change at run time, with their defaults. One dict for the whole pipeline.
+"""Planning settings and the startup snapshot of the academic rule release."""
 
-DEFAULT_RULES are the mock seed's numbers (the unit tests rely on them). They are not the institute's. On real data
-the institute's rules start unset (REAL_RULES) and are filled in from the ordinances.
-"""
+import os
+from pathlib import Path
+
+from experiments.prototype_1_3.academic_rules import RuleRelease
 
 DEFAULT_RULES = {
     # extra credits a student can take beyond their programme, per semester after the next one
@@ -17,8 +18,12 @@ DEFAULT_RULES = {
 }
 T3_UNLOCK_MODES = ("routine", "proven", "bridge_pass")
 
-# The institute's own rules on the real-data path. None means "no rule set": nothing is invented.
-# The values come from `ordinance.py`, which cites the clause for each.
-from experiments.prototype_1_3.ordinance import real_rules  # noqa: E402
+DEFAULT_RULES_DIR = Path(__file__).resolve().parents[2] / "seed" / "rules"
 
-REAL_RULES = {"max_credits_per_sem": None, **real_rules()}
+
+def load_real_rules(path: Path | None = None) -> dict:
+    directory = Path(path) if path is not None else Path(os.getenv("FUNDA_RULES_DIR") or DEFAULT_RULES_DIR)
+    return {"max_credits_per_sem": None, "academic_rules": RuleRelease.load(directory)}
+
+
+REAL_RULES = load_real_rules()

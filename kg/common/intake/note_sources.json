@@ -1,0 +1,26 @@
+[
+ {
+  "id": "src_049e61795313",
+  "sha256": "049e61795313b132b56811b19e9edb1ea343b8cc709548b61fadb0f67e5e31f7",
+  "kind": "notes",
+  "course_id": null,
+  "label": "Course notes",
+  "pages": 2
+ },
+ {
+  "id": "src_8aaa0fde9b08",
+  "sha256": "8aaa0fde9b083b5a48f875dfcb257a29017100aedc3890b2fac34aeff30574f1",
+  "kind": "notes",
+  "course_id": null,
+  "label": "Course notes",
+  "pages": 99
+ },
+ {
+  "id": "src_a7d4c7b7f1db",
+  "sha256": "a7d4c7b7f1db2b30609fb465b99111a60ca64c4e14b8de060e031078577fa56f",
+  "kind": "notes",
+  "course_id": null,
+  "label": "Course notes",
+  "pages": 4
+ }
+]

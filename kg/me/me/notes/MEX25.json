@@ -792,5 +792,397 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_mex25_4e1a57_4d1163d3",
+  "course_id": "MEX25",
+  "from_source": "src_4e1a57e238ca",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fem_mesh_quality",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_50b32e_2c41972f",
+  "course_id": "MEX25",
+  "from_source": "src_50b32ebb5827",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fem_mesh_quality",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_584d14_f1805f36",
+  "course_id": "MEX25",
+  "from_source": "src_584d14d8ab6f",
+  "title": "ANSYS Fluent UDF for parabolic inlet velocity",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cfd_laminar_turbulent_heat_transfer_codes",
+    "w": 0.4
+   },
+   {
+    "skill": "cfd_governing_equations_boundary_conditions",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_5e35b2_abca67b6",
+  "course_id": "MEX25",
+  "from_source": "src_5e35b2173d88",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cad_bspline_curves",
+    "w": 0.5
+   },
+   {
+    "skill": "fem_solid_model_creation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_6344e0_9b2b7ecc",
+  "course_id": "MEX25",
+  "from_source": "src_6344e02ba9f2",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cad_bspline_curves",
+    "w": 0.5
+   },
+   {
+    "skill": "fem_solid_model_creation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_840087_4c8854fc",
+  "course_id": "MEX25",
+  "from_source": "src_8400870a63c3",
+  "title": "CFD solver workflow and FDM, FVM, FEM introduction",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "cfd_discretisation_methods",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_840087_d2c7fffd",
+  "course_id": "MEX25",
+  "from_source": "src_8400870a63c3",
+  "title": "Unstructured, hybrid, and prism boundary-layer CFD grids",
+  "pages": [
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   30,
+   31,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "cfd_grid_generation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_840087_ff350aa5",
+  "course_id": "MEX25",
+  "from_source": "src_8400870a63c3",
+  "title": "FDM, FVM, FEM comparison, post-processing, and structured grids",
+  "pages": [
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "cfd_discretisation_methods",
+    "w": 0.333333
+   },
+   {
+    "skill": "cfd_grid_generation",
+    "w": 0.333333
+   },
+   {
+    "skill": "cfd_postprocessing_validation_grid_independence",
+    "w": 0.125
+   },
+   {
+    "skill": "fvm_staggered_grid",
+    "w": 0.208333
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_852dc1_038846d4",
+  "course_id": "MEX25",
+  "from_source": "src_852dc1ab8221",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cfd_laminar_turbulent_heat_transfer_codes",
+    "w": 0.5
+   },
+   {
+    "skill": "cfd_governing_equations_boundary_conditions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_9405f1_67a906e8",
+  "course_id": "MEX25",
+  "from_source": "src_9405f13af3be",
+  "title": "ANSYS Fluent parallel-flow heat exchanger simulation exercise",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cfd_laminar_turbulent_heat_transfer_codes",
+    "w": 0.7
+   },
+   {
+    "skill": "cfd_governing_equations_boundary_conditions",
+    "w": 0.2
+   },
+   {
+    "skill": "cfd_postprocessing_validation_grid_independence",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_e98213_208a77f4",
+  "course_id": "MEX25",
+  "from_source": "src_e98213e6d735",
+  "title": "FEM transient thermal, dynamic, and elasto-plastic problems",
+  "pages": [
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "fem_dynamic_transient_response",
+    "w": 0.5
+   },
+   {
+    "skill": "fem_thermal_analysis",
+    "w": 0.2
+   },
+   {
+    "skill": "fem_static_structural",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_e98213_67ca7374",
+  "course_id": "MEX25",
+  "from_source": "src_e98213e6d735",
+  "title": "FEM static structural bar, beam, and plate problems",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "fem_static_structural",
+    "w": 0.6
+   },
+   {
+    "skill": "fem_element_types",
+    "w": 0.3
+   },
+   {
+    "skill": "fem_thermal_analysis",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_e98213_b5d77188",
+  "course_id": "MEX25",
+  "from_source": "src_e98213e6d735",
+  "title": "FEM symmetry, axisymmetric, and thermo-mechanical plate problems",
+  "pages": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "fem_static_structural",
+    "w": 0.5
+   },
+   {
+    "skill": "fem_thermal_analysis",
+    "w": 0.4
+   },
+   {
+    "skill": "fem_element_types",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_fbe20f_7e7fc5ae",
+  "course_id": "MEX25",
+  "from_source": "src_fbe20f457946",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fem_static_structural",
+    "w": 0.5
+   },
+   {
+    "skill": "cfd_discretisation_methods",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

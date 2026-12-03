@@ -75,12 +75,12 @@ def test_economics_seed_serves_its_notes_and_past_papers(client):
                for note in notes for source in note["sources"])
     assert retrieve.skill_materials("cs", skill)["notes"] == []
 
-    response = client.get(f"/api/topics/{skill}/past-papers", params={"limit": 20})
+    response = client.get("/api/topics/india_national_income/past-papers", params={"limit": 20})
     assert response.status_code == 200
     questions = response.json()["questions"]
     assert questions and all(source["graph"] == "econ" for question in questions for source in question["sources"])
     assert any(question["source"] == "pyq" and source["recorded"] and source["doc_sha"]
-               and source["exam"] == "ESE" and source["year"] == 2026
+               and source["exam"] == "ESE" and source["year"] == 2025
                for question in questions for source in question["sources"])
 
 
@@ -92,3 +92,48 @@ def test_professor_course_fact_and_past_paper_replies_carry_sources(client):
     assert r["intent"] == "past_questions" and r["sources"]
     r = client.post("/api/professor/turn", json={"student_id": "S028", "session_id": "s", "text": "explain depth first search"}).json()
     assert r["sources"], "an explanation cites the notes it drew on"
+
+
+def test_archive_exam_dates_on_seed_and_upgrade(client):
+    from psycopg.rows import tuple_row
+
+    from kg import load_pg
+
+    expected = {
+        "1166c657567a70ff1b9d3640672f49522ef48cf3cb045db965dc6d1d154dcb1b": (2018, 8),
+        "9fcfe482012b4ddfa605af1ff3277478e783ab9da30c48182f9258a3476684a0": (2024, 2),
+        "c2d3964795e0f89571e991f70618df501ace890de2f959060fbdfd7f11b65868": (2011, 16),
+    }
+    with db.connect(autocommit=False) as conn:
+        conn.row_factory = tuple_row
+        try:
+            def source_years():
+                return set(conn.execute(
+                    """SELECT d.sha256, d.exam_year, s.year, count(*)
+                       FROM kg_question_sources s JOIN documents d ON s.document_id = d.id
+                       WHERE d.sha256 = ANY(%s) GROUP BY d.sha256, d.exam_year, s.year""",
+                    (list(expected),),
+                ).fetchall())
+
+            seeded = {(sha, year, year, count) for sha, (year, count) in expected.items()}
+            assert source_years() == seeded
+            conn.execute("UPDATE documents SET exam_year = NULL WHERE sha256 = ANY(%s)", (list(expected),))
+            conn.execute(
+                """UPDATE kg_question_sources s SET year = NULL FROM documents d
+                   WHERE s.document_id = d.id AND d.sha256 = ANY(%s)""",
+                (list(expected),),
+            )
+            edited = next(iter(expected))
+            conn.execute(
+                """UPDATE kg_question_sources s SET year = 1999
+                   WHERE s.ctid = (
+                       SELECT s.ctid FROM kg_question_sources s JOIN documents d ON s.document_id = d.id
+                       WHERE d.sha256 = %s ORDER BY s.question_id LIMIT 1
+                   )""",
+                (edited,),
+            )
+            load_pg.fill_verified_source_metadata(conn)
+            seeded.remove((edited, 2018, 2018, 8))
+            assert source_years() == seeded | {(edited, 2018, 2018, 7), (edited, 2018, 1999, 1)}
+        finally:
+            conn.rollback()

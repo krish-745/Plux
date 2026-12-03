@@ -56,9 +56,11 @@ def test_t5_impossible_request_is_explained():
     p = b.store.profile("riya")
     p.registered_courses = []  # this test is about the mutex; the registration lock has its own test
     b.store.update_profile(p)
+    before = b.store.plan_history("riya")
     out = b.request_placement("riya", [macro.Request("CS201", 5), macro.Request("MA204", 5)])
-    assert "MUTEX_CS201_MA204" in out["delta"].mus_conflicts
-    assert "MUTEX_CS201_MA204" in out["explanation"]["text"]
+    assert out["error"] == "blocked"
+    assert "MUTEX_CS201_MA204" in out["detail"]["blocked_by"]
+    assert b.store.plan_history("riya") == before
 
 
 def test_t6_goal_switch_keeps_skill_states():

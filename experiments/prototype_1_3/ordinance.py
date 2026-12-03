@@ -23,11 +23,8 @@ def to_graph_credits(ordinance_credits: float) -> float:
     return ordinance_credits * CREDIT_SCALE
 
 
-# --- enforced by the planner and the verifier (see real_rules) ---
-# 8.4(b): "normally ... not less than 16.0 credits and should not exceed 28.0"; L-T-P loading "should not exceed 32 contact hours per week"
-MAX_CREDITS_PER_SEM = 28.0  # credits
+# --- curriculum and transcript interpretation ---
 MIN_CREDITS_PER_SEM = 16.0  # "normally"; reported, never enforced
-MAX_CONTACT_HOURS_PER_SEM = 32  # L + T + P per week
 # 8.4(a): all first-year courses passed before registering for third-year courses
 FIRST_YEAR_LAST_SEM = 2
 THIRD_YEAR_FIRST_SEM = 5
@@ -70,14 +67,6 @@ MAX_UNSANCTIONED_ABSENT_WEEKS = 6
 # 8.5, 8.7, 13.5: an F in a compulsory course is cleared in the summer term or repeated when next offered; an F in an
 # elective may be cleared the same way or replaced by another elective of the same group; on repeating, the better
 # grade counts for CPI and the new grade for SPI
-
-
-def real_rules() -> dict:
-    """The rules the planner and the verifier enforce, in graph credits."""
-    return {
-        "max_total_credits_per_sem": to_graph_credits(MAX_CREDITS_PER_SEM),
-        "max_contact_hours_per_sem": float(MAX_CONTACT_HOURS_PER_SEM),
-    }
 
 
 def standing(cpi: float | None, earlier_low_semesters: int = 0) -> dict:

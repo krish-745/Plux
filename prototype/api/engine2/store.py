@@ -43,20 +43,28 @@ def migrate(conn: psycopg.Connection) -> None:
 
 # ------------------------------------------------------------------------------------------------ versions
 
-def active_config(conn: psycopg.Connection) -> tuple[int, Config]:
+class MissingActiveVersion(LookupError):
+    """No active version is available to a reader that cannot initialize it."""
+
+
+def active_config(conn: psycopg.Connection, *, initialize: bool = True) -> tuple[int, Config]:
     """The active config; the defaults are inserted as version 1 the first time."""
     row = conn.execute('SELECT version, "values" FROM p2_config WHERE active').fetchone()
     if row is None:
+        if not initialize:
+            raise MissingActiveVersion("p2_config")
         conn.execute('INSERT INTO p2_config (active, note, "values") VALUES (true, %s, %s) '
                      'ON CONFLICT (active) WHERE active DO NOTHING', ("defaults", json.dumps(Config().to_json())))
         row = conn.execute('SELECT version, "values" FROM p2_config WHERE active').fetchone()
     return row[0], Config.from_json(row[1])
 
 
-def active_fsrs(conn: psycopg.Connection) -> tuple[int, tuple[float, ...]]:
+def active_fsrs(conn: psycopg.Connection, *, initialize: bool = True) -> tuple[int, tuple[float, ...]]:
     """The active FSRS-6 weights; the stock defaults (engine/fsrs.py) are inserted the first time."""
     row = conn.execute("SELECT version, weights FROM p2_fsrs_params WHERE active").fetchone()
     if row is None:
+        if not initialize:
+            raise MissingActiveVersion("p2_fsrs_params")
         conn.execute("INSERT INTO p2_fsrs_params (active, weights, meta) VALUES (true, %s, %s) "
                      "ON CONFLICT (active) WHERE active DO NOTHING",
                      (list(DEFAULT_WEIGHTS), json.dumps({"source": "FSRS-6 stock defaults"})))
@@ -104,10 +112,12 @@ def item_seeds_one(conn: psycopg.Connection, question_id: str) -> float:
     return conn.execute("SELECT prior_b FROM p2_item_seed WHERE question_id = %s", (question_id,)).fetchone()[0]
 
 
-def active_items(conn: psycopg.Connection) -> int:
+def active_items(conn: psycopg.Connection, *, initialize: bool = True) -> int:
     """The active question-difficulty version. Version 1 is empty: every question at its seed."""
     row = conn.execute("SELECT version FROM p2_item_version WHERE active").fetchone()
     if row is None:
+        if not initialize:
+            raise MissingActiveVersion("p2_item_version")
         conn.execute("INSERT INTO p2_item_version (active, meta) VALUES (true, %s) "
                      "ON CONFLICT (active) WHERE active DO NOTHING",
                      (json.dumps({"source": "seeds only", "through_log_id": 0}),))

@@ -16,7 +16,7 @@ import uuid
 from contextlib import asynccontextmanager
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
@@ -28,27 +28,33 @@ from experiments.prototype_1_3.macro import PlanningTimeout, RulesInfeasible
 from experiments.prototype_1_3.orchestrator import PlanInvalid
 from prototype.api import (
     config,  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
+    academic_record,
     admin,
     admin_edit,
+    admin_lab,
     digest,
     behaviour,
     db,
     explain,
     gate_mock,
     goal_graphs,
+    goal_mocks,
     grading,
     kg_read,
     lab,
     livesim,
     onboarding,
     outside,
+    outside_work,
     progress,
     mock,
     perf,
     feedback,
     flags,
     jobs,
+    notebook,
     nudges,
+    todos,
     planlog,
     proposals,
     professor,
@@ -56,16 +62,22 @@ from prototype.api import (
     threads,
     reasons,
     retrieve,
+    rewards,
+    challenges,
+    uploads,
     strength,
     timemachine,
     views,
 )
 from prototype.api.engine import world
 from prototype.api.ground import router as ground_router
+from prototype.api.plux.router import router as plux_router
 from prototype.api.engine2 import events_v2, levels_router, levers_router, loop_router
 from prototype.api.engine2.router import router as engine2_router
-from prototype.api.llm import get_llm, preflight
+from prototype.api.llm import budget as llm_budget
+from prototype.api.llm import get_llm, note_off, preflight
 from prototype.api.modeldoor import effort_override
+from prototype.api import sharing
 
 log = logging.getLogger("funda.api")
 
@@ -121,24 +133,48 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Funda prototype 1.1", lifespan=lifespan)
+app.include_router(academic_record.router)
 app.include_router(onboarding.router)
 app.include_router(outside.router)
+app.include_router(todos.router)
+if outside_work.enabled():
+    app.include_router(outside_work.router)
 app.include_router(behaviour.router)  # p1.1 C2
 app.include_router(strength.router)  # B3 S2
 app.include_router(feedback.router)  # B3 S5
 app.include_router(flags.router)  # B3 S6 (the flag route moved here)
+admin.router.include_router(levels_router.router)  # R-024 and R-031 lab reads
+admin.router.include_router(engine2_router)  # T052 shadow reads
 app.include_router(admin.router)  # p1.1 C1: the /admin console
 app.include_router(ground_router)  # T051 (tech-1): /api/ground for the eval lab; the agent calls kb.ground in-process
 app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
 app.include_router(livesim.router)  # live journey: simulated weeks on the real student
 app.include_router(gate_mock.router)  # R-368: opt-in GATE draft session
 app.include_router(quant_mock.router)  # R-363: compound Quant practice test
-app.include_router(levels_router.router)  # R-024 levels, R-031 evidence view
+app.include_router(goal_mocks.router)
 app.include_router(loop_router.router)  # R-020 rapid fire, R-022 fit band
 app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap model, checked by code
 app.include_router(lab.router)  # 6.4: the tech lead's test lab at /lab
-app.include_router(engine2_router)  # T052: read-only shadow routes
+app.include_router(admin_lab.router)
 app.include_router(levers_router.router)  # T056: the Adobe-case levers and the blocked answer
+app.include_router(plux_router)  # T108 (B-2a.1): Plux v2 beside /api/professor/turn until cut-over (T151)
+app.include_router(rewards.router)
+app.include_router(challenges.router)
+if config.studio_enabled():
+    from prototype.api.studio.routes import router as studio_router
+
+    app.include_router(studio_router)
+
+if config.sharing_enabled():
+    app.include_router(sharing.router)  # T178: no share route unless explicitly enabled
+
+if config.note_uploads_enabled():
+    app.include_router(uploads.router)  # T175: local-only Notebook uploads, separately gated
+
+if config.board_runtime_enabled():
+    from prototype.api.board.routes import mount_board
+
+    mount_board(app)
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
@@ -207,6 +243,9 @@ def _sid(sid: str) -> str:
     return sid
 
 
+app.include_router(notebook.router, dependencies=[Depends(_sid)])
+
+
 # ---------------- students and plans ----------------
 
 @app.get("/api/health")
@@ -222,12 +261,32 @@ def students() -> list[dict]:
 
 @app.get("/api/students/{sid}/today")
 def today(sid: str, minutes: int = Query(30, ge=5, le=600)) -> dict:
-    return views.today(world(), _sid(sid), minutes)
+    w = world()
+    admin_edit.sync_record_edits(w, _sid(sid))
+    result = views.today(w, sid, minutes)
+    if "error" in result:
+        return result
+    offer = onboarding.restart_offer(w, sid)
+    return {**result, "restart": offer if offer["status"] == "ready" else None}
+
+
+@app.get("/api/students/{sid}/restart")
+def restart_check(sid: str) -> dict:
+    return onboarding.restart_offer(world(), _sid(sid))
+
+
+@app.post("/api/students/{sid}/restart")
+def restart_answer(sid: str, body: onboarding.RestartAnswers) -> dict:
+    w = world()
+    result = onboarding.submit_restart(w, _sid(sid), body)
+    return {**result, "change": views.change_card(w, sid, result["version"])}
 
 
 @app.get("/api/students/{sid}/plan/semester")
 def plan_semester(sid: str) -> dict:
-    return views.semester(world(), _sid(sid))
+    w = world()
+    admin_edit.sync_record_edits(w, _sid(sid))
+    return views.semester(w, sid)
 
 
 @app.get("/api/students/{sid}/plan/past")
@@ -239,7 +298,8 @@ def plan_past(sid: str) -> dict:
 @app.get("/api/students/{sid}/plan/week")
 def plan_week(sid: str) -> dict:
     w = world()
-    out = views.week(w, _sid(sid))
+    admin_edit.sync_record_edits(w, _sid(sid))
+    out = views.week(w, sid)
     done = views.answered_this_week(w, sid)
     for b in out["blocks"]:
         for it in b["items"]:
@@ -297,6 +357,14 @@ def block(sid: str, topic: str) -> dict:
             qs.append({**pub, "minutes": it["minutes"], "done": views.is_done(it["id"], done)})
     return {**{k: b[k] for k in ("topic", "topic_name", "support", "reason_words", "minutes", "recommended")},
             "questions": qs}
+
+
+@app.get("/api/items/{item_id}/teaching-sources")
+def item_teaching_sources(item_id: str) -> list[dict]:
+    links = kg_read.teaching_sources(item_id)
+    if links is None:
+        raise HTTPException(404, "no such item")
+    return links
 
 
 @app.get("/api/topics/{skill_id}/past-papers")  # A3 hook (L8): a topic page's "Past papers on this topic"
@@ -421,6 +489,8 @@ def hint(item_id: str, body: HintReq) -> dict:
         return {"rung": body.rung, "text": stored, "source": "stored"}
     if body.rung == 1:
         llm = get_llm()
+        if llm is None and pub["source"] == "derived":
+            note_off("hint")  # T156: no model, so the first solution step stands in for the nudge
         if llm and pub["source"] == "derived":
             try:
                 import json as _json
@@ -459,8 +529,7 @@ class GoalReq(BaseModel):
 
 @app.post("/api/students/{sid}/goal", response_model=dict)
 def change_goal(sid: str, body: GoalReq) -> dict | JSONResponse:
-    """6.4: a tap applies through `_ui_change` (change log, undo). Codex: an unknown goal is 422, and a goal no valid
-    plan can meet comes back as the blocked answer instead of an error."""
+    """Apply a goal tap through the change log and undo path, or return the planner's refusal."""
     try:
         out = _ui_change(sid, "change_goal", {"goal_id": body.goal_id})
     except KeyError as e:
@@ -470,10 +539,6 @@ def change_goal(sid: str, body: GoalReq) -> dict | JSONResponse:
     except PlanInvalid:
         blocked = levers_router.blocked_answer("plan_invalid", "The proposed plan failed verification.", None)
         return JSONResponse(blocked, status_code=409)
-    if out.get("changed"):  # memory v2 (Part 3 §3.8): goals memories learned before the change ask "Still true?"
-        from prototype.api import memory_store
-
-        memory_store.goal_changed(sid)
     return out
 
 
@@ -503,11 +568,38 @@ def profile_update(sid: str, body: onboarding.ProfileUpdate) -> dict:
         return _ui_change(sid, "set_hours", {"hours_per_week": body.hours_per_week})
     before = planlog.inputs_of(w, _sid(sid))
     out = onboarding.profile_update(w, sid, body)
+    if "error" in out:
+        return levers_router.refusal_response(out)
     planlog.record(w, sid, out, origin="student_ui", kind="profile", control="log_only", before=before)
     return {**reasons.scrub(out), "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}
 
 
-def _ui_change(sid: str, kind: str, payload: dict) -> dict:
+@app.post("/api/students/{sid}/levers/{kind}", response_model=dict)
+def student_lever(sid: str, kind: str, body: levers_router.LeverBody) -> dict | JSONResponse:
+    w = world()
+    sid = _sid(sid)
+    with w.lock:
+        if kind == "study_time":
+            _, _, hours = levers_router.study_hours(w, sid, body)
+            return _ui_change(sid, "set_hours", {"hours_per_week": hours}, readback=True)
+        if kind == "goal":
+            return _ui_change(sid, "change_goal", {"goal_id": levers_router.goal_id(w, body)}, readback=True)
+        if kind == "offering":
+            course, term = levers_router.placement(w, body)
+            return _ui_change(sid, "set_placement", {"course": course, "semester": term}, readback=True)
+        if kind == "skill_score":
+            skill, score, count = levers_router.assessment(w, body)
+            return _ui_change(sid, "record_assessment", {"skill": skill, "score": score, "count": count},
+                              readback=True)
+        if kind == "credits":
+            return levers_router.refusal_response(levers_router.blocked_answer("missing_source",
+                                                   levers_router.CREDITS_NOT_WIRED))
+        if kind == "exam_date":
+            return _ui_change(sid, "set_exam_date", {"exam_date": levers_router.exam_date(body)}, readback=True)
+        raise HTTPException(404, f"unknown lever {kind}")
+
+
+def _ui_change(sid: str, kind: str, payload: dict, *, readback: bool = False) -> dict | JSONResponse:
     """A direct tap on a plan screen (Part 4 §4.7.1 case 3): the tap is the decision, so it applies at once, with Undo
     where an inverse exists. Every change gets a change-log row."""
     from prototype.api import control
@@ -516,21 +608,112 @@ def _ui_change(sid: str, kind: str, payload: dict) -> dict:
     sid = _sid(sid)
     if kind == "reject_course" and payload.get("code") not in w.kg.courses:
         raise HTTPException(404, f"unknown course {payload.get('code')!r}")
-    before = planlog.inputs_of(w, sid)
-    out = w.apply(sid, kind, payload)
-    if not out.get("valid"):
-        raise HTTPException(422, out.get("blocked_by") or "that change isn't allowed")
-    ctl, _ = control.decide(kind, "student_ui")
-    planlog.record(w, sid, out, origin="student_ui", kind=kind, control=ctl, before=before, payload=payload)
-    return {**reasons.scrub(out), "control": ctl, "undo": {"version": out["version"]} if out.get("changed")
-            and ctl == "apply_undo" else None,
-            "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}
+    with w.lock:
+        before = None if kind == "change_goal" and w.store.latest_plan(sid) is None else planlog.inputs_of(w, sid)
+        out = w.apply(sid, kind, payload)
+        if not out.get("valid"):
+            if (readback or kind in ("change_goal", "set_hours")) and "error" in out:
+                return levers_router.refusal_response({"error": out["error"], "detail": out["detail"]})
+            raise HTTPException(422, out.get("blocked_by") or "that change isn't allowed")
+        ctl, _ = control.decide(kind, "student_ui")
+        saved = {"plan": w.verified_readback(sid, out["version"])} if readback else {}
+        planlog.record(w, sid, out, origin="student_ui", kind=kind, control=ctl, before=before, payload=payload)
+        if kind == "change_goal" and out.get("changed"):
+            from prototype.api import memory_store
+
+            memory_store.goal_changed(sid)
+        return {**reasons.scrub(out), **saved, "control": ctl,
+                "undo": {"version": out["version"]} if out.get("changed") and before is not None
+                and ctl == "apply_undo" else None,
+                "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}
 
 
 @app.get("/api/goals")
 def goals() -> list[dict]:
     kg = world().kg  # a goal is mapped when the graph gives it topics to check or outside steps to take
     return [goal_graphs.plan_scope(kg, gid) for gid in kg.goals]
+
+
+@app.get("/api/students/{sid}/goals/order")
+def goals_order(sid: str) -> dict:
+    """T165: the student's ordered goals, primary first."""
+    from experiments.prototype_1_3 import goals_view
+
+    w = world()
+    with w.lock:
+        ids = goals_view.goal_order(w.profile(_sid(sid)))
+        return {"goals": [{"goal_id": g, "name": w.kg.goals[g].name, "primary": i == 0}
+                          for i, g in enumerate(ids) if g in w.kg.goals]}
+
+
+class GoalOrderReq(BaseModel):
+    goal_ids: list[str]
+
+
+def _profile_blocked(rule: str, message: str, nearest: str) -> JSONResponse:
+    return levers_router.refusal_response(levers_router.blocked_answer(rule, message, nearest))
+
+
+@app.put("/api/students/{sid}/goals/order", response_model=dict)
+def set_goals_order(sid: str, body: GoalOrderReq) -> dict | JSONResponse:
+    w = world()
+    sid = _sid(sid)
+    goal_ids = list(dict.fromkeys(body.goal_ids))
+    with w.lock:
+        primary = w.profile(sid).goal_id
+        nearest = f"Keep your current goal ({w.kg.goals[primary].name})."
+        if not goal_ids:
+            return _profile_blocked("primary_goal_required", "Choose at least one goal.", nearest)
+        unknown = next((g for g in goal_ids if g not in w.kg.goals), None)
+        if unknown is not None:
+            return _profile_blocked("unknown_goal", f"{unknown!r} is not in the goal catalogue.", nearest)
+        out = _ui_change(sid, "change_goal", {"goal_id": goal_ids[0], "goal_ids": goal_ids})
+        return out if isinstance(out, JSONResponse) else {**out, **goals_order(sid)}
+
+
+class InterestsReq(BaseModel):
+    micro_ids: list[str]
+
+
+@app.put("/api/students/{sid}/interests", response_model=dict)
+def set_interests(sid: str, body: InterestsReq) -> dict | JSONResponse:
+    w = world()
+    sid = _sid(sid)
+    micro_ids = list(dict.fromkeys(body.micro_ids))
+    with w.lock:
+        unknown = next((m for m in micro_ids if m not in w.kg.micro), None)
+        if unknown is not None:
+            return _profile_blocked("unknown_micro", f"{unknown!r} is not in the topic catalogue.",
+                                    "Choose a topic from your plan or clear your interests.")
+        before = planlog.inputs_of(w, sid)
+        out = w.apply(sid, "set_interests", {"micro_ids": micro_ids})
+        if not out["valid"]:
+            return _profile_blocked("interest_order", out["blocked_by"], "Keep your current interests.")
+        planlog.record(w, sid, out, origin="student_ui", kind="set_interests", control="log_only", before=before)
+        return {**reasons.scrub(out), "micro_ids": micro_ids}
+
+
+@app.get("/api/students/{sid}/goals/{goal_id}/neighbourhood")
+def goal_neighbourhood(sid: str, goal_id: str) -> dict:
+    """T165: other goals ranked by shared courses and target topics."""
+    from experiments.prototype_1_3 import goals_view
+
+    w = world()
+    _sid(sid)
+    if goal_id not in w.kg.goals:
+        raise HTTPException(404, f"unknown goal {goal_id!r}")
+    return {"goal_id": goal_id, "neighbours": goals_view.neighbourhood(w.kg, goal_id)}
+
+
+@app.get("/api/students/{sid}/goals/next-horizon")
+def goals_next_horizon(sid: str) -> dict:
+    """T165: an offer in place of an empty end, or null while the plan still has work for the goal."""
+    from experiments.prototype_1_3 import goals_view
+
+    w = world()
+    sid = _sid(sid)
+    with w.lock:
+        return {"offer": goals_view.next_horizon(w.kg, w.profile(sid), w.states(sid))}
 
 
 @app.get("/api/students/{sid}/mock")
@@ -671,6 +854,7 @@ def professor_turn(body: TurnReq) -> dict:
         from prototype.api import offrecord
 
         return offrecord.turn(w, sid, body.text, body.off_record_id)
+    admin_edit.sync_record_edits(w, sid)
     try:
         with effort_override(body.effort):
             return professor.turn(w, sid, body.text, body.session_id, body.screen, body.topic, body.item_id,
@@ -706,6 +890,7 @@ def professor_turn_stream(body: TurnReq) -> StreamingResponse:
 
         return StreamingResponse(once(), media_type="text/event-stream",
                                  headers={"cache-control": "no-cache", "x-accel-buffering": "no"})
+    admin_edit.sync_record_edits(w, sid)
     if body.thread_id:
         th = threads.get(body.thread_id)
         if th is None or th["student_id"] != sid:
@@ -889,10 +1074,10 @@ def forget(sid: str, memory_id: int) -> dict:
 
 
 @app.post("/api/students/{sid}/memory/forget-all")
-def forget_all(sid: str) -> dict:
+def forget_all(sid: str, include_notebook: bool = False) -> dict:
     from prototype.api import forget as F
 
-    return {"forgotten": F.forget_all(_sid(sid))}
+    return {"forgotten": F.forget_all(_sid(sid), include_notebook=include_notebook)}
 
 
 @app.post("/api/students/{sid}/memory/{memory_id}/confirm")
@@ -1205,12 +1390,10 @@ def sim_week(sid: str, body: Sim) -> dict:
 
 @app.post("/api/admin/reset")
 def reset() -> dict:
-    from prototype.api import memory_store
+    """Back to the initial seed, everything included (T153, DECISIONS Reset-1): prototype/api/reset.py."""
+    from prototype.api import reset as judge_reset
 
-    world().reset()
-    admin_edit.sync(world(), force=True)  # C1: a reset undoes catalogue edits in kg_* too (audit rows say "reverted")
-    memory_store.load_seed()  # Part 3 §3.8: the demo's memories and earlier session notes come back
-    return {"ok": True}
+    return judge_reset.run()
 
 
 class ScoreEdit(BaseModel):
@@ -1266,6 +1449,8 @@ def admin_status() -> dict:
             # 6.4 audit leaks: what quietly did less than it should (search, embedding, memory, jobs, slots, dropped
             # parameters, unknown cost, removed personal details), last 24 h, and jobs that gave up
             "degraded": degraded.summary(), "failed_jobs": jobs.failed(10),
+            # T156 (F2): today's real calls, embeddings and dollars against the caps, and the students nearest theirs
+            "budget": llm_budget(),
             "engine": {"preset": w.preset, "proof_rule": engine_settings.PRESETS[w.preset]["proof_rule"]},
             "tracing": {"on": on, "why": why},
             "explanations": expl, "flags": flags,

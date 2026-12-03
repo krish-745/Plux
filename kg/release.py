@@ -22,14 +22,27 @@ ROOT = HERE.parent
 SEED = ROOT / "seed_data" / "kg"
 OUT = HERE / "releases"
 # hints are part of a version, so a replay uses the hints a student saw (T048)
-BANK_FILES = ("kg_questions", "kg_answers", "kg_answer_grading", "kg_hints")
+BANK_FILES = ("kg_questions", "kg_answers", "kg_answer_grading", "kg_hints", "kg_question_sources")
 OBJECTIVE = ("mcq", "msq", "numeric")
 NOT_BUILT = ["G2", "G5", "G6", "G7", "G8", "G9"]
 G3_PINS = HERE / "gates" / "g3_legacy_pins.json"
+COMPLETENESS_QUARANTINE = HERE / "gates" / "served_completeness_quarantine.json"
+STUDIO_ASSESSMENTS = (
+    "bank/mocks/blueprints/goal_designer.json",
+    "bank/mocks/build.py",
+    "bank/scripts/design_ranges/check.py",
+    "bank/scripts/design_ranges/schema.json",
+    "bank/scripts/design_ranges/tasks.json",
+    "bank/scripts/flows/first_version/harness.py",
+    "bank/scripts/flows/first_version/schema.json",
+    "bank/scripts/flows/first_version_briefs.json",
+    "bank/scripts/framing_cases/check.py",
+    "bank/scripts/framing_cases/cases_*.json",
+)
 
 sys.path.insert(0, str(HERE / "gates"))
 from g1_shape import check as g1, context_review_matches  # noqa: E402
-from keygates import receipt_matches  # noqa: E402
+from keygates import g4_receipts, prompt_fingerprint, receipt_matches  # noqa: E402
 
 
 def read(graph, name, seed=SEED):
@@ -53,9 +66,17 @@ def bank_sha(graphs, seed=SEED):
     # Changes to structural checks or the rules that grant trust also change the release.
     for policy in ("gates/g1_shape.py", "gates/pyq_context_review.json",
                    "gates/pyq_source_metadata.json", "gates/pyq_key_normalizations.json", "gates/keygates.py",
-                   "gates/g3_legacy_pins.json", "release.py"):
+                   "gates/g3_legacy_pins.json", "gates/g3_serving_quarantine.json",
+                   "gates/served_completeness_quarantine.json", "gates/g4_receipts.json", "release.py"):
         h.update(f"{policy}\n".encode())
         h.update((HERE / policy).read_bytes().replace(b"\r\n", b"\n"))
+    for policy in ("prototype/api/grading.py", "bank/mocks/supply.py", "bank/mocks/build.py"):
+        h.update(f"{policy}\n".encode())
+        h.update((ROOT / policy).read_bytes().replace(b"\r\n", b"\n"))
+    for pattern in STUDIO_ASSESSMENTS:
+        for path in sorted(ROOT.glob(pattern)):
+            h.update(f"{path.relative_to(ROOT)}\n".encode())
+            h.update(path.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
 
 
@@ -67,12 +88,28 @@ def g3_receipts(graph):
     return records
 
 
+def g3_serving_quarantine():
+    path = HERE / "gates" / "g3_serving_quarantine.json"
+    return set(json.loads(path.read_text(encoding="utf-8"))["ids"])
+
+
+def completeness_quarantine():
+    groups = json.loads(COMPLETENESS_QUARANTINE.read_text(encoding="utf-8"))["groups"]
+    return {item for group in groups for item in group["ids"]}
+
+
+def serving_quarantine():
+    return g3_serving_quarantine() | completeness_quarantine()
+
+
 def judge(g, seed=SEED):
     """Every question of a graph with its gate results and trust tier, for the manifest and for load_pg.stamp."""
     qs, by_q = read(g, "kg_questions", seed), {a["question_id"]: a for a in read(g, "kg_answers", seed)}
     grading = {r["question_id"]: r for r in read(g, "kg_answer_grading", seed)}
     stems = {q["id"]: q for q in qs}
     receipts = g3_receipts(g)
+    generated_receipts = g4_receipts()
+    quarantined = serving_quarantine()
     historical_pins = json.loads(G3_PINS.read_text(encoding="utf-8"))["by_graph"].get(g, {})
     for q in sorted(qs, key=lambda x: x["id"]):
         if q["kind"] != "question":
@@ -80,10 +117,12 @@ def judge(g, seed=SEED):
         answer = by_q.get(q["id"]) or {}
         stem = stems.get(q.get("stem_id"))
         fails = g1(q, answer, stem)
-        code_key = q["source"] == "generated" and grading.get(q["id"], {}).get("checked_by") not in (None, "anchor")
+        has_marker = q["source"] == "generated" and grading.get(q["id"], {}).get("checked_by") not in (None, "anchor")
+        code_key = has_marker and generated_receipts.get(q["id"]) == prompt_fingerprint(q, answer, stem)
         receipt = receipts.get(q["id"])
         agreed = receipt_matches(q, answer, stem, receipt, historical_pins.get(q["id"]))
-        tier = "machine-checked" if not fails and q["format"] in OBJECTIVE and (code_key or agreed) else "proposed"
+        eligible = q["id"] not in quarantined and not fails and q["format"] in OBJECTIVE
+        tier = "machine-checked" if eligible and (code_key or agreed) else "proposed"
         yield q, fails, code_key, agreed, tier
 
 
@@ -92,10 +131,11 @@ def manifest(version):
     counts, gates, bands = {}, defaultdict(Counter), {}
     machine = set()
     goals = []
+    common_tests = {}
     g3_evidence = Counter(
         legacy_receipts_matching_historical_bank=0, prompt_bound_receipts=0, rejected_or_unmatched_receipts=0,
     )
-    quarantined = set()
+    quarantined = g3_serving_quarantine()
     prompt_bound = set()
     context_reviewed = set()
     for g in graphs:
@@ -107,7 +147,7 @@ def manifest(version):
         for q, fails, code_key, agreed, tier in judge(g):
             gates["G1"]["pass" if not fails else "fail"] += 1
             if q["source"] == "generated":
-                gates["G4"]["pass" if code_key else "not run (hand-anchored key)"] += 1
+                gates["G4"]["pass" if code_key else "no matching code receipt"] += 1
             if agreed:
                 gates["G3"]["pass"] += 1
                 validated += 1
@@ -137,6 +177,11 @@ def manifest(version):
         for e in edges:
             if e["type"] == "tests" and e["src"] in machine:
                 tests[e["dst"]].add(e["src"])
+        if g == "common":
+            common_tests = tests
+        elif g in ("cs", "me", "econ"):
+            for skill, ids in common_tests.items():
+                tests[skill].update(ids)
         for goal in sorted(r["id"] for r in read(g, "kg_goals")):
             units = sorted({e["dst"] for e in edges if e["type"] == "needs" and e["src"] == goal})
             ready = sum(len(tests[u]) >= 3 for u in units)
@@ -151,6 +196,7 @@ def manifest(version):
         "gates": {k: dict(sorted(v.items())) for k, v in sorted(gates.items())} | {k: "not built" for k in NOT_BUILT},
         "g3_receipts": {**g3_evidence, "quarantined_item_ids": sorted(quarantined),
                         "prompt_bound_item_ids": sorted(prompt_bound)},
+        "served_completeness_quarantined_item_ids": sorted(completeness_quarantine()),
         "context_reviewed_item_ids": sorted(context_reviewed),
         "quality_sample": {"sheet": "kg/audit/sheet.csv", "report": "kg/audit/REPORT.md",
                            "note": "the 04f §4 quality table comes from a person's verdicts on this sample (R-047, KG-19)"},
@@ -196,15 +242,18 @@ def latest():
     return vs[-1] if vs else (0, None)
 
 
-def write():
+def write(version=None):
     n, last = latest()
-    m = manifest(n + 1)
+    version = n + 1 if version is None else version
+    if version <= n:
+        raise ValueError(f"new bank version must be greater than v{n}")
+    m = manifest(version)
     if last and json.loads(last.read_text(encoding="utf-8"))["bank_sha"] == m["bank_sha"]:
         print(f"bank unchanged since {last.name}: no new release")
         readiness(m)
         return 0
     OUT.mkdir(exist_ok=True)
-    p = OUT / f"bank_v{n + 1}.json"
+    p = OUT / f"bank_v{version}.json"
     p.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"{p.relative_to(ROOT)}: {m['tiers']}, gates {json.dumps({k: v for k, v in m['gates'].items() if isinstance(v, dict)})}")
     readiness(m)
@@ -218,4 +267,8 @@ def readiness(m):
 
 
 if __name__ == "__main__":
-    sys.exit(write())
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", type=int, help="new bank version, skipping numbers in use on other branches")
+    sys.exit(write(parser.parse_args().version))

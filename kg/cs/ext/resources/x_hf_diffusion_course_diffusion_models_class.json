@@ -266,6 +266,37 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_366215fa662f",
+   "title": "README",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/huggingface/diffusion-models-class/blob/72bf3dd739da641075dcff0ee54ce28e7a38a8ab/unit0/README.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_366215fa662f",
+   "covers": [
+    {
+     "skill": "x_diffusion_models",
+     "w": 0.4
+    },
+    {
+     "skill": "ddpm_training_sampling",
+     "w": 0.3
+    },
+    {
+     "skill": "latent_conditional_diffusion",
+     "w": 0.2
+    },
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

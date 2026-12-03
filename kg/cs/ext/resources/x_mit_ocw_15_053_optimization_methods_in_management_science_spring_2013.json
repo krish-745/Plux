@@ -1,0 +1,269 @@
+{
+ "course": {
+  "id": "x_mit_ocw_15_053_optimization_methods_in_management_science_spring_2013",
+  "name": "Optimization Methods in Management Science",
+  "item": "mit_ocw:15-053-optimization-methods-in-management-science-spring-2013"
+ },
+ "resources": [
+  {
+   "id": "r_1579c9f14f42",
+   "title": "Integer programming formulations, again",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_lec14/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.053 Optimization Methods in Management Science, Spring 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_1579c9f14f42",
+   "covers": [
+    {
+     "skill": "combinatorial_problem_modelling",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_19d8bc62875f",
+   "title": "Formulations of linear and non-linear programs",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_lec2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.053 Optimization Methods in Management Science, Spring 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_19d8bc62875f",
+   "covers": [
+    {
+     "skill": "convex_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "convex_sets_geometry",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_1a1601f78908",
+   "title": "Geometry and visualizations of linear programs",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_lec3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.053 Optimization Methods in Management Science, Spring 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_1a1601f78908",
+   "covers": [
+    {
+     "skill": "convex_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "convex_sets_geometry",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_1b771c609e9c",
+   "title": "Introduction to integer programming",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_lec10/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.053 Optimization Methods in Management Science, Spring 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_1b771c609e9c",
+   "covers": [
+    {
+     "skill": "combinatorial_problem_modelling",
+     "w": 0.5
+    },
+    {
+     "skill": "convex_sets_geometry",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_1f16bf552df9",
+   "title": "Tutorial 5: Sensitivity analysis in 2 dimensions",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_tut05/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.053 Optimization Methods in Management Science, Spring 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_1f16bf552df9",
+   "covers": [
+    {
+     "skill": "convex_sets_geometry",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_475fc15ed328",
+   "title": "Integer programming formulations",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_lec11/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.053 Optimization Methods in Management Science, Spring 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_475fc15ed328",
+   "covers": [
+    {
+     "skill": "combinatorial_problem_modelling",
+     "w": 0.5
+    },
+    {
+     "skill": "convex_sets_geometry",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_6c8a51faf4ca",
+   "title": "Tutorial 4: LP transformation techniques",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_tut04/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.053 Optimization Methods in Management Science, Spring 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_6c8a51faf4ca",
+   "covers": [
+    {
+     "skill": "convex_sets_geometry",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_90d3d6eb4896",
+   "title": "IP reference guide",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_iprefguide/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.053 Optimization Methods in Management Science, Spring 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_90d3d6eb4896",
+   "covers": [
+    {
+     "skill": "combinatorial_problem_modelling",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_ce6b7329eaeb",
+   "title": "Integer programming techniques 2: cutting planes",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_lec13/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.053 Optimization Methods in Management Science, Spring 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_ce6b7329eaeb",
+   "covers": [
+    {
+     "skill": "combinatorial_problem_modelling",
+     "w": 0.5
+    },
+    {
+     "skill": "convex_sets_geometry",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_eb9dca377596",
+   "title": "Tutorial 9: Transformations in integer programming",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_tut09/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.053 Optimization Methods in Management Science, Spring 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_eb9dca377596",
+   "covers": [
+    {
+     "skill": "convex_sets_geometry",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_ee180b807b49",
+   "title": "Tutorial 11: Gomory cuts and a little more",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/resources/mit15_053s13_tut11/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.053 Optimization Methods in Management Science, Spring 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_ee180b807b49",
+   "covers": [
+    {
+     "skill": "convex_sets_geometry",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_35d65772c5f5",
+   "title": "Study Materials",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/15-053-optimization-methods-in-management-science-spring-2013/pages/study-materials/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.053 Optimization Methods in Management Science, Spring 2013. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_35d65772c5f5",
+   "covers": [
+    {
+     "skill": "combinatorial_problem_modelling",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

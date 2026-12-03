@@ -6943,6 +6943,25 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_36f650cfe580",
+   "title": "overview",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/frontend/overview.md",
+   "licence": "MIT",
+   "from_source": "xsrc_36f650cfe580",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

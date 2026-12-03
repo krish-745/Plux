@@ -9453,6 +9453,1253 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_052ac3fe0be4",
+   "title": "spring description underdamped",
+   "role": "teach",
+   "ord": 466,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/release/breaking-changes/spring-description-underdamped.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_052ac3fe0be4",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.45
+    },
+    {
+     "skill": "gui_event_handling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_09e0d5b07e77",
+   "title": "cli",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/contribute/docs/cli.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_09e0d5b07e77",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.5
+    },
+    {
+     "skill": "shell_commands_utilities",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b856169aec1",
+   "title": "play video",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/cookbook/plugins/play-video.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_0b856169aec1",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.55
+    },
+    {
+     "skill": "android_networking",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f01d89ad3df",
+   "title": "ads overview",
+   "role": "teach",
+   "ord": 543,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/resources/ads-overview.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_0f01d89ad3df",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.4
+    },
+    {
+     "skill": "android_app_deployment",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_144c24d3d0da",
+   "title": "antialiasing",
+   "role": "teach",
+   "ord": 241,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/perf/antialiasing.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_144c24d3d0da",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.35
+    },
+    {
+     "skill": "android_ui_xml_layouts",
+     "w": 0.2
+    },
+    {
+     "skill": "aliasing_antialiasing",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_14dbf5fa8813",
+   "title": "optimistic state",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/app-architecture/design-patterns/optimistic-state.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_14dbf5fa8813",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.5
+    },
+    {
+     "skill": "gui_event_handling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_20aa4371d3b1",
+   "title": "frontmatter",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/contribute/docs/frontmatter.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_20aa4371d3b1",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2237993a8b81",
+   "title": "key value data",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/app-architecture/design-patterns/key-value-data.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_2237993a8b81",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.5
+    },
+    {
+     "skill": "android_databases_content_providers",
+     "w": 0.2
+    },
+    {
+     "skill": "key_value_stores",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_23ac9638d6a2",
+   "title": "firebase",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/data-and-backend/firebase.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_23ac9638d6a2",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.3
+    },
+    {
+     "skill": "android_databases_content_providers",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25658a523afd",
+   "title": "writing",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/contribute/docs/writing.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_25658a523afd",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.35
+    },
+    {
+     "skill": "version_control_git",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2af97f2b1a13",
+   "title": "web sockets",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/cookbook/networking/web-sockets.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_2af97f2b1a13",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.4
+    },
+    {
+     "skill": "android_networking",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30c122391174",
+   "title": "accessibility testing",
+   "role": "teach",
+   "ord": 667,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/ui/accessibility/accessibility-testing.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_30c122391174",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.4
+    },
+    {
+     "skill": "testing_levels",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33ab38738611",
+   "title": "compatibility policy",
+   "role": "teach",
+   "ord": 501,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/release/compatibility-policy.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_33ab38738611",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.45
+    },
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33fddf61d3e0",
+   "title": "options",
+   "role": "teach",
+   "ord": 169,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/data-and-backend/state-mgmt/options.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_33fddf61d3e0",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.3
+    },
+    {
+     "skill": "android_studio_first_app",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43b0210399fa",
+   "title": "with vs code",
+   "role": "teach",
+   "ord": 203,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/install/with-vs-code.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_43b0210399fa",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.35
+    },
+    {
+     "skill": "android_studio_first_app",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44389aba8617",
+   "title": "command",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/app-architecture/design-patterns/command.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_44389aba8617",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.6
+    },
+    {
+     "skill": "shell_commands_utilities",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4763302e4de5",
+   "title": "picture using camera",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/cookbook/plugins/picture-using-camera.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_4763302e4de5",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.35
+    },
+    {
+     "skill": "activity_lifecycle_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49d8f992f2c6",
+   "title": "sqlite",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/cookbook/persistence/sqlite.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_49d8f992f2c6",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.3
+    },
+    {
+     "skill": "android_databases_content_providers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b4c33df5091",
+   "title": "cujs",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/ai/flutter-bench/cujs.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_4b4c33df5091",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.5
+    },
+    {
+     "skill": "x_react_native",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f19a5890855",
+   "title": "vs code",
+   "role": "teach",
+   "ord": 664,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/tools/vs-code.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_4f19a5890855",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.4
+    },
+    {
+     "skill": "android_studio_first_app",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_505b6dfd9bb1",
+   "title": "ui layer",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/app-architecture/case-study/ui-layer.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_505b6dfd9bb1",
+   "covers": [
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.3
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.25
+    },
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_56c2402e1151",
+   "title": "choose a database",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/data-and-backend/persistence/choose-a-database.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_56c2402e1151",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.25
+    },
+    {
+     "skill": "android_databases_content_providers",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e6dad4573f8",
+   "title": "physics simulation",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/cookbook/animation/physics-simulation.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_5e6dad4573f8",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.6
+    },
+    {
+     "skill": "gui_event_handling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6150c61d2205",
+   "title": "guide",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/app-architecture/guide.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_6150c61d2205",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.6
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6443790485c9",
+   "title": "widgets",
+   "role": "teach",
+   "ord": 307,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/reference/widgets.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_6443790485c9",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.571429
+    },
+    {
+     "skill": "android_ui_xml_layouts",
+     "w": 0.190476
+    },
+    {
+     "skill": "x_design_problems_youtube",
+     "w": 0.238095
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6685548c3fa4",
+   "title": "favorites",
+   "role": "teach",
+   "ord": 235,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/packages-and-plugins/favorites.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_6685548c3fa4",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.45
+    },
+    {
+     "skill": "android_ui_xml_layouts",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ffcee75c260",
+   "title": "record",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/cookbook/audio/record.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_6ffcee75c260",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.5
+    },
+    {
+     "skill": "oop_file_io",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_717d7b99455a",
+   "title": "json",
+   "role": "teach",
+   "ord": 164,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/data-and-backend/serialization/json.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_717d7b99455a",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.35
+    },
+    {
+     "skill": "c_struct_basics",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_75b2a9291166",
+   "title": "bug reports",
+   "role": "teach",
+   "ord": 545,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/resources/bug-reports.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_75b2a9291166",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.3
+    },
+    {
+     "skill": "software_reliability",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b72dcf2ccf6",
+   "title": "sdk",
+   "role": "teach",
+   "ord": 663,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/tools/sdk.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_7b72dcf2ccf6",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.55
+    },
+    {
+     "skill": "android_studio_first_app",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_870d5aede7d0",
+   "title": "editors",
+   "role": "teach",
+   "ord": 656,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/tools/editors.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_870d5aede7d0",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.4
+    },
+    {
+     "skill": "android_studio_first_app",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_88637b14901a",
+   "title": "offline first",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/app-architecture/design-patterns/offline-first.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_88637b14901a",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.3
+    },
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.25
+    },
+    {
+     "skill": "android_databases_content_providers",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_89256687255f",
+   "title": "key value",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/cookbook/persistence/key-value.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_89256687255f",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.35
+    },
+    {
+     "skill": "android_databases_content_providers",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96b2faf4e012",
+   "title": "opengles render to texture top down",
+   "role": "teach",
+   "ord": 432,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/release/breaking-changes/opengles-render-to-texture-top-down.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_96b2faf4e012",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.3
+    },
+    {
+     "skill": "gui_event_handling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_98e7138f5497",
+   "title": "sidenav",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/contribute/docs/sidenav.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_98e7138f5497",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.35
+    },
+    {
+     "skill": "version_control_git",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9aced09e9578",
+   "title": "security false positives",
+   "role": "teach",
+   "ord": 304,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/reference/security-false-positives.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_9aced09e9578",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.35
+    },
+    {
+     "skill": "software_reliability",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a15d575f9839",
+   "title": "concepts",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/app-architecture/concepts.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_a15d575f9839",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.5
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a3b4fe76fea8",
+   "title": "legacy ffi plugin",
+   "role": "teach",
+   "ord": 276,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/platform-integration/legacy-ffi-plugin.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_a3b4fe76fea8",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.6
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9a7d78f84bf",
+   "title": "property editor",
+   "role": "teach",
+   "ord": 661,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/tools/property-editor.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_a9a7d78f84bf",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.4
+    },
+    {
+     "skill": "gui_event_handling",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aad03065c054",
+   "title": "soloud",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/cookbook/audio/soloud.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_aad03065c054",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.4
+    },
+    {
+     "skill": "oop_file_io",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b13645396158",
+   "title": "fragment shaders",
+   "role": "teach",
+   "ord": 692,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/ui/design/graphics/fragment-shaders.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_b13645396158",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.35
+    },
+    {
+     "skill": "android_ui_xml_layouts",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c174c4dae301",
+   "title": "restrict android engine flags release mode",
+   "role": "teach",
+   "ord": 450,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/release/breaking-changes/restrict-android-engine-flags-release-mode.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_c174c4dae301",
+   "covers": [
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.45
+    },
+    {
+     "skill": "android_app_deployment",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3426b532945",
+   "title": "courses",
+   "role": "teach",
+   "ord": 546,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/resources/courses.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_c3426b532945",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.45
+    },
+    {
+     "skill": "tdd",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d05b7810f9ee",
+   "title": "crash reporting",
+   "role": "teach",
+   "ord": 299,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/reference/crash-reporting.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_d05b7810f9ee",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.5
+    },
+    {
+     "skill": "software_reliability",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d28c7253ef96",
+   "title": "design patterns",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/app-architecture/design-patterns.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_d28c7253ef96",
+   "covers": [
+    {
+     "skill": "factory_pattern",
+     "w": 0.35
+    },
+    {
+     "skill": "observer_pattern",
+     "w": 0.2
+    },
+    {
+     "skill": "singleton_pattern",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d335abe07319",
+   "title": "data layer",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/app-architecture/case-study/data-layer.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_d335abe07319",
+   "covers": [
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.3
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.25
+    },
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dcb17c2d4ca9",
+   "title": "reading writing files",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/cookbook/persistence/reading-writing-files.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_dcb17c2d4ca9",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.3
+    },
+    {
+     "skill": "oop_file_io",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de198f53e306",
+   "title": "flutter fix",
+   "role": "teach",
+   "ord": 657,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/tools/flutter-fix.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_de198f53e306",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.4
+    },
+    {
+     "skill": "android_studio_first_app",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_df2425336b02",
+   "title": "intro",
+   "role": "teach",
+   "ord": 168,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/data-and-backend/state-mgmt/intro.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_df2425336b02",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.4
+    },
+    {
+     "skill": "android_studio_first_app",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec0acc46fae0",
+   "title": "markdown",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/contribute/docs/markdown.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_ec0acc46fae0",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.35
+    },
+    {
+     "skill": "version_control_git",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f51edc437b68",
+   "title": "firestore multiplayer",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/cookbook/games/firestore-multiplayer.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_f51edc437b68",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.3
+    },
+    {
+     "skill": "android_databases_content_providers",
+     "w": 0.2
+    },
+    {
+     "skill": "cloud_latency_rtt_limits",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fd25d1ec7a12",
+   "title": "result",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/app-architecture/design-patterns/result.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_fd25d1ec7a12",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.4
+    },
+    {
+     "skill": "exceptions",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fdcbfaaa2d79",
+   "title": "user surveys",
+   "role": "teach",
+   "ord": 306,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/reference/user-surveys.md",
+   "licence": "CC-BY-3.0",
+   "from_source": "xsrc_fdcbfaaa2d79",
+   "covers": [
+    {
+     "skill": "x_cross_platform_flutter",
+     "w": 0.2
+    },
+    {
+     "skill": "user_stories",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

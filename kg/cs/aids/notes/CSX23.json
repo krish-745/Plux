@@ -465,5 +465,3820 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx23_1214f7_7fcd8f02",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Neural unit: weighted sum and sigmoid",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.6
+   },
+   {
+    "skill": "activation_functions",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_428ebac9",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Worked unit example and other activations",
+  "pages": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "activation_functions",
+    "w": 0.7
+   },
+   {
+    "skill": "neural_network_intro",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_5a8e5f5d",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "XOR problem and the perceptron",
+  "pages": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_5a636d8c",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Perceptrons computing AND and OR",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_126f9f70",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Perceptrons as linear decision boundaries",
+  "pages": [
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "neural_network_intro",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_f62b8fbb",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Hidden layer solves XOR",
+  "pages": [
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "mlp_architecture",
+    "w": 0.6
+   },
+   {
+    "skill": "neural_network_intro",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_8cc2cee0",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Logistic regression as a one-layer network",
+  "pages": [
+   25,
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "sigmoid_log_loss",
+    "w": 0.4
+   },
+   {
+    "skill": "softmax_multiclass",
+    "w": 0.3
+   },
+   {
+    "skill": "mlp_architecture",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_874ba07d",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Two-layer network with scalar output",
+  "pages": [
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "mlp_architecture",
+    "w": 0.7
+   },
+   {
+    "skill": "activation_functions",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_b27f6b16",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Two-layer softmax output and layer notation",
+  "pages": [
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "softmax_multiclass",
+    "w": 0.4
+   },
+   {
+    "skill": "mlp_architecture",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_2c8df9e6",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Replacing the bias unit; NLP use cases",
+  "pages": [
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "mlp_architecture",
+    "w": 0.6
+   },
+   {
+    "skill": "nlp_text_classification",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_e7d65e68",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Sentiment classification with hand-built features",
+  "pages": [
+   43,
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "nlp_sentiment_classification",
+    "w": 0.5
+   },
+   {
+    "skill": "mlp_architecture",
+    "w": 0.3
+   },
+   {
+    "skill": "feature_engineering",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_4144f2bb",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Representation learning with embeddings",
+  "pages": [
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "rnn_nlp_applications",
+    "w": 0.4
+   },
+   {
+    "skill": "nlp_text_classification",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_b674b3b2",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Variable text length and multiclass outputs",
+  "pages": [
+   48,
+   49,
+   50
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_classification",
+    "w": 0.5
+   },
+   {
+    "skill": "softmax_multiclass",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_89dd2a57",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Feedforward neural language models",
+  "pages": [
+   51,
+   52,
+   53,
+   54
+  ],
+  "covers": [
+   {
+    "skill": "ngram_language_models",
+    "w": 0.5
+   },
+   {
+    "skill": "mlp_architecture",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_d59ada6b",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Training a two-layer network by gradient descent",
+  "pages": [
+   55,
+   56,
+   57,
+   58,
+   59,
+   60,
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "backpropagation",
+    "w": 0.5
+   },
+   {
+    "skill": "gradient_descent",
+    "w": 0.3
+   },
+   {
+    "skill": "sigmoid_log_loss",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_dcd26e72",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Computation graphs and backward differentiation",
+  "pages": [
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70,
+   71,
+   72
+  ],
+  "covers": [
+   {
+    "skill": "computational_graphs",
+    "w": 0.6
+   },
+   {
+    "skill": "backpropagation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_a07dbf0a",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Worked backward pass on a graph",
+  "pages": [
+   73,
+   74,
+   75
+  ],
+  "covers": [
+   {
+    "skill": "computational_graphs",
+    "w": 0.5
+   },
+   {
+    "skill": "backpropagation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_e7a63f56",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Backward pass on a two-layer network",
+  "pages": [
+   76,
+   77,
+   78,
+   79
+  ],
+  "covers": [
+   {
+    "skill": "backpropagation",
+    "w": 0.6
+   },
+   {
+    "skill": "activation_functions",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1214f7_e3e6c59d",
+  "course_id": "CSX23",
+  "from_source": "src_1214f778e536",
+  "title": "Summary of backward differentiation",
+  "pages": [
+   80
+  ],
+  "covers": [
+   {
+    "skill": "backpropagation",
+    "w": 0.7
+   },
+   {
+    "skill": "computational_graphs",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_3dae65_e8a4b43e",
+  "course_id": "CSX23",
+  "from_source": "src_3dae65539fc0",
+  "title": "Language models predict words; chain rule",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "ngram_language_models",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_3dae65_4d7fa8e2",
+  "course_id": "CSX23",
+  "from_source": "src_3dae65539fc0",
+  "title": "Markov assumption and bigram estimates",
+  "pages": [
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "ngram_language_models",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_3dae65_b93065cc",
+  "course_id": "CSX23",
+  "from_source": "src_3dae65539fc0",
+  "title": "Bigram counts and normalised probabilities",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "ngram_language_models",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_3dae65_c619ca43",
+  "course_id": "CSX23",
+  "from_source": "src_3dae65539fc0",
+  "title": "Sentence probabilities, knowledge and scale",
+  "pages": [
+   26,
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "ngram_language_models",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_3dae65_05e62e90",
+  "course_id": "CSX23",
+  "from_source": "src_3dae65539fc0",
+  "title": "Extrinsic and intrinsic LM evaluation",
+  "pages": [
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "ngram_language_models",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_3dae65_c6fc9358",
+  "course_id": "CSX23",
+  "from_source": "src_3dae65539fc0",
+  "title": "Perplexity definition and worked example",
+  "pages": [
+   37,
+   38,
+   39,
+   40,
+   41,
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "ngram_language_models",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_3dae65_54de7f76",
+  "course_id": "CSX23",
+  "from_source": "src_3dae65539fc0",
+  "title": "Choosing train, dev and test sets",
+  "pages": [
+   44,
+   45,
+   46,
+   47,
+   48
+  ],
+  "covers": [
+   {
+    "skill": "train_test_split_cv",
+    "w": 0.6
+   },
+   {
+    "skill": "ngram_language_models",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_3dae65_09f6dc16",
+  "course_id": "CSX23",
+  "from_source": "src_3dae65539fc0",
+  "title": "Shannon-style sampling from n-gram models",
+  "pages": [
+   49,
+   50,
+   51,
+   52,
+   53
+  ],
+  "covers": [
+   {
+    "skill": "ngram_language_models",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_3dae65_ec08f684",
+  "course_id": "CSX23",
+  "from_source": "src_3dae65539fc0",
+  "title": "Shakespeare samples, sparsity and zero counts",
+  "pages": [
+   54,
+   55,
+   56,
+   57,
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "ngram_language_models",
+    "w": 0.6
+   },
+   {
+    "skill": "lm_smoothing",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_3dae65_60187707",
+  "course_id": "CSX23",
+  "from_source": "src_3dae65539fc0",
+  "title": "Add-one smoothing and its count matrix",
+  "pages": [
+   60,
+   61,
+   62,
+   63
+  ],
+  "covers": [
+   {
+    "skill": "lm_smoothing",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_3dae65_6a86c0ee",
+  "course_id": "CSX23",
+  "from_source": "src_3dae65539fc0",
+  "title": "Laplace-smoothed bigram probabilities and counts",
+  "pages": [
+   64,
+   65
+  ],
+  "covers": [
+   {
+    "skill": "lm_smoothing",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_3dae65_b1c2357a",
+  "course_id": "CSX23",
+  "from_source": "src_3dae65539fc0",
+  "title": "Reconstituted counts and why add-1 is blunt",
+  "pages": [
+   66,
+   67
+  ],
+  "covers": [
+   {
+    "skill": "lm_smoothing",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_3dae65_ab6c7a56",
+  "course_id": "CSX23",
+  "from_source": "src_3dae65539fc0",
+  "title": "Backoff and linear interpolation of n-grams",
+  "pages": [
+   68,
+   69,
+   70,
+   71
+  ],
+  "covers": [
+   {
+    "skill": "lm_smoothing",
+    "w": 0.6
+   },
+   {
+    "skill": "ngram_language_models",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_3dae65_b0a87526",
+  "course_id": "CSX23",
+  "from_source": "src_3dae65539fc0",
+  "title": "Discounting in backoff and stupid backoff",
+  "pages": [
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79
+  ],
+  "covers": [
+   {
+    "skill": "lm_smoothing",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_5d7d78_3a75bf7b",
+  "course_id": "CSX23",
+  "from_source": "src_5d7d78708f00",
+  "title": "Bidirectional self-attention and BERT configuration",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "self_attention",
+    "w": 0.4
+   },
+   {
+    "skill": "transformer_blocks",
+    "w": 0.3
+   },
+   {
+    "skill": "contextual_embeddings",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_5d7d78_a05119a9",
+  "course_id": "CSX23",
+  "from_source": "src_5d7d78708f00",
+  "title": "Masked language model training and loss",
+  "pages": [
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "contextual_embeddings",
+    "w": 0.5
+   },
+   {
+    "skill": "loss_functions",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_5d7d78_3d691932",
+  "course_id": "CSX23",
+  "from_source": "src_5d7d78708f00",
+  "title": "Next sentence prediction pretraining objective",
+  "pages": [
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "contextual_embeddings",
+    "w": 0.3
+   },
+   {
+    "skill": "loss_functions",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_5d7d78_6bd313f9",
+  "course_id": "CSX23",
+  "from_source": "src_5d7d78708f00",
+  "title": "Static versus contextual embeddings and word senses",
+  "pages": [
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "contextual_embeddings",
+    "w": 0.6
+   },
+   {
+    "skill": "lexical_semantics",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_5d7d78_6919b073",
+  "course_id": "CSX23",
+  "from_source": "src_5d7d78708f00",
+  "title": "1-nearest-neighbour word sense disambiguation with BERT",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "lexical_semantics",
+    "w": 0.5
+   },
+   {
+    "skill": "contextual_embeddings",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_5d7d78_26eab094",
+  "course_id": "CSX23",
+  "from_source": "src_5d7d78708f00",
+  "title": "Anisotropy in contextual embedding spaces",
+  "pages": [
+   23,
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "contextual_embeddings",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_5d7d78_c6064a76",
+  "course_id": "CSX23",
+  "from_source": "src_5d7d78708f00",
+  "title": "Fine-tuning BERT for sentence classification",
+  "pages": [
+   27,
+   28,
+   29,
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_classification",
+    "w": 0.5
+   },
+   {
+    "skill": "contextual_embeddings",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_5d7d78_cb429cd6",
+  "course_id": "CSX23",
+  "from_source": "src_5d7d78708f00",
+  "title": "Fine-tuning BERT for named entity recognition",
+  "pages": [
+   33,
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "nlp_named_entity_recognition",
+    "w": 0.6
+   },
+   {
+    "skill": "maxent_crf_tagging",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_5d7d78_cdf04be0",
+  "course_id": "CSX23",
+  "from_source": "src_5d7d78708f00",
+  "title": "Per-token sequence labelling head on BERT",
+  "pages": [
+   37,
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "nlp_named_entity_recognition",
+    "w": 0.5
+   },
+   {
+    "skill": "contextual_embeddings",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_622b09_e2619f5a",
+  "course_id": "CSX23",
+  "from_source": "src_622b09daf121",
+  "title": "Text classification tasks and definition",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_classification",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_622b09_cc9dd0ae",
+  "course_id": "CSX23",
+  "from_source": "src_622b09daf121",
+  "title": "Hand-coded rules and supervised classifiers",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_classification",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_622b09_98333068",
+  "course_id": "CSX23",
+  "from_source": "src_622b09daf121",
+  "title": "Bag of words and Bayes rule",
+  "pages": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "bayes_classifier",
+    "w": 0.7
+   },
+   {
+    "skill": "nlp_text_classification",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_622b09_44c574eb",
+  "course_id": "CSX23",
+  "from_source": "src_622b09daf121",
+  "title": "Multinomial Naive Bayes: independence, logs and learning",
+  "pages": [
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "bayes_classifier",
+    "w": 0.6
+   },
+   {
+    "skill": "nlp_text_classification",
+    "w": 0.2
+   },
+   {
+    "skill": "lm_smoothing",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_622b09_29356f67",
+  "course_id": "CSX23",
+  "from_source": "src_622b09daf121",
+  "title": "Naive Bayes training code and worked example",
+  "pages": [
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "bayes_classifier",
+    "w": 0.6
+   },
+   {
+    "skill": "nlp_text_classification",
+    "w": 0.2
+   },
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_622b09_9c86f22e",
+  "course_id": "CSX23",
+  "from_source": "src_622b09daf121",
+  "title": "Binary Naive Bayes for sentiment",
+  "pages": [
+   36,
+   37,
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "nlp_sentiment_classification",
+    "w": 0.5
+   },
+   {
+    "skill": "bayes_classifier",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_622b09_ffe98809",
+  "course_id": "CSX23",
+  "from_source": "src_622b09daf121",
+  "title": "Binary counts and negation in sentiment",
+  "pages": [
+   41,
+   42,
+   43,
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "nlp_sentiment_classification",
+    "w": 0.6
+   },
+   {
+    "skill": "bayes_classifier",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_622b09_53b91ec7",
+  "course_id": "CSX23",
+  "from_source": "src_622b09daf121",
+  "title": "Sentiment lexicons as classifier features",
+  "pages": [
+   46,
+   47,
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "nlp_sentiment_classification",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_622b09_f851d1b2",
+  "course_id": "CSX23",
+  "from_source": "src_622b09daf121",
+  "title": "Naive Bayes for spam, language ID and summary",
+  "pages": [
+   50,
+   51,
+   52
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_classification",
+    "w": 0.5
+   },
+   {
+    "skill": "bayes_classifier",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_622b09_1e2f9269",
+  "course_id": "CSX23",
+  "from_source": "src_622b09daf121",
+  "title": "Naive Bayes as class unigram language models",
+  "pages": [
+   55,
+   56,
+   57,
+   58
+  ],
+  "covers": [
+   {
+    "skill": "ngram_language_models",
+    "w": 0.6
+   },
+   {
+    "skill": "bayes_classifier",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_622b09_7cb7b8d4",
+  "course_id": "CSX23",
+  "from_source": "src_622b09daf121",
+  "title": "Confusion matrix, accuracy and precision-recall",
+  "pages": [
+   60,
+   61,
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69,
+   70
+  ],
+  "covers": [
+   {
+    "skill": "classification_metrics",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_622b09_f785886e",
+  "course_id": "CSX23",
+  "from_source": "src_622b09daf121",
+  "title": "Micro- and macro-averaging across classes",
+  "pages": [
+   71,
+   72
+  ],
+  "covers": [
+   {
+    "skill": "classification_metrics",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_622b09_fcc06c04",
+  "course_id": "CSX23",
+  "from_source": "src_622b09daf121",
+  "title": "Cross-validation and safe evaluation practice",
+  "pages": [
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79
+  ],
+  "covers": [
+   {
+    "skill": "train_test_split_cv",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_622b09_f18ebcbb",
+  "course_id": "CSX23",
+  "from_source": "src_622b09daf121",
+  "title": "Harms of classifiers: bias and censorship",
+  "pages": [
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86
+  ],
+  "covers": [
+   {
+    "skill": "ai_ethics_societal",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_64e3bb_6a0d9846",
+  "course_id": "CSX23",
+  "from_source": "src_64e3bb167f51",
+  "title": "Why NLP matters: applications and motivation",
+  "pages": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "nlp_scope",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_64e3bb_fc2b0b54",
+  "course_id": "CSX23",
+  "from_source": "src_64e3bb167f51",
+  "title": "Forms of language and NLU components",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "nlp_scope",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_64e3bb_1dae3c92",
+  "course_id": "CSX23",
+  "from_source": "src_64e3bb167f51",
+  "title": "Lexical, syntactic and semantic processing stages",
+  "pages": [
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.4
+   },
+   {
+    "skill": "pos_tagging",
+    "w": 0.3
+   },
+   {
+    "skill": "lexical_semantics",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_64e3bb_d1bd4013",
+  "course_id": "CSX23",
+  "from_source": "src_64e3bb167f51",
+  "title": "Ambiguity in language: many readings",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "lexical_semantics",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_64e3bb_f8b0a746",
+  "course_id": "CSX23",
+  "from_source": "src_64e3bb167f51",
+  "title": "Brief history of NLP",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "ai_history",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_7325ed_1bff8a5e",
+  "course_id": "CSX23",
+  "from_source": "src_7325eda7d324",
+  "title": "LLMs compared with n-gram models",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "ngram_language_models",
+    "w": 0.6
+   },
+   {
+    "skill": "self_attention",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_7325ed_8a5e1300",
+  "course_id": "CSX23",
+  "from_source": "src_7325eda7d324",
+  "title": "Decoder, encoder and encoder-decoder LLMs",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "transformer_blocks",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_7325ed_cdb920db",
+  "course_id": "CSX23",
+  "from_source": "src_7325eda7d324",
+  "title": "Conditional generation: framing tasks as prediction",
+  "pages": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "natural_language_generation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_7325ed_ebf4d659",
+  "course_id": "CSX23",
+  "from_source": "src_7325eda7d324",
+  "title": "Summarization with LLMs and tl;dr",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "text_summarization",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_7325ed_b4002ce6",
+  "course_id": "CSX23",
+  "from_source": "src_7325eda7d324",
+  "title": "Decoding: sampling, top-k, top-p, temperature",
+  "pages": [
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "natural_language_generation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_7325ed_7cfe7539",
+  "course_id": "CSX23",
+  "from_source": "src_7325eda7d324",
+  "title": "Self-supervised next-word pretraining and loss",
+  "pages": [
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "loss_functions",
+    "w": 0.5
+   },
+   {
+    "skill": "stochastic_gradient_descent",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_7325ed_640feb84",
+  "course_id": "CSX23",
+  "from_source": "src_7325eda7d324",
+  "title": "Pretraining corpora: sources, filtering, legal limits",
+  "pages": [
+   40,
+   41,
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "ai_ethics_societal",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_7325ed_f2fafb12",
+  "course_id": "CSX23",
+  "from_source": "src_7325eda7d324",
+  "title": "Evaluating LLMs: perplexity and other factors",
+  "pages": [
+   51,
+   52,
+   53,
+   54,
+   55,
+   56
+  ],
+  "covers": [
+   {
+    "skill": "ngram_language_models",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_7325ed_bab5a061",
+  "course_id": "CSX23",
+  "from_source": "src_7325eda7d324",
+  "title": "Scaling laws and counting parameters",
+  "pages": [
+   57,
+   58,
+   59,
+   60,
+   61,
+   62,
+   63
+  ],
+  "covers": [
+   {
+    "skill": "transformer_blocks",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_7325ed_c8447ed0",
+  "course_id": "CSX23",
+  "from_source": "src_7325eda7d324",
+  "title": "KV cache for fast inference",
+  "pages": [
+   64,
+   65
+  ],
+  "covers": [
+   {
+    "skill": "self_attention",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_7325ed_9869302d",
+  "course_id": "CSX23",
+  "from_source": "src_7325eda7d324",
+  "title": "Harms of LLMs: hallucination, copyright, misinformation",
+  "pages": [
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77
+  ],
+  "covers": [
+   {
+    "skill": "ai_ethics_societal",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_9dc049_b9f38eb6",
+  "course_id": "CSX23",
+  "from_source": "src_9dc04962808d",
+  "title": "Prompting: definition and sentiment example",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "nlp_sentiment_classification",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_9dc049_65622d89",
+  "course_id": "CSX23",
+  "from_source": "src_9dc04962808d",
+  "title": "Prompt templates and task outputs",
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "text_summarization",
+    "w": 0.2
+   },
+   {
+    "skill": "machine_translation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_9dc049_b73b9c79",
+  "course_id": "CSX23",
+  "from_source": "src_9dc04962808d",
+  "title": "In-context learning and induction heads",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "self_attention",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_e25e5b40",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "Word senses and synonymy",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "lexical_semantics",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_a51683e7",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "Word similarity, antonymy and connotation",
+  "pages": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "lexical_semantics",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_b29afc61",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "Distributional hypothesis: meaning from context",
+  "pages": [
+   18,
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "distributional_semantics",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_07dc43c7",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "Embeddings: word meaning as vectors",
+  "pages": [
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "distributional_semantics",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_fd67a0c0",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "Term-document matrix and document vectors",
+  "pages": [
+   32,
+   33,
+   34,
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "distributional_semantics",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_6caea04a",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "Word-word co-occurrence matrix",
+  "pages": [
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "distributional_semantics",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_06111cea",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "Cosine similarity between word vectors",
+  "pages": [
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "distributional_semantics",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_828d7ce2",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "TF-IDF weighting of co-occurrence counts",
+  "pages": [
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54
+  ],
+  "covers": [
+   {
+    "skill": "distributional_semantics",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_96630926",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "IDF formula and tf-idf weighting",
+  "pages": [
+   55,
+   56,
+   57
+  ],
+  "covers": [
+   {
+    "skill": "distributional_semantics",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_544a1d08",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "Worked tf-idf example for a passage",
+  "pages": [
+   58,
+   59,
+   60,
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "distributional_semantics",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_fa05f53b",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "Sparse versus dense vector representations",
+  "pages": [
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "covers": [
+   {
+    "skill": "distributional_semantics",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_5a16e7a5",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "Word2vec: predict rather than count",
+  "pages": [
+   68,
+   69,
+   70,
+   71
+  ],
+  "covers": [
+   {
+    "skill": "word2vec",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_bb9572a4",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "Skip-gram classifier and sigmoid probabilities",
+  "pages": [
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78
+  ],
+  "covers": [
+   {
+    "skill": "word2vec",
+    "w": 0.5
+   },
+   {
+    "skill": "sigmoid_log_loss",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_d1d0e1b8",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "Skip-gram training pairs and negative sampling",
+  "pages": [
+   79,
+   80,
+   81,
+   82,
+   83
+  ],
+  "covers": [
+   {
+    "skill": "word2vec",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_80bfcad1",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "Learning word2vec with SGD and loss",
+  "pages": [
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92
+  ],
+  "covers": [
+   {
+    "skill": "word2vec",
+    "w": 0.5
+   },
+   {
+    "skill": "stochastic_gradient_descent",
+    "w": 0.3
+   },
+   {
+    "skill": "sigmoid_log_loss",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_7eff52a1",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "Window size and neighbour types",
+  "pages": [
+   93,
+   94,
+   95,
+   96
+  ],
+  "covers": [
+   {
+    "skill": "distributional_semantics",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_117e8bf0",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "Analogies by vector arithmetic (parallelogram)",
+  "pages": [
+   97,
+   98,
+   99,
+   100
+  ],
+  "covers": [
+   {
+    "skill": "distributional_semantics",
+    "w": 0.5
+   },
+   {
+    "skill": "glove",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_a44b52_9608b9b8",
+  "course_id": "CSX23",
+  "from_source": "src_a44b52bda78f",
+  "title": "Embeddings for historical change and bias",
+  "pages": [
+   101,
+   102,
+   103,
+   104
+  ],
+  "covers": [
+   {
+    "skill": "distributional_semantics",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_9064c3cd",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Text normalisation tasks overview",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_42a1d7e7",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "What regular expressions are for",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "regular_expressions",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_dff0740d",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Regex character classes and disjunction",
+  "pages": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "regular_expressions",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_6f7ff0d8",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Regex quantifiers and anchors",
+  "pages": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "regular_expressions",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_1c3ec722",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Regex precedence and fixing errors",
+  "pages": [
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "regular_expressions",
+    "w": 0.7
+   },
+   {
+    "skill": "classification_metrics",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_5103e315",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Substitutions and capture groups",
+  "pages": [
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "regular_expressions",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_d956d4cf",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Lookahead and lookbehind assertions",
+  "pages": [
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "regular_expressions",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_ff4fde9e",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "ELIZA pattern matching and exercises",
+  "pages": [
+   30,
+   31,
+   32,
+   33,
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "regular_expressions",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_89171ed6",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Types, tokens and corpus size",
+  "pages": [
+   37,
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_d2cd0743",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Whitespace tokenisation with UNIX tools",
+  "pages": [
+   43,
+   44,
+   45,
+   46,
+   47,
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_434cfd20",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Tokenisation issues and NLTK",
+  "pages": [
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_65dcd029",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Tokenising languages without spaces",
+  "pages": [
+   52,
+   53,
+   54,
+   55,
+   56,
+   57
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_5fecaa97",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Subword tokenisation: three algorithms",
+  "pages": [
+   58,
+   59,
+   60,
+   61
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_a67e7c3b",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Byte-pair encoding learner and example",
+  "pages": [
+   62,
+   63,
+   64,
+   65,
+   66,
+   67,
+   68,
+   69
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_b3c1fa88",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "BPE merge-based segmenter on test words",
+  "pages": [
+   70,
+   71
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_a1e11be5",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Properties of BPE and WordPiece training",
+  "pages": [
+   72,
+   73,
+   74,
+   75,
+   76,
+   77
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_5207c9e7",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "WordPiece likelihood-based merge selection",
+  "pages": [
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_8659d0a6",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Iterative BPE and WordPiece merge exercise",
+  "pages": [
+   88,
+   89
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_83c78f74",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Word normalization, lemmatization and Porter stemming",
+  "pages": [
+   90,
+   91,
+   92,
+   93,
+   94
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_7a0d218d",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Sentence segmentation and period ambiguity",
+  "pages": [
+   95
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_aca714_3727c2fb",
+  "course_id": "CSX23",
+  "from_source": "src_aca714b7f0c5",
+  "title": "Morphology basics: morphemes, lexemes, analysis",
+  "pages": [
+   96,
+   97,
+   98,
+   99,
+   100
+  ],
+  "covers": [
+   {
+    "skill": "nlp_text_processing",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_cb284a_f7677235",
+  "course_id": "CSX23",
+  "from_source": "src_cb284a4a7389",
+  "title": "Simple RNNs and forward inference",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "rnn_intro",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_cb284a_1583d9c2",
+  "course_id": "CSX23",
+  "from_source": "src_cb284a4a7389",
+  "title": "Training simple RNNs by unrolling in time",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "rnn_bptt",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_cb284a_cb471ff5",
+  "course_id": "CSX23",
+  "from_source": "src_cb284a4a7389",
+  "title": "RNN language models and matrix shapes",
+  "pages": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "rnn_nlp_applications",
+    "w": 0.6
+   },
+   {
+    "skill": "ngram_language_models",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_cb284a_d6abe1bc",
+  "course_id": "CSX23",
+  "from_source": "src_cb284a4a7389",
+  "title": "Training RNN LMs: cross-entropy and weight tying",
+  "pages": [
+   19,
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "loss_functions",
+    "w": 0.5
+   },
+   {
+    "skill": "rnn_nlp_applications",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_cb284a_ab1198c9",
+  "course_id": "CSX23",
+  "from_source": "src_cb284a4a7389",
+  "title": "RNN sequence labeling, classification and generation",
+  "pages": [
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "pos_tagging",
+    "w": 0.3
+   },
+   {
+    "skill": "nlp_text_classification",
+    "w": 0.3
+   },
+   {
+    "skill": "natural_language_generation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_cb284a_7a5b940c",
+  "course_id": "CSX23",
+  "from_source": "src_cb284a4a7389",
+  "title": "Stacked and bidirectional RNNs",
+  "pages": [
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "rnn_intro",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_cb284a_599f6af2",
+  "course_id": "CSX23",
+  "from_source": "src_cb284a4a7389",
+  "title": "LSTM motivation and gates",
+  "pages": [
+   31,
+   32,
+   33,
+   34,
+   35,
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "lstm",
+    "w": 0.7
+   },
+   {
+    "skill": "vanishing_exploding_gradients",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_cb284a_6e73bd24",
+  "course_id": "CSX23",
+  "from_source": "src_cb284a4a7389",
+  "title": "LSTM unit and RNN unit comparison",
+  "pages": [
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "lstm",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_cb284a_db7898e1",
+  "course_id": "CSX23",
+  "from_source": "src_cb284a4a7389",
+  "title": "Four NLP architectures and encoder-decoder",
+  "pages": [
+   41,
+   42,
+   43,
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "rnn_nlp_applications",
+    "w": 0.4
+   },
+   {
+    "skill": "machine_translation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_cb284a_ad2695f1",
+  "course_id": "CSX23",
+  "from_source": "src_cb284a4a7389",
+  "title": "Encoder-decoder for translation and training",
+  "pages": [
+   46,
+   47,
+   48,
+   49,
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "machine_translation",
+    "w": 0.6
+   },
+   {
+    "skill": "rnn_nlp_applications",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_cb284a_0d65536b",
+  "course_id": "CSX23",
+  "from_source": "src_cb284a4a7389",
+  "title": "Attention over encoder states",
+  "pages": [
+   52,
+   53,
+   54,
+   55,
+   56,
+   57,
+   58
+  ],
+  "covers": [
+   {
+    "skill": "attention_intro",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_e4a034_a709fffd",
+  "course_id": "CSX23",
+  "from_source": "src_e4a0340d6f39",
+  "title": "Edit distance definition and uses",
+  "pages": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "spelling_correction",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_e4a034_11181497",
+  "course_id": "CSX23",
+  "from_source": "src_e4a0340d6f39",
+  "title": "Alignment in biology and NLP applications",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "spelling_correction",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_e4a034_2aefad3a",
+  "course_id": "CSX23",
+  "from_source": "src_e4a0340d6f39",
+  "title": "Computing minimum edit distance with dynamic programming",
+  "pages": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "dp_principles",
+    "w": 0.4
+   },
+   {
+    "skill": "spelling_correction",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_e4a034_8605e9b8",
+  "course_id": "CSX23",
+  "from_source": "src_e4a0340d6f39",
+  "title": "Min edit distance definition and empty table",
+  "pages": [
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "spelling_correction",
+    "w": 0.6
+   },
+   {
+    "skill": "dp_principles",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_e4a034_98c30295",
+  "course_id": "CSX23",
+  "from_source": "src_e4a0340d6f39",
+  "title": "Filled edit distance table worked example",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "spelling_correction",
+    "w": 0.6
+   },
+   {
+    "skill": "dp_principles",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_e4a034_ee85da0b",
+  "course_id": "CSX23",
+  "from_source": "src_e4a0340d6f39",
+  "title": "Computing alignments with a backtrace",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "dp_principles",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_e4a034_e1acf127",
+  "course_id": "CSX23",
+  "from_source": "src_e4a0340d6f39",
+  "title": "Edit distance recurrence with empty table",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "spelling_correction",
+    "w": 0.6
+   },
+   {
+    "skill": "dp_principles",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_e4a034_666b8173",
+  "course_id": "CSX23",
+  "from_source": "src_e4a0340d6f39",
+  "title": "Backtrace arrows in distance table",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "dp_principles",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_e4a034_08676350",
+  "course_id": "CSX23",
+  "from_source": "src_e4a0340d6f39",
+  "title": "Backtrace worked example intention to execution",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "dp_principles",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_e4a034_2fcfb6a6",
+  "course_id": "CSX23",
+  "from_source": "src_e4a0340d6f39",
+  "title": "Backtrace pointers and alignment paths",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "dp_principles",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_e4a034_5d4df913",
+  "course_id": "CSX23",
+  "from_source": "src_e4a0340d6f39",
+  "title": "Time and space cost of edit distance",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "big_o",
+    "w": 0.6
+   },
+   {
+    "skill": "space_complexity",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_e4a034_3923187f",
+  "course_id": "CSX23",
+  "from_source": "src_e4a0340d6f39",
+  "title": "Weighted edit distance recurrence",
+  "pages": [
+   28,
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "spelling_correction",
+    "w": 0.6
+   },
+   {
+    "skill": "dp_principles",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_077ced_1f498dae",
+  "course_id": "CSX23",
+  "from_source": "src_077ced35e2e6",
+  "title": "E X E C U T I O",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "spelling_correction",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_077ced_62e4fbb4",
+  "course_id": "CSX23",
+  "from_source": "src_077ced35e2e6",
+  "title": "E X E C U T I O",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "spelling_correction",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_077ced_9288b7cb",
+  "course_id": "CSX23",
+  "from_source": "src_077ced35e2e6",
+  "title": "0 1 2 3 4 5 6 7",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "machine_translation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_1da6d4_066abe20",
+  "course_id": "CSX23",
+  "from_source": "src_1da6d474acf3",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "contextual_embeddings",
+    "w": 0.5
+   },
+   {
+    "skill": "glove",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_25c107_d6f3a20a",
+  "course_id": "CSX23",
+  "from_source": "src_25c10782b12f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "machine_translation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_649f99_acaf90bb",
+  "course_id": "CSX23",
+  "from_source": "src_649f997c8b2a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pos_tagging",
+    "w": 0.25
+   },
+   {
+    "skill": "text_summarization",
+    "w": 0.25
+   },
+   {
+    "skill": "x_vanishing_gradients",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_953306_c80418bf",
+  "course_id": "CSX23",
+  "from_source": "src_953306783991",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "text_summarization",
+    "w": 0.5
+   },
+   {
+    "skill": "machine_translation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_9ac377_fc880542",
+  "course_id": "CSX23",
+  "from_source": "src_9ac37732a4b2",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "machine_translation",
+    "w": 0.5
+   },
+   {
+    "skill": "sentiment_analysis",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_b39412_bce35595",
+  "course_id": "CSX23",
+  "from_source": "src_b3941292deed",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "contextual_embeddings",
+    "w": 0.5
+   },
+   {
+    "skill": "self_attention",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_b6f8b9_d6fcc6a3",
+  "course_id": "CSX23",
+  "from_source": "src_b6f8b9c85099",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pos_tagging",
+    "w": 0.5
+   },
+   {
+    "skill": "constituency_parsing",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_c05449_582d9a24",
+  "course_id": "CSX23",
+  "from_source": "src_c054498bae92",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "contextual_embeddings",
+    "w": 0.5
+   },
+   {
+    "skill": "self_attention",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_c05449_8a6acb5c",
+  "course_id": "CSX23",
+  "from_source": "src_c054498bae92",
+  "title": "y is the set of training outputs (labels)y(1),y(2),...,y(m)",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ngram_language_models",
+    "w": 0.5
+   },
+   {
+    "skill": "machine_translation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx23_de044a_d73ddad4",
+  "course_id": "CSX23",
+  "from_source": "src_de044a87711e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "machine_translation",
+    "w": 0.5
+   },
+   {
+    "skill": "question_answering",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

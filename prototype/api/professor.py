@@ -20,11 +20,11 @@ from typing import Any
 
 from experiments.prototype_1_3 import narrate as N
 
-from prototype.api import db, kg_read, rag, retrieve, views  # retrieve: R3/L6-L8 hooks (A3); rag: R7a (A4)
+from prototype.api import db, degraded, kg_read, rag, retrieve, views  # retrieve: R3/L6-L8 hooks (A3); rag: R7a (A4)
 from prototype.api import context, jobs, page, retrieval_port, sources, stream, threads  # Part 2: conversation layer
 from prototype.api.engine import World
 from prototype.api.explain import humanize, template_for, topic_name
-from prototype.api.llm import get_llm
+from prototype.api.llm import get_llm, note_off
 from prototype.api.modeldoor.door import call_meta
 
 PROMPT_VERSION = "prof-v1"
@@ -247,6 +247,7 @@ class Turn:
     retrieval_mode: str = "fts"
     qfut: Any = None  # memory v2: the message embedding, started with the turn (vectors.start_message_vector)
     qvec: list | None = None  # its result, once waited on (turn_qvec): memory and the kb passages share it
+    kb_qv: tuple[str, str] | bool | None = None
     pending: tuple | None = None  # (facts, template, actions) when the reply still needs the model's words
     instruction: str | None = None  # 6.4: a handler's own wording instruction (else context.REPLY_INSTRUCTION)
     student_asked: bool = False  # 6.4: a change the model proposes in this turn answers the student's own request
@@ -281,7 +282,10 @@ def guard_classify(text: str) -> tuple[str, float] | None:
     """The guard's classifier step: one small structured call, only for a message the rules are unsure of. None when
     there is no model or it fails (the rules' decision stands, and the fallback is counted)."""
     llm = get_llm()
-    if llm is None or llm.ds.llm_fake:
+    if llm is None:
+        note_off("guard")
+        return None
+    if llm.ds.llm_fake:
         return None
     try:
         got = json.loads(llm.json("guard", system=GUARD_SYSTEM, user=json.dumps({"message": text}),
@@ -369,7 +373,9 @@ def route(t: Turn) -> None:
         t.intent, t.route_source = broad, "rules"
         return
     llm = get_llm()
-    if llm is not None:
+    if llm is None:
+        note_off("route")
+    else:
         try:
             raw = llm.json("route", system=ROUTE_SYSTEM,
                            user=json.dumps({"student_message": t.text, **route_context(t)}, ensure_ascii=False),
@@ -623,7 +629,7 @@ def handle(w: World, t: Turn) -> dict:
     elif i == "explain_topic":
         if not (t.screen == "practise" and t.topic and t.topic.replace("_", " ") in t.text.lower()):
             r7 = side_answer(w.profile(t.sid), t.text, practise=t.screen == "practise" and bool(t.topic),
-                             item_id=t.item_id, qvec=turn_qvec(t))  # A4: R7a
+                             item_id=t.item_id, qvec=turn_search_vector(t))  # A4: R7a
             if t.item_id and r7["cites"] and leak(r7["text"], t.item_id):  # never give away the open question's answer
                 r7 = {**r7, "text": "I can't help with that one while you're on the question, but I can explain the "
                       "idea behind it from your notes.", "cites": [], "sources": [], "source": "rules",
@@ -638,14 +644,15 @@ def handle(w: World, t: Turn) -> dict:
         if tid is None and t.facts.get("asked_topic"):
             tid = find_topic(w, t.facts["asked_topic"], t.sid)
         if tid is None:
-            tid = retrieve.find_skill(retrieve.graphs_for(w.profile(t.sid)), t.facts.get("asked_topic") or t.text)  # A3: L7
+            query = t.facts.get("asked_topic") or t.text
+            tid = retrieve.find_skill(retrieve.graphs_for(w.profile(t.sid)), query, qv=turn_graph_qv(t, query))
         if tid is None:
             return reply("words", "That's outside what I have on file for your courses, so I won't guess. "
                          "Ask about a topic in your week, or open Practise for a hint on the question.",
                          intent="outside_kb")
         gs = retrieve.graphs_for(w.profile(t.sid))  # A3: R3 reads, per graph
         ps = retrieval_port.passages(w.profile(t.sid), t.text, 3, prefer=retrieval_port.item_notes(t.item_id),
-                                     qvec=turn_qvec(t))  # 3: evals.retrieval_port hit@2 22/38, hit@3 25/38
+                                     qvec=turn_search_vector(t))
         if ps:  # the same search as side questions: floored, the open question's own notes first, cited by page
             notes = [{"text": p["text"]} for p in ps]
             t.sources = sources.flatten([s for p in ps for s in p["sources"]])
@@ -807,14 +814,15 @@ def _asked_topic(w: World, t: Turn) -> str | None:
     gs = retrieve.graphs_for(w.profile(t.sid))
     tid = find_topic(w, t.text, t.sid)
     if tid is None and t.facts.get("asked_topic"):
-        tid = find_topic(w, t.facts["asked_topic"], t.sid) or retrieve.find_skill(gs, t.facts["asked_topic"])
+        query = t.facts["asked_topic"]
+        tid = find_topic(w, query, t.sid) or retrieve.find_skill(gs, query, qv=turn_graph_qv(t, query))
     if tid is None and re.search(r"\b(that|it|this|those|these)\b", t.text, re.I):
         try:
             said = [r["text"] for r in recent_turns(t.sid, 6) if r["role"] == "student"]
         except Exception:  # noqa: BLE001
             said = []
         for text in reversed(said):
-            tid = find_topic(w, text, t.sid) or retrieve.find_skill(gs, text)
+            tid = find_topic(w, text, t.sid) or retrieve.find_skill(gs, text, qv=turn_graph_qv(t, text))
             if tid:
                 break
     return tid
@@ -822,7 +830,7 @@ def _asked_topic(w: World, t: Turn) -> str | None:
 
 def why_notes(w: World, t: Turn, tids: list[str], k: int = 2) -> list[str]:
     """B-2d.5 (R7): the notes behind a plan or "why" answer. For the topics the answer is about, the same floored
-    search as an explanation (retrieval_port, to be swapped for ground() by B-2b.2), else the topic's own notes. Sets
+    search as an explanation, else the topic's own notes. Sets
     the turn's sources, so the reply shows where each note comes from. [] when no topic or no note."""
     tids = [x for x in dict.fromkeys(tids) if x][:3]
     if not tids:
@@ -830,7 +838,7 @@ def why_notes(w: World, t: Turn, tids: list[str], k: int = 2) -> list[str]:
     try:
         prof = w.profile(t.sid)
         query = " ".join(topic_name(x) for x in tids)
-        ps = retrieval_port.passages(prof, query, k)
+        ps = retrieval_port.passages(prof, query, k, qvec=turn_search_vector(t) if query == t.text else False)
         if ps:
             t.sources = sources.flatten([s for p in ps for s in p["sources"]])
             return [p["text"] for p in ps if p.get("text")]
@@ -1101,7 +1109,7 @@ def _bad(sentence: str, facts: dict, item_id: str | None) -> list[str]:
     bad = N.check(re.sub(r"(\d),(\d{3})\b", r"\1\2", sentence), facts)
     if not bad and CLAIMS_DONE.search(sentence):  # 6.4: only code says a change is done
         bad = ["claims a change was made"]
-    if not bad:  # 04c section 6: a prerequisite the graph doesn't hold (off unless CLAIM_CHECK=1, DECISIONS O7)
+    if not bad:  # 04c section 6: a prerequisite the graph doesn't hold (on unless CLAIM_CHECK=0, DECISIONS O7)
         from prototype.api import claims
 
         bad = claims.bad(sentence)
@@ -1162,6 +1170,8 @@ def words_events(w: World, t: Turn):
     checkable = {**facts, "plan_shown": _plan_shown(w, t)}  # 6.4: the checker accepts what the model was shown
     template = reply("words", humanize(tmpl), intent=t.intent, source="template", actions=actions)
     llm = get_llm()
+    if llm is None and t.intent not in TEMPLATE_ONLY and t.thread is not None:
+        note_off("reply")
     if llm is None or t.intent in TEMPLATE_ONLY or t.thread is None:
         for s in stream.split_all(template["text"]):
             yield ("sentence", s)
@@ -1290,7 +1300,7 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
     ctx = tools.Ctx(w=w, sid=t.sid, thread=t.thread, turn_key=t.client_turn_id, untrusted=t.untrusted,
                     aside=t.mode == "aside", origin="student_request" if t.intent == "plan_request" or t.student_asked else "professor",
                     request_text=t.text, modality=t.modality, focused=t.voice_focus,
-                    available=list(t.page.get("available") or []))
+                    available=list(t.page.get("available") or []), query_vector=lambda: turn_search_vector(t))
     msgs, about = context.assemble(w, t.thread, message=t.text, page=page.for_model(w, t.sid, t.page),
                                    facts=_facts_for(w, t, facts), instruction=_instr(t, (t.instruction + " " + LOOP_INSTRUCTION) if t.instruction else LOOP_INSTRUCTION), call_type="turn",
                                    focus=_focus(w, t))
@@ -1504,7 +1514,7 @@ def receipt(tid: str, client_turn_id: str) -> dict | None:
 
 
 def side_answer(student, question: str, k: int = 5, practise: bool = False, item_id: str | None = None,
-                qvec: list[float] | None = None) -> dict:
+                qvec: list[float] | tuple[str, str] | bool | None = None) -> dict:
     """rag.answer (A4, R7a) with its passages from retrieval_port, so a side question in the main line searches the
     same way as an aside and the Professor's search tool. rag.py itself stays tech-1's copy: same prompt, schema,
     citation check and templates, reused from it."""
@@ -1522,6 +1532,8 @@ def side_answer(student, question: str, k: int = 5, practise: bool = False, item
                 "sources": sources.flatten([s for p in used for s in p["sources"]])}
 
     llm = get_llm()
+    if llm is None:
+        note_off("side_question")
     if llm is None or llm.ds.llm_fake:
         return done(rag.template(ps), "template", ps[:1])
     user = json.dumps({"question": question[:500],
@@ -1649,12 +1661,15 @@ def aside(w: World, t: Turn) -> dict:
     rb = read_back(t, base)
     if rb is not None:
         return rb
-    ps = retrieval_port.passages(w.profile(t.sid), t.text, 5, prefer=retrieval_port.item_notes(t.item_id))
+    ps = retrieval_port.passages(w.profile(t.sid), t.text, 5, prefer=retrieval_port.item_notes(t.item_id),
+                                 qvec=turn_search_vector(t))
     fallback = None
     if not ps and t.item_id:  # nothing cleared the floor: the open question's own notes, and the model decides
         ps = retrieval_port.item_passages(w.profile(t.sid), t.item_id, 3)
         fallback = "item_notes" if ps else None
     llm = get_llm()
+    if llm is None:
+        note_off("side_question")
     live = llm is not None and not llm.ds.llm_fake
     if not ps and not live:  # no notes and no model to answer from the records: say so
         return {**base, "kind": "words", "source": "rules", "cites": [], "sources": [],
@@ -2005,6 +2020,9 @@ def _turn_events(w: World, sid: str, text: str, session: str | None = None, scre
             r = reply("words", copilot.OFFER, intent="navigate", actions=[move["action"]])
             r["resume"] = page.resume(t.page, t.thread)
         elif r is None:
+            from prototype.api import vectors
+
+            t.qfut = vectors.start_message_vector(sid, t.text)
             r = yield from aside_events(w, t, asked=mode == "aside" or cmd == "btw")
         else:
             r["resume"] = page.resume(t.page, t.thread)
@@ -2104,14 +2122,32 @@ def turn_qvec(t: Turn, wait_ms: int | None = None) -> list[float] | None:
         except concurrent.futures.TimeoutError:
             if wait_ms is not None:
                 return None  # memory's short wait ran out; the embedding goes on for kb
-            t.qfut, t.retrieval_mode = None, "fts_timeout"
+            t.qfut, t.retrieval_mode, t.kb_qv = None, "fts_timeout", False
             return None
         except Exception:  # noqa: BLE001
-            t.qfut, t.retrieval_mode = None, "fts_timeout"
+            t.qfut, t.retrieval_mode, t.kb_qv = None, "fts_timeout", False
             return None
         t.qfut = None
+        t.kb_qv = False
         t.qvec, t.retrieval_mode = res
     return t.qvec
+
+
+def turn_search_vector(t: Turn) -> list[float] | tuple[str, str] | bool:
+    """Share the memory vector, or try KB once if the turn had no memory embedding."""
+    if qvec := turn_qvec(t):
+        return qvec
+    if t.kb_qv is None:
+        try:
+            t.kb_qv = retrieve._kb.question_vector(t.text) or False
+        except Exception as e:  # noqa: BLE001
+            degraded.note("retrieval", f"kb_error:{type(e).__name__}")
+            t.kb_qv = False
+    return t.kb_qv
+
+
+def turn_graph_qv(t: Turn, query: str):
+    return (retrieval_port.kb_qv(turn_search_vector(t)) or False) if query == t.text else False
 
 
 def memory_qvec(t: Turn) -> list[float] | None:

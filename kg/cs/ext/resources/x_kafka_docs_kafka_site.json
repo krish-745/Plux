@@ -1465,6 +1465,25 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_9127fa0e7343",
+   "title": " index",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/apache/kafka-site/blob/cd727c4dd8664857751a87cd0442e51a3d3aca8f/content/en/44/apis/_index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9127fa0e7343",
+   "covers": [
+    {
+     "skill": "kafka",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

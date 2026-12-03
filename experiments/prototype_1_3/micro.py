@@ -8,7 +8,9 @@ from __future__ import annotations
 
 import math
 
-from experiments.prototype_1_3 import settings, transcript_rules
+import networkx as nx
+
+from experiments.prototype_1_3 import daily_review, settings, transcript_rules
 from experiments.prototype_1_3.graph import Goal, KnowledgeGraph
 from experiments.prototype_1_3.kt_engine import GATE_N, MISS_RESET_AT
 from experiments.prototype_1_3.rules import DEFAULT_RULES, T3_UNLOCK_MODES
@@ -28,8 +30,17 @@ BRIDGE_MINUTES = 15  # a full check: three quick items
 
 
 def r_orig(s: SkillKTState) -> float:
-    """A topic's current level for RA4KT: the 25th-percentile bound, so an unassessed prior is not 'mastered'."""
+    """A topic's current level estimate for RA4KT: the 25th-percentile bound."""
     return s.lcb_25
+
+
+def _needs_remediation(s: SkillKTState) -> bool:
+    """A weak prerequisite needs repair. A strong grade prior can still need a check."""
+    return not s.proficiency_demonstrated and (r_orig(s) < MASK_BELOW or _repair_bridge_due(s))
+
+
+def _repair_bridge_due(s: SkillKTState) -> bool:
+    return bool(s.course_credited) and s.assessments_taken == 0 and r_orig(s) >= MASK_BELOW and bridge_due(s)
 
 
 # ---- remediation path ----
@@ -37,7 +48,7 @@ def r_orig(s: SkillKTState) -> float:
 
 def baseline_path(target: str, kg: KnowledgeGraph, states: dict[str, SkillKTState]) -> list[str]:
     """Every unmastered ancestor, foundations first, then the target."""
-    weak = [k for k in kg.prereqs(target) if not states[k].proficiency_demonstrated and r_orig(states[k]) < MASK_BELOW]
+    weak = [k for k in kg.prereqs(target) if _needs_remediation(states[k])]
     return weak + [target]
 
 
@@ -52,7 +63,7 @@ def ra4kt_select(
     hist = kg.prereqs(target)
     T = max(1, len(hist))
     ro = {k: r_orig(states[k]) for k in hist}
-    mask = {k: (ro[k] < MASK_BELOW and not states[k].proficiency_demonstrated) for k in hist}
+    mask = {k: _needs_remediation(states[k]) for k in hist}
     w = {k: math.exp(-gamma_d * kg.distance(k, target)) for k in hist}
     base = logit(states[target].p_mastery)
     r = {k: (0.5 if mask[k] else ro[k]) for k in hist}
@@ -276,6 +287,15 @@ def bridge(micro: str, kg: KnowledgeGraph, s: SkillKTState, fresh: bool = False)
     return {"micro": micro, "reason": "BRIDGE_VERIFY", "checks_left": left, "items": items}
 
 
+def repair_block(topic: str, kg: KnowledgeGraph, profile: StudentProfile, state: SkillKTState, reason: str) -> dict:
+    """Use an available bridge check for high, unassessed course credit on a repair path."""
+    if _repair_bridge_due(state):
+        check = bridge(topic, kg, state, fresh=True)
+        if check["items"]:
+            return check
+    return bundle(topic, kg, profile, reason)
+
+
 def needed_micro(goal: Goal, kg: KnowledgeGraph, states: dict[str, SkillKTState], profile: StudentProfile) -> list[str]:
     """Goal targets not yet proven, with their unproven ancestors, foundations first."""
     need = set()
@@ -323,6 +343,7 @@ def build_week(
     current_courses: list[str] | None = None,
     academic_share: float = ACADEMIC_SHARE,
     today: float | None = None,
+    sprint_focus: set[str] | None = None,
 ) -> dict:
     """The week, computed from the current state alone.
 
@@ -339,15 +360,31 @@ def build_week(
     goal_needed = needed_micro(goal, kg, states, profile)
     own = [c for c in (current_courses or []) if c in kg.courses and kg.courses[c].semester is not None]
     per_course = course_topics(own, kg, states, profile) if own else {}
+    sprint_deferred = []
+    if sprint_focus is not None:
+        candidates = list(dict.fromkeys(goal_needed + [t for ts in per_course.values() for t in ts]))
+        sprint_deferred = [t for t in candidates if t not in sprint_focus]
+        per_course = {c: [t for t in ts if t in sprint_focus] for c, ts in per_course.items()}
+        goal_needed = [t for t in goal_needed if t in sprint_focus]
     serves = {t: c for c, ts in per_course.items() for t in ts}
     # interleaved across courses, for the leftover pass and the order shown
     academic = [q[i] for i in range(max((len(q) for q in per_course.values()), default=0)) for q in per_course.values() if i < len(q)]
     needed = list(dict.fromkeys(academic + goal_needed))
     need_set = set(needed)
     waiting = t3_holds(kg, states, [k for k in kg.topo_micro() if k in need_set], t3_unlock)  # needs foundations first
-    fixing = sorted(set(remediation) | set(gap_paths))  # topics being repaired: their dependents wait
-    paths = [(f"REMEDIATE:{t}", remediation[t]) for t in sorted(remediation)]
+    # A missed placement/restart probe sets a repair priority. Use the same prerequisite path
+    # and budget as practice-triggered repairs, without changing the student's saved choices.
+    checked_gaps = {
+        k: baseline_path(k, kg, states) for k in needed
+        if states[k].check_belief and states[k].check_belief.needs_work
+        and not states[k].proficiency_demonstrated and k not in remediation and k not in gap_paths
+    }
+    repairs = {**checked_gaps, **remediation}
+    fixing = sorted(set(repairs) | set(gap_paths))  # topics being repaired: their dependents wait
+    paths = [(f"REMEDIATE:{t}", repairs[t]) for t in sorted(repairs)]
     paths += [(f"CLOSE_GAP:{t}", gap_paths[t]) for t in sorted(gap_paths)]
+    if sprint_focus is not None:
+        paths = [(reason, path) for reason, path in paths if reason.split(":", 1)[1] in sprint_focus]
     on_a_path = {k for _, path in paths for k in path}
     behind_a_fix = {k for k in needed if any(k in kg.descendants(t) for t in fixing)}
     no_material = [k for k in needed if not kg.resources_for(k)]
@@ -364,7 +401,7 @@ def build_week(
         used += mins
         return True
 
-    held, deferred = [], []
+    held, deferred = [], sprint_deferred
 
     def lessons(keys: list[str], reason: str, cap: int) -> None:
         """Lessons (and checks that come due) for keys, in order, while this side's minutes stay under cap."""
@@ -392,11 +429,8 @@ def build_week(
     # 0. D017 review ladder: a proven topic whose review day has come gets one short check, ahead of everything
     reviews = []
     if today is not None and settings.ACTIVE["review_ladder"]:
-        due = sorted(
-            (st.next_review_day, k) for k, st in states.items()
-            if st.proficiency_demonstrated and st.next_review_day is not None and st.next_review_day <= today and k in kg.micro
-        )
-        for _, k in due[: settings.REVIEW_CAP_PER_WEEK]:
+        due = [i for i in daily_review.due_reviews(states, today) if i.topic in kg.micro]  # T137: one source
+        for k in [i.topic for i in due[: settings.REVIEW_CAP_PER_WEEK]]:
             if add(k, bridge(k, kg, states[k], fresh=settings.ACTIVE["review_pick"] == "fresh")):
                 reviews.append(k)
     # 1. checks first: nothing may wait on a check that is not in the week. With current courses, each course's
@@ -412,7 +446,7 @@ def build_week(
             for k in path:
                 if states[k].proficiency_demonstrated or k in chosen:
                     continue
-                b = bundle(k, kg, profile, reason)
+                b = repair_block(k, kg, profile, states[k], reason)
                 if course_of:
                     b["course"] = course_of(reason)
                 if used - start + sum(i["minutes"] for i in b["items"]) > cap:
@@ -454,7 +488,7 @@ def build_week(
     order += [k for k in needed if k in chosen and k not in order]
     order = list(dict.fromkeys(order))
     week = {
-        "blocks": prereqs_first([chosen[k] for k in order], kg),
+        "blocks": exam_order([chosen[k] for k in order], kg, first=reviews),
         "minutes": used,
         "budget_minutes": budget,
         "deferred": deferred,
@@ -469,7 +503,51 @@ def build_week(
     }
     if reviews:  # only under the D017 ladder, so baseline plans keep their shape
         week["reviews_due"] = reviews
-    return week
+    return order_week_by_interest(week, kg, profile.interests)
+
+
+FREE_REASONS = ("COURSE_PATH", "GOAL_PATH")  # lesson blocks nothing forces into a slot; checks, repairs, reviews stay put
+
+
+def order_week_by_interest(week: dict, kg: KnowledgeGraph, interests: list[str]) -> dict:
+    """Rank scheduled lessons within exam priority, retaining the order before interest edits."""
+    blocks = week["blocks"]
+    base_order = week.get("interest", {}).get("base_order")
+    if base_order:
+        by_topic = {block["micro"]: block for block in blocks}
+        blocks = [by_topic[topic] for topic in base_order]
+    ordered, interest = apply_interest(blocks, kg, interests)
+    if ordered != blocks:
+        ordered = exam_order(ordered, kg, first=week.get("reviews_due", ()))
+        old_positions = {block["micro"]: i for i, block in enumerate(blocks)}
+        interest["moved_earlier"] = [
+            block["micro"] for i, block in enumerate(ordered)
+            if block["micro"] in interest["declared"] and i < old_positions[block["micro"]]
+        ]
+    if ordered != blocks:
+        interest["base_order"] = [block["micro"] for block in blocks]
+    return {**week, "blocks": ordered, "interest": interest}
+
+
+def apply_interest(blocks: list[dict], kg: KnowledgeGraph, interests: list[str]) -> tuple[list[dict], dict]:
+    """Order only: declared topics take the earliest free lesson slots, their prerequisites still before them.
+
+    Blocks that are not free keep their slots. Nothing is added, dropped or rescored, and no state is read or
+    written, so proof stays evidence-only. Stable: the same input gives the same order.
+    """
+    declared = list(dict.fromkeys(interests))
+    out = list(blocks)
+    free = [i for i, b in enumerate(blocks) if b["reason"] in FREE_REASONS]
+    if declared and free:
+        lessons = [blocks[i] for i in free]
+        ranked = [b for b in lessons if b["micro"] in declared] + [b for b in lessons if b["micro"] not in declared]
+        for i, b in zip(free, ranked):
+            out[i] = b
+        out = prereqs_first(out, kg)
+    before = {b["micro"]: i for i, b in enumerate(blocks)}
+    after = {b["micro"]: i for i, b in enumerate(out)}
+    moved = [m for m in after if m in declared and after[m] < before[m]]
+    return out, {"declared": declared, "moved_earlier": moved}
 
 
 def prereqs_first(blocks: list[dict], kg: KnowledgeGraph) -> list[dict]:
@@ -490,3 +568,34 @@ def prereqs_first(blocks: list[dict], kg: KnowledgeGraph) -> list[dict]:
                 changed = True
                 break
     return out
+
+
+def exam_order(blocks: list[dict], kg: KnowledgeGraph, first=()) -> list[dict]:
+    """Earlier exams first, then every prerequisite (checked or not) still before its dependent.
+
+    A block's exam day is its course's `exam_day` (set on the lesson block as `course`). Blocks of the same day keep
+    their given order; blocks with no dated course follow the dated ones; `first` (due reviews) stay at the front.
+    With no dated block the order is untouched except for `prereqs_first`, so plans without dates keep their shape.
+    """
+    day = lambda b: getattr(kg.courses.get(b.get("course")), "exam_day", None)  # noqa: E731
+    if all(day(b) is None for b in blocks):
+        return prereqs_first(blocks, kg)
+    key = lambda b: (0, 0.0) if b["micro"] in first else (1, day(b)) if day(b) is not None else (2, 0.0)  # noqa: E731
+    return prereqs_first(sorted(blocks, key=key), kg)  # sorted is stable: ties keep the given order
+
+
+def explain_path(kg: KnowledgeGraph, target: str) -> dict:
+    """The route behind a topic, walked back along its prerequisite edges (O6).
+
+    `gated` while any edge on that route is unchecked (G-EDGE); the ordered path once every edge is checked.
+    """
+    if target not in kg.micro:
+        return {"error": f"no topic {target!r}"}
+    nodes = nx.ancestors(kg.G_kc, target) | {target}
+    edges = sorted([p, m] for p, m in kg.G_kc.edges if p in nodes and m in nodes)
+    unchecked = [e for e in edges if not kg.edge_checked(*e)]
+    if unchecked:
+        return {"status": "gated", "target": target, "unchecked": unchecked,
+                "reason": f"{len(unchecked)} prerequisite edge(s) on this route are not checked yet"}
+    path = sorted(nodes, key=lambda n: kg._topo_pos.get(n, 0))
+    return {"status": "ok", "target": target, "path": path, "edges": edges}

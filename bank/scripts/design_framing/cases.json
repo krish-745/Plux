@@ -1,0 +1,178 @@
+[
+  {
+    "id": "framing_locker",
+    "goal_ids": ["goal_designer"],
+    "skill_ids": ["des_assumption_mapping", "des_how_might_we_questions", "des_problem_statements"],
+    "brief": "In eight observed visits to a community tool locker, five new borrowers arrived after the volunteer left. All five had a valid access code. Four could not tell which compartment held their reservation. The team has not tried showing compartment numbers in the reservation message.",
+    "items": [
+      {
+        "task": "problem",
+        "question": "Which problem statement is supported by these observations?",
+        "options": [
+          "New borrowers arriving after staffed hours struggle to locate the compartment for their reservation.",
+          "New borrowers arriving after staffed hours struggle to renew codes before the codes expire.",
+          "Volunteers closing the locker struggle to return checked-out tools to the correct compartments.",
+          "Returning borrowers collecting bulky tools struggle to carry them through the entrance."
+        ],
+        "key": 0,
+        "reason": "The observed failure is locating a reservation, even with a valid code."
+      },
+      {
+        "task": "assumption",
+        "question": "Which assumption would the proposed reservation-message change need to test?",
+        "options": [
+          "Volunteers are able to assign a new code to reservations after staffed hours.",
+          "Borrowers can locate the right locker compartment using a number shown in the message.",
+          "Borrowers can carry the largest tool their reservation allows without assistance.",
+          "Volunteers can use the same compartment number for different tools during a week."
+        ],
+        "key": 1,
+        "reason": "A compartment number helps only if borrowers can use it to find the physical compartment."
+      },
+      {
+        "task": "hmw",
+        "question": "Which How Might We question targets the observed need while leaving the approach open?",
+        "options": [
+          "How might we add a prominent compartment label to every outbound reservation message?",
+          "How might we extend each reservation code for borrowers who return tools after hours?",
+          "How might we help an unassisted borrower recognise which compartment holds their tool?",
+          "How might we help volunteers complete a faster stock count before closing the locker?"
+        ],
+        "key": 2,
+        "reason": "Recognition is the outcome. The other targeted alternative prescribes one implementation."
+      }
+    ]
+  },
+  {
+    "id": "framing_studio",
+    "goal_ids": ["goal_designer"],
+    "skill_ids": ["des_assumption_mapping", "des_how_might_we_questions", "des_problem_statements"],
+    "brief": "Apprentices in a shared print studio booked supplies correctly. During four handovers, the next shift began a second mix because the lid on the existing batch showed only its mixing time. The team proposes putting the usable-until time on that lid.",
+    "items": [
+      {
+        "task": "problem",
+        "question": "Which problem is directly supported by the handover observations?",
+        "options": [
+          "Apprentices cannot tell whether their booking includes enough supplies for a second batch.",
+          "Incoming apprentices cannot tell whether a batch from the previous shift is still usable.",
+          "Outgoing apprentices cannot tell which workspace was reserved by the incoming shift.",
+          "Apprentices on both shifts cannot tell which recipe uses the least expensive supplies."
+        ],
+        "key": 1,
+        "reason": "The unnecessary second mix was caused by uncertainty about the existing batch's usability."
+      },
+      {
+        "task": "assumption",
+        "question": "Which untested assumption matters for the proposed lid change?",
+        "options": [
+          "Outgoing apprentices book their next shift as soon as the present shift ends.",
+          "Incoming apprentices can reserve enough supplies to repeat the previous day's work.",
+          "Outgoing apprentices can determine the usable-until time when they label a batch.",
+          "Incoming apprentices can store shared supplies in the same cupboard overnight."
+        ],
+        "key": 2,
+        "reason": "A usable-until label would be misleading if the time could not be determined."
+      },
+      {
+        "task": "hmw",
+        "question": "Which How Might We question leaves room for different handover designs?",
+        "options": [
+          "How might we print a usable-until field on every lid in the studio?",
+          "How might we help apprentices book supplies further ahead of a shift?",
+          "How might we help apprentices find a cheaper recipe for a second batch?",
+          "How might we help incoming apprentices judge whether they can use the current batch?"
+        ],
+        "key": 3,
+        "reason": "Judging whether a batch is usable is the observed decision. A label is one possible design."
+      }
+    ]
+  },
+  {
+    "id": "framing_ferry",
+    "goal_ids": ["goal_designer"],
+    "skill_ids": ["des_assumption_mapping", "des_how_might_we_questions", "des_problem_statements"],
+    "brief": "At a fictional ferry stop, three passengers left the boarding queue when they saw their printed ticket say Dock 1 and a board say Dock 2. Dock 2 was the correct dock after a change, and the tickets remained valid. The team proposes sending a berth update by text message.",
+    "items": [
+      {
+        "task": "problem",
+        "question": "Which statement best fits the observed boarding problem?",
+        "options": [
+          "Passengers with printed tickets cannot buy priority boarding when the docks change.",
+          "Passengers with printed tickets cannot find the tickets they bought at the stop.",
+          "Passengers with conflicting dock information cannot tell where their valid tickets board.",
+          "Passengers with valid tickets cannot estimate how long the crossing will take."
+        ],
+        "key": 2,
+        "reason": "The conflicting dock information, rather than ticket validity or journey time, caused the failure."
+      },
+      {
+        "task": "assumption",
+        "question": "Which assumption is important to test for the proposed text update?",
+        "options": [
+          "Passengers use the same fare whether they board from Dock 1 or Dock 2.",
+          "Passengers can tell from their printed ticket when the crossing should finish.",
+          "Passengers prefer to buy tickets at the stop during the busiest hours.",
+          "Affected passengers can receive a text update before deciding where to queue."
+        ],
+        "key": 3,
+        "reason": "The change cannot inform a boarding choice if the message arrives after that choice."
+      },
+      {
+        "task": "hmw",
+        "question": "Which How Might We question targets the evidence without selecting a channel?",
+        "options": [
+          "How might we help ticket holders identify the current boarding dock after a change?",
+          "How might we send passengers a berth update by text whenever a dock changes?",
+          "How might we help travellers estimate how long the ferry crossing will take?",
+          "How might we give ticket holders a shorter queue when they pay at the stop?"
+        ],
+        "key": 0,
+        "reason": "Identifying the current dock is the required outcome. Text is one possible channel."
+      }
+    ]
+  },
+  {
+    "id": "framing_market",
+    "goal_ids": ["goal_designer"],
+    "skill_ids": ["des_assumption_mapping", "des_how_might_we_questions", "des_problem_statements"],
+    "brief": "At an indoor plant exchange, four visitors took trays labelled free to the payments desk, missing a separate pickup table. Desk staff redirected them. The team proposes a floor marker to guide visitors with free trays to the pickup table.",
+    "items": [
+      {
+        "task": "problem",
+        "question": "Which statement describes the observed problem?",
+        "options": [
+          "Visitors looking for free plants cannot tell which trays offer the best value.",
+          "Visitors paying for a tray cannot tell whether staff will accept cash or cards.",
+          "Visitors leaving the pickup table cannot tell whether an exit allows large trays.",
+          "Visitors selecting free trays cannot tell which station handles their collection."
+        ],
+        "key": 3,
+        "reason": "Visitors already recognised the free trays and went to the wrong station."
+      },
+      {
+        "task": "assumption",
+        "question": "Which assumption should the team test about the proposed floor marker?",
+        "options": [
+          "A visitor carrying a tray can notice the marker before entering the payments line.",
+          "A visitor carrying a tray can fit the largest plants in their bag after collection.",
+          "The payments desk can staff more than one register at the busiest point of the exchange.",
+          "The pickup table can obtain extra plants from another stall when it runs low."
+        ],
+        "key": 0,
+        "reason": "Visibility before the queue decision is a requirement of this approach."
+      },
+      {
+        "task": "hmw",
+        "question": "Which How Might We question expresses the need without locking in the floor marker?",
+        "options": [
+          "How might we mark a path on the floor from the plant trays to the pickup table?",
+          "How might we help visitors with free trays find the right collection station?",
+          "How might we shorten the payment process for visitors purchasing large plants?",
+          "How might we help visitors decide whether their plants will fit in a bag?"
+        ],
+        "key": 1,
+        "reason": "The question names the audience and desired outcome while leaving the approach open."
+      }
+    ]
+  }
+]

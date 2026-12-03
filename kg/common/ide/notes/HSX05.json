@@ -1,0 +1,113 @@
+[
+ {
+  "id": "n_hsx05_0a0ebd_cd198a3e",
+  "course_id": "HSX05",
+  "from_source": "src_0a0ebdff8339",
+  "title": "untitled",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "x_key_papers_lora",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "round8-stage2",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx05_304138_6c779ff4",
+  "course_id": "HSX05",
+  "from_source": "src_3041383773c3",
+  "title": "untitled",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "group_discussions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "round8-stage2",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx05_5cae6f_ac18c62d",
+  "course_id": "HSX05",
+  "from_source": "src_5cae6f7321d0",
+  "title": "untitled",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "group_discussions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "round8-stage2",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx05_de86ad_1c52c226",
+  "course_id": "HSX05",
+  "from_source": "src_de86ad59c6d8",
+  "title": "untitled",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "statement_of_purpose",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "round8-stage2",
+   "tagged_from": "full_text"
+  }
+ }
+]

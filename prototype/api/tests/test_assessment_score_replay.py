@@ -1,19 +1,26 @@
 """Replay one trusted assessment correction from the same stored learner snapshot (T059)."""
 
 import json
-import sqlite3
-from contextlib import closing
 from copy import deepcopy
 
+import pytest
+
 from evals.adobe import receipt
-from experiments.prototype_1_3 import verify
+from experiments.prototype_1_3 import kt_engine, settings, verify
 from experiments.prototype_1_3.schemas import EvidenceEvent
 from prototype.api import db, kg_read
 from prototype.api.engine import world
 
+pytestmark = pytest.mark.usefixtures("preset_d019")  # written against D019 (trusted fast-K proof); see conftest
+
 LEARNER = "S026"
 SKILL = "memory_hierarchy"
 TRUSTED = {"machine-checked", "person-checked", "calibrated"}
+
+
+def _select_preset(monkeypatch, w, preset):
+    monkeypatch.setattr(w, "preset", preset)
+    monkeypatch.setattr(settings, "ACTIVE", dict(settings.PRESETS[preset]))
 
 
 def _record_assessment(client, plan, *, correct=False, exclude=()):
@@ -45,23 +52,25 @@ def _record_assessment(client, plan, *, correct=False, exclude=()):
     raise AssertionError("The seed plan has no trusted gradable assessment for the replay skill")
 
 
-def _read_stored_result(path):
-    with closing(sqlite3.connect(path)) as persisted:
+def _read_stored_result():
+    with db.cursor() as persisted:
         answer_rows = persisted.execute(
-            "SELECT payload_json FROM evidence_log WHERE student_id = ? ORDER BY event_id", (LEARNER,),
+            "SELECT payload_json FROM engine.evidence_log WHERE student_id = %s ORDER BY event_id", (LEARNER,),
         ).fetchall()
-        version, plan = persisted.execute(
-            "SELECT version, plan_json FROM plan_versions WHERE student_id = ? ORDER BY version DESC LIMIT 1",
+        plan = persisted.execute(
+            "SELECT version, plan_json FROM engine.plan_versions WHERE student_id = %s ORDER BY version DESC LIMIT 1",
             (LEARNER,),
         ).fetchone()
-    return [EvidenceEvent.model_validate_json(row[0]) for row in answer_rows], (version, json.loads(plan))
+    return [EvidenceEvent.model_validate_json(row["payload_json"]) for row in answer_rows], (
+        plan["version"], json.loads(plan["plan_json"]),
+    )
 
 
 def _replay(client, score):
     assert client.post("/api/admin/reset").status_code == 200
     w = world()
     item_id = _record_assessment(client, w.latest(LEARNER)[1])
-    events, (version, before) = _read_stored_result(w.path)
+    events, (version, before) = _read_stored_result()
     assert len(events) == 1
     event = events[0]
     assert (event.node_id, event.item_id, event.raw_score) == (SKILL, item_id, 0)
@@ -76,7 +85,7 @@ def _replay(client, score):
     assert audit["after"] == {"event_id": event.event_id, "score": score}
     assert f"Score of answer {event.event_id}" in audit["what"] and f"0 to {score}" in audit["what"]
 
-    stored, (new_version, after) = _read_stored_result(w.path)
+    stored, (new_version, after) = _read_stored_result()
     assert stored == [event.model_copy(update={"raw_score": score})]
     assert (w.profile(LEARNER), w.clock(LEARNER)) == (profile, clock)
     states = w.states(LEARNER)
@@ -92,7 +101,7 @@ def _replay(client, score):
 
     retry = client.post("/api/admin/edit/score", json=request)
     assert retry.status_code == 422 and "already" in retry.json()["detail"]
-    assert _read_stored_result(w.path) == (stored, (new_version, after))
+    assert _read_stored_result() == (stored, (new_version, after))
 
     if new_version != version:
         change = client.get(f"/api/students/{LEARNER}/changes/{new_version}")
@@ -131,7 +140,17 @@ def test_prerequisite_check_serves_the_remaining_unpassed_item(client, monkeypat
     second = _record_assessment(client, w.latest(LEARNER)[1], correct=True, exclude={first})
     state = w.states(LEARNER)[SKILL]
     assert state.passed_items == [first, second] and not state.proficiency_demonstrated
-    assert state.proof_checks == 2
+    rule = settings.ACTIVE["proof_rule"]
+    if rule == "trusted_fast_elo":
+        assert state.proof_checks == 2
+        assert state.proof_passed_questions == [kg_read.question_id(item) for item in (first, second)]
+    elif rule == "confident_elo":
+        assert state.assessments_taken == 9 and state.consecutive_misses == 0
+        assert kt_engine.confident_low(state) < settings.CONF_BAR
+    else:
+        assert rule == "bar_elo"
+        assert state.assessments_taken == 9 and state.consecutive_misses == 0
+        assert kt_engine.sigmoid(state.elo_theta) < settings.ELO_PROVEN
 
     plan = w.latest(LEARNER)[1]
     block = next(block for block in plan["week"]["blocks"] if block["micro"] == SKILL)
@@ -144,16 +163,25 @@ def test_prerequisite_check_serves_the_remaining_unpassed_item(client, monkeypat
     third = _record_assessment(client, plan, correct=True)
     assert third == question["item_id"]
     assert w.states(LEARNER)[SKILL].passed_items == [first, second, third]
-    events, (_, stored_plan) = _read_stored_result(w.path)
-    assert len(events) == 10 and events[-1].item_id == third
-    assert events[-1].proof and events[-1].proof.eligible and events[-1].proof.strong
+    events, (_, stored_plan) = _read_stored_result()
+    assert len(events) == 10
+    last = events[-1]
+    assert (last.item_id, last.signal_type, last.raw_score, last.attempts) == (third, "diagnostic_quiz", 100, 1)
+    if rule == "trusted_fast_elo":
+        assert last.proof and last.proof.eligible and last.proof.strong
+    elif rule == "confident_elo":
+        assert last.proof and last.proof.eligible and last.proof.confident_eligible
+    else:
+        assert last.proof is None
     assert not verify.verify_plan(stored_plan, w.profile(LEARNER), w.kg, w.states(LEARNER), w.buddy.rules)
 
 
 def test_proposed_answer_remains_practice_after_trust_and_score_change(client, monkeypatch):
     monkeypatch.setenv("ENGINE2_SHADOW", "0")
-    assert client.post("/api/admin/reset").status_code == 200
     w = world()
+    # The bank-trust snapshot and practice-only handling belong to trusted_fast_elo.
+    _select_preset(monkeypatch, w, "d019")
+    assert client.post("/api/admin/reset").status_code == 200
     path = f"/api/students/{LEARNER}/blocks/{SKILL}"
     block = client.get(path).raise_for_status().json()
     item = next(q for q in block["questions"] if q["gradable"] and q["format"] == "mcq")
@@ -174,13 +202,13 @@ def test_proposed_answer_remains_practice_after_trust_and_score_change(client, m
         with db.cursor() as cursor:
             cursor.execute("UPDATE kg_questions SET trust = %s WHERE id = %s", (original_trust, qid))
 
-    [original], _ = _read_stored_result(w.path)
+    [original], _ = _read_stored_result()
     assert original.proof.trust == "proposed" and not original.proof.eligible
     edit = client.post("/api/admin/edit/score", json={
         "student_id": LEARNER, "event_id": original.event_id, "score": 95,
     })
     assert edit.status_code == 200, edit.text
-    [corrected], _ = _read_stored_result(w.path)
+    [corrected], _ = _read_stored_result()
     assert corrected == original.model_copy(update={"raw_score": 95})
     state = w.states(LEARNER)[SKILL]
     assert state.assessments_taken == 1 and state.last_y_eff > 0.9
@@ -188,29 +216,26 @@ def test_proposed_answer_remains_practice_after_trust_and_score_change(client, m
 
 
 def test_d019_rebuilds_existing_state_without_assigning_trust_to_old_events(client, monkeypatch):
-    from experiments.prototype_1_3 import settings
-
     monkeypatch.setenv("ENGINE2_SHADOW", "0")
-    assert client.post("/api/admin/reset").status_code == 200
     w = world()
-    try:
-        settings.use("d017")
-        _record_assessment(client, w.latest(LEARNER)[1], correct=True)
-    finally:
-        settings.use("d019")
+    _select_preset(monkeypatch, w, "d017")
+    assert client.post("/api/admin/reset").status_code == 200
+    assert w.store.proof_preset() == "d017"
+    _record_assessment(client, w.latest(LEARNER)[1], correct=True)
     assert len(w.store.state(LEARNER, SKILL).passed_items) == 1
-    [legacy], _ = _read_stored_result(w.path)
+    [legacy], _ = _read_stored_result()
     assert legacy.proof is None
-    w.store.db.execute("PRAGMA user_version = 0")
-    w._upgrade_proof_states()
+    _select_preset(monkeypatch, w, "d019")
+    assert w._upgrade_proof_states() == [LEARNER]
+    assert w.store.proof_preset() == "d019"
 
     state = w.store.state(LEARNER, SKILL)
     assert state.assessments_taken == 1 and state.last_y_eff >= 0.9
     assert state.elo_theta == 0 and not state.passed_items and not state.proficiency_demonstrated
-    persisted = _read_stored_result(w.path)
+    persisted = _read_stored_result()
     assert persisted[0] == [legacy]
-    w._upgrade_proof_states()
-    assert _read_stored_result(w.path) == persisted
+    assert w._upgrade_proof_states() == []
+    assert _read_stored_result() == persisted
     assert client.get("/api/admin/status").raise_for_status().json()["engine"] == {
         "preset": "d019", "proof_rule": "trusted_fast_elo",
     }
@@ -222,32 +247,44 @@ def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snap
     monkeypatch.setenv("ENGINE2_SHADOW", "0")
     dependent = "cache_basics"
     route = f"/api/students/{LEARNER}/blocks/{SKILL}"
+    rule = settings.ACTIVE["proof_rule"]
+    evidence_field = {
+        "bar_elo": "passed_items",
+        "confident_elo": "passed_items",
+        "trusted_fast_elo": "proof_passed_questions",
+    }[rule]
 
     def replay(score):
         assert client.post("/api/admin/reset").status_code == 200
         w = world()
         assert SKILL in w.kg.prereqs(dependent)
-        for week in range(3):
-            if week:
+        max_answers = 40
+        for answers in range(1, max_answers + 1):
+            if answers > 1 and (answers - 1) % 3 == 0:
                 w.advance(LEARNER, 7)
-            for _ in range(3):
-                block = client.get(route).raise_for_status().json()
-                done = {q["item_id"] for q in block["questions"] if q["done"]}
-                _record_assessment(client, w.latest(LEARNER)[1], correct=True, exclude=done)
-        assert w.states(LEARNER)[SKILL].proficiency_demonstrated
-        events, (_, proven_plan) = _read_stored_result(w.path)
-        assert len(events) == 9 and len(w.states(LEARNER)[SKILL].proof_passed_questions) == 3
+            block = client.get(route).raise_for_status().json()
+            done = {q["item_id"] for q in block["questions"] if q["done"]}
+            _record_assessment(client, w.latest(LEARNER)[1], correct=True, exclude=done)
+            state = w.states(LEARNER)[SKILL]
+            if state.proficiency_demonstrated:
+                break
+        else:
+            raise AssertionError(f"{SKILL} did not become Proven under {rule} after {max_answers} correct answers: {state}")
+        record_property("answers_to_proof", answers)
+        events, (_, proven_plan) = _read_stored_result()
+        assert len(events) == answers
+        assert len(set(getattr(state, evidence_field))) >= 2
         assert SKILL not in {block["micro"] for block in proven_plan["week"]["blocks"]}
         event = events[-1]
         edit_path = "/api/admin/edit/score"
         edit = {"student_id": LEARNER, "event_id": event.event_id}
         assert client.post(edit_path, json={**edit, "score": 50}).status_code == 200
         profile, clock = w.profile(LEARNER), w.clock(LEARNER)
-        baseline = (_read_stored_result(w.path), profile, clock, w.states(LEARNER))
+        baseline = (_read_stored_result(), profile, clock, w.states(LEARNER))
         result = client.post(edit_path, json={**edit, "score": score}).raise_for_status().json()
         assert f"50 to {score}" in result["audit"]["what"]
 
-        stored, (version, plan) = _read_stored_result(w.path)
+        stored, (version, plan) = _read_stored_result()
         assert stored[:-1] == events[:-1] and stored[-1] == event.model_copy(update={"raw_score": score})
         assert w.profile(LEARNER) == profile and w.clock(LEARNER) == clock
         states = w.states(LEARNER)
@@ -259,7 +296,7 @@ def test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snap
         card = client.get(f"/api/students/{LEARNER}/changes/{version}").raise_for_status().json()
         assert f"event {event.event_id} to {score}" in card["reason"]
         assert client.post(edit_path, json={**edit, "score": score}).status_code == 422
-        assert _read_stored_result(w.path) == (stored, (version, plan))
+        assert _read_stored_result() == (stored, (version, plan))
         if score == 10:
             practice = client.get(route).raise_for_status().json()
             assert practice["support"] == "guided" and practice["reason_words"]

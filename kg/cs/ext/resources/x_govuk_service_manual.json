@@ -802,6 +802,48 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_5cf7e590baf5",
+   "title": "How the discovery phase works",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://www.gov.uk/service-manual/agile-delivery/how-the-discovery-phase-works",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_5cf7e590baf5",
+   "covers": [
+    {
+     "skill": "lifecycle_discovery",
+     "w": 0.7
+    },
+    {
+     "skill": "requirements_elicitation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a6524015540",
+   "title": "Change the size of a service team",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://www.gov.uk/service-manual/the-team/change-size-of-service-team",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_9a6524015540",
+   "covers": [
+    {
+     "skill": "team_structures",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

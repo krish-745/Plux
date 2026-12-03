@@ -1,0 +1,348 @@
+{
+ "course": {
+  "id": "econ_x_manual_source_references",
+  "name": "Attributed source references"
+ },
+ "resources": [
+  {
+   "id": "econ_r_6c796a45d173",
+   "title": "Simplex algorithm",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikipedia.org/wiki/Simplex_algorithm",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Simplex algorithm\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Simplex_algorithm). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "lp_geometry_graphical",
+     "w": 0.5
+    },
+    {
+     "skill": "lp_problem_formulation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "econ_r_b65c66e43120",
+   "title": "Game theory",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikipedia.org/wiki/Game_theory",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Game theory\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Game_theory). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "matrix_game_lp_formulation",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_6f17167ba16d",
+   "title": "Brownian motion",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikipedia.org/wiki/Brownian_motion",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Brownian motion\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Brownian_motion). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "brownian_motion",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_2884ca01617e",
+   "title": "Martingale (probability theory)",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Martingale_(probability_theory)",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Martingale (probability theory)\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Martingale_(probability_theory)). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "filtrations_martingales",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_3eda71a09c5e",
+   "title": "Binomial options pricing model",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/Binomial_options_pricing_model",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Binomial options pricing model\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Binomial_options_pricing_model). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "binomial_option_pricing",
+     "w": 0.5
+    },
+    {
+     "skill": "options_futures_derivatives",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "econ_r_1d15afb6cbfe",
+   "title": "Black–Scholes model",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Black–Scholes model\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Black%E2%80%93Scholes_model). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "black_scholes_model",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_f8f3571d4404",
+   "title": "Greeks (finance)",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://en.wikipedia.org/wiki/Greeks_(finance)",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Greeks (finance)\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Greeks_(finance)). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "greek_delta_gamma",
+     "w": 0.5
+    },
+    {
+     "skill": "greek_vega",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "econ_r_e3a150850d92",
+   "title": "Put–call parity",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://en.wikipedia.org/wiki/Put%E2%80%93call_parity",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Put–call parity\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Put%E2%80%93call_parity). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "put_call_parity",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_ababb133ef96",
+   "title": "Volatility smile",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikipedia.org/wiki/Volatility_smile",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Volatility smile\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Volatility_smile). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "volatility_smile",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_c5799c86709c",
+   "title": "Bond convexity",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://en.wikipedia.org/wiki/Bond_convexity",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Bond convexity\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Bond_convexity). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "changing_rates_discounting",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_9c4ee73d1090",
+   "title": "Yield curve",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikipedia.org/wiki/Yield_curve",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Yield curve\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Yield_curve). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "yield_curve",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_ebe9e74f1027",
+   "title": "Capital asset pricing model",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://en.wikipedia.org/wiki/Capital_asset_pricing_model",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Capital asset pricing model\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Capital_asset_pricing_model). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "capm_expected_return",
+     "w": 0.5
+    },
+    {
+     "skill": "systematic_vs_diversifiable_risk",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "econ_r_c3ec29c863de",
+   "title": "Fama–French three-factor model",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikipedia.org/wiki/Fama%E2%80%93French_three-factor_model",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Fama–French three-factor model\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Fama%E2%80%93French_three-factor_model). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "apt_factor_models",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_c183a3d60a27",
+   "title": "Autoregressive conditional heteroskedasticity",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikipedia.org/wiki/Autoregressive_conditional_heteroskedasticity",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Autoregressive conditional heteroskedasticity\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Autoregressive_conditional_heteroskedasticity). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "arch_model",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "econ_r_cace50270f27",
+   "title": "Cointegration",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikipedia.org/wiki/Cointegration",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Cointegration\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Cointegration). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "cointegration",
+     "w": 0.5
+    },
+    {
+     "skill": "error_correction_model",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "econ_r_e73aaa6b2cba",
+   "title": "Stationary process",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://en.wikipedia.org/wiki/Stationary_process",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Stationary process\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Stationary_process). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "unit_root_process",
+     "w": 1.0
+    }
+   ]
+  }
+ ]
+}

@@ -14,11 +14,11 @@ from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from app.domain import KeepItem, PlanRequest
-from app.graph.store import GraphStore, mastered_skills
+from app.graph.store import GraphStore
 from app.llm.schemas import COURSE_KINDS, RuleKind, RuleSpec
 from app.models import Calendar, Course, Milestone, Offering, Rule, Student, Timeslot
 from app.planner.transcript_config import CONFIG
-from app.student_state import passed_courses
+from app.student_state import assessed_mastered_skills, passed_courses
 
 FOCUS_BONUS = 2
 
@@ -189,7 +189,7 @@ def build_problem(session: Session, graph: GraphStore, req: PlanRequest) -> Prob
     if not terms:
         raise ValueError(f"no calendar terms from {start}")
 
-    mastered = mastered_skills(session, student.id)
+    mastered = assessed_mastered_skills(session, student.id)
     courses = {
         c.code: CourseInfo(c.code, c.title, c.credits, c.weekly_hours, c.format, c.difficulty, c.is_core,
                            c.min_cgpa, c.min_year, c.programme, frozenset(graph.skills_for_course(c.code)))

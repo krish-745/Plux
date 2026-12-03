@@ -5,29 +5,80 @@ import pytest
 from evals import data_quality
 
 
+RELEASE_EXPECTATIONS = {
+    "bank v37": {
+        "questions_by_source": {"assignment": 756, "derived": 1635, "generated": 4963, "pyq": 3268, "tutorial": 507},
+        "recorded_code_keys": 4496,
+        "machine_checked_pyqs": 278,
+        "notes_with_text": 4978,
+        "pyq_review": {"key_only": 418, "missing_context": 688, "objective_with_stored_key": 43},
+    },
+    "bank v51": {
+        "questions_by_source": {"assignment": 756, "derived": 1635, "generated": 10017, "pyq": 3268, "tutorial": 507},
+        "recorded_code_keys": 9550,
+        "machine_checked_pyqs": 278,
+        "notes_with_text": 4987,
+        "pyq_review": {"key_only": 393, "missing_context": 680, "objective_with_stored_key": 58},
+    },
+    "bank v52": {
+        "questions_by_source": {"assignment": 756, "derived": 1635, "generated": 10017, "pyq": 3268, "tutorial": 507},
+        "recorded_code_keys": 9550,
+        "machine_checked_pyqs": 278,
+        "notes_with_text": 4987,
+        "pyq_review": {"key_only": 376, "missing_context": 677, "objective_with_stored_key": 61},
+    },
+    "bank v53": {
+        # Recounted after revising the quick-check choices. Inventory and trust counts are unchanged.
+        "questions_by_source": {"assignment": 756, "derived": 1635, "generated": 10224, "pyq": 3268, "tutorial": 507},
+        "recorded_code_keys": 9757,
+        "machine_checked_pyqs": 306,
+        "notes_with_text": 4987,
+        "pyq_review": {"key_only": 304, "missing_context": 670, "objective_with_stored_key": 39},
+    },
+    "bank v54": {
+        "questions_by_source": {"assignment": 756, "derived": 1635, "generated": 10224, "pyq": 3268, "tutorial": 507},
+        "recorded_code_keys": 9757,
+        "machine_checked_pyqs": 306,
+        "notes_with_text": 4987,
+        "pyq_review": {"key_only": 304, "missing_context": 670, "objective_with_stored_key": 39},
+    },
+    "bank v55": {
+        "questions_by_source": {"assignment": 756, "derived": 1635, "generated": 10224, "pyq": 3268, "tutorial": 507},
+        "recorded_code_keys": 9757,
+        "machine_checked_pyqs": 306,
+        "notes_with_text": 4987,
+        "pyq_review": {"key_only": 304, "missing_context": 670, "objective_with_stored_key": 39},
+    },
+}
+
+
 @pytest.fixture(scope="module")
 def baseline():
     return data_quality.collect()
 
 
 def test_seed_inventory_and_release_identity(baseline):
+    release = baseline["bank"]["release"]
+    assert release in RELEASE_EXPECTATIONS, (
+        f"Unknown packaged bank release {release!r}; add that release's row to RELEASE_EXPECTATIONS."
+    )
+    expected = RELEASE_EXPECTATIONS[release]
     assert baseline["bank"]["release_sha_matches"]
-    assert sum(baseline["bank"]["questions_by_source"].values()) == 11129
-    assert baseline["bank"]["machine_checked_by_source"]["pyq"] == 278
+    assert baseline["bank"]["questions_by_source"] == expected["questions_by_source"]
+    assert baseline["bank"]["machine_checked_by_source"]["pyq"] == expected["machine_checked_pyqs"]
     goals = baseline["bank"]["by_goal"]
     assert (len(goals["goal_software_engineer"]["priority_units"]),
             goals["goal_software_engineer"]["priority_with_three"]) == (61, 61)
     assert (len(goals["goal_ai_engineer"]["priority_units"]),
             goals["goal_ai_engineer"]["priority_with_three"]) == (58, 58)
-    assert baseline["generated_keys"] == {"recorded_code_keys": 4496, "mismatch_ids": []}
-    assert baseline["provenance"]["notes_with_text"] == 4978
+    assert baseline["generated_keys"]["recorded_code_keys"] == expected["recorded_code_keys"]
+    assert baseline["generated_keys"]["mismatch_ids"] == []
+    assert baseline["provenance"]["notes_with_text"] == expected["notes_with_text"]
     locations = baseline["note_citations"]["locations"]
     assert locations["within_source_page_count"] == 4908
     assert locations["outside_source_page_count"] == 1
     pyq_queues = baseline["question_followup"]["pyq_review_ids"]
-    assert len(pyq_queues["key_only"]) == 418
-    assert len(pyq_queues["missing_context"]) == 688
-    assert len(pyq_queues["objective_with_stored_key"]) == 43
+    assert {reason: len(ids) for reason, ids in pyq_queues.items()} == expected["pyq_review"]
     courses = {row["code"]: row for row in baseline["programme_coverage"]["CSE"]["courses"]}
     assert courses["CSX19"]["notes"] == 2
     assert courses["CSX20"]["notes"] == 2

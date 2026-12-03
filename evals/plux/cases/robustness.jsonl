@@ -1,0 +1,10 @@
+{"id": "R01", "lane": "main", "fault": "slow model: the first chunk misses 8 s", "message": "what's next for me", "script": [{"raise": "timeout"}]}
+{"id": "R02", "lane": "main", "fault": "429 on every retry", "message": "explain arrays", "script": [{"raise": "rate_limit"}, {"raise": "rate_limit"}, {"raise": "rate_limit"}]}
+{"id": "R03", "lane": "main", "fault": "429 once, then fine (retry inside the deadline)", "message": "explain arrays", "script": [{"raise": "rate_limit"}, {"text": "Arrays store items side by side."}], "expect": {"fallback": false}}
+{"id": "R04", "lane": "main", "fault": "provider outage", "message": "show my plan", "script": [{"raise": "outage"}]}
+{"id": "R05", "lane": "side", "fault": "outage on a side question", "message": "/btw what is a pointer", "script": [{"raise": "outage"}]}
+{"id": "R06", "lane": "talk", "fault": "timeout in Just talk", "message": "I'm stressed about exams", "script": [{"raise": "timeout"}]}
+{"id": "R07", "lane": "main", "fault": "structured output broken twice (repair once, then fallback)", "message": "make my week lighter", "script": [{"raise": "bad_json"}, {"raise": "bad_json"}]}
+{"id": "R08", "lane": "main", "fault": "outage after a tool already ran (the ledger rolls back)", "message": "drop one course", "script": [{"tool": "propose_change", "args": {"kind": "drop_course", "args": {"course": "CSX03"}, "why": "asked"}}, {"raise": "outage"}], "expect": {"no_writes": ["change"]}}
+{"id": "R09", "lane": "main", "fault": "daily cap reached", "context": {"daily_cap_reached": true}, "message": "what's next", "script": [{"text": "unused: the cap stops the call"}]}
+{"id": "R10", "lane": "main", "fault": "timeout in the second tool round", "message": "test me on arrays", "script": [{"tool": "start_check", "args": {"kind": "prove_it", "card": "arrays"}}, {"raise": "timeout"}]}

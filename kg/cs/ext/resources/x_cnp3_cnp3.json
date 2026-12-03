@@ -1,0 +1,811 @@
+{
+ "course": {
+  "id": "x_cnp3_cnp3",
+  "name": "Bonaventure, Computer Networking: Principles, Protocols and Practice",
+  "url": null,
+  "licence": null,
+  "item": "cnp3:cnp3"
+ },
+ "resources": [
+  {
+   "id": "r_012f85084eec",
+   "title": "linkstate",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/network/linkstate.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_012f85084eec",
+   "covers": [
+    {
+     "skill": "link_state_routing",
+     "w": 0.8
+    },
+    {
+     "skill": "dijkstra",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_01b75c15e314",
+   "title": "network",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/network/network.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_01b75c15e314",
+   "covers": [
+    {
+     "skill": "osi_tcpip_layers",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_04da698f7fb1",
+   "title": "principles",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/application/principles.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_04da698f7fb1",
+   "covers": [
+    {
+     "skill": "client_server_p2p",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_073e45fc3210",
+   "title": "bgp",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/network/bgp.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_073e45fc3210",
+   "covers": [
+    {
+     "skill": "bgp",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f1c7b906402",
+   "title": "ex transport",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/transport/exercises/ex-transport.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_0f1c7b906402",
+   "covers": [
+    {
+     "skill": "reliable_data_transfer",
+     "w": 0.8
+    },
+    {
+     "skill": "tcp_connection_management",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_14b22f269dbc",
+   "title": "udp",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/transport/udp.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_14b22f269dbc",
+   "covers": [
+    {
+     "skill": "udp",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3578300f6399",
+   "title": "ethernet",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/lan/ethernet.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_3578300f6399",
+   "covers": [
+    {
+     "skill": "lan_ethernet_switching",
+     "w": 0.7
+    },
+    {
+     "skill": "mac_protocols",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43f56d912fd0",
+   "title": "socket",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/application/socket.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_43f56d912fd0",
+   "covers": [
+    {
+     "skill": "socket_programming",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_441b0eedef57",
+   "title": "tcp",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/transport/tcp.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_441b0eedef57",
+   "covers": [
+    {
+     "skill": "tcp_connection_management",
+     "w": 0.4
+    },
+    {
+     "skill": "tcp_flow_control",
+     "w": 0.3
+    },
+    {
+     "skill": "tcp_congestion_control",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f89ab43ccbb",
+   "title": "ipv4",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/network/ipv4.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5f89ab43ccbb",
+   "covers": [
+    {
+     "skill": "ip_forwarding_datagram",
+     "w": 0.5
+    },
+    {
+     "skill": "ipv4_subnetting_cidr",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_65762b128b70",
+   "title": "application",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/application/application.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_65762b128b70",
+   "covers": [
+    {
+     "skill": "client_server_p2p",
+     "w": 0.4
+    },
+    {
+     "skill": "email_protocols",
+     "w": 0.3
+    },
+    {
+     "skill": "http",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7086c96da2be",
+   "title": "application",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/application/Mission/application.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7086c96da2be",
+   "covers": [
+    {
+     "skill": "dns",
+     "w": 0.4
+    },
+    {
+     "skill": "email_protocols",
+     "w": 0.3
+    },
+    {
+     "skill": "http",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_72f2fb8863f3",
+   "title": "email",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/application/email.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_72f2fb8863f3",
+   "covers": [
+    {
+     "skill": "email_protocols",
+     "w": 0.8
+    },
+    {
+     "skill": "e_communication",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e149aa39f00",
+   "title": "rip",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/network/rip.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7e149aa39f00",
+   "covers": [
+    {
+     "skill": "distance_vector_routing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e835db79795",
+   "title": "lan",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/lan/lan.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7e835db79795",
+   "covers": [
+    {
+     "skill": "lan_ethernet_switching",
+     "w": 0.7
+    },
+    {
+     "skill": "hdlc_framing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f32c36057c9",
+   "title": "ex lan",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/lan/exercises/ex-lan.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7f32c36057c9",
+   "covers": [
+    {
+     "skill": "lan_ethernet_switching",
+     "w": 0.8
+    },
+    {
+     "skill": "icmp",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_818084385c0f",
+   "title": "transport service",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/application/transport-service.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_818084385c0f",
+   "covers": [
+    {
+     "skill": "udp",
+     "w": 0.5
+    },
+    {
+     "skill": "osi_tcpip_layers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_863bbdf1eb70",
+   "title": "ex application",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/application/ex-application.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_863bbdf1eb70",
+   "covers": [
+    {
+     "skill": "dns",
+     "w": 0.4
+    },
+    {
+     "skill": "email_protocols",
+     "w": 0.3
+    },
+    {
+     "skill": "http",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8caa4a9fa0c7",
+   "title": "referencemodels",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/intro/referencemodels.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_8caa4a9fa0c7",
+   "covers": [
+    {
+     "skill": "osi_tcpip_layers",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e3edc052366",
+   "title": "principles",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/transport/principles.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_8e3edc052366",
+   "covers": [
+    {
+     "skill": "reliable_data_transfer",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91ab484a1d7c",
+   "title": "principles",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/network/principles.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_91ab484a1d7c",
+   "covers": [
+    {
+     "skill": "osi_tcpip_layers",
+     "w": 0.7
+    },
+    {
+     "skill": "network_edge_core",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_947dfaece7d4",
+   "title": "ospf",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/network/ospf.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_947dfaece7d4",
+   "covers": [
+    {
+     "skill": "link_state_routing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a019b19770a3",
+   "title": "wifi",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/lan/wifi.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a019b19770a3",
+   "covers": [
+    {
+     "skill": "wifi_standards",
+     "w": 0.4
+    },
+    {
+     "skill": "dcf_pcf",
+     "w": 0.3
+    },
+    {
+     "skill": "ssid_channels_beacons",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a25712837f70",
+   "title": "ex application",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/application/exercises/ex-application.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a25712837f70",
+   "covers": [
+    {
+     "skill": "dns",
+     "w": 0.4
+    },
+    {
+     "skill": "email_protocols",
+     "w": 0.3
+    },
+    {
+     "skill": "http",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_abf8eb8d74c8",
+   "title": "mpls",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/mpls/mpls.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_abf8eb8d74c8",
+   "covers": [
+    {
+     "skill": "mpls",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b693bc2a7e10",
+   "title": "ipv6",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/network/ipv6.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b693bc2a7e10",
+   "covers": [
+    {
+     "skill": "ipv6",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be9adf603ec2",
+   "title": "principles",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/lan/principles.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_be9adf603ec2",
+   "covers": [
+    {
+     "skill": "hdlc_framing",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c559b4174146",
+   "title": "ex network",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/network/exercises/ex-network.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c559b4174146",
+   "covers": [
+    {
+     "skill": "distance_vector_routing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d16c7801533a",
+   "title": "dv",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/network/dv.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d16c7801533a",
+   "covers": [
+    {
+     "skill": "distance_vector_routing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d6b26b07da30",
+   "title": "cha transport",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/transport/exercises/cha-transport.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d6b26b07da30",
+   "covers": [
+    {
+     "skill": "socket_programming",
+     "w": 0.6
+    },
+    {
+     "skill": "udp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de6baceda762",
+   "title": "practice",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/application/practice.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_de6baceda762",
+   "covers": [
+    {
+     "skill": "dns",
+     "w": 0.4
+    },
+    {
+     "skill": "email_protocols",
+     "w": 0.3
+    },
+    {
+     "skill": "http",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e764a9521d19",
+   "title": "cha network",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/network/exercises/cha-network.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e764a9521d19",
+   "covers": [
+    {
+     "skill": "ipv4_subnetting_cidr",
+     "w": 0.4
+    },
+    {
+     "skill": "ipv6",
+     "w": 0.3
+    },
+    {
+     "skill": "bgp",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb2559f8c93d",
+   "title": "http",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/application/http.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_eb2559f8c93d",
+   "covers": [
+    {
+     "skill": "http",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ef7e02669665",
+   "title": "summary",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/application/summary.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ef7e02669665",
+   "covers": [
+    {
+     "skill": "client_server_p2p",
+     "w": 0.3
+    },
+    {
+     "skill": "dns",
+     "w": 0.4
+    },
+    {
+     "skill": "email_protocols",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa1563feae25",
+   "title": "transport",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/transport/transport.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_fa1563feae25",
+   "covers": [
+    {
+     "skill": "osi_tcpip_layers",
+     "w": 0.6
+    },
+    {
+     "skill": "reliable_data_transfer",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff9061ba53d0",
+   "title": "dns",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/obonaventure/cnp3/blob/155b3a61690f282a7c72fe117fcd3b83c7c09035/book/application/dns.rst",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ff9061ba53d0",
+   "covers": [
+    {
+     "skill": "dns",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

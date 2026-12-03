@@ -14,13 +14,13 @@ import logging
 import threading
 import time
 
-from pydantic import BaseModel
+from pydantic import BaseModel, PrivateAttr
 
-from kb import db, retrieve
+from kb import db, node_contract, retrieve, vectors
 
 log = logging.getLogger("kb.ground")
-SKILLS = 10      # skills handed to passages and the caller
-EMBED_WAIT_S = 0.6  # ground's own wait for the query vector: word search takes up to ~0.5 s on the full seed, so 0.6 keeps 1.2 s (R-260)
+SKILLS = 10      # skills returned for the top node
+PASSAGE_NODES = 8  # ranked nodes used to scope passage search
 VEC_NEAR = 10    # a top node with no word match must be this high in the vector list, else low_rank
 
 
@@ -30,6 +30,12 @@ class Grounding(BaseModel):
     passages: list[dict]    # retrieve.passages rows, each with its sources and pages
     fallback: str | None    # None, "no_node", "low_rank" or "no_vector"
     ms: dict[str, int]      # embed, nodes, passages
+    _qv: tuple[str, str] | bool = PrivateAttr(default=False)
+
+    @property
+    def query_vector(self) -> tuple[str, str] | bool:
+        """The vector used for this search, or False for word-only search."""
+        return self._qv
 
 
 def neighbourhood(graphs: list[str], frontier: list[str]) -> list[str]:
@@ -54,10 +60,9 @@ def neighbourhood(graphs: list[str], frontier: list[str]) -> list[str]:
 
 
 def _embed(text: str):
-    """The query vector, or False after EMBED_WAIT_S. Only the network call runs on a daemon thread (providers ignore
-    cancellation, so a hung call is left to finish and its answer dropped); the database checks stay on the caller's
-    thread, because an app that keeps one connection per thread would otherwise open one per turn."""
-    from kb import vectors
+    """The query vector, or False after EMBED_TIMEOUT_MS (2,500 ms by default). A daemon thread waits on the provider
+    because a hung call can ignore cancellation. Database checks stay on the caller's thread so an app with one
+    connection per thread does not open one per turn."""
     model = vectors.model_key()
     if not model or not (text or "").strip() or model in vectors.building:
         return False
@@ -68,7 +73,7 @@ def _embed(text: str):
     out = []
     t = threading.Thread(target=lambda: out.append(vectors.query_vector(text)), daemon=True)
     t.start()
-    t.join(EMBED_WAIT_S)
+    t.join(vectors.query_timeout())
     return (out[0] if out else None) or False
 
 
@@ -79,19 +84,24 @@ def _store_event(query_sha: str, graphs: list[str], reason: str, ms: dict, turn_
 
 
 def ground(graphs: str | list[str], text: str, frontier: list[str] | None = None, k: int = 5,
-           turn_id: int | None = None) -> Grounding:
+           turn_id: int | None = None, qv: tuple[str, str] | None | bool = None) -> Grounding:
     """Nodes, skills and cited passages for the student's words. `graphs`: the graphs the student may see.
     `frontier`: their frontier skill ids, best first; a node both searched for and on the frontier rises.
-    `turn_id`: stored with a fallback event so the trace can join it to the turn."""
+    `turn_id`: stored with a fallback event so the trace can join it to the turn.
+    `qv`: reuse a (model, halfvec) pair, use False for words only, or let ground embed when None."""
     graphs = [graphs] if isinstance(graphs, str) else list(graphs)
     marks = [time.perf_counter()]
-    qv = _embed(text)
+    if qv is None:
+        qv = _embed(text)
     marks.append(time.perf_counter())
     found = retrieve.find_nodes(graphs, text, retrieve.POOL, qv=qv, lists=True)
     words, vec, nodes = found["words"], found["vec"], found["hits"]
     near = neighbourhood(graphs, frontier or [])
     if near and (words or vec):
         nodes = retrieve.node_rows(retrieve.rrf([words, vec, near])[:retrieve.POOL])
+    if nodes:
+        with db.cursor() as cur:
+            nodes = node_contract.enrich_rows(cur.connection, nodes)
     reason = None
     if not nodes:
         reason = "no_node"
@@ -100,7 +110,8 @@ def ground(graphs: str | list[str], text: str, frontier: list[str] | None = None
     top = None if reason else retrieve.resolve_hits(graphs, nodes, SKILLS)
     skills = top["skills"] if top else []
     marks.append(time.perf_counter())
-    passages = retrieve.passages(graphs, text, skills=skills, k=k, qv=qv)
+    passage_skills = retrieve._skills_of(graphs, nodes[:PASSAGE_NODES]) if top else []
+    passages = retrieve.passages(graphs, text, skills=passage_skills, k=k, qv=qv)
     marks.append(time.perf_counter())
     if not reason and not qv:
         reason = "no_vector"
@@ -112,4 +123,6 @@ def ground(graphs: str | list[str], text: str, frontier: list[str] | None = None
             _store_event(sha, graphs, reason, ms, turn_id)
         except Exception:  # noqa: BLE001  a lost trace row never costs the student their answer
             log.warning("retrieval_events write failed", exc_info=True)
-    return Grounding(nodes=nodes, skills=skills, passages=passages, fallback=reason, ms=ms)
+    result = Grounding(nodes=nodes, skills=skills, passages=passages, fallback=reason, ms=ms)
+    result._qv = qv
+    return result

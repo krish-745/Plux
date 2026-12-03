@@ -2388,6 +2388,1363 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_01bc772647a9",
+   "title": "inputaccessoryview",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/inputaccessoryview.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_01bc772647a9",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "android_ui_xml_layouts",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_04516080f724",
+   "title": "custom cxx types",
+   "role": "teach",
+   "ord": 196,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/the-new-architecture/custom-cxx-types.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_04516080f724",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "android_ui_xml_layouts",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_089541127023",
+   "title": "local library setup",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/legacy/local-library-setup.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_089541127023",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.3
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ea7371dd8e4",
+   "title": "react native gradle plugin",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/react-native-gradle-plugin.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0ea7371dd8e4",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1296b327ee49",
+   "title": "advanced topics components",
+   "role": "teach",
+   "ord": 193,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/the-new-architecture/advanced-topics-components.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1296b327ee49",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.45
+    },
+    {
+     "skill": "software_reliability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1305c2feda54",
+   "title": "image",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/image.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1305c2feda54",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "android_ui_xml_layouts",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_144aecfc8a9d",
+   "title": "image style props",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/image-style-props.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_144aecfc8a9d",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "android_ui_xml_layouts",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_14a95376223b",
+   "title": "layoutanimation",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/layoutanimation.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_14a95376223b",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "gui_event_handling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_19d651b23df1",
+   "title": "layoutevent",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/layoutevent.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_19d651b23df1",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.45
+    },
+    {
+     "skill": "gui_event_handling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1bd3522e4706",
+   "title": "fabric native components",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/fabric-native-components.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1bd3522e4706",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.45
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1fc0fdd1d11f",
+   "title": "getting started",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/getting-started.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1fc0fdd1d11f",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "android_studio_first_app",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_20f7d40ff165",
+   "title": "advanced topics modules",
+   "role": "teach",
+   "ord": 194,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/the-new-architecture/advanced-topics-modules.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_20f7d40ff165",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.3
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2bf9f237d015",
+   "title": "gesture responder system",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/gesture-responder-system.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2bf9f237d015",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "activity_lifecycle_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e6f1570480b",
+   "title": "i18nmanager",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/i18nmanager.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2e6f1570480b",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.3
+    },
+    {
+     "skill": "x_ios_swift",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2fcebd19c311",
+   "title": "drawerlayoutandroid",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/drawerlayoutandroid.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2fcebd19c311",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.45
+    },
+    {
+     "skill": "android_ui_xml_layouts",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_355540e5f3b9",
+   "title": "imagebackground",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/imagebackground.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_355540e5f3b9",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "android_ui_xml_layouts",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e6c163bd3d9",
+   "title": "modal",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/modal.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3e6c163bd3d9",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.5
+    },
+    {
+     "skill": "gui_event_handling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41e89074a612",
+   "title": "signed apk android",
+   "role": "teach",
+   "ord": 178,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/signed-apk-android.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_41e89074a612",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.3
+    },
+    {
+     "skill": "android_app_deployment",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_488ce82ec27e",
+   "title": "improvingux",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/improvingux.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_488ce82ec27e",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "testing_levels",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51ec4852e966",
+   "title": "easing",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/easing.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_51ec4852e966",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "gui_event_handling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_53a299e7d806",
+   "title": "permissionsandroid",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/permissionsandroid.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_53a299e7d806",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_56924415663d",
+   "title": "flatlist",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/flatlist.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_56924415663d",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.5
+    },
+    {
+     "skill": "data_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_595b81751f49",
+   "title": "security",
+   "role": "teach",
+   "ord": 172,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/security.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_595b81751f49",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e9dc566fcd5",
+   "title": "dropshadowvalue",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/dropshadowvalue.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5e9dc566fcd5",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "android_ui_xml_layouts",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5eb75bac7356",
+   "title": "boxshadowvalue",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/boxshadowvalue.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5eb75bac7356",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "android_ui_xml_layouts",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_60de37cf8e4b",
+   "title": "debugging release builds",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/debugging-release-builds.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_60de37cf8e4b",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.45
+    },
+    {
+     "skill": "software_reliability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62939a109eab",
+   "title": "publishing to app store",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/publishing-to-app-store.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_62939a109eab",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "android_app_deployment",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_66923100fecf",
+   "title": "native modules setup",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/legacy/native-modules-setup.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_66923100fecf",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_685f538743d9",
+   "title": "devsettings",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/devsettings.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_685f538743d9",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "android_studio_first_app",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68c040b6bf18",
+   "title": "components and apis",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/components-and-apis.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_68c040b6bf18",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.5
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_695df088ee55",
+   "title": "hermes",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/hermes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_695df088ee55",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a04b4b9cf4b",
+   "title": "images",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/images.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6a04b4b9cf4b",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "android_ui_xml_layouts",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a98b206c8f2",
+   "title": "communication android",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/communication-android.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6a98b206c8f2",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e4fd519bb61",
+   "title": "colors",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/colors.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6e4fd519bb61",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "android_ui_xml_layouts",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ec0a78cd8bd",
+   "title": "out of tree platforms",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/out-of-tree-platforms.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6ec0a78cd8bd",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "x_ios_swift",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_78bae96eb09a",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/introduction.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_78bae96eb09a",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.5
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7af7484f45e6",
+   "title": "optimizing flatlist configuration",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/optimizing-flatlist-configuration.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7af7484f45e6",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.45
+    },
+    {
+     "skill": "data_design",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84c417e64891",
+   "title": "libraries",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/libraries.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_84c417e64891",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "modular_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_957e0d5d33af",
+   "title": "integration with android fragment",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/integration-with-android-fragment.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_957e0d5d33af",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b25e205f082c",
+   "title": "global PerformanceObserver",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/global-PerformanceObserver.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b25e205f082c",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.3
+    },
+    {
+     "skill": "software_reliability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba7173209ae9",
+   "title": "pure cxx modules",
+   "role": "teach",
+   "ord": 202,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/the-new-architecture/pure-cxx-modules.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ba7173209ae9",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.3
+    },
+    {
+     "skill": "x_ios_swift",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb8e224b7543",
+   "title": "native platforms",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/native-platforms.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bb8e224b7543",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c67ae68b7406",
+   "title": "native modules intro",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/legacy/native-modules-intro.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c67ae68b7406",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca523f599c40",
+   "title": "keyboardavoidingview",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/keyboardavoidingview.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ca523f599c40",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "android_ui_xml_layouts",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d8c2868114c8",
+   "title": "codegen cli",
+   "role": "teach",
+   "ord": 195,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/the-new-architecture/codegen-cli.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d8c2868114c8",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d9e9a640f178",
+   "title": "release levels",
+   "role": "teach",
+   "ord": 165,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/release-levels.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d9e9a640f178",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.25
+    },
+    {
+     "skill": "android_app_deployment",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dac03ac70c21",
+   "title": "global performance",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/global-performance.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dac03ac70c21",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.45
+    },
+    {
+     "skill": "software_reliability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc71649cc885",
+   "title": "linking",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/linking.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dc71649cc885",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "android_networking",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de1ff2f998a7",
+   "title": "building for tv",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/building-for-tv.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_de1ff2f998a7",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.45
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dfd160efe89b",
+   "title": "headless js android",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/headless-js-android.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dfd160efe89b",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dfe9dc068c76",
+   "title": "settings",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/settings.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dfe9dc068c76",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "android_ui_xml_layouts",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e62585abc4ac",
+   "title": "direct manipulation",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/legacy/direct-manipulation.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e62585abc4ac",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.35
+    },
+    {
+     "skill": "gui_event_handling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea7f59e5ba0e",
+   "title": "handling text input",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/handling-text-input.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ea7f59e5ba0e",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "gui_event_handling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee0cba942355",
+   "title": "communication ios",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/communication-ios.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ee0cba942355",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "x_ios_swift",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eee3f45dd172",
+   "title": "dynamiccolorios",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/dynamiccolorios.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_eee3f45dd172",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "x_ios_swift",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3a8a1d90bca",
+   "title": "global console",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/global-console.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f3a8a1d90bca",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "android_studio_first_app",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f679e1e1f740",
+   "title": "fast refresh",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/fast-refresh.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f679e1e1f740",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "testing_levels",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9803a9fd271",
+   "title": "integration with existing apps",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/integration-with-existing-apps.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f9803a9fd271",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.4
+    },
+    {
+     "skill": "x_android_kotlin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff980af97fc8",
+   "title": "pushnotificationios",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://github.com/facebook/react-native-website/blob/a459a29833dd0cdd103ed96b3e58dc78aa94a7f1/docs/pushnotificationios.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ff980af97fc8",
+   "covers": [
+    {
+     "skill": "x_react_native",
+     "w": 0.3
+    },
+    {
+     "skill": "x_ios_swift",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

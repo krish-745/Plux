@@ -23,7 +23,8 @@
         "career aims"
       ]
     },
-    "skills": []
+    "skills": [],
+    "skill_unmapped_reason": "SOP and paper prompts have no matching KG skill IDs in this pack and remain rubric or structure practice."
   },
   {
     "id": "sop_02",
@@ -49,7 +50,8 @@
         "career aims"
       ]
     },
-    "skills": []
+    "skills": [],
+    "skill_unmapped_reason": "SOP and paper prompts have no matching KG skill IDs in this pack and remain rubric or structure practice."
   },
   {
     "id": "sop_03",
@@ -75,7 +77,8 @@
         "career aims"
       ]
     },
-    "skills": []
+    "skills": [],
+    "skill_unmapped_reason": "SOP and paper prompts have no matching KG skill IDs in this pack and remain rubric or structure practice."
   },
   {
     "id": "sop_04",
@@ -101,7 +104,8 @@
         "career aims"
       ]
     },
-    "skills": []
+    "skills": [],
+    "skill_unmapped_reason": "SOP and paper prompts have no matching KG skill IDs in this pack and remain rubric or structure practice."
   },
   {
     "id": "sop_05",
@@ -127,7 +131,8 @@
         "career aims"
       ]
     },
-    "skills": []
+    "skills": [],
+    "skill_unmapped_reason": "SOP and paper prompts have no matching KG skill IDs in this pack and remain rubric or structure practice."
   },
   {
     "id": "sop_06",
@@ -153,7 +158,8 @@
         "career aims"
       ]
     },
-    "skills": []
+    "skills": [],
+    "skill_unmapped_reason": "SOP and paper prompts have no matching KG skill IDs in this pack and remain rubric or structure practice."
   },
   {
     "id": "paper_01",
@@ -179,7 +185,8 @@
         "constraint"
       ]
     },
-    "skills": []
+    "skills": [],
+    "skill_unmapped_reason": "SOP and paper prompts have no matching KG skill IDs in this pack and remain rubric or structure practice."
   },
   {
     "id": "paper_02",
@@ -205,7 +212,8 @@
         "constraint"
       ]
     },
-    "skills": []
+    "skills": [],
+    "skill_unmapped_reason": "SOP and paper prompts have no matching KG skill IDs in this pack and remain rubric or structure practice."
   },
   {
     "id": "paper_03",
@@ -231,7 +239,8 @@
         "constraint"
       ]
     },
-    "skills": []
+    "skills": [],
+    "skill_unmapped_reason": "SOP and paper prompts have no matching KG skill IDs in this pack and remain rubric or structure practice."
   },
   {
     "id": "paper_04",
@@ -257,6 +266,7 @@
         "constraint"
       ]
     },
-    "skills": []
+    "skills": [],
+    "skill_unmapped_reason": "SOP and paper prompts have no matching KG skill IDs in this pack and remain rubric or structure practice."
   }
 ]

@@ -6,12 +6,25 @@ StudentProfile and seed priors once. EvidenceEvent only carries what happens aft
 
 from __future__ import annotations
 
-from typing import Literal
+from typing import Literal, TypedDict
 
-from pydantic import BaseModel, Field
+from pydantic import AwareDatetime, BaseModel, Field
+
+from experiments.prototype_1_3 import settings
 
 SignalType = Literal["diagnostic_quiz", "active_exercise", "tma_project", "final_exam", "module_completion"]
 Domain = Literal["STEM", "Humanities"]
+
+
+class CgpaGate(TypedDict):
+    course: str
+    min_cgpa: float
+
+
+class CgpaAsk(TypedDict):
+    field: Literal["cgpa"]
+    question: str
+    courses: list[CgpaGate]
 
 
 class AssessmentProof(BaseModel):
@@ -20,6 +33,7 @@ class AssessmentProof(BaseModel):
     eligible: bool
     strong: bool
     unseen: bool
+    confident_eligible: bool | None = None  # absent on events recorded before confident checked for hints
 
 
 class EvidenceEvent(BaseModel):
@@ -35,6 +49,20 @@ class EvidenceEvent(BaseModel):
     assessment_weight: float = Field(0.0, ge=0, le=100)
     timestamp_days: float = Field(0.0, ge=0)
     proof: AssessmentProof | None = None  # absent on evidence recorded before the bank check was introduced
+    assessment_edit: int | None = None  # plan version behind a reported score
+    withdrawn: bool = False
+    calibration_check: str | None = None  # placement/restart round; never practice proof
+    recorded_at: AwareDatetime | None = None  # real practice time in the API, alongside the engine's simulation day
+
+
+class CheckBelief(BaseModel):
+    check_id: str
+    alpha: float
+    beta: float
+    p_mastery: float
+    last_timestamp_days: float
+    stability_days: float
+    needs_work: bool
 
 
 class SkillKTState(BaseModel):
@@ -46,6 +74,7 @@ class SkillKTState(BaseModel):
     assessments_taken: int = 0
     consecutive_misses: int = 0
     module_completed: bool = False
+    course_credited: bool | None = None  # None in saved states from before credit was tracked separately
     last_y_eff: float | None = None  # the latest assessed result, after the attempt and time penalties
     last_timestamp_days: float = 0.0
     # used only by the power-law forgetting variants (kt_variants.py); the baseline engine ignores them
@@ -58,15 +87,20 @@ class SkillKTState(BaseModel):
     proficiency_demonstrated: bool = False
     # used by the D017 rules (settings.py); the baseline rules ignore them
     elo_theta: float = 0.0  # online Elo ability on the logit scale
+    # confident_elo: the uncertainty (variance) of elo_theta; shrinks with each eligible answer. A row saved before this field
+    # existed loads at the prior (FP-3), read from settings when it loads.
+    elo_var: float = Field(default_factory=lambda: settings.CONF_PRIOR_VAR)
     passed_items: list[str] = []  # distinct items answered at or above the pass line
     proof_checks: int = 0
     proof_passed_questions: list[str] = []
     proof_unseen_pass: bool = False
     proof_latest_pass: bool = False
+    proof_timestamp_days: float = 0.0  # confident_elo: last eligible check, independent of the practice clock
     run: int = 0  # right answers in a row now
     ever_run: bool = False  # has the student ever had three right in a row on this topic
     review_k: int = 0  # steps up the review ladder
     next_review_day: float | None = None  # when a proven topic is next due a check
+    check_belief: CheckBelief | None = None
 
 
 class StudentProfile(BaseModel):
@@ -77,7 +111,12 @@ class StudentProfile(BaseModel):
     cgpa_known: bool = True  # False when the student did not disclose it and cgpa is a placeholder
     consecutive_low_cpi_semesters: int = 0  # earlier semesters that ended with a CPI under 5.0 (12.1(a))
     goal_id: str
-    completed_courses: dict[str, float] = {}  # course code -> grade in [0, 1]
+    goal_ids: list[str] = []  # T165: ordered goals; goal_id stays the primary and comes first
+    declared_goal_raw: str | None = None  # preserved when the declared goal has no published planner mapping
+    weeks_to_target: int | None = None  # negative means the student's goal target date has passed
+    completed_courses: dict[str, float | None] = {}  # course code -> grade in [0, 1], or unknown
+    simulated_completed_courses: list[str] = []  # completions created by the admin lab
+    credits_done_by_term: dict[int, float] = {}  # earned credits documented in the academic record
     self_declared_skills: dict[str, float] = {}  # micro id -> claimed level in [0, 1]
     remaining_open_electives: int = 2
     next_sem_credit_headroom: int = 20
@@ -85,11 +124,23 @@ class StudentProfile(BaseModel):
     mutex_course_pairs: list[tuple[str, str]] = []
     preferred_modalities: list[str] = ["short_video"]
     locked_out_nodes: set[str] = set()
+    # topics the student says they like (micro ids). Steers the order of free lesson blocks only (T139, IVE-01);
+    # never read by the KT update, the proof rule or any evidence row.
+    interests: list[str] = []
     # the courses registered for the current semester: fixed until the semester ends (no swap, drop or add,
     # electives and IDE included). Empty until the first plan of the semester registers them.
     registered_courses: list[str] = []
+    placement_requests: dict[str, int] = {}  # student-selected placements within the published offering rules
+    exam_date: float | None = Field(None, ge=0)  # absolute day on the student's planning clock
+    last_mock_score: float | None = Field(None, ge=0, le=1)
+    last_mock_goal: str | None = None
+    last_mock_misses: list[str] = []
     current_semester: int = 1
     last_semester: int = 8
+
+    def credits_left(self, required_credits: float) -> float:
+        """The remaining requirement after credit from the recorded terms."""
+        return max(0.0, required_credits - sum(self.credits_done_by_term.values()))
 
 
 class Calibration(BaseModel):
@@ -126,7 +177,7 @@ class PlanDelta(BaseModel):
     # T4: offers that are new or changed, with the evidence behind them; and offers withdrawn
     options: dict[str, dict] = {}
     options_withdrawn: list[str] = []
-    decisions: dict[str, str] = {}  # the student's choices, new or changed: "GOAL:topic" -> A | A_DONE | B
+    decisions: dict[str, str] = {}  # choices and their status: "GOAL:topic" -> A | A_DONE | A_REOPENED | B
     # the coverage boundary, when it is new or has changed
     coverage: dict | None = None
     # the CPI standing (12.1(a)), when it is new or has changed

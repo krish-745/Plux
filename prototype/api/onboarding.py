@@ -13,22 +13,28 @@ Sources (PS 2.2, "record the source of each item and weigh it"):
 
 from __future__ import annotations
 
+import hashlib
+import json
 import threading
 import uuid
+from dataclasses import replace
 from datetime import datetime, timezone
 from functools import lru_cache
+from math import isfinite
 
 from fastapi import APIRouter, HTTPException
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field, field_validator
 
-from experiments.prototype_1_3 import realdata as R
-from experiments.prototype_1_3 import triggers
+from experiments.prototype_1_3 import macro, realdata as R
+from experiments.prototype_1_3 import diagnostic, triggers
+from experiments.prototype_1_3.orchestrator import PlanInvalid
+from experiments.prototype_1_3.outcomes import blocked_answer, planning_answer
 from experiments.prototype_1_3.schemas import StudentProfile
 
 from prototype.api.config import get_p1_settings
 from prototype.api import behaviour, db, diagnostic as D, goal_graphs, grading, kg_read, pg_graph, programmes, views
-from prototype.api.engine import World, world
+from prototype.api.engine import MAX_WEEKLY_HOURS, MIN_WEEKLY_HOURS, PROOF_TRUST, World, world
 from prototype.api.explain import goal_name, topic_name
 
 router = APIRouter(prefix="/api/onboarding", tags=["onboarding"])
@@ -71,6 +77,17 @@ def items_by_micro(w: World) -> dict[str, list[D.Item]]:
     return _items_by_micro(id(w.kg))
 
 
+def trusted_items_by_micro(w: World) -> dict[str, list[D.Item]]:
+    # Read trust at serving time, including after a moderation or bank edit.
+    with db.cursor() as cur:
+        cur.execute("SELECT q.id FROM kg_questions q WHERE q.trust = ANY(%s) AND NOT q.needs_figure "
+                    "AND NOT EXISTS (SELECT 1 FROM p1_retired_questions r WHERE r.question_id = q.id)",
+                    (sorted(PROOF_TRUST),))
+        trusted = {row["id"] for row in cur.fetchall()}
+    return {micro: eligible for micro, items in items_by_micro(w).items()
+            if (eligible := [i for i in items if i.question_id in trusted and i.item_id in w.kg.resources])}
+
+
 def _courses(w: World, programme: str | None):
     """The student's degree courses and shared fallback courses, where available."""
     return programmes.view(w.kg, programme or w.kg.programme).courses
@@ -80,14 +97,15 @@ def _prog(w: World, facts: dict) -> str:
     return ((facts.get("background") or {}).get("value") or {}).get("programme") or w.kg.programme
 
 
-def subjects(w: World, goal_id: str | None, programme: str | None = None) -> list[dict]:
+def subjects(w: World, goal_id: str | None, programme: str | None = None,
+             ibm: dict[str, list[D.Item]] | None = None) -> list[dict]:
     """The goal's subjects: catalogue courses that teach the goal's topics, most relevant first, with how many
     auto-gradable questions they have. A subject can be checked if it has 3 or more questions on 2 or more topics."""
     goal = w.kg.goals.get(goal_id or "")
     if goal is None or not goal.targets:
         return []
     names = kg_read.course_names()
-    ibm = items_by_micro(w)
+    ibm = trusted_items_by_micro(w) if ibm is None else ibm
     rows = []
     for c in _courses(w, programme).values():
         topics = [m for m, d in c.teaches.items() if d >= 0.5 and m in goal.targets]
@@ -142,7 +160,7 @@ def options(semester: int | None = None, goal_id: str | None = None, programme: 
         "mapped_goals": mapped,
         "learn_by": [{"id": k, "name": v} for k, v in LEARN_BY.items()],
         "voices": [{"id": k, "name": v} for k, v in VOICES.items()],
-        "limits": {"check_cap": D.STAGE_A_CAP, "subjects_checked": D.MAX_SUBJECTS, "claims_max": 6},
+        "limits": {"check_cap": diagnostic.CHECK_SIZE, "subjects_checked": diagnostic.CHECK_SIZE, "claims_max": 6},
     }
     if semester is not None:
         if not 1 <= semester <= 8:
@@ -436,21 +454,22 @@ def _claims(w: World, facts: dict) -> dict:
 # ---------------- the check ----------------
 
 def _subjects_to_check(w: World, facts: dict) -> list[D.Subject]:
-    """Up to four subjects, claimed ones first, then passed courses, each by relevance to the goal.
-    A passed course is checked too: completing a course is not the same as being able to do it (PS 2.4)."""
+    """Goal subjects with trusted material, including for a student with no claims or passed courses."""
     goal = _plan_goal(facts)
-    rows = [r for r in subjects(w, goal, _prog(w, facts)) if r["checkable"]]
-    claims = ((facts.get("claims") or {}).get("value") or {}).get("levels", {})
+    ibm = trusted_items_by_micro(w)
+    rows = [r for r in subjects(w, goal, _prog(w, facts), ibm) if r["questions"]]
+    claims = _claims(w, facts)
     passed = set(((facts.get("passed") or {}).get("value")) or [])
-    first = [r for r in rows if r["code"] in claims and r["code"] not in passed]
-    then = [r for r in rows if r["code"] in passed]
     goal_targets = w.kg.goals[goal].targets if goal else {}
-    ibm = items_by_micro(w)
     v2 = _version() == 2
     out = []
+    if not rows and goal_targets:
+        pool = [i for m in sorted(goal_targets) for i in ibm.get(m, [])]
+        if pool:
+            return [D.Subject(code=goal, name=goal_name(goal), basis="none", items=pool)]
     if not rows and passed:  # 6.4 (1 Dec, the journey run): a goal with no course topics (founder, designer) checked
         return _passed_cores_to_check(w, facts, passed, ibm, v2)  # nothing; its passed cores are checked instead
-    for r in (first + then)[: D.MAX_SUBJECTS]:
+    for r in rows:
         c = w.kg.courses[r["code"]]
         topics = sorted(m for m, d in c.teaches.items() if d >= 0.5 and m in goal_targets)
         basis = "passed" if r["code"] in passed else claims.get(r["code"], "none")
@@ -528,22 +547,30 @@ def _answers_for(subject: D.Subject, cs: dict) -> list[tuple[D.Item, bool, bool]
             if a["subject"] == subject.code and a["item_id"] in idx]
 
 
-def _advance(subs: list[D.Subject], cs: dict, seed: str) -> tuple[D.Subject | None, D.Item | None]:
-    """The next (subject, question), or (None, None) when the check is over."""
-    total = len(cs["asked"])
-    for s in subs:
-        ans = _answers_for(s, cs)
-        if not ans and D.STAGE_A_CAP - total < D.PER_SUBJECT_MIN:
-            continue  # not enough budget left to say anything about a new subject
-        if D.subject_done(s, ans) is None and total < D.STAGE_A_CAP:
-            return s, D.next_item(s, ans, seed)
-    return None, None
+def _advance(subs: list[D.Subject], cs: dict, claims: dict, weights: dict,
+             seed: str) -> tuple[D.Subject | None, D.Item | None]:
+    if len(cs["asked"]) >= diagnostic.CHECK_SIZE:
+        return None, None
+    used_questions = {kg_read.question_id(a["item_id"]) for a in cs["asked"]}
+    used_topics = {a["micro"] for a in cs["asked"]}
+    candidates = [(s, i) for s in subs for i in s.items if i.question_id not in used_questions]
+    if not candidates:
+        return None, None
+    subject, first = min(candidates, key=lambda row: (
+        row[1].micro in used_topics, row[0].code not in claims,
+        -weights.get(row[1].micro, 0), row[0].code, row[1].micro,
+    ))
+    pool = [i for s, i in candidates if s.code == subject.code and i.micro == first.micro]
+    return subject, D.next_item(replace(subject, items=pool), _answers_for(subject, cs), seed)
 
 
 def _progress(subs: list[D.Subject], cs: dict) -> dict:
-    return {"asked": len(cs["asked"]), "cap": D.STAGE_A_CAP,
+    touched = {a["subject"] for a in cs["asked"]}
+    if cs.get("current"):
+        touched.add(cs["current"]["subject"])
+    return {"asked": len(cs["asked"]), "cap": diagnostic.CHECK_SIZE,
             "subjects": [{"code": s.code, "name": s.name, "asked": len(_answers_for(s, cs)),
-                          "done": D.subject_done(s, _answers_for(s, cs)) is not None} for s in subs]}
+                          "done": bool(cs.get("done"))} for s in subs if s.code in touched]}
 
 
 @router.post("/{draft_id}/check/next")
@@ -556,7 +583,8 @@ def check_next(draft_id: str) -> dict:
     subs, cs = _state(w, facts, d["check_state"] or {})
     if cs.get("done"):
         return {"done": True, "progress": _progress(subs, cs), "summary": summary(subs, cs)}
-    s, item = _advance(subs, cs, draft_id)
+    goal = w.kg.goals.get(_plan_goal(facts) or "")
+    s, item = _advance(subs, cs, _claims(w, facts), goal.weights if goal else {}, goal.id if goal else "")
     if item is None:
         cs["done"], cs["current"] = True, None
         _save(draft_id, check_state=cs)
@@ -578,6 +606,90 @@ class CheckAnswer(BaseModel):
     seconds: float = Field(0, ge=0, le=3600)
 
 
+class RestartAnswers(BaseModel):
+    check_id: str = Field(pattern=r"^restart:[a-f0-9]{64}$")
+    answers: list[CheckAnswer] = Field(min_length=diagnostic.CHECK_SIZE, max_length=diagnostic.CHECK_SIZE)
+
+
+def _digest(value) -> str:
+    return hashlib.sha256(json.dumps(value, sort_keys=True).encode()).hexdigest()
+
+
+def restart_offer(w: World, sid: str) -> dict:
+    """Offer one lapsed topic that still belongs to the student's plan and has three fresh trusted items."""
+    from prototype.api import flags
+
+    with w.lock:
+        profile = w.profile(sid)
+        goal = w.buddy._goal(profile)
+        relevant = set(goal.targets)
+        for topic in goal.targets:
+            relevant.update(w.kg.prereqs(topic))
+        for code in profile.registered_courses:
+            if code in w.kg.courses:
+                relevant.update(w.kg.courses[code].teaches)
+        events = w.store.events(sid)
+        last_activity = {}
+        last_practice = {}
+        for event in events:
+            if event.node_id not in relevant or event.signal_type == "module_completion":
+                continue
+            if event.calibration_check == diagnostic.FIRST_CHECK_ID:
+                continue
+            activity = (event.timestamp_days, event.event_id)
+            last_activity[event.node_id] = max(activity, last_activity.get(event.node_id, activity))
+            if not event.calibration_check:
+                last_practice[event.node_id] = max(activity, last_practice.get(event.node_id, activity))
+        now = w.clock(sid)
+        due = [t for t, (day, _) in last_practice.items()
+               if last_activity[t] == last_practice[t] and now - day >= diagnostic.RESTART_DAYS]
+        if not due:
+            return {"status": "not_due"}
+        seen = {kg_read.question_id(event.item_id) for event in events if event.item_id}
+        with db.cursor() as cur:
+            cur.execute("SELECT question_id FROM p1_shown WHERE student_id = %s", (sid,))
+            seen.update(row["question_id"] for row in cur.fetchall())
+        seen.update(flags.held_questions(sid))
+        ibm = trusted_items_by_micro(w)
+        for topic in sorted(due, key=lambda t: (-goal.weights.get(t, 0), -last_practice[t][0], t)):
+            available = [i for i in ibm.get(topic, []) if i.question_id not in seen]
+            if len(available) < diagnostic.CHECK_SIZE:
+                continue
+            # Fixed form for a lapse. Near-typical difficulty first, with a stable resource-id tie break.
+            items = sorted(available, key=lambda i: (abs(i.difficulty), i.item_id))[:diagnostic.CHECK_SIZE]
+            questions = [kg_read.item_public(i.item_id) for i in items]
+            token = _digest([sid, goal.id, topic, last_practice[topic], questions])
+            return {"status": "ready", "check_id": diagnostic.RESTART_PREFIX + token, "topic": topic,
+                    "topic_name": topic_name(topic), "questions": questions}
+        return {"status": "unavailable", "reason": "not_enough_trusted_questions"}
+
+
+def submit_restart(w: World, sid: str, body: RestartAnswers) -> dict:
+    with w.lock:
+        by_item = {answer.item_id: answer for answer in body.answers}
+        submission_hash = _digest([by_item[i].model_dump(mode="json") for i in sorted(by_item)])
+        prior = w.restart_receipt(sid, body.check_id)
+        if prior:
+            if len(by_item) != diagnostic.CHECK_SIZE or prior["submission_hash"] != submission_hash:
+                raise HTTPException(409, "this check was already completed")
+            return prior["receipt"]
+        offer = restart_offer(w, sid)
+        if offer.get("check_id") != body.check_id:
+            raise HTTPException(409, "this check is no longer available")
+        served = [q["item_id"] for q in offer["questions"]]
+        if set(served) != by_item.keys():
+            raise HTTPException(422, "answer each question in the check once")
+        graded = []
+        for item_id in served:
+            answer = by_item[item_id]
+            if not answer.dont_know and answer.response in (None, "", []):
+                raise HTTPException(422, "pick an answer, or press Don't know")
+            key, _ = kg_read.key_for(kg_read.question_id(item_id))
+            graded.append({"item_id": item_id, "seconds": answer.seconds,
+                           "correct": not answer.dont_know and bool(grading.grade(key, answer.response))})
+        return w.apply_restart_check(sid, offer["topic"], body.check_id, graded, submission_hash)
+
+
 @router.post("/{draft_id}/check/answer")
 def check_answer(draft_id: str, body: CheckAnswer) -> dict:
     d = _open(draft_id)
@@ -585,13 +697,16 @@ def check_answer(draft_id: str, body: CheckAnswer) -> dict:
     cur = cs.get("current")
     if not cur or cur["item_id"] != body.item_id:
         raise HTTPException(409, "that isn't the question being asked; ask for the next one")
+    w = world()
+    subs, _ = _state(w, d["facts"], cs)
+    if not any(s.code == cur["subject"] and any(i.item_id == body.item_id for i in s.items) for s in subs):
+        raise HTTPException(409, "this question is no longer available; ask for the next one")
     k = kg_read.key_for(kg_read.question_id(body.item_id))
     if k is None or not k[0].gradable:  # can't happen: only gradable questions are asked
         raise HTTPException(500, "this question can't be graded")
     if not body.dont_know and body.response in (None, "", []):
         raise HTTPException(422, "pick an answer, or press Don't know")
     correct = False if body.dont_know else bool(grading.grade(k[0], body.response))
-    w = world()
     micro = w.kg.resources[body.item_id].micro
     pub = kg_read.item_public(body.item_id) or {}
     cs["asked"].append({"item_id": body.item_id, "subject": cur["subject"], "micro": micro, "correct": correct,
@@ -634,7 +749,7 @@ def summary(subs: list[D.Subject], cs: dict) -> list[dict]:
         missed = [topic_name(i.micro) for i, c, _ in ans if not c]
         right = sum(1 for _, c, _ in ans if c)
         out.append({"code": s.code, "name": s.name, "basis": s.basis, "asked": len(ans), "right": right,
-                    "chance": round(chance, 3), "level": D.level(chance),
+                    "chance": round(chance, 3), "level": "needs_work" if not right else D.level(chance),
                     "words": D.words(s.name, right, len(ans), list(dict.fromkeys(missed)))})
     return out
 
@@ -647,7 +762,7 @@ def build_profile(w: World, facts: dict, cs: dict, student_id: str,
     v2 = (version or _version()) == 2
     bg = facts["background"]["value"]
     goal = _plan_goal(facts)
-    if goal is None:
+    if not goal:
         raise HTTPException(409, "the goal isn't settled yet: answer the sharpen step")
     tm = facts["time"]["value"]
     passed = facts.get("passed", {}).get("value") or []
@@ -661,7 +776,10 @@ def build_profile(w: World, facts: dict, cs: dict, student_id: str,
         if code in passed:
             continue  # a passed course's grade sets the starting belief; a claim on top would be ignored anyway
         c = w.kg.courses[code]
-        level = D.claim_after_check(sm[code]["chance"]) if code in sm else CLAIM_VALUE[lv]
+        if code in sm:
+            level = D.claim_after_check(sm[code]["chance"]) if sm[code]["right"] else CLAIM_VALUE["a_little"]
+        else:
+            level = CLAIM_VALUE[lv]
         for m, dep in c.teaches.items():
             if dep >= 0.5 and m in goal_targets:
                 declared[m] = max(declared.get(m, 0.0), level)
@@ -724,10 +842,14 @@ def finish(draft_id: str) -> dict:
         # every id the engine's own store holds, joined or not: a row left there by a test run or a reset still blocks it
         sid = _next_id({r[0] for r in w.store.db.execute("SELECT student_id FROM students").fetchall()})
         profile, answers = build_profile(w, facts, cs, sid)
-        w.add_student(profile, answers)
+        outcome = w.add_student(profile, answers)
+        if isinstance(outcome, dict):
+            from prototype.api.engine2.levers_router import refusal_response
+
+            return refusal_response(outcome)
         from prototype.api import planlog
 
-        planlog.record(w, sid, {"changed": True, "version": w.latest(sid)[0]}, origin="system", kind="init",
+        planlog.record(w, sid, {"changed": True, "version": outcome}, origin="system", kind="init",
                        control="log_only")  # Part 4 §4.7.3: the first plan is in the log
         finish_guide(w, sid, draft_id, facts)  # Part 4 §4.4: close the guide's thread, keep what they told it
         rv = reveal(w, sid, facts, subs, cs)
@@ -776,21 +898,23 @@ def reveal(w: World, sid: str, facts: dict, subs: list[D.Subject], cs: dict) -> 
 
 # ---------------- Stage B: grades and limits, asked later ----------------
 
+MAX_CREDIT_HEADROOM = 40
+
+
 class ProfileUpdate(BaseModel):
     grades: dict[str, float] = Field(default_factory=dict)  # course code -> grade point, 0 to 10
-    credit_headroom: int | None = Field(None, ge=0, le=40)
+    credit_headroom: int | None = None
     not_together: list[tuple[str, str]] = Field(default_factory=list, max_length=10)
     cgpa: float | None = Field(None, ge=0, le=10)
-    hours_per_week: float | None = Field(None, ge=1, le=40)
+    hours_per_week: float | None = None
 
 
-def profile_update(w: World, sid: str, body: ProfileUpdate, offer: bool = True) -> dict:
+def profile_update(w: World, sid: str, body: ProfileUpdate) -> dict:
     """Stage B (ONB-12..14): grades for passed courses, the credit cap, courses not to take together, the CGPA.
     The starting beliefs are rebuilt from the new grades (replay), then the plan is rebuilt, as a student change."""
     with w.lock:
         w._at(sid)
         p = w.profile(sid)
-        before = p.model_copy(deep=True)  # 6.4: put back if no plan exists with the new limits (Adobe case 8)
         bad = sorted(c for c in body.grades if c not in p.completed_courses)
         if bad:
             raise HTTPException(422, f"grades only for courses you've passed: {', '.join(bad)}")
@@ -801,60 +925,87 @@ def profile_update(w: World, sid: str, body: ProfileUpdate, offer: bool = True) 
                 p.completed_courses.pop(c)  # an F is not a completed course (ordinance 13.2)
             else:
                 p.completed_courses[c] = round(gp / 10.0, 3)
+        if body.grades:
+            p.simulated_completed_courses = [c for c in p.simulated_completed_courses if c not in body.grades]
         for a, b in body.not_together:
             if a not in w.kg.courses or b not in w.kg.courses:
                 raise HTTPException(422, f"unknown course in {a} / {b}")
         if body.not_together:
             p.mutex_course_pairs = sorted({tuple(sorted(x)) for x in [*p.mutex_course_pairs, *body.not_together]})
+        rules, corrections = [], []
         if body.credit_headroom is not None:
-            p.next_sem_credit_headroom = body.credit_headroom
+            p.next_sem_credit_headroom = min(max(body.credit_headroom, 0), MAX_CREDIT_HEADROOM)
+            if p.next_sem_credit_headroom != body.credit_headroom:
+                rules.append(("CREDIT_HEADROOM", "Credit headroom must be between 0 and 40."))
+                corrections.append(f"{p.next_sem_credit_headroom} credits")
         if body.cgpa is not None:
             p.cgpa, p.cgpa_known = body.cgpa, True
         if body.hours_per_week is not None:
-            p.weekly_hours_available = body.hours_per_week
-        w.store.update_profile(p)
-        w.store.replay(sid)
+            if not isfinite(body.hours_per_week):
+                return blocked_answer("WEEKLY_HOURS", "Weekly study hours must be a finite number from 1 to 40.")
+            p.weekly_hours_available = min(max(body.hours_per_week, MIN_WEEKLY_HOURS), MAX_WEEKLY_HOURS)
+            if p.weekly_hours_available != body.hours_per_week:
+                rules.append(("WEEKLY_HOURS", "Weekly study hours must be between 1 and 40."))
+                corrections.append(f"{p.weekly_hours_available:g} hours per week")
+        raw = w.store.replayed_states(p)
+        states = w.store.project_states(raw)
+        credit_rule = f"CREDIT_CAP_S{p.current_semester}"
+        if rules:
+            nearest = None
+            try:
+                w.buddy.prepare_profile(p, states)
+            except macro.RulesInfeasible as error:
+                if (body.credit_headroom is not None and body.credit_headroom < 0
+                        and credit_rule in error.rules):
+                    if (cap := nearest_headroom(w, p, states)) is not None:
+                        corrections[0] = f"{cap} credits"
+                        nearest = " and ".join(corrections)
+            except (macro.PlanningTimeout, PlanInvalid):
+                pass
+            else:
+                nearest = " and ".join(corrections)
+            return blocked_answer(", ".join(rule for rule, _ in rules),
+                                  " ".join(text for _, text in rules), nearest)
         try:
-            out = w.buddy._replan_macro(sid, triggers.T5, "you added your grades and limits")
-        except RuntimeError as e:  # PlanInvalid, or the planner's "rules alone are infeasible"
-            from prototype.api.engine import infeasible_groups, infeasible_words
-
-            w.store.update_profile(before)
-            w.store.replay(sid)
-            said = infeasible_words(e) or f"That can't be planned ({str(e)[:160]}). Nothing was changed."
-            if offer and body.credit_headroom is not None and any(g.startswith("CREDIT_CAP") for g in infeasible_groups(e)):
-                near = nearest_headroom(w, sid, body)  # PS rubric: say it's not possible and offer the best valid option
-                if near is not None:
-                    said += f" The lowest credit limit that gives a valid plan is {near}; you can set that instead."
-            raise HTTPException(422, said) from None
+            plan, mus = w.buddy.prepare_profile(p, states)
+        except macro.PlanningTimeout as error:
+            return planning_answer(error)
+        except macro.RulesInfeasible as error:
+            near = None
+            if body.credit_headroom is not None and credit_rule in error.rules:
+                near = nearest_headroom(w, p, states)
+            return planning_answer(error, f"{near} credits" if near is not None else None)
+        except PlanInvalid:
+            return blocked_answer("plan_invalid", "The proposed profile plan failed verification.")
+        w.store.update_profile(p)
+        w.store.save_replayed_states(sid, raw)
+        out = w.buddy._finish(sid, plan, triggers.T5, "you added your grades and limits", None, {}, mus)
         return {**out, "delta": out["delta"].model_dump() if hasattr(out.get("delta"), "model_dump") else out.get("delta")}
 
 
-def nearest_headroom(w: World, sid: str, body: ProfileUpdate) -> int | None:
-    """The smallest credit limit above the one asked for that still has a valid plan, with the rest of the update as
-    sent. Tried on a copy of the student (never the student), by halving, since more credits never make fewer plans
-    possible. None if even the most the form allows has no plan."""
-    lo, hi = int(body.credit_headroom) + 1, 40
-    cid = w.copy(sid, "cap")
-    try:
-        def fits(h: int) -> bool:
-            try:
-                profile_update(w, cid, body.model_copy(update={"credit_headroom": h}), offer=False)
-                return True
-            except HTTPException:
-                return False
+def nearest_headroom(w: World, profile: StudentProfile, states: dict) -> int | None:
+    """Find the first higher cap with an independently verified plan for the proposed profile."""
+    def fits(cap: int) -> bool:
+        proposed = profile.model_copy(update={"next_sem_credit_headroom": cap})
+        try:
+            w.buddy.prepare_profile(proposed, states)
+        except macro.RulesInfeasible:
+            return False
+        return True
 
-        if not fits(hi):
+    low, high = profile.next_sem_credit_headroom + 1, MAX_CREDIT_HEADROOM
+    try:
+        if low > high or not fits(high):
             return None
-        while lo < hi:
-            mid = (lo + hi) // 2
+        while low < high:
+            mid = (low + high) // 2
             if fits(mid):
-                hi = mid
+                high = mid
             else:
-                lo = mid + 1
-        return hi
-    finally:
-        w.drop(cid)
+                low = mid + 1
+    except (macro.PlanningTimeout, PlanInvalid):
+        return None
+    return low
 
 
 # ---------------- Part 4 §4.4: the guide beside the form ----------------
@@ -981,7 +1132,7 @@ def guide(draft_id: str, body: GuideIn) -> dict:
     import json as _json
 
     from prototype.api import threads
-    from prototype.api.llm import get_llm
+    from prototype.api.llm import get_llm, note_off
 
     d = _open(draft_id)
     w = world()
@@ -989,6 +1140,8 @@ def guide(draft_id: str, body: GuideIn) -> dict:
     owner = _guide_owner(draft_id)
     threads.note(th["id"], f"{body.step}: the student answered in their own words", owner)
     llm = get_llm()
+    if llm is None:
+        note_off("onboard_fill")
     if llm is None or llm.ds.llm_fake:
         return {"mode": "form_only", "step": body.step}
     try:

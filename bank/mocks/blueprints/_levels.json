@@ -1,0 +1,27 @@
+{
+  "crosswalk": {
+    "value": {"rank_min": 1, "rank_max": 10, "rank_center": 5.5, "rank_scale": 1.5, "raw_center": 10, "raw_scale": 2, "raw_min": 4, "raw_max": 16, "easy_max": 7, "medium_max": 11},
+    "source": "docs/prd_v2/04e-engine-and-learning-math.md:40,79",
+    "chosen_because": "Translate both b conventions, clamp to the rubric range, then apply its cuts. This is an inferred provisional crosswalk for stored ranks, pending raw scores or calibration."
+  },
+  "minimum_distinct_items": {
+    "value": 2,
+    "source": "docs/prd_v2/04e-engine-and-learning-math.md:87",
+    "chosen_because": "A level needs at least two supporting items in its applicable supply."
+  },
+  "level_bands": {
+    "value": {"beginner": ["easy", "medium", "hard"], "intermediate": ["medium"], "advanced": ["hard"]},
+    "source": "docs/prd_v2/04e-engine-and-learning-math.md:79-87",
+    "chosen_because": "Beginner accepts easy or above. Medium is the provisional Intermediate supply check used in the T193 inventory. Intermediate proof still uses the proof rule in force."
+  },
+  "goal_weight_minimums": {
+    "value": {"beginner": 0.4, "intermediate": 0.7, "advanced": 1.0},
+    "source": "docs/prd_v2/04e-engine-and-learning-math.md:81-87",
+    "chosen_because": "Use declared needs weights to find the target level. Lower weights remain read-only."
+  },
+  "advanced": {
+    "value": {"hard_passes": 2, "timed_passes": 1, "timed_band": "hard", "timed_modalities": ["timed", "mock", "mixed", "interleaved"]},
+    "source": "docs/prd_v2/04e-engine-and-learning-math.md:85; ops/tasks/T193-goal-mocks-and-level-bands.md:14",
+    "chosen_because": "The stricter rule agrees with T193 and requires timed or interleaved evidence on a hard item."
+  }
+}

@@ -14,10 +14,12 @@ from __future__ import annotations
 import json
 import time
 from dataclasses import dataclass, field
-from typing import Any
+from math import isfinite
+from typing import Any, Callable
 
 from psycopg.types.json import Jsonb
 
+from experiments.prototype_1_3.outcomes import blocked_answer
 from prototype.api import copilot, db
 
 RESULT_TOKENS = 1500
@@ -54,14 +56,15 @@ DEFINITIONS = sorted([
      "it change, and would the student be asked first. Changes nothing.",
      "input_schema": {"type": "object", "properties": {"kind": {"type": "string", "enum": KINDS}, "payload": _PAYLOAD},
                       "required": ["kind", "payload"]}},
-    {"name": "look_up", "description": "Read a record: a course by code, this week's plan, the semester plan, the "
+    {"name": "look_up", "description": "Read a record: a course by code, this week's plan, the semester plan "
+     "(including any question for the student's profile form), the "
      "plan's change log, readiness for the goal, one change by version number, the goals a student can choose "
      "(with ids and the everyday words for each), or the student's profile on record (year, semester, CGPA, hours, "
      "credit and elective limits).",
      "input_schema": {"type": "object", "properties": {
          "what": {"type": "string", "enum": ["course", "plan_week", "plan_semester", "plan_history", "readiness",
-                                             "change", "goals", "profile"]},
-         "id": {"type": "string", "description": "course code, or plan version for 'change'"}},
+                                             "change", "goals", "profile", "path"]},
+         "id": {"type": "string", "description": "course code, topic id for 'path', or plan version for 'change'"}},
          "required": ["what"]}},
     {"name": "propose_change", "description": "Put one checked plan change in front of the student as a Change card. "
      "Ends the turn. Use only after check_change says it is valid.",
@@ -123,6 +126,7 @@ class Ctx:
     aside: bool = False
     origin: str = "professor"  # student_request when the student asked for a change this turn
     request_text: str = ""
+    query_vector: Callable[[], list[float] | tuple[str, str] | bool] | None = None
     results: dict = field(default_factory=dict)  # merged into the turn's facts
     actions: list = field(default_factory=list)
     sources: list = field(default_factory=list)
@@ -203,27 +207,6 @@ GOAL_HINTS = {
 }
 
 
-def _limits_check(ctx: Ctx, kind: str, payload: dict) -> dict | None:
-    """A change that can't be right, refused with the reason and what would work, so the model can talk it through
-    (PS §7: say clearly when a request is not possible and offer the best valid option)."""
-    if kind == "set_hours":
-        try:
-            h = float(payload.get("hours_per_week"))
-        except (TypeError, ValueError):
-            return {"valid": False, "blocked_by": "hours_per_week must be a number", "valid_range": [1, 40]}
-        if h > 168:
-            return {"valid": False, "blocked_by": f"a week has only 168 hours, so {h:g} can't be right",
-                    "valid_range": [1, 40], "ask": "how many hours a week they really have"}
-        if not 1 <= h <= 40:
-            return {"valid": False, "blocked_by": f"the planner plans 1 to 40 hours a week; {h:g} is outside that",
-                    "valid_range": [1, 40], "nearest": 40 if h > 40 else 1}
-    if kind == "change_goal" and payload.get("goal_id") not in ctx.w.kg.goals:
-        return {"valid": False, "blocked_by": f"no goal {payload.get('goal_id')!r} on file",
-                "goals": [{"goal_id": g.id, "name": g.name, "also_called": GOAL_HINTS.get(g.id, "")}
-                          for g in ctx.w.kg.goals.values()]}
-    return None
-
-
 def _goal_payload(ctx: Ctx, kind: str, payload: dict | None) -> dict:
     """6.4 (1 Dec, lab): the model sent change_goal {goal_id: "GOAL_PRODUCT_OR_FOUNDER"}, an id it made up from the
     name, and then told the student the goal didn't exist. A goal given by its name, or an id that names one goal,
@@ -240,12 +223,47 @@ def _goal_payload(ctx: Ctx, kind: str, payload: dict | None) -> dict:
     return payload
 
 
+def _preview_change(ctx: Ctx, kind: str, payload: dict) -> dict:
+    """Add model-facing guidance to a planning refusal without changing the HTTP contract."""
+    hours = None
+    if kind == "set_hours":
+        try:
+            hours = float(payload.get("hours_per_week"))
+        except (TypeError, ValueError):
+            pass
+    impossible_week = hours is not None and isfinite(hours) and hours > 168
+    if impossible_week:
+        preview = blocked_answer("WEEKLY_HOURS", f"a week has only 168 hours, so {hours:g} can't be right")
+    else:
+        preview = ctx.w.preview(ctx.sid, kind, payload)
+    if preview.get("valid"):
+        return preview
+
+    detail = preview["detail"].copy()
+    if kind == "set_hours" and detail["blocked_by"] == "WEEKLY_HOURS":
+        from prototype.api.engine import MAX_WEEKLY_HOURS, MIN_WEEKLY_HOURS
+
+        detail["valid_range"] = [MIN_WEEKLY_HOURS, MAX_WEEKLY_HOURS]
+        if impossible_week:
+            detail["ask"] = "how many hours a week they really have"
+    elif kind == "change_goal" and str(payload.get("goal_id")) not in ctx.w.kg.goals:
+        detail["rule_text"] = f"no goal {payload.get('goal_id')!r} on file"
+        detail["goals"] = [{"goal_id": g.id, "name": g.name, "also_called": GOAL_HINTS.get(g.id, "")}
+                           for g in ctx.w.kg.goals.values()]
+    return {"error": preview["error"], "detail": detail,
+            "say": "explain why in plain words and offer the nearest valid option, or ask what they'd accept"}
+
+
 class _Impl:
     @staticmethod
     def search_notes(ctx: Ctx, query: str) -> dict:
         from prototype.api import retrieval_port
 
-        ps = retrieval_port.passages(ctx.w.profile(ctx.sid), str(query)[:300], 4)
+        text = str(query)[:300]
+        qvec = None
+        if ctx.query_vector is not None:
+            qvec = (ctx.query_vector() or False) if text == ctx.request_text else False
+        ps = retrieval_port.passages(ctx.w.profile(ctx.sid), text, 4, qvec=qvec)
         ctx.passages += ps
         for p in ps:
             ctx.sources += p.get("sources") or []
@@ -273,8 +291,20 @@ class _Impl:
                               "reason": b.get("reason")} for b in plan.get("week", {}).get("blocks", [])][:12]}
         if what == "plan_semester":
             v, plan = w.latest(sid)
-            return {"version": v, "semesters": plan.get("semesters", {}),
-                    "current_semester": w.profile(sid).current_semester}
+            p = w.profile(sid)
+            plan = views.semester_eligibility(w, p, plan)
+            result = {"version": v, "ask": plan.get("ask"),
+                      "semesters": plan.get("semesters", {}), "excluded": plan.get("excluded", {}),
+                      "current_semester": p.current_semester}
+            if rules := plan.get("academic_rules"):
+                result["academic_rules"] = rules
+                if _cut(result) is not result:
+                    states = dict.fromkeys((r["kind"], r["state"]) for r in rules["rules"])
+                    result["academic_rules"] = {
+                        "rules": [{"kind": kind, "state": state} for kind, state in states],
+                        "unresolved_count": len(rules["unresolved"]),
+                    }
+            return result
         if what == "plan_history":
             return {"entries": [{k: e[k] for k in ("version", "who", "what", "why", "status")}
                                 for e in planlog.view(w, sid, limit=6)["entries"]]}
@@ -290,6 +320,10 @@ class _Impl:
             return {k: card.get(k) for k in ("programme", "year", "semester", "cgpa", "goal", "weekly_hours",
                                              "remaining_open_electives", "credit_headroom", "preferences",
                                              "completed_courses")} | {"limits": {"weekly_hours": [1, 40]}}
+        if what == "path":  # O6: the walk-back behind a topic; gated until its edges are checked
+            from experiments.prototype_1_3.micro import explain_path
+
+            return explain_path(w.kg, id or "")
         if what == "change":
             try:
                 return views.change_card(w, sid, int(id or 0)) or {"error": f"no plan version {id}"}
@@ -310,12 +344,9 @@ class _Impl:
         if kind not in KINDS:
             return {"error": f"kind must be one of {KINDS}"}
         payload = _goal_payload(ctx, kind, payload)
-        if (bad := _limits_check(ctx, kind, payload)) is not None:
-            return bad
-        pv = ctx.w.preview(ctx.sid, kind, payload or {})
-        if not pv["valid"]:
-            return {"valid": False, "blocked_by": pv.get("blocked_by"), "nearest": pv.get("nearest"),
-                    "say": "explain why in plain words and offer the nearest valid option, or ask what they'd accept"}
+        pv = _preview_change(ctx, kind, payload)
+        if "error" in pv:
+            return pv
         ctl, found = control.decide(kind, ctx.origin, ctx.request_text, payload, pv)
         return {"valid": True, "preview": control.preview_summary(pv.get("delta"), proposals._name),
                 "control": ctl, "surprise": control.surprise_words(kind, payload, found, proposals._name),
@@ -330,8 +361,10 @@ class _Impl:
         if kind not in KINDS:
             return {"error": f"kind must be one of {KINDS}"}
         payload = _goal_payload(ctx, kind, payload)
-        if (bad := _limits_check(ctx, kind, payload)) is not None:
-            return bad
+        if kind in ("set_hours", "change_goal"):
+            pv = _preview_change(ctx, kind, payload)
+            if "error" in pv:
+                return pv
         out = proposals.create(ctx.w, ctx.sid, kind, payload or {}, origin=ctx.origin, reason=str(reason)[:200],
                                thread_id=(ctx.thread or {}).get("id"), request_text=ctx.request_text,
                                untrusted=ctx.untrusted)

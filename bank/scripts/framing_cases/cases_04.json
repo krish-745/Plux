@@ -1,0 +1,138 @@
+[
+  {
+    "id": "fr_founder_04_1",
+    "title": "Sharing the ride after evening labs",
+    "situation": "Students describe the rides they shared between campus and nearby housing over the last month, including occasions when plans changed after a late lab.",
+    "skill_ids": ["fnd_problem_solution_fit", "fnd_pain_vs_nice_to_have", "fnd_the_mom_test", "fnd_early_adopters"],
+    "goal_ids": ["goal_founder"],
+    "notes": [
+      {"id":"n01","text":"Twice after a lab ran late, I messaged four people before finding out whether anyone still had a seat going toward my residence."},
+      {"id":"n02","text":"A shared ride would feel much more modern with a live map, seat ratings, and a button to split every fare automatically."},
+      {"id":"n03","text":"I visited campus for one admissions afternoon and took a taxi back to my hotel."},
+      {"id":"n04","text":"The rain started during my walk from the library, and my notebook got damp."},
+      {"id":"n05","text":"Last month I paid for two separate trips because the classmate who usually rides with me had to leave early and I could not find another match in time."},
+      {"id":"n06","text":"My usual route is pleasant when the bus is quiet, and I like the view from the window."},
+      {"id":"n07","text":"On three recent evenings, I waited outside the lab while checking which friends were still driving toward my area; twice I left nearly an hour later."},
+      {"id":"n08","text":"I live with family nearby and have never needed a ride from campus."},
+      {"id":"n09","text":"It is frustrating that riders cannot book an electric car with a preferred playlist and guaranteed door-to-door pickup."},
+      {"id":"n10","text":"When a group study session ended late, I spent twenty minutes asking in separate chats before finding a ride with space for my bag."},
+      {"id":"n11","text":"The lecture hall projector was blurry during yesterday's presentation."},
+      {"id":"n12","text":"I share rides home after evening classes every week, and my plans have always lined up without any waiting or extra travel."}
+    ],
+    "segment_options": {
+      "a":"Students who depend on shared rides home after evening classes or labs",
+      "b":"Students who drive themselves to campus for morning lectures",
+      "c":"Students who sometimes take a taxi when visiting campus for events",
+      "d":"Students who live close enough to walk home after class"
+    },
+    "need_options": {
+      "a":"record how much they spend on transport across the whole academic year",
+      "b":"choose a convenient route between campus buildings during the day",
+      "c":"find a dependable ride home when shared plans change after evening classes",
+      "d":"learn which campus parking areas have space before morning lectures"
+    },
+    "answer_key": {"tags":{"n01":"pain","n02":"feature_request","n03":"outlier","n04":"noise","n05":"pain","n06":"noise","n07":"pain","n08":"outlier","n09":"feature_request","n10":"pain","n11":"noise","n12":"outlier"},"segment":"a","need":"c","support_note_ids":["n01","n05","n07","n10"],"contradiction_note_id":"n12"}
+  },
+  {
+    "id": "fr_founder_04_2",
+    "title": "Fulfilling the club order",
+    "situation": "A student club collects requests for shared supplies before a campus event. Interviews cover recent orders from the moment items arrived through distribution to members.",
+    "skill_ids": ["fnd_problem_solution_fit", "fnd_pain_vs_nice_to_have", "fnd_the_mom_test", "fnd_early_adopters"],
+    "goal_ids": ["goal_founder"],
+    "notes": [
+      {"id":"n01","text":"When the box arrived last week, I checked names against the list twice because three members said they had not received the items they paid for."},
+      {"id":"n02","text":"The club cupboard is cramped, so we moved the spare chairs before the meeting."},
+      {"id":"n03","text":"A visiting speaker bought one club shirt as a keepsake after the annual showcase."},
+      {"id":"n04","text":"On our last two bulk orders, I spent an evening matching payment messages to item requests before I could tell the supplier what was missing."},
+      {"id":"n05","text":"The delivery van blocked the path for a few minutes while the driver unloaded boxes."},
+      {"id":"n06","text":"It is annoying that we cannot offer one-click branded bundles with custom embroidery and same-day courier delivery."},
+      {"id":"n07","text":"After two orders this term, members asked me individually whether their size had arrived, and I searched through several open boxes to answer."},
+      {"id":"n08","text":"I work for a local supplier and packed one sample club order; I do not coordinate club distribution."},
+      {"id":"n09","text":"The order process feels outdated without a club shop app, automatic discounts, and a live supplier dashboard."},
+      {"id":"n10","text":"For the last event I carried an extra box back because the final count was off; four people had paid but their requested items were not in the delivery."},
+      {"id":"n11","text":"The event poster was printed in a shade of blue that looked darker indoors."},
+      {"id":"n12","text":"I have coordinated three club orders this year, and every item has matched the requests and reached its member without follow-up."}
+    ],
+    "segment_options": {
+      "a":"Club members deciding which supplies to request before an event or meeting",
+      "b":"Club coordinators tracking delivery and collection",
+      "c":"Suppliers packing event orders for several student societies",
+      "d":"Students who buy occasional club items at public showcases and campus events"
+    },
+    "need_options": {
+      "a":"compare supplier prices before selecting merchandise for the club",
+      "b":"advertise club items to students who have not joined the society",
+      "c":"choose attractive designs that members will want to wear at events",
+      "d":"match delivered items to member requests"
+    },
+    "answer_key": {"tags":{"n01":"pain","n02":"noise","n03":"outlier","n04":"pain","n05":"noise","n06":"feature_request","n07":"pain","n08":"outlier","n09":"feature_request","n10":"pain","n11":"noise","n12":"outlier"},"segment":"b","need":"d","support_note_ids":["n01","n04","n07","n10"],"contradiction_note_id":"n12"}
+  },
+  {
+    "id": "fr_founder_04_3",
+    "title": "Moving out before checkout",
+    "situation": "Residents share rooms and corridors in university housing. Recent leavers describe what happened while moving their belongings out before the residence checkout deadline.",
+    "skill_ids": ["fnd_problem_solution_fit", "fnd_pain_vs_nice_to_have", "fnd_the_mom_test", "fnd_early_adopters"],
+    "goal_ids": ["goal_founder"],
+    "notes": [
+      {"id":"n01","text":"I had to make a second trip across campus for boxes after the lift was occupied during my assigned checkout morning."},
+      {"id":"n02","text":"Move-out feels outdated when there's no paid packing service to carry our boxes to the station."},
+      {"id":"n03","text":"I live off campus and helped a friend carry one suitcase after their term ended."},
+      {"id":"n04","text":"Last term I left two bags in the common room while searching for a trolley, then worried they would be moved before I returned."},
+      {"id":"n05","text":"The dining hall stopped serving breakfast early on the day I checked out."},
+      {"id":"n06","text":"My room was easier to clean after I moved the desk away from the window."},
+      {"id":"n07","text":"At the last move-out, I waited with my packed things because I could not tell whether the shared trolley was being used by another floor."},
+      {"id":"n08","text":"I work as a temporary residence assistant during summer and do not move out of a student room."},
+      {"id":"n09","text":"I find it frustrating that checkout doesn't come with free storage and guaranteed transport to our next address."},
+      {"id":"n10","text":"Two of us carried boxes down several flights after discovering the lift was reserved, and I missed the time I had booked to return my key."},
+      {"id":"n11","text":"My roommate and I prefer different cleaning products for the shared bathroom."},
+      {"id":"n12","text":"I moved out of a shared residence last week; the trolley and lift were available when needed, and I finished well before checkout."}
+    ],
+    "segment_options": {
+      "a":"Residence staff who collect keys and check each shared room after students move out",
+      "b":"Students moving between rooms within the same residence during term",
+      "c":"Students moving belongings from shared residence rooms by a set checkout time",
+      "d":"Students who help friends carry a few belongings at the end of term"
+    },
+    "need_options": {
+      "a":"get packed belongings downstairs in the assigned residence checkout window",
+      "b":"find out which residence rooms will be available at the start of next term",
+      "c":"arrange cleaning supplies and return borrowed equipment to the residence desk",
+      "d":"schedule visits with friends after the semester ends"
+    },
+    "answer_key": {"tags":{"n01":"pain","n02":"feature_request","n03":"outlier","n04":"pain","n05":"noise","n06":"noise","n07":"pain","n08":"outlier","n09":"feature_request","n10":"pain","n11":"noise","n12":"outlier"},"segment":"c","need":"a","support_note_ids":["n01","n04","n07","n10"],"contradiction_note_id":"n12"}
+  },
+  {
+    "id": "fr_founder_04_4",
+    "title": "Setting up the student showcase",
+    "situation": "Students prepare demonstrations for a university showcase in shared halls. Exhibitors recount the last times they brought equipment, set up their space, and began presenting.",
+    "skill_ids": ["fnd_problem_solution_fit", "fnd_pain_vs_nice_to_have", "fnd_the_mom_test", "fnd_early_adopters"],
+    "goal_ids": ["goal_founder"],
+    "notes": [
+      {"id":"n01","text":"At two recent showcases, I arrived with a demo kit but could not find which table had power, so I borrowed an extension lead after setup began."},
+      {"id":"n02","text":"My lab partner changed the order of our slides before the group presentation."},
+      {"id":"n03","text":"I attended one showcase as a visiting school pupil and did not bring a display."},
+      {"id":"n04","text":"Last month our group carried equipment between two halls because our assigned space was changed after we arrived."},
+      {"id":"n05","text":"The tea urn ran out during the afternoon break."},
+      {"id":"n06","text":"I was annoyed we had no showcase app assigning each project a custom stand and giving visitors a guided tour."},
+      {"id":"n07","text":"For the last two events, I spent about half an hour asking nearby exhibitors where to unload because the setup instructions did not identify the entrance."},
+      {"id":"n08","text":"I help photograph events but do not exhibit or set up a project."},
+      {"id":"n09","text":"It is frustrating that every display does not have a large screen, wireless speakers, and a dedicated technician."},
+      {"id":"n10","text":"Our team missed the first visitors while searching for a safe place to leave cases and connect the equipment we had carried in."},
+      {"id":"n11","text":"My presentation slides used a font that looked smaller on the projector than on my laptop."},
+      {"id":"n12","text":"I have exhibited at several campus showcases, and setup directions always let me unload and prepare before visitors arrived."}
+    ],
+    "segment_options": {
+      "a":"Students who attend campus showcases to look at the student projects",
+      "b":"Students who volunteer to photograph campus events",
+      "c":"Students who organize the showcase schedule and assign rooms",
+      "d":"Students who bring project kits to exhibit in shared halls"
+    },
+    "need_options": {
+      "a":"promote their projects to visitors before the showcase opens",
+      "b":"set up their gear and displays in assigned showcase space",
+      "c":"select a topic that will attract a large audience to the event",
+      "d":"learn which student groups are presenting in other halls"
+    },
+    "answer_key": {"tags":{"n01":"pain","n02":"noise","n03":"outlier","n04":"pain","n05":"noise","n06":"feature_request","n07":"pain","n08":"outlier","n09":"feature_request","n10":"pain","n11":"noise","n12":"outlier"},"segment":"d","need":"b","support_note_ids":["n01","n04","n07","n10"],"contradiction_note_id":"n12"}
+  }
+]

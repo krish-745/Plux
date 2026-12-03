@@ -6996,21 +6996,66 @@
     ],
     "linear_search": [
       "n_csx02_6b7373_91f6f22d",
-      "n_csx02_6b7373_64b0c315"
+      "n_csx02_6b7373_64b0c315",
+      "n_csx03_036950_992d430b",
+      "n_csx03_ecb919_be5cd87c",
+      "n_csx03_9d620c_deffc23a",
+      "n_csx06_da5781_34cfb8d7",
+      "n_csx06_126a1c_912d66c5",
+      "n_csx06_2ef251_5a7f2c00"
     ],
     "binary_search": [
       "n_csx02_6b7373_91f6f22d",
       "n_csx02_6b7373_b60fdee4",
       "n_csx02_6b7373_0e69ce2f",
-      "n_csx02_6b7373_3a61629d"
+      "n_csx02_6b7373_3a61629d",
+      "n_csx03_ecb919_be5cd87c",
+      "n_csx03_ecb919_7f8cbb3d",
+      "n_csx03_615ae0_208a4ac3",
+      "n_csx03_9d620c_deffc23a",
+      "n_csx03_c6f1b1_2fcae3aa",
+      "n_csx03_eb8722_ea6d6e60",
+      "n_csx06_8d0216_503dcf0d",
+      "n_csx06_8d0216_a8f1cd0e",
+      "n_csx06_8d0216_7bb6d45a",
+      "n_csx06_8d0216_42ff9f3b",
+      "n_csx06_f98d47_8a8bf7ce",
+      "n_csx06_2ef251_5a7f2c00",
+      "n_csx06_c33295_c24186ab"
     ],
     "case_analysis": [
       "n_csx02_6b7373_64b0c315",
       "n_csx02_6b7373_3a61629d",
-      "n_csx06_997c3d_f3383d8e"
+      "n_csx03_2c2096_8a7061b6",
+      "n_csx03_49d209_4b81720e",
+      "n_csx03_49d209_82806f73",
+      "n_csx03_49d209_34865862",
+      "n_csx03_49d209_b4e34525",
+      "n_csx03_6e098a_86ddcbc4",
+      "n_csx03_754fb7_8c09b9db",
+      "n_csx03_a5b64e_fbc93eaf",
+      "n_csx03_a5b64e_288d0c6b",
+      "n_csx03_df99f7_d5a182a7",
+      "n_csx03_ecb919_7f8cbb3d",
+      "n_csx03_ecb919_73c510cf",
+      "n_csx06_997c3d_f3383d8e",
+      "n_csx06_347e56_34003a91",
+      "n_csx06_347e56_cc0923ab",
+      "n_csx06_347e56_96672f7a",
+      "n_csx06_8d0216_9f0aa8e0",
+      "n_csx06_8d0216_543c009e",
+      "n_csx06_da5781_4d20c5fa",
+      "n_csx06_da5781_34cfb8d7"
     ],
     "c_while_do_while": [
-      "n_csx02_6b7373_7bc7f22d"
+      "n_csx02_6b7373_7bc7f22d",
+      "n_csx02_0d7b86_7868436d",
+      "n_csx02_0d7b86_122bcb58",
+      "n_csx02_0d7b86_a7d8dad3",
+      "n_csx02_0d7b86_28a2aada",
+      "n_csx02_0d7b86_ced3e0ca",
+      "n_csx02_0d7b86_6fc7c01a",
+      "n_csx02_0d7b86_f764a3cc"
     ],
     "c_1d_arrays": [
       "n_csx02_6b7373_7bc7f22d",
@@ -7021,97 +7066,452 @@
       "n_csx02_e3d848_e63f11c7",
       "n_csx02_e3d848_308cc64d",
       "n_csx02_e3d848_575c90ac",
-      "n_csx03_077c14_6add86a7"
+      "n_csx02_3c26d1_9d04e4d9",
+      "n_csx02_74031a_df3fdd69",
+      "n_csx02_ac9ae0_7cb2b3ef",
+      "n_csx02_b655b4_ea501558",
+      "n_csx02_b655b4_91df2811",
+      "n_csx02_b655b4_5952b802",
+      "n_csx02_b655b4_584f560c",
+      "n_csx02_b655b4_4e53cb5e",
+      "n_csx02_b655b4_98dfcaea",
+      "n_csx02_b655b4_52a48334",
+      "n_csx02_efe291_650d96dc",
+      "n_csx02_efe291_04844b68",
+      "n_csx02_efe291_f2667fa1",
+      "n_csx02_efe291_e9394b3d",
+      "n_csx02_efe291_54ba2c2c",
+      "n_csx02_efe291_c584b4b7",
+      "n_csx02_efe291_87b96670",
+      "n_csx02_efe291_9865df1d",
+      "n_csx02_efe291_24b99d93",
+      "n_csx03_077c14_6add86a7",
+      "n_csx06_b63657_f086d5bf"
     ],
     "recursion_base_and_recursive_case": [
       "n_csx02_6b7373_4f4902cb",
       "n_csx02_b4f3da_1c0510da",
       "n_csx02_b4f3da_8d4fab9d",
       "n_csx02_b4f3da_348019d6",
-      "n_csx02_b4f3da_dd41e5a1"
+      "n_csx02_b4f3da_dd41e5a1",
+      "n_csx02_3f8fc5_2ea11a75",
+      "n_csx02_3f8fc5_185eb18d",
+      "n_csx02_3f8fc5_32175343",
+      "n_csx02_3f8fc5_39315337",
+      "n_csx02_3f8fc5_a39e264f",
+      "n_csx02_3f8fc5_2739fabe",
+      "n_csx02_74031a_d3765fa6",
+      "n_csx02_ac9ae0_94204791",
+      "n_csx02_e61c36_a6188c06",
+      "n_csx02_e61c36_46767c87",
+      "n_csx02_e61c36_a54b9591",
+      "n_csx02_e61c36_80c54c59",
+      "n_csx02_e61c36_e54a57d3",
+      "n_csx02_e61c36_03793809",
+      "n_csx02_e61c36_4957fc12",
+      "n_csx02_e61c36_753de248",
+      "n_csx02_e61c36_24d04ed3",
+      "n_csx02_e61c36_6a1f152f",
+      "n_csx02_e61c36_d9a847ca",
+      "n_csx02_e61c36_6995b09e",
+      "n_csx02_e61c36_ebeeb25d",
+      "n_csx02_e61c36_e709977c",
+      "n_csx02_e61c36_b3f4c18d",
+      "n_csx02_4c0d41_2168cec9",
+      "n_csx02_6f85ea_bd471827",
+      "n_csx02_a56ee3_6fc53d98",
+      "n_csx03_10dd53_a7a2abf1",
+      "n_csx03_10dd53_d5919d36",
+      "n_csx03_10dd53_e3fa1dae",
+      "n_csx03_3f205d_2f624c79",
+      "n_csx03_82acbf_9dc3f467",
+      "n_csx03_82acbf_f1752f49",
+      "n_csx03_82acbf_e871f39d",
+      "n_csx03_82acbf_3ea04fc0",
+      "n_csx03_82acbf_88ce6523",
+      "n_csx03_82acbf_3556b565",
+      "n_csx03_82acbf_a86cec6c",
+      "n_csx03_82acbf_7e9d311d"
     ],
     "recursion_vs_iteration": [
-      "n_csx02_6b7373_4f4902cb"
+      "n_csx02_6b7373_4f4902cb",
+      "n_csx02_3f8fc5_32175343",
+      "n_csx02_3f8fc5_2bfbd9e6",
+      "n_csx02_e61c36_a64c321f",
+      "n_csx02_e61c36_6995b09e",
+      "n_csx02_6e95dc_1a6d94b2",
+      "n_csx02_96bc95_695fe100",
+      "n_csx02_fc506c_5f1e3ce4",
+      "n_csx03_10dd53_c27d73ed",
+      "n_csx03_82acbf_f1752f49",
+      "n_csx03_82acbf_e177ba66",
+      "n_csx03_82acbf_d9788ce4"
     ],
     "c_2d_arrays": [
       "n_csx02_9d3a8f_00aeaba6",
       "n_csx02_9d3a8f_8b5a0ecb",
       "n_csx02_9d3a8f_d71a2c91",
       "n_csx02_9d3a8f_d3d43c87",
-      "n_csx02_9d3a8f_2e96306a"
+      "n_csx02_9d3a8f_2e96306a",
+      "n_csx02_3c26d1_9299d9c0",
+      "n_csx02_3c26d1_8f43b4bf",
+      "n_csx02_3c26d1_b4336370",
+      "n_csx02_3c26d1_abe0f4f4",
+      "n_csx02_3c26d1_d9410126",
+      "n_csx02_3c26d1_7534fc41",
+      "n_csx02_3c26d1_381c41b7",
+      "n_csx02_3c26d1_d61d84ab",
+      "n_csx06_b63657_f086d5bf"
     ],
     "c_2d_array_pointer_indexing": [
       "n_csx02_9d3a8f_00aeaba6",
       "n_csx02_9d3a8f_8b5a0ecb",
       "n_csx02_9d3a8f_c40264f2",
-      "n_csx02_9d3a8f_dd60ab3a"
+      "n_csx02_9d3a8f_dd60ab3a",
+      "n_csx02_3c26d1_9299d9c0",
+      "n_csx02_3c26d1_331e5873"
     ],
     "c_nested_loops": [
       "n_csx02_9d3a8f_d71a2c91",
-      "n_csx02_9d3a8f_d3d43c87"
+      "n_csx02_9d3a8f_d3d43c87",
+      "n_csx02_0d7b86_b8adab99",
+      "n_csx02_0d7b86_b6dd98f6",
+      "n_csx02_0d7b86_f764a3cc",
+      "n_csx02_ac9ae0_da9d71ca",
+      "n_csx02_ac9ae0_bf8563d6",
+      "n_csx02_efe291_4df1c87e"
     ],
     "c_pointer_array_relation": [
-      "n_csx02_9d3a8f_c40264f2"
+      "n_csx02_9d3a8f_c40264f2",
+      "n_csx02_74031a_ebeedc93",
+      "n_csx02_b655b4_91df2811",
+      "n_csx02_fb1728_a2cbd3a4"
     ],
     "c_arrays_in_functions": [
       "n_csx02_9d3a8f_dd60ab3a",
       "n_csx02_9d3a8f_2e96306a",
       "n_csx02_e3d848_db5000c6",
-      "n_csx02_e3d848_7fc583c3"
+      "n_csx02_e3d848_7fc583c3",
+      "n_csx02_3c26d1_331e5873",
+      "n_csx02_74031a_ebeedc93",
+      "n_csx02_e61c36_e709977c",
+      "n_csx02_e61c36_b3f4c18d",
+      "n_csx02_efe291_2b710772",
+      "n_csx02_efe291_4df1c87e",
+      "n_csx02_fb1728_b8f4685a",
+      "n_csx02_382e81_c3850749"
     ],
     "c_malloc_calloc": [
       "n_csx02_9d3a8f_2c10637b",
       "n_csx02_9d3a8f_cdd7da4c",
-      "n_csx03_077c14_b37fed0b"
+      "n_csx02_fb1728_e446b50a",
+      "n_csx03_077c14_b37fed0b",
+      "n_csx03_add36b_d67489b3",
+      "n_csx03_b30ea8_55a43739",
+      "n_csx03_c1c964_9f4aa676",
+      "n_csx03_c1c964_f3c665c0",
+      "n_csx03_df99f7_03d3451e",
+      "n_csx03_e0ec54_a556ea7b"
     ],
     "c_array_of_pointers": [
       "n_csx02_9d3a8f_2c10637b",
       "n_csx02_9d3a8f_cdd7da4c"
     ],
     "c_free_and_leaks": [
-      "n_csx02_9d3a8f_cdd7da4c"
+      "n_csx02_9d3a8f_cdd7da4c",
+      "n_csx02_fb1728_597c2c6a",
+      "n_csx03_add36b_d67489b3",
+      "n_csx03_b30ea8_3c0441f5",
+      "n_csx03_c1c964_9f4aa676",
+      "n_csx03_d692cc_abc7ffe4",
+      "n_csx03_d692cc_b0933bbf"
     ],
     "c_if_else": [
       "n_csx02_e3d848_43f8d7e5",
+      "n_csx02_72a99f_9dc9470b",
+      "n_csx02_72a99f_6bfd1673",
+      "n_csx02_72a99f_db808977",
+      "n_csx02_72a99f_cb5f3894",
+      "n_csx02_72a99f_d849f3e4",
+      "n_csx02_72a99f_057d0861",
+      "n_csx02_72a99f_64f9b93e",
+      "n_csx02_72a99f_0f4df073",
+      "n_csx02_72a99f_818b86c7",
+      "n_csx02_72a99f_33fafe93",
+      "n_csx02_72a99f_df5e86b9",
+      "n_csx02_72a99f_40cea50a",
+      "n_csx02_b1b626_3bfb1e52",
+      "n_csx02_f565d1_84b0995c",
       "n_csx06_06cb0d_e38f20a1",
       "n_csx06_06cb0d_a39c6c78"
     ],
     "c_data_types": [
-      "n_csx02_e3d848_6a226bc6"
+      "n_csx02_e3d848_6a226bc6",
+      "n_csx02_099e05_14593280",
+      "n_csx02_099e05_1b080fc0",
+      "n_csx02_099e05_cdb940a5",
+      "n_csx02_5b05e9_43262ae0",
+      "n_csx02_fb1728_32dfdee6",
+      "n_csx02_120998_5adaf406",
+      "n_csx02_224732_9502ad95",
+      "n_csx03_036950_b8931318",
+      "n_csx03_036950_4afa2b8d"
     ],
     "c_scope_lifetime": [
       "n_csx02_b4f3da_395b9242",
-      "n_csx02_b4f3da_be953976"
+      "n_csx02_b4f3da_be953976",
+      "n_csx02_5b05e9_0eef2a4b",
+      "n_csx02_5b05e9_f361cdae",
+      "n_csx02_74031a_ecd18a88",
+      "n_csx02_82ce74_e3ed8b9d",
+      "n_csx02_e61c36_dcc510cb",
+      "n_csx02_0174e1_e41de310",
+      "n_csx03_036950_96b0c050"
     ],
     "recursion_call_stack": [
       "n_csx02_b4f3da_395b9242",
       "n_csx02_b4f3da_dd41e5a1",
-      "n_csx02_b4f3da_fa671c4a"
+      "n_csx02_b4f3da_fa671c4a",
+      "n_csx02_3f8fc5_8d1be0c2",
+      "n_csx02_3f8fc5_74347019",
+      "n_csx02_3f8fc5_03474eec",
+      "n_csx02_3f8fc5_2739fabe",
+      "n_csx02_74031a_d3765fa6",
+      "n_csx02_e61c36_a6188c06",
+      "n_csx02_e61c36_46767c87",
+      "n_csx02_e61c36_5deeb4b1",
+      "n_csx02_e61c36_3e8ffb14",
+      "n_csx02_e61c36_a64c321f",
+      "n_csx02_e61c36_e54a57d3",
+      "n_csx02_e61c36_ebeeb25d",
+      "n_csx02_e61c36_dcc510cb",
+      "n_csx03_10dd53_a7a2abf1",
+      "n_csx03_82acbf_c8214e3a",
+      "n_csx03_82acbf_e871f39d",
+      "n_csx03_82acbf_e177ba66"
     ],
     "c_program_structure": [
-      "n_csx02_b4f3da_cad6c400"
+      "n_csx02_b4f3da_cad6c400",
+      "n_csx02_099e05_f3b6e406",
+      "n_csx02_099e05_89d091c9",
+      "n_csx02_5b05e9_db86e57f",
+      "n_csx02_5b05e9_6082d6bd",
+      "n_csx02_5b05e9_c932430c",
+      "n_csx02_74031a_c0d526fc",
+      "n_csx02_7f626f_ce69d9dc",
+      "n_csx02_2317f3_2cb96920",
+      "n_csx02_42700b_77ff31b7",
+      "n_csx03_036950_96b0c050"
     ],
     "c_formatted_io": [
-      "n_csx02_b4f3da_cad6c400"
+      "n_csx02_b4f3da_cad6c400",
+      "n_csx02_099e05_89d091c9",
+      "n_csx02_099e05_d9f0d8e7",
+      "n_csx02_3c26d1_8f43b4bf",
+      "n_csx02_7f626f_1f9bdb86",
+      "n_csx02_82ce74_1a4f5436",
+      "n_csx02_82ce74_6490d6ff",
+      "n_csx02_fb1728_a2cbd3a4",
+      "n_csx02_0174e1_e41de310",
+      "n_csx02_120998_5adaf406",
+      "n_csx02_2317f3_2cb96920",
+      "n_csx02_23be42_2347979b",
+      "n_csx02_42700b_77ff31b7",
+      "n_csx02_96bc95_695fe100",
+      "n_csx02_b1b626_3bfb1e52",
+      "n_csx03_3a355c_9e74d018",
+      "n_csx03_3a355c_10977674"
     ],
     "c_string_library": [
-      "n_csx02_b4f3da_cad6c400"
+      "n_csx02_b4f3da_cad6c400",
+      "n_csx02_ac9ae0_e3d94d62",
+      "n_csx02_ac9ae0_eeea356b",
+      "n_csx02_4c0d41_2168cec9",
+      "n_csx02_dca8e2_80da8029"
     ],
     "c_function_definition_call": [
       "n_csx02_b4f3da_fa671c4a",
-      "n_csx03_077c14_6add86a7"
+      "n_csx02_3f8fc5_74347019",
+      "n_csx02_5b05e9_db86e57f",
+      "n_csx02_5b05e9_f1f17c4b",
+      "n_csx02_5b05e9_43262ae0",
+      "n_csx02_5b05e9_76bd490a",
+      "n_csx02_5b05e9_7d751609",
+      "n_csx02_5b05e9_8d105f6a",
+      "n_csx02_5b05e9_f09ec906",
+      "n_csx02_74031a_8be6c3c5",
+      "n_csx02_74031a_155e8b4a",
+      "n_csx02_74031a_5324087e",
+      "n_csx02_74031a_9ff8c5b6",
+      "n_csx02_74031a_d3765fa6",
+      "n_csx02_74031a_df3fdd69",
+      "n_csx02_de7718_7ad1b25c",
+      "n_csx02_fb1728_b8f4685a",
+      "n_csx02_6f85ea_bd471827",
+      "n_csx03_077c14_6add86a7",
+      "n_csx03_3a355c_df27a285",
+      "n_csx03_e0ec54_aa2bd7f5"
     ],
     "c_for_loop": [
-      "n_csx02_e3d848_e63f11c7"
+      "n_csx02_e3d848_e63f11c7",
+      "n_csx02_0d7b86_7868436d",
+      "n_csx02_0d7b86_aed729fb",
+      "n_csx02_0d7b86_aa9a1b91",
+      "n_csx02_0d7b86_3959ef14",
+      "n_csx02_0d7b86_b8adab99",
+      "n_csx02_0d7b86_f764a3cc",
+      "n_csx02_efe291_2b710772"
     ],
     "c_type_conversion": [
-      "n_csx02_e3d848_308cc64d"
+      "n_csx02_e3d848_308cc64d",
+      "n_csx02_099e05_cdb940a5",
+      "n_csx02_099e05_c1ebb530",
+      "n_csx02_099e05_1d708ce6",
+      "n_csx02_b655b4_98dfcaea"
     ],
     "c_pass_by_reference": [
-      "n_csx02_e3d848_db5000c6"
+      "n_csx02_e3d848_db5000c6",
+      "n_csx02_5b05e9_10a8ade0",
+      "n_csx02_74031a_d32b059c",
+      "n_csx02_fb1728_b8f4685a"
     ],
     "c_pass_by_value": [
-      "n_csx02_e3d848_835938ba"
+      "n_csx02_e3d848_835938ba",
+      "n_csx02_5b05e9_76bd490a",
+      "n_csx02_5b05e9_10a8ade0",
+      "n_csx02_74031a_8be6c3c5",
+      "n_csx02_74031a_155e8b4a",
+      "n_csx02_74031a_d32b059c",
+      "n_csx02_de7718_7ad1b25c"
+    ],
+    "c_arithmetic_operators": [
+      "n_csx02_099e05_4dd8c5b2",
+      "n_csx02_099e05_444d9b4b",
+      "n_csx02_099e05_c1ebb530",
+      "n_csx02_099e05_907efae5",
+      "n_csx02_099e05_7f507d6b",
+      "n_csx02_099e05_fb2d11eb",
+      "n_csx02_099e05_d9f0d8e7",
+      "n_csx02_0d7b86_28a2aada"
+    ],
+    "c_operator_precedence": [
+      "n_csx02_099e05_b21ab4a2",
+      "n_csx02_099e05_444d9b4b",
+      "n_csx02_099e05_0c22c629",
+      "n_csx02_224732_9502ad95",
+      "n_csx03_777739_a72e8d68",
+      "n_csx03_777739_ce675d81"
+    ],
+    "c_relational_logical_operators": [
+      "n_csx02_099e05_62feb7a3",
+      "n_csx02_099e05_355c9fe7",
+      "n_csx02_72a99f_9dc9470b",
+      "n_csx02_72a99f_0f4df073",
+      "n_csx02_72a99f_6f307c70",
+      "n_csx02_72a99f_40cea50a"
+    ],
+    "c_break_continue": [
+      "n_csx02_0d7b86_6fc7c01a",
+      "n_csx02_0d7b86_9db8201a",
+      "n_csx02_0d7b86_3bb6f143",
+      "n_csx02_0d7b86_b6dd98f6",
+      "n_csx02_72a99f_f3d67b73"
+    ],
+    "c_switch": [
+      "n_csx02_72a99f_62d909b1",
+      "n_csx02_72a99f_f3d67b73"
+    ],
+    "c_file_open_close": [
+      "n_csx02_7f626f_f1215a89",
+      "n_csx02_7f626f_f9f7b338",
+      "n_csx02_7f626f_ef9e54c8",
+      "n_csx02_496130_98321df1"
+    ],
+    "c_file_binary_io": [
+      "n_csx02_7f626f_f1215a89",
+      "n_csx02_7f626f_0913034e",
+      "n_csx02_7f626f_61d37c37"
+    ],
+    "c_error_handling": [
+      "n_csx02_7f626f_fc41f90f"
+    ],
+    "c_file_text_io": [
+      "n_csx02_7f626f_fc41f90f",
+      "n_csx02_7f626f_122a4b28",
+      "n_csx02_7f626f_02067e58",
+      "n_csx02_7f626f_f9f7b338",
+      "n_csx02_7f626f_1f9bdb86",
+      "n_csx02_7f626f_2784170d",
+      "n_csx02_7f626f_ef9e54c8",
+      "n_csx02_7f626f_0913034e",
+      "n_csx02_7f626f_09377943",
+      "n_csx02_7f626f_61d37c37",
+      "n_csx02_496130_98321df1"
+    ],
+    "c_struct_basics": [
+      "n_csx02_7f626f_61d37c37",
+      "n_csx02_de7718_8a314c51",
+      "n_csx02_de7718_9ebb26da",
+      "n_csx02_de7718_d90e7fa9",
+      "n_csx02_de7718_d6ab41bd",
+      "n_csx03_cf525a_0f742fe9",
+      "n_csx03_036950_5d58b761",
+      "n_csx03_3a355c_8d8be302",
+      "n_csx03_e0ec54_eaafd54c"
+    ],
+    "c_enums": [
+      "n_csx02_82ce74_799c837e"
+    ],
+    "c_bitwise_operators": [
+      "n_csx02_82ce74_21778276"
+    ],
+    "c_string_char_arrays": [
+      "n_csx02_ac9ae0_7cb2b3ef",
+      "n_csx02_ac9ae0_5e04a423",
+      "n_csx02_ac9ae0_0e0fff50",
+      "n_csx02_ac9ae0_da9d71ca",
+      "n_csx02_ac9ae0_bf8563d6",
+      "n_csx02_ac9ae0_94204791",
+      "n_csx02_dca8e2_80da8029"
+    ],
+    "c_string_io": [
+      "n_csx02_ac9ae0_5e04a423",
+      "n_csx02_ac9ae0_1d9f87d9"
+    ],
+    "c_pointer_basics": [
+      "n_csx02_b655b4_91df2811",
+      "n_csx02_fb1728_32dfdee6",
+      "n_csx02_fb1728_b21653ab",
+      "n_csx02_fb1728_4b6062b2",
+      "n_csx02_fb1728_76225db8",
+      "n_csx02_fb1728_e446b50a"
+    ],
+    "c_struct_arrays_nesting": [
+      "n_csx02_de7718_6801735a",
+      "n_csx02_de7718_15f266f1",
+      "n_csx02_de7718_d6ab41bd"
+    ],
+    "c_struct_pointers": [
+      "n_csx02_de7718_15f266f1",
+      "n_csx02_de7718_68549786",
+      "n_csx02_a56ee3_6fc53d98",
+      "n_csx03_077c14_b37fed0b",
+      "n_csx03_2ac938_50270596",
+      "n_csx03_3a355c_92485ebf",
+      "n_csx03_3f205d_9f38497e"
+    ],
+    "c_unions": [
+      "n_csx02_de7718_68549786",
+      "n_csx02_23be42_2347979b",
+      "n_csx02_e31fe0_a211d0cb",
+      "n_csx03_cf525a_dc1d413f"
+    ],
+    "c_pointer_arithmetic": [
+      "n_csx02_fb1728_76225db8"
+    ],
+    "c_realloc": [
+      "n_csx02_fb1728_597c2c6a",
+      "n_csx02_c5b5fb_755405e6"
     ],
     "dijkstra": [
       "n_csx03_0667db_51270da2",
@@ -7132,6 +7532,16 @@
       "n_csx03_0667db_eef406ea",
       "n_csx03_0667db_94b94933",
       "n_csx03_0667db_8d12f532",
+      "n_csx03_582dfb_a480a8f4",
+      "n_csx03_582dfb_d565cbb0",
+      "n_csx03_582dfb_41d03889",
+      "n_csx03_582dfb_4a13c7fb",
+      "n_csx03_582dfb_4e20b7ed",
+      "n_csx03_582dfb_0a5a502e",
+      "n_csx03_582dfb_71ed09c5",
+      "n_csx03_582dfb_3d0b071f",
+      "n_csx03_582dfb_ba7b63a6",
+      "n_csx03_582dfb_d530ed84",
       "n_csx06_36ffa4_6c55236c",
       "n_csx06_36ffa4_a9a8704a",
       "n_csx06_36ffa4_99bf4bbf",
@@ -7141,10 +7551,30 @@
       "n_csx06_36ffa4_0d85033b",
       "n_csx06_36ffa4_42f0f34b",
       "n_csx06_36ffa4_8cd752a0",
-      "n_csx06_36ffa4_507c121b"
+      "n_csx06_36ffa4_507c121b",
+      "n_csx06_02f259_445b1f3e",
+      "n_csx06_02f259_b47576e4",
+      "n_csx06_02f259_d48a8f19",
+      "n_csx06_02f259_cff12d9a",
+      "n_csx06_02f259_99681499",
+      "n_csx06_161533_67679200",
+      "n_csx06_161533_b092cc2d",
+      "n_csx06_3a6537_3077ac4b",
+      "n_csx06_3a6537_130c3f2a",
+      "n_csx06_3a6537_54416b57",
+      "n_csx06_9988f3_10ce1cfc"
     ],
     "binary_heap": [
-      "n_csx03_0667db_a1322502"
+      "n_csx03_0667db_a1322502",
+      "n_csx03_49d209_4188669c",
+      "n_csx03_49d209_00ae0ce8",
+      "n_csx03_6235d6_31db0878",
+      "n_csx06_539a65_ac55792d",
+      "n_csx06_539a65_7e211ffd",
+      "n_csx06_539a65_058bf332",
+      "n_csx06_eab605_722a896a",
+      "n_csx06_eab605_b6d0a0f1",
+      "n_csx06_eab605_5f69f313"
     ],
     "big_o": [
       "n_csx03_0667db_a1322502",
@@ -7157,10 +7587,40 @@
       "n_csx03_71739a_423c56ee",
       "n_csx03_71739a_ae0abe5f",
       "n_csx03_71739a_bd862986",
+      "n_csx03_036950_a3127b3e",
+      "n_csx03_036950_8e0ab91b",
+      "n_csx03_036950_fd2efee9",
+      "n_csx03_6e098a_86ddcbc4",
+      "n_csx03_6e098a_69e175c6",
+      "n_csx03_6e098a_137ed094",
+      "n_csx03_6e098a_710c63c3",
+      "n_csx03_6e098a_c54b4a4c",
+      "n_csx03_6e098a_c72d6e9a",
+      "n_csx03_6e098a_d8aa3208",
+      "n_csx03_6e098a_477492a2",
+      "n_csx03_a5b64e_fbc93eaf",
+      "n_csx03_a5b64e_288d0c6b",
+      "n_csx03_dee8be_eee90356",
+      "n_csx03_dee8be_fe7e428c",
+      "n_csx03_dee8be_626040ac",
+      "n_csx03_df99f7_d5a182a7",
+      "n_csx03_df99f7_2c0f7ae6",
+      "n_csx03_8a5b6e_cebcb6fa",
+      "n_csx03_bb3b21_1b20eeff",
       "n_csx06_3030cc_56f20e5f",
       "n_csx06_98a654_0809e838",
       "n_csx06_98a654_e608a04b",
-      "n_csx06_36ffa4_4c488d9e"
+      "n_csx06_36ffa4_4c488d9e",
+      "n_csx06_10ee33_f46efb10",
+      "n_csx06_10ee33_da456e40",
+      "n_csx06_10ee33_5f231435",
+      "n_csx06_347e56_a3d477e9",
+      "n_csx06_6c2ce6_c6b377fa",
+      "n_csx06_6c2ce6_9741b101",
+      "n_csx06_6c2ce6_3dab8a79",
+      "n_csx06_6c2ce6_b49029b6",
+      "n_csx06_ae632e_9e2f217c",
+      "n_csx06_e6a6c0_ed61b648"
     ],
     "stack_operations": [
       "n_csx03_077c14_f24afa77",
@@ -7173,16 +7633,26 @@
       "n_csx03_cf525a_28587c2c",
       "n_csx03_cf525a_df3e8108",
       "n_csx03_cf525a_d4be3117",
+      "n_csx03_8c06ae_eeec1c9c",
+      "n_csx03_8c06ae_31c18e08",
       "n_csx06_e5ba27_ba46d68f",
       "n_csx06_e5ba27_7375ed97",
       "n_csx06_e5ba27_d59856cf",
       "n_csx06_e5ba27_145c8f99",
       "n_csx06_e5ba27_4624e168",
-      "n_csx06_e5ba27_0ad08f57"
+      "n_csx06_e5ba27_0ad08f57",
+      "n_csx06_b63657_a4f7ca12"
     ],
     "ds_classification": [
       "n_csx03_077c14_f24afa77",
-      "n_csx06_06cb0d_4f938e7b"
+      "n_csx03_036950_49373c15",
+      "n_csx03_3f205d_ac0cebaf",
+      "n_csx03_5256ed_a4822753",
+      "n_csx03_5256ed_47d7ffab",
+      "n_csx03_5256ed_ee9e0c4e",
+      "n_csx06_06cb0d_4f938e7b",
+      "n_csx06_b63657_f086d5bf",
+      "n_csx06_b63657_97d5669d"
     ],
     "stack_implementations": [
       "n_csx03_077c14_5a33fa77",
@@ -7195,10 +7665,23 @@
       "n_csx03_cf525a_f5105375",
       "n_csx03_cf525a_df3e8108",
       "n_csx03_cf525a_0f742fe9",
-      "n_csx03_cf525a_dc1d413f"
+      "n_csx03_cf525a_dc1d413f",
+      "n_csx03_8c06ae_9dc1e81a"
     ],
     "array_vs_linked_list": [
-      "n_csx03_077c14_df43da7e"
+      "n_csx03_077c14_df43da7e",
+      "n_csx03_3f205d_ac0cebaf",
+      "n_csx03_3f205d_1bfee832",
+      "n_csx03_50b042_7961e9b7",
+      "n_csx03_50b042_f6221b1a",
+      "n_csx03_50b042_a421c423",
+      "n_csx03_50b042_a5fd929c",
+      "n_csx03_50b042_f261a684",
+      "n_csx03_50b042_9d402ccf",
+      "n_csx03_50b042_a27033d1",
+      "n_csx03_50b042_26a9c642",
+      "n_csx03_e0ec54_1afb4a8d",
+      "n_csx03_b5a94a_0a183598"
     ],
     "stack_applications": [
       "n_csx03_077c14_3e6094f4",
@@ -7213,11 +7696,9 @@
       "n_csx03_cf525a_8dde1fa2",
       "n_csx03_cf525a_cfcb54e3",
       "n_csx03_cf525a_87eb7aa7",
-      "n_csx03_cf525a_4c5b322e"
-    ],
-    "c_struct_pointers": [
-      "n_csx03_077c14_b37fed0b",
-      "n_csx03_2ac938_50270596"
+      "n_csx03_cf525a_4c5b322e",
+      "n_csx03_8c06ae_31c18e08",
+      "n_csx03_8c06ae_c0940d7a"
     ],
     "circular_linked_list": [
       "n_csx03_09eb9e_04e281a4",
@@ -7241,7 +7722,37 @@
       "n_csx03_09eb9e_28d6e394",
       "n_csx03_09eb9e_f0573561",
       "n_csx03_09eb9e_0609dbfd",
-      "n_csx03_09eb9e_de8682e0"
+      "n_csx03_09eb9e_de8682e0",
+      "n_csx03_3f205d_6fcd65aa",
+      "n_csx03_3f205d_181d45a5",
+      "n_csx03_3f205d_513108bc",
+      "n_csx03_3f205d_48d6ce82",
+      "n_csx03_3f205d_52b75d3b",
+      "n_csx03_3f205d_2aadc9eb",
+      "n_csx03_3f205d_afbb1990",
+      "n_csx03_3f205d_2cd88e6c",
+      "n_csx03_50b042_da1acd1d",
+      "n_csx03_d692cc_cc52e18e",
+      "n_csx03_d692cc_0d739ee5",
+      "n_csx03_d692cc_602fcbe8",
+      "n_csx03_d692cc_a2a1bd08",
+      "n_csx03_d692cc_aa25c86c",
+      "n_csx03_d692cc_96d923cc",
+      "n_csx03_d692cc_4261b718",
+      "n_csx03_d692cc_847e705e",
+      "n_csx03_d692cc_8ba6ee46",
+      "n_csx03_d692cc_abc7ffe4",
+      "n_csx03_d692cc_fafeffa5",
+      "n_csx03_d692cc_04980b1d",
+      "n_csx03_d692cc_b0933bbf",
+      "n_csx03_e0ec54_7cea391f",
+      "n_csx03_031f91_75cf1a4c",
+      "n_csx03_06cbf1_c9f292db",
+      "n_csx03_54e2bc_0bff7935",
+      "n_csx03_743836_f873f6b2",
+      "n_csx03_b5a94a_0a183598",
+      "n_csx06_b63657_67dda0a0",
+      "n_csx06_41c2d9_d19db550"
     ],
     "doubly_linked_list": [
       "n_csx03_09eb9e_2c98d41e",
@@ -7276,7 +7787,37 @@
       "n_csx03_e4233f_c399c83e",
       "n_csx03_e4233f_1db7d570",
       "n_csx03_e4233f_1b58ad3a",
-      "n_csx03_e4233f_9c509319"
+      "n_csx03_e4233f_9c509319",
+      "n_csx03_2c2096_4f2cf2fc",
+      "n_csx03_2c2096_dc9339f5",
+      "n_csx03_2c2096_f21db667",
+      "n_csx03_2c2096_74e26647",
+      "n_csx03_2c2096_0ca7a4b7",
+      "n_csx03_2c2096_e1b60584",
+      "n_csx03_2c2096_86178573",
+      "n_csx03_2c2096_562f5a60",
+      "n_csx03_2c2096_660fdb21",
+      "n_csx03_2c2096_18e57672",
+      "n_csx03_2c2096_2597e88f",
+      "n_csx03_2c2096_0b386de2",
+      "n_csx03_2c2096_22dce4f9",
+      "n_csx03_2c2096_a878870d",
+      "n_csx03_2c2096_e8f3a787",
+      "n_csx03_2c2096_3d9ae79e",
+      "n_csx03_2c2096_8a7061b6",
+      "n_csx03_2c2096_38bf958d",
+      "n_csx03_3f205d_d5271200",
+      "n_csx03_3f205d_bd953ca7",
+      "n_csx03_3f205d_da805924",
+      "n_csx03_3f205d_7c52e44b",
+      "n_csx03_50b042_da1acd1d",
+      "n_csx03_e0ec54_7cea391f",
+      "n_csx03_031f91_75cf1a4c",
+      "n_csx03_22c3af_dfe84bea",
+      "n_csx03_743836_f873f6b2",
+      "n_csx03_a02b23_c18e7429",
+      "n_csx06_b63657_67dda0a0",
+      "n_csx06_41c2d9_d19db550"
     ],
     "singly_linked_list": [
       "n_csx03_09eb9e_856872c5",
@@ -7290,7 +7831,47 @@
       "n_csx03_09eb9e_349e2f1a",
       "n_csx03_09eb9e_8a51bc30",
       "n_csx03_09eb9e_da787df0",
-      "n_csx03_cf525a_f5105375"
+      "n_csx03_cf525a_f5105375",
+      "n_csx03_3f205d_d0eeab27",
+      "n_csx03_3f205d_9f38497e",
+      "n_csx03_3f205d_8fa88e61",
+      "n_csx03_3f205d_6d6e398e",
+      "n_csx03_3f205d_505e1e58",
+      "n_csx03_3f205d_1a59324d",
+      "n_csx03_3f205d_e224b50c",
+      "n_csx03_3f205d_6ead1df2",
+      "n_csx03_3f205d_1bc50a7c",
+      "n_csx03_3f205d_57310c08",
+      "n_csx03_3f205d_5eda1829",
+      "n_csx03_3f205d_985b544e",
+      "n_csx03_3f205d_ccce1f33",
+      "n_csx03_3f205d_4f72a605",
+      "n_csx03_3f205d_c977ce84",
+      "n_csx03_3f205d_0e0aad33",
+      "n_csx03_3f205d_7d8d83f6",
+      "n_csx03_3f205d_2f624c79",
+      "n_csx03_3f205d_f366e690",
+      "n_csx03_50b042_7961e9b7",
+      "n_csx03_50b042_da1acd1d",
+      "n_csx03_50b042_a7f2f5eb",
+      "n_csx03_50b042_2c49d4cf",
+      "n_csx03_50b042_e3b34529",
+      "n_csx03_50b042_0379d961",
+      "n_csx03_50b042_2ea6e15d",
+      "n_csx03_e0ec54_eaafd54c",
+      "n_csx03_e0ec54_3d07e10c",
+      "n_csx03_e0ec54_aa2bd7f5",
+      "n_csx03_e0ec54_52db212c",
+      "n_csx03_e0ec54_7cea391f",
+      "n_csx03_e0ec54_a556ea7b",
+      "n_csx03_e0ec54_6d2c2251",
+      "n_csx03_e0ec54_84b1ed61",
+      "n_csx03_e0ec54_a6549a02",
+      "n_csx03_e0ec54_2c0ca673",
+      "n_csx03_e0ec54_e53cf740",
+      "n_csx03_06cbf1_c9f292db",
+      "n_csx03_22c3af_dfe84bea",
+      "n_csx06_b63657_67dda0a0"
     ],
     "tree_terminology": [
       "n_csx03_2ac938_ee61c8f5",
@@ -7302,25 +7883,132 @@
       "n_csx03_2ac938_bc1e0ecf",
       "n_csx03_2ac938_cda34089",
       "n_csx03_2ac938_dcd59329",
-      "n_csx06_f0c467_3488d757"
+      "n_csx03_add36b_12e8935e",
+      "n_csx03_add36b_33c89dc0",
+      "n_csx03_add36b_5c985188",
+      "n_csx03_add36b_a505a000",
+      "n_csx03_add36b_cd18529b",
+      "n_csx03_add36b_09c68bbb",
+      "n_csx03_add36b_59519f18",
+      "n_csx03_add36b_f44edb12",
+      "n_csx03_add36b_1d4dea35",
+      "n_csx03_b69971_a7d1b7b3",
+      "n_csx03_b69971_5512d030",
+      "n_csx03_b69971_d8eca8af",
+      "n_csx03_b69971_b345a0cb",
+      "n_csx03_b69971_c67f1eeb",
+      "n_csx03_b69971_c5be6d49",
+      "n_csx03_b69971_8bdbbb49",
+      "n_csx03_b69971_825a1863",
+      "n_csx03_b69971_f18ae79f",
+      "n_csx03_b69971_5b6a98c5",
+      "n_csx03_b69971_12069637",
+      "n_csx03_b69971_77163310",
+      "n_csx03_b69971_ab97c92d",
+      "n_csx03_b69971_ff3a2658",
+      "n_csx03_b69971_be75c8a8",
+      "n_csx03_b69971_3458bae7",
+      "n_csx03_b69971_94f2c5f2",
+      "n_csx03_b69971_0ef3bfa6",
+      "n_csx03_b69971_fbca1319",
+      "n_csx03_b69971_bc3bce20",
+      "n_csx03_b69971_c128ffe3",
+      "n_csx03_b69971_0c9a4b32",
+      "n_csx03_b69971_76745019",
+      "n_csx03_b69971_a4c2df9c",
+      "n_csx03_b69971_979c279c",
+      "n_csx03_b69971_23386922",
+      "n_csx03_b69971_e883f318",
+      "n_csx03_b69971_0237b610",
+      "n_csx03_b69971_1f7b2f71",
+      "n_csx03_c1c964_9f4aa676",
+      "n_csx03_e66cf7_3d6ac1ce",
+      "n_csx03_e66cf7_a500185b",
+      "n_csx03_e66cf7_49cc1a7f",
+      "n_csx03_e66cf7_e9b5b029",
+      "n_csx03_e66cf7_9127900a",
+      "n_csx03_e66cf7_75522723",
+      "n_csx03_e66cf7_42ee38ee",
+      "n_csx03_e66cf7_a2a95a30",
+      "n_csx03_248507_aeaf396f",
+      "n_csx06_f0c467_3488d757",
+      "n_csx06_b63657_7bf06795",
+      "n_csx06_f98d47_1168521e",
+      "n_csx06_f98d47_69619b12",
+      "n_csx06_f98d47_3880f699"
     ],
     "binary_tree_representation": [
       "n_csx03_2ac938_ed64939a",
       "n_csx03_2ac938_dcd59329",
-      "n_csx03_2ac938_50270596"
+      "n_csx03_2ac938_50270596",
+      "n_csx03_754fb7_3e280080",
+      "n_csx03_754fb7_b62590de",
+      "n_csx03_754fb7_a8cdc26a",
+      "n_csx03_754fb7_23629f41",
+      "n_csx03_754fb7_a2df8343",
+      "n_csx03_754fb7_bc8f6577",
+      "n_csx03_add36b_1d4dea35",
+      "n_csx03_add36b_d67489b3",
+      "n_csx03_c1c964_f3c665c0",
+      "n_csx03_c1c964_cc13b51a",
+      "n_csx03_c1c964_0695c850",
+      "n_csx03_c1c964_f06a5a79",
+      "n_csx03_e66cf7_9127900a",
+      "n_csx03_e66cf7_788bdd01",
+      "n_csx03_e66cf7_a2a95a30",
+      "n_csx03_e66cf7_e17934ee",
+      "n_csx03_a02b23_c18e7429",
+      "n_csx06_f98d47_1168521e",
+      "n_csx06_f98d47_47d060f2",
+      "n_csx06_f98d47_3880f699",
+      "n_csx06_f98d47_8bbeb306",
+      "n_csx06_f98d47_d4d46cbe"
     ],
     "preorder_traversal": [
-      "n_csx03_2ac938_e978ed9c"
+      "n_csx03_2ac938_e978ed9c",
+      "n_csx03_c1c964_e49cb580",
+      "n_csx03_c1c964_edbf3836",
+      "n_csx03_e66cf7_700ed2d7",
+      "n_csx03_e66cf7_59dc03c4",
+      "n_csx06_f98d47_14e9bba2"
     ],
     "inorder_traversal": [
-      "n_csx03_2ac938_e978ed9c"
+      "n_csx03_2ac938_e978ed9c",
+      "n_csx03_b30ea8_d109f071",
+      "n_csx03_c1c964_e49cb580",
+      "n_csx03_c1c964_edbf3836",
+      "n_csx03_df99f7_45af4817",
+      "n_csx03_e66cf7_700ed2d7",
+      "n_csx03_e66cf7_59dc03c4",
+      "n_csx03_8f9b93_607d791e",
+      "n_csx03_c6f1b1_2fcae3aa",
+      "n_csx03_eb8722_ea6d6e60",
+      "n_csx06_f98d47_14e9bba2"
     ],
     "postorder_traversal": [
-      "n_csx03_2ac938_e978ed9c"
+      "n_csx03_2ac938_e978ed9c",
+      "n_csx03_c1c964_e49cb580",
+      "n_csx03_c1c964_edbf3836",
+      "n_csx03_e66cf7_700ed2d7",
+      "n_csx03_e66cf7_59dc03c4",
+      "n_csx03_8f9b93_607d791e"
     ],
     "bst_search_insert": [
       "n_csx03_4aca85_bdbc4b60",
-      "n_csx03_4aca85_45bfb71c"
+      "n_csx03_4aca85_45bfb71c",
+      "n_csx03_036950_992d430b",
+      "n_csx03_b30ea8_e0ba4382",
+      "n_csx03_b30ea8_812f61d9",
+      "n_csx03_b30ea8_19c25e73",
+      "n_csx03_b30ea8_55a43739",
+      "n_csx03_b30ea8_0dcbd615",
+      "n_csx03_c1c964_cc13b51a",
+      "n_csx03_c1c964_0695c850",
+      "n_csx03_c1c964_f06a5a79",
+      "n_csx03_c95a08_3d8a3401",
+      "n_csx03_c95a08_c0f9f370",
+      "n_csx06_f98d47_8a8bf7ce",
+      "n_csx06_f98d47_fbffea10"
     ],
     "avl_rotations": [
       "n_csx03_4aca85_38244400",
@@ -7333,6 +8021,25 @@
       "n_csx03_4aca85_6b70d26d",
       "n_csx03_4aca85_782843ab",
       "n_csx03_4aca85_0b92d5e6",
+      "n_csx03_c95a08_5f73b701",
+      "n_csx03_c95a08_7c1b9c81",
+      "n_csx03_c95a08_a914154d",
+      "n_csx03_c95a08_b652ef95",
+      "n_csx03_c95a08_c9f482cd",
+      "n_csx03_c95a08_ae222818",
+      "n_csx03_c95a08_c311191a",
+      "n_csx03_df99f7_a3b471d0",
+      "n_csx03_df99f7_a375308a",
+      "n_csx03_df99f7_7b373432",
+      "n_csx03_df99f7_49ac850c",
+      "n_csx03_df99f7_fba97167",
+      "n_csx03_df99f7_4aefabbe",
+      "n_csx03_df99f7_d7194ce1",
+      "n_csx03_df99f7_f06dae8e",
+      "n_csx03_df99f7_7ae15c0c",
+      "n_csx03_df99f7_a95533da",
+      "n_csx03_df99f7_c015e002",
+      "n_csx03_df99f7_91ba47e1",
       "n_csx06_a379d0_61f20c38",
       "n_csx06_a379d0_d1babece",
       "n_csx06_a379d0_4c08155d",
@@ -7346,7 +8053,16 @@
       "n_csx06_a379d0_b3dcdf4d",
       "n_csx06_a379d0_92018f93",
       "n_csx06_a379d0_cb675306",
-      "n_csx06_a379d0_7ceb108a"
+      "n_csx06_a379d0_7ceb108a",
+      "n_csx06_76a193_6aa01382",
+      "n_csx06_76a193_e25ae905",
+      "n_csx06_76a193_6567abec",
+      "n_csx06_76a193_eef995d6",
+      "n_csx06_f98d47_fbffea10",
+      "n_csx06_f98d47_5509b408",
+      "n_csx06_f98d47_c8065422",
+      "n_csx06_f98d47_d5c62e95",
+      "n_csx06_f98d47_f6b4c580"
     ],
     "avl_insert_delete": [
       "n_csx03_4aca85_a4203a2e",
@@ -7355,6 +8071,24 @@
       "n_csx03_4aca85_6b70d26d",
       "n_csx03_4aca85_782843ab",
       "n_csx03_4aca85_675ba687",
+      "n_csx03_c95a08_c0f9f370",
+      "n_csx03_c95a08_b652ef95",
+      "n_csx03_c95a08_ad95f4af",
+      "n_csx03_c95a08_c9f482cd",
+      "n_csx03_c95a08_ae222818",
+      "n_csx03_c95a08_c311191a",
+      "n_csx03_df99f7_a3b471d0",
+      "n_csx03_df99f7_a375308a",
+      "n_csx03_df99f7_7b373432",
+      "n_csx03_df99f7_d7194ce1",
+      "n_csx03_df99f7_f06dae8e",
+      "n_csx03_df99f7_7ae15c0c",
+      "n_csx03_df99f7_03d3451e",
+      "n_csx03_df99f7_a95533da",
+      "n_csx03_df99f7_91ba47e1",
+      "n_csx03_df99f7_fcfe39a9",
+      "n_csx03_df99f7_2c0f7ae6",
+      "n_csx03_8e6969_20e88a77",
       "n_csx06_a379d0_d1babece",
       "n_csx06_a379d0_c2843b82",
       "n_csx06_a379d0_33a7f512",
@@ -7363,17 +8097,35 @@
       "n_csx06_a379d0_b3dcdf4d",
       "n_csx06_a379d0_92018f93",
       "n_csx06_a379d0_cb675306",
-      "n_csx06_a379d0_7ceb108a"
+      "n_csx06_a379d0_7ceb108a",
+      "n_csx06_76a193_6567abec",
+      "n_csx06_76a193_eef995d6",
+      "n_csx06_f98d47_5509b408",
+      "n_csx06_f98d47_c8065422",
+      "n_csx06_f98d47_d5c62e95",
+      "n_csx06_f98d47_f6b4c580"
     ],
     "graph_terminology": [
       "n_csx03_a12a25_6c332825",
       "n_csx03_a12a25_0ce28d5f",
       "n_csx03_a12a25_c40e63b7",
+      "n_csx03_a5b64e_ed171984",
+      "n_csx03_a5b64e_19f6e283",
+      "n_csx03_a5b64e_5b45a5f5",
+      "n_csx03_d0f5fe_8af22872",
+      "n_csx03_d0f5fe_b893fca3",
+      "n_csx03_ece97b_626265d2",
+      "n_csx03_ece97b_f175bdbd",
+      "n_csx03_ece97b_f1ab87a9",
+      "n_csx03_ece97b_f7723fa8",
+      "n_csx03_ece97b_c8f1deff",
       "n_csx06_e5ba27_b0e9b0d3",
       "n_csx06_e5ba27_7da0cefc",
       "n_csx06_36ffa4_1efc1c0f",
       "n_csx06_36ffa4_c63fd2f3",
       "n_csx06_36ffa4_b38daf29",
+      "n_csx06_b63657_7bf06795",
+      "n_csx06_f98d47_69619b12",
       "n_csx09_eb4f8f_217a463c",
       "n_csx09_eb4f8f_b5751050",
       "n_csx09_eb4f8f_f034ee6f",
@@ -7392,6 +8144,8 @@
     "adjacency_matrix": [
       "n_csx03_a12a25_a734bdc4",
       "n_csx03_a12a25_d1023b64",
+      "n_csx03_d0f5fe_3b9a16bf",
+      "n_csx03_6cddbc_6a886da8",
       "n_csx06_e5ba27_e71b4223",
       "n_csx06_36ffa4_fba2a4ff",
       "n_csx09_eb4f8f_217a463c",
@@ -7400,6 +8154,8 @@
     ],
     "adjacency_list": [
       "n_csx03_a12a25_d1023b64",
+      "n_csx03_d0f5fe_3b9a16bf",
+      "n_csx03_6cddbc_6a886da8",
       "n_csx06_e5ba27_d558a42d",
       "n_csx06_36ffa4_fbc70c60"
     ],
@@ -7407,6 +8163,11 @@
       "n_csx03_a12a25_b2b2a7a1",
       "n_csx03_a12a25_d2d39e71",
       "n_csx03_a12a25_5d78e57c",
+      "n_csx03_a5b64e_19f6e283",
+      "n_csx03_d0f5fe_93345ff2",
+      "n_csx03_d0f5fe_109944a1",
+      "n_csx03_d0f5fe_63e47cf0",
+      "n_csx03_abf34c_6bc1650c",
       "n_csx06_e5ba27_8b362c87",
       "n_csx06_e5ba27_6be3f5c3",
       "n_csx06_e5ba27_13f1c8b9",
@@ -7424,6 +8185,9 @@
       "n_csx03_a12a25_d9ae5bac",
       "n_csx03_a12a25_16a115f7",
       "n_csx03_a12a25_375b4bad",
+      "n_csx03_a5b64e_19f6e283",
+      "n_csx03_d0f5fe_fc3cb6ec",
+      "n_csx03_d0f5fe_4bfb96c2",
       "n_csx06_e5ba27_ba46d68f",
       "n_csx06_e5ba27_7375ed97",
       "n_csx06_e5ba27_d59856cf",
@@ -7436,13 +8200,17 @@
       "n_csx06_36ffa4_bd391285",
       "n_csx06_36ffa4_44dc5d89",
       "n_csx06_36ffa4_eef36a56",
-      "n_csx06_36ffa4_89fa1793"
+      "n_csx06_36ffa4_89fa1793",
+      "n_csx13_7f40f8_61ffd6be"
     ],
     "sort_properties": [
       "n_csx03_71739a_efe87746",
       "n_csx03_71739a_245bfb4b",
       "n_csx03_71739a_423c56ee",
       "n_csx03_71739a_ae0abe5f",
+      "n_csx03_49d209_a325e1f2",
+      "n_csx03_49d209_34865862",
+      "n_csx03_8e6969_20e88a77",
       "n_csx06_ddd68d_a7c9a3c9"
     ],
     "bubble_sort": [
@@ -7459,17 +8227,16 @@
     "insertion_sort": [
       "n_csx03_71739a_2858fc8c",
       "n_csx03_71739a_bd862986",
-      "n_csx06_997c3d_4bbc2576"
-    ],
-    "c_operator_precedence": [
-      "n_csx03_777739_a72e8d68",
-      "n_csx03_777739_ce675d81"
-    ],
-    "c_struct_basics": [
-      "n_csx03_cf525a_0f742fe9"
-    ],
-    "c_unions": [
-      "n_csx03_cf525a_dc1d413f"
+      "n_csx06_997c3d_4bbc2576",
+      "n_csx06_347e56_34003a91",
+      "n_csx06_347e56_cc0923ab",
+      "n_csx06_347e56_96672f7a",
+      "n_csx06_347e56_c5b5e631",
+      "n_csx06_6c2ce6_05a9d994",
+      "n_csx06_6c2ce6_09045d12",
+      "n_csx06_589ac9_0c69c37b",
+      "n_csx06_c1f044_4765579d",
+      "n_csx06_e6a6c0_47d30504"
     ],
     "queue_operations": [
       "n_csx03_cf525a_f7744e2f",
@@ -7477,26 +8244,372 @@
       "n_csx03_cf525a_ca26aea7",
       "n_csx03_cf525a_1d04dc46",
       "n_csx03_cf525a_67bdb68b",
+      "n_csx03_8c06ae_eeec1c9c",
+      "n_csx03_8c06ae_f6ac6e40",
+      "n_csx03_8c06ae_93a387b2",
+      "n_csx03_a8cb64_73b8e17b",
+      "n_csx03_a8cb64_14e6356f",
+      "n_csx03_a8cb64_a0483392",
+      "n_csx03_a8cb64_6ef706ba",
+      "n_csx03_6235d6_31db0878",
+      "n_csx03_bd16a4_c5fe83b2",
       "n_csx06_e5ba27_8b362c87",
       "n_csx06_e5ba27_6be3f5c3",
       "n_csx06_e5ba27_13f1c8b9",
       "n_csx06_e5ba27_a3c4bdb7",
-      "n_csx06_e5ba27_e243c4dd"
+      "n_csx06_e5ba27_e243c4dd",
+      "n_csx06_b63657_a4f7ca12"
     ],
     "linked_queue": [
       "n_csx03_cf525a_ca26aea7",
-      "n_csx03_cf525a_1d04dc46"
+      "n_csx03_cf525a_1d04dc46",
+      "n_csx03_8c06ae_93a387b2",
+      "n_csx03_a8cb64_db723769",
+      "n_csx03_a8cb64_af5fd443"
     ],
     "circular_queue": [
-      "n_csx03_cf525a_67bdb68b"
+      "n_csx03_cf525a_67bdb68b",
+      "n_csx03_a8cb64_68414a05",
+      "n_csx03_a8cb64_a3649266",
+      "n_csx03_a8cb64_c21214df"
     ],
     "priority_queue_adt": [
       "n_csx03_cf525a_40b130e5",
       "n_csx03_cf525a_a738a0bd",
+      "n_csx03_754fb7_b62590de",
+      "n_csx03_754fb7_a8cdc26a",
+      "n_csx03_754fb7_8c09b9db",
+      "n_csx03_a5b64e_1b1decb9",
+      "n_csx03_a8cb64_5b93afae",
+      "n_csx03_a8cb64_809db77a",
+      "n_csx03_a8cb64_af5fd443",
       "n_csx06_f0c467_eb5fbfa7",
       "n_csx06_f0c467_8401d024",
       "n_csx06_f0c467_aadbd346",
-      "n_csx06_f0c467_86e732c0"
+      "n_csx06_f0c467_86e732c0",
+      "n_csx06_27d0ef_76daf9cb",
+      "n_csx06_27d0ef_c6f401aa",
+      "n_csx06_27d0ef_ed77bb6c",
+      "n_csx06_27d0ef_c7c94015",
+      "n_csx06_27d0ef_656ab00a",
+      "n_csx06_27d0ef_9badafbe",
+      "n_csx06_27d0ef_cbe1a098",
+      "n_csx06_27d0ef_2e4bb1bd",
+      "n_csx06_27d0ef_ba1141a6",
+      "n_csx06_2db103_94701ed5",
+      "n_csx06_2db103_44411e24",
+      "n_csx06_2db103_14dc57cb",
+      "n_csx06_2db103_1cfd8256",
+      "n_csx06_2db103_1d0e237d",
+      "n_csx06_2db103_b2f7c5e4",
+      "n_csx06_2db103_9471e840",
+      "n_csx06_2db103_e8e1a96c",
+      "n_csx06_2db103_7a23a3a2"
+    ],
+    "adt_interface_vs_implementation": [
+      "n_csx03_036950_fd1d5b81",
+      "n_csx03_036950_a20f3382",
+      "n_csx03_036950_5d58b761",
+      "n_csx03_82f6e1_c1371615",
+      "n_csx03_8c06ae_55a3fe7d"
+    ],
+    "step_counting": [
+      "n_csx03_036950_49373c15",
+      "n_csx03_6e098a_710c63c3",
+      "n_csx03_6e098a_c54b4a4c",
+      "n_csx03_6e098a_c72d6e9a",
+      "n_csx03_6e098a_d8aa3208",
+      "n_csx03_6e098a_477492a2",
+      "n_csx03_e8c796_dda321bd",
+      "n_csx06_6c2ce6_05a9d994",
+      "n_csx06_da5781_2d6de66f"
+    ],
+    "big_theta": [
+      "n_csx03_036950_f612b1c2",
+      "n_csx03_036950_8e0ab91b",
+      "n_csx03_036950_fd2efee9",
+      "n_csx03_6e098a_69e175c6",
+      "n_csx06_10ee33_f46efb10",
+      "n_csx06_10ee33_da456e40",
+      "n_csx06_10ee33_5f231435",
+      "n_csx06_347e56_cf125b3e",
+      "n_csx06_347e56_6f404ec0",
+      "n_csx06_6c2ce6_6d2ec5b3",
+      "n_csx06_6c2ce6_23c5c185",
+      "n_csx06_6c2ce6_3dab8a79",
+      "n_csx06_6c2ce6_b49029b6",
+      "n_csx06_da5781_8535d504"
+    ],
+    "big_omega": [
+      "n_csx03_036950_a3127b3e",
+      "n_csx03_036950_8e0ab91b",
+      "n_csx03_6e098a_69e175c6",
+      "n_csx03_bb3b21_1b20eeff",
+      "n_csx06_10ee33_a76855f8",
+      "n_csx06_10ee33_5f231435",
+      "n_csx06_6c2ce6_23c5c185",
+      "n_csx06_6c2ce6_6e594328",
+      "n_csx06_6c2ce6_49e29907",
+      "n_csx06_6c2ce6_710eeccc",
+      "n_csx06_6c2ce6_b49029b6",
+      "n_csx06_ae632e_9e2f217c",
+      "n_csx06_e6a6c0_ed61b648"
+    ],
+    "recursion_tracing": [
+      "n_csx03_10dd53_d5919d36",
+      "n_csx03_10dd53_e3fa1dae",
+      "n_csx03_82acbf_3ea04fc0",
+      "n_csx03_82acbf_7e9d311d",
+      "n_csx03_dee8be_eee90356",
+      "n_csx03_dee8be_fe7e428c",
+      "n_csx03_dee8be_626040ac",
+      "n_csx03_12cb13_9a68d281"
+    ],
+    "b_trees": [
+      "n_csx03_1c3fea_cd03b993",
+      "n_csx03_1c3fea_f6ef189d",
+      "n_csx03_1c3fea_be6bc0be",
+      "n_csx03_1c3fea_0a19553b",
+      "n_csx03_1c3fea_d1b27888",
+      "n_csx03_1c3fea_e295b363",
+      "n_csx03_1c3fea_4004a3e7",
+      "n_csx03_1c3fea_085bf9bd",
+      "n_csx03_1c3fea_05880a1f",
+      "n_csx03_1c3fea_9a9164ed",
+      "n_csx03_3a355c_df27a285",
+      "n_csx03_3a355c_8d8be302",
+      "n_csx03_3a355c_9e74d018",
+      "n_csx03_3a355c_f80b3e0d",
+      "n_csx03_3a355c_1e6221a5",
+      "n_csx03_3a355c_e3cad0f3",
+      "n_csx03_3a355c_f30af96a",
+      "n_csx03_3a355c_93db3427",
+      "n_csx03_3a355c_f053bd32",
+      "n_csx03_3a355c_ac0fa865",
+      "n_csx03_3a355c_9526eadc",
+      "n_csx03_3a355c_7a657f19",
+      "n_csx03_3a355c_83a0246d",
+      "n_csx03_3a355c_c80463b6",
+      "n_csx03_3a355c_1ebee2f6",
+      "n_csx03_3a355c_10977674",
+      "n_csx03_3a355c_92485ebf",
+      "n_csx03_3a355c_552132ef",
+      "n_csx03_3a355c_feb92c26",
+      "n_csx03_3a355c_2dc6801a",
+      "n_csx03_abf34c_6bc1650c",
+      "n_csx03_e73722_a912be8f",
+      "n_csx06_539a65_d14c203d",
+      "n_csx06_539a65_c42a9335",
+      "n_csx06_539a65_803032fe",
+      "n_csx06_539a65_6079bfb1",
+      "n_csx06_539a65_0b2c77b8",
+      "n_csx06_539a65_e8d27863",
+      "n_csx06_539a65_c217da2a",
+      "n_csx06_539a65_bf375357",
+      "n_csx06_539a65_a0edc230",
+      "n_csx06_76a193_95805fd5",
+      "n_csx06_76a193_923d58f0",
+      "n_csx06_76a193_570c1f21",
+      "n_csx06_76a193_e710e5f7",
+      "n_csx06_76a193_b466487e",
+      "n_csx06_76a193_ab00bbbf",
+      "n_csx06_76a193_40e0fff8"
+    ],
+    "merge_sort": [
+      "n_csx03_49d209_85a64062",
+      "n_csx03_49d209_bf1b4bbe",
+      "n_csx03_49d209_4b81720e",
+      "n_csx06_10ee33_af254645",
+      "n_csx06_10ee33_b7957ff2",
+      "n_csx06_10ee33_e1952df3",
+      "n_csx06_10ee33_a0f292b2",
+      "n_csx06_10ee33_a5abc055",
+      "n_csx06_10ee33_b91ca6d6",
+      "n_csx06_10ee33_40619c3f",
+      "n_csx06_25c288_3fbee45c",
+      "n_csx06_8d0216_9f0aa8e0",
+      "n_csx06_97a22c_13815ec2",
+      "n_csx06_589ac9_0c69c37b"
+    ],
+    "quick_sort": [
+      "n_csx03_49d209_7144f0b9",
+      "n_csx03_49d209_695e5ac8",
+      "n_csx03_49d209_fc5eccb9",
+      "n_csx03_49d209_75b8f9c8",
+      "n_csx03_49d209_d308d666",
+      "n_csx03_49d209_978c2840",
+      "n_csx03_49d209_a4525ab0",
+      "n_csx03_49d209_a7e70588",
+      "n_csx03_49d209_82806f73",
+      "n_csx06_62618c_69e6b816",
+      "n_csx06_62618c_f1c92bf2",
+      "n_csx06_62618c_66e579c6",
+      "n_csx06_8d0216_eea49a08",
+      "n_csx06_8d0216_2fe03a5d",
+      "n_csx06_8d0216_9d3f7a07",
+      "n_csx06_8d0216_543c009e",
+      "n_csx06_8d0216_5ff6f267",
+      "n_csx06_8d0216_2d0a7684"
+    ],
+    "heap_sort": [
+      "n_csx03_49d209_00ae0ce8",
+      "n_csx03_49d209_9bae206b",
+      "n_csx03_49d209_5bea7d12",
+      "n_csx03_49d209_8a9fa74b",
+      "n_csx03_49d209_b4e34525",
+      "n_csx03_96e370_1ca4571c",
+      "n_csx06_539a65_ac55792d",
+      "n_csx06_539a65_058bf332",
+      "n_csx06_539a65_5cf3c848",
+      "n_csx06_eab605_5f69f313"
+    ],
+    "growth_rate_ordering": [
+      "n_csx03_6e098a_137ed094",
+      "n_csx06_06cb0d_c33de61e",
+      "n_csx06_06cb0d_9e97d1c9",
+      "n_csx06_997c3d_4fccd39d",
+      "n_csx06_36ffa4_f34e2671",
+      "n_csx06_347e56_a3d477e9",
+      "n_csx06_6c2ce6_3dab8a79",
+      "n_csx06_da5781_848a0d87"
+    ],
+    "space_complexity": [
+      "n_csx03_82acbf_d9788ce4",
+      "n_csx03_a5b64e_fbc93eaf",
+      "n_csx03_a5b64e_288d0c6b",
+      "n_csx03_8a5b6e_cebcb6fa",
+      "n_csx03_96e370_1ca4571c",
+      "n_csx03_bd16a4_c5fe83b2",
+      "n_csx03_d4a537_a15f1198",
+      "n_csx06_da5781_2d6de66f",
+      "n_csx06_da5781_4d20c5fa"
+    ],
+    "prim_mst": [
+      "n_csx03_a5b64e_f0a4503b",
+      "n_csx03_a5b64e_1b1decb9",
+      "n_csx03_a5b64e_874835d6",
+      "n_csx03_a5b64e_3d341d7f",
+      "n_csx03_a5b64e_17af8102",
+      "n_csx03_a5b64e_4db6f799",
+      "n_csx06_36ffa4_cb2fd5ce",
+      "n_csx06_36ffa4_2e17b35d",
+      "n_csx06_36ffa4_801b0862",
+      "n_csx06_10d20e_2f6d35d6",
+      "n_csx06_10d20e_21a730bc",
+      "n_csx06_10d20e_d21af197",
+      "n_csx06_10d20e_2b1d8b29",
+      "n_csx06_3a6537_b05309b8"
+    ],
+    "kruskal_mst": [
+      "n_csx03_a5b64e_f0a4503b",
+      "n_csx03_a5b64e_09dd3134",
+      "n_csx03_a5b64e_8529614a",
+      "n_csx03_a5b64e_83b0a584",
+      "n_csx03_a5b64e_f22faf7c",
+      "n_csx03_a5b64e_4db6f799",
+      "n_csx06_36ffa4_7cea265e",
+      "n_csx06_36ffa4_7176d2ae",
+      "n_csx06_36ffa4_eba7cead",
+      "n_csx06_36ffa4_46dbd270",
+      "n_csx06_36ffa4_1641f360",
+      "n_csx06_36ffa4_4944105c",
+      "n_csx06_36ffa4_88a007dd",
+      "n_csx06_36ffa4_f48c71e2",
+      "n_csx06_36ffa4_801b0862",
+      "n_csx06_36ffa4_0de5ef85",
+      "n_csx06_36ffa4_a786b851",
+      "n_csx06_36ffa4_a2be049b",
+      "n_csx06_36ffa4_34010a4b",
+      "n_csx06_10d20e_2f6d35d6",
+      "n_csx06_10d20e_21a730bc",
+      "n_csx06_10d20e_996b22ac",
+      "n_csx06_10d20e_578f13d5",
+      "n_csx06_10d20e_51e8874d",
+      "n_csx06_10d20e_19d2feb3",
+      "n_csx06_10d20e_69bc3f37",
+      "n_csx06_10d20e_9c24ae1a",
+      "n_csx06_161533_7716af48",
+      "n_csx06_161533_aed09747",
+      "n_csx06_3a6537_45ec80dd",
+      "n_csx06_3a6537_8e84d12a",
+      "n_csx06_3a6537_09e3f35c",
+      "n_csx06_3a6537_f55e3711",
+      "n_csx06_3a6537_a5f89690"
+    ],
+    "disjoint_set_union": [
+      "n_csx03_a5b64e_09dd3134",
+      "n_csx06_36ffa4_7176d2ae",
+      "n_csx06_36ffa4_88a007dd",
+      "n_csx06_36ffa4_0de5ef85",
+      "n_csx06_36ffa4_41be81ba",
+      "n_csx06_36ffa4_f3d754c9",
+      "n_csx06_36ffa4_a786b851",
+      "n_csx06_36ffa4_a2be049b",
+      "n_csx06_36ffa4_4470e130",
+      "n_csx06_36ffa4_34010a4b",
+      "n_csx06_10d20e_578f13d5",
+      "n_csx06_161533_7716af48",
+      "n_csx06_161533_aed09747",
+      "n_csx06_3a6537_09e3f35c",
+      "n_csx06_3a6537_c0b59c0e",
+      "n_csx06_3a6537_58b847ee",
+      "n_csx06_3a6537_f55e3711",
+      "n_csx06_3a6537_a5f89690",
+      "n_csx06_f5bab0_ec328779"
+    ],
+    "deque": [
+      "n_csx03_a8cb64_519f9bfe",
+      "n_csx03_1f6737_8c65a1a2"
+    ],
+    "bst_delete": [
+      "n_csx03_b30ea8_48630d0b",
+      "n_csx03_b30ea8_73dd84b2",
+      "n_csx03_c1c964_7c6e6d89",
+      "n_csx03_c1c964_31cc1368",
+      "n_csx06_047990_684bc182",
+      "n_csx06_f98d47_b755d83c",
+      "n_csx06_f98d47_7bbf798c"
+    ],
+    "relation_closures": [
+      "n_csx03_ece97b_1a02a296",
+      "n_csx06_e5ba27_817416b1",
+      "n_csx06_36ffa4_d1b4635f",
+      "n_csx06_36ffa4_be338bea",
+      "n_csx06_36ffa4_184d3837",
+      "n_csx06_36ffa4_83752bb2",
+      "n_csx06_36ffa4_c9e3304d"
+    ],
+    "floyd_warshall": [
+      "n_csx03_ece97b_1a3e2df1",
+      "n_csx03_ece97b_3e745631",
+      "n_csx03_ece97b_bf00881e",
+      "n_csx03_ece97b_817112fb",
+      "n_csx06_36ffa4_d1e54318",
+      "n_csx06_36ffa4_3d1edc30",
+      "n_csx06_36ffa4_c1182d5e",
+      "n_csx06_36ffa4_5c6e90f1",
+      "n_csx06_36ffa4_2bb7df18",
+      "n_csx06_36ffa4_baecd724",
+      "n_csx06_36ffa4_de7b12c4",
+      "n_csx06_36ffa4_a4cb7fc5",
+      "n_csx06_36ffa4_d1b4635f",
+      "n_csx06_36ffa4_be338bea",
+      "n_csx06_36ffa4_184d3837",
+      "n_csx06_36ffa4_83752bb2",
+      "n_csx06_36ffa4_c9e3304d",
+      "n_csx06_02f259_99681499",
+      "n_csx06_02f259_5c69473c",
+      "n_csx06_02f259_6ffc948d",
+      "n_csx06_02f259_b3074dbc",
+      "n_csx06_02f259_78ebb765",
+      "n_csx06_02f259_db0bb271"
+    ],
+    "recursion_with_explicit_stack": [
+      "n_csx03_12cb13_9a68d281",
+      "n_csx03_e8c796_dda321bd"
+    ],
+    "tree_from_traversals": [
+      "n_csx03_248507_aeaf396f"
     ],
     "phasors": [
       "n_eex02_0ca260_6ad14048",
@@ -7703,6 +8816,11 @@
     "intercultural_neutral_language": [
       "n_hsx01_36ac20_78235bbc"
     ],
+    "statement_of_purpose": [
+      "n_hsx01_9358e7_7532a43f",
+      "n_hsx01_ecd564_77515be0",
+      "n_hsx05_de86ad_1c52c226"
+    ],
     "linear_map_definition": [
       "n_max01_056b15_1ed077b3",
       "n_max01_056b15_14f6ddaa",
@@ -7850,7 +8968,9 @@
     "maximum_likelihood": [
       "n_max02_341848_8946db6c",
       "n_max02_341848_e436ce07",
-      "n_max02_341848_7a157694"
+      "n_max02_341848_7a157694",
+      "n_csx35_c7b86d_8615b19e",
+      "n_csx35_f218cd_da2af5f5"
     ],
     "confidence_intervals": [
       "n_max02_341848_c53917c9",
@@ -7946,7 +9066,9 @@
       "n_max02_f8f489_76435d91",
       "n_max02_f8f489_18c548a3",
       "n_max02_f8f489_8c1ae73b",
-      "n_max02_f8f489_d4f88133"
+      "n_max02_f8f489_d4f88133",
+      "n_csx35_c7b86d_204e859f",
+      "n_csx35_f218cd_e266ff23"
     ],
     "poisson_distribution": [
       "n_max02_f8f489_5ec0dd8f",
@@ -8617,7 +9739,11 @@
       "n_csx06_06cb0d_6ef26c17",
       "n_csx06_06cb0d_88765402",
       "n_csx06_06cb0d_e38f20a1",
-      "n_csx06_06cb0d_a39c6c78"
+      "n_csx06_06cb0d_a39c6c78",
+      "n_csx06_b63657_b3f11f27",
+      "n_csx06_b63657_60a11411",
+      "n_csx06_b63657_542cb951",
+      "n_csx06_da5781_073078c3"
     ],
     "brute_force": [
       "n_csx06_06cb0d_61446fc6",
@@ -8625,7 +9751,8 @@
       "n_csx06_98a654_12b3398d",
       "n_csx06_98a654_0809e838",
       "n_csx06_36ffa4_589b90a1",
-      "n_csx06_36ffa4_b43e0cb7"
+      "n_csx06_36ffa4_b43e0cb7",
+      "n_csx06_62618c_870a482e"
     ],
     "greedy_choice_property": [
       "n_csx06_06cb0d_61446fc6",
@@ -8639,7 +9766,14 @@
       "n_csx06_36ffa4_b43e0cb7",
       "n_csx06_36ffa4_870aa12e",
       "n_csx06_36ffa4_f668ba2d",
-      "n_csx06_36ffa4_71744e8e"
+      "n_csx06_36ffa4_71744e8e",
+      "n_csx06_507a2c_dc6b91b4",
+      "n_csx06_738367_12883514",
+      "n_csx06_738367_adbcf21d",
+      "n_csx06_738367_0b22325d",
+      "n_csx06_738367_db85b885",
+      "n_csx06_b63657_60a11411",
+      "n_csx06_b63657_542cb951"
     ],
     "dp_principles": [
       "n_csx06_06cb0d_61446fc6",
@@ -8655,13 +9789,11 @@
       "n_csx06_36ffa4_92f2868d",
       "n_csx06_36ffa4_d044145f",
       "n_csx06_36ffa4_f668ba2d",
-      "n_csx06_36ffa4_71744e8e"
-    ],
-    "growth_rate_ordering": [
-      "n_csx06_06cb0d_c33de61e",
-      "n_csx06_06cb0d_9e97d1c9",
-      "n_csx06_997c3d_4fccd39d",
-      "n_csx06_36ffa4_f34e2671"
+      "n_csx06_36ffa4_71744e8e",
+      "n_csx06_507a2c_dc6b91b4",
+      "n_csx06_738367_db85b885",
+      "n_csx35_f218cd_85626332",
+      "n_csx35_f218cd_a17a898d"
     ],
     "matrix_chain_multiplication": [
       "n_csx06_3030cc_9349d8ad",
@@ -8675,7 +9807,8 @@
       "n_csx06_36ffa4_bea590cc",
       "n_csx06_36ffa4_92f2868d",
       "n_csx06_36ffa4_9e0275de",
-      "n_csx06_36ffa4_2875c4e5"
+      "n_csx06_36ffa4_2875c4e5",
+      "n_csx06_b29021_c4f447dd"
     ],
     "memoization_vs_tabulation": [
       "n_csx06_3030cc_1b0ce604",
@@ -8700,7 +9833,8 @@
       "n_csx06_36ffa4_69534691",
       "n_csx06_36ffa4_d14fb31c",
       "n_csx06_36ffa4_21f997ae",
-      "n_csx06_36ffa4_84f88d31"
+      "n_csx06_36ffa4_84f88d31",
+      "n_csx06_507a2c_4424f733"
     ],
     "assembly_line_scheduling": [
       "n_csx06_3030cc_dc5df3b0",
@@ -8712,7 +9846,12 @@
       "n_csx06_36ffa4_c6afd573",
       "n_csx06_36ffa4_32022807",
       "n_csx06_36ffa4_d67cfce1",
-      "n_csx06_36ffa4_85abfb71"
+      "n_csx06_36ffa4_85abfb71",
+      "n_csx06_507a2c_a78961f5",
+      "n_csx06_507a2c_477cd8ae",
+      "n_csx06_507a2c_ef154678",
+      "n_csx06_507a2c_71076b8b",
+      "n_csx06_87e2ee_2bbaff5d"
     ],
     "class_np": [
       "n_csx06_36ffa4_9a02e019",
@@ -8793,7 +9932,8 @@
     ],
     "vertex_cover": [
       "n_csx06_36ffa4_5e4d2348",
-      "n_csx06_36ffa4_6d4ab16a"
+      "n_csx06_36ffa4_6d4ab16a",
+      "n_csx06_599ea5_62a760e1"
     ],
     "las_vegas_monte_carlo": [
       "n_csx06_36ffa4_f18d6b33",
@@ -8829,14 +9969,18 @@
       "n_csx06_f0c467_2ee92b41",
       "n_csx06_f0c467_91625d49",
       "n_csx06_36ffa4_843fd9b4",
-      "n_csx06_36ffa4_d2d935cf"
+      "n_csx06_36ffa4_d2d935cf",
+      "n_csx06_507a2c_757e695b",
+      "n_csx06_738367_3b6e769b"
     ],
     "knapsack_01": [
       "n_csx06_f0c467_6573975a",
       "n_csx06_f0c467_2ee92b41",
       "n_csx06_f0c467_91625d49",
       "n_csx06_36ffa4_843fd9b4",
-      "n_csx06_36ffa4_d2d935cf"
+      "n_csx06_36ffa4_d2d935cf",
+      "n_csx06_507a2c_757e695b",
+      "n_csx06_738367_3b6e769b"
     ],
     "activity_selection": [
       "n_csx06_f0c467_892187dc",
@@ -8848,14 +9992,19 @@
       "n_csx06_36ffa4_c4e794d7",
       "n_csx06_36ffa4_518f3d10",
       "n_csx06_36ffa4_f1e092aa",
-      "n_csx06_36ffa4_4c488d9e"
+      "n_csx06_36ffa4_4c488d9e",
+      "n_csx06_507a2c_9178cf10",
+      "n_csx06_507a2c_38e9a8d8",
+      "n_csx06_738367_e53f232e",
+      "n_csx06_87e2ee_2bbaff5d"
     ],
     "travelling_salesman": [
       "n_csx06_f0c467_c33ee847",
       "n_csx06_36ffa4_975e2193",
       "n_csx06_36ffa4_032b2677",
       "n_csx06_36ffa4_870aa12e",
-      "n_csx06_36ffa4_f668ba2d"
+      "n_csx06_36ffa4_f668ba2d",
+      "n_csx06_738367_0b22325d"
     ],
     "huffman_encoding": [
       "n_csx06_f0c467_79bba1b7",
@@ -8892,12 +10041,31 @@
       "n_csx06_36ffa4_e6512e6c",
       "n_csx06_36ffa4_e21f7a23",
       "n_csx06_36ffa4_9b9fed67",
-      "n_csx06_36ffa4_aafe2039"
+      "n_csx06_36ffa4_aafe2039",
+      "n_csx06_738367_a5ae96eb",
+      "n_csx06_738367_f909fef5",
+      "n_csx06_738367_40074c25",
+      "n_csx06_738367_9f179cb9",
+      "n_csx06_738367_ae35d795",
+      "n_csx06_738367_d30bf038",
+      "n_csx06_738367_59693cc7"
     ],
     "master_theorem": [
       "n_csx06_36ffa4_0b44d370",
       "n_csx06_98a654_a6fdd106",
-      "n_csx06_98a654_b2c8088b"
+      "n_csx06_98a654_b2c8088b",
+      "n_csx06_25c288_800fee49",
+      "n_csx06_25c288_88a19b0c",
+      "n_csx06_25c288_3fbee45c",
+      "n_csx06_97a22c_a53cd847",
+      "n_csx06_97a22c_f438e343",
+      "n_csx06_97a22c_42519b0f",
+      "n_csx06_97a22c_9631e93c",
+      "n_csx06_97a22c_9cf72312",
+      "n_csx06_97a22c_13815ec2",
+      "n_csx06_3bad2a_ee802e25",
+      "n_csx06_9f07d1_66bd51f5",
+      "n_csx06_c33295_c24186ab"
     ],
     "randomized_quicksort": [
       "n_csx06_36ffa4_feaad0c8"
@@ -8907,7 +10075,8 @@
     ],
     "bloom_filter": [
       "n_csx06_36ffa4_d7fef5b9",
-      "n_csx06_36ffa4_27e3c011"
+      "n_csx06_36ffa4_27e3c011",
+      "n_csx06_3bad2a_ee802e25"
     ],
     "hash_functions": [
       "n_csx06_36ffa4_d7fef5b9",
@@ -8919,22 +10088,41 @@
       "n_csx06_98a654_b0738f28",
       "n_csx06_98a654_0c1c33a3",
       "n_csx06_98a654_a6fdd106",
-      "n_csx06_98a654_f400585d"
+      "n_csx06_98a654_f400585d",
+      "n_csx06_62618c_66e579c6",
+      "n_csx06_62618c_2e4ef88f",
+      "n_csx06_62618c_870a482e",
+      "n_csx06_62618c_4f7d3b35"
     ],
     "divide_and_conquer_pattern": [
       "n_csx06_98a654_b0738f28",
-      "n_csx06_98a654_0c1c33a3"
+      "n_csx06_98a654_0c1c33a3",
+      "n_csx06_10ee33_af254645",
+      "n_csx06_62618c_4f7d3b35",
+      "n_csx06_8d0216_6f669f8d",
+      "n_csx06_97a22c_0ddd5b83",
+      "n_csx06_b63657_60a11411",
+      "n_csx06_b63657_542cb951"
     ],
     "recurrence_from_code": [
-      "n_csx06_98a654_a6fdd106"
+      "n_csx06_98a654_a6fdd106",
+      "n_csx06_25c288_f4473408",
+      "n_csx06_25c288_3fbee45c",
+      "n_csx06_62618c_69e6b816",
+      "n_csx06_8d0216_9f0aa8e0",
+      "n_csx06_8d0216_42ff9f3b",
+      "n_csx06_97a22c_f438e343",
+      "n_csx06_97a22c_f07caf25"
     ],
     "strassen_matrix_multiplication": [
       "n_csx06_98a654_e608a04b",
-      "n_csx06_98a654_b2c8088b"
+      "n_csx06_98a654_b2c8088b",
+      "n_csx06_97a22c_a53cd847"
     ],
     "linear_time_selection": [
       "n_csx06_98a654_a9025874",
-      "n_csx06_98a654_1549b440"
+      "n_csx06_98a654_1549b440",
+      "n_csx06_97a22c_05546d58"
     ],
     "counting_sort": [
       "n_csx06_997c3d_37ac9a34",
@@ -8973,7 +10161,10 @@
       "n_csx06_a379d0_88e94b69",
       "n_csx06_a379d0_d64fb038",
       "n_csx06_a379d0_8342c40e",
-      "n_csx06_a379d0_ee1ca1eb"
+      "n_csx06_a379d0_ee1ca1eb",
+      "n_csx06_76a193_2f308e9b",
+      "n_csx06_76a193_a53d4631",
+      "n_csx06_76a193_ae62dc17"
     ],
     "comparison_sort_lower_bound": [
       "n_csx06_ddd68d_b2b21e65",
@@ -8983,49 +10174,11 @@
       "n_csx06_e5ba27_b0e9b0d3",
       "n_csx06_36ffa4_eeb13101",
       "n_csx06_36ffa4_bbc0598d",
+      "n_csx06_539a65_5cf3c848",
       "n_csx09_eb4f8f_bf4cdf95",
       "n_csx09_eb4f8f_c8652c5f",
       "n_csx09_eb4f8f_e40e48b1",
       "n_csx09_eb4f8f_26c593d7"
-    ],
-    "relation_closures": [
-      "n_csx06_e5ba27_817416b1",
-      "n_csx06_36ffa4_d1b4635f",
-      "n_csx06_36ffa4_be338bea",
-      "n_csx06_36ffa4_184d3837",
-      "n_csx06_36ffa4_83752bb2",
-      "n_csx06_36ffa4_c9e3304d"
-    ],
-    "kruskal_mst": [
-      "n_csx06_36ffa4_7cea265e",
-      "n_csx06_36ffa4_7176d2ae",
-      "n_csx06_36ffa4_eba7cead",
-      "n_csx06_36ffa4_46dbd270",
-      "n_csx06_36ffa4_1641f360",
-      "n_csx06_36ffa4_4944105c",
-      "n_csx06_36ffa4_88a007dd",
-      "n_csx06_36ffa4_f48c71e2",
-      "n_csx06_36ffa4_801b0862",
-      "n_csx06_36ffa4_0de5ef85",
-      "n_csx06_36ffa4_a786b851",
-      "n_csx06_36ffa4_a2be049b",
-      "n_csx06_36ffa4_34010a4b"
-    ],
-    "disjoint_set_union": [
-      "n_csx06_36ffa4_7176d2ae",
-      "n_csx06_36ffa4_88a007dd",
-      "n_csx06_36ffa4_0de5ef85",
-      "n_csx06_36ffa4_41be81ba",
-      "n_csx06_36ffa4_f3d754c9",
-      "n_csx06_36ffa4_a786b851",
-      "n_csx06_36ffa4_a2be049b",
-      "n_csx06_36ffa4_4470e130",
-      "n_csx06_36ffa4_34010a4b"
-    ],
-    "prim_mst": [
-      "n_csx06_36ffa4_cb2fd5ce",
-      "n_csx06_36ffa4_2e17b35d",
-      "n_csx06_36ffa4_801b0862"
     ],
     "bellman_ford": [
       "n_csx06_36ffa4_7e5ff9aa",
@@ -9038,22 +10191,19 @@
       "n_csx06_36ffa4_2aa09f9b",
       "n_csx06_36ffa4_9bc832c8",
       "n_csx06_36ffa4_4fcd0fff",
-      "n_csx06_36ffa4_0d85033b"
-    ],
-    "floyd_warshall": [
-      "n_csx06_36ffa4_d1e54318",
-      "n_csx06_36ffa4_3d1edc30",
-      "n_csx06_36ffa4_c1182d5e",
-      "n_csx06_36ffa4_5c6e90f1",
-      "n_csx06_36ffa4_2bb7df18",
-      "n_csx06_36ffa4_baecd724",
-      "n_csx06_36ffa4_de7b12c4",
-      "n_csx06_36ffa4_a4cb7fc5",
-      "n_csx06_36ffa4_d1b4635f",
-      "n_csx06_36ffa4_be338bea",
-      "n_csx06_36ffa4_184d3837",
-      "n_csx06_36ffa4_83752bb2",
-      "n_csx06_36ffa4_c9e3304d"
+      "n_csx06_36ffa4_0d85033b",
+      "n_csx06_02f259_d48a8f19",
+      "n_csx06_02f259_cff12d9a",
+      "n_csx06_02f259_99681499",
+      "n_csx06_161533_65e269e1",
+      "n_csx06_161533_e5534a2a",
+      "n_csx06_161533_132c9690",
+      "n_csx06_3a6537_3077ac4b",
+      "n_csx06_3a6537_130c3f2a",
+      "n_csx06_3a6537_54416b57",
+      "n_csx06_3a6537_c61f3c0b",
+      "n_csx06_3a6537_47732fde",
+      "n_csx06_9988f3_10ce1cfc"
     ],
     "state_space_tree": [
       "n_csx06_36ffa4_4150412a",
@@ -9069,19 +10219,24 @@
       "n_csx06_36ffa4_c7d7d7a6",
       "n_csx06_36ffa4_060ac8be",
       "n_csx06_36ffa4_712bfc68",
-      "n_csx06_36ffa4_7e73a53a"
+      "n_csx06_36ffa4_7e73a53a",
+      "n_csx06_dc34f8_c350abb3"
     ],
     "hamiltonian_cycle": [
       "n_csx06_36ffa4_975e2193",
       "n_csx06_36ffa4_5d4d16d4",
       "n_csx06_36ffa4_770589c7",
-      "n_csx06_36ffa4_ba9eb605"
+      "n_csx06_36ffa4_ba9eb605",
+      "n_csx06_43e66e_7009540d",
+      "n_csx06_599ea5_62a760e1",
+      "n_csx06_dc34f8_c350abb3"
     ],
     "graph_colouring": [
       "n_csx06_36ffa4_1db85ecf",
       "n_csx06_36ffa4_dcc0bc12",
       "n_csx06_36ffa4_e64864a9",
-      "n_csx06_36ffa4_31f9de0a"
+      "n_csx06_36ffa4_31f9de0a",
+      "n_csx06_f5bab0_ec328779"
     ],
     "euler_hamilton_paths": [
       "n_csx06_36ffa4_ba9eb605",
@@ -9118,6 +10273,56 @@
       "n_csx06_36ffa4_92020b24",
       "n_csx06_36ffa4_ee0e18ef"
     ],
+    "red_black_trees": [
+      "n_csx06_047990_6c2a8ba6",
+      "n_csx06_047990_30521de1",
+      "n_csx06_047990_684bc182",
+      "n_csx06_047990_c5eaebc5",
+      "n_csx06_047990_62636b8a",
+      "n_csx06_047990_b7880472",
+      "n_csx06_047990_12353ebc",
+      "n_csx06_047990_55c2848f",
+      "n_csx06_047990_e43aa426",
+      "n_csx06_047990_55ac1907",
+      "n_csx06_539a65_6482ac0a",
+      "n_csx06_539a65_a19118cb",
+      "n_csx06_eab605_4293b6af",
+      "n_csx06_eab605_cfff294e",
+      "n_csx06_eab605_4bd0eb4a",
+      "n_csx06_eab605_148fa005"
+    ],
+    "substitution_method": [
+      "n_csx06_25c288_f4473408",
+      "n_csx06_97a22c_f438e343",
+      "n_csx06_97a22c_f07caf25",
+      "n_csx06_97a22c_9cf72312"
+    ],
+    "recursion_tree_method": [
+      "n_csx06_25c288_0cd1ebd2",
+      "n_csx06_97a22c_f07caf25",
+      "n_csx06_9f07d1_66bd51f5",
+      "n_csx06_d488a3_1785b5d2"
+    ],
+    "loop_invariants": [
+      "n_csx06_347e56_c5b5e631",
+      "n_csx06_6c2ce6_09045d12",
+      "n_csx06_c1f044_d544c47c"
+    ],
+    "mathematical_induction": [
+      "n_csx06_539a65_a19118cb",
+      "n_csx09_eb4f8f_dd2978c7",
+      "n_csx09_eb4f8f_1eadcd6d",
+      "n_csx09_eb4f8f_13ef698f"
+    ],
+    "closest_pair_of_points": [
+      "n_csx06_97a22c_0ddd5b83"
+    ],
+    "modular_arithmetic_ops": [
+      "n_csx06_da5781_848a0d87"
+    ],
+    "branch_and_bound": [
+      "n_csx06_43e66e_7009540d"
+    ],
     "digital_vs_analog": [
       "n_csx07_46eb6c_5722865b",
       "n_csx07_46eb6c_3cc38ebf",
@@ -9138,7 +10343,8 @@
       "n_csx07_46eb6c_bc83d562",
       "n_csx07_46eb6c_7b384041",
       "n_csx07_46eb6c_73f09fc2",
-      "n_csx07_46eb6c_11568b7a"
+      "n_csx07_46eb6c_11568b7a",
+      "n_csx07_afc8a9_83856988"
     ],
     "base_conversion": [
       "n_csx07_46eb6c_1d96281d",
@@ -9229,7 +10435,8 @@
       "n_csx07_46eb6c_46f4f0a6",
       "n_csx07_46eb6c_3b45fb4f",
       "n_csx07_46eb6c_a3c62234",
-      "n_csx07_46eb6c_95bb7683"
+      "n_csx07_46eb6c_95bb7683",
+      "n_csx07_3e7768_dade9431"
     ],
     "cpu_performance_power": [
       "n_csx07_46eb6c_adac9407",
@@ -9248,7 +10455,10 @@
       "n_csx07_46eb6c_5b8984ac",
       "n_csx07_46eb6c_8c9eddb9",
       "n_csx07_46eb6c_76f678c5",
-      "n_csx07_46eb6c_46b628ce"
+      "n_csx07_46eb6c_46b628ce",
+      "n_csx07_3e7768_b98b8fdf",
+      "n_csx07_afc8a9_0363cd40",
+      "n_csx07_695a74_d7c7435b"
     ],
     "assembly_basics": [
       "n_csx07_46eb6c_aa15b812",
@@ -9264,7 +10474,8 @@
       "n_csx07_46eb6c_aff9fd28",
       "n_csx07_46eb6c_07b9eafc",
       "n_csx07_46eb6c_6773466f",
-      "n_csx07_46eb6c_3b6cc15d"
+      "n_csx07_46eb6c_3b6cc15d",
+      "n_csx07_3e7768_d70682eb"
     ],
     "verilog_sequential_fsm": [
       "n_csx07_3314a5_8a2605e1",
@@ -9282,14 +10493,19 @@
       "n_csx07_46eb6c_0ab102bf",
       "n_csx07_46eb6c_97be5258",
       "n_csx07_46eb6c_5859e663",
-      "n_csx07_46eb6c_5e0897d3"
+      "n_csx07_46eb6c_5e0897d3",
+      "n_csx07_3e7768_ce1786cf",
+      "n_csx07_afc8a9_5864d17f",
+      "n_csx07_afc8a9_6d3115ac"
     ],
     "ram_rom_types": [
       "n_csx07_46eb6c_8ecb3e9b",
       "n_csx07_46eb6c_0ab102bf",
       "n_csx07_46eb6c_3c27dc6d",
       "n_csx07_46eb6c_5a8ace42",
-      "n_csx07_46eb6c_a38121df"
+      "n_csx07_46eb6c_a38121df",
+      "n_csx07_3e7768_ce1786cf",
+      "n_csx07_afc8a9_68c2b96d"
     ],
     "mux_demux": [
       "n_csx07_46eb6c_70d8296d",
@@ -9305,7 +10521,9 @@
       "n_csx07_46eb6c_e10ca2ac",
       "n_csx07_46eb6c_9505bfeb",
       "n_csx07_46eb6c_9671f767",
-      "n_csx07_46eb6c_f127f13a"
+      "n_csx07_46eb6c_f127f13a",
+      "n_csx07_afc8a9_f604510c",
+      "n_csx07_afc8a9_83856988"
     ],
     "counters": [
       "n_csx07_46eb6c_831e7321",
@@ -9324,7 +10542,9 @@
       "n_csx07_46eb6c_cb797666",
       "n_csx07_46eb6c_7f209a50",
       "n_csx07_46eb6c_1b9284f0",
-      "n_csx07_46eb6c_7614246d"
+      "n_csx07_46eb6c_7614246d",
+      "n_csx07_495b27_1d8cfc3b",
+      "n_csx07_94b8f7_77e69491"
     ],
     "latches_flipflops": [
       "n_csx07_46eb6c_831e7321",
@@ -9361,7 +10581,8 @@
       "n_csx07_46eb6c_73a0ef46",
       "n_csx07_46eb6c_50c952ea",
       "n_csx07_46eb6c_98cc0e8a",
-      "n_csx07_46eb6c_7f209a50"
+      "n_csx07_46eb6c_7f209a50",
+      "n_csx07_afc8a9_f7290724"
     ],
     "fsm_design": [
       "n_csx07_46eb6c_0cee83bd",
@@ -9402,7 +10623,8 @@
       "n_csx07_46eb6c_e10d2797",
       "n_csx07_46eb6c_f2337153",
       "n_csx07_46eb6c_3946dcb4",
-      "n_csx07_46eb6c_e0d3b749"
+      "n_csx07_46eb6c_e0d3b749",
+      "n_csx07_3e7768_d70682eb"
     ],
     "addressing_modes": [
       "n_csx07_46eb6c_4e7806dd",
@@ -9412,7 +10634,8 @@
       "n_csx07_46eb6c_e10d2797",
       "n_csx07_46eb6c_b5142f3d",
       "n_csx07_46eb6c_a9eeee82",
-      "n_csx07_46eb6c_e0d3b749"
+      "n_csx07_46eb6c_e0d3b749",
+      "n_csx07_495b27_1d8cfc3b"
     ],
     "byte_ordering_endianness": [
       "n_csx07_46eb6c_4e7806dd"
@@ -9427,7 +10650,8 @@
       "n_csx07_46eb6c_207309cb",
       "n_csx07_46eb6c_460280c4",
       "n_csx07_46eb6c_01fc3810",
-      "n_csx07_46eb6c_f1857ef1"
+      "n_csx07_46eb6c_f1857ef1",
+      "n_csx07_695a74_d7c7435b"
     ],
     "cache_memory": [
       "n_csx07_46eb6c_0ab102bf",
@@ -9443,7 +10667,11 @@
       "n_csx07_46eb6c_a9db76d6",
       "n_csx07_46eb6c_b7384132",
       "n_csx07_46eb6c_1ac32955",
-      "n_csx07_46eb6c_41e64973"
+      "n_csx07_46eb6c_41e64973",
+      "n_csx07_afc8a9_5864d17f",
+      "n_csx07_afc8a9_f6af15be",
+      "n_csx07_afc8a9_0363cd40",
+      "n_csx07_debdee_83b0134e"
     ],
     "instruction_cycle": [
       "n_csx07_46eb6c_b4c544ea",
@@ -9466,7 +10694,8 @@
       "n_csx07_46eb6c_d886d936",
       "n_csx07_46eb6c_c9ee09be",
       "n_csx07_46eb6c_f30dfa27",
-      "n_csx07_46eb6c_2540c051"
+      "n_csx07_46eb6c_2540c051",
+      "n_csx07_afc8a9_83856988"
     ],
     "registers_shift_registers": [
       "n_csx07_46eb6c_ff46bf0a",
@@ -9488,7 +10717,8 @@
       "n_csx07_46eb6c_f127f13a",
       "n_csx07_46eb6c_911bf110",
       "n_csx07_46eb6c_1b9284f0",
-      "n_csx07_46eb6c_7614246d"
+      "n_csx07_46eb6c_7614246d",
+      "n_csx07_afc8a9_f7290724"
     ],
     "sequential_timing": [
       "n_csx07_46eb6c_f6b85fca",
@@ -9498,7 +10728,8 @@
       "n_csx07_46eb6c_e637fe16",
       "n_csx07_46eb6c_9e45c996",
       "n_csx07_46eb6c_a017bbd6",
-      "n_csx07_46eb6c_a932658d"
+      "n_csx07_46eb6c_a932658d",
+      "n_csx07_afc8a9_f7290724"
     ],
     "kmap_minimization": [
       "n_csx07_5f082b_9ad289c3",
@@ -9574,7 +10805,8 @@
       "n_csx07_5f082b_7fac9fc8",
       "n_csx07_46eb6c_ae04d27b",
       "n_csx07_46eb6c_be9eb276",
-      "n_csx07_46eb6c_1eb50ba5"
+      "n_csx07_46eb6c_1eb50ba5",
+      "n_csx07_264584_f0793cd5"
     ],
     "fsm_state_reduction": [
       "n_csx07_de11ed_0d7990d6",
@@ -9620,7 +10852,8 @@
     ],
     "comparators": [
       "n_csx07_46eb6c_9f1e65d1",
-      "n_csx07_46eb6c_24f113c4"
+      "n_csx07_46eb6c_24f113c4",
+      "n_csx07_debdee_83b0134e"
     ],
     "encoders_decoders": [
       "n_csx07_46eb6c_ae7e908f",
@@ -9633,12 +10866,15 @@
       "n_csx07_46eb6c_6befc0f1",
       "n_csx07_46eb6c_402763db",
       "n_csx07_46eb6c_0236470b",
-      "n_csx07_46eb6c_95321c41"
+      "n_csx07_46eb6c_95321c41",
+      "n_csx07_d79923_cc1f1fc0",
+      "n_csx07_fb0e5c_e756033b"
     ],
     "espresso_heuristic": [
       "n_csx07_46eb6c_ab117279",
       "n_csx07_46eb6c_8e207133",
-      "n_csx07_46eb6c_e964dd8f"
+      "n_csx07_46eb6c_e964dd8f",
+      "n_csx07_d79923_cc1f1fc0"
     ],
     "multilevel_logic_factoring": [
       "n_csx07_46eb6c_60dd0c05",
@@ -9649,11 +10885,92 @@
       "n_csx07_46eb6c_c42f6e5d",
       "n_csx07_46eb6c_29344c21"
     ],
+    "cache_mapping": [
+      "n_csx07_afc8a9_a216ecd3",
+      "n_csx07_afc8a9_6ea86ee9",
+      "n_csx07_afc8a9_f6af15be",
+      "n_csx07_afc8a9_92fdf087",
+      "n_csx07_afc8a9_a462acdd",
+      "n_csx07_afc8a9_abdb9893",
+      "note_course_architecture_cache"
+    ],
+    "cache_basics": [
+      "n_csx07_afc8a9_a216ecd3",
+      "n_csx07_afc8a9_6ea86ee9",
+      "note_course_architecture_cache"
+    ],
+    "amat": [
+      "n_csx07_afc8a9_0363cd40",
+      "note_course_architecture_cache"
+    ],
+    "cache_replacement": [
+      "n_csx07_afc8a9_abdb9893",
+      "note_course_architecture_cache"
+    ],
+    "single_cycle_datapath": [
+      "n_csx07_afc8a9_f604510c",
+      "n_csx07_afc8a9_e75f98ab",
+      "n_csx07_afc8a9_51551259",
+      "n_csx07_afc8a9_9c9c0eb8",
+      "n_csx07_afc8a9_9d90eaab"
+    ],
+    "performance_metrics": [
+      "n_csx07_afc8a9_f604510c",
+      "n_csx07_afc8a9_dae3a833",
+      "note_course_architecture_pipeline"
+    ],
+    "mips_arithmetic_memory": [
+      "n_csx07_afc8a9_e75f98ab",
+      "n_csx07_afc8a9_9c9c0eb8"
+    ],
+    "mips_branches_procedures": [
+      "n_csx07_afc8a9_51551259",
+      "n_csx07_afc8a9_9c9c0eb8"
+    ],
+    "hardwired_control": [
+      "n_csx07_afc8a9_bb9caba5"
+    ],
+    "alu_design": [
+      "n_csx07_afc8a9_bb9caba5"
+    ],
+    "mips_instruction_formats": [
+      "n_csx07_afc8a9_9d90eaab"
+    ],
+    "pipeline_basics": [
+      "n_csx07_afc8a9_dae3a833",
+      "n_csx07_afc8a9_a8f89ace",
+      "note_course_architecture_pipeline"
+    ],
+    "structural_hazards": [
+      "n_csx07_afc8a9_51a1b5ac",
+      "n_more_16e1428557d0931a1ade",
+      "note_course_architecture_pipeline"
+    ],
+    "data_hazards_forwarding": [
+      "n_csx07_afc8a9_51a1b5ac",
+      "n_csx07_afc8a9_4a49094c",
+      "note_course_architecture_pipeline"
+    ],
+    "control_hazards_branch_prediction": [
+      "n_csx07_afc8a9_51a1b5ac",
+      "n_csx07_afc8a9_a8f89ace",
+      "note_course_architecture_pipeline"
+    ],
     "ai_ethics_societal": [
-      "n_csx08_b402bc_a490bd85"
+      "n_csx08_b402bc_a490bd85",
+      "n_csx13_6715dd_357085ec",
+      "n_csx13_6715dd_6a298a4a"
     ],
     "ai_history": [
-      "n_csx08_b402bc_e3f24ad1"
+      "n_csx08_b402bc_e3f24ad1",
+      "n_csx13_d9f31a_3204f026",
+      "n_csx13_d9f31a_eae06e8d",
+      "n_csx13_d9f31a_0c78836d",
+      "n_csx13_d9f31a_2a014691",
+      "n_csx13_d9f31a_61acbc3f",
+      "n_csx21_7e8908_71240885",
+      "n_csx21_7e8908_a7c25a12",
+      "n_csx35_737fd8_0ecf70f5"
     ],
     "ai_applications": [
       "n_csx08_b402bc_44e2c49a",
@@ -9677,31 +10994,88 @@
       "n_csx08_b402bc_6973c342",
       "n_csx08_b402bc_61225018",
       "n_csx08_b402bc_0b224b67",
-      "n_csx08_b402bc_97102490"
+      "n_csx08_b402bc_97102490",
+      "n_csx13_6715dd_fce6d475",
+      "n_csx13_6715dd_3956ac6c",
+      "n_csx13_6715dd_9ce3bd5f",
+      "n_csx13_6715dd_58079143",
+      "n_csx21_7e8908_f828c483",
+      "n_csx21_7e8908_51f2ccd5",
+      "n_csx21_7e8908_0f7f271d",
+      "n_csx21_7e8908_4d3e5af7",
+      "n_csx35_737fd8_2816798e",
+      "n_csx35_737fd8_eac1dde2",
+      "n_csx35_737fd8_d0524838",
+      "n_csx35_737fd8_9ce54cbd",
+      "n_csx35_737fd8_87f0bca0",
+      "n_csx35_737fd8_49d962e7"
     ],
     "supervised_vs_unsupervised": [
       "n_csx08_b402bc_1243732e",
       "n_csx08_b402bc_00aeadcf",
       "n_csx08_b402bc_6d1215f3",
-      "n_csx08_b402bc_1c115afc"
+      "n_csx08_b402bc_1c115afc",
+      "n_csx13_6715dd_ea036015",
+      "n_csx21_7e8908_a6c80b7e",
+      "n_csx21_7e8908_ad042dd3",
+      "n_csx35_737fd8_bd5e49c9",
+      "n_csx35_c7b86d_8c386619"
     ],
     "overfitting_underfitting": [
       "n_csx08_b402bc_d3a1c2dd",
       "n_csx08_b402bc_af269ee0",
       "n_csx08_b402bc_e0c183d0",
       "n_csx08_b402bc_59f8db84",
-      "n_csx08_b402bc_6055d147"
+      "n_csx08_b402bc_6055d147",
+      "n_csx35_4fc899_6aa3a12b",
+      "n_csx35_4fc899_ec6520fd",
+      "n_csx35_4fc899_a2aa313e",
+      "n_csx35_c7b86d_f1ad8888",
+      "n_csx35_c7b86d_8615b19e"
     ],
     "train_test_split_cv": [
       "n_csx08_b402bc_af269ee0",
       "n_csx08_b402bc_59f8db84",
-      "n_csx08_b402bc_6055d147"
+      "n_csx08_b402bc_6055d147",
+      "n_csx21_7e8908_8f95d47e",
+      "n_csx35_4fc899_cc6f68dc",
+      "n_csx35_b7686b_176facf9",
+      "n_csx35_c7b86d_f1ad8888"
     ],
     "neural_network_intro": [
-      "n_csx08_b402bc_5ab96d8a"
+      "n_csx08_b402bc_5ab96d8a",
+      "n_csx13_157b8d_9a133a20",
+      "n_csx13_157b8d_20947712",
+      "n_csx13_157b8d_00b1b0c3",
+      "n_csx13_157b8d_4fb81eb3",
+      "n_csx13_157b8d_8d93c6e5",
+      "n_csx13_157b8d_a7e98cdc",
+      "n_csx13_157b8d_1266c7da",
+      "n_csx13_6715dd_d6a7abd0",
+      "n_csx13_6715dd_aa07cbf8",
+      "n_csx13_6715dd_878c6a40",
+      "n_csx13_d9f31a_eae06e8d",
+      "n_csx13_d9f31a_226b492f",
+      "n_csx13_d9f31a_d156e479",
+      "n_csx13_d9f31a_d6e67d2c",
+      "n_csx13_d9f31a_216df2ad",
+      "n_csx13_d9f31a_78688931",
+      "n_csx21_7e8908_e6201b70",
+      "n_csx21_7e8908_88dd5eba",
+      "n_csx21_7e8908_b39c13f4"
     ],
     "cnn_intro": [
-      "n_csx08_b402bc_6973c342"
+      "n_csx08_b402bc_6973c342",
+      "n_csx13_6715dd_878c6a40",
+      "n_csx13_f4415c_260381ae",
+      "n_csx13_f4415c_8619e95e",
+      "n_csx13_f4415c_2ff28894",
+      "n_csx13_f4415c_2d6be47b",
+      "n_csx13_f4415c_f9f06e84",
+      "n_csx13_f4415c_f2ab7b06",
+      "n_csx13_f4415c_1c00c183",
+      "n_csx21_7e8908_e6201b70",
+      "n_csx21_7e8908_728f07fd"
     ],
     "handshaking_degree": [
       "n_csx09_eb4f8f_b5751050",
@@ -9712,33 +11086,796 @@
       "n_csx09_eb4f8f_0fd3484b",
       "n_csx09_eb4f8f_d288e279"
     ],
-    "mathematical_induction": [
-      "n_csx09_eb4f8f_dd2978c7",
-      "n_csx09_eb4f8f_1eadcd6d",
-      "n_csx09_eb4f8f_13ef698f"
-    ],
     "planar_graphs": [
       "n_csx09_eb4f8f_d99cd5ca",
       "n_csx09_eb4f8f_3d1c2ca4"
+    ],
+    "regex_automata_equivalence": [
+      "n_csx11_4e20d3_bacf94c1",
+      "n_csx11_4e20d3_c2e16c8a",
+      "n_csx11_4e20d3_46704146",
+      "n_csx11_4e20d3_0c1715bf",
+      "n_csx11_4e20d3_60fc5b92",
+      "n_csx11_e388ef_b1e5c5d2",
+      "n_csx11_e388ef_87572f02",
+      "n_csx11_e388ef_75db7bc4",
+      "n_csx11_e388ef_6751e64a"
+    ],
+    "nfa_to_dfa": [
+      "n_csx11_4e20d3_eafadd11",
+      "n_csx11_abb2a8_9d5218b0",
+      "n_csx11_abb2a8_a410e988",
+      "n_csx11_abb2a8_24df795e",
+      "n_csx11_abb2a8_19aae9bb",
+      "n_csx11_abb2a8_1d4dabeb",
+      "n_csx11_abb2a8_f27bed3f",
+      "n_csx11_abb2a8_1933e82a",
+      "n_csx11_abb2a8_1c3fb05a",
+      "note_course_automata_finite_state"
+    ],
+    "dfa": [
+      "n_csx11_4e20d3_46704146",
+      "n_csx11_4e20d3_0c1715bf",
+      "n_csx11_4e20d3_60fc5b92",
+      "n_csx11_abb2a8_496d4ee9",
+      "n_csx11_abb2a8_b685a957",
+      "n_csx11_abb2a8_512d9965",
+      "n_csx11_abb2a8_76cb01d2",
+      "n_csx11_abb2a8_c0699d3a",
+      "n_csx11_abb2a8_24df795e",
+      "n_csx11_03db7b_a6b2929a",
+      "n_csx11_474522_fe5842da",
+      "n_csx11_60dc14_a8c6938e",
+      "n_csx11_958c46_4f93d0dd",
+      "n_csx22_9c90dc_a5e705b9",
+      "note_course_automata_finite_state"
+    ],
+    "strings_languages": [
+      "n_csx11_abb2a8_496d4ee9",
+      "note_course_automata_finite_state"
+    ],
+    "chomsky_hierarchy": [
+      "n_csx11_abb2a8_84d04975",
+      "n_csx11_474522_fe5842da"
+    ],
+    "dfa_minimization": [
+      "n_csx11_abb2a8_7bc9d3e4",
+      "note_course_automata_finite_state"
+    ],
+    "grammars_derivations": [
+      "n_csx11_b67f2e_1021e9d0",
+      "n_csx22_6b7332_8ff127ec"
+    ],
+    "parse_trees_ambiguity": [
+      "n_csx11_b67f2e_ef83ec72",
+      "n_csx11_b67f2e_f34dd29b",
+      "n_csx22_6b7332_8ff127ec",
+      "n_csx22_6b7332_cb695270"
+    ],
+    "cfg_design": [
+      "n_csx11_b67f2e_a545a744",
+      "n_csx11_b67f2e_c72cd310",
+      "n_csx11_b67f2e_5dc5ff3f",
+      "n_csx22_6b7332_5a5fafb9"
+    ],
+    "pumping_lemma_cfl": [
+      "n_csx11_b67f2e_4ed8e941",
+      "n_csx11_1f9663_900f63e7"
+    ],
+    "regular_expressions": [
+      "n_csx11_e388ef_b1e5c5d2",
+      "n_csx11_e388ef_17c9ad74",
+      "n_csx11_e388ef_89e1fd82",
+      "n_csx11_e388ef_13d8727d",
+      "n_csx11_e388ef_6fe2f3c8",
+      "n_csx11_f15733_a89cdf39",
+      "n_csx11_03db7b_a6b2929a",
+      "n_csx11_60dc14_a8c6938e",
+      "n_csx11_958c46_4f93d0dd",
+      "n_csx14_557451_f62fed2d",
+      "n_csx14_557451_05fdfdd3",
+      "n_csx14_557451_497b4f2e",
+      "n_csx14_557451_fee42091",
+      "n_csx14_557451_b5827e0a",
+      "n_csx14_557451_e73e2991",
+      "n_csx22_9c90dc_f6684474"
+    ],
+    "pumping_lemma_regular": [
+      "n_csx11_f15733_a89cdf39"
+    ],
+    "pda": [
+      "n_csx11_f15733_bcccc1a2",
+      "n_csx11_f15733_56e4a870",
+      "n_csx11_f15733_d6068504",
+      "n_csx11_f15733_527c4bd8",
+      "n_csx11_f15733_9e96343d",
+      "n_more_dda832ac0e2f9e8d6f95"
+    ],
+    "pda_cfg_equivalence": [
+      "n_csx11_f15733_bcccc1a2",
+      "n_more_286e8672980ba331509d"
+    ],
+    "dpda": [
+      "n_csx11_f15733_56e4a870",
+      "n_csx11_f15733_d6068504",
+      "n_more_dda832ac0e2f9e8d6f95"
+    ],
+    "regular_grammars": [
+      "n_csx11_1f9663_900f63e7"
     ],
     "relational_calculus": [
       "n_csx12_1212f8_70142241",
       "n_csx12_1212f8_094874a3",
       "n_csx12_1212f8_7fda3c02",
-      "n_csx12_1212f8_dc899313"
+      "n_csx12_1212f8_dc899313",
+      "n_csx12_d668c9_309a636b",
+      "n_csx12_46fad8_1d58dac7"
     ],
     "relational_algebra": [
       "n_csx12_1212f8_70142241",
-      "n_csx12_1212f8_dc899313"
+      "n_csx12_1212f8_dc899313",
+      "n_csx12_5e0bb3_26021ba0",
+      "n_csx12_8798f1_1ec536be",
+      "n_csx12_8798f1_f0f4d2cf",
+      "n_csx12_8798f1_d4fc8178",
+      "n_csx12_d668c9_309a636b",
+      "n_csx12_d668c9_12752ecc",
+      "n_csx12_d668c9_bbaf2249",
+      "n_csx12_d668c9_94fa9338",
+      "n_csx12_d668c9_ed9db120",
+      "n_csx12_d668c9_2011f6ed",
+      "n_csx12_d668c9_94b72370",
+      "n_csx12_d668c9_b05475e9",
+      "n_csx12_d668c9_8cd440f0",
+      "n_csx12_d668c9_d0a6f4e2",
+      "n_csx12_d668c9_365a0a17",
+      "n_csx12_46fad8_1d58dac7",
+      "n_csx12_bed116_0b31d3f9"
     ],
     "quantifiers": [
       "n_csx12_1212f8_094874a3"
+    ],
+    "integrity_constraints": [
+      "n_csx12_59d993_12087699",
+      "n_csx12_59d993_b3afd7cb",
+      "n_csx12_59d993_6cf02a7f",
+      "n_csx12_59d993_cc8ed6c2",
+      "n_csx12_59d993_febc5346",
+      "n_csx12_5e0bb3_2c47aa6e",
+      "n_csx12_5e0bb3_0d4b338b",
+      "n_csx12_8798f1_2ce9e291",
+      "n_csx12_8798f1_74361f44",
+      "n_csx12_8798f1_7afa4916",
+      "n_csx12_dab26a_24c9a67d",
+      "n_csx12_439169_5249b60c"
+    ],
+    "relations_keys": [
+      "n_csx12_59d993_b3afd7cb",
+      "n_csx12_59d993_6cf02a7f",
+      "n_csx12_59d993_ec9b41f2",
+      "n_csx12_5e0bb3_2c47aa6e",
+      "n_csx12_8798f1_2ce9e291",
+      "n_csx12_8798f1_c6085616",
+      "n_csx12_8798f1_74361f44",
+      "n_csx12_cec6ee_ab95a776",
+      "n_csx12_dab26a_4829317e"
+    ],
+    "er_to_relational": [
+      "n_csx12_59d993_192be5b5",
+      "n_csx12_59d993_9699653d",
+      "n_csx12_59d993_bdfedef0",
+      "n_csx12_59d993_e434b58d",
+      "n_csx12_cec6ee_18305e0e",
+      "n_csx12_dab26a_830c5188",
+      "n_csx12_1d9a3e_753ccc27",
+      "n_csx12_439169_5249b60c"
+    ],
+    "er_relationships_cardinality": [
+      "n_csx12_59d993_9699653d",
+      "n_csx12_59d993_febc5346",
+      "n_csx12_59d993_e434b58d",
+      "n_csx12_cec6ee_88ef06b5",
+      "n_csx12_cec6ee_e218da56",
+      "n_csx12_cec6ee_9a581d21",
+      "n_csx12_cec6ee_b049bd8c",
+      "n_csx12_cec6ee_d0cf6acb",
+      "n_csx12_cec6ee_3c32a86f",
+      "n_csx12_cec6ee_f9f862d8",
+      "n_csx12_cec6ee_950d804c",
+      "n_csx12_dab26a_9c11e06a"
+    ],
+    "er_weak_entities_specialization": [
+      "n_csx12_59d993_bdfedef0",
+      "n_csx12_cec6ee_b9d4a1ba",
+      "n_csx12_cec6ee_b049bd8c",
+      "n_csx12_cec6ee_d0cf6acb",
+      "n_csx12_cec6ee_f9f862d8",
+      "n_csx12_cec6ee_ef7a651a",
+      "n_csx12_cec6ee_18305e0e"
+    ],
+    "sql_views": [
+      "n_csx12_59d993_013f56c8",
+      "n_csx12_5e0bb3_0d4b338b",
+      "n_csx12_bed116_0b31d3f9"
+    ],
+    "db_security_users": [
+      "n_csx12_59d993_013f56c8"
+    ],
+    "database_models": [
+      "n_csx12_59d993_ec9b41f2",
+      "n_csx12_8798f1_779088d8",
+      "n_csx12_dab26a_44441652",
+      "n_csx12_dab26a_50e80257",
+      "n_csx12_dab26a_32d4d3d9"
+    ],
+    "sql_ddl": [
+      "n_csx12_5e0bb3_35fc23c9"
+    ],
+    "sql_dml": [
+      "n_csx12_5e0bb3_35fc23c9",
+      "n_csx12_5e0bb3_7d49fa05"
+    ],
+    "sql_select_where": [
+      "n_csx12_5e0bb3_220b22ec",
+      "n_csx12_5e0bb3_0d194ddb"
+    ],
+    "sql_aggregation": [
+      "n_csx12_5e0bb3_6a2b5e5e",
+      "n_csx12_8798f1_d4fc8178"
+    ],
+    "sql_joins": [
+      "n_csx12_5e0bb3_3b4fe339",
+      "n_csx12_bfc41c_892929c1"
+    ],
+    "sql_subqueries": [
+      "n_csx12_5e0bb3_783b724c"
+    ],
+    "er_entities_attributes": [
+      "n_csx12_cec6ee_88ef06b5",
+      "n_csx12_cec6ee_b9d4a1ba",
+      "n_csx12_cec6ee_f63de306",
+      "n_csx12_cec6ee_d0cf6acb",
+      "n_csx12_cec6ee_3c32a86f",
+      "n_csx12_cec6ee_f9f862d8",
+      "n_csx12_cec6ee_790cf67b",
+      "n_csx12_cec6ee_18305e0e",
+      "n_csx12_dab26a_9c11e06a",
+      "n_csx12_dab26a_302bcee5"
+    ],
+    "query_optimization": [
+      "n_csx12_d668c9_365a0a17",
+      "n_csx12_dab26a_68805375"
+    ],
+    "dbms_vs_files": [
+      "n_csx12_dab26a_ba184cde",
+      "n_csx12_dab26a_9ff8c301",
+      "n_csx12_dab26a_24c9a67d",
+      "n_csx12_dab26a_ec7e1cd2",
+      "n_csx12_dab26a_9dad9ddb",
+      "n_csx12_dab26a_32d4d3d9"
+    ],
+    "concurrency_control_locking": [
+      "n_csx12_dab26a_24c9a67d"
+    ],
+    "db_architecture": [
+      "n_csx12_dab26a_ec7e1cd2",
+      "n_csx12_dab26a_2655a575"
+    ],
+    "acid_properties": [
+      "n_csx12_dab26a_80672421",
+      "n_csx12_dab26a_3f2cef19",
+      "note_priority_software_acid_properties"
+    ],
+    "big_data_warehousing": [
+      "n_csx12_dab26a_50e80257"
+    ],
+    "schema_design_practice": [
+      "n_csx12_dab26a_302bcee5"
     ],
     "ai_definitions": [
       "n_csx13_6003f9_7bafebfc",
       "n_csx13_6003f9_47287a2c",
       "n_csx13_6003f9_8c2806bb",
-      "n_csx13_6003f9_194d6ea6"
+      "n_csx13_6003f9_194d6ea6",
+      "n_csx13_6715dd_45ea4e5c",
+      "n_csx21_7e8908_5f0d4190"
+    ],
+    "regression_metrics": [
+      "n_csx13_157b8d_977e5e20"
+    ],
+    "problem_formulation": [
+      "n_csx13_64e5c4_5b06a45d",
+      "n_csx13_64e5c4_e509143e",
+      "n_csx13_df793a_4fb464cd"
+    ],
+    "bfs_search_ai": [
+      "n_csx13_64e5c4_b91b5f70",
+      "n_csx13_64e5c4_bf066311",
+      "n_csx13_64e5c4_7514637f",
+      "n_csx13_64e5c4_5a209920",
+      "n_csx13_64e5c4_b8343b9b",
+      "n_csx13_7f40f8_b85db80a",
+      "n_csx13_7f40f8_4c48871d"
+    ],
+    "dfs_iterative_deepening": [
+      "n_csx13_64e5c4_957bdacd",
+      "n_csx13_64e5c4_ef765b92",
+      "n_csx13_64e5c4_7514637f",
+      "n_csx13_64e5c4_5a209920",
+      "n_csx13_64e5c4_cb92890a",
+      "n_csx13_64e5c4_c1028d86",
+      "n_csx13_64e5c4_cd0531f6",
+      "n_csx13_64e5c4_94bec7e7",
+      "n_csx13_64e5c4_f02ab879",
+      "n_csx13_64e5c4_f0a1fedc",
+      "n_csx13_64e5c4_57083124",
+      "n_csx13_64e5c4_b8343b9b",
+      "n_csx13_7f40f8_61ffd6be",
+      "n_csx13_7f40f8_b85db80a",
+      "n_csx13_7f40f8_4c48871d",
+      "n_csx13_7f40f8_98093a31",
+      "n_csx13_7f40f8_781c16f6",
+      "n_csx13_7f40f8_6a0946b1",
+      "n_csx13_7f40f8_57ec9001",
+      "n_csx13_1b7d6b_e6bd3238",
+      "n_csx13_219218_62e7ffee"
+    ],
+    "uniform_cost_search": [
+      "n_csx13_64e5c4_6e77c834",
+      "n_csx13_64e5c4_4d64ab89",
+      "n_csx13_64e5c4_c2a37a17",
+      "n_csx13_64e5c4_ff72a6f6",
+      "n_csx13_64e5c4_e2db5a39",
+      "n_csx13_64e5c4_7ff38cbd",
+      "n_csx13_1b7d6b_e6bd3238",
+      "n_csx13_219218_62e7ffee"
+    ],
+    "ai_application_case_studies": [
+      "n_csx13_6715dd_fce6d475",
+      "n_csx13_6715dd_3956ac6c",
+      "n_csx13_6715dd_9ce3bd5f"
+    ],
+    "ai_ml_dl_ds_relations": [
+      "n_csx13_6715dd_ef8ddacb",
+      "n_csx21_7e8908_5f0d4190",
+      "n_csx21_7e8908_a8d5156c"
+    ],
+    "rnn_intro": [
+      "n_csx13_6715dd_878c6a40",
+      "n_csx21_7e8908_728f07fd"
+    ],
+    "agent_types": [
+      "n_csx13_8939bf_9ca496b0",
+      "n_csx13_8939bf_f97eca28",
+      "n_csx13_8939bf_a8afc0fe",
+      "n_csx13_8939bf_e6d45071",
+      "n_csx13_9576c2_af63e10a",
+      "n_csx13_dc2726_6ab7a06f",
+      "n_csx13_df793a_4fb464cd",
+      "n_csx21_7e8908_b444213a"
+    ],
+    "environment_properties": [
+      "n_csx13_8939bf_89796122",
+      "n_csx13_8939bf_67ebfc32"
+    ],
+    "decision_tree_id3": [
+      "n_csx13_45208d_5780a3f9",
+      "n_csx13_dc2726_6ab7a06f",
+      "n_csx13_e276b6_22813962"
+    ],
+    "csp_formulation": [
+      "n_csx13_45208d_5780a3f9",
+      "n_csx13_fe63ce_bc028b06"
+    ],
+    "csp_backtracking": [
+      "n_csx13_9576c2_af63e10a",
+      "n_csx13_fe63ce_bc028b06"
+    ],
+    "forward_backward_chaining": [
+      "n_csx13_e276b6_22813962"
+    ],
+    "x_matrix_multiplication": [
+      "n_csx13_e276b6_22813962"
+    ],
+    "text_processing_tools": [
+      "n_csx14_557451_f62fed2d",
+      "n_csx14_557451_05fdfdd3",
+      "n_csx14_557451_497b4f2e",
+      "n_csx14_557451_fee42091",
+      "n_csx14_557451_b5827e0a",
+      "n_csx14_557451_26417868",
+      "n_csx14_557451_e73e2991",
+      "n_csx14_d333cf_e15cf188",
+      "n_csx14_d333cf_661fa333",
+      "n_csx14_58869a_abd3a938"
+    ],
+    "unix_filesystem_basics": [
+      "n_csx14_d333cf_42c7461c",
+      "n_csx14_d333cf_0811bb6f",
+      "n_csx14_58869a_abd3a938",
+      "note_course_it_workshop_shell"
+    ],
+    "shell_commands_utilities": [
+      "n_csx14_d333cf_42c7461c",
+      "n_csx14_d333cf_0811bb6f",
+      "note_course_it_workshop_shell"
+    ],
+    "deadlock_detection_recovery": [
+      "n_csx19_098b7a_b948c7c3"
+    ],
+    "deadlock_prevention": [
+      "n_csx19_098b7a_b948c7c3"
+    ],
+    "process_concept": [
+      "n_csx19_15dea1_4b34a169",
+      "n_csx19_926549_11bd778f",
+      "n_csx19_d1e4d4_db5176f5",
+      "note_course_os_scheduling"
+    ],
+    "file_operations_access": [
+      "n_csx19_15dea1_4b34a169",
+      "n_csx19_ce8503_4b625abb"
+    ],
+    "ipc": [
+      "n_csx19_1ca8ac_c3545710",
+      "n_csx19_394130_7e6695dd",
+      "n_csx19_5026ea_89901d59",
+      "n_csx19_926549_11bd778f"
+    ],
+    "file_allocation_methods": [
+      "n_csx19_1ca8ac_c3545710"
+    ],
+    "critical_section_problem": [
+      "n_csx19_1dac5f_830f51ae"
+    ],
+    "process_creation": [
+      "n_csx19_394130_7e6695dd",
+      "n_csx19_5026ea_89901d59",
+      "n_csx19_65d7be_7fffb74b",
+      "n_csx19_aba5d4_55d84062",
+      "n_csx19_d1e4d4_db5176f5"
+    ],
+    "thread_synchronization": [
+      "n_csx19_5026ea_89901d59"
+    ],
+    "paging": [
+      "n_csx19_6046e3_169b6b77",
+      "n_csx19_8d44a0_d9b226a3",
+      "n_csx19_aba5d4_55d84062",
+      "note_course_os_virtual_memory"
+    ],
+    "disk_scheduling": [
+      "n_csx19_6046e3_169b6b77",
+      "n_csx19_b9ca9c_c6643360"
+    ],
+    "context_switching": [
+      "n_csx19_65d7be_7fffb74b",
+      "n_csx19_f0db83_1d6c91e6",
+      "note_course_os_scheduling"
+    ],
+    "contiguous_allocation": [
+      "n_csx19_8d44a0_d9b226a3"
+    ],
+    "free_space_management": [
+      "n_csx19_b9ca9c_c6643360"
+    ],
+    "classic_sync_problems": [
+      "n_csx19_ce8503_4b625abb"
+    ],
+    "priority_round_robin": [
+      "n_csx19_d1e4d4_db5176f5",
+      "n_more_3ca9ae0d0aaddc4d9455",
+      "note_course_os_scheduling"
+    ],
+    "multilevel_queue_scheduling": [
+      "n_csx19_f0db83_1d6c91e6"
+    ],
+    "data_collection": [
+      "n_csx21_7e8908_e60b644a",
+      "n_csx21_7e8908_f828c483",
+      "n_csx21_7e8908_1341508c",
+      "n_csx35_737fd8_470e50a4"
+    ],
+    "ml_definition_tasks": [
+      "n_csx21_7e8908_ab900f12",
+      "n_csx21_7e8908_625bbe5b",
+      "n_csx21_7e8908_0f7f271d",
+      "n_csx21_7e8908_40c36072",
+      "n_csx21_7e8908_8f95d47e",
+      "n_csx21_4f2276_3d5ef252",
+      "n_csx21_4f2276_48959f21",
+      "n_csx21_4f2276_501d080a",
+      "n_csx21_4f2276_c43aa78c",
+      "n_csx35_4fc899_ba80a715",
+      "n_csx35_c7b86d_8c386619",
+      "note_course_ml_linear_regression"
+    ],
+    "linear_regression_intro": [
+      "n_csx21_7e8908_ad042dd3"
+    ],
+    "logistic_regression_intro": [
+      "n_csx21_7e8908_ad042dd3"
+    ],
+    "kmeans_intro": [
+      "n_csx21_7e8908_e013eba2"
+    ],
+    "pca": [
+      "n_csx21_086144_bfb1496d",
+      "n_csx21_388f38_d80907be",
+      "note_priority_ai_pca"
+    ],
+    "random_forest": [
+      "n_csx21_0bc986_03c90b65",
+      "n_csx21_3fca9a_68603a07",
+      "n_csx21_97b5bd_1c38a8de"
+    ],
+    "bagging": [
+      "n_csx21_0cd829_6bca3538",
+      "n_csx21_97b5bd_1c38a8de",
+      "n_csx21_f04f9f_29fb6f05",
+      "n_csx35_b7686b_33f61029",
+      "n_csx35_b7686b_f70ab65e",
+      "n_csx35_b7686b_b9e05dbe"
+    ],
+    "cluster_evaluation": [
+      "n_csx21_0dbf13_0ea7a26c"
+    ],
+    "dav_cluster_evaluation": [
+      "n_csx21_0dbf13_0ea7a26c"
+    ],
+    "max_margin_classifier": [
+      "n_csx21_13978d_428ba190"
+    ],
+    "kernel_trick": [
+      "n_csx21_13978d_428ba190"
+    ],
+    "semi_supervised_learning": [
+      "n_csx21_3fca9a_68603a07",
+      "n_csx21_4f2276_501d080a"
+    ],
+    "hierarchical_clustering": [
+      "n_csx21_68353e_b8438ed6",
+      "n_csx21_68353e_bd296b3f",
+      "n_csx21_7bb3e0_3807aa4f",
+      "n_csx21_a51bf2_d131ca01"
+    ],
+    "kmeans_algorithm": [
+      "n_csx21_68353e_b8438ed6"
+    ],
+    "dav_hierarchical": [
+      "n_csx21_7bb3e0_3807aa4f",
+      "n_csx21_a51bf2_d131ca01",
+      "n_csx21_cac6f1_65a1cd47"
+    ],
+    "three_address_code": [
+      "n_csx22_3b4189_054d0cc7",
+      "n_csx22_3b4189_4f5cc3b6",
+      "n_csx22_3b4189_ad4ca96a",
+      "n_csx22_3b4189_1d9601d3"
+    ],
+    "ssa_form": [
+      "n_csx22_3b4189_1d51ab74"
+    ],
+    "type_checking": [
+      "n_csx22_3b4189_69a2f1f7",
+      "n_csx22_3b4189_c278bb12",
+      "n_csx22_3b4189_5ba39ddd",
+      "n_csx22_3b4189_64c152c6",
+      "n_csx22_3b4189_f22e1b1b",
+      "n_csx22_3b4189_6393da68",
+      "n_csx22_90547b_25bb8118"
+    ],
+    "attribute_grammars_sdd": [
+      "n_csx22_3b4189_c278bb12",
+      "n_csx22_3b4189_d6b4ad60",
+      "n_csx22_3b4189_6d31f1ef",
+      "n_csx22_3b4189_ea0d1e4d",
+      "n_csx22_3b4189_5f141e96",
+      "n_csx22_90547b_8221ce7c",
+      "n_csx22_90547b_8068c9d8",
+      "n_csx22_90547b_2d19a550",
+      "n_csx22_90547b_96898753",
+      "n_csx22_90547b_a9e245c9",
+      "n_csx22_90547b_5ef49515",
+      "n_csx22_90547b_a850de9c",
+      "n_csx22_90547b_a6584b83"
+    ],
+    "symbol_tables": [
+      "n_csx22_3b4189_d6b4ad60",
+      "n_csx22_3b4189_684423e2",
+      "n_csx22_3b4189_6d31f1ef",
+      "n_csx22_3b4189_5ba39ddd",
+      "n_csx22_3b4189_6393da68",
+      "n_csx22_90547b_a850de9c"
+    ],
+    "runtime_environment": [
+      "n_csx22_3b4189_684423e2",
+      "n_csx22_3b4189_61b21ed4"
+    ],
+    "translation_schemes": [
+      "n_csx22_3b4189_ea0d1e4d",
+      "n_csx22_3b4189_5f141e96",
+      "n_csx22_3b4189_5ad3c1c3",
+      "n_csx22_3b4189_dc8c7af5",
+      "n_csx22_3b4189_6bee08d1",
+      "n_csx22_3b4189_7950a0b2",
+      "n_csx22_3b4189_04ec511e",
+      "n_csx22_3b4189_58f5a232",
+      "n_csx22_3b4189_1d9601d3",
+      "n_csx22_3b4189_73427c7b",
+      "n_csx22_3b4189_bd099bb2",
+      "n_csx22_3b4189_c75c770e",
+      "n_csx22_3b4189_fb4c226a",
+      "n_csx22_3b4189_5de3d1df",
+      "n_csx22_3b4189_a0f2a59e",
+      "n_csx22_3b4189_3c1b6aa1",
+      "n_csx22_3b4189_7894749e",
+      "n_csx22_3b4189_f2c6b8ab",
+      "n_csx22_3b4189_c34877d3",
+      "n_csx22_3b4189_9de3653d",
+      "n_csx22_3b4189_01131a79",
+      "n_csx22_3b4189_810f072c",
+      "n_csx22_3b4189_1ddd54c2",
+      "n_csx22_3b4189_8716f7fc",
+      "n_csx22_3b4189_4c35d7e9",
+      "n_csx22_3b4189_1f4f000d",
+      "n_csx22_3b4189_9905a3c8",
+      "n_csx22_3b4189_82a1c122",
+      "n_csx22_3b4189_42bff729",
+      "n_csx22_3b4189_61b21ed4",
+      "n_csx22_90547b_31d8fda2",
+      "n_csx22_90547b_35c2ddfb",
+      "n_csx22_90547b_553ae910"
+    ],
+    "compiler_phases": [
+      "n_csx22_6b7332_f45a7b6b",
+      "n_csx22_90547b_8221ce7c",
+      "n_csx22_9c90dc_d642583d",
+      "note_course_compiler_front_end"
+    ],
+    "grammar_transformations": [
+      "n_csx22_6b7332_cb695270",
+      "n_csx22_6b7332_53db002b",
+      "n_csx22_6b7332_73c65f74",
+      "n_csx22_6b7332_df145cb1",
+      "n_csx22_6b7332_f8fc9852"
+    ],
+    "ll1_parsing": [
+      "n_csx22_6b7332_cb830478",
+      "n_csx22_6b7332_8ec65a98",
+      "n_csx22_6b7332_0a86553f",
+      "n_csx22_6b7332_1e012c34",
+      "n_csx22_6b7332_84184e92",
+      "n_csx22_6b7332_f877c45e",
+      "n_csx22_6b7332_7ed14311",
+      "n_csx22_6b7332_bae63ff5",
+      "n_csx22_6b7332_3a1a0006",
+      "n_csx22_6b7332_d26ac73b",
+      "n_csx22_6b7332_c492b6cc"
+    ],
+    "recursive_descent": [
+      "n_csx22_6b7332_8ec65a98",
+      "n_csx22_6b7332_7c822fdb",
+      "n_csx22_6b7332_0a86553f",
+      "n_csx22_6b7332_7ed14311",
+      "n_csx22_3f450c_d29b872d",
+      "n_csx22_52d3ce_6d6c7a47",
+      "n_csx22_d38f3c_a21f438a",
+      "note_course_compiler_front_end"
+    ],
+    "first_follow_sets": [
+      "n_csx22_6b7332_37ff0a31",
+      "n_csx22_6b7332_ccdd2612",
+      "n_csx22_6b7332_21be0bd8",
+      "n_csx22_6b7332_63d5310d",
+      "n_csx22_6b7332_1e012c34"
+    ],
+    "shift_reduce": [
+      "n_csx22_6b7332_2c0ab1bd",
+      "n_csx22_6b7332_369e9c64",
+      "n_csx22_6b7332_6f31fec8",
+      "n_csx22_6b7332_7798cd0d",
+      "n_csx22_6b7332_5751eb7a",
+      "n_csx22_6b7332_25a130c3",
+      "n_csx22_6b7332_c9509632",
+      "n_csx22_6b7332_7036afa8",
+      "n_csx22_6b7332_4a32608c",
+      "n_csx22_6b7332_505240ca",
+      "n_csx22_90547b_35c2ddfb",
+      "n_csx22_d38f3c_a21f438a",
+      "note_course_compiler_shift_reduce_parsing"
+    ],
+    "parser_conflicts": [
+      "n_csx22_6b7332_7798cd0d",
+      "n_csx22_6b7332_cd99a83e",
+      "n_csx22_6b7332_6c80bba3",
+      "n_csx22_6b7332_3bd2486f",
+      "n_csx22_6b7332_f8fc9852",
+      "n_csx22_6b7332_e6109ab5",
+      "n_csx22_6b7332_f5bb205e",
+      "note_course_compiler_shift_reduce_parsing"
+    ],
+    "lr0_slr": [
+      "n_csx22_6b7332_f345a479",
+      "n_csx22_6b7332_6aad74e6",
+      "n_csx22_6b7332_2d74b71a",
+      "n_csx22_6b7332_d19daad3",
+      "n_csx22_6b7332_804608ef",
+      "n_csx22_6b7332_c4d52695",
+      "n_csx22_6b7332_5751eb7a",
+      "n_csx22_6b7332_bb4ea9cf",
+      "n_csx22_6b7332_e7445ed5",
+      "n_csx22_6b7332_3991c9d2",
+      "n_csx22_6b7332_8d7ae892",
+      "n_csx22_6b7332_59df91a9",
+      "n_csx22_6b7332_bedc9b71",
+      "n_csx22_6b7332_2d20eb8a",
+      "n_csx22_6b7332_c9509632",
+      "n_csx22_6b7332_54e3c97d",
+      "n_csx22_6b7332_cd99a83e",
+      "n_csx22_6b7332_15e5d927",
+      "n_csx22_6b7332_cf167e72",
+      "n_csx22_6b7332_6c80bba3",
+      "n_csx22_6b7332_7036afa8",
+      "n_csx22_6b7332_0a3af37d",
+      "n_csx22_6b7332_3c63a376",
+      "n_csx22_6b7332_25f5fbcd"
+    ],
+    "clr_lalr": [
+      "n_csx22_6b7332_25f5fbcd",
+      "n_csx22_6b7332_1f5f2478",
+      "n_csx22_6b7332_7e0a705f",
+      "n_csx22_6b7332_4a32608c",
+      "n_csx22_6b7332_505240ca",
+      "n_csx22_6b7332_26cb42a0",
+      "n_csx22_6b7332_b7b9af59",
+      "n_csx22_6b7332_3bd2486f",
+      "n_csx22_6b7332_b5f917f7",
+      "n_csx22_6b7332_fbea9764",
+      "n_csx22_6b7332_08fac146",
+      "n_csx22_6b7332_a783b2a2",
+      "n_csx22_6b7332_c0aa5971"
+    ],
+    "topological_sort": [
+      "n_csx22_90547b_a9e245c9"
+    ],
+    "ast_construction": [
+      "n_csx22_90547b_5d2cb450",
+      "n_csx22_90547b_05ab884b",
+      "n_csx22_90547b_a6584b83",
+      "note_course_compiler_front_end"
+    ],
+    "tokens_lexemes_patterns": [
+      "n_csx22_9c90dc_d642583d",
+      "n_csx22_9c90dc_6d82c782",
+      "n_csx22_9c90dc_a1e9d9ca",
+      "n_csx22_9c90dc_aa8ff07e",
+      "n_csx22_9c90dc_940a6cda",
+      "n_csx22_9c90dc_7697e820",
+      "note_course_compiler_front_end"
+    ],
+    "lexer_from_automata": [
+      "n_csx22_9c90dc_f6684474",
+      "n_csx22_9c90dc_a1e9d9ca",
+      "n_csx22_9c90dc_a5e705b9",
+      "n_csx22_9c90dc_e5cb3ea8",
+      "n_csx22_9c90dc_aa8ff07e",
+      "n_csx22_9c90dc_940a6cda",
+      "n_csx22_9c90dc_7697e820",
+      "n_csx22_d377c6_4c606aee"
+    ],
+    "lexer_conflict_resolution": [
+      "n_csx22_9c90dc_e5cb3ea8",
+      "note_course_compiler_front_end"
+    ],
+    "lex_flex": [
+      "n_csx22_23651f_53665053",
+      "n_csx22_6b6736_f3181edf",
+      "n_csx22_91981f_ebb3adaa",
+      "n_csx22_d3b53c_8682bc08"
+    ],
+    "retargetable_codegen": [
+      "n_csx22_d377c6_4c606aee"
     ],
     "transfer_learning_vision": [
       "n_csx26_f09640_3c7ace7e"
@@ -9779,6 +11916,103 @@
     "stochastic_gradient_descent": [
       "n_csx26_f09640_977d6422"
     ],
+    "decision_tree_intro": [
+      "n_csx35_4fc899_396a8108",
+      "n_csx35_4fc899_73b2414d",
+      "n_csx35_4fc899_dc1f1a5f",
+      "n_csx35_4fc899_574a7d28",
+      "n_csx35_4fc899_b1231ce6",
+      "n_csx35_4fc899_0d45dfa9",
+      "n_csx35_4fc899_10521613",
+      "n_csx35_4fc899_535988fb",
+      "n_csx35_4fc899_c3e1b645",
+      "n_csx35_4fc899_a949ca4f",
+      "n_csx35_4fc899_91fd385c"
+    ],
+    "tree_pruning": [
+      "n_csx35_4fc899_201fa472",
+      "n_csx35_4fc899_6aa3a12b",
+      "n_csx35_4fc899_a2aa313e",
+      "n_csx35_4fc899_a464e707"
+    ],
+    "split_criteria": [
+      "n_csx35_4fc899_0d45dfa9",
+      "n_csx35_4fc899_10521613",
+      "n_csx35_4fc899_24b03b6c",
+      "n_csx35_4fc899_669cd6ca",
+      "n_csx35_4fc899_dd913321",
+      "n_csx35_4fc899_d9f639e5",
+      "n_csx35_4fc899_c6da1797",
+      "n_csx35_4fc899_609fdcce"
+    ],
+    "classification_metrics": [
+      "n_csx35_4fc899_15634c34",
+      "n_csx35_4fc899_fe6fbd6a",
+      "n_csx35_b7686b_14b85ad2"
+    ],
+    "pattern_representation": [
+      "n_csx35_737fd8_e710daaf",
+      "n_csx35_b7686b_dce88d7d"
+    ],
+    "pr_system_design": [
+      "n_csx35_737fd8_bd5e49c9",
+      "n_csx35_561a67_a2781e71",
+      "n_csx35_623c9b_3dd57d19",
+      "n_csx35_623c9b_94b55ecc",
+      "n_csx35_94759c_ee9185be",
+      "n_csx35_98541a_6d044601",
+      "n_csx35_ae0690_367d4a3a"
+    ],
+    "stacking_voting": [
+      "n_csx35_b7686b_8f5f69ef",
+      "n_csx35_b7686b_2fea212a",
+      "n_csx35_b7686b_b9e05dbe",
+      "n_csx35_b7686b_1ae98749"
+    ],
+    "feature_selection_methods": [
+      "n_csx35_b7686b_33f61029",
+      "note_priority_ai_feature_selection_methods"
+    ],
+    "boosting": [
+      "n_csx35_b7686b_f70ab65e",
+      "n_csx35_b7686b_af14acf4",
+      "n_csx35_b7686b_b9e05dbe",
+      "note_priority_ai_boosting"
+    ],
+    "genetic_algorithm_basics": [
+      "n_csx35_b7686b_9ff2c471",
+      "n_csx35_b7686b_e1e1413c",
+      "n_csx35_b7686b_1ae98749",
+      "n_csx35_ae0690_367d4a3a"
+    ],
+    "bayes_classifier": [
+      "n_csx35_c7b86d_03dcbaa9",
+      "n_csx35_c7b86d_204e859f",
+      "n_csx35_c7b86d_8615b19e",
+      "n_csx35_c7b86d_ce2ba60e",
+      "n_csx35_c7b86d_725ad6b9",
+      "n_csx35_c7b86d_03aacbdb",
+      "n_csx35_c7b86d_b1263ddc",
+      "n_csx35_c7b86d_23429b7e"
+    ],
+    "knn_classifier": [
+      "n_csx35_c7b86d_03dcbaa9"
+    ],
+    "bayes_decision_theory": [
+      "n_csx35_c7b86d_204e859f",
+      "n_csx35_94759c_ee9185be",
+      "n_csx35_98541a_6d044601"
+    ],
+    "structural_pr": [
+      "n_csx35_561a67_a2781e71",
+      "n_csx35_623c9b_94b55ecc"
+    ],
+    "parametric_density_estimation": [
+      "n_csx35_623c9b_3dd57d19"
+    ],
+    "x_ensemble_methods_stacking": [
+      "n_csx35_ae0690_367d4a3a"
+    ],
     "blockchain_elements_features": [
       "n_csx44_5b71d4_fd6f27e3",
       "n_csx44_5b71d4_2d06e611",
@@ -9810,7 +12044,8 @@
       "n_csx44_5b71d4_de5c3653",
       "n_csx44_5b71d4_6126dc57",
       "n_csx44_5b71d4_67cb17e7",
-      "n_csx44_5b71d4_9bfc20dd"
+      "n_csx44_5b71d4_9bfc20dd",
+      "n_more_d9dbd728ba3ae19ea8b1"
     ],
     "bitcoin_transactions_utxo": [
       "n_csx44_5b71d4_9892844e",
@@ -9824,7 +12059,8 @@
       "n_csx44_5b71d4_846829f5",
       "n_csx44_5b71d4_9163ccc9",
       "n_csx44_5b71d4_67cb17e7",
-      "n_csx44_5b71d4_01c6b947"
+      "n_csx44_5b71d4_01c6b947",
+      "n_csx44_955603_42c60161"
     ],
     "blockchain_attacks": [
       "n_csx44_5b71d4_e765f985",
@@ -9835,7 +12071,8 @@
       "n_csx44_5b71d4_de092aae",
       "n_csx44_5b71d4_4c012098",
       "n_csx44_5b71d4_aad89220",
-      "n_csx44_5b71d4_9163ccc9"
+      "n_csx44_5b71d4_9163ccc9",
+      "n_more_d9dbd728ba3ae19ea8b1"
     ],
     "blocks_chaining": [
       "n_csx44_5b71d4_3a0eb414",
@@ -9845,7 +12082,10 @@
       "n_csx44_5b71d4_67cb17e7",
       "n_csx44_5b71d4_01c6b947",
       "n_csx44_fdb52e_0fe1c8bc",
-      "n_csx44_fdb52e_7fc1feb2"
+      "n_csx44_fdb52e_7fc1feb2",
+      "n_csx44_955603_9cae411c",
+      "n_csx44_955603_8906c911",
+      "n_csx44_955603_42c60161"
     ],
     "merkle_trees": [
       "n_csx44_5b71d4_3a0eb414",
@@ -9853,7 +12093,13 @@
       "n_csx44_5b71d4_5853a954",
       "n_csx44_5b71d4_52de5813",
       "n_csx44_5b71d4_edeb55be",
-      "n_csx44_5b71d4_01c6b947"
+      "n_csx44_5b71d4_01c6b947",
+      "n_csx44_955603_ade6c125",
+      "n_csx44_955603_c1df8ef0",
+      "n_csx44_955603_05deee75",
+      "n_csx44_955603_06141c7a",
+      "n_csx44_955603_45dba6d1",
+      "n_csx44_4afdc7_a2db903d"
     ],
     "blockchain_research_topics": [
       "n_csx44_5b71d4_6a04f218"
@@ -9881,13 +12127,18 @@
     ],
     "blockchain_privacy": [
       "n_csx44_5b71d4_7f8a759c",
-      "n_csx44_fdb52e_248d8735"
+      "n_csx44_fdb52e_248d8735",
+      "n_csx44_955603_f4c530fc",
+      "n_csx44_955603_d6fdc9c9"
     ],
     "wallets_keys": [
       "n_csx44_5b71d4_10ac0085",
       "n_csx44_5b71d4_aad89220",
       "n_csx44_fdb52e_a8f2a7e7",
-      "n_csx44_fdb52e_57ab18f4"
+      "n_csx44_fdb52e_57ab18f4",
+      "n_csx44_955603_b4948c65",
+      "n_csx44_955603_c796f252",
+      "n_csx44_955603_f7bc1832"
     ],
     "blockchain_applications": [
       "n_csx44_5b71d4_7b65553b",
@@ -9899,7 +12150,9 @@
     ],
     "blockchain_types": [
       "n_csx44_5b71d4_2cb77fd6",
-      "n_csx44_fdb52e_fd60ab01"
+      "n_csx44_fdb52e_fd60ab01",
+      "n_csx44_955603_d6fdc9c9",
+      "n_csx44_955603_f7bc1832"
     ],
     "bft_consensus": [
       "n_csx44_5b71d4_4de46d1e"
@@ -9919,10 +12172,221 @@
       "n_csx44_fdb52e_ca74a075"
     ],
     "blockchain_history": [
-      "n_csx44_fdb52e_e091ac6d"
+      "n_csx44_fdb52e_e091ac6d",
+      "n_csx44_4afdc7_a2db903d"
     ],
     "crypto_hash_properties": [
-      "n_csx44_fdb52e_7fc1feb2"
+      "n_csx44_fdb52e_7fc1feb2",
+      "n_csx44_955603_407cc4f4",
+      "n_csx44_955603_77fc3aff",
+      "n_csx44_955603_bbba7e73",
+      "n_csx44_955603_96ed05b0",
+      "n_csx44_955603_93ad2d27",
+      "n_csx44_955603_42f560f7",
+      "n_csx44_955603_dab7bfae",
+      "n_csx44_955603_8906c911",
+      "n_csx44_955603_06141c7a",
+      "n_csx44_955603_45dba6d1"
+    ],
+    "cia_triad": [
+      "n_csx44_955603_fbd0a8bd",
+      "n_csx44_955603_426c785f",
+      "note_course_security_access_controls"
+    ],
+    "symmetric_crypto_basics": [
+      "n_csx44_955603_819ef05c",
+      "n_csx44_955603_98a713c0",
+      "n_csx44_955603_7f143d62"
+    ],
+    "hashes_macs_signatures": [
+      "n_csx44_955603_961ad18e",
+      "n_csx44_955603_d101f7af",
+      "n_csx44_955603_d5f38be6",
+      "n_csx44_955603_fdae077c",
+      "n_csx44_955603_6aa89e01",
+      "n_csx44_955603_162b08e5",
+      "n_csx44_955603_0c658dac",
+      "n_csx44_955603_cb9571d4",
+      "n_csx44_955603_3cbce8c9",
+      "n_csx44_955603_4bfc009b",
+      "n_csx44_955603_06141c7a",
+      "n_csx44_955603_45dba6d1"
+    ],
+    "public_key_basics": [
+      "n_csx44_955603_7f143d62"
+    ],
+    "pki_certificates": [
+      "n_csx44_955603_2c5f9ab4",
+      "n_csx44_955603_3cbce8c9"
+    ],
+    "x_key_papers_lora": [
+      "n_hsx05_0a0ebd_cd198a3e"
+    ],
+    "group_discussions": [
+      "n_hsx05_304138_6c779ff4",
+      "n_hsx05_5cae6f_ac18c62d"
+    ],
+    "connectives_truth_tables": [
+      "n_more_3145632d0e90b32732a2"
+    ],
+    "functions_discrete": [
+      "n_more_42e018fe14d25fe741aa"
+    ],
+    "csg": [
+      "n_more_dda832ac0e2f9e8d6f95"
+    ],
+    "recognizable_decidable": [
+      "n_more_dda832ac0e2f9e8d6f95"
+    ],
+    "unrestricted_grammars": [
+      "n_more_dda832ac0e2f9e8d6f95"
+    ],
+    "tm_variants": [
+      "n_more_bb01568f59ee4ebf2b18"
+    ],
+    "functional_dependencies": [
+      "n_more_8f809a22fc9ba5b42956"
+    ],
+    "io_subsystem_design": [
+      "n_more_d0f492ad871d3d6d16b1"
+    ],
+    "multi_cycle_datapath": [
+      "n_more_d0f492ad871d3d6d16b1"
+    ],
+    "sparc_arm": [
+      "n_more_d0f492ad871d3d6d16b1"
+    ],
+    "superpipelining": [
+      "n_more_d0f492ad871d3d6d16b1"
+    ],
+    "vliw": [
+      "n_more_d0f492ad871d3d6d16b1"
+    ],
+    "risc_vs_cisc": [
+      "n_more_b418cddaaff38fcd7516"
+    ],
+    "os_objectives": [
+      "n_more_3ca9ae0d0aaddc4d9455"
+    ],
+    "pthreads": [
+      "n_more_3ca9ae0d0aaddc4d9455"
+    ],
+    "disk_structure": [
+      "n_more_8de3d867cbc8f986110c"
+    ],
+    "cache_write_policy": [
+      "note_course_architecture_cache"
+    ],
+    "iot_architecture_layers": [
+      "note_course_iot_telemetry"
+    ],
+    "sensor_types": [
+      "note_course_iot_telemetry"
+    ],
+    "constrained_environments": [
+      "note_course_iot_telemetry"
+    ],
+    "mqtt": [
+      "note_course_iot_telemetry"
+    ],
+    "iot_processing_topologies": [
+      "note_course_iot_telemetry"
+    ],
+    "first_shell_script": [
+      "note_course_it_workshop_shell"
+    ],
+    "shell_control_structures": [
+      "note_course_it_workshop_shell"
+    ],
+    "shell_debugging_errors": [
+      "note_course_it_workshop_shell"
+    ],
+    "least_squares_normal_equation": [
+      "note_course_ml_linear_regression"
+    ],
+    "linear_regression_gradient_descent": [
+      "note_course_ml_linear_regression"
+    ],
+    "nonlinear_regression": [
+      "note_course_ml_validation_polynomial_models"
+    ],
+    "ipv4_subnetting_cidr": [
+      "note_course_networks_ipv4_forwarding"
+    ],
+    "ip_forwarding_datagram": [
+      "note_course_networks_ipv4_forwarding"
+    ],
+    "lan_ethernet_switching": [
+      "note_course_networks_ipv4_forwarding"
+    ],
+    "reliable_data_transfer": [
+      "note_course_networks_reliable_transport"
+    ],
+    "delay_throughput": [
+      "note_course_networks_reliable_transport"
+    ],
+    "tcp_connection_management": [
+      "note_course_networks_reliable_transport"
+    ],
+    "tcp_flow_control": [
+      "note_course_networks_reliable_transport"
+    ],
+    "tcp_congestion_control": [
+      "note_course_networks_reliable_transport"
+    ],
+    "lp_formulation": [
+      "note_course_optimization_linear_programming"
+    ],
+    "lp_graphical_method": [
+      "note_course_optimization_linear_programming"
+    ],
+    "lp_standard_form": [
+      "note_course_optimization_linear_programming"
+    ],
+    "primal_dual": [
+      "note_course_optimization_linear_programming"
+    ],
+    "scheduling_criteria": [
+      "note_course_os_scheduling"
+    ],
+    "fcfs_sjf_srtf": [
+      "note_course_os_scheduling"
+    ],
+    "logical_physical_addresses": [
+      "note_course_os_virtual_memory"
+    ],
+    "tlb": [
+      "note_course_os_virtual_memory"
+    ],
+    "demand_paging": [
+      "note_course_os_virtual_memory"
+    ],
+    "page_table_structures": [
+      "note_course_os_virtual_memory"
+    ],
+    "access_control_models": [
+      "note_course_security_access_controls"
+    ],
+    "secure_programming": [
+      "note_course_security_access_controls"
+    ],
+    "risk_analysis": [
+      "note_course_security_access_controls"
+    ],
+    "dropout": [
+      "note_priority_ai_dropout"
+    ],
+    "early_stopping": [
+      "note_priority_ai_early_stopping"
+    ],
+    "knn": [
+      "note_priority_ai_knn"
+    ],
+    "matrix_factorization_embeddings": [
+      "note_priority_ai_matrix_factorization_embeddings"
+    ],
+    "naive_bayes_ai": [
+      "note_priority_ai_naive_bayes_ai"
     ]
   },
   "question_to_skills": {
@@ -28064,6 +30528,20 @@
       "ts_imputation",
       "ts_outliers_anomalies",
       "var_models",
+      "best_linear_predictor",
+      "forecast_evaluation",
+      "point_interval_forecasts",
+      "state_space_kalman",
+      "hotelling_test",
+      "data_transformation_normalization",
+      "feature_selection_methods",
+      "regression_metrics",
+      "linear_inverse_problems",
+      "linear_systems",
+      "fourier_transform_basics",
+      "simplex_algorithm",
+      "hungarian_algorithm",
+      "primal_dual_method",
       "adjacency_matrix",
       "area_volume_applications",
       "bagging",
@@ -28118,6 +30596,23 @@
       "ts_neural_models",
       "vector_space_axioms",
       "wishart_distribution",
+      "dm_prediction_regression",
+      "kmeans_algorithm",
+      "matrix_factorization_embeddings",
+      "vector_algebra",
+      "spectral_partitioning",
+      "graph_partitioning",
+      "random_graph_properties",
+      "random_graph_applications",
+      "graph_colouring",
+      "graph_isomorphism",
+      "handshaking_degree",
+      "matroids",
+      "kruskal_mst",
+      "prim_mst",
+      "red_black_trees",
+      "linear_time_selection",
+      "binary_tree_representation",
       "agent_types",
       "amplitude_estimation",
       "bayes_in_r",

@@ -1,0 +1,23 @@
+[
+ {
+  "id": "n_hsx05_20d413_0cb67cdc",
+  "course_id": "HSX05",
+  "from_source": "src_20d413ecbdf2",
+  "title": "untitled",
+  "pages": [
+   48,
+   49,
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "anchoring_adjustment",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed"
+  }
+ }
+]
