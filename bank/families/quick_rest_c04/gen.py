@@ -27,17 +27,17 @@ def outcome_cases():
 def problem_cases():
     observations = (
         (
-            "A signup study", (True, False, True, False, True),
+            "a signup study", (True, False, True, False, True),
             ("Could not find the email field", "Finished without help", "Could not find the email field",
              "Said the page looked busy but finished", "Could not find the email field"), 3,
         ),
         (
-            "A transit-app study", (False, True, False, True, True, False),
+            "a transit-app study", (False, True, False, True, True, False),
             ("Completed the route search", "Could not locate the date control", "Asked for a larger font",
              "Could not locate the date control", "Could not locate the date control", "Completed unaided"), 3,
         ),
         (
-            "A classroom-dashboard study", (True, True, False, False, True),
+            "a classroom-dashboard study", (True, True, False, False, True),
             ("Could not identify the overdue filter", "Could not identify the overdue filter",
              "Used the filter successfully", "Said a filter might be useful", "Could not identify the overdue filter"), 3,
         ),
