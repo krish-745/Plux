@@ -93,10 +93,27 @@ def test_case7_goal_change_keeps_proof(session: Session, graph: GraphStore) -> N
 # --- case 2: remaining credits and elective slots -------------------------------------------------------------
 
 
-def test_case2_without_rule_rows_it_says_blocked(session: Session, graph: GraphStore) -> None:
-    res = apply_edit(session, graph, REQ, Credits(remaining_credits=12))
-    assert not res.ok and res.blocked["error"] == "blocked"
-    assert res.blocked["detail"]["blocked_by"] == cases.MIN_CREDITS_ROW and "T033" in res.blocked["detail"]["rule_text"]
+@pytest.mark.parametrize(("edit", "row_kind"), [
+    (Credits(remaining_credits=12), cases.MIN_CREDITS_ROW),
+    (Credits(elective_slots=1), cases.MIN_ELECTIVES_ROW),
+    (Credits(remaining_credits=0, elective_slots=1), cases.MIN_ELECTIVES_ROW),
+])
+def test_case2_without_rule_rows_it_says_blocked(
+    session: Session, graph: GraphStore, edit: Credits, row_kind: str, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    if edit.remaining_credits == 0:
+        session.add(Rule(id="T-MINCR", kind=cases.MIN_CREDITS_ROW, scope="institute",
+                         params={"value": 10, "synthetic": True}, description="synthetic test row"))
+
+    def unexpected_plan(*args):
+        pytest.fail("missing rules must block before planning")
+
+    monkeypatch.setattr(cases, "plan_or_blocked", unexpected_plan)
+    res = apply_edit(session, graph, REQ, edit)
+    assert not res.ok and res.plan is None and res.blocked["error"] == "blocked"
+    detail = res.blocked["detail"]
+    assert detail["blocked_by"] == row_kind
+    assert all(text in detail["rule_text"] for text in (row_kind, "not published", "T033"))
 
 
 def test_case2_limits_come_from_the_rule_table(session: Session, graph: GraphStore) -> None:
