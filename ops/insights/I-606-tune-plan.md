@@ -45,8 +45,8 @@ setting wins, as `door.py` says.
 
 **Token caps.** Observed output maxima: `guard` 19, `memory_extract` 70, `reply`/`turn` 218, `chat_summarize` 709.
 Today's `LLM_MAX_TOKENS=700` and `LLM_MAX_TOKENS_BY_EFFORT=low=1200,...` sit well above all of them except
-`chat_summarize`, which came within 10 of 700 at `medium` (and `max_tokens_for` takes the larger of the two, so the real cap is
-1200 at `low`). Keep them. There is no per-call-type cap in `config.py` today; adding one (for example `guard` at 64)
+`chat_summarize`, which reached 709 at `medium` (over 700; `max_tokens_for` takes the larger of the two, so the real cap
+is 1200 at `low` and nothing was cut). Keep them. There is no per-call-type cap in `config.py` today; adding one (for example `guard` at 64)
 would save nothing measurable here, so it is not proposed.
 
 ## Spend
