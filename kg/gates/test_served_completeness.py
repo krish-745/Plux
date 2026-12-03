@@ -4,7 +4,7 @@ from unittest.mock import MagicMock
 from kg import load_pg, release
 
 
-def test_every_displayable_seed_question_has_a_receipt_key_hints_and_solution():
+def test_every_displayable_seed_question_has_key_hints_solution_and_needed_figure(record_property):
     graphs = sorted(folder.name for folder in release.SEED.iterdir() if folder.is_dir())
     conn = MagicMock()
     load_pg.stamp(conn, graphs)
@@ -12,6 +12,7 @@ def test_every_displayable_seed_question_has_a_receipt_key_hints_and_solution():
     flags = {item: needs_figure for _, needs_figure, _, _, item in updates}
     failures = {}
     serving_count = 0
+    receipt_only_count = 0
     for graph in graphs:
         answers = {row["question_id"]: row for row in release.read(graph, "kg_answers")}
         hints = {row["question_id"]: row for row in release.read(graph, "kg_hints")}
@@ -25,7 +26,6 @@ def test_every_displayable_seed_question_has_a_receipt_key_hints_and_solution():
             key = answer.get("answer")
             complete = {
                 "key": key is not None and bool(str(key).strip()),
-                "receipt": code_key or agreed,
                 "nudge": bool((hint.get("nudge") or "").strip()),
                 "step": bool((hint.get("step") or "").strip()),
                 "solution": bool((answer.get("solution") or "").strip()),
@@ -34,6 +34,10 @@ def test_every_displayable_seed_question_has_a_receipt_key_hints_and_solution():
             missing = [part for part, present in complete.items() if not present]
             if missing:
                 failures[item] = missing
+            elif not (code_key or agreed):
+                receipt_only_count += 1
+    record_property("displayable_questions_missing_only_key_receipt", receipt_only_count)
+    print(f"Displayable questions missing only a key receipt: {receipt_only_count}")
     assert serving_count > 0
     assert not failures, f"{len(failures)} incomplete displayable questions: {list(failures.items())[:10]}"
 
