@@ -25,7 +25,8 @@ def lambda_capacity(rng, level):
         f"A Lambda worker pool has a reserved concurrency of {concurrency}. If {invocations} invocations arrive together and each slot runs one invocation at a time, what is the minimum number of sequential waves needed to finish all invocations?",
         formula, simulated, "ceiling division + round-robin slot simulation",
         "Each concurrency slot can process only one invocation in a wave.",
-        f"Divide {invocations} by {concurrency} and round up any remainder.",
+        ("Divide the invocation count by the number of slots and round up." if formula == concurrency
+         else f"Divide {invocations} by {concurrency} and round up any remainder."),
         f"The required wave count is ceil({invocations}/{concurrency}) = {formula}.",
     )
 

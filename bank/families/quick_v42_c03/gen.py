@@ -17,19 +17,19 @@ def build():
         answer = len(list(range(n)))
         checked = sum(1 for i in range(n) if 0 <= i < n)
         rows.append((UNITS[0], f"In C, an array is declared as int a[{n}]. Assume the declaration succeeds and count valid indices from 0. How many elements can a contain?", answer, checked,
-          f"Indices run from 0 through {n - 1}, inclusive, so there are {n} positions.", "An array's declared bound gives its element count.", f"Count the integers from 0 to {n - 1}: {n - 1} - 0 + 1 = {n}."))
+          f"Indices run from 0 through {n - 1}, inclusive, so there are {n} positions.", "An array's declared bound gives its element count.", "Subtract the first valid index from the last, then add one for the inclusive count."))
     # Pointer indexing into a two-dimensional array, represented as a flat element offset.
     for rows_n, cols, r, c in ((3, 5, 1, 3), (4, 6, 2, 4), (5, 4, 3, 2)):
         answer = r * cols + c
         checked = sum(1 for row in range(rows_n) for col in range(cols) if row * cols + col < answer)
         rows.append((UNITS[1], f"Assume int a[{rows_n}][{cols}] and C row-major storage. In zero-based indices, a pointer expression equivalent to a[{r}][{c}] selects which zero-based element offset from the first element? Count elements, not bytes.", answer, checked,
-          f"Each earlier row contributes {cols} elements, then column {c}; offset = {r} × {cols} + {c} = {answer}.", "Advance by all elements in the earlier rows, then by the column index.", f"{r} × {cols} + {c} = {r} × {cols} + {c} = {answer} elements from the start."))
+          f"Each earlier row contributes {cols} elements, then column {c}; offset = {r} × {cols} + {c} = {answer}.", "Advance by all elements in the earlier rows, then by the column index.", f"Multiply {r} by {cols}, then add {c} to get the element offset."))
     # Row-major two-dimensional mapping.
     for rows_n, cols, r, c in ((3, 4, 1, 2), (4, 5, 2, 3), (5, 3, 3, 1)):
         answer = r * cols + c
         checked = sum(1 for i in range(rows_n * cols) if i < answer)
         rows.append((UNITS[2], f"A C array is int a[{rows_n}][{cols}] stored in row-major order. Using zero-based row and column indices, what is the zero-based linear element offset of a[{r}][{c}] from a[0][0]?", answer, checked,
-          f"Each preceding row has {cols} elements. The offset is {r} × {cols} + {c} = {answer}.", "Skip the complete rows before this row, then move across this row.", f"{r} rows contribute {r} × {cols} = {r * cols}; add column {c}: {r * cols} + {c} = {answer}."))
+          f"Each preceding row has {cols} elements. The offset is {r} × {cols} + {c} = {answer}.", "Skip the complete rows before this row, then move across this row.", f"Multiply the preceding row count ({r}) by the row width ({cols}), then add column {c}."))
     # Function array parameter behavior: number of elements processed by loop bound.
     for n, stop in ((6, 4), (9, 7), (12, 5)):
         answer = stop

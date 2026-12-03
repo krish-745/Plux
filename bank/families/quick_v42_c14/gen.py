@@ -53,7 +53,7 @@ def _items():
             f"A toy binary format stores fractions k/2^{p} for integer k from 0 through {hi}, inclusive. How many stored values lie in the closed interval [1/{1<<p}, {hi}/{1<<p}]?",
             value, check, f"The interval includes every numerator k from 1 to {hi}, giving {hi} values.",
             "The denominator is fixed, so compare integer numerators.",
-            f"Enumerate the allowed integers from 1 through {hi}, including both endpoints."))
+            "Convert the interval endpoints to numerator bounds, then count the integers between them inclusively."))
 
     # FOL finite-domain satisfying assignments, independently enumerate tuples.
     for i, n in enumerate((3, 4, 5), 1):

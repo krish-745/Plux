@@ -234,7 +234,9 @@ def _worked_details(skill, data):
             f"Duration: {minutes}×60={seconds} seconds. Data: {seconds}×{bitrate}={megabits} megabits. "
             f"Convert bits to bytes: {megabits}/8={megabytes} megabytes.",
             f"Convert {minutes} minutes to seconds before multiplying by the bitrate.",
-            f"Multiply {seconds} seconds by {bitrate} megabits per second, then divide by 8 bits per byte."
+            ("Multiply the duration in seconds by the bitrate, then convert megabits to megabytes."
+             if seconds == megabytes else
+             f"Multiply {seconds} seconds by {bitrate} megabits per second, then divide by 8 bits per byte.")
         )
     if skill == "x_differential_privacy":
         epsilons = [Decimal(str(epsilon)) for epsilon in data]
