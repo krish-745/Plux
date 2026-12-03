@@ -560,7 +560,7 @@
     },
     {
       "id": "t208-figures",
-      "title": "8 · Figure matches (S5 round 5)",
+      "title": "8 · Figure matches (T231)",
       "task": "T208",
       "kind": "figures",
       "choices": [
@@ -585,7 +585,7 @@
           "key": "4"
         }
       ],
-      "question": "Is this the right figure for the question, with no institute name or logo? (Blocked until T231 lands.)",
+      "question": "Is this the figure the question needs, with no institute name, logo, seal or person's name anywhere in the crop?",
       "blocked_title": "The 193 figure matches are only on the product lead's laptop",
       "blocked_fields": [
         [
@@ -602,9 +602,9 @@
         ]
       ],
       "group": "T208 · review queue, one reviewer",
-      "ref": null,
-      "verdicts": "",
-      "images_dir": "",
+      "ref": "origin/wbs/2.31-figure-review",
+      "verdicts": "evals/labels/figures_r5/matches.jsonl",
+      "images_dir": "evals/labels/figures_r5/crops",
       "note_placeholder": "What's wrong with it (optional)."
     }
   ]

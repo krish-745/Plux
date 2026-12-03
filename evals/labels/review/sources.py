@@ -239,10 +239,18 @@ def figures(repo: Path, entry: dict) -> list[dict]:
         crop = next((row[k] for k in ("crop", "crop_path", "image", "path", "file") if row.get(k)), None)
         if crop and not crop.startswith(entry["images_dir"]):
             crop = f"{entry['images_dir'].rstrip('/')}/{crop.split('/')[-1]}"
-        extra = [(k.replace("_", " ").capitalize(), v) for k, v in row.items()
-                 if k not in ("item_id", "question_id", "id", "crop", "crop_path", "image", "path", "file")]
+        skip = {"item_id", "question_id", "id", "crop", "crop_path", "image", "path", "file", "question_text",
+                "verdict", "reviewed_by", "reviewed_on", "shared_with_other_question", "institute_text_on_same_page", "page"}
+        extra = [(k.replace("_", " ").capitalize(), v) for k, v in row.items() if k not in skip]
+        flags = []
+        if row.get("institute_text_on_same_page"):
+            flags.append("Institute name is elsewhere on this page: check the crop's edges for a name or logo.")
+        if row.get("shared_with_other_question"):
+            flags.append("Another question matched the same crop: check it fits this one.")
+        fields = [("Check closely", " ".join(flags))] if flags else []
+        fields += ([("Question", row["question_text"])] if row.get("question_text") else _question_fields(questions, qid)) + extra
         items.append({"key": f"{qid}|{crop}", "type": "figure", "view": record(
-            str(qid), _question_fields(questions, qid) + extra, badges=["figure match"],
+            str(qid), fields, badges=["figure match", row.get("graph"), row.get("exam"), row.get("year")],
             image=f"/img?set={entry['id']}&path={crop}" if crop else None)})
     return items
 
