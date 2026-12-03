@@ -253,7 +253,8 @@ def test_weak_mock_opens_sprint_and_strong_mock_ends_it(lever):
     saved, (version, plan), _ = snapshot(w, sid)
     assert version == out["version"] and saved.last_mock_score == 0.4
     assert plan["week"]["mode"] == "sprint" and plan["week"]["sprint_reason"] == "weak_mock"
-    assert set(b["micro"] for b in plan["week"]["blocks"]) == {"core"}
+    # A weak mock keeps all equally weighted exam targets in the sprint.
+    assert set(b["micro"] for b in plan["week"]["blocks"]) == {"core", "flex_a", "flex_b"}
     assert plan["semesters"] == old["semesters"] and saved.goal_id == before.goal_id
     assert "40%" in out["delta"]["trigger_reason"]
     w.submit_mock(sid, [{**grade, "correct": True} for grade in grades], exam=False)
