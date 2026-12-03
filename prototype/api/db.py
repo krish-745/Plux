@@ -93,6 +93,17 @@ CREATE TABLE IF NOT EXISTS p1_gate_mock (
   result jsonb,
   PRIMARY KEY (student_id, form_id)
 );
+CREATE TABLE IF NOT EXISTS p1_goal_mock (
+  student_id text NOT NULL,
+  goal text NOT NULL,
+  attempt_id uuid NOT NULL,
+  started_at double precision NOT NULL,
+  fingerprint text NOT NULL,
+  responses jsonb NOT NULL DEFAULT '{}'::jsonb,
+  result jsonb,
+  reason text,
+  PRIMARY KEY (student_id, goal)
+);
 CREATE TABLE IF NOT EXISTS p1_flags (
   id bigserial PRIMARY KEY,
   student_id text,
@@ -105,7 +116,7 @@ CREATE TABLE IF NOT EXISTS p1_flags (
 
 P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags", "p1_shown", "p1_onboarding", "p1_events",
              "p1_sessions", "p1_change_feedback", "p1_flag_events", "p1_outside", "p1_outside_checks",
-             "p1_sim_batches", "p1_week_log", "p1_quant_mock", "p1_gate_mock",  # 2.5 live sim, codex outside + mocks
+             "p1_sim_batches", "p1_week_log", "p1_quant_mock", "p1_gate_mock", "p1_goal_mock",
              "p1_threads", "p1_session_notes", "p1_jobs",  # Part 2: threads, session notes, background jobs
              "p1_memory_log", "p1_memory_tombstones", "p1_instructions", "p1_vectors",  # memory version 2
              "p1_proposals", "p1_plan_meta", "p1_nudges", "p1_tool_calls",  # Part 4
