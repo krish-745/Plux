@@ -306,13 +306,19 @@ def pyq_evidence(seed, bank_items):
     }
 
 
-def collect():
-    seed = load_seed()
-    bank_items = {
+def judge_bank():
+    return {
         question["id"]: (trust, failures, code_key)
         for graph in GRAPHS
         for question, failures, code_key, _, trust in release.judge(graph)
     }
+
+
+def collect(seed=None, bank_items=None, *, include_human_audit=True):
+    if seed is None:
+        seed = load_seed()
+    if bank_items is None:
+        bank_items = judge_bank()
     courses = [course for graph in seed.values() for course in graph["kg_courses"]]
     slots = [slot for graph in seed.values() for slot in graph["kg_programme_slots"]]
     nodes = {node["id"] for graph in seed.values() for node in graph["kg_nodes"]}
@@ -323,8 +329,10 @@ def collect():
     source_rows = [source for graph in seed.values() for source in graph["kg_question_sources"]]
     course_ids = {course["id"] for course in courses}
     slot_keys = {(slot["programme"], slot["slot"], slot["course_id"]) for slot in slots}
-    with (ROOT / "kg" / "audit" / "sheet.csv").open(encoding="utf-8-sig", newline="") as stream:
-        audit = list(csv.DictReader(stream))
+    audit = []
+    if include_human_audit:
+        with (ROOT / "kg" / "audit" / "sheet.csv").open(encoding="utf-8-sig", newline="") as stream:
+            audit = list(csv.DictReader(stream))
     audit_sample = [row for row in audit if row["kind"] in ("course_skill", "goal_skill", "frozen_skill")]
     return {
         "programme_coverage": skill_and_course_coverage(seed, bank_items),
@@ -453,7 +461,16 @@ def render(data):
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="python -m evals data_quality", description=__doc__)
     parser.add_argument("--out-dir", type=Path, default=ROOT / "evals" / "out")
+    parser.add_argument("--release", help="Local Git ref containing a packaged bank release")
+    parser.add_argument("--scorecard-out", type=Path, help="Release manifest JSON-LD path")
+    parser.add_argument("--md", type=Path, help="Release scorecard Markdown path")
     args = parser.parse_args(argv)
+    if args.release:
+        from evals.release_scorecard import run
+
+        return run(args.release, args.out_dir, args.scorecard_out, args.md)
+    if args.scorecard_out or args.md:
+        parser.error("--scorecard-out and --md require --release")
     evidence = collect()
     outcomes = {key: {**row, "owner": OWNERS[key]} for key, row in checks(evidence).items()}
     release_ready = all(row["status"] == "PASS" for row in outcomes.values())
@@ -464,3 +481,7 @@ def main(argv=None):
     (args.out_dir / "data_quality.md").write_text(report, encoding="utf-8")
     print(report, end="")
     return 0 if release_ready else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
