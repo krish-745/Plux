@@ -57,7 +57,10 @@ services:
       LLM_CACHE: ${LLM_CACHE:-1}
       LLM_DAILY_CAP: ${LLM_DAILY_CAP:-500}
       LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-2}
-      LLM_EFFORT_BY_CALL: ${LLM_EFFORT_BY_CALL:-route=low,chat_summarize=low,memory_extract=low}
+      LLM_EFFORT_BY_CALL: ${LLM_EFFORT_BY_CALL:-turn=low,side_question=low,reply=low,explain=low,hint=low,route=low,guard=low,rerank=low,onboard_fill=low,memory_extract=low,chat_summarize=low,admin_digest=low,course_draft=low,preflight=low}
+      PLUX_AGENT_TOOLS: ${PLUX_AGENT_TOOLS:-1}  # on: one agent for every typed message, talk and role play as its add-ons; 0 turns it off
+      PLUX_LANES_L: ${PLUX_LANES_L:-0}  # off: the older talk and role-play routes (the agent above replaces them)
+      CLAIM_CHECK: ${CLAIM_CHECK:-1}  # on: a reply naming a prerequisite the graph lacks is blocked (O7); 0 turns it off
       LLM_CONTEXT_WINDOW: ${LLM_CONTEXT_WINDOW:-0}  # the model's window when LiteLLM's map doesn't know it; 0 = unset
       OPENROUTER_DATA_COLLECTION: ${OPENROUTER_DATA_COLLECTION:-deny}
       FUNDA_TRACING: ${FUNDA_TRACING:-off}

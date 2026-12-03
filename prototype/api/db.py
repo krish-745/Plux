@@ -13,6 +13,7 @@ from contextlib import contextmanager
 from typing import Iterator
 
 import psycopg
+from psycopg import sql
 from psycopg.rows import dict_row
 
 from prototype.api.config import ROOT, get_p1_settings
@@ -110,7 +111,18 @@ P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags",
              "p1_memory_log", "p1_memory_tombstones", "p1_instructions", "p1_vectors",  # memory version 2
              "p1_proposals", "p1_plan_meta", "p1_nudges", "p1_tool_calls",  # Part 4
              "p1_spoken", "p1_voice_pending",  # Part 5
-             "p1_degraded")  # 6.4 audit leaks: silent fallbacks, counted
+             "p1_degraded",  # 6.4 audit leaks: silent fallbacks, counted
+             "p1_feed", "p1_request_perf", "p1_sim_scenarios",  # T153: live feed, request timings, time machine
+             "p1_rapid_fire", "p1_rapid_fire_done")  # T153: engine2's rapid-fire check (made on first use)
+# T153 (DECISIONS Reset-1): the rest of the reset. Every p1_/p2_ table sits in exactly one of these groups or in
+# P1_TABLES; tests/test_reset_all.py fails on a new table nobody placed.
+ADMIN_TABLES = ("p1_admin_edits", "p1_retired_questions", "p1_edit_queue")  # emptied by reset.py once undone in kg_*
+P1_KEPT = {"p1_course_changes": "emptied by reset.py, after its sets are undone in kg_*",
+           "p1_note_fts": "word index over kg_notes, re-synced by course_changes.refresh_readers"}
+P2_TABLES = ("p2_attempt_events", "p2_trigger_log", "p2_review_shadow", "p2_shadow_verdicts", "p2_evidence_factors",
+             "p2_answer_log", "p2_topic_state", "p2_unit_state", "p2_course_grade", "p2_student",
+             "p2_item_param", "p2_item_seed", "p2_item_version", "p2_fsrs_params", "p2_config")  # config refills lazily
+OTHER_TABLES = ("question_seen", "retrieval_events")  # per-student bank history; Plux retrieval log
 
 
 def connect(autocommit: bool = True) -> psycopg.Connection:
@@ -228,12 +240,38 @@ def ensure_ready() -> dict:
     return counts
 
 
+def truncate(tables, schema: str = "public", restart: bool = False) -> list[str]:
+    """Empty these tables in one statement; a table not made yet (made on first use) is skipped. No CASCADE: a table
+    that points at one of these and is not in the list makes it fail loudly instead of emptying silently."""
+    with cursor() as cur:
+        cur.execute("SELECT tablename FROM pg_tables WHERE schemaname = %s AND tablename = ANY(%s)", (schema, list(tables)))
+        present = {r["tablename"] for r in cur.fetchall()}
+        have = [t for t in tables if t in present]
+        if have:
+            names = sql.SQL(", ").join(sql.Identifier(schema, t) for t in have)
+            cur.execute(sql.SQL("TRUNCATE {}" + (" RESTART IDENTITY" if restart else "")).format(names))
+    return have
+
+
 def reset_p1_tables() -> None:
     from prototype.api import degraded
 
     degraded.reset_memory()  # the counts not yet written go with the table
-    with cursor() as cur:
-        for t in P1_TABLES:
-            cur.execute("SELECT to_regclass(%s) IS NOT NULL AS ok", (t,))
-            if cur.fetchone()["ok"]:
-                cur.execute(f"TRUNCATE {t}")
+    truncate(P1_TABLES)
+
+
+def reset_uploads() -> int:
+    """Live uploads (kb.ingest) are admin changes too: their notes, upload rows, model cache and documents go, as
+    kg/load_pg.py _clear_uploads does on a full reload. No seed node has origin 'upload'. Returns notes deleted."""
+    with connect(autocommit=False) as conn:
+        if not conn.execute("SELECT to_regclass('kg_uploads') IS NOT NULL AS ok").fetchone()["ok"]:
+            return 0
+        n = conn.execute("DELETE FROM kg_nodes WHERE origin = 'upload'").rowcount  # edges, parts, vectors by cascade
+        conn.execute("DELETE FROM kg_uploads")
+        conn.execute("DELETE FROM kg_llm_cache")
+        conn.execute("""DELETE FROM documents d WHERE d.bucket = 'admin_upload'
+                        AND NOT EXISTS (SELECT 1 FROM kg_notes WHERE document_id = d.id)
+                        AND NOT EXISTS (SELECT 1 FROM kg_question_sources WHERE document_id = d.id)
+                        AND NOT EXISTS (SELECT 1 FROM kg_resources WHERE document_id = d.id)""")
+        conn.commit()
+    return n

@@ -981,7 +981,7 @@ def guide(draft_id: str, body: GuideIn) -> dict:
     import json as _json
 
     from prototype.api import threads
-    from prototype.api.llm import get_llm
+    from prototype.api.llm import get_llm, note_off
 
     d = _open(draft_id)
     w = world()
@@ -989,6 +989,8 @@ def guide(draft_id: str, body: GuideIn) -> dict:
     owner = _guide_owner(draft_id)
     threads.note(th["id"], f"{body.step}: the student answered in their own words", owner)
     llm = get_llm()
+    if llm is None:
+        note_off("onboard_fill")
     if llm is None or llm.ds.llm_fake:
         return {"mode": "form_only", "step": body.step}
     try:

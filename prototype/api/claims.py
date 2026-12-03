@@ -10,7 +10,7 @@ claims, stemming alone 50%, stemming plus more connector words 73% at 1% wrong b
 could not tell direction (reversed claims scored 0.84 against 0.865 for true ones). Its soft tier is a later step.
 Known holes: paraphrases outside the connector list, and loose names the lexicon does not hold (about 18% recall there).
 
-Off by default (`CLAIM_CHECK=1` turns it on) until the tech lead signs the lexicon and stop list (DECISIONS O7).
+On by default since the tech lead signed the lexicon and stop list (DECISIONS O7); `CLAIM_CHECK=0` (or false, no, off) turns it off.
 """
 
 from __future__ import annotations
@@ -123,7 +123,7 @@ _cache: dict = {"obj": None, "at": 0.0}
 
 
 def enabled() -> bool:
-    return os.environ.get("CLAIM_CHECK", "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get("CLAIM_CHECK", "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _aliases(v) -> list:

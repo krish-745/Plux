@@ -2,14 +2,17 @@
 id: T034
 type: task
 owner: tech-1
-status: open
+status: superseded
+superseded_by: [T126]
 stream: 4
 feeds: [2, 3, 5, 6]
 assigned_by: product-lead
 links: [R-351, R-354, R-363, R-365, R-366, R-367, R-368, R-369, R-378, KG-07, KG-09, Q-EDGES, T041]
-updated: 2026-11-30
+updated: 2026-12-01
 ---
 # T034: The knowledge graph and base for six deep goals
+
+> **Superseded on 2 Dec 2026 by [T126](T126-graphs-for-every-programme-and-goal.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:**
 - The knowledge base is 15% of the score: accurate, complete, consistent, current, traceable.
@@ -82,6 +85,8 @@ updated: 2026-11-30
 
 ## PRD v2 delivery check
 
+**Delivery prerequisites and decisions** — staged [T041](T041-deep-goal-source-map-collection.md)/[T057](T057-adobe-cases-data-behind-the-plan.md)/[T035](T035-data-quality-human-audit.md) artifacts; G-EDGE sign-off by programme before exposing graph dependence
+
 **Graph readiness, depth and safe campus seed**
 
 **Rows:** R-230 R-234 R-354 R-363 R-365 R-366 R-367 R-368 R-369. **Owner:** tech-1; stream 3 extracts campus data, product lead signs declared goal depth.
@@ -90,10 +95,4 @@ updated: 2026-11-30
 - Check B→S+H: run `pytest kg/gates/test_g_edge.py kg/gates/test_g_tag.py` on reconciliation, then verify 45/50 direct requires per programme and 18/20 tag gate where applicable on exact seed; proposed edges do not drive gated UI until reviewed. Compute fixed goal-card denominators, ≥90% anchored skills; compare CSE elective coverage, ME→AI and Econ against graph counts (skill threshold 0.7 when applicable). Check Quant families against enumeration and actual mock; Designer/Founder/GATE label Deep only after KG-02 and ≥80% graded-card bar; Founder needs real evidence beyond 8/12 from lint. Verify UPSC negative marking against sourced format, no paper copy; GRE/SOP, approved neutral faculty match. Scan uncompressed campus seed; planted literal-name marker fails. A missing mock, missing card or proposed edge cannot be hidden by an overall average.
 - Handoff: Data/Mastery. Per-route manifests with goal-depth gaps, graph/bank SHAs and reviewed/unreviewed splits; unblock T070, T071, T072, T093. Fallback: run link-only and code-only fixtures without touching unavailable sources.
 
-## v34 academic-question recovery
-
-Run `python -m evals data_quality --out-dir <output-dir>` on the candidate being repaired. Open `data_quality.json` and read `evidence.question_followup.pyq_review_records` for the exact items and their source locators. The starting queues at `2086d6b0` are 126 objective past-paper items with a structurally valid unverified key, 422 with a key-only structural error and 698 with missing figure or setup. The audit classifies missing context first and orders each queue by core course and known exam year. Use its graph and programme fields for the branch handoff. Preserve the question ID, source hash and item locator. Record official or independently derived key evidence and restore the original figure or preceding part only where the source allows that use. Keep unresolved items proposed. Report candidates, verified recoveries, held items and the resulting branch coverage on the same seed. See T047 for new goal exercises and T057 for release proof.
-
-## v37 academic recovery
-
-The 126 objective items with a stored key received two blind solves. The review passed 88, disagreed with six keys, found eight prompts that need review and returned no verdict on 24. The source crosswalk found exact originals for 286 of the initial 1,246 queued items. The release integrates the checked prompt receipts, the context review, 115 exam years from six exact PDF matches, and five numeric key normalizations. The five keep proposed trust pending the required blind-solve receipts. The current queues contain 418 key-only failures, 688 missing-context items and 43 unverified objective keys. The status and source locator remain in the audit for each unresolved item.
+**PRD traceability** — R-201 is folded into R-363.
