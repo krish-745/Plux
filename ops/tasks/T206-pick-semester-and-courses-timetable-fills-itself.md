@@ -3,7 +3,6 @@ id: T206
 type: task
 owner: product-lead
 status: open
-next_owner: tech-3
 stream: 5
 approver: tech-lead
 links: [T198, T205, T207, R-161, R-162, "03f"]
@@ -12,7 +11,7 @@ updated: 2026-12-04
 ---
 # T206: Pick your semester and courses, and your timetable fills itself
 
-Written by tech-pm on 3 Dec. **4 Dec: with the product lead for verification, then it goes to tech-3** (see the note at the end). Course-slot seed data sits in stream 3 paths, which tech-3 owns.
+Written by tech-pm on 3 Dec. **4 Dec: assigned to the product lead to build** (see the notes at the end). Course-slot seed data sits in stream 3 paths, which tech-3 owns.
 
 **Why:** A student shouldn't type their timetable. Every class slot is already known to the institute, and our seed data links each course offering to a time slot (`seed/timeslot.csv`, the `timeslot_id` column in the schema on the base). So once we know the semester and the courses, we know the timetable. The PRD needs it for the class recap card (R-161, CLS-01), reminders (R-162) and "Plux knows your timetable" (`03f`, row 2). Today nothing about the timetable is built.
 
@@ -77,3 +76,5 @@ Streams: 3 (seed), 5 (planner and record), 1 (screens). Base: `origin/wbs/6.4-un
 
 I also fixed one inconsistency: step 5's `.ics` or PDF import is now marked out of scope, matching your 3 Dec answer.
 **When you've verified:** set `owner: tech-3`, remove `next_owner`, and add a one-line note. Or tell tech-pm, and tech-pm will move it.
+
+**Note 2026-12-04 (tech-pm), updates the note above:** assigned to the **product lead** to build. No hand-off to tech-3. The product lead makes the three calls above (streams, the heavy-day number, sample slots) as owner. Seed data in stream 3 paths still needs tech-3's review before merge (D007).
