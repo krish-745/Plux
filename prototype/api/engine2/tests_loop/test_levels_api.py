@@ -34,7 +34,8 @@ def test_two_answers_right_need_two_active_release_items_for_beginner(client):
     passes = {qid for result in r["results"] if result["correct"]
               and (qid := kg_read.question_id(result["item_id"])) in release.supply.items
               and topic in release.supply.tests.get(qid, ()) and release.supply.items[qid].rank is not None}
-    unit = next(u for u in client.get("/api/engine2/S026/levels").json()["units"] if u["topic"] == topic)
+    unit = next(u for u in client.get("/api/admin/engine2/S026/levels").raise_for_status().json()["units"]
+                if u["topic"] == topic)
     if len(passes) == 2 and unit["levels"]["beginner"]["status"] != "not_checkable_yet":
         assert unit["level"] in {"beginner", "intermediate", "advanced"}
     else:

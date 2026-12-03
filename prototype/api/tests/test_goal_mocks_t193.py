@@ -70,7 +70,7 @@ def test_levels_view_matches_active_goal_receipts(client):
     release = active_bank()
     goal_id = world().profile(SID).goal_id
     receipts = band_receipts(release.supply)["goals"].get(ENGINE_GOALS.get(goal_id), {}).get("units", {})
-    reply = client.get(f"/api/engine2/{SID}/levels").json()
+    reply = client.get(f"/api/admin/engine2/{SID}/levels").raise_for_status().json()
     assert reply["bank_release"] == release.version
     assert reply["units"]
     for unit in reply["units"]:
@@ -100,7 +100,7 @@ def test_unknown_active_release_never_falls_back_to_an_older_form(client):
         cur.execute("INSERT INTO bank_releases (version, sha) VALUES (%s, 'other-release')", (version,))
     try:
         assert client.get(f"{BASE}/GOAL_FOUNDER").status_code == 503
-        assert client.get(f"/api/engine2/{SID}/levels").status_code == 503
+        assert client.get(f"/api/admin/engine2/{SID}/levels").status_code == 503
     finally:
         with db.cursor() as cur:
             cur.execute("DELETE FROM bank_releases WHERE version = %s", (version,))
