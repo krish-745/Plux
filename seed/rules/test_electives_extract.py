@@ -74,3 +74,57 @@ Semester-VIII
 """)
     assert [(x["slot"], x["semester"], x["C"]) for x in r] == [
         ("SPEC:Economic Theories", 7, 4.0), ("SPEC:Economic Theories", 8, 4.0)]
+
+
+# T033 step 3: core rows from the semester tables (course_columns.py)
+import course_columns as cc  # noqa: E402
+
+
+def core(text):
+    return cc._core([(2, line) for line in text.strip().splitlines()])
+
+
+def test_core_rows_skip_slots_and_split_paired_codes():
+    r = core("""
+Subject Code SEMESTER I L T P C
+1. MA1101 Calculus and Linear Algebra 3 1 0 4.0
+3. PH1101/PH1201 Physics 3 1 3 5.5
+6. HS21XX HSS Elective I 3 0 0 3
+5. XX31PQ IDE - II 3 0 0 3
+TOTAL 15 2 13 23.5
+""")
+    assert [(x["code"], x["semester"]) for x in r] == [("MA1101", 1), ("PH1101", 1), ("PH1201", 2)]
+    assert "paired code" in r[2]["note"]
+
+
+def test_two_wrapped_rows_in_a_row_split_their_lines():
+    r = core("""
+SEMESTER III L T P C
+No. Code
+Introduction to Metallurgical and
+1. MM2101 3 0 0 3
+Materials Engineering
+Mineral Processing and Process
+2. MM2102 3 0 3 4.5
+Metallurgy
+3. MM2103 Physical Metallurgy 3 0 0 3
+""")
+    assert [x["title"] for x in r] == ["Introduction to Metallurgical and Materials Engineering",
+                                       "Mineral Processing and Process Metallurgy", "Physical Metallurgy"]
+
+
+def test_a_row_with_no_code_is_kept_for_the_title_lookup():
+    r = core("""
+SEMESTER II L T P C
+3. Chemistry 3 1 3 5.5
+""")
+    assert r[0]["code"] is None and r[0]["title"] == "Chemistry" and r[0]["C"] == 5.5
+
+
+def test_semester_offered_is_across_programmes():
+    folder = Path("/nonexistent")
+    e = {"course_code": "CS3205", "title": "OOP", "programme": "A", "course_type": "DE", "slot": "DE-I", "semester": 6,
+         "L": 3, "T": 0, "P": 0, "credits": 3, "source": "C-AIDS", "page": 4, "parse_note": None}
+    rows, _ = cc.build(folder, {}, [e, {**e, "programme": "B", "semester": 7}], [])
+    assert {r["semester_offered"] for r in rows} == {"both"}
+    assert all(r["mode"] == "not published" for r in rows)
