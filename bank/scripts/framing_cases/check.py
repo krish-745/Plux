@@ -19,13 +19,18 @@ def load_cases():
 
 def student_case(case):
     """Return the prompt and options without the scoring key."""
-    return {
+    prompt = {
         field: case[field]
         for field in (
             "id", "title", "situation", "goal_ids", "skill_ids",
             "notes", "segment_options", "need_options",
         )
     }
+    prompt["practice"] = {
+        "prompt": "Reword your checked statement in your own words.",
+        "scored": False,
+    }
+    return prompt
 
 
 def _matches_problem_statement(case, statement):

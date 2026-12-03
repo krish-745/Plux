@@ -41,6 +41,7 @@ def test_case_schema_and_keys(case, goal_skills):
     assert case["title"].strip() and case["situation"].strip()
     notes = case["notes"]
     assert len(notes) == len({note["id"] for note in notes}) == 12
+    assert all(set(note) == {"id", "text"} for note in notes)
     assert len({note["text"].strip() for note in notes if note["text"].strip()}) == 12
     tags = key["tags"]
     assert set(tags) == {note["id"] for note in notes}
@@ -53,7 +54,9 @@ def test_case_schema_and_keys(case, goal_skills):
         assert tuple(choices) == OPTION_IDS
         assert len({choice.strip() for choice in choices.values() if choice.strip()}) == 4
         assert key[slot] in choices
-    assert "answer_key" not in student_case(case)
+    prompt = student_case(case)
+    assert "answer_key" not in prompt
+    assert prompt["practice"]["scored"] is False
 
 
 @pytest.mark.parametrize("case", CASES, ids=[case["id"] for case in CASES])
