@@ -89,20 +89,6 @@ def _feedback_cases():
 def _mcq_item(skill, band, number, stem, typed_options, marker, method, work, nudge, step):
     # Typed construction plants the target property once; an independent text check finds it again.
     planted = [i for i, (_, has_feature) in enumerate(typed_options) if has_feature]
-    typed_options = list(typed_options)
-    key_index = planted[0] if len(planted) == 1 else -1
-    key_text = typed_options[key_index][0] if key_index >= 0 else ""
-    key_lengths = (len(key_text.split()), len(key_text))
-    lengths = [(len(text.split()), len(text)) for text, _ in typed_options]
-    if key_index >= 0 and any(key_lengths[axis] == max(length[axis] for length in lengths)
-                              for axis in range(2)):
-        filler = {
-            "fnd_follow_ups": " The team also compares broad workflow preferences before planning later interviews.",
-            "fnd_open_ended_questions": " Researchers will compare these answers with task completion measures afterward.",
-            "fnd_the_mom_test": " Product opinions are recorded separately from examples of actual customer behavior.",
-        }[skill]
-        target = max((i for i in range(4) if i != key_index), key=lambda i: sum(lengths[i]))
-        typed_options[target] = (typed_options[target][0] + filler, False)
     text_matches = [i for i, (text, _) in enumerate(typed_options) if marker.casefold() in text.casefold()]
     if len(planted) != 1 or len(text_matches) != 1 or planted != text_matches:
         raise ValueError(f"{skill} {band} case {number}: planted feature must occur once in option text")
@@ -128,29 +114,29 @@ def _follow_up_cases():
             ("What features would make online shopping more exciting for you?", False),
             ("How do you usually decide whether a product is worth its price?", False),
             ("Walk me through the last observed checkout attempt and how the shipping charge changed your decision.", True),
-            ("Would free shipping make you more likely to finish a purchase next time?", False)]),
+            ("Would free shipping make you more likely to finish the next purchase, even if a cheaper item on another site had a delivery fee?", False)]),
         ("A user tried importing contacts yesterday, stopped at a permission screen, and said the access request felt unclear. Which follow-up stays with that event and probes the confusion?", "yesterday's contact import", [
             ("What kinds of integrations should we add to the product roadmap?", False),
             ("Tell me about yesterday's contact import and what you expected at the permission screen.", True),
-            ("Would a shorter permission notice make you more comfortable in the future?", False),
+            ("Would a shorter permission notice make you more comfortable if it also explained how contacts would be stored and who could access them?", False),
             ("How important is contact importing compared with your other tools?", False)]),
         ("A customer could not find a saved draft during today's handoff and said ownership was uncertain. Which follow-up investigates the specific event and uncertainty?", "today's saved-draft handoff", [
-            ("What would an ideal collaboration workspace look like for your team?", False),
-            ("Do you think clearer labels would solve handoffs for everyone?", False),
+            ("During today's handoff, what did you do when the tool displayed the latest version of the draft on the project board?", False),
+            ("What ownership labels would you want if the team could change the draft handoff screen?", False),
             ("How do teams normally decide who owns work in progress?", False),
             ("Describe today's saved-draft handoff and how you looked for its owner.", True)]),
         ("After a renewal reminder arrived late, the participant missed a deadline and said timing was hard to manage. Which follow-up examines that recent experience?", "late renewal reminder", [
             ("Can you describe the late renewal reminder and what you did after noticing it?", True),
             ("Which reminder channels do you prefer companies to offer?", False),
             ("Would a weekly digest prevent this kind of problem for you?", False),
-            ("How satisfied are you with reminders from software products generally?", False)]),
+            ("When you renewed before the deadline last month, what did you use to check whether the final payment had processed?", False)]),
         ("A participant searched for a receipt after a purchase, failed to find it, and said expense reporting was difficult. Which follow-up probes that concrete gap?", "receipt search after the purchase", [
             ("What should a perfect expense-management tool include?", False),
             ("Do you agree that receipts belong in one central place?", False),
             ("What did you try during the receipt search after the purchase, and where did you look next?", True),
-            ("Would automatic categorization make reporting easier in the future?", False)]),
+            ("After making the purchase, how did you enter its amount, date and account details into your expense report?", False)]),
         ("A participant queued an export this morning but could not tell whether it had started. Which follow-up probes the uncertainty in that event?", "this morning’s export", [
-            ("How do you usually decide whether to save records at the end of your workday?", False),
+            ("How do you usually decide which records to keep and which to remove from the project at the end of your workday?", False),
             ("During this morning’s export, what did you look at to check whether it started?", True),
             ("Do you want the team to add a taller and more colorful progress indicator?", False),
             ("Does the current export progress message give you confidence?", False)]),
@@ -168,26 +154,26 @@ def _open_ended_cases():
             ("Did you find the setup easy to complete?", False),
             ("Tell me the story of your last setup attempt, from the beginning.", True),
             ("You found the setup confusing, didn't you?", False),
-            ("Would a guided setup make the experience better?", False)]),
+            ("Would a guided setup be better if it started on your device and saved your progress for another day?", False)]),
         ("Which prompt invites an open account of a real event instead of a short or steered answer?", "walk me through what happened when", [
             ("How satisfied were you with the support you received?", False),
-            ("You contacted support because the answer was missing, right?", False),
+            ("You contacted support because the answer was missing from the guide and the suggested link was broken, right?", False),
             ("Would faster support make you recommend us?", False),
             ("Walk me through what happened when you contacted support.", True)]),
         ("Which prompt is most likely to elicit a customer's own account of a specific past event?", "describe what happened during your last", [
             ("Describe what happened during your last return, in the order you experienced it.", True),
             ("Was the return process simple and clear?", False),
-            ("You wanted an easier return process, correct?", False),
-            ("Would doorstep pickup improve future returns?", False)]),
+            ("As you describe the last return, focus on why the label was the main obstacle and why our in-store option solved that problem.", False),
+            ("Would pickup improve future returns?", False)]),
         ("Which prompt leaves the customer to explain a concrete experience without suggesting an answer?", "what happened the last time you", [
             ("Would a reminder have prevented the missed deadline?", False),
-            ("You missed the deadline because reminders were late, correct?", False),
+            ("When you missed the renewal deadline, were the late reminders the main reason, as opposed to difficulty with your payment method?", False),
             ("What happened the last time you missed a renewal deadline?", True),
             ("Do you usually renew subscriptions on time?", False)]),
         ("Which prompt encourages a detailed narrative about an event the participant actually experienced?", "take me through your most recent", [
             ("Did you use the report export last month?", False),
             ("Would a more flexible export have helped your team?", False),
-            ("You needed a different export format for finance, right?", False),
+            ("Can you confirm that you opened your most recent export, spotted the missing columns, and switched formats before sending it to finance?", False),
             ("Take me through your most recent report export and what you did with it.", True)]),
         ("Which prompt lets a participant recount a past task in their own words?", "describe how you resumed", [
             ("Would a better draft recovery feature help you get back to work more quickly after an interruption?", False),
@@ -207,27 +193,27 @@ def _mom_test_cases():
         ("Which question best follows the Mom Test by asking about real customer behavior instead of praise or a hypothetical?", "the last time you actually paid", [
             ("Tell me about the last time you actually paid to solve this problem.", True),
             ("Do you think our idea is useful for small teams?", False),
-            ("Would you pay for a tool that handled this problem automatically?", False),
+            ("Would you be willing to pay a monthly fee if a tool handled this problem automatically and notified your team once a week?", False),
             ("You would have paid more if the service were faster, right?", False)]),
         ("Which prompt is grounded in something the customer did, rather than a prediction or compliment?", "the last time a report blocked your work", [
             ("Would a shared dashboard save your team time next quarter?", False),
             ("What happened the last time a report blocked your work, and what did you do next?", True),
             ("Isn't our reporting workflow much clearer than your old one?", False),
-            ("Could you imagine switching to a new reporting tool soon?", False)]),
+            ("Could you imagine switching to a new reporting tool this quarter if a single shared dashboard replaced your existing weekly workflow?", False)]),
         ("Choose the question that asks for evidence of actual past behavior without selling a solution.", "show me what happened when you last tried", [
             ("Would automatic matching make bookkeeping easier for you?", False),
             ("Do you like the way our matching feature works?", False),
             ("Show me what happened when you last tried to reconcile a transaction.", True),
-            ("You probably spend too long reconciling transactions, don't you?", False)]),
+            ("When you reconciled the last transaction, did the missing payment details cause the delay, as they did for the other teams?", False)]),
         ("Which prompt seeks evidence from an actual event instead of an opinion about a proposed feature?", "the last time you requested a refund", [
             ("Would instant refunds make you more loyal to a store?", False),
             ("Do you think our refund screen looks straightforward?", False),
-            ("You would prefer refunds to arrive within a day, right?", False),
+            ("Can you confirm that the last refund was slow because the progress screen failed to provide you with a clear status update?", False),
             ("Tell me about the last time you requested a refund and what steps you took.", True)]),
         ("Which question asks for what someone really did, without pitching or asking them to predict future use?", "what happened the last time you shared", [
             ("What happened the last time you shared a draft with a colleague?", True),
             ("Would team sharing help you collaborate more often?", False),
-            ("Our collaboration tools would make sharing much easier, wouldn't they?", False),
+            ("When you last shared a draft, didn't you find our collaboration tools made it easier to invite a colleague into your workspace?", False),
             ("Can you imagine inviting more teammates to the workspace?", False)]),
         ("Which question collects past-behavior evidence about the participant’s workaround?", "your most recent manual reminder", [
             ("Would a specialized reminder service change how regularly your customers respond during the busy months?", False),
