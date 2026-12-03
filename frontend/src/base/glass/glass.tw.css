@@ -297,6 +297,9 @@
 .tw\:max-w-\[calc\(100vw-1rem\)\] {
   max-width: calc(100vw - 1rem);
 }
+.tw\:max-w-full {
+  max-width: 100%;
+}
 .tw\:max-w-md {
   max-width: 28rem;
 }

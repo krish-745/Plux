@@ -45,7 +45,7 @@ export function GlassSelect({ label, options, value, defaultValue, onValueChange
       disabled={disabled}
       name={name}
     >
-      <div className={`tw:flex tw:w-64 tw:flex-col tw:gap-2 ${className}`}>
+      <div className={`tw:flex tw:w-64 tw:max-w-full tw:flex-col tw:gap-2 ${className}`}>
         <SelectLabel className="tw:text-sm tw:font-medium tw:text-neutral-900 tw:dark:text-white">{label}</SelectLabel>
         <SelectTrigger
           data-glass-host=""
