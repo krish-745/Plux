@@ -1,11 +1,13 @@
 ---
 id: status
 type: status
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # Status
 
 The one live snapshot of where we are. Agents update it in place when a number or a stage changes; history lives in Git.
+
+> **Sprint mode today (3 Dec, until 22:00 IST):** finish every PRD v2 ticket today, working fast and cheap. Rules: top of `CLAUDE.md`. Refining starts 4 Dec.
 
 ## Phase
 
