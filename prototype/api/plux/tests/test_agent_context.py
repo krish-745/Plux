@@ -124,6 +124,6 @@ def test_without_records_the_same_builder_runs_and_says_so(on, monkeypatch):
 
 
 def test_off_by_default_there_is_no_g3_context(monkeypatch):
-    monkeypatch.delenv(lanes.AGENT_FLAG, raising=False)
+    monkeypatch.setenv(lanes.AGENT_FLAG, "0")
     monkeypatch.setattr(agent_context, "gather", lambda *a: pytest.fail("gather ran with the switch off"))
     assert turn("hi", {"page": {"screen": "today"}}, Script()).context is None
