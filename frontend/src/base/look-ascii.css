@@ -307,32 +307,47 @@
   :where(html[data-edition='mvp'][data-look='ascii']) .pill[data-pending]::after { animation: ui-skeleton-pulse 0.8s ease-in-out infinite alternate; translate: none; }
 }
 
+@property --px { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
+
 /*
- * ---------- ASCII on intent: the sky's glyphs, once, where the light is ----------
- * Hover a button (not a small one) and a faint row of the sky's own glyphs types itself along the lower lip, where the
- * glow from below lands; leaving wipes it back. steps() so it reads as typed, not faded. clip-path and opacity only.
+ * ---------- ASCII on intent: the glow from below, set in type ----------
+ * Hover a button (not a small one) and the sky's glow rises into it from the bottom edge, set in the sky's own glyphs:
+ * densest at the lip (# * +), thinning to : and · as it climbs, gone before it reaches the label's middle. A warm
+ * light comes up with it. It rises (a short lift and an upward reveal) and sinks back on leave; nothing runs sideways.
+ * transform, clip-path and opacity only.
  */
 :where(html[data-edition='mvp'][data-look='ascii']) .pill:not(.small, .go.seq, :disabled, [data-disabled], [data-pending])::before {
-  content: '· : + · * · : · + · : · * · : + · : · * · : · + · : ·' / '';
-  position: absolute; inset: auto 16px 4px; height: 10px; overflow: hidden; pointer-events: none;
-  display: flex; justify-content: center; align-items: center;
-  font: 700 9px/10px var(--ui); letter-spacing: 1.5px; white-space: nowrap;
-  color: color-mix(in srgb, var(--glow) 70%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 25%, #000 75%, transparent);
-  opacity: 0; clip-path: inset(0 100% 0 0);
-  transition: clip-path calc(var(--m-trail) + 60ms) steps(9, end), opacity var(--m-release) var(--m-out);
+  content: '·    ·     :     ·    ·     ·\A  ·  :  ·  +  ·  :  ·  +  ·  : \A :  +  *  :  +  ·  *  +  :  *  +\A+ * # * + * # + * # * + * # * +' / '';
+  /* Under the label, over the glass (its slot sits at -2). */
+  position: absolute; inset: 0; z-index: -1; border-radius: inherit; overflow: hidden; pointer-events: none;
+  display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2px;
+  font: 700 8px/7px var(--ui); letter-spacing: 1px; white-space: pre; text-align: center;
+  color: color-mix(in srgb, var(--glow) 78%, transparent);
+  background: radial-gradient(72% 95% at 50% 120%, color-mix(in srgb, var(--glow) 24%, transparent), transparent 72%);
+  /* Soft on every side but the floor: a column of light, not a band. */
+  /* A column under the hand (--px, set by GlassPills as the pointer moves; the middle until then), soft on every
+     side but the floor. */
+  mask-image: radial-gradient(30% 118% at var(--px) 100%, #000 22%, rgb(0 0 0 / 0.5) 58%, transparent 100%);
+  opacity: 0; translate: 0 5px; clip-path: inset(100% 0 0 0);
+  transition: opacity var(--m-release) var(--m-out), translate var(--m-release) var(--m-out), clip-path var(--m-release) var(--m-out), --px var(--m-trail) var(--m-out);
 }
 /* Zero specificity: a pill a screen has positioned some other way keeps its own position. */
-:where(html[data-edition='mvp'][data-look='ascii'] .pill:not(.small, .go.seq)) { position: relative; }
-:where(html[data-edition='mvp'][data-look='ascii']) .pill:is(.accent, .light, .paper)::before { color: color-mix(in srgb, var(--primary-ink) 30%, transparent); }
-:where(html[data-edition='mvp'][data-look='ascii']) .pill:is(.ghosted, .outline, .ghost)::before { color: color-mix(in srgb, var(--glow) 32%, transparent); }
-@media (hover: hover) and (pointer: fine) {
-  :where(html[data-edition='mvp'][data-look='ascii']) .pill:not(.small, .go.seq):hover:not(:active, :disabled, [data-disabled], [data-pending])::before { opacity: 1; clip-path: inset(0 0 0 0); transition-duration: calc(var(--m-trail) + 60ms), var(--m-hover); }
+:where(html[data-edition='mvp'][data-look='ascii'] .pill:not(.small, .go.seq)) { position: relative; isolation: isolate; }
+:where(html[data-edition='mvp'][data-look='ascii']) .pill:is(.accent, .light, .paper)::before {
+  color: color-mix(in srgb, var(--primary-ink) 55%, transparent);
+  background: radial-gradient(72% 95% at 50% 120%, rgb(255 255 255 / 0.34), transparent 72%);
 }
-/* Pressing settles the glyphs into the desk with the shadow. */
-:where(html[data-edition='mvp'][data-look='ascii']) .pill:not(.small):active::before { opacity: 0.4; }
+:where(html[data-edition='mvp'][data-look='ascii']) .pill:is(.ghosted, .outline, .ghost)::before { color: color-mix(in srgb, var(--glow) 34%, transparent); }
+@media (hover: hover) and (pointer: fine) {
+  :where(html[data-edition='mvp'][data-look='ascii']) .pill:not(.small, .go.seq):hover:not(:active, :disabled, [data-disabled], [data-pending])::before {
+    opacity: 1; translate: 0 0; clip-path: inset(0 0 0 0);
+    transition-duration: var(--m-hover), calc(var(--m-trail) + 80ms), calc(var(--m-trail) + 80ms), var(--m-trail);
+  }
+}
+/* Pressing settles the glow back toward the floor with the shadow. */
+:where(html[data-edition='mvp'][data-look='ascii']) .pill:not(.small):active::before { opacity: 0.45; translate: 0 2px; }
 @media (prefers-reduced-motion: reduce) {
-  :where(html[data-edition='mvp'][data-look='ascii']) .pill::before { transition: opacity var(--m-hover) linear; clip-path: none; }
+  :where(html[data-edition='mvp'][data-look='ascii']) .pill::before { transition: opacity var(--m-hover) linear; clip-path: none; translate: none; }
 }
 
 /*

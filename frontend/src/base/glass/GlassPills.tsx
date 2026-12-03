@@ -66,7 +66,16 @@ export function GlassPills({ root }: { root?: () => HTMLElement | null }) {
     })
     mo.observe(scope, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'data-glass', 'data-glass-off'] })
     scan()
+    // The ASCII glow on hover rises under the hand (look-ascii.css reads --px). Written straight onto the one pill.
+    const onMove = (e: PointerEvent) => {
+      const pill = (e.target as Element | null)?.closest?.<HTMLElement>('.pill')
+      if (!pill) return
+      const r = pill.getBoundingClientRect()
+      pill.style.setProperty('--px', `${Math.round(((e.clientX - r.left) / r.width) * 100)}%`)
+    }
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) scope.addEventListener('pointermove', onMove, { passive: true })
     return () => {
+      scope.removeEventListener('pointermove', onMove)
       mo.disconnect()
       cancelAnimationFrame(raf)
       for (const h of known.values()) {
