@@ -579,6 +579,21 @@ def db_conn():
 
 def main(argv):
     global ROOT
+    if "--load-summaries" in argv:
+        if argv != ["--load-summaries"]:
+            print("--load-summaries runs on its own after loading the graph seed", file=sys.stderr)
+            return 2
+        path = HERE / "node_summaries" / "summaries.jsonl"
+        with db_conn() as conn:
+            from kb.node_contract import load_summaries
+
+            missing = load_summaries(conn, path)
+            if missing:
+                conn.rollback()
+                print(f"summary import rolled back: {missing} IDs are absent from the loaded graph", file=sys.stderr)
+                return 1
+        print("node summaries imported; existing approvals preserved")
+        return 0
     if "--release" in argv:  # a frozen bank version from seed_data/kg (kg/release.py, PRD v2 04f §5)
         from release import write
         return write()

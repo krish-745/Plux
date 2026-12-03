@@ -20,6 +20,7 @@ def validate(row, graph):
         raise ValueError("expected ext_chunk with external provenance in the target graph")
     if (row.get("status") not in {"ship", "ship_nc", "internal"} or row.get("doc_type") not in DOC_TYPES
             or not isinstance(row.get("nc"), bool) or row["nc"] != (row["status"] == "ship_nc")
+            or row.get("licence") in ("link_only", "proprietary")
             or (row.get("licence") == "internal_only") != (row["status"] == "internal")):
         raise ValueError("expected a licensed external teaching document")
     for field in ("id", "source_id", "source_title", "text", "citation", "licence", "archive_path"):

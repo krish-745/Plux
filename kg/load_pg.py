@@ -348,9 +348,10 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
         courses_r.append((c["id"], c["name"], c["id"], [], None, "External", None, False, c.get("url"), c.get("licence"), None, False))
         for r in f["resources"]:
             nodes.append((r["id"], "resource", "external"))
+            source = (None, None, None) if r.get("reference_only") else (
+                sha_of.get(r.get("from_source")), r.get("solution_sha256"), rtext.get(r["id"]))
             resources_r.append((r["id"], r["title"], r["role"], r.get("ord"), r.get("url"), r.get("licence"),
-                                sha_of.get(r.get("from_source")), r.get("solution_sha256"), rtext.get(r["id"]), r.get("duration_s"),
-                                r.get("nc"), r.get("attribution")))
+                                *source, r.get("duration_s"), r.get("nc"), r.get("attribution")))
             edges[(r["id"], c["id"], "part_of")] = None
             for cv in r["covers"]:
                 edges[(r["id"], cv["skill"], "covers")] = cv["w"]

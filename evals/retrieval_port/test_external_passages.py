@@ -48,7 +48,7 @@ def test_extract_never_reads_or_stores_ineligible_text(source, fields):
 def test_sql_boundary_rejects_internal_and_non_teaching_rows(source):
     text = b"Keyboard navigation needs a visible focus indicator and a logical order."
     [row] = extractor["passage_rows"](source, text, ".md", "unused")
-    for change in ({"status": "link"}, {"licence": "internal_only"}, {"doc_type": "pset"},
+    for change in ({"status": "link"}, {"licence": "internal_only"}, {"licence": "link_only"}, {"doc_type": "pset"},
                    {"archive_path": "handbook.pdf"}, {"nc": True}, {"graph": "founder"}):
         with pytest.raises(ValueError):
             index.validate(row | change, "design")
@@ -61,12 +61,14 @@ def test_external_query_uses_published_skill_edges_and_visible_graphs(monkeypatc
             assert "d.sha256 = p.source_sha256" in sql
             assert "e.dst = ANY(p.skill_ids)" in sql
             assert "e.type = 'covers'" in sql
+            assert "NOT IN ('link_only', 'internal_only', 'proprietary')" in sql
             assert "p.passage->>'source_review' = 'approved'" in sql
             assert args == {"q": "target | contrast", "graphs": ["cs", "common"], "skills": ["s1"],
                             "k": 2, "approved": True}
 
         def fetchall(self):
-            return [{"passage": {"skill_ids": ["s1", "s2"]}, "skills": ["s1"], "rank": 0.25}]
+            return [{"passage": {"skill_ids": ["s1", "s2"], "url": "https://example.org"},
+                     "skills": ["s1"], "rank": 0.25, "public_url": False}]
 
     @contextmanager
     def cursor():
@@ -75,7 +77,7 @@ def test_external_query_uses_published_skill_edges_and_visible_graphs(monkeypatc
     monkeypatch.setattr(kb_retrieve.db, "cursor", cursor)
     assert kb_retrieve.passages("cs", "target contrast", skills=["s1"], k=2,
                                 external_only=True, approved_only=True) == [
-        {"skill_ids": ["s1"], "rank": 0.25}
+        {"skill_ids": ["s1"], "rank": 0.25, "url": None}
     ]
 
 
