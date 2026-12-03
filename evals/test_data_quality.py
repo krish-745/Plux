@@ -9,20 +9,30 @@ RELEASE_EXPECTATIONS = {
     "bank v37": {
         "questions_by_source": {"assignment": 756, "derived": 1635, "generated": 4963, "pyq": 3268, "tutorial": 507},
         "recorded_code_keys": 4496,
+        "machine_checked_pyqs": 278,
         "notes_with_text": 4978,
         "pyq_review": {"key_only": 418, "missing_context": 688, "objective_with_stored_key": 43},
     },
     "bank v51": {
         "questions_by_source": {"assignment": 756, "derived": 1635, "generated": 10017, "pyq": 3268, "tutorial": 507},
         "recorded_code_keys": 9550,
+        "machine_checked_pyqs": 278,
         "notes_with_text": 4987,
         "pyq_review": {"key_only": 393, "missing_context": 680, "objective_with_stored_key": 58},
     },
     "bank v52": {
         "questions_by_source": {"assignment": 756, "derived": 1635, "generated": 10017, "pyq": 3268, "tutorial": 507},
         "recorded_code_keys": 9550,
+        "machine_checked_pyqs": 278,
         "notes_with_text": 4987,
         "pyq_review": {"key_only": 376, "missing_context": 677, "objective_with_stored_key": 61},
+    },
+    "bank v53": {
+        "questions_by_source": {"assignment": 756, "derived": 1635, "generated": 10224, "pyq": 3268, "tutorial": 507},
+        "recorded_code_keys": 9757,
+        "machine_checked_pyqs": 306,
+        "notes_with_text": 4987,
+        "pyq_review": {"key_only": 304, "missing_context": 670, "objective_with_stored_key": 39},
     },
 }
 
@@ -40,7 +50,7 @@ def test_seed_inventory_and_release_identity(baseline):
     expected = RELEASE_EXPECTATIONS[release]
     assert baseline["bank"]["release_sha_matches"]
     assert baseline["bank"]["questions_by_source"] == expected["questions_by_source"]
-    assert baseline["bank"]["machine_checked_by_source"]["pyq"] == 278
+    assert baseline["bank"]["machine_checked_by_source"]["pyq"] == expected["machine_checked_pyqs"]
     goals = baseline["bank"]["by_goal"]
     assert (len(goals["goal_software_engineer"]["priority_units"]),
             goals["goal_software_engineer"]["priority_with_three"]) == (61, 61)
