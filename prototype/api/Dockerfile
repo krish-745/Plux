@@ -22,6 +22,7 @@ COPY experiments/prototype_1_3 ./experiments/prototype_1_3
 COPY kg ./kg
 # the seed data as plain JSON (PS section 6): every graph, and the precomputed vectors at 768
 COPY seed_data ./seed_data
+COPY seed/dated/loader.py seed/dated/*.jsonl ./seed/dated/
 COPY kb/migrations ./kb/migrations
 COPY kb/src ./kb/src
 # Server-only release-backed forms and level policy.

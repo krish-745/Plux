@@ -1,6 +1,13 @@
-"""Synthetic T171 source records. T194 supplies independently verified release rows."""
+"""Synthetic T171 sources and T194 dated records for the to-do catalogue."""
 
 from datetime import date
+
+from prototype.api.todo_dated_goals import BY_ID, BY_KIND
+from seed.dated import loader
+
+
+DATED_DIRECTORY = loader.DATA_DIR
+DATED_PREFIX = "dated:"
 
 
 DEMO_SOURCES = [
@@ -27,3 +34,46 @@ def rows(mode: str) -> list[dict]:
         }
         for source_id, kind, label, action in DEMO_SOURCES
     ]
+
+
+def dated_rows(mode: str, today: date) -> list[dict]:
+    if mode == "release":
+        candidates = loader.load_release_rows(as_of=today, directory=DATED_DIRECTORY)
+    elif mode == "demo":
+        candidates = (
+            row for row in loader.load_review_rows(directory=DATED_DIRECTORY)
+            if row.status == "published" and today <= row.valid_to
+            and 0 <= (today - row.last_checked).days <= row.refresh_days
+        )
+    else:
+        return []
+
+    sources = []
+    for row in candidates:
+        join = BY_ID.get(row.id, BY_KIND.get(row.kind))
+        if join is None:
+            continue
+        dates = str(row.valid_to)
+        if row.valid_from != row.valid_to:
+            dates = f"{row.valid_from} to {row.valid_to}"
+        label = {
+            "event": "Scheduled for",
+            "application_window": "Application window",
+            "application_deadline": "Application deadline",
+        }[row.date_kind]
+        sources.append({
+            "id": f"{DATED_PREFIX}{mode}:{row.id}",
+            "kind": "exam" if row.kind == "exam" else "opportunity",
+            "label": row.title[:100], "action": f"{label} {dates}. Check eligibility.",
+            "source": row.published_by[:160],
+            "source_url": str(row.source_url), "skill_tags": [], "minutes": 2,
+            "eligibility": {"goals": list(join.goals)},
+            "valid_from": row.valid_from, "valid_to": row.valid_to, "last_checked": row.last_checked,
+            "verified": row.verified_by is not None, "demo": mode == "demo",
+            "dated": row, "reason": join.reason,
+        })
+    return sources
+
+
+def schedule_for(row_id: str, today: date) -> loader.DatedRow | str:
+    return loader.schedule_for(row_id, as_of=today, directory=DATED_DIRECTORY)

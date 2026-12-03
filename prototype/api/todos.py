@@ -42,13 +42,14 @@ CREATE TABLE IF NOT EXISTS p1_todos (
   id bigserial PRIMARY KEY,
   student_id text NOT NULL,
   goal_id text NOT NULL,
-  skill text NOT NULL,
+  skill text,
   source_id text NOT NULL REFERENCES p1_todo_sources(id),
   status text NOT NULL CHECK (status IN ('proposed', 'accepted', 'skipped', 'done', 'expired')),
   reason text,
   suggested_at timestamptz NOT NULL DEFAULT now(),
   changed_at timestamptz NOT NULL DEFAULT now()
 );
+ALTER TABLE p1_todos ALTER COLUMN skill DROP NOT NULL;
 CREATE INDEX IF NOT EXISTS p1_todos_student ON p1_todos (student_id, status);
 CREATE TABLE IF NOT EXISTS p1_todo_visits (
   student_id text PRIMARY KEY,
@@ -79,16 +80,21 @@ GENERIC_ACTIONS = {
 }
 
 
+def _store_source(conn, row):
+    conn.execute(
+        """INSERT INTO p1_todo_sources
+           (id,kind,label,action,source,source_url,skill_tags,minutes,eligibility,valid_from,valid_to,last_checked,verified,demo)
+           VALUES (%(id)s,%(kind)s,%(label)s,%(action)s,%(source)s,%(source_url)s,%(skill_tags)s,%(minutes)s,%(eligibility)s,
+                   %(valid_from)s,%(valid_to)s,%(last_checked)s,%(verified)s,%(demo)s)
+           ON CONFLICT (id) DO NOTHING""",
+        {"source_url": None, **row, "eligibility": Jsonb(row["eligibility"])},
+    )
+
+
 def seed(conn) -> None:
-    for row in todo_seed.rows(config.todos_mode()):
-        conn.execute(
-            """INSERT INTO p1_todo_sources
-               (id,kind,label,action,source,source_url,skill_tags,minutes,eligibility,valid_from,valid_to,last_checked,verified,demo)
-               VALUES (%(id)s,%(kind)s,%(label)s,%(action)s,%(source)s,%(source_url)s,%(skill_tags)s,%(minutes)s,%(eligibility)s,
-                       %(valid_from)s,%(valid_to)s,%(last_checked)s,%(verified)s,%(demo)s)
-               ON CONFLICT (id) DO NOTHING""",
-            {"source_url": None, **row, "eligibility": Jsonb(row["eligibility"])},
-        )
+    mode = config.todos_mode()
+    for row in todo_seed.rows(mode) + todo_seed.dated_rows(mode, date.today()):
+        _store_source(conn, row)
 
 
 @contextmanager
@@ -125,13 +131,16 @@ def _eligible(source, profile):
 
 
 def _catalog(cur, profile, steps, mode, today):
-    cur.execute(
-        """SELECT * FROM p1_todo_sources WHERE verified AND (%s OR NOT demo)
-           AND valid_from <= %s AND valid_to >= %s AND last_checked BETWEEN %s AND %s
-           AND (skill_tags && %s OR kind = 'calendar') ORDER BY id""",
-        (mode == "demo", today, today, today - timedelta(days=TERM_DAYS), today, list(steps)),
-    )
-    rows = [row for row in cur.fetchall() if _eligible(row, profile)]
+    rows = todo_seed.dated_rows(mode, today)
+    if mode == "demo":
+        cur.execute(
+            """SELECT * FROM p1_todo_sources WHERE verified AND id NOT LIKE %s
+               AND valid_from <= %s AND valid_to >= %s AND last_checked BETWEEN %s AND %s
+               AND (skill_tags && %s OR kind = 'calendar') ORDER BY id""",
+            (todo_seed.DATED_PREFIX + "%", today, today, today - timedelta(days=TERM_DAYS), today, list(steps)),
+        )
+        rows.extend(cur.fetchall())
+    rows = [row for row in rows if _eligible(row, profile)]
     if any(row["kind"] == "calendar" and row["eligibility"].get("event") == "exam_week" for row in rows):
         return {}
     return {row["id"]: row for row in rows if row["kind"] in KINDS and _copy(row)}
@@ -164,15 +173,29 @@ def _card(w, row, source, step):
     source_id = source["id"]
     if generic:
         source_id = "role-" + sha256(source_id.encode()).hexdigest()[:16]
-    return {
-        "id": row["id"], "kind": kind, "status": row["status"], "title": title,
+    card = {
+        "id": row["id"], "kind": kind, "status": row["status"],
+        "title": f"Demo · {title}" if source["demo"] else title,
         "action": action, "minutes": source["minutes"], "by": source["valid_to"],
-        "why": {"goal_id": goal_id, "goal": goal, "card": step["name"], "skill": row["skill"]},
+        "why": {"goal_id": goal_id, "goal": goal, "card": step["name"] if step else label, "skill": row["skill"]},
         "source": {
             "id": source_id, "label": label, "citation": label if generic else source["source"],
             "url": None if generic else _link(source["source_url"]), "demo": source["demo"],
         },
     }
+    if dated := source.get("dated"):
+        title = label
+        if source["demo"]:
+            title = f"Demo · {title}" if source["verified"] else f"Demo · Unverified · {title}"
+        card.update(kind="reminder", title=title)
+        card["why"]["reason"] = source["reason"]
+        card["source"].update(row_id=dated.id, verified=source["verified"])
+        card["schedule"] = {"kind": dated.date_kind, "valid_from": dated.valid_from, "valid_to": dated.valid_to}
+        card["eligibility"] = {
+            "status": "check eligibility",
+            "url": _link(str(dated.eligibility_url)) or _link(source["source_url"]),
+        }
+    return card
 
 
 def _offer(sid, skill, reason):
@@ -181,15 +204,15 @@ def _offer(sid, skill, reason):
 
 
 def _return_offer(cur, sid, goal, steps, mode, absence_skill):
-    cur.execute(
-        """SELECT t.skill FROM p1_todos t JOIN p1_todo_sources s ON t.source_id=s.id
-           WHERE t.student_id=%s AND t.goal_id=%s AND t.status='done' AND t.skill=ANY(%s)
-           AND (%s OR NOT s.demo) ORDER BY t.changed_at DESC, t.id DESC LIMIT 1""",
-        (sid, goal, list(steps), mode == "demo"),
-    )
-    done = cur.fetchone()
-    if done:
-        return _offer(sid, done["skill"], "outside_done")
+    if mode == "demo" and steps:
+        cur.execute(
+            """SELECT t.skill FROM p1_todos t JOIN p1_todo_sources s ON t.source_id=s.id
+               WHERE t.student_id=%s AND t.goal_id=%s AND t.status='done' AND t.skill=ANY(%s)
+               AND s.verified AND s.id NOT LIKE %s ORDER BY t.changed_at DESC, t.id DESC LIMIT 1""",
+            (sid, goal, list(steps), todo_seed.DATED_PREFIX + "%"),
+        )
+        if done := cur.fetchone():
+            return _offer(sid, done["skill"], "outside_done")
     return _offer(sid, absence_skill, "absence") if absence_skill else None
 
 
@@ -205,7 +228,7 @@ def _visit(cur, sid, goal, steps, accepted, day):
         if previous["absence_goal"] == goal and previous["absence_skill"] in steps:
             skill = previous["absence_skill"]
         if skill is None and (previous["away"] or day - previous["last_day"] >= ABSENCE_DAYS):
-            skill = next((row["skill"] for row in accepted), next(iter(steps), None))
+            skill = next((row["skill"] for row in accepted if row["skill"] in steps), next(iter(steps), None))
     cur.execute(
         """INSERT INTO p1_todo_visits (student_id,last_visit,last_day,absence_skill,absence_goal)
            VALUES (%s,now(),%s,%s,%s)
@@ -223,10 +246,37 @@ def _rank(catalog, steps, today):
         for source in catalog.values()
         for skill in source["skill_tags"] if skill in steps
     ]
-    return sorted(candidates, key=lambda pair: (
+    graded = sorted(candidates, key=lambda pair: (
         -steps[pair[1]]["w"], (pair[0]["valid_to"] - today).days,
         plan_order[pair[1]], pair[0]["id"],
     ))
+    reminders = sorted(
+        (source for source in catalog.values() if "dated" in source),
+        key=lambda source: (source["valid_to"], source["id"]),
+    )
+    return graded + [(source, None) for source in reminders]
+
+
+def _current_step(source, skill, steps):
+    if skill is None:
+        return "dated" in source
+    return skill in steps and skill in source["skill_tags"]
+
+
+def _student_date(day):
+    return date.today() + timedelta(days=int(day))
+
+
+@router.get("/schedule/{row_id}")
+def schedule(sid: str, row_id: str) -> dict:
+    if config.todos_mode() == "off":
+        return {"status": "disabled"}
+    with _student(sid) as (w, _):
+        row = todo_seed.schedule_for(row_id, _student_date(w.clock(sid)))
+        if isinstance(row, str):
+            return {"status": row}
+        return {"status": row.status, "valid_from": row.valid_from, "valid_to": row.valid_to,
+                "source_url": _link(str(row.source_url))}
 
 
 @router.post("/refresh")
@@ -238,7 +288,8 @@ def refresh(sid: str) -> dict:
     with _student(sid) as (w, cur):
         profile, steps = _plan(w, sid)
         goal = profile.goal_id
-        today = date.today()
+        day = w.clock(sid)
+        today = _student_date(day)
         catalog = _catalog(cur, profile, steps, mode, today)
         cur.execute(
             """SELECT *, suggested_at >= now() - interval '14 days' AS recent FROM p1_todos
@@ -248,14 +299,20 @@ def refresh(sid: str) -> dict:
         )
         active, seen = [], set()
         for row in cur.fetchall():
-            source = catalog.get(row["source_id"])
+            source_id = row["source_id"]
+            if source_id.startswith(todo_seed.DATED_PREFIX):
+                if not source_id.startswith(f"{todo_seed.DATED_PREFIX}{mode}:"):
+                    continue
+            elif mode == "release":
+                continue
+            source = catalog.get(source_id)
             if row["recent"] or row["status"] in {"proposed", "accepted"}:
-                seen.add(row["source_id"])
+                seen.add(source_id)
             if row["status"] not in {"proposed", "accepted"}:
                 continue
-            if row["goal_id"] == goal and row["skill"] in steps and source and row["skill"] in source["skill_tags"]:
+            if row["goal_id"] == goal and source and _current_step(source, row["skill"], steps):
                 active.append(row)
-            elif row["status"] == "proposed":
+            elif row["status"] == "proposed" and not row["source_id"].startswith(todo_seed.DATED_PREFIX):
                 cur.execute("UPDATE p1_todos SET status='expired', changed_at=now() WHERE id=%s", (row["id"],))
 
         for source, skill in _rank(catalog, steps, today):
@@ -263,6 +320,8 @@ def refresh(sid: str) -> dict:
                 break
             if source["id"] in seen:
                 continue
+            if "dated" in source:
+                _store_source(cur.connection, source)
             cur.execute(
                 """INSERT INTO p1_todos (student_id,goal_id,skill,source_id,status)
                    VALUES (%s,%s,%s,%s,'proposed') RETURNING *""",
@@ -274,8 +333,8 @@ def refresh(sid: str) -> dict:
         if len(active) > OPEN_LIMIT:
             active = sorted(active, key=lambda row: row["status"] != "accepted")[:OPEN_LIMIT]
         accepted = [row for row in active if row["status"] == "accepted"]
-        absence_skill = _visit(cur, sid, goal, steps, accepted, w.clock(sid))
-        cards = [_card(w, row, catalog[row["source_id"]], steps[row["skill"]]) for row in active]
+        absence_skill = _visit(cur, sid, goal, steps, accepted, day)
+        cards = [_card(w, row, catalog[row["source_id"]], steps.get(row["skill"])) for row in active]
         return {
             "status": "ready", "coming_up": cards,
             "outside_steps": [card for card in cards if card["status"] == "accepted"],
@@ -294,21 +353,23 @@ def _change(sid, todo_id, status, reason=None):
         return {"status": "disabled"}
     with _student(sid) as (w, cur):
         profile, steps = _plan(w, sid)
-        cur.execute(
-            """SELECT t.*, s.demo FROM p1_todos t JOIN p1_todo_sources s ON t.source_id=s.id
-               WHERE t.id=%s AND t.student_id=%s AND t.goal_id=%s AND (%s OR NOT s.demo)""",
-            (todo_id, sid, profile.goal_id, mode == "demo"),
-        )
+        cur.execute("SELECT * FROM p1_todos WHERE id=%s AND student_id=%s AND goal_id=%s",
+                    (todo_id, sid, profile.goal_id))
         row = cur.fetchone()
         if row is None:
             raise HTTPException(404, "no such to-do")
+        is_dated = row["source_id"].startswith(todo_seed.DATED_PREFIX)
+        if mode == "release" or is_dated:
+            catalog = _catalog(cur, profile, steps, mode, _student_date(w.clock(sid)))
+            if row["source_id"] not in catalog:
+                raise HTTPException(404, "no such to-do")
         if row["status"] != status:
             previous = {"accepted": "proposed", "skipped": "proposed", "done": "accepted"}[status]
             if row["status"] != previous:
                 raise HTTPException(409, "that action is unavailable for this to-do")
-            if status == "accepted":
-                source = _catalog(cur, profile, steps, mode, date.today()).get(row["source_id"])
-                if not source or row["skill"] not in source["skill_tags"] or row["skill"] not in steps:
+            if status == "accepted" and not is_dated:
+                source = _catalog(cur, profile, steps, mode, _student_date(w.clock(sid))).get(row["source_id"])
+                if not source or not _current_step(source, row["skill"], steps):
                     raise HTTPException(409, "this to-do is no longer available in your plan")
             cur.execute(
                 "UPDATE p1_todos SET status=%s, reason=%s, changed_at=now() WHERE id=%s",
