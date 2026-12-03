@@ -2,13 +2,15 @@
 id: T184
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 1
 links: [T159, T163, T187]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T184: The submission pack: report, UX document, archive and video
+
+**Built (3 Dec):** pushed on `wbs/5.40-t184-release-check` 4a7c1e7c. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge; fixes to the gaps it found: compose.yaml:25 context, internal files that would ship, emails in fixtures, missing PDFs.
 
 **Why:** PS §6 and the end-term guidelines (`docs/organiser-answers.md` Part 3) ask for one password-protected ZIP, `<team_code>_endterm_submission.zip`, with an exact layout (`prototype/`, `demo/`, `data/`, `product/`, `report/`), a report of at most 20 pages of main content, a UX design PDF and a 3–5 minute video. The organisers say the README is the entry point and there's no report template. [T159](T159-submit.md) gates only the code snapshot, so no ticket owned these.
 
@@ -21,5 +23,7 @@ updated: 2026-12-02
 **Done when:**
 - The ZIP, extracted on a second machine, has exactly the guideline layout and file names; the report is 20 pages of main content or fewer; the video is 3–5 minutes; the packaged prototype boots from that extraction.
 - The anonymity scan covers the extracted archive, the image layers, data fields and file metadata, and a person reviews it visually.
+
+**Added 2 Dec (product lead, PRD `10b`):** the exact ZIP is the release check (R-387): one manifest checks every path, anonymity on files, metadata and image layers, and a cold boot on arm64 from the unpacked archive. Credits, sources and the tested model must agree across the prototype, the data extracts and the report. The README links the anonymised report, the design PDF, the survey summary and the data-quality report, never the internal PRD.
 
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.

@@ -2,15 +2,17 @@
 id: T174
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 plan: [L.5]
 replaces: [T068]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T174: Phase L: milestones, calendar and exam windows
+
+**Built (3 Dec):** pushed on `wbs/5.21-milestones` c63a1c4a. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** PLAN L.5, N9.
 

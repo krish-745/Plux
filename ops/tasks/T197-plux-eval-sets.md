@@ -2,14 +2,16 @@
 id: T197
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 2
 approver: tech-3
 links: [T109, T143, T150, T154, T196]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T197: Plux eval sets: paths, side questions, tools, claims, safety and memory
+
+**Built (3 Dec):** pushed on `wbs/2.19-plux-eval-sets` 197c71c6. Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** The Plux kit's cases cover six symbolic lanes, not the base's five paths A–E, and aren't on the base. The guard has no labelled abuse or disclosure set, graph-path "why" has no cases, and fully Hindi memory probes are open (B-2d.2e).
 

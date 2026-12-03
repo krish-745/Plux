@@ -22,6 +22,8 @@ updated: 2026-12-02
 
 **Frontend:** built by the product lead with Claude. Codex may research and inventory; it never writes `frontend/` code.
 
+**Added 2 Dec (product lead, PRD `10b`):** the week plan leads with cards, each labelled with its course and topic; progress rolls up micro-topic → topic → course; a course without a syllabus stays, marked "syllabus not written yet" (D018, D4). "Proven" follows D5 (`03` MOD-08).
+
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T042 (kept for history, marked superseded).

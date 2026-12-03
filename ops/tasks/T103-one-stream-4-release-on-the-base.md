@@ -21,7 +21,7 @@ updated: 2026-12-02
 3. Fix seed parity: the CS/common `kg_nodes` seed has 27,188 rows and the source JSON 28,917 (`kb/tests/test_seed.py`).
 4. Rebuild the release manifest on the combined tree, then rerun G1/G3/G4 and the family checks. Don't carry the v34 manifest across later commits.
 5. Keep T071's paper signals off (its R-199 spike and back-test failed). Review migration `021_student_items.sql` and `kg/load_pg.py` against the base schema before merging.
-6. ME goal nodes stay off until the product lead decides (D014).
+6. ME goal nodes: decided 2 Dec (PRD `10b` D2). Mechanical students reach the shared goals through the shared skill pool; no ME-only goal nodes for now.
 7. Prove clean load, retrieval and fallback on this exact candidate. Tech-pm reviews the schema and independent gold.
 
 **Done when:**
@@ -35,3 +35,5 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/4.2-stream4-release`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T030, T076, T071 (kept for history, marked superseded).
+
+3 Dec: product lead signed bank v51 (ed284d0d) as the one stream-4 release; merge at the tech lead window. ops/handoffs/2026-12-03-product-lead-stream4-signoff.md

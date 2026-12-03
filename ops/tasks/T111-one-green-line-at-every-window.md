@@ -24,3 +24,5 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/2.13-green-line`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T054 (kept for history, marked superseded).
+
+**Note 2026-12-03 (tech-pm):** On `wbs/2.13-green-line`: test DB (`scripts/test-db.sh`, port 5435); DB tests now run (skips 394 → 1). That exposes **17 failures + 5 errors on the base** that were hidden by skips (list in the T111a report). `scripts/green-line.sh` prints RED honestly; the Adobe and egress-UI slots print NOT_BUILT until 2.14 and 2.19 merge. **Tech lead**: triage the 17 + 5 at the next window.

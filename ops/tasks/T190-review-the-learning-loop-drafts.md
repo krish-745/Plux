@@ -1,13 +1,13 @@
 ---
 id: T190
 type: task
-owner: product-lead
+owner: tech-pm
 status: open
 stream: 2
 approver: tech-1
 links: [T103, T110, T196]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T190: Review the learning-loop question drafts
 
@@ -26,3 +26,9 @@ updated: 2026-12-02
 **Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
 
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/4.4-learning-loop-review`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Note 2026-12-03 (tech-pm):** Reminder for the **product lead** and tech-1: the roughly 500 learning-loop question drafts are still unreviewed. They stay out of the bank until people review them (Merge-7), and T110 can't close the learning-loop decision until then.
+
+**Note 2026-12-03 (tech-pm), updates my reminder above:** under DECISIONS Merge-8 (tech lead, 2 Dec), machine-checked generated questions now enter the bank tagged `trust = machine-checked`, so they no longer wait outside it. The human review still matters: it is what moves them up to reviewed trust. **Product lead** and tech-1: please schedule it.
+
+**Note 2026-12-03 (product lead):** reassigned to tech-pm for the people review. The code checks, blinded review pack and ship gate are built (`wbs/2.21-t190-draft-checks` a89ecb21). The stream 4 sign-off on 3 Dec allows only code-pass drafts, as practice, never proof, after people review them. See [T196](T196-human-label-sprint.md).

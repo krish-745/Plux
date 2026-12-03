@@ -1,11 +1,17 @@
 ---
 id: status
 type: status
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # Status
 
 The one live snapshot of where we are. Agents update it in place when a number or a stage changes; history lives in Git.
+
+> **Sprint mode today (3 Dec, until 22:00 IST):** finish every PRD v2 ticket today, working fast and cheap. Rules: top of `CLAUDE.md`. Refining starts 4 Dec.
+
+## Knowledge graph data decision
+
+On 2026-12-03, the product lead confirmed that all data for the final product knowledge graph has already been obtained and no more data will be collected. Continue knowledge graph and deep-goal work with the available data; do not wait for T124, a new approved source list, or further collection. Existing source, licence and privacy restrictions still apply. See T124 and T126.
 
 ## Phase
 
@@ -37,7 +43,7 @@ Set by D007. One owner per stream; paths in `ops/streams.yaml`; branches `wbs/<s
 
 | WBS | Stream | Owner | Today (2 Dec) | Tickets |
 | --- | --- | --- | --- | --- |
-| 1 | Product and UI | product-lead | Frontend with Claude; engine, data and eval hill climbs through Codex lanes; stream 5 build; phase L order; the data behind every feature; the submission pack | Frontend: T113, T160, T162–T164. Engine (stream 5): T107, T130–T139, T165–T167. Data and evals: T104, T123, T142, T144, T145, T185, T190–T197. Phase L: T170, T171, T173–T175, T178, T179. Team and PS: T180, T182–T184, T187 |
+| 1 | Product and UI | product-lead | Frontend with Claude; engine, data and eval hill climbs through Codex lanes; stream 5 build; phase L order; the data behind every feature; the submission pack | Frontend: T113, T160, T162–T164. Engine (stream 5): T107, T130–T139, T165–T167, T198, T199. Data and evals: T104, T123, T142, T144, T145, T185, T190–T197. Phase L: T170, T171, T173–T175, T178, T179. Team and PS: T180, T182–T184, T187 |
 | 2 | Truth (evals, integration) | tech-pm | Pin the base on main, port the harnesses, settle the Codex leftovers, one green line, the Adobe suite, the contract feed, the PS journey bundle | T100, T109–T112, T140, T141, T143, T157, T161, T181, T188 |
 | 3 | Sources and the agent | tech-3 | Port the Plux skeleton onto the base, then paths and tools; one source path | T108, T124, T150, T172, T176 |
 | 4 | Graph and retrieval | tech-1 | One stream 4 release on the base, `ground()` on the base | T103, T105 (with tech lead), T106, T120, T121, T125, T126 |
@@ -61,14 +67,16 @@ Pick a level per stream on purpose. The mistake is mixing them: polishing motion
 | What | Count |
 | --- | --- |
 | Interviews coded | 0 |
-| Survey responses | 0 |
+| Survey responses | 97 received, 92 usable |
 
 ## Open questions
 
-Settled since the last snapshot, so removed: the active backend (N1, D021, Merge-1), Q-ENGINE (N5, Merge-2), T090 live spend (N4: not approved), voice (E14), the one-day cut list (N3 and D022), the date freeze (D022), engine2 shadow (Merge-4: off), O3 (tech-3 took T033), the 5 GB cap (organisers, 2 Dec: total image size under 5 GB; seed data and volumes extra, about 2 GB soft; T157).
+Settled since the last snapshot, so removed: the active backend (N1, D021, Merge-1), Q-ENGINE (N5, Merge-2), T090 live spend (N4: not approved), voice (E14), the one-day cut list (N3 and D022), the date freeze (D022), engine2 shadow (Merge-4: off), O3 (tech-3 took T033), the 5 GB cap (organisers, 2 Dec: total image size under 5 GB; seed data and volumes extra, about 2 GB soft; T157). On 2 Dec the product lead also settled O8, D014, D016, D018, the student's meaning of "Proven" and the Mechanical-software case, and approved the PS audit's PRD changes, new-course processing as P0 among them (`docs/prd_v2/10b-decisions-2026-12-02.md`).
 
 | Question | Owner | Meanwhile |
 | --- | --- | --- |
+| New-course processing is P0 (product lead, 2 Dec; PRD `10b` P1, R-379): the backend seam for adding a mapped or unmapped course, used by the next question | tech-lead with tech-1 | T106, T186 |
+| PRD `10b` changes that touch the backend: proof by code only (P2, matches E8), reset clears admin edits (P7), the next request reads the edit (P8) | tech-lead | Tickets follow `10b`; a §6 row where DECISIONS differs |
 | Reset: F10 keeps `p1_course_changes` across a reset; the organisers say a reset clears admin changes, user history and conversations | tech-lead | T153 builds the organisers' reading; a §6 row updates F10 |
 | Voice: the organisers allow an open-source speech model inside the image (counts toward 5 GB); E14 still defers voice | tech-lead | E14 holds until a §6 row; T176 |
 | Tool rounds: E2 says up to 4 tool rounds; the code allows 4 model calls (3 tool rounds plus forced text) | tech-lead | T149 states one |
@@ -76,10 +84,7 @@ Settled since the last snapshot, so removed: the active backend (N1, D021, Merge
 | The tool set: tech-3's line moved to 14 typed tools (`check_change` into `propose_change(dry_run)`) and caps of 17; 04h and F7/E17 say 12 | tech-lead | 12 stand on the base; T149 A3 |
 | The four Codex branches Merge-1 left out (B-1.10) | tech-lead | T110 packets |
 | O4: the Advanced-level conflict (T045) | tech-lead | Levels as 04e §5–6; packet in T136 |
-| D019 and what "Proven" means to a student | tech-lead and tech-2; the product lead for the student's view | D017 live (F4, Merge-3: Codex's D019 default failed the false-Proven bar); packet in T136 |
+| D019 (the proof rule) | tech-lead and tech-2 (the student's meaning of "Proven" is settled: PRD `10b` D5) | D017 live (F4, Merge-3: Codex's D019 default failed the false-Proven bar); packet in T136 |
 | API port 8001 isn't bound to localhost | tech-lead | T112 |
 | D008 sign-off (how ideas reach the PRD) | tech-lead | Product lead said yes 12 Nov |
 | O1 migration chain, O5 old `Co-Authored-By` history, O7 claim lexicon, O9 key rotation | tech-lead | DECISIONS §4 |
-| O8 which courses get notes first | product-lead and tech-lead | "No notes yet for this course" |
-| D014 ME goal nodes; D016 which CS courses a non-CS student may take; D018 the student's view of levels | product-lead | None built until decided |
-| A Mechanical student with a software goal (D016, C0) | product-lead, tech-lead, tech-2 | Demo leads with a CSE student |

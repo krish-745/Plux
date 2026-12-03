@@ -25,3 +25,7 @@ updated: 2026-12-02
 **Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
 
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/2.17-contract-feed`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Note 2026-12-03 (tech-pm):** First draft on `wbs/2.17-contract-feed`: 264 of 264 PRD v2 requirements and 32 of 32 /mvp screens mapped, deterministic generator. **Product lead**: review the hand map. Regenerate per the T181 refresh rule (only when the base SHA moves).
+
+**Note 2026-12-03 (tech-pm):** Feed regenerated on `wbs/2.17-contract-feed` at base `9deb8a30` (only the base line changed, `--check` clean; needs the pruned-image venv with fastapi>=0.110). Regenerate again after the 17:00 window if the base moves.

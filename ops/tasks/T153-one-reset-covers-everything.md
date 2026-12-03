@@ -21,6 +21,8 @@ updated: 2026-12-02
 **Done when:**
 - A test resets after admin edits, a course change and a chat, then shows row counts and a plan hash equal to a fresh seed.
 
+**Added 2 Dec (product lead, PRD `10b`):** the PRD now says the same (P7, R-005, R-384). The F10 §6 row is still the tech lead's.
+
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T062 (kept for history, marked superseded).

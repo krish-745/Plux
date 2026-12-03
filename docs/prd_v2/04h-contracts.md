@@ -55,7 +55,7 @@ All `strict: true`; optional fields are typed with `null` and still listed in `r
 
 ## 4. `ground()` and `TurnIn`
 
-`Grounding` is `04d` §2's model. It runs once per main, talk and side turn in **context build**, before the model, with a 1.2 s budget: the embedding times out at 1 s, so the word-only fallback still returns inside the budget. `search_notes` reuses the turn's `Grounding` when the query equals the user text; a different query runs `ground()` again inside the tool's 2 s timeout.
+`Grounding` is `04d` §2's model. It runs during context build for main, talk and side. Graph search and memory share the message vector (F3, `04d` §3). Graph search uses `EMBED_TIMEOUT_MS`, default 2,500 ms. Memory uses `MEMORY_WAIT_MS` (150 ms) before falling back to stemmed words (2 Dec memory decision). `search_notes` reuses the turn's `Grounding` when the query equals the user text. A different query runs `ground()` again, subject to the tool deadline.
 
 `TurnIn.lane` stays `"main" | "side" | None` (LLM_v2 §3): `talk`, `roleplay`, `offrecord` and `system` are chosen by code only, from `Page` and the student's state (`04c` §2).
 

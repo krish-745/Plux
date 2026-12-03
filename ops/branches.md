@@ -12,33 +12,36 @@ integration_base: origin/wbs/6.4-unified-backend
 
 Refresh at every merge window (tech-pm, [T181](tasks/T181-nobody-works-blind.md)): `bash scripts/branch-map.sh` prints each branch's date, ahead/behind main and the base, and the frozen-base flag. Update the tables by hand from its output.
 
-## Live branches by stream (2 Dec, base tip `a25d2c3f`)
+## Live branches by stream (3 Dec, base tip `9deb8a30`)
+
+**Refreshed 3 Dec 2026** (base `9deb8a30`) from `scripts/branch-map.sh --since 2026-11-25` after `git fetch --prune` (tech-pm, [T181](tasks/T181-nobody-works-blind.md)). Next refresh after the 17:00 IST window, only if the base SHA moved. Counts are commits not on 6.4, by ancestry; the last section lists every remote branch.
 
 "Fold into" is where the work lands. Nothing merges whole when the table says "port by path".
 
 | Stream | Branch | Tip | State | Fold into, by ticket |
 | --- | --- | --- | --- | --- |
-| 6 tech-lead | `wbs/6.4-unified-backend` | `a25d2c3f` | The base. Merge-1 took `codex/prd-v2-eval-stack` (merge `4acbef08`); the merge gate is open (B-1.6 to B-1.9) | Close the gate ([T101](tasks/T101-merge-prototype-1-1-into-the-base.md)) |
-| 6 tech-lead | `wbs/6.4-merge-codex` | `a25d2c3f` | Same commit as 6.4 | Retire the alias ([T102](tasks/T102-retire-the-duplicate-and-superseded-backend-branches.md)) |
-| 6 tech-lead | `wbs/6.6-backend-base` | `a084a0de` | 426 commits behind 6.4 after Merge-1 | Retire ([T102](tasks/T102-retire-the-duplicate-and-superseded-backend-branches.md)) |
-| 6 tech-lead | `wbs/6.5-course-change-pipeline` | `9ca0000c` | Already on 6.4 (`41af2eca`, `e30f9fc4`, `6959c0a9`) | Retire ([T102](tasks/T102-retire-the-duplicate-and-superseded-backend-branches.md)) |
+| 6 tech-lead | `wbs/6.4-unified-backend` | `9deb8a30` | The base. Merge-1 took `codex/prd-v2-eval-stack` (merge `4acbef08`); the merge gate is open (B-1.6 to B-1.9) | Close the gate ([T101](tasks/T101-merge-prototype-1-1-into-the-base.md)) |
+| 6 tech-lead | `wbs/6.4-merge-codex` | `9deb8a30` | Same commit as 6.4 | Retire the alias ([T102](tasks/T102-retire-the-duplicate-and-superseded-backend-branches.md)) |
+| 6 tech-lead | `wbs/6.6-backend-base` | `a084a0de` | 454 commits behind 6.4; its tip is an ancestor of 6.4 | Retire ([T102](tasks/T102-retire-the-duplicate-and-superseded-backend-branches.md)) |
+| 6 tech-lead | `wbs/6.5-course-change-pipeline` | `9ca0000c` | Three commits on 6.4 (`41af2eca`, `e30f9fc4`, `6959c0a9`); two commits are still not on 6.4, even as patches (`git cherry`: `a88d6f56`, `9ca0000c`); the tech lead decides what to do with them | Retire ([T102](tasks/T102-retire-the-duplicate-and-superseded-backend-branches.md)) |
 | 6 tech-lead | `wbs/6.3-prd-v2-agent-memory` | `67c563f0` | 04i decisions; on 6.4 via B-0.3 | Main, with the PRD catch-up ([T182](tasks/T182-prd-v2-catches-up-with-the-tech-leads-register.md)) |
 | 2 tech-pm | `wbs/2.5-prototype-1-1` | `38d630cd` | Frozen; in 6.4 since Merge-1 | Retire after the merge gate ([T101](tasks/T101-merge-prototype-1-1-into-the-base.md)) |
 | 2 tech-pm | `wbs/2.7-t089-agent-suite`, `wbs/2.7-t089-try-skeleton` | `1edb26c1`, `0cfcb06e` | Prototype 1.1 base (allowlisted); 21 commits not on 6.4 | Port the suite by path ([T109](tasks/T109-port-the-agent-and-eval-harnesses-onto-the-base.md)) |
 | 2 tech-pm | `wbs/2.8-t090-judge-compare` | `9754747e` | Prototype 1.1 base (allowlisted); 28 commits not on 6.4 | Port judge and shrinker by path ([T109](tasks/T109-port-the-agent-and-eval-harnesses-onto-the-base.md)) |
 | 3 tech-3 | `wbs/6.4-plux-agent` | `236bb452` | Plux skeleton on the old line (209 conflicts) | Port by path onto 6.4 ([T108](tasks/T108-port-the-plux-skeleton-onto-the-base.md)) |
 | 3 tech-3 | `wbs/3.5-plux-evals` | `6d03528b` | Merges clean; seed path broken | [T109](tasks/T109-port-the-agent-and-eval-harnesses-onto-the-base.md) |
-| 3 tech-3 | `wbs/3.1-kb-ingest` (contains `3.1-engine-t2`, which contains `3.1-llm-v2-b`) | `ebbbd87f` | Old line, 744 behind 6.4. On 2 Dec: an STT harness and the reflex lane (voice, E14 defers it), and a tool set of 14 typed tools against 04h's 12 | Compare, then pick paths with the tech lead ([T108](tasks/T108-port-the-plux-skeleton-onto-the-base.md)); speech waits for E14 ([T176](tasks/T176-phase-l-voice.md)); the tool change goes to T149 A3 |
-| 3 tech-3 | `wbs/3.6-rules-tables` | `1a455d68` | Rule and minor tables, T033 steps 1–4 and 6 | Onto 6.4 for the Adobe cases ([T033](tasks/T033-minors-rules-online-credit.md), [T121](tasks/T121-data-behind-the-adobe-cases.md)) |
+| 3 tech-3 | `wbs/3.1-kb-ingest` (contains `3.1-engine-t2`, which contains `3.1-llm-v2-b`) | `57623385` | Old line, 763 behind 6.4. On 2 Dec: an STT harness and the reflex lane (voice, E14 defers it), and a tool set of 14 typed tools against 04h's 12 | Compare, then pick paths with the tech lead ([T108](tasks/T108-port-the-plux-skeleton-onto-the-base.md)); speech waits for E14 ([T176](tasks/T176-phase-l-voice.md)); the tool change goes to T149 A3 |
+| 3 tech-3 | `wbs/3.6-rules-tables` | `9565b82a` | Rule and minor tables, T033 steps 1–4 and 6 | Onto 6.4 for the Adobe cases ([T033](tasks/T033-minors-rules-online-credit.md), [T121](tasks/T121-data-behind-the-adobe-cases.md)) |
 | 3 tech-3 | `wbs/3.4-t041-deep-goal-collect`, `wbs/3.3-source-registry`, `wbs/3.2-site-scraper` | `2fdcbc43`, `661e3ea0`, `cee91fb6` | Specs and tooling | [T124](tasks/T124-one-source-path-with-rights-checked.md) |
 | 3 tech-3 | `wbs/3.4-t041-corpus` | `d7f472e0` | Quarantined: sources in Git, rights open | Never merge; [T124](tasks/T124-one-source-path-with-rights-checked.md) |
-| 4 tech-1 | `wbs/4.1-knowledge-graphs` | `4658f0cc` | Stream 4 trunk (v34 graphs, newest families); 16 commits not on 6.4. 6.4 now carries Codex's v35 to v37, a separate lineage | One stream 4 release onto 6.4 ([T103](tasks/T103-one-stream-4-release-on-the-base.md)) |
+| 4 tech-1 | `wbs/4.1-knowledge-graphs` | `601a797e` | Stream 4 trunk (v34 graphs, newest families); 20 commits not on 6.4 (checked 3 Dec). 6.4 now carries Codex's v35 to v37, a separate lineage | One stream 4 release onto 6.4 ([T103](tasks/T103-one-stream-4-release-on-the-base.md)) |
 | 4 tech-1 | `wbs/4.1-student-items`, `wbs/4.1-past-papers` | `13435599`, `27da04c8` | Merge clean in rehearsal | Same release; T071 stays off ([T103](tasks/T103-one-stream-4-release-on-the-base.md)) |
-| 4 tech-1 | `wbs/4.1-base-reconcile` | `e9a6d702` | Older v33 snapshot; carries the T051 ground router and the R-039 filter | Port the router ([T120](tasks/T120-ground-on-the-base.md)); figure rule ([T105](tasks/T105-settle-the-figure-rule.md)) |
-| 4 tech-1 | `wbs/4.1-course-skill-mapping` | `5b4fff8e` | Mapper on the old course-change path; 888 behind 6.4 | Port the mapper onto 6.4's pipeline ([T106](tasks/T106-port-the-course-skill-mapper-onto-the-base-pipeline.md)) |
-| 5 product-lead | `wbs/5.8-engine2-w1` (contains `5.5-t043-grade-rules`) | `03ab78c5` | engine2 is on 6.4 since Merge-1 (shadow off); 6 engine2 files still differ | Finish on the base ([T107](tasks/T107-port-engine2-onto-the-base-in-shadow-off-by-default.md)); levers and transcript rules ([T130](tasks/T130-adobe-levers-on-the-base-service-path.md), [T133](tasks/T133-a-grade-is-not-mastery.md)) |
+| 4 tech-1 | `wbs/4.1-base-reconcile` | `e9a6d702` | Older v33 snapshot; its tip is an ancestor of 6.4 (0 commits not on it) and 6.4 serves `/api/ground`; the R-039 figure filter is on 6.4 too (`a1405718`, `8eb2dd3c`); the rule itself is [T105](tasks/T105-settle-the-figure-rule.md) | Port the router ([T120](tasks/T120-ground-on-the-base.md)); figure rule ([T105](tasks/T105-settle-the-figure-rule.md)) |
+| 4 tech-1 | `wbs/4.1-course-skill-mapping` | `5b4fff8e` | Mapper on the old course-change path; 916 behind 6.4 | Port the mapper onto 6.4's pipeline ([T106](tasks/T106-port-the-course-skill-mapper-onto-the-base-pipeline.md)) |
+| 5 product-lead | `wbs/5.8-engine2-w1` (contains `5.5-t043-grade-rules`) | `03ab78c5` | Tip is an ancestor of 6.4 (0 commits not on it) since Merge-1, shadow off; 6 engine2 files still differ in content | Finish on the base ([T107](tasks/T107-port-engine2-onto-the-base-in-shadow-off-by-default.md)); levers and transcript rules ([T130](tasks/T130-adobe-levers-on-the-base-service-path.md), [T133](tasks/T133-a-grade-is-not-mastery.md)) |
 | 5 tech-2 (companion) | `wbs/5.1-research`, `wbs/5.3-t045-level-sweep`, `wbs/5.3-t046-review-timing` | `6807ddb2`, `2ac2dbd3`, `08c599af` | Experiments and receipts; new on 2 Dec: Prototype 2 semester-planning fixtures | Results by path ([T136](tasks/T136-decision-packet-for-levels-proof-and-review-timing.md)); new tests go on `wbs/5.lab-*` |
 | 1 product-lead | local `wbs/1.11-prd-v2-build` | `b07337d0` | `/mvp` frontend on sample data; merges clean | Main, as a product-owned change ([T113](tasks/T113-land-the-frontend-on-main.md)) |
+| 1 product-lead | `wbs/1.20-local-main-archive` | `8694b383` | The product lead's old local `main` (30 Nov frontend work, 196 commits never pushed), kept so nothing is lost | Archive only; never merge |
 | 1 product-lead | `wbs/1.13-frontend-all` | `d2d5fe77` | Onboarding round three | Fold into 1.11 or retire ([T113](tasks/T113-land-the-frontend-on-main.md)) |
 | 1 product-lead | `wbs/1.14-team-realign` | — | This realignment | Main |
 
@@ -67,4 +70,159 @@ Retire a branch only when its work is on the base (ancestry or a reviewed port),
 | `wbs/4.1-student-items`, `4.1-knowledge-graphs`, `4.1-past-papers` | The stream 4 release lands on 6.4 with seed parity and retrieval green |
 | `wbs/3.5-plux-evals` | The harness runs on 6.4 with the right seed path |
 | `shared/anonymity-check-roll-email`, `shared/t003-attribution-off` | Already in 6.4; confirm the check still runs |
-| Stale (older than 25 Nov, prototype 1.x line): `2.1`, `2.2-*`, `2.3`, `2.4`, `2.5-find-nodes`, `5.2`, `6.1-*`, `6.2-voice-tts-demo`, `7.1`, `1.1`/`1.2`/`1.3` UI | Owner confirms nothing unported; the 1.x UI branches stay as design references until the frontend freezes |
+| Stale (older than 25 Nov, prototype 1.x line, plus `2.2-cohort-150` from 29 Nov, evals/students only): `2.1`, `2.2-*`, `2.3`, `2.4`, `2.5-find-nodes`, `5.2`, `6.1-*`, `6.2-voice-tts-demo`, `7.1`, `1.1`/`1.2`/`1.3` UI | Owner confirms nothing unported; the 1.x UI branches stay as design references until the frontend freezes |
+
+## Every remote branch (generated 3 Dec, base `9deb8a30`)
+
+From `git for-each-ref` after `git fetch --prune`. "Not on base" counts commits on the branch that are not ancestors of the base; 0 means merged by ancestry. Regenerate, do not hand-edit.
+
+| Last commit | Branch | Tip | Not on base | Merged |
+| --- | --- | --- | --- | --- |
+| 2026-12-03 | `wbs/6.9-one-reset` | `2d6f1c88` | 3 | no |
+| 2026-12-03 | `wbs/6.4-unified-backend` | `9deb8a30` | 0 | yes |
+| 2026-12-03 | `wbs/6.4-merge-codex-rest` | `e8765b9a` | 100 | no |
+| 2026-12-03 | `wbs/6.15-hindi-memory-set` | `fee45851` | 0 | yes |
+| 2026-12-03 | `wbs/6.14-merge-gate-receipt` | `eaaaa7f3` | 2 | no |
+| 2026-12-03 | `wbs/6.13-readme-env-scan` | `1c559ea7` | 0 | yes |
+| 2026-12-03 | `wbs/6.12-t200-memory-leaks` | `071f4288` | 0 | yes |
+| 2026-12-03 | `wbs/6.11-viewer-edit-loop` | `fe30558e` | 0 | yes |
+| 2026-12-03 | `wbs/6.10-degraded-paths` | `10b84eb9` | 3 | no |
+| 2026-12-03 | `wbs/5.lab-flexible-proof` | `6dedac67` | 1 | no |
+| 2026-12-03 | `wbs/5.39-t173-studio-marking` | `1e5fcbac` | 1 | no |
+| 2026-12-03 | `wbs/5.37-t178-sharing` | `6f4cfaa6` | 1 | no |
+| 2026-12-03 | `wbs/5.33-t193-engine-on-bank` | `470ab578` | 141 | no |
+| 2026-12-03 | `wbs/5.32-t166-eco09-awards` | `11bd7d17` | 6 | no |
+| 2026-12-03 | `wbs/5.31-t167-keep-notebook` | `002b29f9` | 4 | no |
+| 2026-12-03 | `wbs/5.29-t171-to-dos` | `20b25586` | 2 | no |
+| 2026-12-03 | `wbs/5.28-t166-challenges` | `42274ff8` | 2 | no |
+| 2026-12-03 | `wbs/5.27-engine-integration` | `89a26e42` | 229 | no |
+| 2026-12-03 | `wbs/5.26-t166-rewards` | `86a8796c` | 1 | no |
+| 2026-12-03 | `wbs/5.25-proof3-live` | `c362bcb3` | 6 | no |
+| 2026-12-03 | `wbs/5.24-t137-daily-review` | `85528e4f` | 2 | no |
+| 2026-12-03 | `wbs/5.23-t165-goal-order-horizon` | `172d1d4f` | 4 | no |
+| 2026-12-03 | `wbs/5.23-dated-data` | `3bb8eafd` | 1 | no |
+| 2026-12-03 | `wbs/5.22-t138-checked-routes-exam-order` | `2a0ec44f` | 2 | no |
+| 2026-12-03 | `wbs/5.22-goal-mocks-v2` | `c1947061` | 178 | no |
+| 2026-12-03 | `wbs/5.22-band-supply-2` | `ae624a66` | 193 | no |
+| 2026-12-03 | `wbs/5.21-t167-notebook` | `fd7af8a5` | 2 | no |
+| 2026-12-03 | `wbs/5.21-milestones` | `c63a1c4a` | 3 | no |
+| 2026-12-03 | `wbs/5.20-t139-interest-vs-evidence` | `aa844663` | 1 | no |
+| 2026-12-03 | `wbs/5.19-t135-first-check-restart` | `b484160a` | 5 | no |
+| 2026-12-03 | `wbs/5.18-t134-engine-academic-routes` | `46feeef4` | 1 | no |
+| 2026-12-03 | `wbs/5.17-t198-academic-record` | `b534f114` | 7 | no |
+| 2026-12-03 | `wbs/5.16-t199-real-rules` | `dfd1df03` | 3 | no |
+| 2026-12-03 | `wbs/5.15-t107-engine2-finish` | `fe39e41a` | 2 | no |
+| 2026-12-03 | `wbs/5.14-t130-levers-service-path` | `09492d60` | 3 | no |
+| 2026-12-03 | `wbs/5.13-t132-unknown-cgpa` | `67e306b3` | 3 | no |
+| 2026-12-03 | `wbs/5.12-t133-grade-not-mastery` | `b275d219` | 3 | no |
+| 2026-12-03 | `wbs/5.11-t131-blocked-shape` | `596cc880` | 4 | no |
+| 2026-12-03 | `wbs/4.8-adobe-case-data` | `e96e25a6` | 7 | no |
+| 2026-12-03 | `wbs/4.5-signoff-v51` | `245895de` | 46 | no |
+| 2026-12-03 | `wbs/4.5-quick-check-v41` | `e78bd0ad` | 59 | no |
+| 2026-12-03 | `wbs/4.5-quick-check-supply` | `e9bc2821` | 26 | no |
+| 2026-12-03 | `wbs/4.5-quick-check-held2` | `225d3125` | 138 | no |
+| 2026-12-03 | `wbs/4.5-bank-v52` | `a164523a` | 252 | no |
+| 2026-12-03 | `wbs/4.5-bank-v51` | `ed284d0d` | 247 | no |
+| 2026-12-03 | `wbs/4.5-bank-v50` | `0bfa44fe` | 219 | no |
+| 2026-12-03 | `wbs/4.5-bank-v49` | `2c6c488c` | 186 | no |
+| 2026-12-03 | `wbs/4.5-bank-v48` | `b81db0aa` | 152 | no |
+| 2026-12-03 | `wbs/4.5-bank-v47` | `f9a724fc` | 146 | no |
+| 2026-12-03 | `wbs/4.5-bank-v45` | `9db3ada5` | 136 | no |
+| 2026-12-03 | `wbs/4.5-bank-v44` | `0e25bbe0` | 124 | no |
+| 2026-12-03 | `wbs/4.5-bank-v43` | `c7ce965c` | 109 | no |
+| 2026-12-03 | `wbs/4.4-graphs-all-goals` | `1345c6a6` | 1 | no |
+| 2026-12-03 | `wbs/4.3-ground-on-base` | `c664caef` | 1 | no |
+| 2026-12-03 | `wbs/4.2-t125-family-gates` | `cc4751bf` | 29 | no |
+| 2026-12-03 | `wbs/4.2-stream4-release` | `6ab28daa` | 36 | no |
+| 2026-12-03 | `wbs/4.2-release-followups` | `9c3fac18` | 142 | no |
+| 2026-12-03 | `wbs/4.2-bank-v38-release` | `f38d564b` | 16 | no |
+| 2026-12-03 | `wbs/4.1-new-data` | `3e6b4da9` | 17 | no |
+| 2026-12-03 | `wbs/4.1-knowledge-graphs` | `601a797e` | 20 | no |
+| 2026-12-03 | `wbs/4.1-course-map-on-base` | `321ea9c6` | 5 | no |
+| 2026-12-03 | `wbs/3.8-talk-role-play` | `3cbbfed3` | 4 | no |
+| 2026-12-03 | `wbs/3.6-rules-tables` | `9565b82a` | 29 | no |
+| 2026-12-03 | `wbs/3.1-kb-ingest` | `57623385` | 88 | no |
+| 2026-12-03 | `wbs/2.9-pin-base` | `e21e7a15` | 4 | no |
+| 2026-12-03 | `wbs/2.30-todo-eval` | `1b229ea0` | 1 | no |
+| 2026-12-03 | `wbs/2.29-dq-scorecard` | `0f9a6e8d` | 2 | no |
+| 2026-12-03 | `wbs/2.28-eco14-engine` | `5ed393d9` | 6 | no |
+| 2026-12-03 | `wbs/2.27-t145-live-pack` | `07ccfb0a` | 3 | no |
+| 2026-12-03 | `wbs/2.26-eco14-sweep` | `763454fe` | 3 | no |
+| 2026-12-03 | `wbs/2.25-fp7-proof3` | `e4a6d6f9` | 12 | no |
+| 2026-12-03 | `wbs/2.24-eco14-sim` | `949e8b92` | 1 | no |
+| 2026-12-03 | `wbs/2.23-proof-climb` | `323cee7f` | 7 | no |
+| 2026-12-03 | `wbs/2.22-data-asks` | `42d02e0c` | 6 | no |
+| 2026-12-03 | `wbs/2.21-t190-draft-checks` | `a89ecb21` | 4 | no |
+| 2026-12-03 | `wbs/2.20-label-packs` | `059f6811` | 1 | no |
+| 2026-12-03 | `wbs/2.19-plux-eval-sets` | `197c71c6` | 2 | no |
+| 2026-12-03 | `wbs/2.19-egress-ui` | `32b49be2` | 8 | no |
+| 2026-12-03 | `wbs/2.18-ps-bundle` | `9f6e4c45` | 11 | no |
+| 2026-12-03 | `wbs/2.17-profile-set` | `9de1abe2` | 4 | no |
+| 2026-12-03 | `wbs/2.17-contract-feed` | `949061fd` | 5 | no |
+| 2026-12-03 | `wbs/2.16-no-creep-forget` | `539397bc` | 9 | no |
+| 2026-12-03 | `wbs/2.15-eval-registry` | `34637cd3` | 8 | no |
+| 2026-12-03 | `wbs/2.14-adobe8` | `11aa37e4` | 3 | no |
+| 2026-12-03 | `wbs/2.13-green-line` | `6aba1691` | 4 | no |
+| 2026-12-03 | `wbs/2.12-learner-replay-receipts` | `2df0293e` | 4 | no |
+| 2026-12-03 | `wbs/2.12-harden-image` | `d86f1753` | 8 | no |
+| 2026-12-03 | `wbs/2.11-egress-and-pin` | `72b48c6a` | 8 | no |
+| 2026-12-03 | `wbs/2.11-data-quality-apply` | `39270baa` | 61 | no |
+| 2026-12-03 | `wbs/2.10-evals-on-base` | `354061ef` | 6 | no |
+| 2026-12-03 | `wbs/1.20-deep-goal-packs` | `9c6d05b9` | 252 | no |
+| 2026-12-03 | `wbs/1.19-studio-assets` | `11bec7dd` | 15 | no |
+| 2026-12-03 | `wbs/1.18-feature-readiness` | `8508e85e` | 2 | no |
+| 2026-12-02 | `wbs/6.6-backend-base` | `a084a0de` | 0 | yes |
+| 2026-12-02 | `wbs/6.4-merge-codex` | `a25d2c3f` | 0 | yes |
+| 2026-12-02 | `wbs/5.1-research` | `6807ddb2` | 3 | no |
+| 2026-12-02 | `wbs/4.1-student-items` | `13435599` | 4 | no |
+| 2026-12-02 | `wbs/4.1-past-papers` | `27da04c8` | 13 | no |
+| 2026-12-02 | `wbs/4.1-course-skill-mapping` | `5b4fff8e` | 10 | no |
+| 2026-12-02 | `wbs/3.6-plux-on-base` | `b04633a2` | 2 | no |
+| 2026-12-02 | `wbs/3.1-llm-v2-b` | `b005a296` | 19 | no |
+| 2026-12-02 | `wbs/3.1-engine-t2` | `b7d2f880` | 43 | no |
+| 2026-12-02 | `wbs/1.16-orchestrate-skill` | `86a17123` | 28 | no |
+| 2026-12-02 | `codex/team-ops-branch-discovery` | `264177a2` | 26 | no |
+| 2026-12-02 | `codex/prd-v2-verified-runtime` | `1fb97d76` | 0 | yes |
+| 2026-12-02 | `codex/prd-v2-programme-goal-matrix` | `d8a92a00` | 0 | yes |
+| 2026-12-02 | `codex/prd-v2-learning-loop` | `1d3e1a6f` | 41 | no |
+| 2026-12-02 | `codex/prd-v2-eval-stack` | `5df5de7a` | 0 | yes |
+| 2026-12-02 | `codex/prd-v2-delivery-tracker` | `021837e7` | 31 | no |
+| 2026-12-02 | `codex/prd-v2-data-reconcile` | `e3ba1c69` | 0 | yes |
+| 2026-12-02 | `codex/prd-v2-cross-programme-practice` | `da17aaff` | 0 | yes |
+| 2026-12-01 | `wbs/6.4-plux-agent` | `236bb452` | 1 | no |
+| 2026-12-01 | `wbs/5.8-engine2-w1` | `03ab78c5` | 0 | yes |
+| 2026-12-01 | `wbs/5.5-t043-grade-rules` | `195714df` | 0 | yes |
+| 2026-12-01 | `wbs/5.3-t046-review-timing` | `08c599af` | 7 | no |
+| 2026-12-01 | `wbs/5.3-t045-level-sweep` | `2ac2dbd3` | 10 | no |
+| 2026-12-01 | `wbs/4.1-base-reconcile` | `e9a6d702` | 0 | yes |
+| 2026-12-01 | `wbs/2.8-t090-judge-compare` | `9754747e` | 28 | no |
+| 2026-12-01 | `wbs/2.7-t089-try-skeleton` | `0cfcb06e` | 24 | no |
+| 2026-12-01 | `wbs/2.7-t089-agent-suite` | `1edb26c1` | 21 | no |
+| 2026-12-01 | `wbs/2.5-prototype-1-1` | `38d630cd` | 0 | yes |
+| 2026-12-01 | `wbs/1.13-frontend-all` | `d2d5fe77` | 238 | no |
+| 2026-12-01 | `wbs/1.11-prd-v2-build` | `b07337d0` | 211 | no |
+| 2026-12-01 | `codex/prd-v2-source-intake` | `7eed9fa8` | 7 | no |
+| 2026-11-30 | `wbs/6.5-course-change-pipeline` | `9ca0000c` | 2 | no |
+| 2026-11-30 | `wbs/6.3-prd-v2-agent-memory` | `67c563f0` | 1 | no |
+| 2026-11-30 | `wbs/3.5-plux-evals` | `6d03528b` | 2 | no |
+| 2026-11-30 | `wbs/3.4-t041-deep-goal-collect` | `2fdcbc43` | 2 | no |
+| 2026-11-30 | `wbs/3.4-t041-corpus` | `d7f472e0` | 1 | no |
+| 2026-11-30 | `wbs/1.20-local-main-archive` | `8694b383` | 196 | no |
+| 2026-11-29 | `wbs/2.2-cohort-150` | `9286167f` | 0 | yes |
+| 2026-11-19 | `wbs/6.2-voice-tts-demo` | `6020fc62` | 2 | no |
+| 2026-11-18 | `wbs/2.5-find-nodes` | `89391be5` | 0 | yes |
+| 2026-11-16 | `wbs/2.4-prototype-v1` | `3e221839` | 2 | no |
+| 2026-11-16 | `wbs/2.1-synthetic-profiles` | `cc791a14` | 1 | no |
+| 2026-11-15 | `wbs/5.2-t020-tier12` | `bc8476c3` | 6 | no |
+| 2026-11-14 | `wbs/6.1-integration` | `07436cf5` | 113 | no |
+| 2026-11-14 | `wbs/2.2-harness` | `6f2001e4` | 0 | yes |
+| 2026-11-14 | `wbs/1.3-holo-card` | `345a14e3` | 77 | no |
+| 2026-11-14 | `wbs/1.2-plan-you-screens` | `c47e7c4c` | 82 | no |
+| 2026-11-14 | `wbs/1.1-ui-prototype` | `7a945c17` | 63 | no |
+| 2026-11-13 | `wbs/7.1-tracing` | `7860df6d` | 0 | yes |
+| 2026-11-13 | `wbs/6.1-llm-tracing` | `9581fc3e` | 0 | yes |
+| 2026-11-13 | `wbs/2.3-architecture-v1` | `86589c58` | 0 | yes |
+| 2026-11-12 | `shared/t003-attribution-off` | `79b9ae30` | 0 | yes |
+| 2026-11-12 | `shared/anonymity-check-roll-email` | `dcd9abbe` | 0 | yes |
+| 2026-11-11 | `wbs/3.3-source-registry` | `661e3ea0` | 1 | no |
+| 2026-11-11 | `wbs/3.2-site-scraper` | `cee91fb6` | 1 | no |

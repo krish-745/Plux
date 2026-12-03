@@ -1,12 +1,12 @@
 ---
 id: T196
 type: task
-owner: product-lead
+owner: tech-pm
 status: open
 stream: 1
 links: [T123, T145, T173, T195]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T196: One human-label sprint for every gate that needs people
 
@@ -34,3 +34,8 @@ updated: 2026-12-02
 **Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
 
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Note 2026-12-03 (product lead):** tech-pm owns the human labelling now, including T145, T190 and T123's sample. The packs and sheets are built; people only need to label. Agents never label for a gate.
+- Judge replies (T145): blinded packs on `wbs/2.20-label-packs` (059f6811); live reply gathering on `wbs/2.27-t145-live-pack` (07ccfb0a), `python -m evals.labels.gather`.
+- Question drafts (T190): `python -m evals.t190.run`, then the blinded review pack and ship gate on `wbs/2.21-t190-draft-checks` (a89ecb21). Only drafts that pass the code checks and are approved by people ship, as practice, never proof.
+- Graph edges and tags (T123): `evals/t123/v52/g_edge_labels.csv` (50 direct edges per programme, 45 sensible to pass) and `g_tag_labels.csv` (18 of 20) on `wbs/2.29-dq-scorecard` (0f9a6e8d). Instructions are in `evals/t123/README.md`. A second reviewer fills `label_b` for agreement.

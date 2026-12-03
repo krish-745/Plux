@@ -2,14 +2,16 @@
 id: T179
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 1
 replaces: [T040]
 links: [T124, T126, T195, T196]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T179: Deep-goal content packs and human labels
+
+**Built (3 Dec):** pushed on `wbs/1.20-deep-goal-packs` c0ef8e2d. Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge; people for the prove cards that need a viva or a kappa rubric (named in kg/packs/cards.yaml).
 
 **Why:** The six deep goals need content and human labels (old T040). Sources come only through T124's approved manifest.
 
@@ -27,6 +29,10 @@ updated: 2026-12-02
 
 **Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
 
+**Added 2 Dec (product lead, PRD `10b`):** content packs follow D7 and R-388: open licences the PS allows only; UPSC, GATE and NIOS stay links; our mocks copy the format, never the text.
+
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T040 (kept for history, marked superseded).
+
+3 Dec: built on wbs/1.20-deep-goal-packs 9c6d05b9: six packs, 42 cards, 11 notes filled; Quant and GATE fully covered; deferrals listed in kg/packs/README.md (await the T124 manifest); label slots empty for people.

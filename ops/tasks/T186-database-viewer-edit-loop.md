@@ -17,6 +17,8 @@ updated: 2026-12-02
 1. Bundle the viewer (Adminer, ARCHITECTURE §10) in compose, with no outbound calls.
 2. An edit to a profile, a score and a course each goes through the reprocessing path, and the next turn reads the change.
 3. One test per data kind.
+4. **The next request reads the new data** in every open session (PRD `10b` P8, R-385). 5 s stays our internal target. Three cases, each its own test: an edit that moves the plan, an edit that changes nothing (the change card says so), and an edit made while a reply is in flight.
+5. A brand-new course goes through the same loop ([T106](T106-port-the-course-skill-mapper-onto-the-base-pipeline.md), R-379).
 
 **Done when:**
 - Three tests pass on the base: a profile, a score and a course edited in the viewer change the next plan or reply.

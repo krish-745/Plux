@@ -207,7 +207,7 @@ Filters: eligibility (year, programme, CGPA), stale rows, clashes with exam week
 
 - **TODO-01** At most **3 open proactive to-dos** at once, on Today's "Coming up" and as quests in the Daily Deck (DLY-05).
 - **TODO-02** **Proposed, never forced.** Accept puts it on the plan as an outside step (v0.2 OUT-01 to OUT-06). "Skip this" asks for one tap of reason and stores it as a preference (v0.2 CHG-06).
-- **TODO-03** **Return check.** Every accepted to-do that touches a skill comes back as a 2-minute check (OUT-04) or a viva (OUT-10). That is how outside work becomes evidence.
+- **TODO-03** **Return check.** Every accepted to-do that touches a skill comes back as a 2-minute in-app check (OUT-04) or a viva (OUT-10). In-app checks can count toward proof. A confirmed outside-work viva can raise only the displayed level (STU-04).
 - **TODO-04** **Why this?** Every card answers "why" from the plan's own path (goal → card → skill → this step), with the source (YAP-03).
 - **TODO-05** **From conversation.** "I have a hackathon this weekend" becomes a constraint and, if relevant, a reflect to-do afterwards (v0.2 OUT-06).
 - **TODO-06** In Just talk, Plux may propose to-dos that test a goal ("spend one evening on a PM case, then tell me how it felt"), the taster tasks of `research/01` §5.

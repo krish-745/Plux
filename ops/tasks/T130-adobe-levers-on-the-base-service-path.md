@@ -2,15 +2,17 @@
 id: T130
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 plan: [B-2c.2]
 replaces: [T056, T060, T014]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T130: Adobe levers on the base's service path, with persisted readback
+
+**Built (3 Dec):** pushed on `wbs/5.14-t130-levers-service-path` 09492d60. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** PLAN B-2c.2. The T056 helpers (`app/planner/cases.py`) and the prototype lever router are parallel paths. Neither saves a decision and reads it back on the base.
 

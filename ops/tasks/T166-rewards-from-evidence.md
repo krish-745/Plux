@@ -2,14 +2,16 @@
 id: T166
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 replaces: [T078, T079]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T166: Stamps, chalk, streaks and challenges that come only from evidence
+
+**Built (3 Dec):** pushed on `wbs/5.26-t166-rewards` 86a8796c, `wbs/5.28-t166-challenges` 42274ff8, `wbs/5.32-t166-eco09-awards` 11bd7d17. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** PRD v2's You screen. Rewards must never mint proof.
 

@@ -2,15 +2,17 @@
 id: T170
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 1
 approver: tech-lead
 plan: [L.1]
 replaces: [T073, T074]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T170: Phase L: Board command runtime and lints
+
+**Built (3 Dec):** pushed on `wbs/5.36-t170-board-runtime` 3ffff9ff. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge; the tech lead on Board M2 proof identity, viewer-edit middleware on Board requests, and the scene caller budget.
 
 **Why:** PLAN L.1 (`04b` A).
 
