@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_datalemur",
+  "name": "datalemur (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:datalemur"
+ },
+ "resources": [
+  {
+   "id": "r_cd4059d22a3c",
+   "title": "DataLemur SQL interview questions",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://datalemur.com/questions",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sql_aggregation",
+     "w": 0.4
+    },
+    {
+     "skill": "sql_subqueries",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

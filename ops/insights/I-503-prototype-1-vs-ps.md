@@ -320,3 +320,5 @@ Ranked by rubric weight and by how likely a judge is to hit them. Each one is a 
 - **Test scripts:** the probe scripts lived in the session scratchpad and are not committed. Each row names the route or file, so any check can be repeated.
 - **Demo state:** backed up before the review and reset after it.
 - **Not done yet:** the browser pass (B3, B6). Until it runs, T027's Part 2 is open.
+
+**Note (tech-1, 2026-11-30):** B1, the graph seed part: plain JSON in `seed_data/` on `wbs/4.1-knowledge-graphs` (197f18a7), read by load and reset. Student profiles are still YAML (not stream 4).

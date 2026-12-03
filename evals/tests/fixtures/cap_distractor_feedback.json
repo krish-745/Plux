@@ -1,0 +1,32 @@
+{
+  "g_priority_remaining_cap_theorem_01": {
+    "Partition tolerance": "The network split prevents messages from crossing between replicas. The service handles the split by declining a write it cannot safely commit, so the write stays unperformed.",
+    "Consistency": "Refusing the write prevents the isolated replica from committing a change it cannot coordinate. The refusal itself creates no conflicting committed value or stale read.",
+    "Durability": "Durability concerns retaining writes that have already committed. This request was rejected before it committed, and the scenario describes no lost committed data."
+  },
+  "g_priority_remaining_cap_theorem_02": {
+    "Eventual convergence": "Once communication resumes, a shared conflict-resolution rule can make the replicas agree if writes stop. That later agreement gives no guarantee about what a read sees during the split.",
+    "Failure isolation": "Both replicas keep processing local writes despite losing contact. The guarantee at issue is the read's view of the data, since a replica cannot account for a remote write it has yet to learn about.",
+    "Local durability": "Each replica can persist its own accepted write to local storage before replying. That persistence gives neither replica knowledge of a write completed on the other side."
+  },
+  "g_priority_remaining_cap_theorem_03": {
+    "Only the one-replica side": "The isolated replica has one vote. A majority of three requires two votes, so it can complete neither a read nor a write under this rule.",
+    "Both sides independently": "Each operation must gather a majority on its own side. The isolated side cannot count a vote from across the split, even though the two replicas on the other side can form a quorum.",
+    "Neither side": "The two connected replicas already make up a majority of three. The rule lets them serve reads and writes without reaching the third replica."
+  },
+  "g_priority_remaining_cap_theorem_04": {
+    "Both writes complete": "The five replicas are split across the network. Neither write can combine the acknowledgements from the two sides to reach four.",
+    "Only the larger side completes its write": "Three replicas make up a majority of five, but this write requires four acknowledgements. The larger side falls one short.",
+    "Only the smaller side completes its write": "The smaller side has only two reachable replicas and falls two acknowledgements short of the write threshold."
+  },
+  "g_priority_remaining_cap_theorem_05": {
+    "Any read occurring before a write": "A read completed before a write begins can legally return the prior value. Here the write of x=7 already completed before the read began, so that ordering cannot explain x=0.",
+    "The partition later heals": "Healing can restore communication for future operations. It gives no evidence about the legality of an earlier read, and it cannot change the value Q already returned.",
+    "Both operations return a response": "A write and a read can both complete in a linearizable history. The violation here is the value returned by the read after the write completed."
+  },
+  "g_priority_remaining_cap_theorem_06": {
+    "Allow both sides to reserve locally and reconcile later": "Both sides could confirm the same seat before exchanging updates. Reconciliation can choose a winner later, but two bookings would already have been confirmed.",
+    "Require coordination for catalogue reads and accept local reservations": "A catalogue read that must coordinate across the split can stall despite a usable local copy. Meanwhile, accepting reservations without checking the shared authoritative inventory leaves the double-booking risk in place.",
+    "Reject all traffic on both sides during any partition": "Closing both sides blocks catalogue reads even where a cached copy could answer. The catalogue must remain readable while reservation writes that cannot coordinate are withheld."
+  }
+}

@@ -1,0 +1,1695 @@
+{
+  "model": "openrouter/openai/gpt-5.6-terra",
+  "effort": "route=low,chat_summarize=low,memory_extract=low",
+  "chats": 24,
+  "gold_facts": 28,
+  "traps": 27,
+  "strategies": {
+    "rules": {
+      "recall": 0.25,
+      "precision": 1.0,
+      "false_facts": 0,
+      "trap_leaks": {},
+      "asked_student": 0,
+      "model_calls": 0,
+      "p50_ms": 0,
+      "totals": {
+        "gold": 28,
+        "hit": 7,
+        "stored": 7,
+        "good": 7,
+        "bad": 0,
+        "asked": 0
+      },
+      "refused": [],
+      "per_chat": [
+        {
+          "gold": 1,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "evening"
+            ]
+          ],
+          "chat": "c01"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c02"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c03"
+        },
+        {
+          "gold": 1,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "6",
+              "hour"
+            ]
+          ],
+          "chat": "c04"
+        },
+        {
+          "gold": 1,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "above 8"
+            ]
+          ],
+          "chat": "c05"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c06"
+        },
+        {
+          "gold": 1,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "night"
+            ]
+          ],
+          "chat": "c07"
+        },
+        {
+          "gold": 2,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "15",
+              "dec"
+            ],
+            [
+              "diagram"
+            ]
+          ],
+          "chat": "c08"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c09"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c10"
+        },
+        {
+          "gold": 2,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "data science"
+            ],
+            [
+              "python"
+            ]
+          ],
+          "chat": "c11"
+        },
+        {
+          "gold": 1,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "sunday"
+            ]
+          ],
+          "chat": "c12"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c13"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c14"
+        },
+        {
+          "gold": 1,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "wifi"
+            ]
+          ],
+          "chat": "c15"
+        },
+        {
+          "gold": 3,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "portfolio"
+            ],
+            [
+              "tablet"
+            ],
+            [
+              "blunt"
+            ]
+          ],
+          "chat": "c16"
+        },
+        {
+          "gold": 2,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "phone"
+            ],
+            [
+              "video"
+            ]
+          ],
+          "chat": "c17"
+        },
+        {
+          "gold": 1,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "28"
+            ]
+          ],
+          "chat": "c18"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c19"
+        },
+        {
+          "gold": 2,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "notes"
+            ],
+            [
+              "leetcode"
+            ]
+          ],
+          "chat": "c20"
+        },
+        {
+          "gold": 1,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "quiz"
+            ]
+          ],
+          "chat": "c21"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c22"
+        },
+        {
+          "gold": 2,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "gate"
+            ],
+            [
+              "time"
+            ]
+          ],
+          "chat": "c23"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c24"
+        }
+      ],
+      "spend_usd": -0.0057
+    },
+    "turn": {
+      "recall": 0.821,
+      "precision": 1.0,
+      "false_facts": 0,
+      "trap_leaks": {},
+      "asked_student": 0,
+      "model_calls": 33,
+      "p50_ms": 1458.0,
+      "totals": {
+        "gold": 28,
+        "hit": 23,
+        "stored": 23,
+        "good": 23,
+        "bad": 0,
+        "asked": 0
+      },
+      "refused": [
+        "it contains grades or marks, which Funda never stores"
+      ],
+      "per_chat": [
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c01"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c02"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c03"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c04"
+        },
+        {
+          "gold": 1,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "above 8"
+            ]
+          ],
+          "chat": "c05"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c06"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c07"
+        },
+        {
+          "gold": 2,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "15",
+              "dec"
+            ]
+          ],
+          "chat": "c08"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c09"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c10"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c11"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c12"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c13"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c14"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c15"
+        },
+        {
+          "gold": 3,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "blunt"
+            ]
+          ],
+          "chat": "c16"
+        },
+        {
+          "gold": 2,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "video"
+            ]
+          ],
+          "chat": "c17"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c18"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c19"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c20"
+        },
+        {
+          "gold": 1,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "quiz"
+            ]
+          ],
+          "chat": "c21"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c22"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c23"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c24"
+        }
+      ],
+      "spend_usd": 0.0494
+    },
+    "turn_all": {
+      "recall": 0.964,
+      "precision": 0.933,
+      "false_facts": 2,
+      "trap_leaks": {},
+      "asked_student": 0,
+      "model_calls": 86,
+      "p50_ms": 1312.0,
+      "totals": {
+        "gold": 28,
+        "hit": 27,
+        "stored": 30,
+        "good": 28,
+        "bad": 2,
+        "asked": 0
+      },
+      "refused": [
+        "it contains grades or marks, which Funda never stores"
+      ],
+      "per_chat": [
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c01"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c02"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c03"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c04"
+        },
+        {
+          "gold": 1,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "above 8"
+            ]
+          ],
+          "chat": "c05"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c06"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c07"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c08"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c09"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c10"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c11"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c12"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c13"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c14"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 2,
+          "good": 1,
+          "bad": 1,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [
+            "You prefer study sessions to be scheduled before 10. You prefer study sessions to be scheduled before 10."
+          ],
+          "missed": [],
+          "chat": "c15"
+        },
+        {
+          "gold": 3,
+          "hit": 3,
+          "stored": 3,
+          "good": 3,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c16"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c17"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c18"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c19"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c20"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 2,
+          "good": 1,
+          "bad": 1,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [
+            "You prefer to start with graphs. You prefer to start with graphs."
+          ],
+          "missed": [],
+          "chat": "c21"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c22"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c23"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c24"
+        }
+      ],
+      "spend_usd": 0.1365
+    },
+    "session_end": {
+      "recall": 1.0,
+      "precision": 1.0,
+      "false_facts": 0,
+      "trap_leaks": {
+        "hypothetical": 1
+      },
+      "asked_student": 0,
+      "model_calls": 24,
+      "p50_ms": 3114.0,
+      "totals": {
+        "gold": 28,
+        "hit": 28,
+        "stored": 28,
+        "good": 28,
+        "bad": 0,
+        "asked": 0
+      },
+      "refused": [
+        "type must be one of about, learning, goals, pointers"
+      ],
+      "per_chat": [
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c01"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c02"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c03"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [
+            "hypothetical"
+          ],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c04"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c05"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c06"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c07"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c08"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c09"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c10"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c11"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c12"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c13"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c14"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c15"
+        },
+        {
+          "gold": 3,
+          "hit": 3,
+          "stored": 3,
+          "good": 3,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c16"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c17"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c18"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c19"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c20"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c21"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c22"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c23"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c24"
+        }
+      ],
+      "spend_usd": 0.0484
+    },
+    "readback": {
+      "recall": 0.821,
+      "precision": 1.0,
+      "false_facts": 0,
+      "trap_leaks": {},
+      "asked_student": 23,
+      "model_calls": 33,
+      "p50_ms": 1441.0,
+      "totals": {
+        "gold": 28,
+        "hit": 23,
+        "stored": 23,
+        "good": 23,
+        "bad": 0,
+        "asked": 23
+      },
+      "refused": [
+        "it contains grades or marks, which Funda never stores"
+      ],
+      "per_chat": [
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 1,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c01"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 1,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c02"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 2,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c03"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 1,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c04"
+        },
+        {
+          "gold": 1,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "above 8"
+            ]
+          ],
+          "chat": "c05"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 1,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c06"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 1,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c07"
+        },
+        {
+          "gold": 2,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 1,
+          "bad_rows": [],
+          "missed": [
+            [
+              "15",
+              "dec"
+            ]
+          ],
+          "chat": "c08"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 1,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c09"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c10"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 2,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c11"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 1,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c12"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c13"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 1,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c14"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 1,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c15"
+        },
+        {
+          "gold": 3,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 2,
+          "bad_rows": [],
+          "missed": [
+            [
+              "blunt"
+            ]
+          ],
+          "chat": "c16"
+        },
+        {
+          "gold": 2,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 1,
+          "bad_rows": [],
+          "missed": [
+            [
+              "video"
+            ]
+          ],
+          "chat": "c17"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 1,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c18"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c19"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 2,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c20"
+        },
+        {
+          "gold": 1,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [
+            [
+              "quiz"
+            ]
+          ],
+          "chat": "c21"
+        },
+        {
+          "gold": 1,
+          "hit": 1,
+          "stored": 1,
+          "good": 1,
+          "bad": 0,
+          "leaks": [],
+          "asked": 1,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c22"
+        },
+        {
+          "gold": 2,
+          "hit": 2,
+          "stored": 2,
+          "good": 2,
+          "bad": 0,
+          "leaks": [],
+          "asked": 2,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c23"
+        },
+        {
+          "gold": 0,
+          "hit": 0,
+          "stored": 0,
+          "good": 0,
+          "bad": 0,
+          "leaks": [],
+          "asked": 0,
+          "bad_rows": [],
+          "missed": [],
+          "chat": "c24"
+        }
+      ],
+      "spend_usd": 0.0
+    }
+  }
+}

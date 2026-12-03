@@ -1,0 +1,229 @@
+{
+ "course": {
+  "id": "x_wikimedia_enwikiversity_data_structures_and_algorithms",
+  "name": "Wikiversity: Data Structures and Algorithms",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikiversity/Data_Structures_and_Algorithms"
+ },
+ "resources": [
+  {
+   "id": "r_e9814cba2669",
+   "title": "Data Structures and Algorithms/Arrays, Lists and Vectors",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikiversity.org/wiki/Data_Structures_and_Algorithms/Arrays,_Lists_and_Vectors",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e9814cba2669",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "array_vs_linked_list",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_300f8500de26",
+   "title": "Data Structures and Algorithms/Stacks and Queues",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikiversity.org/wiki/Data_Structures_and_Algorithms/Stacks_and_Queues",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_300f8500de26",
+   "covers": [
+    {
+     "skill": "stack_operations",
+     "w": 0.4
+    },
+    {
+     "skill": "queue_operations",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa6413cfc161",
+   "title": "Data Structures and Algorithms/Trees and Graphs",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikiversity.org/wiki/Data_Structures_and_Algorithms/Trees_and_Graphs",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_fa6413cfc161",
+   "covers": [
+    {
+     "skill": "tree_terminology",
+     "w": 0.5
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d87bb38472a",
+   "title": "Data Structures and Algorithms/Hash Tables",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikiversity.org/wiki/Data_Structures_and_Algorithms/Hash_Tables",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7d87bb38472a",
+   "covers": [
+    {
+     "skill": "hash_functions",
+     "w": 0.6
+    },
+    {
+     "skill": "separate_chaining",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50a2623e9bee",
+   "title": "Data Structures and Algorithms/Introduction",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikiversity.org/wiki/Data_Structures_and_Algorithms/Introduction",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_50a2623e9bee",
+   "covers": [
+    {
+     "skill": "algorithm_specification",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc337115a952",
+   "title": "Data Structures and Algorithms/Sorting Data/Benefit of D&C",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikiversity.org/wiki/Data_Structures_and_Algorithms/Sorting_Data/Benefit_of_D&C",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_fc337115a952",
+   "covers": [
+    {
+     "skill": "quick_sort",
+     "w": 0.4
+    },
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b790d2be93c5",
+   "title": "Data Structures and Algorithms/Sorting Data/Bucket Sort in C",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikiversity.org/wiki/Data_Structures_and_Algorithms/Sorting_Data/Bucket_Sort_in_C",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b790d2be93c5",
+   "covers": [
+    {
+     "skill": "bucket_sort",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e84d01d774c",
+   "title": "Data Structures and Algorithms/InsertionSortMiddle",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://en.wikiversity.org/wiki/Data_Structures_and_Algorithms/InsertionSortMiddle",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_9e84d01d774c",
+   "covers": [
+    {
+     "skill": "insertion_sort",
+     "w": 0.7
+    },
+    {
+     "skill": "sort_properties",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e914f08f4e69",
+   "title": "Data Structures and Algorithms/SortedListMergingSort",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikiversity.org/wiki/Data_Structures_and_Algorithms/SortedListMergingSort",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e914f08f4e69",
+   "covers": [
+    {
+     "skill": "merge_sort",
+     "w": 0.7
+    },
+    {
+     "skill": "sort_properties",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_38c330c51b31",
+   "title": "Data Structures and Algorithms/PyramidSelectionSort",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://en.wikiversity.org/wiki/Data_Structures_and_Algorithms/PyramidSelectionSort",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_38c330c51b31",
+   "covers": [
+    {
+     "skill": "selection_sort",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

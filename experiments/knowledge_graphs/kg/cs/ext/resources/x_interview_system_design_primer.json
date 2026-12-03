@@ -1,0 +1,685 @@
+{
+ "course": {
+  "id": "x_interview_system_design_primer",
+  "name": "System Design Primer",
+  "url": null,
+  "licence": null,
+  "item": "interview:system-design-primer"
+ },
+ "resources": [
+  {
+   "id": "r_6d6a4c7e9575",
+   "title": "README ja",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/README-ja.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6d6a4c7e9575",
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.4
+    },
+    {
+     "skill": "cap_theorem",
+     "w": 0.2
+    },
+    {
+     "skill": "load_balancing",
+     "w": 0.2
+    },
+    {
+     "skill": "replication_redundancy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a58512b70b6",
+   "title": "README zh Hans",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/README-zh-Hans.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8a58512b70b6",
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.4
+    },
+    {
+     "skill": "cap_theorem",
+     "w": 0.2
+    },
+    {
+     "skill": "load_balancing",
+     "w": 0.2
+    },
+    {
+     "skill": "replication_redundancy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3713adfbfa40",
+   "title": "README zh TW",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/README-zh-TW.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3713adfbfa40",
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.4
+    },
+    {
+     "skill": "cap_theorem",
+     "w": 0.2
+    },
+    {
+     "skill": "load_balancing",
+     "w": 0.2
+    },
+    {
+     "skill": "replication_redundancy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_390a8cad315d",
+   "title": "README",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/README.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_390a8cad315d",
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.4
+    },
+    {
+     "skill": "cap_theorem",
+     "w": 0.2
+    },
+    {
+     "skill": "load_balancing",
+     "w": 0.2
+    },
+    {
+     "skill": "replication_redundancy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63868054cca6",
+   "title": "call center",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/object_oriented_design/call_center/call_center.ipynb",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_63868054cca6",
+   "covers": [
+    {
+     "skill": "x_class_responsibilities",
+     "w": 0.6
+    },
+    {
+     "skill": "x_classes_attributes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7811560f5be0",
+   "title": "deck of cards",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/object_oriented_design/deck_of_cards/deck_of_cards.ipynb",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7811560f5be0",
+   "covers": [
+    {
+     "skill": "x_class_responsibilities",
+     "w": 0.6
+    },
+    {
+     "skill": "x_classes_attributes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0940496c720",
+   "title": "hash map",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/object_oriented_design/hash_table/hash_map.ipynb",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f0940496c720",
+   "covers": [
+    {
+     "skill": "separate_chaining",
+     "w": 0.4
+    },
+    {
+     "skill": "hash_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b0b2f76ebdc",
+   "title": "lru cache",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/object_oriented_design/lru_cache/lru_cache.ipynb",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2b0b2f76ebdc",
+   "covers": [
+    {
+     "skill": "doubly_linked_list",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_498497ff64e0",
+   "title": "online chat",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/object_oriented_design/online_chat/online_chat.ipynb",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_498497ff64e0",
+   "covers": [
+    {
+     "skill": "x_class_responsibilities",
+     "w": 0.6
+    },
+    {
+     "skill": "x_classes_attributes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8a38f493fa0",
+   "title": "parking lot",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/object_oriented_design/parking_lot/parking_lot.ipynb",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f8a38f493fa0",
+   "covers": [
+    {
+     "skill": "x_class_responsibilities",
+     "w": 0.6
+    },
+    {
+     "skill": "x_classes_attributes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f796f4f092bd",
+   "title": "README zh Hans",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/mint/README-zh-Hans.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f796f4f092bd",
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.4
+    },
+    {
+     "skill": "distributed_caching",
+     "w": 0.2
+    },
+    {
+     "skill": "distributed_databases_nosql",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3a9267dd059",
+   "title": "README",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/mint/README.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c3a9267dd059",
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.4
+    },
+    {
+     "skill": "distributed_caching",
+     "w": 0.2
+    },
+    {
+     "skill": "distributed_databases_nosql",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4ee8b597394",
+   "title": "README zh Hans",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/pastebin/README-zh-Hans.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a4ee8b597394",
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.4
+    },
+    {
+     "skill": "distributed_caching",
+     "w": 0.2
+    },
+    {
+     "skill": "distributed_databases_nosql",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e77c7997300",
+   "title": "README",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/pastebin/README.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9e77c7997300",
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.4
+    },
+    {
+     "skill": "distributed_caching",
+     "w": 0.2
+    },
+    {
+     "skill": "distributed_databases_nosql",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a3560b54403",
+   "title": "README zh Hans",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/query_cache/README-zh-Hans.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4a3560b54403",
+   "covers": [
+    {
+     "skill": "distributed_caching",
+     "w": 0.6
+    },
+    {
+     "skill": "scalability_patterns",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1424db62039c",
+   "title": "README",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/query_cache/README.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1424db62039c",
+   "covers": [
+    {
+     "skill": "distributed_caching",
+     "w": 0.6
+    },
+    {
+     "skill": "scalability_patterns",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffd2611b33fd",
+   "title": "README zh Hans",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/sales_rank/README-zh-Hans.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ffd2611b33fd",
+   "covers": [
+    {
+     "skill": "mapreduce",
+     "w": 0.3
+    },
+    {
+     "skill": "scalability_patterns",
+     "w": 0.3
+    },
+    {
+     "skill": "distributed_caching",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc0ba10c65f8",
+   "title": "README",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/sales_rank/README.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cc0ba10c65f8",
+   "covers": [
+    {
+     "skill": "mapreduce",
+     "w": 0.3
+    },
+    {
+     "skill": "scalability_patterns",
+     "w": 0.3
+    },
+    {
+     "skill": "distributed_caching",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74c794fc0212",
+   "title": "README zh Hans",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/scaling_aws/README-zh-Hans.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_74c794fc0212",
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.4
+    },
+    {
+     "skill": "load_balancing",
+     "w": 0.3
+    },
+    {
+     "skill": "replication_redundancy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be202b534f45",
+   "title": "README",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/scaling_aws/README.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_be202b534f45",
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.4
+    },
+    {
+     "skill": "load_balancing",
+     "w": 0.3
+    },
+    {
+     "skill": "replication_redundancy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95069696ef3d",
+   "title": "README zh Hans",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/social_graph/README-zh-Hans.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_95069696ef3d",
+   "covers": [
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.5
+    },
+    {
+     "skill": "adjacency_list",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f07805ca9ffc",
+   "title": "README",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/social_graph/README.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f07805ca9ffc",
+   "covers": [
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.5
+    },
+    {
+     "skill": "adjacency_list",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a493571b8e4",
+   "title": "README zh Hans",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/twitter/README-zh-Hans.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2a493571b8e4",
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.3
+    },
+    {
+     "skill": "distributed_caching",
+     "w": 0.3
+    },
+    {
+     "skill": "replication_redundancy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee03a433502b",
+   "title": "README",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/twitter/README.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ee03a433502b",
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.3
+    },
+    {
+     "skill": "distributed_caching",
+     "w": 0.3
+    },
+    {
+     "skill": "replication_redundancy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87cb0a425ef0",
+   "title": "README zh Hans",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/web_crawler/README-zh-Hans.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_87cb0a425ef0",
+   "covers": [
+    {
+     "skill": "mapreduce",
+     "w": 0.3
+    },
+    {
+     "skill": "bfs",
+     "w": 0.3
+    },
+    {
+     "skill": "scalability_patterns",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cdbc3c01be70",
+   "title": "README",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/donnemartin/system-design-primer/blob/ae9bbd7b02d90b9866215de185217d33f39ab733/solutions/system_design/web_crawler/README.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cdbc3c01be70",
+   "covers": [
+    {
+     "skill": "mapreduce",
+     "w": 0.3
+    },
+    {
+     "skill": "bfs",
+     "w": 0.3
+    },
+    {
+     "skill": "scalability_patterns",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

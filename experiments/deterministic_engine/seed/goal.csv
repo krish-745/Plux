@@ -1,0 +1,5 @@
+# SAMPLE DATA
+id,name,description,aliases
+G-SDE,Software Development Engineer,Build and ship production software,sde;software engineer;swe;developer;software developer
+G-MLE,Machine Learning Engineer,Build and evaluate ML systems,ml engineer;machine learning;ai engineer;data scientist
+G-PM,Product Manager,Decide what to build and why,pm;product manager;product

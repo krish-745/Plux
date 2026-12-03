@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="990" viewBox="0 0 1600 990" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <style>
+      .t { fill:#1f2937; font-size:13px; } .s { fill:#475569; font-size:12px; }
+      .h { fill:#0f172a; font-size:15px; font-weight:600; } .H { fill:#0f172a; font-size:24px; font-weight:700; }
+      .sec { fill:#ffffff; stroke:#cbd5e1; stroke-width:1.5; }
+      .built { fill:#e7f5ec; stroke:#2e8b57; stroke-width:1.5; } .build { fill:#fff4dd; stroke:#c98a00; stroke-width:1.5; }
+      .mini { fill:#ffffff; stroke:#94a3b8; stroke-width:1.2; } .db { fill:#ecfeff; stroke:#0f766e; stroke-width:1.5; }
+      .ln { stroke:#475569; stroke-width:1.6; fill:none; } .p1 { fill:#0f766e; font-weight:600; }
+    </style>
+  </defs>
+  <rect width="1600" height="990" fill="#f8fafc"/>
+  <text x="40" y="44" class="H">4. Memory: what Plux keeps about a student, and how it comes back</text>
+  <text x="40" y="68" class="s">Typed memories in Postgres, one gate for every write, history kept. Four types: about (time, place, devices), learning (how they like to learn), goals (dates, reasons), pointers (notes they rely on).</text>
+
+  <!-- Write entries -->
+  <rect x="40" y="90" width="490" height="136" rx="10" class="built"/>
+  <text x="54" y="114" class="h">1  They ask: "remember that ..."</text>
+  <text x="54" y="136" class="t">or the add box on the You page</text>
+  <text x="54" y="154" class="t">one small AI call shapes it into one typed memory</text>
+  <text x="54" y="172" class="t">(no AI → saved as said, type "about")</text>
+  <text x="54" y="196" class="t">origin: <tspan font-weight="600">stated</tspan> · saved at once</text>
+
+  <rect x="555" y="90" width="490" height="136" rx="10" class="built"/>
+  <text x="569" y="114" class="h">2  On the turn they said it (job after the reply)</text>
+  <text x="569" y="136" class="t">code rules: a date, "I prefer", "don't ...", a limit</text>
+  <text x="569" y="154" class="t">(or a long statement) → one small "worth remembering"</text>
+  <text x="569" y="172" class="t">AI call, usually returns nothing; no AI → rule's catch</text>
+  <text x="569" y="196" class="t">queued with the turn, so a crash can't lose it (built 1 Dec)</text>
+
+  <rect x="1070" y="90" width="490" height="136" rx="10" class="built"/>
+  <text x="1084" y="114" class="h">3  When a chat is folded or closed</text>
+  <text x="1084" y="136" class="t">the summary call also proposes memory candidates:</text>
+  <text x="1084" y="154" class="t">up to 2 per fold, 3 at close</text>
+  <text x="1084" y="172" class="t">said in so many words → stated, else <tspan font-weight="600">inferred</tspan></text>
+  <text x="1084" y="196" class="t">the summary keeps only the flow; facts live here</text>
+
+  <path d="M285 226 V246" class="ln" marker-end="url(#arr)"/><path d="M800 226 V246" class="ln" marker-end="url(#arr)"/><path d="M1315 226 V246" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Gate -->
+  <rect x="40" y="248" width="1520" height="160" rx="12" class="sec"/>
+  <text x="54" y="272" class="h">The gate: every write, from every entry, passes these in order (memory_store.save)</text>
+  <g>
+    <rect x="54" y="286" width="204" height="108" rx="8" class="mini"/>
+    <text x="64" y="306" class="t" font-weight="600">1 Shape</text>
+    <text x="64" y="324" class="s">type, short name, one-line</text>
+    <text x="64" y="340" class="s">description, body ≤ 600</text>
+    <text x="64" y="356" class="s">characters, one fact</text>
+
+    <rect x="268" y="286" width="204" height="108" rx="8" class="mini"/>
+    <text x="278" y="306" class="t" font-weight="600">2 Never stored</text>
+    <text x="278" y="324" class="s">grades, health, family,</text>
+    <text x="278" y="340" class="s">money, religion, other</text>
+    <text x="278" y="356" class="s">people, contacts, roll</text>
+    <text x="278" y="372" class="s">numbers, commands to AI</text>
+
+    <rect x="482" y="286" width="204" height="108" rx="8" class="mini"/>
+    <text x="492" y="306" class="t" font-weight="600">3 Tombstone</text>
+    <text x="492" y="324" class="s">a fact they told Plux to</text>
+    <text x="492" y="340" class="s">forget is never learned</text>
+    <text x="492" y="356" class="s">again</text>
+
+    <rect x="696" y="286" width="204" height="108" rx="8" class="mini"/>
+    <text x="706" y="306" class="t" font-weight="600">4 Trust</text>
+    <text x="706" y="324" class="s">pasted text or a suspect</text>
+    <text x="706" y="340" class="s">turn can only propose;</text>
+    <text x="706" y="356" class="s">the student confirms it</text>
+    <text x="706" y="372" class="s">on the You page</text>
+
+    <rect x="910" y="286" width="204" height="108" rx="8" class="mini"/>
+    <text x="920" y="306" class="t" font-weight="600">5 Duplicate?</text>
+    <text x="920" y="324" class="s">same name or same words →</text>
+    <text x="920" y="340" class="s">update (old kept as history)</text>
+    <text x="920" y="356" class="s">close in meaning, or dates</text>
+    <text x="920" y="372" class="s">differ (day 41 vs 52) → ask</text>
+
+    <rect x="1124" y="286" width="204" height="108" rx="8" class="mini"/>
+    <text x="1134" y="306" class="t" font-weight="600">6 Student wins</text>
+    <text x="1134" y="324" class="s">an inferred guess never</text>
+    <text x="1134" y="340" class="s">replaces what the student</text>
+    <text x="1134" y="356" class="s">said: it waits as proposed</text>
+
+    <rect x="1338" y="286" width="208" height="108" rx="8" class="mini"/>
+    <text x="1348" y="306" class="t" font-weight="600">7 Caps</text>
+    <text x="1348" y="324" class="s">5 saves per message</text>
+    <text x="1348" y="340" class="s">5 guesses per chat</text>
+    <text x="1348" y="356" class="s">40 live memories (oldest</text>
+    <text x="1348" y="372" class="s">guess archived first)</text>
+  </g>
+  <path d="M410 408 V428" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Stored -->
+  <rect x="40" y="430" width="740" height="128" rx="10" class="db"/>
+  <text x="54" y="454" class="h">Stored (app tables)</text>
+  <text x="54" y="476" class="t"><tspan class="p1">p1_memory</tspan>: one row per fact; status active · proposed · superseded · archived · expired</text>
+  <text x="54" y="494" class="t"><tspan class="p1">p1_memory_log</tspan>: every change and who made it (student, Plux, code, admin)</text>
+  <text x="54" y="512" class="t"><tspan class="p1">p1_vectors</tspan>: each memory's meaning, embedded later by a job (never while waiting)</text>
+  <text x="54" y="530" class="t"><tspan class="p1">p1_memory_tombstones</tspan>, <tspan class="p1">p1_instructions</tspan> (memory paused or not)</text>
+
+  <rect x="800" y="430" width="760" height="128" rx="10" class="built"/>
+  <text x="814" y="454" class="h">Tidy (memory_tidy job, code only)</text>
+  <text x="814" y="476" class="t">a dated fact whose day has passed → expired, out of the index</text>
+  <text x="814" y="494" class="t">a goal changed → old goal memories ask "still true?"</text>
+  <text x="814" y="512" class="t">exact duplicates merged; over 40 → lowest-scored guesses archived</text>
+  <text x="814" y="530" class="s">a dated goal within 7 days is pinned until it passes</text>
+
+  <!-- Read path -->
+  <rect x="40" y="578" width="1060" height="232" rx="12" class="build"/>
+  <text x="54" y="602" class="h">Read: what reaches the prompt on a turn (paths C, D; small on B and E)</text>
+  <text x="54" y="626" class="t"><tspan font-weight="600">The index</tspan>: up to 40 one-line descriptions, best first (always there, prompt block 3)</text>
+  <text x="54" y="650" class="t"><tspan font-weight="600">Up to 3 full memories</tspan> (about 400 tokens), picked in this order:</text>
+  <text x="74" y="672" class="t">a.  a dated goal due within 7 days ("internship test on day 21" when it is day 16)</text>
+  <text x="74" y="692" class="t">b.  one of the type the question needs: what next / plan → about or goals; explain → learning; why → goals</text>
+  <text x="74" y="712" class="t">c.  the rest by rank: two ranked lists, fused (a memory high in both comes first)</text>
+  <text x="104" y="732" class="t">· stemmed word match ("tests" finds "test"): live since 1 Dec</text>
+  <text x="104" y="750" class="t">· meaning match (cosine above MEMORY_SIM_FLOOR): switches on after the calibration on the real model</text>
+  <text x="54" y="776" class="s">The message vector is the same one retrieval made (03), so meaning match costs one small database query, not another AI call.</text>
+  <text x="54" y="794" class="s">A memory the reply actually used is counted, so useful memories rank higher next time.</text>
+
+  <rect x="1120" y="578" width="440" height="232" rx="12" class="sec"/>
+  <text x="1134" y="602" class="h">Measured 1 Dec (evals/memory_switch)</text>
+  <text x="1134" y="622" class="s">right memory in the 3 picked, 48 messages, 3 students</text>
+  <text x="1134" y="648" class="t" font-weight="600">method</text><text x="1330" y="648" class="t" font-weight="600">reworded</text><text x="1450" y="648" class="t" font-weight="600">Hinglish</text>
+  <text x="1134" y="670" class="t">words (old)</text><text x="1330" y="670" class="t">0.43</text><text x="1450" y="670" class="t">0.60</text>
+  <text x="1134" y="690" class="t">stemmed words (now)</text><text x="1330" y="690" class="t">0.58</text><text x="1450" y="690" class="t">0.90</text>
+  <text x="1134" y="710" class="t">meaning only</text><text x="1330" y="710" class="t">0.75-1.00</text><text x="1450" y="710" class="t">0.40-0.60</text>
+  <text x="1134" y="730" class="t" font-weight="600">meaning + stemmed</text><text x="1330" y="730" class="t" font-weight="600">0.73-0.78</text><text x="1450" y="730" class="t" font-weight="600">0.90</text>
+  <text x="1134" y="758" class="s">Local models, no key used. Floors and the duplicate</text>
+  <text x="1134" y="774" class="s">cut-off are set again on text-embedding-3-large</text>
+  <text x="1134" y="790" class="s">(under a cent, approved).</text>
+
+  <!-- Control and Forget -->
+  <rect x="40" y="830" width="740" height="132" rx="10" class="built"/>
+  <text x="54" y="854" class="h">The student is in control (You page)</text>
+  <text x="54" y="876" class="t">see every memory and where it came from · edit · pin</text>
+  <text x="54" y="894" class="t">confirm or reject what Plux proposed</text>
+  <text x="54" y="912" class="t">forget one · forget all · pause memory · export</text>
+  <text x="54" y="936" class="s">Paused: nothing is read from or written to memory; the plan still works.</text>
+
+  <rect x="800" y="830" width="760" height="132" rx="10" class="built"/>
+  <text x="814" y="854" class="h">Forget is one transaction</text>
+  <text x="814" y="876" class="t">the memory row, its vectors and the cached message vectors go</text>
+  <text x="814" y="894" class="t">summaries and session notes are rebuilt without it</text>
+  <text x="814" y="912" class="t">the log keeps that a fact was forgotten, never the fact</text>
+  <text x="814" y="936" class="s">a tombstone stops it being learned again (gate step 3)</text>
+</svg>

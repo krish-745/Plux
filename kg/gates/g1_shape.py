@@ -1,4 +1,5 @@
 """Read-only G1 shape checks for the JSON seed."""
+import hashlib
 import json
 import math
 import re
@@ -16,6 +17,19 @@ TABLE = re.compile(r'\btable below\b', re.I)
 PART = re.compile(r'\bpart\s*\(a\)', re.I)
 IMAGE = re.compile(r'!\[[^\]]*\]\([^)]+\)|<img\b[^>]*>|data:image/|^>\s*\*\*Figure:\*\*', re.I | re.M)  # a written figure description counts (OCR keeps the description, not the picture)
 TABLE_CONTENT = re.compile(r'<table\b|(?:^|\n)\s*\|[^\n]+\|\s*\n\s*\|[\s:|\-]+\|', re.I)
+PYQ_CONTEXT_REVIEW = json.loads((HERE / 'pyq_context_review.json').read_text(encoding='utf-8'))
+
+
+def context_fingerprint(text, parent_text):
+    payload = json.dumps([text, parent_text], ensure_ascii=False, separators=(',', ':'))
+    return hashlib.sha256(payload.encode('utf-8')).hexdigest()
+
+
+def context_review_matches(question, text, parent_text):
+    if question.get('source') != 'pyq':
+        return False
+    review = PYQ_CONTEXT_REVIEW.get(question.get('id'))
+    return review is not None and review['context_sha256'] == context_fingerprint(text, parent_text)
 
 
 def check(question, answer, parent=None):
@@ -55,7 +69,7 @@ def check(question, answer, parent=None):
     missing_figure = (bool(FIGURE.search(combined)) or shown) and not IMAGE.search(combined)
     missing_table = bool(TABLE.search(combined)) and not (TABLE_CONTENT.search(combined) or IMAGE.search(combined))
     missing_parent = bool(PART.search(text)) and not parent_text.strip()
-    if missing_figure or missing_table or missing_parent:
+    if missing_table or missing_parent or (missing_figure and not context_review_matches(question, text, parent_text)):
         errors.append('needs_figure')
     if LEAK.search(text):
         errors.append('answer_in_text')

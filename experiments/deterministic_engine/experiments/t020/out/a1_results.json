@@ -1,0 +1,241 @@
+{
+ "experiment": "A1",
+ "stage": "mastery",
+ "baseline": "prd_bar",
+ "harness": "sim-1@47df556",
+ "arms": {
+  "prd_bar": {
+   "complexity": 1,
+   "metrics": {
+    "false_proven": [
+     0.5779,
+     0.5662,
+     0.5819
+    ],
+    "checks_to_proven": [
+     2.4513,
+     2.4374,
+     2.424
+    ],
+    "claims_never_prove": 1.0,
+    "strong_vs_weak_differs": 0.622
+   }
+  },
+  "bkt": {
+   "complexity": 2,
+   "metrics": {
+    "false_proven": [
+     0.9714,
+     0.9735,
+     0.9735
+    ],
+    "checks_to_proven": [
+     0,
+     0,
+     0
+    ],
+    "calibration_ece": [
+     0.2083,
+     0.2082,
+     0.209
+    ],
+    "belief_rmse": [
+     0.3216,
+     0.3212,
+     0.3214
+    ],
+    "claims_never_prove": 1.0,
+    "strong_vs_weak_differs": 0.956
+   }
+  },
+  "elo": {
+   "complexity": 2,
+   "metrics": {
+    "false_proven": [
+     0.4478,
+     0.4608,
+     0.4697
+    ],
+    "checks_to_proven": [
+     3.3269,
+     3.3177,
+     3.1818
+    ],
+    "calibration_ece": [
+     0.0865,
+     0.0868,
+     0.0863
+    ],
+    "belief_rmse": [
+     0.0923,
+     0.0934,
+     0.0932
+    ],
+    "claims_never_prove": 1.0,
+    "strong_vs_weak_differs": 1.0
+   }
+  },
+  "bar_plus_p": {
+   "complexity": 3,
+   "metrics": {
+    "false_proven": [
+     0.5726,
+     0.5602,
+     0.5786
+    ],
+    "checks_to_proven": [
+     2.5153,
+     2.4904,
+     2.5048
+    ],
+    "calibration_ece": [
+     0.2083,
+     0.2082,
+     0.209
+    ],
+    "belief_rmse": [
+     0.3216,
+     0.3212,
+     0.3214
+    ],
+    "claims_never_prove": 1.0,
+    "strong_vs_weak_differs": 1.0
+   }
+  },
+  "bar_plus_elo": {
+   "complexity": 3,
+   "metrics": {
+    "false_proven": [
+     0.2331,
+     0.2368,
+     0.2323
+    ],
+    "checks_to_proven": [
+     4.8488,
+     4.7719,
+     4.8156
+    ],
+    "calibration_ece": [
+     0.0865,
+     0.0868,
+     0.0863
+    ],
+    "belief_rmse": [
+     0.0923,
+     0.0934,
+     0.0932
+    ],
+    "claims_never_prove": 1.0,
+    "strong_vs_weak_differs": 1.0
+   }
+  },
+  "beta_lcb": {
+   "complexity": 3,
+   "metrics": {
+    "false_proven": [
+     0.035,
+     0.049,
+     0.042
+    ],
+    "checks_to_proven": [
+     8.6014,
+     8.3217,
+     8.3636
+    ],
+    "calibration_ece": [
+     0.112,
+     0.1116,
+     0.111
+    ],
+    "belief_rmse": [
+     0.2454,
+     0.2457,
+     0.2444
+    ],
+    "claims_never_prove": 1.0,
+    "strong_vs_weak_differs": 1.0
+   }
+  },
+  "kt_v7": {
+   "complexity": 4,
+   "metrics": {
+    "false_proven": [
+     0.7349,
+     0.7683,
+     0.7073
+    ],
+    "checks_to_proven": [
+     0.012,
+     0.1585,
+     0.1341
+    ],
+    "calibration_ece": [
+     0.1922,
+     0.1926,
+     0.1923
+    ],
+    "belief_rmse": [
+     0.1709,
+     0.1713,
+     0.1718
+    ],
+    "claims_never_prove": 1.0,
+    "strong_vs_weak_differs": 1.0
+   }
+  },
+  "kt_v0": {
+   "complexity": 4,
+   "metrics": {
+    "false_proven": [
+     0.75,
+     0.7303,
+     0.7391
+    ],
+    "checks_to_proven": [
+     0.0455,
+     0.4607,
+     0.2283
+    ],
+    "calibration_ece": [
+     0.1754,
+     0.1757,
+     0.1753
+    ],
+    "belief_rmse": [
+     0.149,
+     0.1494,
+     0.1501
+    ],
+    "claims_never_prove": 1.0,
+    "strong_vs_weak_differs": 1.0
+   }
+  },
+  "pfa": {
+   "complexity": 3,
+   "metrics": {
+    "false_proven": [
+     0.0981,
+     0.1151,
+     0.099
+    ],
+    "checks_to_proven": [
+     10.5818,
+     10.6163,
+     10.6757
+    ],
+    "calibration_ece": [
+     0.0503,
+     0.0534,
+     0.0517
+    ],
+    "belief_rmse": [
+     0.1358,
+     0.1355,
+     0.1358
+    ],
+    "claims_never_prove": 1.0,
+    "strong_vs_weak_differs": 1.0
+   }
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "S028": {
+    "memories": [
+      {"type": "about", "name": "evenings-only", "description": "Studies on weekday evenings only; mornings go to lectures and lab.",
+       "body": "You study on weekday evenings only. Mornings go to lectures and lab."},
+      {"type": "learning", "name": "code-first", "description": "Wants the code first, then the idea behind it.",
+       "body": "You prefer to see a short piece of code first and the idea after it."},
+      {"type": "pointers", "name": "dsa-notes", "description": "Revises from the department's data structures notes, not the textbook.",
+       "body": "You revise from the department's data structures notes rather than the textbook."}
+    ],
+    "session_notes": [
+      {"title": "Stacks and queues", "day": 0, "note": "Asked why stacks came before trees in the week.\nPractised stack operations: 3 of 4 right.\nAgreed to try the queue block next."}
+    ]
+  },
+  "S026": {
+    "memories": [
+      {"type": "about", "name": "phone-on-weekdays", "description": "No laptop on weekdays; studies on a phone until Friday.",
+       "body": "You have no laptop on weekdays, so you study on your phone until Friday."},
+      {"type": "goals", "name": "internship-test", "description": "Internship coding test on day 21.",
+       "body": "You have an internship coding test on day 21."}
+    ],
+    "session_notes": []
+  }
+}

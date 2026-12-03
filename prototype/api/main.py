@@ -1,0 +1,1449 @@
+"""Prototype 1 HTTP API (PrototypePlan_v1 section 4.2). Run: uvicorn prototype.api.main:app --port 8000
+
+No route here waits on a model except /explanation, /hint (rung 1) and /professor/turn. Home, the plan and
+answering a block are pure code (NFR-01).
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+import queue
+import threading
+import time
+import uuid
+from contextlib import asynccontextmanager
+from typing import Literal
+
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
+from fastapi.concurrency import run_in_threadpool
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse, StreamingResponse
+from pydantic import BaseModel, Field
+
+from app import tracing
+from experiments.prototype_1_3 import settings as engine_settings  # the engine 6.4 runs (DECISIONS N5)
+from experiments.prototype_1_3.macro import PlanningTimeout, RulesInfeasible
+from experiments.prototype_1_3.orchestrator import PlanInvalid
+from prototype.api import (
+    config,  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
+    academic_record,
+    admin,
+    admin_edit,
+    admin_lab,
+    digest,
+    behaviour,
+    db,
+    explain,
+    gate_mock,
+    goal_graphs,
+    goal_mocks,
+    grading,
+    kg_read,
+    lab,
+    livesim,
+    onboarding,
+    outside,
+    outside_work,
+    progress,
+    mock,
+    perf,
+    feedback,
+    flags,
+    jobs,
+    notebook,
+    nudges,
+    todos,
+    planlog,
+    proposals,
+    professor,
+    quant_mock,
+    threads,
+    reasons,
+    retrieve,
+    rewards,
+    challenges,
+    uploads,
+    strength,
+    timemachine,
+    views,
+)
+from prototype.api.engine import world
+from prototype.api.ground import router as ground_router
+from prototype.api.plux.router import router as plux_router
+from prototype.api.engine2 import events_v2, levels_router, levers_router, loop_router
+from prototype.api.engine2.router import router as engine2_router
+from prototype.api.llm import budget as llm_budget
+from prototype.api.llm import get_llm, note_off, preflight
+from prototype.api.modeldoor import effort_override
+from prototype.api import sharing
+
+log = logging.getLogger("funda.api")
+
+
+def _warm_search() -> None:
+    """One throwaway note search at start-up (6.4, 1 Dec). The first embedding after a start opens the provider
+    connection and the first search warms Postgres; measured cold, they took 2.5 s and 7 s, so the first student's
+    question fell back to word match. Never raises; costs one embedding call."""
+    try:
+        import time as _time
+
+        from prototype.api import db, retrieval_port
+        from prototype.api.engine import world
+
+        for _ in range(60):  # the vectors load in the background (about 45 s on a fresh start): kb skips the
+            with db.cursor() as cur:  # question's embedding until they exist, which would warm nothing
+                cur.execute("SELECT EXISTS (SELECT 1 FROM kg_vectors) AS x")
+                if cur.fetchone()["x"]:
+                    break
+            _time.sleep(5)
+        w = world()
+        sid = next(iter(w.student_ids), None)
+        if sid is not None:
+            retrieval_port.passages(w.profile(sid), "what is recursion", 3)
+    except Exception:  # noqa: BLE001 - a warm-up must never stop the app
+        log.info("search warm-up skipped", exc_info=True)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    db.ensure_ready()
+    kg_read.preload()
+    world()
+    admin_edit.sync(world(), force=True)  # C1: re-apply retired questions and pick up Adminer edits made while down
+    threading.Thread(target=preflight, daemon=True).start()  # the status page shows it; nothing waits on it
+    threading.Thread(target=retrieve.embed_on_start, daemon=True).start()  # vectors seed + missing rows; search is word-only until then
+    for line in config.warn_retired():
+        log.warning(line)
+    from prototype.api import memory_store, vectors
+
+    memory_store.load_seed()
+    vectors.backfill()  # memory v2: rows lacking a vector for the current model (a no-op while vectors are off)
+    jobs.enqueue("spoken_cleanup", "daily", delay_s=3600)  # Part 5: spoken lines live a day
+    jobs.enqueue("idle_sweep", "every", delay_s=60)  # 04i §2: close idle chats about every 10 minutes
+    threading.Thread(target=_warm_search, daemon=True).start()  # 6.4, 1 Dec: the first student's search isn't the cold one
+    from prototype.api.speech import config as speech_cfg
+
+    threading.Thread(target=speech_cfg.startup_check, daemon=True).start()  # v4 §5.3: Indus asked for but not there
+    jobs.start()  # Part 2 §2.9: compaction, thread close (off under tests: P1_JOBS_WORKER=0)
+    yield
+    jobs.stop()
+    tracing.flush()
+
+
+app = FastAPI(title="Funda prototype 1.1", lifespan=lifespan)
+app.include_router(academic_record.router)
+app.include_router(onboarding.router)
+app.include_router(outside.router)
+app.include_router(todos.router)
+if outside_work.enabled():
+    app.include_router(outside_work.router)
+app.include_router(behaviour.router)  # p1.1 C2
+app.include_router(strength.router)  # B3 S2
+app.include_router(feedback.router)  # B3 S5
+app.include_router(flags.router)  # B3 S6 (the flag route moved here)
+admin.router.include_router(levels_router.router)  # R-024 and R-031 lab reads
+admin.router.include_router(engine2_router)  # T052 shadow reads
+app.include_router(admin.router)  # p1.1 C1: the /admin console
+app.include_router(ground_router)  # T051 (tech-1): /api/ground for the eval lab; the agent calls kb.ground in-process
+app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
+app.include_router(livesim.router)  # live journey: simulated weeks on the real student
+app.include_router(gate_mock.router)  # R-368: opt-in GATE draft session
+app.include_router(quant_mock.router)  # R-363: compound Quant practice test
+app.include_router(goal_mocks.router)
+app.include_router(loop_router.router)  # R-020 rapid fire, R-022 fit band
+app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap model, checked by code
+app.include_router(lab.router)  # 6.4: the tech lead's test lab at /lab
+app.include_router(admin_lab.router)
+app.include_router(levers_router.router)  # T056: the Adobe-case levers and the blocked answer
+app.include_router(plux_router)  # T108 (B-2a.1): Plux v2 beside /api/professor/turn until cut-over (T151)
+app.include_router(rewards.router)
+app.include_router(challenges.router)
+if config.studio_enabled():
+    from prototype.api.studio.routes import router as studio_router
+
+    app.include_router(studio_router)
+
+if config.sharing_enabled():
+    app.include_router(sharing.router)  # T178: no share route unless explicitly enabled
+
+if config.note_uploads_enabled():
+    app.include_router(uploads.router)  # T175: local-only Notebook uploads, separately gated
+
+if config.board_runtime_enabled():
+    from prototype.api.board.routes import mount_board
+
+    mount_board(app)
+
+MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
+
+
+UNTRACED = {"/api/health"}  # the Docker healthcheck hits it every 10 s
+
+
+@app.middleware("http")
+async def sync_viewer_edits(request: Request, call_next):
+    """T186: an edit made in the database viewer (Adminer) reaches the next request. One indexed query on the edit
+    queue; the full reprocessing only when something is waiting. Off the event loop: it may wait on the world's lock."""
+    path = request.url.path
+    if path.startswith("/api/") and path not in UNTRACED:
+        await run_in_threadpool(admin_edit.sync_pending)
+    return await call_next(request)
+
+
+@app.middleware("http")
+async def trace_requests(request: Request, call_next):
+    """One Langfuse trace per API request when tracing is on (D015); the model calls inside nest under it as
+    generations (app/llm/client.py). Route template, method, status and latency only: never bodies, query
+    strings, headers, cookies or the student id in the path."""
+    if request.url.path in UNTRACED or not tracing.status()[0]:
+        return await call_next(request)
+    start = time.perf_counter()
+    with tracing.observe(f"{request.method} request", as_type="span") as obs:
+        response = await call_next(request)
+        route = getattr(request.scope.get("route"), "path", None) or "unmatched"
+        tracing.update(obs, name=f"{request.method} {route}", output={"status": response.status_code},
+                       metadata={"app": "prototype_1_3", "route": route, "method": request.method,
+                                 "status": response.status_code,
+                                 "latency_ms": round((time.perf_counter() - start) * 1000, 1)},
+                       level="ERROR" if response.status_code >= 500 else None)
+    return response
+
+
+@app.middleware("http")
+async def body_limit(request: Request, call_next):
+    n = request.headers.get("content-length")
+    if n is not None and (not n.isdigit() or int(n) > MAX_BODY_BYTES):
+        return JSONResponse({"detail": "request body too large"}, status_code=413)
+    return await call_next(request)
+
+
+perf.install(app)  # p1.1 V8: request timing and attribution (outermost middleware) and GET /api/admin/cost
+
+
+@app.exception_handler(RequestValidationError)
+async def invalid(request: Request, exc: RequestValidationError):
+    """422 without echoing the input back: an echoed NaN can't be written as JSON and turned the 422 into a 500."""
+    errs = [{k: v for k, v in e.items() if k in ("type", "loc", "msg")} for e in exc.errors()]
+    return JSONResponse({"detail": errs}, status_code=422)
+
+
+@app.exception_handler(Exception)
+async def during_reset(request: Request, exc: Exception):
+    """A read that lands while an admin reset wipes the store fails half-way; say so instead of a bare 500."""
+    if world().resetting:
+        return JSONResponse({"detail": "the prototype is resetting; try again in a moment"}, status_code=503)
+    raise exc
+
+
+def _sid(sid: str) -> str:
+    if sid not in world().student_ids:
+        raise HTTPException(404, f"unknown student {sid}")
+    return sid
+
+
+app.include_router(notebook.router, dependencies=[Depends(_sid)])
+
+
+# ---------------- students and plans ----------------
+
+@app.get("/api/health")
+def health() -> dict:
+    return {"status": "ok"}
+
+
+@app.get("/api/students")
+def students() -> list[dict]:
+    w = world()
+    return [{**views.student_card(w, s), "readiness": views.readiness(w, s)} for s in w.student_ids]
+
+
+@app.get("/api/students/{sid}/today")
+def today(sid: str, minutes: int = Query(30, ge=5, le=600)) -> dict:
+    w = world()
+    admin_edit.sync_record_edits(w, _sid(sid))
+    result = views.today(w, sid, minutes)
+    if "error" in result:
+        return result
+    offer = onboarding.restart_offer(w, sid)
+    return {**result, "restart": offer if offer["status"] == "ready" else None}
+
+
+@app.get("/api/students/{sid}/restart")
+def restart_check(sid: str) -> dict:
+    return onboarding.restart_offer(world(), _sid(sid))
+
+
+@app.post("/api/students/{sid}/restart")
+def restart_answer(sid: str, body: onboarding.RestartAnswers) -> dict:
+    w = world()
+    result = onboarding.submit_restart(w, _sid(sid), body)
+    return {**result, "change": views.change_card(w, sid, result["version"])}
+
+
+@app.get("/api/students/{sid}/plan/semester")
+def plan_semester(sid: str) -> dict:
+    w = world()
+    admin_edit.sync_record_edits(w, _sid(sid))
+    return views.semester(w, sid)
+
+
+@app.get("/api/students/{sid}/plan/past")
+def plan_past(sid: str) -> dict:
+    """Finished weeks with each task's outcome (done, failed, missed), newest first."""
+    return {"weeks": livesim.past_weeks(_sid(sid))}
+
+
+@app.get("/api/students/{sid}/plan/week")
+def plan_week(sid: str) -> dict:
+    w = world()
+    admin_edit.sync_record_edits(w, _sid(sid))
+    out = views.week(w, sid)
+    done = views.answered_this_week(w, sid)
+    for b in out["blocks"]:
+        for it in b["items"]:
+            it["done"] = views.is_done(it["id"], done)
+        b["done"] = all(i["done"] for i in b["items"] if i["activity"] in views.ASSESSED) and b["assessed"] > 0
+    return out
+
+
+@app.get("/api/students/{sid}/history")
+def plan_history(sid: str, limit: int = Query(50, ge=1, le=500)) -> list[dict]:
+    """The newest versions (50 by default), newest first, each as a change card. Only the newest few get the
+    model's words on demand."""
+    return views.change_cards(world(), _sid(sid), limit)
+
+
+@app.get("/api/students/{sid}/model")
+def student_model(sid: str) -> dict:
+    w = world()
+    return {**views.model(w, _sid(sid)), "evidence": views.evidence(w, sid), "memory": professor.memories(sid)}
+
+
+@app.get("/api/students/{sid}/changes/{version}")
+def change(sid: str, version: int) -> dict:
+    c = views.change_card(world(), _sid(sid), version)
+    if c is None:
+        raise HTTPException(404, "no such version")
+    return c
+
+
+@app.get("/api/students/{sid}/changes/{version}/explanation")
+def explanation(sid: str, version: int) -> dict:
+    """The model's words for a change, made once and cached. The template is already on screen meanwhile."""
+    if views.change_card(world(), _sid(sid), version) is None:
+        raise HTTPException(404, "no such version")
+    return explain.explain(sid, version)
+
+
+# ---------------- practice ----------------
+
+@app.get("/api/students/{sid}/blocks/{topic}")
+def block(sid: str, topic: str) -> dict:
+    w = world()
+    wk = views.week(w, _sid(sid))
+    b = next((b for b in wk["blocks"] if b["topic"] == topic), None)
+    if b is None:
+        raise HTTPException(404, "that topic isn't in this week's plan")
+    done = views.answered_this_week(w, sid)
+    qs, seen = [], set()
+    for it in b["items"]:
+        if it["activity"] not in views.ASSESSED:
+            continue
+        pub = kg_read.item_public(it["id"])
+        if pub and pub["question_id"] not in seen:  # one question once, even when two items wrap it
+            seen.add(pub["question_id"])
+            qs.append({**pub, "minutes": it["minutes"], "done": views.is_done(it["id"], done)})
+    return {**{k: b[k] for k in ("topic", "topic_name", "support", "reason_words", "minutes", "recommended")},
+            "questions": qs}
+
+
+@app.get("/api/topics/{skill_id}/past-papers")  # A3 hook (L8): a topic page's "Past papers on this topic"
+def past_papers(skill_id: str, student_id: str | None = None, limit: int = Query(6, ge=1, le=20)) -> dict:
+    """Past-paper, tutorial and assignment questions on a topic, each with its exam and year as a Source."""
+    from prototype.api import retrieve
+
+    graphs = retrieve.graphs_for(world().profile(_sid(student_id))) if student_id else []
+    own = retrieve.skill_graph(skill_id)
+    if own is None:
+        raise HTTPException(404, "no such topic")
+    if own not in {v for g in graphs for v in retrieve.visible(g)}:
+        graphs = [own]  # no student, or a topic outside their graphs: read it from the graph it lives in
+    qs = retrieve.past_questions(graphs, skill_id, limit)
+    return {"topic": skill_id, "topic_name": explain.topic_name(skill_id), "questions": [
+        {"item_id": q["id"], "question_id": q["id"], "format": q["format"], "text": q["text"], "difficulty": q["difficulty"],
+         "source": q["source"], "sources": q["sources"]} for q in qs]}
+
+
+class Answer(BaseModel):
+    item_id: str
+    response: int | list[int] | str | None = None
+    seconds: float = Field(0, ge=0)
+    hints: int = Field(0, ge=0, le=3)
+    session: str | None = None  # p1.1 C2: web session id
+    shown: bool = False  # "Just show me": no evidence for this item (decision F)
+    confidence: Literal[1, 2, 3] | None = None  # R-031: 1 not sure .. 3 sure; None = not asked (v2 contracts, 3.3)
+
+
+class BlockAnswers(BaseModel):
+    answers: list[Answer] = Field(max_length=200)  # a block holds a few dozen items at most; capped again below
+
+
+@app.post("/api/students/{sid}/blocks/{topic}/answers")
+def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
+    """Grade on the server, turn graded answers into evidence, one re-plan for the block (D017 replan: block)."""
+    w = world()
+    _sid(sid)
+    _, plan = w.latest(sid)
+    items = {it["id"]: it for b in plan["week"]["blocks"] if b["micro"] == topic for it in b["items"]}
+    if not items:
+        raise HTTPException(409, "this block is no longer in the plan; reload the week")
+    if len(body.answers) > len(items):
+        raise HTTPException(422, f"this block has {len(items)} items; got {len(body.answers)} answers")
+    results, graded = [], []
+    shown_before = views.shown_this_week(w, sid)
+    last_event = w._event_id  # PTS: the finish screen shows what this block earned (events after this id)
+    held_now = flags.held_questions(sid)  # S6: flagged generated questions
+    moved_before = strength.snapshot(w, sid, topic)  # S4
+    proven_before = views.proven_set(w, sid)
+    seen_q: set[str] = set()
+    for a in body.answers:
+        it = items.get(a.item_id)
+        if it is None:
+            raise HTTPException(400, f"{a.item_id} isn't in this block")
+        qid = kg_read.question_id(a.item_id)
+        # one answer per question per submit: a repeated item (or two items wrapping one question) is evidence once
+        if qid in seen_q:
+            continue
+        seen_q.add(qid)
+        if a.shown:  # remembered on the server, so a reload can't turn a revealed answer into evidence
+            with db.cursor() as cur:
+                cur.execute("INSERT INTO p1_shown (student_id, question_id, day) VALUES (%s,%s,%s) "
+                            "ON CONFLICT DO NOTHING", (sid, qid, w.clock(sid)))
+        was_shown = a.shown or qid in shown_before
+        k = kg_read.key_for(qid)
+        correct = None if (k is None or was_shown) else grading.grade(k[0], a.response)
+        behaviour.record(sid, "answer_given", a.session, item=a.item_id, correct=correct, seconds=a.seconds, attempts=1, hints=a.hints, dont_know=False, shown=was_shown)  # p1.1 C2
+        events_v2.record_answer(sid, a, topic=topic, question_id=qid, correct=correct)  # R-030, never raises
+        results.append({"item_id": a.item_id, "correct": correct, "shown": was_shown, "held": qid in held_now,
+                        **kg_read.item_reveal(a.item_id)})
+        if correct is not None:
+            graded.append({"item": it, "correct": correct, "attempts": 1 + a.hints,
+                           "minutes": round(a.seconds / 60.0, 2)})
+    out = w.submit_block(sid, topic, graded)
+    planlog.record(w, sid, out, origin="evidence", kind="evidence", control="log_only")  # Part 4 §4.7.3
+    try:
+        nudges.on_answers(sid, topic, graded, out)  # Part 4 §4.5: after the block, never during a question
+    except Exception as e:  # noqa: BLE001
+        log.warning("nudges: %s", type(e).__name__)
+    try:
+        # T052: the shadow run goes to a one-worker queue, off the request path. Off by default (DECISIONS F5:
+        # engine2 is shadow-only and admin-lab-only); ENGINE2_SHADOW=1 turns it on.
+        if os.environ.get("ENGINE2_SHADOW", "0") == "1":
+            from prototype.api.engine2 import shadow
+
+            shadow.record_submit_async(w, sid, topic, graded, body.answers, last_event, held_now)
+    except Exception:  # noqa: BLE001
+        log.warning("Engine v2 shadow submit failed", exc_info=True)
+    card = views.change_card(w, sid, out["version"]) if out.get("changed") else None
+    n_held = sum(1 for r in results if r["held"] and r["correct"] is not None)
+    return {"results": results, "recorded": len(graded) - n_held, "changed": out.get("changed", False),
+            "version": out["version"], "triggers": [reasons.slug(t) for t in out.get("triggers", [])],
+            "invalid": out.get("invalid"), "change": card,
+            "moved": strength.moved(topic, moved_before, strength.snapshot(w, sid, topic), n_held) if graded else None,
+            "progress": progress.compute(w, sid, since_event=last_event),
+            "proven_now": [{"id": t, "name": explain.topic_name(t)} for t in sorted(views.proven_set(w, sid) - proven_before)]}
+
+
+class HintReq(BaseModel):
+    rung: int = Field(1, ge=1, le=3)
+    student_id: str | None = None  # p1.1 C2
+    session: str | None = None
+
+
+HINT_SYSTEM = (
+    "You give a student one short nudge (one or two sentences) toward solving a practice question, without giving "
+    "the answer, the correct option letter, or the final number. Ask a guiding question or point at the idea to use."
+)
+
+
+@app.post("/api/items/{item_id}/hint")
+def hint(item_id: str, body: HintReq) -> dict:
+    """Rungs 1 and 2: the stored hints (R-034). Rung 3: the stored solution. Only a question with no stored hint falls
+    back to a model nudge (model-written questions, leak-checked, decision E) or to the first solution steps."""
+    pub = kg_read.item_public(item_id)
+    if pub is None:
+        raise HTTPException(404, "no such question")
+    behaviour.record(body.student_id, "hint_given", body.session, item=item_id, rung=body.rung)  # p1.1 C2
+    steps = kg_read.solution_steps(item_id)
+    if stored := kg_read.stored_hint(item_id, body.rung):
+        return {"rung": body.rung, "text": stored, "source": "stored"}
+    if body.rung == 1:
+        llm = get_llm()
+        if llm is None and pub["source"] == "derived":
+            note_off("hint")  # T156: no model, so the first solution step stands in for the nudge
+        if llm and pub["source"] == "derived":
+            try:
+                import json as _json
+
+                text = llm.text("hint", system=HINT_SYSTEM,
+                                user=_json.dumps({"question": pub["text"], "options": pub["options"]})).strip()
+                if text and not professor.leak(text, item_id) and not grading.re.search(r"\b[A-H]\b\)?\s*is", text):
+                    return {"rung": 1, "text": text, "source": "llm"}
+                llm.note_fallback("hint", "leak" if text else "empty")
+            except Exception as e:  # noqa: BLE001
+                llm.note_fallback("hint", type(e).__name__)
+        first = steps[0] if steps else "Re-read the question and name the idea it's testing."
+        return {"rung": 1, "text": f"Start here: {first}", "source": "stored"}
+    if body.rung == 2:
+        return {"rung": 2, "text": " ".join(steps[:2]) or "Work it one step at a time.", "source": "stored"}
+    return {"rung": 3, "text": " ".join(steps) or "No worked solution is stored for this one.", "source": "stored"}
+
+
+# ---------------- commands ----------------
+
+class Code(BaseModel):
+    code: str
+    reason: str | None = None
+
+
+@app.post("/api/students/{sid}/reject-course")
+def reject_course(sid: str, body: Code) -> dict:
+    if body.code not in world().kg.courses:
+        raise HTTPException(404, f"unknown course {body.code!r}")
+    return _ui_change(sid, "reject_course", {"code": body.code})
+
+
+class GoalReq(BaseModel):
+    goal_id: str
+
+
+@app.post("/api/students/{sid}/goal", response_model=dict)
+def change_goal(sid: str, body: GoalReq) -> dict | JSONResponse:
+    """Apply a goal tap through the change log and undo path, or return the planner's refusal."""
+    try:
+        out = _ui_change(sid, "change_goal", {"goal_id": body.goal_id})
+    except KeyError as e:
+        raise HTTPException(422, f"unknown goal {e}") from e
+    except (RulesInfeasible, PlanningTimeout) as error:
+        return levers_router.planning_blocked(error)
+    except PlanInvalid:
+        blocked = levers_router.blocked_answer("plan_invalid", "The proposed plan failed verification.", None)
+        return JSONResponse(blocked, status_code=409)
+    return out
+
+
+@app.get("/api/students/{sid}/options")
+def options(sid: str) -> dict:
+    out = world().options(_sid(sid))
+    return {t: {**o, "name": explain.topic_name(t)} for t, o in out.items()}
+
+
+class Choice(BaseModel):
+    choice: str
+    topic: str | None = None
+
+
+@app.post("/api/students/{sid}/options/choose")
+def choose(sid: str, body: Choice) -> dict:
+    return _ui_change(sid, "choose_option", {"choice": body.choice, "topic": body.topic})
+
+
+@app.post("/api/students/{sid}/profile")
+def profile_update(sid: str, body: onboarding.ProfileUpdate) -> dict:
+    """Stage B of onboarding: grades for passed courses and limits, asked later from the Plan tab."""
+    w = world()
+    only_hours = body.hours_per_week is not None and not (body.grades or body.not_together or body.cgpa is not None
+                                                          or body.credit_headroom is not None)
+    if only_hours:  # Part 4 §4.7: an hours change is a student change that can be undone
+        return _ui_change(sid, "set_hours", {"hours_per_week": body.hours_per_week})
+    before = planlog.inputs_of(w, _sid(sid))
+    out = onboarding.profile_update(w, sid, body)
+    if "error" in out:
+        return levers_router.refusal_response(out)
+    planlog.record(w, sid, out, origin="student_ui", kind="profile", control="log_only", before=before)
+    return {**reasons.scrub(out), "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}
+
+
+@app.post("/api/students/{sid}/levers/{kind}", response_model=dict)
+def student_lever(sid: str, kind: str, body: levers_router.LeverBody) -> dict | JSONResponse:
+    w = world()
+    sid = _sid(sid)
+    with w.lock:
+        if kind == "study_time":
+            _, _, hours = levers_router.study_hours(w, sid, body)
+            return _ui_change(sid, "set_hours", {"hours_per_week": hours}, readback=True)
+        if kind == "goal":
+            return _ui_change(sid, "change_goal", {"goal_id": levers_router.goal_id(w, body)}, readback=True)
+        if kind == "offering":
+            course, term = levers_router.placement(w, body)
+            return _ui_change(sid, "set_placement", {"course": course, "semester": term}, readback=True)
+        if kind == "skill_score":
+            skill, score, count = levers_router.assessment(w, body)
+            return _ui_change(sid, "record_assessment", {"skill": skill, "score": score, "count": count},
+                              readback=True)
+        if kind == "credits":
+            return levers_router.refusal_response(levers_router.blocked_answer("missing_source",
+                                                   levers_router.CREDITS_NOT_WIRED))
+        if kind == "exam_date":
+            return _ui_change(sid, "set_exam_date", {"exam_date": levers_router.exam_date(body)}, readback=True)
+        raise HTTPException(404, f"unknown lever {kind}")
+
+
+def _ui_change(sid: str, kind: str, payload: dict, *, readback: bool = False) -> dict | JSONResponse:
+    """A direct tap on a plan screen (Part 4 §4.7.1 case 3): the tap is the decision, so it applies at once, with Undo
+    where an inverse exists. Every change gets a change-log row."""
+    from prototype.api import control
+
+    w = world()
+    sid = _sid(sid)
+    if kind == "reject_course" and payload.get("code") not in w.kg.courses:
+        raise HTTPException(404, f"unknown course {payload.get('code')!r}")
+    with w.lock:
+        before = None if kind == "change_goal" and w.store.latest_plan(sid) is None else planlog.inputs_of(w, sid)
+        out = w.apply(sid, kind, payload)
+        if not out.get("valid"):
+            if (readback or kind in ("change_goal", "set_hours")) and "error" in out:
+                return levers_router.refusal_response({"error": out["error"], "detail": out["detail"]})
+            raise HTTPException(422, out.get("blocked_by") or "that change isn't allowed")
+        ctl, _ = control.decide(kind, "student_ui")
+        saved = {"plan": w.verified_readback(sid, out["version"])} if readback else {}
+        planlog.record(w, sid, out, origin="student_ui", kind=kind, control=ctl, before=before, payload=payload)
+        if kind == "change_goal" and out.get("changed"):
+            from prototype.api import memory_store
+
+            memory_store.goal_changed(sid)
+        return {**reasons.scrub(out), **saved, "control": ctl,
+                "undo": {"version": out["version"]} if out.get("changed") and before is not None
+                and ctl == "apply_undo" else None,
+                "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}
+
+
+@app.get("/api/goals")
+def goals() -> list[dict]:
+    kg = world().kg  # a goal is mapped when the graph gives it topics to check or outside steps to take
+    return [goal_graphs.plan_scope(kg, gid) for gid in kg.goals]
+
+
+@app.get("/api/students/{sid}/goals/order")
+def goals_order(sid: str) -> dict:
+    """T165: the student's ordered goals, primary first."""
+    from experiments.prototype_1_3 import goals_view
+
+    w = world()
+    with w.lock:
+        ids = goals_view.goal_order(w.profile(_sid(sid)))
+        return {"goals": [{"goal_id": g, "name": w.kg.goals[g].name, "primary": i == 0}
+                          for i, g in enumerate(ids) if g in w.kg.goals]}
+
+
+class GoalOrderReq(BaseModel):
+    goal_ids: list[str]
+
+
+def _profile_blocked(rule: str, message: str, nearest: str) -> JSONResponse:
+    return levers_router.refusal_response(levers_router.blocked_answer(rule, message, nearest))
+
+
+@app.put("/api/students/{sid}/goals/order", response_model=dict)
+def set_goals_order(sid: str, body: GoalOrderReq) -> dict | JSONResponse:
+    w = world()
+    sid = _sid(sid)
+    goal_ids = list(dict.fromkeys(body.goal_ids))
+    with w.lock:
+        primary = w.profile(sid).goal_id
+        nearest = f"Keep your current goal ({w.kg.goals[primary].name})."
+        if not goal_ids:
+            return _profile_blocked("primary_goal_required", "Choose at least one goal.", nearest)
+        unknown = next((g for g in goal_ids if g not in w.kg.goals), None)
+        if unknown is not None:
+            return _profile_blocked("unknown_goal", f"{unknown!r} is not in the goal catalogue.", nearest)
+        out = _ui_change(sid, "change_goal", {"goal_id": goal_ids[0], "goal_ids": goal_ids})
+        return out if isinstance(out, JSONResponse) else {**out, **goals_order(sid)}
+
+
+class InterestsReq(BaseModel):
+    micro_ids: list[str]
+
+
+@app.put("/api/students/{sid}/interests", response_model=dict)
+def set_interests(sid: str, body: InterestsReq) -> dict | JSONResponse:
+    w = world()
+    sid = _sid(sid)
+    micro_ids = list(dict.fromkeys(body.micro_ids))
+    with w.lock:
+        unknown = next((m for m in micro_ids if m not in w.kg.micro), None)
+        if unknown is not None:
+            return _profile_blocked("unknown_micro", f"{unknown!r} is not in the topic catalogue.",
+                                    "Choose a topic from your plan or clear your interests.")
+        before = planlog.inputs_of(w, sid)
+        out = w.apply(sid, "set_interests", {"micro_ids": micro_ids})
+        if not out["valid"]:
+            return _profile_blocked("interest_order", out["blocked_by"], "Keep your current interests.")
+        planlog.record(w, sid, out, origin="student_ui", kind="set_interests", control="log_only", before=before)
+        return {**reasons.scrub(out), "micro_ids": micro_ids}
+
+
+@app.get("/api/students/{sid}/goals/{goal_id}/neighbourhood")
+def goal_neighbourhood(sid: str, goal_id: str) -> dict:
+    """T165: other goals ranked by shared courses and target topics."""
+    from experiments.prototype_1_3 import goals_view
+
+    w = world()
+    _sid(sid)
+    if goal_id not in w.kg.goals:
+        raise HTTPException(404, f"unknown goal {goal_id!r}")
+    return {"goal_id": goal_id, "neighbours": goals_view.neighbourhood(w.kg, goal_id)}
+
+
+@app.get("/api/students/{sid}/goals/next-horizon")
+def goals_next_horizon(sid: str) -> dict:
+    """T165: an offer in place of an empty end, or null while the plan still has work for the goal."""
+    from experiments.prototype_1_3 import goals_view
+
+    w = world()
+    sid = _sid(sid)
+    with w.lock:
+        return {"offer": goals_view.next_horizon(w.kg, w.profile(sid), w.states(sid))}
+
+
+@app.get("/api/students/{sid}/mock")
+def mock_test(sid: str) -> dict:
+    """PS 2.4: a timed mock test across this week's topics (mock.py)."""
+    w = world()
+    return mock.public(mock.build(w, _sid(sid)))
+
+
+class MockAnswers(BaseModel):
+    answers: list[Answer] = Field(max_length=mock.SIZE)
+    seconds: float = Field(0, ge=0)  # the whole test, as the client timed it
+
+
+@app.post("/api/students/{sid}/mock/answers")
+def mock_submit(sid: str, body: MockAnswers) -> dict:
+    """Grade the mock on the server; exam-strength evidence; one re-plan. Readiness before and after is returned."""
+    w = world()
+    _sid(sid)
+    served = mock.build(w, sid)
+    if not served["ready"]:
+        raise HTTPException(409, served["why"])
+    # only what the test showed (a week item or, 6.4, a bank question on a practised topic): no exam weight for others
+    topic_of = {q["item_id"]: (q["topic"], q["_item"]) for q in served["questions"]}
+    allowed = set(topic_of)
+    before = views.readiness(w, sid)
+    proven_before = views.proven_set(w, sid)
+    last_event = w._event_id
+    graded, results, seen = [], [], set()
+    for a in body.answers:
+        if a.item_id not in allowed or a.item_id not in topic_of:
+            raise HTTPException(400, f"{a.item_id} isn't part of this mock test")
+        qid = kg_read.question_id(a.item_id)
+        k = kg_read.key_for(qid)
+        if qid in seen or k is None or a.response is None or a.response == "" or a.response == []:
+            continue  # unanswered: no evidence either way (like "Just show me")
+        correct = grading.grade(k[0], a.response)
+        if correct is None:
+            continue  # the server can't grade it for certain: no exam evidence either way
+        seen.add(qid)
+        topic, it = topic_of[a.item_id]
+        if not a.shown:
+            graded.append({"micro": topic, "item": it, "correct": correct, "attempts": 1 + a.hints,
+                           "minutes": round(a.seconds / 60.0, 2)})
+        events_v2.record_answer(sid, a, topic=topic, question_id=qid, correct=correct, modality="mock")  # R-030
+        results.append({"item_id": a.item_id, "topic": topic, "topic_name": explain.topic_name(topic),
+                        "correct": correct, **kg_read.item_reveal(a.item_id)})
+    within = body.seconds <= mock.MINUTES * 60 + 30
+    out = w.submit_mock(sid, graded, exam=within)  # over time: ordinary practice weight
+    planlog.record(w, sid, out, origin="evidence", kind="evidence", control="log_only")  # Part 4 §4.7.3
+    right = sum(1 for r in results if r["correct"])
+    return {"results": results, "right": right, "of": len(results), "minutes": round(body.seconds / 60.0, 1),
+            "within_time": within, "skipped": len(body.answers) - len(results), "before": before, "after": views.readiness(w, sid),
+            "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None,
+            "progress": progress.compute(w, sid, since_event=last_event),
+            "proven_now": [{"id": t, "name": explain.topic_name(t)} for t in sorted(views.proven_set(w, sid) - proven_before)]}
+
+
+class OutsideTick(BaseModel):
+    done: bool = True
+
+
+@app.get("/api/students/{sid}/progress")
+def student_progress(sid: str) -> dict:
+    w = world()
+    return progress.compute(w, _sid(sid))
+
+
+@app.post("/api/students/{sid}/outside/{skill}")
+def outside_tick(sid: str, skill: str, body: OutsideTick) -> dict:
+    """OUT-03: "I did this" on an outside step. Weak evidence ("you said so"), kept beside the engine, never in it."""
+    w = world()
+    with w.lock:
+        outside.offered_graph(w, sid, skill)
+        progress.set_outside(sid, skill, body.done, w.clock(sid))
+    return {"skill": skill, "done": body.done}
+
+
+# ---------------- the Professor ----------------
+
+class PageReq(BaseModel):
+    screen: str | None = None
+    topic: str | None = None
+    item_id: str | None = None
+    view: str | None = None
+    step: dict | None = None
+    open_change: int | None = None
+    minutes: int | None = None
+    available: list[dict] | None = Field(None, max_length=8)  # Part 9 §9.3: the moves the screen declares
+
+
+class VoiceReq(BaseModel):
+    """Part 5 v3 §5.9: what the browser knows about a spoken turn."""
+    mode: str = Field("hold", pattern="^(hold|hands_free)$")
+    overlapped_playback: bool = False
+    playing: bool = False
+    pending_id: int | None = None
+    focused: dict | None = None  # {kind, id}: the card highlighted on screen
+    suggestion: dict | None = None  # {type, label}: a "See plan history?" card waiting under the last reply
+
+
+class TurnReq(BaseModel):
+    student_id: str
+    text: str = Field(max_length=4000)
+    session_id: str | None = Field(None, max_length=64)  # legacy: a client-made key, kept for old callers and evals
+    screen: str | None = None
+    topic: str | None = None
+    item_id: str | None = None
+    thread_id: str | None = Field(None, max_length=24)
+    mode: str | None = Field(None, pattern="^(main|aside)$")
+    client_turn_id: str | None = Field(None, max_length=64)
+    modality: str = Field("text", pattern="^(text|speech)$")
+    page: PageReq | None = None
+    voice: VoiceReq | None = None
+    effort: Literal["low", "medium", "high"] | None = None  # the dock's switch; None = the server default
+    off_record: bool = False  # T154: this message is off the record: answered, stored nowhere (offrecord.py)
+    off_record_id: str | None = Field(None, max_length=24)  # the off-the-record chat to continue, from the last reply
+
+
+def _turn_kwargs(body: TurnReq) -> dict:
+    voice = body.voice.model_dump() if body.voice else None
+    if voice and voice.get("focused") is not None:  # only {kind, id}, as strings
+        f = voice["focused"]
+        voice["focused"] = {"kind": str(f.get("kind", ""))[:20], "id": str(f.get("id", ""))[:20]}
+    if voice and voice.get("suggestion") is not None:  # only {type, label}, as short strings
+        s = voice["suggestion"]
+        voice["suggestion"] = {"type": str(s.get("type", ""))[:20], "label": str(s.get("label", ""))[:80]}
+    return {"thread_id": body.thread_id, "mode": body.mode, "client_turn_id": body.client_turn_id,
+            "modality": body.modality, "page_ctx": body.page.model_dump(exclude_none=True) if body.page else None,
+            "voice": voice}
+
+
+@app.post("/api/professor/turn")
+def professor_turn(body: TurnReq) -> dict:
+    w = world()
+    sid = _sid(body.student_id)
+    if body.off_record:
+        from prototype.api import offrecord
+
+        return offrecord.turn(w, sid, body.text, body.off_record_id)
+    admin_edit.sync_record_edits(w, sid)
+    try:
+        with effort_override(body.effort):
+            return professor.turn(w, sid, body.text, body.session_id, body.screen, body.topic, body.item_id,
+                                  **_turn_kwargs(body))
+    except threads.UnknownThread:
+        raise HTTPException(404, "unknown thread")
+
+
+@app.post("/api/professor/turn/stream")
+def professor_turn_stream(body: TurnReq) -> StreamingResponse:
+    """Server-sent events (Part 2 §2.7): ack, status, the model's thinking as it arrives (not on a practice question),
+    one checked sentence at a time, then final. The turn runs in its own thread, so a client that drops the connection
+    does not cancel it: the reply is still stored."""
+    import contextvars
+
+    from prototype.api import stream
+
+    w = world()
+    sid = _sid(body.student_id)
+    if body.off_record:  # T154: one reply, sent as the same events a streamed turn sends; nothing is stored
+        from prototype.api import offrecord
+
+        r = offrecord.turn(w, sid, body.text, body.off_record_id)
+
+        def once():
+            yield stream.sse("ack", {"turn_id": None, "thread_id": None, "kind": "off_record", "intent": r["intent"],
+                                     "off_record_id": r["off_record_id"]}, 1)
+            n = 1
+            for s in stream.split_all(r["text"]):
+                n += 1
+                yield stream.sse("sentence", {"n": n, "text": s}, n)
+            yield stream.sse("final", r, n + 1)
+
+        return StreamingResponse(once(), media_type="text/event-stream",
+                                 headers={"cache-control": "no-cache", "x-accel-buffering": "no"})
+    admin_edit.sync_record_edits(w, sid)
+    if body.thread_id:
+        th = threads.get(body.thread_id)
+        if th is None or th["student_id"] != sid:
+            raise HTTPException(404, "unknown thread")
+    q: queue.Queue = queue.Queue()
+
+    def run() -> None:
+        try:
+            with effort_override(body.effort):  # inside the thread: its context was copied before this is set
+                for ev in professor.turn_events(w, sid, body.text, body.session_id, body.screen, body.topic,
+                                                body.item_id, **_turn_kwargs(body)):
+                    q.put(ev)
+        except Exception as e:  # noqa: BLE001 - the student still gets a final event
+            log.warning("stream turn failed: %s", type(e).__name__)
+            q.put(("final", {"kind": "words", "text": "I couldn't answer that just now. Try again in a moment.",
+                             "intent": "error", "source": "rules", "actions": [], "cites": [], "sources": []}))
+        finally:
+            q.put(None)
+
+    ctx = contextvars.copy_context()
+    threading.Thread(target=ctx.run, args=(run,), daemon=True).start()
+
+    def events():
+        seq = 0
+        while True:
+            item = q.get()
+            if item is None:
+                return
+            ev, data = item
+            seq += 1
+            if ev == "status":
+                data = {"code": data}
+            elif ev == "thinking":
+                data = {"text": data}
+            elif ev == "sentence":
+                data = {"n": seq, **data} if isinstance(data, dict) else {"n": seq, "text": data}
+            yield stream.sse(ev, data, seq)
+
+    return StreamingResponse(events(), media_type="text/event-stream",
+                             headers={"cache-control": "no-cache", "x-accel-buffering": "no"})
+
+
+@app.get("/api/students/{sid}/conversation")
+def conversation(sid: str) -> list[dict]:
+    return professor.history(_sid(sid))
+
+
+# ---------------- threads (Part 2 §2.2) ----------------
+
+class ThreadOpen(BaseModel):
+    kind: str = Field("dock", pattern="^(dock|board|onboarding)$")
+    surface_key: str | None = Field(None, max_length=120)
+
+
+@app.get("/api/students/{sid}/threads")
+def list_threads(sid: str, kind: str | None = Query(None, pattern="^(dock|board|onboarding)$"),
+                 status: str | None = Query(None, pattern="^(open|closed)$"),
+                 limit: int = Query(20, ge=1, le=100)) -> list[dict]:
+    return threads.list_threads(_sid(sid), kind, status, limit)
+
+
+@app.post("/api/students/{sid}/threads")
+def open_thread(sid: str, body: ThreadOpen) -> dict:
+    sid = _sid(sid)
+    title = None
+    if body.kind == "board":
+        if not body.surface_key or body.surface_key not in world().kg.micro:
+            raise HTTPException(422, "a board needs a known topic as its surface_key")
+        title = explain.topic_name(body.surface_key)
+    return threads.open_or_resume(sid, body.kind, body.surface_key, title)
+
+
+def _thread(tid: str) -> dict:
+    th = threads.get(tid)
+    if th is None:
+        raise HTTPException(404, "unknown thread")
+    return th
+
+
+@app.get("/api/threads/{tid}")
+def get_thread(tid: str, before: int | None = Query(None, ge=1), limit: int = Query(40, ge=1, le=200),
+               asides: bool = True) -> dict:
+    _thread(tid)
+    return threads.view(tid, before, limit, asides)
+
+
+class ThreadClose(BaseModel):
+    reason: str = Field("new_chat", pattern="^(new_chat|idle|lesson_done|reset|sim_jump)$")
+
+
+@app.post("/api/threads/{tid}/close")
+def close_thread(tid: str, body: ThreadClose) -> dict:
+    _thread(tid)
+    return {"closed": threads.close(tid, body.reason)}
+
+
+class Compact(BaseModel):
+    focus: str | None = Field(None, max_length=300)
+
+
+@app.post("/api/threads/{tid}/compact")
+def compact_thread(tid: str, body: Compact) -> dict:
+    from prototype.api import context
+
+    _thread(tid)
+    got = context.compact(tid, force=True, focus=body.focus)
+    return {"compacted": bool(got), "folded": (got or {}).get("folded", 0), "by": (got or {}).get("by")}
+
+
+@app.post("/api/threads/{tid}/asides/{turn_id}/save")
+def save_aside(tid: str, turn_id: int) -> dict:
+    """Keep a side question: one note turn on the main line, so from now on it is in the summary (§2.4)."""
+    _thread(tid)
+    with db.cursor() as cur:
+        cur.execute("SELECT id, role, text FROM p1_turns WHERE thread_id=%s AND kind='aside' AND id IN (%s, %s) "
+                    "ORDER BY id", (tid, turn_id, turn_id - 1))
+        rows = [dict(r) for r in cur.fetchall()]
+    q = next((r["text"] for r in rows if r["role"] == "student"), None)
+    a = next((r["text"] for r in rows if r["role"] == "professor"), None)
+    if not q or not a:
+        raise HTTPException(404, "unknown side question")
+    nid = threads.note(tid, f"Side note: {' '.join(q.split())[:100]} → {' '.join(a.split())[:300]}", limit=420)
+    return {"note_id": nid}
+
+
+# ---------------- memory version 2 (Part 3 §3.5 to §3.7): the student sees, edits, forgets ----------------
+
+class MemoryIn(BaseModel):
+    type: str = Field("about", pattern="^(about|learning|goals|pointers)$")
+    description: str = Field(min_length=1, max_length=150)
+    body: str | None = Field(None, max_length=600)
+    name: str | None = Field(None, max_length=60)
+    expires_day: float | None = Field(None, ge=0, le=10000, allow_inf_nan=False)
+
+
+class MemoryEdit(BaseModel):
+    type: str | None = Field(None, pattern="^(about|learning|goals|pointers)$")
+    description: str | None = Field(None, min_length=1, max_length=150)
+    body: str | None = Field(None, max_length=600)
+    name: str | None = Field(None, max_length=60)
+
+
+class OnOff(BaseModel):
+    on: bool
+
+
+def _mem():
+    from prototype.api import memory_store
+
+    return memory_store
+
+
+@app.get("/api/students/{sid}/memory")
+def memory_list(sid: str) -> dict:
+    return _mem().list_for_you(_sid(sid))
+
+
+@app.post("/api/students/{sid}/memory")
+def memory_add(sid: str, body: MemoryIn) -> dict:
+    row, why = _mem().add(_sid(sid), body.model_dump())
+    if row is None:
+        raise HTTPException(422, why)
+    return row
+
+
+@app.patch("/api/students/{sid}/memory/{memory_id}")
+def memory_edit(sid: str, memory_id: int, body: MemoryEdit) -> dict:
+    row, why = _mem().edit(_sid(sid), memory_id, body.model_dump(exclude_none=True))
+    if row is None:
+        raise HTTPException(404 if why == "no such memory" else 422, why)
+    return row
+
+
+@app.delete("/api/students/{sid}/memory/{memory_id}")
+def forget(sid: str, memory_id: int) -> dict:
+    from prototype.api import forget as F
+
+    if not F.forget(_sid(sid), memory_id):
+        raise HTTPException(404, "no such memory")
+    return {"ok": True}
+
+
+@app.post("/api/students/{sid}/memory/forget-all")
+def forget_all(sid: str, include_notebook: bool = False) -> dict:
+    from prototype.api import forget as F
+
+    return {"forgotten": F.forget_all(_sid(sid), include_notebook=include_notebook)}
+
+
+@app.post("/api/students/{sid}/memory/{memory_id}/confirm")
+def memory_confirm(sid: str, memory_id: int) -> dict:
+    row = _mem().confirm(_sid(sid), memory_id)
+    if row is None:
+        raise HTTPException(404, "nothing to confirm")
+    return row
+
+
+@app.post("/api/students/{sid}/memory/{memory_id}/reject")
+def memory_reject(sid: str, memory_id: int) -> dict:
+    row = _mem().reject(_sid(sid), memory_id)
+    if row is None:
+        raise HTTPException(404, "nothing to reject")
+    return row
+
+
+@app.post("/api/students/{sid}/memory/{memory_id}/pin")
+def memory_pin(sid: str, memory_id: int, body: OnOff) -> dict:
+    row = _mem().pin(_sid(sid), memory_id, body.on)
+    if row is None:
+        raise HTTPException(404, "no such memory")
+    return row
+
+
+@app.post("/api/students/{sid}/memory/pause")
+def memory_pause(sid: str, body: OnOff) -> dict:
+    _mem().set_paused(_sid(sid), body.on)
+    return {"paused": body.on}
+
+
+@app.get("/api/students/{sid}/memory/export")
+def memory_export(sid: str) -> dict:
+    return _mem().export(_sid(sid))
+
+
+@app.get("/api/admin/students/{sid}/conversation")
+def admin_conversation(sid: str) -> dict:
+    """ADM-03: the admin's read view of a student's memory (with its log) and threads (summary, note, sizes)."""
+    sid = _sid(sid)
+    with db.cursor() as cur:
+        cur.execute("SELECT id, memory_id, op, actor, before, after, thread_id, turn_id, at FROM p1_memory_log "
+                    "WHERE student_id=%s ORDER BY id DESC LIMIT 200", (sid,))
+        mlog = [dict(r) for r in cur.fetchall()]
+        cur.execute("SELECT t.id, t.kind, t.surface_key, t.title, t.status, t.closed_reason, t.summary, t.summary_n, "
+                    "t.state->>'summary_by' AS summary_by, n.note AS session_note, t.last_turn_at, "
+                    "(SELECT count(*) FROM p1_turns u WHERE u.thread_id=t.id) AS turns, "
+                    "(SELECT coalesce(sum(u.tokens),0) FROM p1_turns u WHERE u.thread_id=t.id) AS tokens "
+                    "FROM p1_threads t LEFT JOIN p1_session_notes n ON n.thread_id=t.id "
+                    "WHERE t.student_id=%s ORDER BY t.last_turn_at DESC LIMIT 50", (sid,))
+        ths = [dict(r) for r in cur.fetchall()]
+    return {"memory": _mem().list_for_you(sid), "memory_log": mlog, "threads": ths}
+
+
+@app.patch("/api/admin/students/{sid}/memory/{memory_id}")
+def admin_memory_edit(sid: str, memory_id: int, body: MemoryEdit) -> dict:
+    row, why = _mem().edit(_sid(sid), memory_id, body.model_dump(exclude_none=True), actor="admin")
+    if row is None:
+        raise HTTPException(404 if why == "no such memory" else 422, why)
+    return row
+
+
+# ---------------- Part 4: proposals, the change log, putting back, nudges ----------------
+
+@app.get("/api/students/{sid}/proposals")
+def list_proposals(sid: str) -> list[dict]:
+    return proposals.open_for(world(), _sid(sid))
+
+
+def _proposal_out(w, sid: str, out: dict) -> dict:
+    if out.get("status") == "missing":
+        raise HTTPException(404, "no such proposal")
+    if out.get("status") == "applied" and out.get("changed"):
+        from prototype.api import memory_store
+
+        row = proposals.get(out["id"])
+        if row and row["kind"] == "change_goal":
+            memory_store.goal_changed(sid)
+    return out
+
+
+@app.post("/api/students/{sid}/proposals/{pid}/approve")
+def approve_proposal(sid: str, pid: int) -> dict:
+    w = world()
+    out = _proposal_out(w, _sid(sid), proposals.approve(w, sid, pid))
+    with db.cursor() as cur:
+        cur.execute("UPDATE p1_proposals SET decided_via='tap' WHERE id=%s AND decided_via IS NULL", (pid,))
+    return out
+
+
+class DeclineIn(BaseModel):
+    reason: str = Field("something_else", pattern="^(not_enough_time|not_my_goal|rather_choose|something_else)$")
+    note: str | None = Field(None, max_length=200)
+
+
+@app.post("/api/students/{sid}/proposals/{pid}/decline")
+def decline_proposal(sid: str, pid: int, body: DeclineIn) -> dict:
+    w = world()
+    return _proposal_out(w, _sid(sid), proposals.decline(w, sid, pid, body.reason, body.note or ""))
+
+
+@app.get("/api/students/{sid}/plan-log")
+def plan_log(sid: str, before: int | None = Query(None, ge=1), limit: int = Query(20, ge=1, le=100)) -> dict:
+    return planlog.view(world(), _sid(sid), before, limit)
+
+
+@app.post("/api/students/{sid}/plan-log/{version}/put-back")
+def put_back(sid: str, version: int) -> dict:
+    w = world()
+    out = proposals.put_back(w, _sid(sid), version)
+    if out["status"] in ("invalid", "refused"):
+        raise HTTPException(422, out.get("blocked_by") or "this change can't be put back")
+    if out["status"] == "applied":
+        out["entry"] = next((e for e in planlog.view(w, sid, limit=3)["entries"]
+                             if e["version"] == out.get("version")), None)
+    return out
+
+
+class ObjectIn(BaseModel):
+    note: str | None = Field(None, max_length=300)
+
+
+@app.post("/api/students/{sid}/plan-log/{version}/object")
+def object_to(sid: str, version: int, body: ObjectIn) -> dict:
+    planlog.object_to(_sid(sid), version, body.note or "This was marked wrong")
+    return {"ok": True}
+
+
+@app.get("/api/students/{sid}/nudges")
+def list_nudges(sid: str) -> list[dict]:
+    return nudges.ready(_sid(sid))
+
+
+@app.post("/api/students/{sid}/nudges/{nid}/{status}")
+def mark_nudge(sid: str, nid: int, status: str) -> dict:
+    if not nudges.mark(_sid(sid), nid, status):
+        raise HTTPException(404, "no such nudge, or that isn't opened or dismissed")
+    return {"ok": True}
+
+
+@app.get("/api/admin/plan-log-stats")
+def plan_log_stats() -> dict:
+    """§4.7.1 'measure it': per kind and control, how often changes are applied, approved, declined and put back."""
+    return planlog.stats()
+
+
+# ---------------- Part 5 v3/v4: speech in, the voice out, decisions by voice ----------------
+
+@app.get("/api/speech/config")
+def speech_config() -> dict:
+    from prototype.api.speech import config as speech_cfg
+
+    return speech_cfg.payload()
+
+
+def _tts_response(ref: str, sid: str | None):
+    from prototype.api.speech import spoken, tts
+
+    got = spoken.resolve(ref, sid)
+    if got is None:
+        raise HTTPException(404, "nothing to say for that ref")
+    it = tts.open_stream(*got)
+    if it is None:
+        raise HTTPException(503, "the voice is not available; captions only")
+    return StreamingResponse(it, media_type="audio/L16;rate=24000;channels=1",
+                             headers={"cache-control": "no-cache", "x-say-chars": str(len(got[0]))})
+
+
+@app.get("/api/students/{sid}/speech/tts")
+def speech_tts(sid: str, ref: str = Query(..., max_length=80)):
+    """Only text the server stored, by reference (§5.3): no text parameter exists."""
+    return _tts_response(ref, _sid(sid))
+
+
+@app.get("/api/speech/tts")
+def speech_tts_fixed(ref: str = Query(..., pattern="^tpl:[a-z_.]+$")):
+    """Fixed lines (onboarding steps and the like) need no student."""
+    return _tts_response(ref, None)
+
+
+def _say_response(ref: str, sid: str | None) -> dict:
+    from prototype.api.speech import spoken
+
+    got = spoken.resolve(ref, sid)
+    if got is None:
+        raise HTTPException(404, "nothing to say for that ref")
+    return {"say": got[0], "lang": got[1]}
+
+
+@app.get("/api/students/{sid}/speech/say")
+def speech_say(sid: str, ref: str = Query(..., max_length=80)) -> dict:
+    """Part 5 v4 §5.5: the stored text of a line, for the browser's own voice (Kokoro). By reference only, like the
+    tts route: the voice still says only what the server stored."""
+    return _say_response(ref, _sid(sid))
+
+
+@app.get("/api/speech/say")
+def speech_say_fixed(ref: str = Query(..., pattern="^tpl:[a-z_.]+$")) -> dict:
+    return _say_response(ref, None)
+
+
+class SpeechPrefs(BaseModel):
+    speech_on: bool | None = None
+    speech_lang: str | None = Field(None, pattern="^(en|hi)$")
+    speech_light: bool | None = None
+    voice_mode: str | None = Field(None, pattern="^(hold|hands_free)$")
+    voice_patience: str | None = Field(None, pattern="^(quick|normal|patient)$")  # hands-free: how long a pause may be
+
+
+@app.get("/api/students/{sid}/speech")
+def speech_prefs(sid: str) -> dict:
+    from prototype.api.speech.config import get_speech_settings
+
+    default_on = get_speech_settings().default_on
+    with db.cursor() as cur:
+        cur.execute("SELECT speech_on, speech_chosen, speech_lang, speech_light, voice_mode, voice_patience "
+                    "FROM p1_instructions "
+                    "WHERE student_id=%s", (_sid(sid),))
+        r = cur.fetchone()
+    if not r:
+        return {"speech_on": default_on, "speech_lang": "en", "speech_light": False, "voice_mode": "hold",
+                "voice_patience": "normal"}
+    out = dict(r)
+    chosen = out.pop("speech_chosen")
+    if not chosen:  # Part 5 v4: SPEECH_DEFAULT_ON until the student turns speech on or off themselves
+        out["speech_on"] = default_on
+    return out
+
+
+@app.post("/api/students/{sid}/speech")
+def set_speech_prefs(sid: str, body: SpeechPrefs) -> dict:
+    sid = _sid(sid)
+    vals = body.model_dump(exclude_none=True)
+    if "speech_on" in vals:
+        vals["speech_chosen"] = True
+    if vals:
+        cols = ", ".join(vals)
+        with db.cursor() as cur:
+            cur.execute(f"INSERT INTO p1_instructions (student_id, {cols}) VALUES (%s{', %s' * len(vals)}) "
+                        f"ON CONFLICT (student_id) DO UPDATE SET " + ", ".join(f"{k}=EXCLUDED.{k}" for k in vals),
+                        (sid, *vals.values()))
+    return speech_prefs(sid)
+
+
+class SpokenUpto(BaseModel):
+    turn_id: str = Field(max_length=64)
+    upto: int = Field(ge=0, le=500)
+
+
+@app.post("/api/students/{sid}/speech/spoken-upto")
+def spoken_upto(sid: str, body: SpokenUpto) -> dict:
+    """Barge-in (§5.8): how far the reply was spoken before the student talked over it."""
+    from psycopg.types.json import Jsonb
+
+    with db.cursor() as cur:
+        cur.execute("UPDATE p1_turns SET reply = coalesce(reply, '{}'::jsonb) || %s WHERE student_id=%s "
+                    "AND client_turn_id=%s AND role='professor'", (Jsonb({"spoken_upto": body.upto}), _sid(sid),
+                                                                   body.turn_id))
+    return {"ok": True}
+
+
+@app.post("/api/students/{sid}/voice/pending/{pid}/confirm")
+def voice_confirm_tap(sid: str, pid: int) -> dict:
+    """The Confirm bar under a read-back: a tap works at any time before expiry (§5.5 step 7)."""
+    from prototype.api.voice import pending
+
+    out = pending.confirm(world(), _sid(sid), "", by="tap", pending_id=pid)
+    if out["status"] == "none":
+        raise HTTPException(404, "nothing waiting to confirm")
+    return out
+
+
+@app.post("/api/students/{sid}/voice/pending/{pid}/cancel")
+def voice_cancel_tap(sid: str, pid: int) -> dict:
+    from prototype.api.voice import pending
+
+    out = pending.cancel(_sid(sid), "tap_cancel", by="tap", pending_id=pid)
+    if out["status"] == "none":
+        raise HTTPException(404, "nothing waiting")
+    return out
+
+
+# ---------------- time machine and admin ----------------
+
+class Advance(BaseModel):
+    days: float = Field(7, gt=0, le=120, allow_inf_nan=False)
+
+
+@app.post("/api/students/{sid}/clock/advance")
+def advance(sid: str, body: Advance) -> dict:
+    return {"day": world().advance(_sid(sid), body.days)}
+
+
+class Sim(BaseModel):
+    quality: str = Field("strong", pattern="^(strong|weak|mixed)$")
+
+
+@app.post("/api/sim/{sid}/week")
+def sim_week(sid: str, body: Sim) -> dict:
+    w = world()
+    before_v = w.latest(_sid(sid))[0]
+    out = reasons.scrub(w.simulate_week(sid, body.quality))
+    for v in range(before_v + 1, out["version_to"] + 1):  # Part 4 §4.7.3: every evidence version gets its row
+        planlog.record(w, sid, {"changed": True, "version": v}, origin="evidence", kind="evidence", control="log_only")
+    out["change"] = views.change_card(w, sid, out["version_to"]) if out["version_to"] != out["version_from"] else None
+    out["day"] = w.clock(sid)
+    return out
+
+
+@app.post("/api/admin/reset")
+def reset() -> dict:
+    """Back to the initial seed, everything included (T153, DECISIONS Reset-1): prototype/api/reset.py."""
+    from prototype.api import reset as judge_reset
+
+    return judge_reset.run()
+
+
+class ScoreEdit(BaseModel):
+    student_id: str
+    event_id: int
+    score: float = Field(ge=0, le=100)
+
+
+@app.post("/api/admin/score")
+def admin_score(body: ScoreEdit) -> dict:
+    """Kept for old callers; the edit goes through C1's audited path (/api/admin/edit/score)."""
+    _sid(body.student_id)
+    return admin_edit.edit_score(admin_edit.ScoreIn(**body.model_dump()))
+
+
+@app.get("/api/models")
+def models() -> dict:
+    """T008 / R-046, for the model and effort picker: the models the app may use, the efforts each takes, and whether
+    to show a picker at all (hidden with one model). The effort pick changes only the reply the student reads."""
+    from prototype.api.config import EFFORTS
+    from prototype.api.modeldoor import registry
+    from prototype.api.modeldoor.capabilities import capabilities
+
+    llm = get_llm()
+    if llm is None:
+        return {"models": [], "default": None, "show_picker": False, "effort_applies_to": []}
+    out = []
+    for m in llm.allowed_models():
+        c = capabilities(m)
+        out.append({"id": m, "efforts": list(EFFORTS) if (c.get("reasoning") or llm.ds.llm_fake) else [],
+                    "tools": bool(c.get("tools"))})
+    return {"models": out, "default": llm.ds.llm_model or None, "show_picker": len(out) > 1,
+            "effort_applies_to": sorted(n for n, c in registry.CALLS.items() if c.student_effort)}
+
+
+@app.get("/api/admin/status")
+def admin_status() -> dict:
+    llm = get_llm()
+    with db.cursor() as cur:
+        cur.execute("SELECT question_id, reason, note, created_at FROM p1_flags ORDER BY id DESC LIMIT 20")
+        flags = [dict(r) for r in cur.fetchall()]
+        cur.execute("SELECT source, count(*) n FROM p1_explanations GROUP BY source")
+        expl = {r["source"]: r["n"] for r in cur.fetchall()}
+    w = world()
+    on, why = tracing.status()
+    from prototype.api.config import get_door_settings
+    from prototype.api.modeldoor.capabilities import capabilities
+
+    from prototype.api import degraded, jobs
+
+    return {"llm": {**(llm.status() if llm else {"model": None}), "preflight": preflight(),
+                    "capabilities": capabilities(get_door_settings().llm_model or None)},
+            # 6.4 audit leaks: what quietly did less than it should (search, embedding, memory, jobs, slots, dropped
+            # parameters, unknown cost, removed personal details), last 24 h, and jobs that gave up
+            "degraded": degraded.summary(), "failed_jobs": jobs.failed(10),
+            # T156 (F2): today's real calls, embeddings and dollars against the caps, and the students nearest theirs
+            "budget": llm_budget(),
+            "engine": {"preset": w.preset, "proof_rule": engine_settings.PRESETS[w.preset]["proof_rule"]},
+            "tracing": {"on": on, "why": why},
+            "explanations": expl, "flags": flags,
+            "students": [{"id": s, "day": w.clock(s), "version": w.latest(s)[0]} for s in w.student_ids]}

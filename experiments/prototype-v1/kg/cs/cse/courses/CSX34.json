@@ -1,0 +1,54 @@
+{
+  "course_id": "CSX34",
+  "course_name": "Information Retrieval",
+  "course_type": "DE",
+  "semester": 6,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "ir_intro", "name": "Introduction to information retrieval", "source": "syllabus", "children": [
+      {"id": "ir_terminology", "name": "IR concepts: documents, queries, relevance", "source": "syllabus"},
+      {"id": "ir_vs_ie", "name": "Information retrieval vs. information extraction", "source": "syllabus", "requires": ["ir_terminology"]}
+    ]},
+    {"id": "ir_indexing", "name": "Indexing", "source": "syllabus", "children": [
+      {"id": "tokenization_normalization", "name": "Tokenisation, stop words, stemming and lemmatisation", "requires": ["ir_terminology"]},
+      {"id": "inverted_index", "name": "Inverted index construction", "source": "syllabus", "requires": ["tokenization_normalization", "hash_functions"]},
+      {"id": "zipf_heaps_laws", "name": "Zipf's and Heaps' laws", "source": "syllabus", "requires": ["inverted_index"]},
+      {"id": "index_compression", "name": "Index compression and gap encoding", "source": "syllabus", "requires": ["inverted_index", "zipf_heaps_laws"]},
+      {"id": "boolean_query_processing", "name": "Boolean queries and posting-list intersection", "source": "syllabus", "requires": ["inverted_index"]}
+    ]},
+    {"id": "ir_models", "name": "Fundamental IR models", "source": "syllabus", "children": [
+      {"id": "boolean_model", "name": "Boolean retrieval model", "source": "syllabus", "requires": ["boolean_query_processing"]},
+      {"id": "vector_space_model", "name": "Vector space model", "source": "syllabus", "children": [
+        {"id": "tf_idf", "name": "TF-IDF weighting", "source": "syllabus", "requires": ["inverted_index"]},
+        {"id": "cosine_similarity_ranking", "name": "Cosine similarity ranking", "requires": ["tf_idf", "matrix_operations"]}
+      ]},
+      {"id": "probabilistic_models", "name": "Probabilistic models", "source": "syllabus", "children": [
+        {"id": "binary_independence_model", "name": "Binary independence model", "requires": ["conditional_probability_bayes", "tf_idf"]},
+        {"id": "bm25", "name": "Okapi BM25", "source": "syllabus", "requires": ["binary_independence_model"]}
+      ]},
+      {"id": "query_likelihood_lm", "name": "Language-model retrieval and smoothing", "source": "syllabus", "requires": ["pmf_pdf", "tf_idf"]},
+      {"id": "lsi", "name": "Latent semantic indexing with SVD", "source": "syllabus", "requires": ["cosine_similarity_ranking", "diagonalization"]}
+    ]},
+    {"id": "ir_evaluation", "name": "Performance evaluation", "source": "syllabus", "children": [
+      {"id": "precision_recall_f", "name": "Precision, recall and F-measure for retrieval", "source": "syllabus", "requires": ["classification_metrics"]},
+      {"id": "ranked_evaluation", "name": "Ranked evaluation: MAP, precision@k, nDCG", "requires": ["precision_recall_f"]}
+    ]},
+    {"id": "text_classification_ir", "name": "Text classification", "source": "syllabus", "children": [
+      {"id": "rocchio_classification", "name": "Rocchio classification", "source": "syllabus", "requires": ["cosine_similarity_ranking"]},
+      {"id": "naive_bayes_text", "name": "Naive Bayes for text", "source": "syllabus", "requires": ["naive_bayes_ai", "tf_idf"]},
+      {"id": "knn_text", "name": "kNN for text", "source": "syllabus", "requires": ["knn_classifier", "cosine_similarity_ranking"]},
+      {"id": "svm_text", "name": "SVM for text", "source": "syllabus", "requires": ["tf_idf"]}
+    ]},
+    {"id": "text_clustering_ir", "name": "Document clustering", "source": "syllabus", "children": [
+      {"id": "kmeans_documents", "name": "k-means on documents", "source": "syllabus", "requires": ["kmeans_intro", "tf_idf"]},
+      {"id": "hierarchical_document_clustering", "name": "Hierarchical document clustering", "source": "syllabus", "requires": ["kmeans_documents"]}
+    ]},
+    {"id": "ir_advanced", "name": "Advanced topics: search, feedback, ranking and query expansion", "source": "syllabus", "children": [
+      {"id": "relevance_feedback", "name": "Relevance feedback and pseudo-relevance feedback", "source": "syllabus", "requires": ["rocchio_classification"]},
+      {"id": "query_expansion", "name": "Query expansion", "source": "syllabus", "requires": ["relevance_feedback"]},
+      {"id": "web_search_link_analysis", "name": "Web search and PageRank", "source": "syllabus", "requires": ["eigenvalues_eigenvectors", "graph_terminology"]},
+      {"id": "recommender_basics", "name": "Recommendation systems basics", "requires": ["cosine_similarity_ranking"]}
+    ]}
+  ]
+}

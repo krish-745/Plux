@@ -1,0 +1,127 @@
+# Prototype 1 (T022, docs/architecture/PrototypePlan_v1.md).
+# Start everything: cd prototype && docker compose up --build   (or: sh prototype/up.sh)
+# The only outbound call is the model provider, from the api service, through LiteLLM.
+# 6.4: one stack, one Postgres database `funda` for everything (graph, students, engine, model log, question bank)
+name: funda
+
+services:
+  db:
+    # pinned by digest (pgvector 0.8.7, Postgres 16.16): a moving tag could change the extension under a volume
+    image: pgvector/pgvector:pg16@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
+    environment:
+      POSTGRES_USER: funda
+      POSTGRES_PASSWORD: funda
+      POSTGRES_DB: funda
+    ports: ["127.0.0.1:5433:5432"]  # this machine only: the password is the demo's (audit 1 Dec, access)
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U funda -d funda"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: ..
+      dockerfile: prototype/api/Dockerfile
+    # The model is configured by env vars only (PS section 5). Compose reads them from prototype/.env or the shell;
+    # with none set the app still runs and every explanation falls back to wording built from the plan.
+    environment:
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_API_BASE: ${LLM_API_BASE:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-}
+      RETRIEVAL: ${RETRIEVAL:-kb}
+      GENERATE_QUESTION: ${GENERATE_QUESTION:-off}
+      # empty: the floors measured for EMBEDDING_MODEL in prototype/api/retrieval_floors.json; set both to override
+      NOTE_COS_FLOOR: ${NOTE_COS_FLOOR:-}
+      LINK_COS_FLOOR: ${LINK_COS_FLOOR:-}
+      RERANK: ${RERANK:-off}
+      EMBED_TIMEOUT_MS: ${EMBED_TIMEOUT_MS:-2500}  # 6.4, 1 Dec: large@768 via OpenRouter p50 0.76 s, p90 0.94 s, spikes 2-4 s
+      # memory search: meaning + stemmed word match (DECISIONS §6, 2 Dec). Off by itself when EMBEDDING_MODEL is empty.
+      # The floor and duplicate cut were measured on text-embedding-3-large@768 (evals.memory_switch --door); another
+      # model needs its own run. Memory waits MEMORY_WAIT_MS for the message vector, then uses word match that turn.
+      MEMORY_RETRIEVAL: ${MEMORY_RETRIEVAL:-hybrid}
+      MEMORY_SIM_FLOOR: ${MEMORY_SIM_FLOOR:-0.35}
+      MEMORY_DUP_COS: ${MEMORY_DUP_COS:-0.65}
+      MEMORY_WAIT_MS: ${MEMORY_WAIT_MS:-150}
+      LLM_TIMEOUT_S: ${LLM_TIMEOUT_S:-20}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-700}
+      LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-low}
+      LLM_MODEL_BY_CALL: ${LLM_MODEL_BY_CALL:-}
+      LLM_STORE: ${LLM_STORE:-postgres}
+      EMBED_PARTS_ON_START: ${EMBED_PARTS_ON_START:-0}
+      LLM_MODELS: ${LLM_MODELS:-}
+      LLM_FAKE: ${LLM_FAKE:-}
+      LLM_CACHE: ${LLM_CACHE:-1}
+      LLM_DAILY_CAP: ${LLM_DAILY_CAP:-500}
+      LLM_MAX_RETRIES: ${LLM_MAX_RETRIES:-2}
+      LLM_EFFORT_BY_CALL: ${LLM_EFFORT_BY_CALL:-route=low,chat_summarize=low,memory_extract=low}
+      PLUX_AGENT_TOOLS: ${PLUX_AGENT_TOOLS:-1}  # on: one agent for every typed message, talk and role play as its add-ons; 0 turns it off
+      PLUX_LANES_L: ${PLUX_LANES_L:-0}  # off: the older talk and role-play routes (the agent above replaces them)
+      CLAIM_CHECK: ${CLAIM_CHECK:-1}  # on: a reply naming a prerequisite the graph lacks is blocked (O7); 0 turns it off
+      LLM_CONTEXT_WINDOW: ${LLM_CONTEXT_WINDOW:-0}  # the model's window when LiteLLM's map doesn't know it; 0 = unset
+      OPENROUTER_DATA_COLLECTION: ${OPENROUTER_DATA_COLLECTION:-deny}
+      FUNDA_TRACING: ${FUNDA_TRACING:-off}
+      DATABASE_URL: postgresql://funda:funda@db:5432/funda
+      SPEECH: ${SPEECH:-local}
+      SPEECH_DEFAULT_ON: ${SPEECH_DEFAULT_ON:-on}
+      CONTROL_CHAT_APPLY_UNDO: ${CONTROL_CHAT_APPLY_UNDO:-0}
+      SPEECH_STT: ${SPEECH_STT:-whisper_hinglish}
+      SPEECH_TTS: ${SPEECH_TTS:-kokoro}
+      SPEECH_KOKORO_VOICE: ${SPEECH_KOKORO_VOICE:-af_heart}
+      SPEECH_KOKORO_DTYPE: ${SPEECH_KOKORO_DTYPE:-q8}
+      SPEECH_FAKE: ${SPEECH_FAKE:-0}
+      VOICE: ${VOICE:-on}
+      VOICE_URL: ${VOICE_URL:-http://voice:8010}
+      VOICE_FAKE: ${VOICE_FAKE:-0}
+      VOICE_CONFIRM_SECONDS: ${VOICE_CONFIRM_SECONDS:-20}
+      VOICE_SILENCE_MS: ${VOICE_SILENCE_MS:-700}
+      P1_DATA_DIR: /data
+      LITELLM_LOCAL_MODEL_COST_MAP: "True"
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+    volumes: [engine:/data]
+    depends_on:
+      db: {condition: service_healthy}
+    ports: ["8001:8000"]
+
+  # Part 5 v3: the Professor's voice (Indus Pocket TTS, CPU). No ports published: only the api reaches it, and it
+  # reaches nothing. The api does not depend on it; without it the app shows captions only.
+  # Part 5 v4 §5.3: built and started only with COMPOSE_PROFILES=indus (and SPEECH_TTS=indus) in prototype/.env.
+  # The default voice is Kokoro, in the student's browser, so a plain `docker compose up` builds no PyTorch image.
+  voice:
+    profiles: ["indus"]
+    build:
+      context: voice
+    environment:
+      VOICE_FAKE: ${VOICE_FAKE:-0}
+      VOICE_WORKERS: ${VOICE_WORKERS:-2}
+      VOICE_INT8: ${VOICE_INT8:-1}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+
+  web:
+    build:
+      context: web
+    environment:
+      API_URL: http://api:8000
+      NEXT_TELEMETRY_DISABLED: "1"
+    depends_on: [api]
+    ports: ["3000:3000"]
+
+  adminer:
+    image: adminer:4
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+    depends_on: [db]
+    ports: ["127.0.0.1:8080:8080"]  # this machine only
+
+volumes:
+  pgdata:
+  engine:

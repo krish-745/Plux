@@ -1,0 +1,188 @@
+{
+ "q_csx03_ese2014_024187_1e": {
+  "context_sha256": "3d939393cf1c00daef05cc2d622f6b2db19ce3d47321e0a876e835cf6c294eb5",
+  "reason": "The figure is optional illustration of the student's BST-check explanation.",
+  "source_question_number": "1e",
+  "source_sha256": "02418786476c5778f8a9586530b33d8249dd414202353d218fa5e73cd3750b37"
+ },
+ "q_csx07_ese2017_4f7412_5_a": {
+  "context_sha256": "ab16e3edd9d9587337e29492ca17fa5a335cf97b04075404def48fa0035ee996",
+  "reason": "The logic diagram is the requested result of converting the named flip-flop types.",
+  "source_question_number": "5(a)",
+  "source_sha256": "4f7412de4061cd8329833bdb90f9eb20033aa20bfbef9941b12acc1a419d49e1"
+ },
+ "q_csx07_ese2017_4f7412_8_b": {
+  "context_sha256": "14eb9fdccbeb8d06366b2041ff1f99ff1a8eadb817193d605d748adbaefa0122",
+  "reason": "The block diagram is the requested output for the named processor.",
+  "source_question_number": "8(b)",
+  "source_sha256": "4f7412de4061cd8329833bdb90f9eb20033aa20bfbef9941b12acc1a419d49e1"
+ },
+ "q_csx07_ese_b882ba_1_a": {
+  "context_sha256": "ea7bb9c945965fb418279f5df72a46fa583ccb6c06fbc7ed5c33acf735182af2",
+  "reason": "The circuit diagram is a requested output alongside the flip-flop tables and equation.",
+  "source_question_number": "1(a)",
+  "source_sha256": "b882ba545404bf71a21e1336d303a372d21f60dabdd81d4d13b1e7cc868c58ee"
+ },
+ "q_csx07_ese_b882ba_1_b": {
+  "context_sha256": "bdacd5fe9b2abace8106d35e7bd0776eb28e9a3abc94497f724f528e73924fd2",
+  "reason": "The seed provides the next-state and output equations. The logic and state diagrams are outputs.",
+  "source_question_number": "1(b)",
+  "source_sha256": "b882ba545404bf71a21e1336d303a372d21f60dabdd81d4d13b1e7cc868c58ee"
+ },
+ "q_csx07_mse2025_457873_7": {
+  "context_sha256": "a8f405035f67a4d27103c041d5053ff6d743e3d5e5b9a5411eef7d3e9bae67d4",
+  "pdf_page": 1,
+  "previous_context_sha256": "00569489f6a36257cc2392377d8d45d1a31d517a3b63a9920d9fda5103866681",
+  "reason": "The source ends at the mark allocation. The schematic is requested as output.",
+  "source_question_number": "7",
+  "source_sha256": "457873c88aa2998952143c57ffc496cdc17ff333df13b327fc3e32ff380d5c65"
+ },
+ "q_csx07_mse_67c1a7_2": {
+  "context_sha256": "5ed70e87f7d9514a7109862b6bbb3eb0ba16eff70d22b0b6b46b6763e4889c25",
+  "pdf_page": 1,
+  "reason": "The logic diagram is requested as output.",
+  "source_question_number": "2",
+  "source_sha256": "67c1a752c5ca7532e18cdc3d61d19d6cc8cf5582f05a5416b26f3042561faaa4"
+ },
+ "q_csx07_mse_67c1a7_4": {
+  "context_sha256": "75026484dd97e10a436b6223b42cc76d912735be1f4de3977ef0914deb3707af",
+  "source_sha256": "67c1a752c5ca7532e18cdc3d61d19d6cc8cf5582f05a5416b26f3042561faaa4",
+  "source_question_number": "4",
+  "reason": "The Boolean expression is in the prompt. The diagram is an output of simplifying it."
+ },
+ "q_csx07_mse_67c1a7_5": {
+  "context_sha256": "d4af3144c7a6f4bfc3061b3388f639c574fa1dc5ee48348c6432feb434b48962",
+  "source_sha256": "67c1a752c5ca7532e18cdc3d61d19d6cc8cf5582f05a5416b26f3042561faaa4",
+  "source_question_number": "5",
+  "reason": "The prompt supplies the expression, allowed gates, and available inputs. The diagram is the requested output."
+ },
+ "q_csx07_mse_67c1a7_8": {
+  "context_sha256": "04f8afb6a8c8c5aacc74f4a951a0c7c7ba40192fbda8d9da25a7050f807d8b29",
+  "source_sha256": "67c1a752c5ca7532e18cdc3d61d19d6cc8cf5582f05a5416b26f3042561faaa4",
+  "source_question_number": "8",
+  "reason": "The prompt defines the input width and conversion. The diagram is the requested output."
+ },
+ "q_csx07_mse_67c1a7_9": {
+  "context_sha256": "757d1781947828d51766fa8ad746304f2625ce4f60ee8de0ef7d8c79b6ab0ffe",
+  "pdf_page": 1,
+  "reason": "The full-adder diagram is requested as output.",
+  "source_question_number": "9",
+  "source_sha256": "67c1a752c5ca7532e18cdc3d61d19d6cc8cf5582f05a5416b26f3042561faaa4"
+ },
+ "q_csx07_mse_7b0d72_6": {
+  "context_sha256": "3e0f439d3af743dcc768208a7e5494c1987fe71b6720fd41d4cb327c7f0d82cb",
+  "pdf_page": 1,
+  "reason": "The register-file block diagram is requested as output.",
+  "source_question_number": "6",
+  "source_sha256": "7b0d72ebffa78a2c884f163bf3f361fb21ad15e587a67b41f85e0627fdaa2855"
+ },
+ "q_csx10_mse_08ea04_b3": {
+  "context_sha256": "0499e80adc70a6a4ab9a2936933e577bba78d9cdf2160abffec60405bf9ce710",
+  "pdf_page": 2,
+  "reason": "The four equations transcribe the referenced input tableau. The answer format still needs review.",
+  "source_question_number": "B3",
+  "source_sha256": "08ea0457d9ef669518a167fb170dd5b3aa9712470a5607cfaaf1d580ad82bb66"
+ },
+ "q_csx12_mse2023_c32fb4_4": {
+  "context_sha256": "0b41da2d04b4b50a59b617f427fcd69de0ed806f2e81499e2481a971902e1c02",
+  "pdf_page": 2,
+  "reason": "The written entities and relationships supply the input to the requested diagram.",
+  "source_question_number": "4",
+  "source_sha256": "c32fb4a7332bb6bea5d424588808c0ae149b2250ad5db6ff8c1c6c5aa690e476"
+ },
+ "q_csx12_mse_eb3623_1_a": {
+  "context_sha256": "41f878145cd492cc36b5dd7eb6953b61c114b29e7c5735f14a82aacfcb393ebe",
+  "reason": "The child contains the complete banking requirements for drawing the ER diagram.",
+  "source_question_number": "1(a)",
+  "source_sha256": "eb3623716b412121add2dcf71a6a893f34f9f9b6ca7d1098f6bffb57aecb94f5"
+ },
+ "q_csx19_ese_fc7618_12": {
+  "context_sha256": "8cd599836aac1ac55bcae4d3bdf3df2a21e5284d06186e15f15711a89e9d237f",
+  "pdf_page": 2,
+  "reason": "The interrupt-handling figure is requested as output.",
+  "source_question_number": "12",
+  "source_sha256": "fc76186789156a7c94a136f4b630779cbacf38aaf71aa5c5f13e2b9b9b8dfa85"
+ },
+ "q_csx19_mse_6e1e59_1_c": {
+  "context_sha256": "3300676802729e6d512ef8983189cf298b45fc584b7776a12fd0bd9a42bd2b41",
+  "reason": "The diagram is the requested output for the process-state model.",
+  "source_question_number": "1(c)",
+  "source_sha256": "6e1e59fdb090f62ee0f32b4f49ea9858fff6aa3bc6287a9f637eec8fddbd644f"
+ },
+ "q_csx23_ese_a062ac_2": {
+  "context_sha256": "44b86ba1b86e845e2dc18cecea880ecae44c2f178ea270dcd8bd96e2aa755f57",
+  "pdf_page": 1,
+  "reason": "Architectural diagram requested as output.",
+  "source_question_number": "2",
+  "source_sha256": "a062ac0c35d8d02073d6143eb59c3d70896ea42a771ac601036bbb96c5646f96"
+ },
+ "q_csx26_ese2024_e90d17_4_ii": {
+  "context_sha256": "0dbcd7d7059f12d5f44e9f72df2277e9b8bc7aeb1c9526e66af83e3d16ffba57",
+  "previous_context_sha256": "a72f461ddd88901a5c17624b574b3b58fb30b301246ffbc575f9e00ed086a61f",
+  "source_sha256": "e90d17611d1be5ce1b9ea3addc595c5b191edb0c7a65e1de40c4ca91c5e95d08",
+  "source_question_number": "4(ii)",
+  "reason": "Verbatim shared figure description from another part with the same source and stem."
+ },
+ "q_csx26_ese2024_e90d17_4_iii": {
+  "context_sha256": "5b1d51bb07784ee1dc77c055d2095117000c155b7080fd370baf0909dfb3a400",
+  "previous_context_sha256": "180e455255218cfbeebccdd5543a9ee9604005a0e203f6ef8404cb0481db35dd",
+  "source_sha256": "e90d17611d1be5ce1b9ea3addc595c5b191edb0c7a65e1de40c4ca91c5e95d08",
+  "source_question_number": "4(iii)",
+  "reason": "Verbatim shared figure description from another part with the same source and stem."
+ },
+ "q_csx26_ese2024_e90d17_4_iv": {
+  "context_sha256": "b8a71d381a3090e82a1ace0758649c550fb3a0100df849c618e56f31aa82a2dd",
+  "previous_context_sha256": "49194cf883ad0406e978d5f1c43040353c90ae61f537afe2ac07038221680f43",
+  "source_sha256": "e90d17611d1be5ce1b9ea3addc595c5b191edb0c7a65e1de40c4ca91c5e95d08",
+  "source_question_number": "4(iv)",
+  "reason": "Verbatim shared figure description from another part with the same source and stem."
+ },
+ "q_csx26_ese2024_e90d17_4_v": {
+  "context_sha256": "e74f9387d18a55ce997191470437b15aad62d009e121a93a1cf770580161dc52",
+  "previous_context_sha256": "b27c07e44237f4aeb8df31802bfca12ab7707082b3c67435e169ca7aa10b33b1",
+  "source_sha256": "e90d17611d1be5ce1b9ea3addc595c5b191edb0c7a65e1de40c4ca91c5e95d08",
+  "source_question_number": "4(v)",
+  "reason": "Verbatim shared figure description from another part with the same source and stem."
+ },
+ "q_csx31_mse2014_2104a3_1_b": {
+  "context_sha256": "66bd6fd3650a36741d51c1e47e9fb8d038084bb4f90593497b0388e05b080238",
+  "pdf_page": 1,
+  "reason": "Use case diagram and table requested as output; the stored parent supplies the system description.",
+  "source_question_number": "1(b)",
+  "source_sha256": "2104a34914fc8f301ac76c073499da017759c194a3f48b9d98500268cfef4f07"
+ },
+ "q_csx38_mse2014_9bc627_2_a": {
+  "context_sha256": "b609a88b557dcb6b8c78e1dcdce172e1318d5f5d707ffd3034b3fb108e3b0575",
+  "pdf_page": 1,
+  "reason": "Illustrative diagram requested as output.",
+  "source_question_number": "2(a)",
+  "source_sha256": "9bc62723e3682e16689fa5ee9552e8eee47e6b29694b74d7ffc04bae493bf1bf"
+ },
+ "q_eex02_mse2025_c467f3_5_i": {
+  "context_sha256": "c088a68bb6f8d1436678c86cb311d8144e74110d007c381243275895bb2f5438",
+  "previous_context_sha256": "282540d4f023f681f60e7b6e0bf213bb3cd0651628374fb233595f5f656951c0",
+  "source_sha256": "c467f3a379f3b5408608aacd393d71754eecb9be369c6b63a740051a9d40985c",
+  "source_question_number": "5(i)",
+  "reason": "Verbatim shared figure description from another part with the same source and stem."
+ },
+ "q_eex02_mse2025_c467f3_5_ii": {
+  "context_sha256": "eabc625987fdf2348e2e05e1d8c0154a08b7425bcdf61ffa0156947766d020e8",
+  "previous_context_sha256": "52913995bab4ea5a766414130771d762b2c798c1869f724f05cbf93eac4dc944",
+  "source_sha256": "c467f3a379f3b5408608aacd393d71754eecb9be369c6b63a740051a9d40985c",
+  "source_question_number": "5(ii)",
+  "reason": "Verbatim shared figure description from another part with the same source and stem."
+ },
+ "q_eex02_mse2025_c467f3_5_iii": {
+  "context_sha256": "e502dd5fceac57af3a51bf9e3494c6122a840ed1bbe989748933e067b38aee8c",
+  "previous_context_sha256": "6b408b2474929b41566311731e1f9934904ec827a9471fd4a481e6d10f70add9",
+  "source_sha256": "c467f3a379f3b5408608aacd393d71754eecb9be369c6b63a740051a9d40985c",
+  "source_question_number": "5(iii)",
+  "reason": "Verbatim shared figure description from another part with the same source and stem."
+ },
+ "q_eex02_mse_66247f_17_a": {
+  "context_sha256": "5a23eb491bd56e4e73614f4d8b29d96be7ddb7ea7af245cd04e0740d7ccdedcc",
+  "reason": "The linked stem identifies the device. The transistor diagram is a requested output.",
+  "source_question_number": "17(a)",
+  "source_sha256": "66247fcf6303cd55973f2bcf60b3ec4a4e07ff077e01720558296ec67a2dec9f"
+ }
+}

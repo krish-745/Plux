@@ -1,0 +1,48 @@
+{
+  "course_id": "CSX49",
+  "course_name": "Generative AI",
+  "course_type": "DE",
+  "semester": 8,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "genai_intro", "name": "Introduction to generative AI", "source": "syllabus", "children": [
+      {"id": "generative_vs_discriminative", "name": "Generative vs. discriminative models", "source": "syllabus", "requires": ["bayes_classifier"]},
+      {"id": "genai_history_scope", "name": "Historical context and scope of GenAI", "source": "syllabus", "requires": ["ai_history"]}
+    ]},
+    {"id": "gans", "name": "GANs and DCGAN", "source": "syllabus", "children": [
+      {"id": "gan_architecture", "name": "Generator and discriminator architecture", "source": "syllabus", "requires": ["gan_intro", "mlp_architecture"]},
+      {"id": "gan_minimax_loss", "name": "Minimax objective, training dynamics and loss functions", "source": "syllabus", "requires": ["gan_architecture", "loss_functions"]},
+      {"id": "dcgan", "name": "DCGAN implementation and applications", "source": "syllabus", "requires": ["gan_minimax_loss", "convolution_operation"]},
+      {"id": "gan_training_problems", "name": "Mode collapse and instability; WGAN and other fixes", "source": "syllabus", "requires": ["gan_minimax_loss"]}
+    ]},
+    {"id": "vaes", "name": "Variational autoencoders", "source": "syllabus", "children": [
+      {"id": "kl_divergence", "name": "KL divergence", "requires": ["pmf_pdf"]},
+      {"id": "elbo", "name": "The evidence lower bound", "requires": ["kl_divergence", "autoencoders"]},
+      {"id": "reparameterization_trick", "name": "Latent space sampling and the reparameterisation trick", "source": "syllabus", "requires": ["elbo", "backpropagation"]},
+      {"id": "vae_variants", "name": "Advanced VAE variants: beta-VAE, conditional VAE, VQ-VAE", "source": "syllabus", "requires": ["reparameterization_trick"]},
+      {"id": "vae_applications", "name": "VAEs for image and data generation", "source": "syllabus", "requires": ["vae_variants"]}
+    ]},
+    {"id": "diffusion_attention", "name": "Diffusion models and attention in generative models", "source": "syllabus", "children": [
+      {"id": "forward_reverse_diffusion", "name": "Forward noising and reverse denoising processes", "source": "syllabus", "requires": ["normal_distribution", "elbo"]},
+      {"id": "ddpm_training_sampling", "name": "Training and sampling a DDPM", "requires": ["forward_reverse_diffusion"]},
+      {"id": "attention_in_generative_models", "name": "Attention and cross-attention in generative models", "source": "syllabus", "requires": ["self_attention"]},
+      {"id": "latent_conditional_diffusion", "name": "Latent and text-conditioned diffusion: case studies", "source": "syllabus", "requires": ["ddpm_training_sampling", "attention_in_generative_models"]}
+    ]},
+    {"id": "gpt_basics", "name": "Generative pre-trained transformers", "source": "syllabus", "children": [
+      {"id": "decoder_only_transformer", "name": "Decoder-only transformer architecture", "source": "syllabus", "requires": ["transformer_blocks"]},
+      {"id": "tokenization_bpe", "name": "Subword tokenisation with BPE", "requires": ["decoder_only_transformer"]},
+      {"id": "autoregressive_pretraining", "name": "Next-token pre-training and decoding strategies", "source": "syllabus", "requires": ["decoder_only_transformer", "softmax_multiclass"]},
+      {"id": "llm_finetuning", "name": "Fine-tuning, instruction tuning and parameter-efficient methods", "source": "syllabus", "requires": ["autoregressive_pretraining", "transfer_learning_vision"]}
+    ]},
+    {"id": "prompt_multimodal", "name": "Prompt engineering and multimodal generative AI", "source": "syllabus", "children": [
+      {"id": "prompt_engineering", "name": "Prompt engineering: zero-shot, few-shot, chain of thought", "source": "syllabus", "requires": ["autoregressive_pretraining"]},
+      {"id": "retrieval_augmented_generation", "name": "Retrieval-augmented and tool-using architectures", "source": "syllabus", "requires": ["prompt_engineering"]},
+      {"id": "multimodal_models", "name": "Multimodal models joining text, image and audio", "source": "syllabus", "requires": ["latent_conditional_diffusion", "decoder_only_transformer"]}
+    ]},
+    {"id": "genai_ethics", "name": "Ethical considerations", "source": "syllabus", "children": [
+      {"id": "bias_fairness_accountability", "name": "Bias, fairness and accountability in generative models", "source": "syllabus", "requires": ["ai_ethics_societal"]},
+      {"id": "genai_privacy_security", "name": "Privacy, data security and misuse", "source": "syllabus", "requires": ["bias_fairness_accountability"]}
+    ]}
+  ]
+}

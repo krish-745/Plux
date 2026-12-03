@@ -1,0 +1,47 @@
+{
+  "course_id": "CSX15",
+  "course_name": "Data Analytics and Visualization",
+  "course_type": "Core",
+  "semester": 4,
+  "ltpc": "3-0-3-4.5",
+  "credits": 4.5,
+  "topics": [
+    {"id": "analytics_lifecycle", "name": "Data analytics lifecycle", "source": "syllabus", "children": [
+      {"id": "lifecycle_discovery", "name": "Discovery: framing the business problem and hypotheses", "source": "syllabus"},
+      {"id": "lifecycle_data_preparation", "name": "Data preparation", "source": "syllabus", "requires": ["lifecycle_discovery", "missing_values_outliers"]},
+      {"id": "lifecycle_model_planning_building", "name": "Model planning and model building", "source": "syllabus", "requires": ["lifecycle_data_preparation", "train_test_split_cv"]},
+      {"id": "lifecycle_communicate_operationalize", "name": "Communicating results and operationalising", "source": "syllabus", "requires": ["lifecycle_model_planning_building"]},
+      {"id": "da_data_types_repositories", "name": "Data types, file formats, sources and repositories"}
+    ]},
+    {"id": "da_eda_etl", "name": "Exploratory analysis and ETL", "source": "syllabus", "children": [
+      {"ref": "exploratory_data_analysis"},
+      {"id": "da_etl", "name": "Extraction, transformation and loading for analytics", "source": "syllabus", "requires": ["lifecycle_data_preparation"]},
+      {"id": "exploration_vs_presentation", "name": "Data exploration vs. data presentation", "source": "syllabus", "requires": ["exploratory_data_analysis"]}
+    ]},
+    {"id": "da_regression", "name": "Regression modelling", "source": "syllabus", "children": [
+      {"id": "da_simple_multiple_regression", "name": "Simple and multiple linear regression", "source": "syllabus", "requires": ["linear_regression_intro", "matrix_inverse"]},
+      {"id": "da_regression_diagnostics", "name": "Regression diagnostics: residuals, R-squared, multicollinearity", "requires": ["da_simple_multiple_regression"]},
+      {"id": "da_logistic_classification", "name": "Logistic regression for classification", "source": "syllabus", "requires": ["logistic_regression_intro", "classification_metrics"]}
+    ]},
+    {"id": "da_time_series", "name": "Time series analysis", "source": "syllabus", "children": [
+      {"id": "da_ts_components", "name": "Trend, seasonality and stationarity", "requires": ["expectation_variance"]},
+      {"id": "da_acf_pacf", "name": "Autocorrelation and partial autocorrelation", "requires": ["da_ts_components"]},
+      {"id": "da_arma_arima", "name": "ARMA and ARIMA models", "source": "syllabus", "requires": ["da_acf_pacf"]},
+      {"id": "da_forecast_accuracy", "name": "Forecast types and accuracy measures: MAE, RMSE, MAPE"}
+    ]},
+    {"id": "da_text_analytics", "name": "Text analytics", "source": "syllabus", "children": [
+      {"id": "da_text_mining", "name": "Text mining: tokenising, term frequencies, TF-IDF", "source": "syllabus", "requires": ["lifecycle_data_preparation"]},
+      {"id": "da_sentiment_analysis", "name": "Sentiment analysis", "source": "syllabus", "requires": ["da_text_mining", "da_logistic_classification"]}
+    ]},
+    {"id": "da_visualization", "name": "Visualisation tools and techniques", "source": "syllabus", "children": [
+      {"id": "da_numpy_pandas", "name": "Data handling with NumPy and Pandas", "source": "syllabus", "requires": ["c_1d_arrays"]},
+      {"id": "da_matplotlib_seaborn", "name": "Plotting with Matplotlib and Seaborn", "source": "syllabus", "requires": ["da_numpy_pandas"]},
+      {"id": "da_r_visualization", "name": "Visualisation in R", "source": "syllabus", "requires": ["exploratory_data_analysis"]},
+      {"id": "da_chart_selection", "name": "Choosing charts for the question and the audience", "requires": ["exploration_vs_presentation"]}
+    ]},
+    {"id": "da_clustering", "name": "Unsupervised learning and clustering", "children": [
+      {"ref": "supervised_vs_unsupervised"},
+      {"ref": "kmeans_intro"}
+    ]}
+  ]
+}

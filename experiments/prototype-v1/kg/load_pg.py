@@ -1,0 +1,344 @@
+"""Load the checked kg/ JSON into Postgres (kg/SCHEMA.md, Postgres section; kb/migrations/004_graph.sql).
+
+Called by `uv run --project kb python kg/build.py --load [--reset]` after every build check has passed.
+- Fills the kg_* tables only when they are empty, so admin edits survive a restart; --reset empties and reloads them.
+- One transaction: a failed load leaves the database as it was.
+- Text (question, note, answers) comes from work/06_text/ when it exists; without it the text columns stay empty.
+- Difficulty is the 1 to 10 rank of the model rating in work/10_difficulty/ratings.json (pipeline/DIFFICULTY.md);
+  questions with no rating (stems) get none.
+"""
+import json
+import os
+import sys
+from collections import defaultdict
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "pipeline"))
+try:
+    from paths import WORK  # noqa: E402  work/<graph>/, see paths.py
+except ImportError:  # a seed-only copy (build.py --load-seed) ships kg/ without pipeline/; text then comes from the seed
+    WORK = Path(__file__).resolve().parent.parent / "work" / os.environ.get("FUNDA_GRAPH", "cs")
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE / os.environ.get("FUNDA_GRAPH", "cs")  # the active graph (D014); build.py --graph sets it
+TEXT = WORK / "06_text"
+
+
+def _text(name):
+    p = TEXT / f"{name}.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def difficulty_ranks(ratings, levels=10):
+    """{id: raw score} -> {id: 1..10}, comparative and using every level.
+    The distinct raw scores, in order, are split into 10 contiguous groups as close to equal size as possible (a dynamic
+    programme over the cut points), so ties always share a value, the easiest group gets 1, the hardest gets 10, and no
+    level is left empty. With fewer than 10 distinct scores, the groups are spread evenly over 1..10.
+    (cume_dist left 1 and 2 empty; a stretched mid-rank still left 2 and 5 empty.)"""
+    from collections import Counter
+    count = Counter(ratings.values())
+    vals = sorted(count)
+    k = len(vals)
+    if not k:
+        return {}
+    g = min(levels, k)
+    target = len(ratings) / g
+    pre = [0]
+    for v in vals:
+        pre.append(pre[-1] + count[v])
+    INF = float("inf")
+    best = [[INF] * (k + 1) for _ in range(g + 1)]  # best[j][i]: cost of the first i scores in j groups
+    cut = [[0] * (k + 1) for _ in range(g + 1)]
+    best[0][0] = 0
+    for j in range(1, g + 1):
+        for i in range(j, k + 1):
+            for m in range(j - 1, i):
+                c = best[j - 1][m] + (pre[i] - pre[m] - target) ** 2
+                if c < best[j][i]:
+                    best[j][i], cut[j][i] = c, m
+    level, i = {}, k
+    for j in range(g, 0, -1):
+        m = cut[j][i]
+        lv = j if g == levels else 1 + round(9 * (j - 1) / (g - 1)) if g > 1 else levels
+        for v in vals[m:i]:
+            level[v] = lv
+        i = m
+    return {q: level[v] for q, v in ratings.items()}
+
+
+def ratings():
+    p = WORK / "10_difficulty" / "ratings.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def has_lab(ltpc):
+    parts = (ltpc or "").split("-")
+    try:
+        return len(parts) >= 3 and float(parts[2]) > 0
+    except ValueError:
+        return False
+
+
+def part_of_weights(child_edges, qfiles):
+    """Skill -> topic weights: each skill's share of past-paper marks (marks x tests weight) among the topic's skills,
+    or an equal split when none of them has a past-paper question. Returns {(skill, topic): w}."""
+    marks = defaultdict(float)
+    for f in qfiles.values():
+        for q in f.get("questions", []):
+            if q.get("source_kind") == "pyq" and isinstance(q.get("marks"), (int, float)):
+                for t in q["tests"]:
+                    marks[t["skill"]] += q["marks"] * t["w"]
+    by_topic = defaultdict(list)
+    for skill, topic in child_edges:
+        by_topic[topic].append(skill)
+    w = {}
+    for topic, skills in by_topic.items():
+        total = sum(marks[s] for s in skills)
+        for s in skills:
+            w[(s, topic)] = round(marks[s] / total, 4) if total else round(1 / len(skills), 4)
+    return w
+
+
+def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
+    """Everything to insert, as plain tuples, so it can be checked without a database."""
+    leaf = {n["id"]: n for n in graph["nodes"]}
+    progs = defaultdict(set)
+    for p in programs:
+        for codes in list(p["semesters"].values()) + list(p.get("electives", {}).values()):
+            for c in codes:
+                progs[c].add(p["program_id"])
+    qtext, ntext, answers = _text("questions"), _text("notes"), _text("answers")
+    diff = difficulty_ranks(ratings())
+    apath = ROOT / "skill_aliases.json"
+    aliases = json.loads(apath.read_text(encoding="utf-8")) if apath.exists() else {}
+
+    # origin (D016): internal or external on every node except skills and goals (None)
+    ext_course = {c["course_id"] for c in courses if c.get("origin") == "external"}
+    nodes, courses_r, topics_r, skills_r, goals_r = [], [], [], [], []
+    for c in courses:
+        if c["course_id"] in ext_course:  # an area of new skills: a grouping, not a course anyone takes
+            nodes.append((c["course_id"], "area", "external"))
+            topics_r.append((c["course_id"], "area", c["course_name"]))
+            continue
+        nodes.append((c["course_id"], "course", "internal"))
+        courses_r.append((c["course_id"], c["course_name"], c["course_id"], sorted(progs[c["course_id"]]),
+                          c["semester"], c["course_type"], c["credits"], has_lab(c.get("ltpc")), None, None))
+    for n in graph["nodes"]:
+        if n["is_leaf"]:
+            nodes.append((n["id"], "skill", None))
+            skills_r.append((n["id"], n["name"], aliases.get(n["id"]) or []))
+        else:
+            nodes.append((n["id"], "topic", "external" if n["course_id"] in ext_course else "internal"))
+            topics_r.append((n["id"], "topic", n["name"]))
+    for g in goals:
+        nodes.append((g["id"], "goal", None))
+        goals_r.append((g["id"], g["name"]))
+
+    questions_r, qsources_r, answers_r, notes_r = [], [], [], []
+    for f in qfiles.values():
+        for s in f.get("stems", []):
+            nodes.append((s["id"], "stem", "internal"))
+            questions_r.append((s["id"], "stem", None, None, qtext.get(s["id"]), None, None))
+        for q in f.get("questions", []):
+            nodes.append((q["id"], "question", "internal"))
+            questions_r.append((q["id"], "question", q["source_kind"], q["format"], qtext.get(q["id"]), diff.get(q["id"]), q.get("stem")))
+            if q["source_kind"] != "derived":
+                qsources_r.append((q["id"], q["from_source"], q.get("exam"), q.get("year"), q.get("number"),
+                                   q.get("marks"), q.get("paper_marks")))
+            a = answers.get(q["id"])
+            if a and a.get("answer") is not None:
+                answers_r.append((q["id"], a.get("options"), a["answer"], a.get("solution")))
+    for notes in nfiles.values():
+        for n in notes:
+            nodes.append((n["id"], "note", "internal"))
+            notes_r.append((n["id"], n.get("title") or n["id"], n["from_source"], n.get("pages") or [], ntext.get(n["id"])))
+
+    edges = {}
+    child = [(e["from"], e["to"]) for e in graph["edges"] if e["type"] == "part_of" and leaf.get(e["from"], {}).get("is_leaf")]
+    w_part = part_of_weights(child, qfiles)
+    for e in graph["edges"]:
+        w = w_part.get((e["from"], e["to"])) if e["type"] == "part_of" else None
+        edges[(e["from"], e["to"], e["type"])] = w
+    for f in qfiles.values():
+        for q in f.get("questions", []):
+            for t in q["tests"]:
+                edges[(q["id"], t["skill"], "tests")] = t["w"]
+            if q.get("derived_from"):
+                edges[(q["id"], q["derived_from"], "derived_from")] = None
+    for notes in nfiles.values():
+        for n in notes:
+            for c in n["covers"]:
+                edges[(n["id"], c["skill"], "covers")] = c["w"]
+    for g in goals:
+        for l in g["skills"]:
+            edges[(g["id"], l["skill"], "needs")] = l["w"]
+
+    # External courses and files (kg/ext.py): a course node each, a resource node per file
+    from ext import ext_sources, load_resources
+    xsources = ext_sources(ROOT)
+    sha_of = {s["id"]: s["sha256"] for s in xsources}
+    rp = WORK / "ext" / "06_text" / "resources.json"  # outside 06_text: link.py rewrites that folder
+    rtext = json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {}
+    resources_r = []
+    for f in load_resources(ROOT).values():
+        c = f["course"]
+        nodes.append((c["id"], "course", "external"))
+        courses_r.append((c["id"], c["name"], c["id"], [], None, "External", None, False, c.get("url"), c.get("licence")))
+        for r in f["resources"]:
+            nodes.append((r["id"], "resource", "external"))
+            resources_r.append((r["id"], r["title"], r["role"], r.get("ord"), r.get("url"), r.get("licence"),
+                                sha_of.get(r.get("from_source")), r.get("solution_sha256"), rtext.get(r["id"])))
+            edges[(r["id"], c["id"], "part_of")] = None
+            for cv in r["covers"]:
+                edges[(r["id"], cv["skill"], "covers")] = cv["w"]
+    spath = ROOT / "skill_same.json"  # duplicate skill -> its canonical skill, so material on one counts for all
+    for canon, dups in (json.loads(spath.read_text(encoding="utf-8")) if spath.exists() else {}).items():
+        if canon != "_review":
+            for d in dups:
+                edges[(d, canon, "same_as")] = None
+    edges_r = [(s, d, t, w) for (s, d, t), w in edges.items()]
+
+    docs_r = [(s["sha256"], s.get("label"), s.get("kind"), s.get("course_id"), s.get("pages")) for s in sources + xsources]
+    return {"nodes": nodes, "courses": courses_r, "topics": topics_r, "skills": skills_r, "goals": goals_r,
+            "questions": questions_r, "qsources": qsources_r, "answers": answers_r, "notes": notes_r,
+            "resources": resources_r, "edges": edges_r, "documents": docs_r}
+
+
+def load(conn, data, sources, reset=False):
+    """Insert `data` (from rows()) in one transaction. Returns {table: rows inserted}."""
+    if conn.execute("SELECT EXISTS (SELECT 1 FROM kg_nodes)").fetchone()[0]:
+        if not reset:
+            raise SystemExit("kg tables are not empty: refusing to overwrite admin edits (use --reset to reload)")
+        conn.execute("DELETE FROM kg_nodes")  # cascades to every kg_* table and edge
+    # documents: add only the missing ones, never change an existing row (stream 3 owns the table)
+    with conn.cursor() as cur:
+        cur.executemany("INSERT INTO documents (sha256, title, doc_type, course_code, page_count, bucket)"
+                        " VALUES (%s, %s, %s, %s, %s, 'kg_seed') ON CONFLICT (sha256) DO NOTHING", data["documents"])
+    doc = dict(conn.execute("SELECT sha256, id FROM documents WHERE sha256 = ANY(%s)",
+                            ([d[0] for d in data["documents"]],)).fetchall())
+    doc_of = {s["id"]: doc[s["sha256"]] for s in sources}
+
+    def copy(table, cols, rws):
+        with conn.cursor().copy(f"COPY {table} ({', '.join(cols)}) FROM STDIN") as cp:
+            for r in rws:
+                cp.write_row(r)
+
+    copy("kg_nodes", ("id", "kind", "origin"), data["nodes"])
+    copy("kg_courses", ("id", "name", "course_code", "programmes", "semester", "course_type", "credits", "has_lab",
+                        "url", "licence"), data["courses"])
+    copy("kg_topics", ("id", "kind", "name"), data["topics"])
+    copy("kg_skills", ("id", "name", "aliases"), data["skills"])
+    copy("kg_goals", ("id", "name"), data["goals"])
+    stems = [r for r in data["questions"] if r[1] == "stem"]
+    copy("kg_questions", ("id", "kind", "source", "format", "question_text", "difficulty", "stem_id"),
+         stems + [r for r in data["questions"] if r[1] == "question"])
+    copy("kg_question_sources", ("question_id", "document_id", "exam", "year", "number", "marks", "paper_marks"),
+         [(r[0], doc_of[r[1]], *r[2:]) for r in data["qsources"]])
+    copy("kg_answers", ("question_id", "options", "answer", "solution"), data["answers"])
+    copy("kg_notes", ("id", "name", "document_id", "pages", "note_text"), [(r[0], r[1], doc_of[r[2]], *r[3:]) for r in data["notes"]])
+    by_sha = {s["sha256"]: doc[s["sha256"]] for s in sources}
+    copy("kg_resources", ("id", "name", "role", "ord", "url", "licence", "document_id", "solution_sha256", "summary"),
+         [(*r[:6], by_sha.get(r[6]), *r[7:]) for r in data.get("resources", [])])
+    copy("kg_edges", ("src", "dst", "type", "w"), data["edges"])
+    conn.commit()
+    return {k: len(v) for k, v in data.items()}
+
+
+# --- The seed: the whole loaded graph in one file, so anyone can fill a database without kg/ JSON, work/ or the pipeline.
+# Format: gzip of sections "\. <table> <col,col,...>" followed by that table's rows in Postgres COPY text format.
+# Rows that point at a document carry its sha256, not its uuid, so the seed loads into a database whose documents table
+# already has other rows (stream 3). documents rows leave out dev_path and course_raw (raw paths and codes).
+SEED = ROOT / "seed" / "kg.seed.gz"
+SEED_TABLES = [  # (table, export query, columns on import); order respects the foreign keys
+    ("documents", "SELECT sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"
+                  " FROM documents WHERE id IN (SELECT document_id FROM kg_notes UNION SELECT document_id FROM kg_question_sources"
+                  " UNION SELECT document_id FROM kg_resources)"
+                  " ORDER BY sha256",
+     "sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"),
+    ("kg_nodes", "SELECT id, kind, origin FROM kg_nodes ORDER BY id", "id, kind, origin"),
+    ("kg_courses", "SELECT id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence"
+                   " FROM kg_courses ORDER BY id",
+     "id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence"),
+    ("kg_topics", "SELECT id, kind, name FROM kg_topics ORDER BY id", "id, kind, name"),
+    ("kg_skills", "SELECT id, name, aliases FROM kg_skills ORDER BY id", "id, name, aliases"),
+    ("kg_goals", "SELECT id, name FROM kg_goals ORDER BY id", "id, name"),
+    ("kg_questions", "SELECT id, kind, source, format, question_text, difficulty, stem_id FROM kg_questions"
+                     " ORDER BY kind DESC, id",  # stems first: questions point at them
+     "id, kind, source, format, question_text, difficulty, stem_id"),
+    ("kg_question_sources", "SELECT s.question_id, d.sha256, s.exam, s.year, s.number, s.marks, s.paper_marks"
+                            " FROM kg_question_sources s JOIN documents d ON d.id = s.document_id ORDER BY 1",
+     "question_id, sha256, exam, year, number, marks, paper_marks"),
+    ("kg_answers", "SELECT question_id, options, answer, solution FROM kg_answers ORDER BY 1",
+     "question_id, options, answer, solution"),
+    ("kg_notes", "SELECT n.id, n.name, d.sha256, n.pages, n.note_text FROM kg_notes n"
+                 " JOIN documents d ON d.id = n.document_id ORDER BY 1", "id, name, sha256, pages, note_text"),
+    ("kg_resources", "SELECT r.id, r.name, d.sha256, r.role, r.ord, r.url, r.licence, r.solution_sha256, r.summary"
+                     " FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id ORDER BY 1",
+     "id, name, sha256, role, ord, url, licence, solution_sha256, summary"),
+    ("kg_edges", "SELECT src, dst, type, w FROM kg_edges ORDER BY type, src, dst", "src, dst, type, w"),
+]
+BY_SHA = {"kg_question_sources": "document_id", "kg_notes": "document_id", "kg_resources": "document_id"}  # sha256 column -> uuid on import
+MARK = "\\. "  # starts a section; a COPY data line can never start with backslash-dot (COPY escapes a backslash)
+
+
+def export_seed(conn, path=SEED):
+    """Write the loaded graph to `path`. Returns {table: rows}."""
+    import gzip
+    path.parent.mkdir(parents=True, exist_ok=True)
+    counts = {}
+    with open(path, "wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=9, mtime=0) as out:  # same graph, same bytes
+        for table, query, cols in SEED_TABLES:
+            out.write(f"{MARK}{table} {cols.replace(' ', '')}\n".encode())
+            n = 0
+            with conn.cursor().copy(f"COPY ({query}) TO STDOUT") as cp:
+                for chunk in cp:
+                    out.write(bytes(chunk))
+            n = conn.execute(f"SELECT count(*) FROM ({query}) t").fetchone()[0]
+            counts[table] = n
+    return counts
+
+
+def load_seed(conn, path=SEED, reset=False):
+    """Fill an empty database (or, with reset, replace the graph) from the seed, in one transaction. Returns {table: rows}."""
+    import gzip
+    if conn.execute("SELECT EXISTS (SELECT 1 FROM kg_nodes)").fetchone()[0]:
+        if not reset:
+            raise SystemExit("kg tables are not empty: refusing to overwrite admin edits (use --reset to reload)")
+        conn.execute("DELETE FROM kg_nodes")
+    sections, cur = [], None
+    with gzip.open(path, "rb") as f:
+        for line in f:
+            if line.startswith(MARK.encode()):
+                _, table, cols = line.decode().split()
+                cur = (table, cols.split(","), [])
+                sections.append(cur)
+            else:
+                cur[2].append(line)
+    counts = {}
+    for table, cols, lines in sections:
+        if table == "documents" or table in BY_SHA:
+            tmp = f"_seed_{table}"
+            types = ", ".join(f"{c} text" for c in cols)
+            conn.execute(f"CREATE TEMP TABLE {tmp} ({types}) ON COMMIT DROP")
+            target = tmp
+        else:
+            target = table
+        with conn.cursor().copy(f"COPY {target} ({', '.join(cols)}) FROM STDIN") as cp:
+            for l in lines:
+                cp.write(l)
+        if table == "documents":  # add only the missing ones, never change an existing row (stream 3 owns the table)
+            conn.execute(f"""INSERT INTO documents ({', '.join(cols)})
+                             SELECT sha256, title, doc_type, bucket, department, course_code, exam_year::int, semester,
+                                    exam_kind, page_count::int FROM {tmp} ON CONFLICT (sha256) DO NOTHING""")
+        elif table in BY_SHA:
+            rest = [c for c in cols if c != "sha256"]
+            sel = ", ".join(f"t.{c}" for c in rest)
+            casts = {"kg_question_sources": {"year": "int", "marks": "numeric", "paper_marks": "numeric"},
+                     "kg_notes": {"pages": "int[]"}, "kg_resources": {"ord": "int"}}[table]
+            sel = ", ".join(f"t.{c}::{casts[c]}" if c in casts else f"t.{c}" for c in rest)
+            ins = ", ".join(rest[:1] + ["document_id"] + rest[1:])
+            first, others = sel.split(", ", 1)
+            conn.execute(f"INSERT INTO {table} ({ins}) SELECT {first}, d.id, {others} FROM {tmp} t"
+                         f" LEFT JOIN documents d ON d.sha256 = t.sha256")
+        counts[table] = len(lines)
+    conn.commit()
+    return counts

@@ -1,0 +1,59 @@
+# How the harness's ids map onto each system under test. Owner: tech-pm (stream 2).
+# The gold sets (hidden/parse/) store harness-level intent: goal types from generate.py's GOALS, the 37 cards in
+# cards.yaml, and course codes from generate.py's copy of stream 4's graph. The expected answer for a system is
+# that intent passed through its map here. A goal type mapped to null has no goal in that system, so a message
+# whose goals all map to null must get a clarifying question, never a guess.
+# Rows marked `reading: tech-pm` are tech-pm's guess at what the other stream means; the owner should confirm.
+
+targets:
+  app_seed:
+    what: the app on wbs/5.1-research (app/, seed/*.csv). Its seed is SAMPLE DATA, not the real catalogue.
+    source: origin/wbs/5.1-research seed/goal.csv, seed/course.csv, seed/skill.csv
+    goals:
+      sde: G-SDE
+      ai_engineer: G-MLE
+      product_role: G-PM
+      startup: null          # reading: tech-pm. G-PM is "Product Manager"; a founder is not a PM
+      designer: null         # the app seed has no design goal
+      finance_consulting: null
+      civil_services: null
+      higher_studies: null
+    # The seed's courses (CS101...) are invented and share no code with the harness catalogue (graph aliases such as CSX03),
+    # and its skills (S-*) share no id with the 37 cards. Nothing maps until the app loads stream 4's graph.
+    courses: {}
+    cards: {}
+
+  app_harness:
+    what: the same app tables with the harness's own ids, for an app seeded with the 37 cards and stream 4's codes
+    source: evals/students/cards.yaml, generate.py COMMON_Y1 and CSE_CORE
+    goals:
+      sde: G-SDE
+      ai_engineer: G-MLE
+      product_role: G-PM
+      startup: null
+      designer: null
+      finance_consulting: null
+      civil_services: null
+      higher_studies: null
+    courses: identity
+    cards: identity
+
+  prototype:
+    what: experiments/prototype_1 on wbs/5.1-research (realdata.py TYPE_GOAL)
+    source: origin/wbs/5.1-research experiments/prototype_1/realdata.py
+    goals:
+      sde: GOAL_SDE
+      ai_engineer: GOAL_AI
+      product_role: GOAL_FOUNDER
+      startup: GOAL_FOUNDER
+      designer: GOAL_DESIGNER
+      finance_consulting: null   # realdata.py gives these a goal id with no topic map; no plan can serve them
+      civil_services: null
+      higher_studies: null
+    courses: identity            # same graph codes (via its own course_alias.json)
+    cards: identity              # ids match engine/data/cards.sample.json. 15 of the 37 (6 AI, 9 design) have no engine card
+
+  engine:
+    what: engine/ on wbs/5.1-research (cards.sample.json)
+    source: origin/wbs/5.1-research engine/data/cards.sample.json
+    cards: identity

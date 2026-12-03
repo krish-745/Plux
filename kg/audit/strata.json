@@ -5,11 +5,11 @@
   },
   "course_skill|cs|external": {
     "population": 527,
-    "sample": 6
+    "sample": 7
   },
   "course_skill|cs|internal": {
     "population": 1434,
-    "sample": 21
+    "sample": 27
   },
   "course_skill|design|external": {
     "population": 83,
@@ -17,7 +17,7 @@
   },
   "course_skill|econ|internal": {
     "population": 1217,
-    "sample": 18
+    "sample": 22
   },
   "course_skill|founder|external": {
     "population": 73,
@@ -25,22 +25,18 @@
   },
   "course_skill|me|internal": {
     "population": 1088,
-    "sample": 16
-  },
-  "goal_skill|cs|goal_ai_engineer|0.2": {
-    "population": 527,
-    "sample": 6
+    "sample": 20
   },
   "goal_skill|cs|goal_ai_engineer|0.4": {
-    "population": 621,
-    "sample": 7
+    "population": 258,
+    "sample": 3
   },
   "goal_skill|cs|goal_ai_engineer|0.7": {
-    "population": 202,
+    "population": 47,
     "sample": 3
   },
   "goal_skill|cs|goal_ai_engineer|1.0": {
-    "population": 50,
+    "population": 11,
     "sample": 3
   },
   "goal_skill|cs|goal_gate_cs|0.2": {
@@ -76,19 +72,19 @@
     "sample": 3
   },
   "goal_skill|cs|goal_software_engineer|0.2": {
-    "population": 552,
-    "sample": 6
+    "population": 4,
+    "sample": 3
   },
   "goal_skill|cs|goal_software_engineer|0.4": {
-    "population": 500,
-    "sample": 5
+    "population": 188,
+    "sample": 3
   },
   "goal_skill|cs|goal_software_engineer|0.7": {
-    "population": 233,
+    "population": 55,
     "sample": 3
   },
   "goal_skill|cs|goal_software_engineer|1.0": {
-    "population": 43,
+    "population": 6,
     "sample": 3
   },
   "goal_skill|design|goal_designer|0.4": {

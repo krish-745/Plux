@@ -1,0 +1,621 @@
+{
+ "course": {
+  "id": "x_mit_ocw_6_s096_effective_programming_in_c_and_c_january_iap_2014",
+  "name": "Effective Programming in C and C++",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:6-s096-effective-programming-in-c-and-c-january-iap-2014"
+ },
+ "resources": [
+  {
+   "id": "r_594c34e7c46b",
+   "title": "Lecture 1: Introduction to C",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_lecture1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_594c34e7c46b",
+   "covers": [
+    {
+     "skill": "c_program_structure",
+     "w": 0.5
+    },
+    {
+     "skill": "pl_memory_management",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f661c0551f0",
+   "title": "Lecture 2: Subtleties of C",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_lecture2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4f661c0551f0",
+   "covers": [
+    {
+     "skill": "c_data_types",
+     "w": 0.4
+    },
+    {
+     "skill": "c_type_conversion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a31038d73df",
+   "title": "Lecture 3: Secure Programming in C",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_lecture3s/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6a31038d73df",
+   "covers": [
+    {
+     "skill": "x_c_buffer_overflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9275b2df0cc",
+   "title": "Lecture 4: Style and Structure",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_lecture4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a9275b2df0cc",
+   "covers": [
+    {
+     "skill": "c_program_structure",
+     "w": 0.6
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4bcef0c43d36",
+   "title": "Lecture 5: Object-Oriented C++",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_lecture5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4bcef0c43d36",
+   "covers": [
+    {
+     "skill": "inheritance_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba264aa6dceb",
+   "title": "Lecture 6: Design Patterns",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_lecture6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ba264aa6dceb",
+   "covers": [
+    {
+     "skill": "defining_classes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd01241d1011",
+   "title": "Lecture 7: Introduction to Projects",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_lecture7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dd01241d1011",
+   "covers": [
+    {
+     "skill": "testing_levels",
+     "w": 0.5
+    },
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d8a0af5c945",
+   "title": "Lecture 8: Project Environments",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_lecture8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9d8a0af5c945",
+   "covers": [
+    {
+     "skill": "defining_classes",
+     "w": 0.4
+    },
+    {
+     "skill": "testing_levels",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d41578bad53",
+   "title": "Lecture 10: Course Recap, Interviews, Advanced Topics",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_lecture10/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8d41578bad53",
+   "covers": [
+    {
+     "skill": "dynamic_binding",
+     "w": 0.4
+    },
+    {
+     "skill": "oop_multithreading",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_121cc523df44",
+   "title": "Sample Solution to Assignment 1, Problem 1",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/pages/assignments/sample-solution-to-assignment-1-problem-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_121cc523df44",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.4
+    },
+    {
+     "skill": "c_unions",
+     "w": 0.3
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf2894fba990",
+   "title": "Sample Solution to Assignment 1, Problem 2",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/pages/assignments/sample-solution-to-assignment-1-problem-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bf2894fba990",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_struct_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a1de46df401",
+   "title": "Sample Solution to Assignment 1, Problem 3",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/pages/assignments/sample-solution-to-assignment-1-problem-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1a1de46df401",
+   "covers": [
+    {
+     "skill": "c_malloc_calloc",
+     "w": 0.4
+    },
+    {
+     "skill": "c_free_and_leaks",
+     "w": 0.3
+    },
+    {
+     "skill": "c_enums",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc929fd114af",
+   "title": "Sample Solution to Assignment 2, Problem 1",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/pages/assignments/sample-solution-to-assignment-2-problem-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dc929fd114af",
+   "covers": [
+    {
+     "skill": "singly_linked_list",
+     "w": 0.6
+    },
+    {
+     "skill": "c_struct_pointers",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed54915221e1",
+   "title": "Sample Solution to Assignment 2, Problem 2",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/pages/assignments/sample-solution-to-assignment-2-problem-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ed54915221e1",
+   "covers": [
+    {
+     "skill": "prim_mst",
+     "w": 0.6
+    },
+    {
+     "skill": "priority_queue_adt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f5334a52b8a",
+   "title": "Sample Solution to Assignment 2, Problem 3",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/pages/assignments/sample-solution-to-assignment-2-problem-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0f5334a52b8a",
+   "covers": [
+    {
+     "skill": "defining_classes",
+     "w": 0.5
+    },
+    {
+     "skill": "exceptions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27e02aaa8358",
+   "title": "Sample Solution to Assignment 3, Problem 1",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/pages/assignments/sample-solution-to-assignment-3-problem-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_27e02aaa8358",
+   "covers": [
+    {
+     "skill": "defining_classes",
+     "w": 0.5
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0bc60b43f2a",
+   "title": "Sample Solutions to Diagnostic Test",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/pages/getting-started/sample-solutions-to-diagnostic-test/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f0bc60b43f2a",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.4
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    },
+    {
+     "skill": "c_compile_errors",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e171efa2f29d",
+   "title": "Assignment 1, Problem 1: Floating Point",
+   "role": "practice",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_ass1_p1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e171efa2f29d",
+   "covers": [
+    {
+     "skill": "c_data_types",
+     "w": 0.5
+    },
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f8ddc1dff81",
+   "title": "Assignment 1, Problem 2: Matrix Manipulation",
+   "role": "practice",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_ass1_p2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8f8ddc1dff81",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f8567f83305",
+   "title": "Assignment 1, Problem 3: Matrix Manipulation 2",
+   "role": "practice",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_ass1_p3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8f8567f83305",
+   "covers": [
+    {
+     "skill": "c_malloc_calloc",
+     "w": 0.4
+    },
+    {
+     "skill": "c_2d_array_pointer_indexing",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1063a987e1fe",
+   "title": "Assignment 1, Problem 4: Transposition Cipher",
+   "role": "practice",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_ass1_p4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1063a987e1fe",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_abd92576d742",
+   "title": "Assignment 2, Problem 1: Linked List Library",
+   "role": "practice",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_ass2_p1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_abd92576d742",
+   "covers": [
+    {
+     "skill": "singly_linked_list",
+     "w": 0.5
+    },
+    {
+     "skill": "c_program_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9423a908f072",
+   "title": "Assignment 2, Problem 2: Minimum Spanning Tree",
+   "role": "practice",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_ass2_p2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9423a908f072",
+   "covers": [
+    {
+     "skill": "prim_mst",
+     "w": 0.5
+    },
+    {
+     "skill": "priority_queue_adt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6dcce3f9e5bb",
+   "title": "Assignment 2, Problem 3: Rational Number Library",
+   "role": "practice",
+   "ord": 31,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_ass2_p3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6dcce3f9e5bb",
+   "covers": [
+    {
+     "skill": "defining_classes",
+     "w": 0.5
+    },
+    {
+     "skill": "exceptions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4acd1fb6329",
+   "title": "Assignment 3, Problem 1: C++ Linked List Library",
+   "role": "practice",
+   "ord": 32,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_ass3_p1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e4acd1fb6329",
+   "covers": [
+    {
+     "skill": "singly_linked_list",
+     "w": 0.4
+    },
+    {
+     "skill": "defining_classes",
+     "w": 0.4
+    },
+    {
+     "skill": "constructors_destructors",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f91844e69081",
+   "title": "Diagnostic Test",
+   "role": "practice",
+   "ord": 33,
+   "url": "https://ocw.mit.edu/courses/6-s096-effective-programming-in-c-and-c-january-iap-2014/resources/mit6_s096iap14_diagnostic/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f91844e69081",
+   "covers": [
+    {
+     "skill": "stack_operations",
+     "w": 0.3
+    },
+    {
+     "skill": "queue_operations",
+     "w": 0.3
+    },
+    {
+     "skill": "binary_heap",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

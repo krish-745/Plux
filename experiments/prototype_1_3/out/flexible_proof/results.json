@@ -1,0 +1,832 @@
+{
+ "seeds": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "topics_per_cell": 2000,
+ "max_checks": 30,
+ "students": {
+  "consistent": [
+   0.2,
+   0.75,
+   0.15
+  ],
+  "erratic": [
+   0.2,
+   0.75,
+   0.4
+  ],
+  "guesser": [
+   0.4,
+   0.55,
+   0.15
+  ]
+ },
+ "banks": {
+  "real": [
+   [
+    0,
+    0.61
+   ],
+   [
+    1,
+    0.12
+   ],
+   [
+    2,
+    0.09
+   ],
+   [
+    3,
+    0.06
+   ],
+   [
+    5,
+    0.06
+   ],
+   [
+    10,
+    0.06
+   ]
+  ],
+  "full": [
+   [
+    10,
+    1.0
+   ]
+  ]
+ },
+ "arms": {
+  "d017 (live: bar + Elo 0.85)": {
+   "real": {
+    "consistent": {
+     "topics": 10000,
+     "blocked_by_bank": 7314,
+     "proven": 1362,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 24.18,
+     "checks_median": 25.0,
+     "learned_but_never_proven": 1324,
+     "learned": 2686,
+     "already_known": 341,
+     "already_known_proven": 254,
+     "already_known_checks_median": 23.0
+    },
+    "erratic": {
+     "topics": 10000,
+     "blocked_by_bank": 7377,
+     "proven": 324,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 25.03,
+     "checks_median": 25.5,
+     "learned_but_never_proven": 2299,
+     "learned": 2623,
+     "already_known": 369,
+     "already_known_proven": 85,
+     "already_known_checks_median": 24
+    },
+    "guesser": {
+     "topics": 10000,
+     "blocked_by_bank": 7258,
+     "proven": 1532,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 23.92,
+     "checks_median": 24.0,
+     "learned_but_never_proven": 1210,
+     "learned": 2742,
+     "already_known": 349,
+     "already_known_proven": 250,
+     "already_known_checks_median": 22.0
+    }
+   },
+   "full": {
+    "consistent": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 4861,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 24.09,
+     "checks_median": 24,
+     "learned_but_never_proven": 5139,
+     "learned": 10000,
+     "already_known": 1283,
+     "already_known_proven": 886,
+     "already_known_checks_median": 23.0
+    },
+    "erratic": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 1162,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 25.18,
+     "checks_median": 26.0,
+     "learned_but_never_proven": 8838,
+     "learned": 10000,
+     "already_known": 1319,
+     "already_known_proven": 309,
+     "already_known_checks_median": 25
+    },
+    "guesser": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 5596,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 23.9,
+     "checks_median": 24.0,
+     "learned_but_never_proven": 4404,
+     "learned": 10000,
+     "already_known": 1333,
+     "already_known_proven": 957,
+     "already_known_checks_median": 22
+    }
+   }
+  },
+  "d019 (fast K, 0.85)": {
+   "real": {
+    "consistent": {
+     "topics": 10000,
+     "blocked_by_bank": 7314,
+     "proven": 1613,
+     "false_proven_below_0.8": 17,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.011,
+     "checks_mean": 17.77,
+     "checks_median": 17,
+     "learned_but_never_proven": 1073,
+     "learned": 2686,
+     "already_known": 341,
+     "already_known_proven": 308,
+     "already_known_checks_median": 13.0
+    },
+    "erratic": {
+     "topics": 10000,
+     "blocked_by_bank": 7377,
+     "proven": 568,
+     "false_proven_below_0.8": 14,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.025,
+     "checks_mean": 18.66,
+     "checks_median": 18.0,
+     "learned_but_never_proven": 2055,
+     "learned": 2623,
+     "already_known": 369,
+     "already_known_proven": 145,
+     "already_known_checks_median": 15
+    },
+    "guesser": {
+     "topics": 10000,
+     "blocked_by_bank": 7258,
+     "proven": 1834,
+     "false_proven_below_0.8": 67,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.037,
+     "checks_mean": 17.34,
+     "checks_median": 17.0,
+     "learned_but_never_proven": 908,
+     "learned": 2742,
+     "already_known": 349,
+     "already_known_proven": 307,
+     "already_known_checks_median": 13
+    }
+   },
+   "full": {
+    "consistent": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 6197,
+     "false_proven_below_0.8": 108,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.017,
+     "checks_mean": 18.14,
+     "checks_median": 18,
+     "learned_but_never_proven": 3803,
+     "learned": 10000,
+     "already_known": 1283,
+     "already_known_proven": 1098,
+     "already_known_checks_median": 14.0
+    },
+    "erratic": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 2089,
+     "false_proven_below_0.8": 46,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.022,
+     "checks_mean": 18.9,
+     "checks_median": 19,
+     "learned_but_never_proven": 7911,
+     "learned": 10000,
+     "already_known": 1319,
+     "already_known_proven": 546,
+     "already_known_checks_median": 17.0
+    },
+    "guesser": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 7083,
+     "false_proven_below_0.8": 263,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.037,
+     "checks_mean": 17.7,
+     "checks_median": 17,
+     "learned_but_never_proven": 2917,
+     "learned": 10000,
+     "already_known": 1333,
+     "already_known_proven": 1180,
+     "already_known_checks_median": 13.5
+    }
+   }
+  },
+  "confident 80% >= 0.75": {
+   "real": {
+    "consistent": {
+     "topics": 10000,
+     "blocked_by_bank": 7314,
+     "proven": 1622,
+     "false_proven_below_0.8": 54,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.033,
+     "checks_mean": 16.79,
+     "checks_median": 16.0,
+     "learned_but_never_proven": 1064,
+     "learned": 2686,
+     "already_known": 341,
+     "already_known_proven": 320,
+     "already_known_checks_median": 12.0
+    },
+    "erratic": {
+     "topics": 10000,
+     "blocked_by_bank": 7377,
+     "proven": 616,
+     "false_proven_below_0.8": 38,
+     "false_proven_below_0.6": 1,
+     "false_proven_rate_0.8": 0.062,
+     "checks_mean": 17.21,
+     "checks_median": 16.5,
+     "learned_but_never_proven": 2007,
+     "learned": 2623,
+     "already_known": 369,
+     "already_known_proven": 174,
+     "already_known_checks_median": 15.0
+    },
+    "guesser": {
+     "topics": 10000,
+     "blocked_by_bank": 7258,
+     "proven": 1908,
+     "false_proven_below_0.8": 128,
+     "false_proven_below_0.6": 1,
+     "false_proven_rate_0.8": 0.067,
+     "checks_mean": 16.61,
+     "checks_median": 16.0,
+     "learned_but_never_proven": 834,
+     "learned": 2742,
+     "already_known": 349,
+     "already_known_proven": 328,
+     "already_known_checks_median": 12.0
+    }
+   },
+   "full": {
+    "consistent": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 5991,
+     "false_proven_below_0.8": 195,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.033,
+     "checks_mean": 16.87,
+     "checks_median": 16,
+     "learned_but_never_proven": 4009,
+     "learned": 10000,
+     "already_known": 1283,
+     "already_known_proven": 1152,
+     "already_known_checks_median": 13.0
+    },
+    "erratic": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 2183,
+     "false_proven_below_0.8": 92,
+     "false_proven_below_0.6": 1,
+     "false_proven_rate_0.8": 0.042,
+     "checks_mean": 17.36,
+     "checks_median": 17,
+     "learned_but_never_proven": 7817,
+     "learned": 10000,
+     "already_known": 1319,
+     "already_known_proven": 615,
+     "already_known_checks_median": 16
+    },
+    "guesser": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 6980,
+     "false_proven_below_0.8": 446,
+     "false_proven_below_0.6": 9,
+     "false_proven_rate_0.8": 0.064,
+     "checks_mean": 16.54,
+     "checks_median": 16.0,
+     "learned_but_never_proven": 3020,
+     "learned": 10000,
+     "already_known": 1333,
+     "already_known_proven": 1235,
+     "already_known_checks_median": 12
+    }
+   }
+  },
+  "confident 90% >= 0.75": {
+   "real": {
+    "consistent": {
+     "topics": 10000,
+     "blocked_by_bank": 7314,
+     "proven": 1000,
+     "false_proven_below_0.8": 1,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.001,
+     "checks_mean": 20.2,
+     "checks_median": 20.0,
+     "learned_but_never_proven": 1686,
+     "learned": 2686,
+     "already_known": 341,
+     "already_known_proven": 246,
+     "already_known_checks_median": 18.0
+    },
+    "erratic": {
+     "topics": 10000,
+     "blocked_by_bank": 7377,
+     "proven": 210,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 20.43,
+     "checks_median": 21.0,
+     "learned_but_never_proven": 2413,
+     "learned": 2623,
+     "already_known": 369,
+     "already_known_proven": 74,
+     "already_known_checks_median": 19.0
+    },
+    "guesser": {
+     "topics": 10000,
+     "blocked_by_bank": 7258,
+     "proven": 1179,
+     "false_proven_below_0.8": 10,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.008,
+     "checks_mean": 20.22,
+     "checks_median": 20,
+     "learned_but_never_proven": 1563,
+     "learned": 2742,
+     "already_known": 349,
+     "already_known_proven": 244,
+     "already_known_checks_median": 17.0
+    }
+   },
+   "full": {
+    "consistent": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 3603,
+     "false_proven_below_0.8": 2,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.001,
+     "checks_mean": 20.5,
+     "checks_median": 21,
+     "learned_but_never_proven": 6397,
+     "learned": 10000,
+     "already_known": 1283,
+     "already_known_proven": 846,
+     "already_known_checks_median": 19.0
+    },
+    "erratic": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 724,
+     "false_proven_below_0.8": 5,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.007,
+     "checks_mean": 20.62,
+     "checks_median": 21.0,
+     "learned_but_never_proven": 9276,
+     "learned": 10000,
+     "already_known": 1319,
+     "already_known_proven": 247,
+     "already_known_checks_median": 21
+    },
+    "guesser": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 4362,
+     "false_proven_below_0.8": 25,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.006,
+     "checks_mean": 20.32,
+     "checks_median": 20.0,
+     "learned_but_never_proven": 5638,
+     "learned": 10000,
+     "already_known": 1333,
+     "already_known_proven": 931,
+     "already_known_checks_median": 18
+    }
+   }
+  },
+  "confident 80% >= 0.80": {
+   "real": {
+    "consistent": {
+     "topics": 10000,
+     "blocked_by_bank": 7314,
+     "proven": 871,
+     "false_proven_below_0.8": 1,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.001,
+     "checks_mean": 19.7,
+     "checks_median": 19,
+     "learned_but_never_proven": 1815,
+     "learned": 2686,
+     "already_known": 341,
+     "already_known_proven": 226,
+     "already_known_checks_median": 18.0
+    },
+    "erratic": {
+     "topics": 10000,
+     "blocked_by_bank": 7377,
+     "proven": 180,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 19.96,
+     "checks_median": 19.5,
+     "learned_but_never_proven": 2443,
+     "learned": 2623,
+     "already_known": 369,
+     "already_known_proven": 66,
+     "already_known_checks_median": 19.0
+    },
+    "guesser": {
+     "topics": 10000,
+     "blocked_by_bank": 7258,
+     "proven": 1033,
+     "false_proven_below_0.8": 10,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.01,
+     "checks_mean": 19.86,
+     "checks_median": 19,
+     "learned_but_never_proven": 1709,
+     "learned": 2742,
+     "already_known": 349,
+     "already_known_proven": 230,
+     "already_known_checks_median": 17.0
+    }
+   },
+   "full": {
+    "consistent": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 3154,
+     "false_proven_below_0.8": 2,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.001,
+     "checks_mean": 20.15,
+     "checks_median": 20.0,
+     "learned_but_never_proven": 6846,
+     "learned": 10000,
+     "already_known": 1283,
+     "already_known_proven": 774,
+     "already_known_checks_median": 18.0
+    },
+    "erratic": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 581,
+     "false_proven_below_0.8": 5,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.009,
+     "checks_mean": 19.51,
+     "checks_median": 19,
+     "learned_but_never_proven": 9419,
+     "learned": 10000,
+     "already_known": 1319,
+     "already_known_proven": 200,
+     "already_known_checks_median": 19.0
+    },
+    "guesser": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 3838,
+     "false_proven_below_0.8": 25,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.007,
+     "checks_mean": 19.98,
+     "checks_median": 20.0,
+     "learned_but_never_proven": 6162,
+     "learned": 10000,
+     "already_known": 1333,
+     "already_known_proven": 865,
+     "already_known_checks_median": 18
+    }
+   }
+  },
+  "confident 90% >= 0.80": {
+   "real": {
+    "consistent": {
+     "topics": 10000,
+     "blocked_by_bank": 7314,
+     "proven": 297,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 23.88,
+     "checks_median": 24,
+     "learned_but_never_proven": 2389,
+     "learned": 2686,
+     "already_known": 341,
+     "already_known_proven": 94,
+     "already_known_checks_median": 24.0
+    },
+    "erratic": {
+     "topics": 10000,
+     "blocked_by_bank": 7377,
+     "proven": 38,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 22.58,
+     "checks_median": 22.5,
+     "learned_but_never_proven": 2585,
+     "learned": 2623,
+     "already_known": 369,
+     "already_known_proven": 14,
+     "already_known_checks_median": 24.5
+    },
+    "guesser": {
+     "topics": 10000,
+     "blocked_by_bank": 7258,
+     "proven": 368,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 23.1,
+     "checks_median": 23.0,
+     "learned_but_never_proven": 2374,
+     "learned": 2742,
+     "already_known": 349,
+     "already_known_proven": 100,
+     "already_known_checks_median": 22.0
+    }
+   },
+   "full": {
+    "consistent": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 1092,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 23.18,
+     "checks_median": 24.0,
+     "learned_but_never_proven": 8908,
+     "learned": 10000,
+     "already_known": 1283,
+     "already_known_proven": 328,
+     "already_known_checks_median": 22.0
+    },
+    "erratic": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 107,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 22.41,
+     "checks_median": 22,
+     "learned_but_never_proven": 9893,
+     "learned": 10000,
+     "already_known": 1319,
+     "already_known_proven": 50,
+     "already_known_checks_median": 22.0
+    },
+    "guesser": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 1418,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 23.47,
+     "checks_median": 24.0,
+     "learned_but_never_proven": 8582,
+     "learned": 10000,
+     "already_known": 1333,
+     "already_known_proven": 373,
+     "already_known_checks_median": 24
+    }
+   }
+  },
+  "confident 80% >= 0.85": {
+   "real": {
+    "consistent": {
+     "topics": 10000,
+     "blocked_by_bank": 7314,
+     "proven": 154,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 24.1,
+     "checks_median": 24.0,
+     "learned_but_never_proven": 2532,
+     "learned": 2686,
+     "already_known": 341,
+     "already_known_proven": 49,
+     "already_known_checks_median": 23
+    },
+    "erratic": {
+     "topics": 10000,
+     "blocked_by_bank": 7377,
+     "proven": 20,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 23.8,
+     "checks_median": 24.5,
+     "learned_but_never_proven": 2603,
+     "learned": 2623,
+     "already_known": 369,
+     "already_known_proven": 7,
+     "already_known_checks_median": 26
+    },
+    "guesser": {
+     "topics": 10000,
+     "blocked_by_bank": 7258,
+     "proven": 226,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 23.74,
+     "checks_median": 24.0,
+     "learned_but_never_proven": 2516,
+     "learned": 2742,
+     "already_known": 349,
+     "already_known_proven": 67,
+     "already_known_checks_median": 24
+    }
+   },
+   "full": {
+    "consistent": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 642,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 23.45,
+     "checks_median": 23.0,
+     "learned_but_never_proven": 9358,
+     "learned": 10000,
+     "already_known": 1283,
+     "already_known_proven": 205,
+     "already_known_checks_median": 23
+    },
+    "erratic": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 50,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 22.08,
+     "checks_median": 20.0,
+     "learned_but_never_proven": 9950,
+     "learned": 10000,
+     "already_known": 1319,
+     "already_known_proven": 25,
+     "already_known_checks_median": 20
+    },
+    "guesser": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 794,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 23.75,
+     "checks_median": 24.0,
+     "learned_but_never_proven": 9206,
+     "learned": 10000,
+     "already_known": 1333,
+     "already_known_proven": 214,
+     "already_known_checks_median": 24.0
+    }
+   }
+  },
+  "confident 90% >= 0.85": {
+   "real": {
+    "consistent": {
+     "topics": 10000,
+     "blocked_by_bank": 7314,
+     "proven": 8,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 26.0,
+     "checks_median": 26.0,
+     "learned_but_never_proven": 2678,
+     "learned": 2686,
+     "already_known": 341,
+     "already_known_proven": 4,
+     "already_known_checks_median": 24.0
+    },
+    "erratic": {
+     "topics": 10000,
+     "blocked_by_bank": 7377,
+     "proven": 0,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": null,
+     "checks_mean": null,
+     "checks_median": null,
+     "learned_but_never_proven": 2623,
+     "learned": 2623,
+     "already_known": 369,
+     "already_known_proven": 0,
+     "already_known_checks_median": null
+    },
+    "guesser": {
+     "topics": 10000,
+     "blocked_by_bank": 7258,
+     "proven": 23,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 26.17,
+     "checks_median": 28,
+     "learned_but_never_proven": 2719,
+     "learned": 2742,
+     "already_known": 349,
+     "already_known_proven": 8,
+     "already_known_checks_median": 28.0
+    }
+   },
+   "full": {
+    "consistent": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 52,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 26.21,
+     "checks_median": 28.0,
+     "learned_but_never_proven": 9948,
+     "learned": 10000,
+     "already_known": 1283,
+     "already_known_proven": 14,
+     "already_known_checks_median": 24.0
+    },
+    "erratic": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 2,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 26.0,
+     "checks_median": 26.0,
+     "learned_but_never_proven": 9998,
+     "learned": 10000,
+     "already_known": 1319,
+     "already_known_proven": 1,
+     "already_known_checks_median": 24
+    },
+    "guesser": {
+     "topics": 10000,
+     "blocked_by_bank": 0,
+     "proven": 60,
+     "false_proven_below_0.8": 0,
+     "false_proven_below_0.6": 0,
+     "false_proven_rate_0.8": 0.0,
+     "checks_mean": 26.75,
+     "checks_median": 28.0,
+     "learned_but_never_proven": 9940,
+     "learned": 10000,
+     "already_known": 1333,
+     "already_known_proven": 17,
+     "already_known_checks_median": 28
+    }
+   }
+  }
+ }
+}

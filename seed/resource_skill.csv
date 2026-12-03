@@ -1,0 +1,11 @@
+# SAMPLE DATA
+resource_id,skill_id,confidence,tag_source
+R1,S-RECUR,1.0,seed
+R2,S-GRAPH,1.0,seed
+R3,S-DP,1.0,seed
+R4,S-SQL,1.0,seed
+R5,S-CONC,1.0,seed
+R6,S-ARCH,1.0,seed
+R6,S-SCALE,1.0,seed
+R7,S-INTERVIEW,1.0,seed
+R8,S-METRIC,1.0,seed

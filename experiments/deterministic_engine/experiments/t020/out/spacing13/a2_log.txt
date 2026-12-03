@@ -1,0 +1,20 @@
+== sim1 hlr (1.0, 0.25, -0.5)
+fixed  reviews [42.35, 40.91, 41.46] retained [0.108, 0.108, 0.108] days_under [107.0, 107.0, 107.0]
+sm2    reviews [48.18, 47.1, 47.76] retained [0.106, 0.105, 0.105] days_under [107.3, 107.4, 107.4]
+fsrs   reviews [49.89, 49.36, 51.71] retained [0.11, 0.113, 0.112] days_under [106.8, 106.4, 106.6]
+hlr    reviews [120, 120, 120] retained [0.434, 0.432, 0.437] days_under [67.9, 68.1, 67.5]
+== sim1_power hlr (1.0, 0.25, -0.5)
+fixed  reviews [47.73, 45.99, 47.07] retained [0.079, 0.079, 0.079] days_under [110.5, 110.5, 110.5]
+sm2    reviews [54.21, 52.85, 53.79] retained [0.079, 0.079, 0.079] days_under [110.5, 110.5, 110.5]
+fsrs   reviews [53.69, 53.8, 56.14] retained [0.08, 0.08, 0.081] days_under [110.3, 110.4, 110.3]
+hlr    reviews [120, 120, 120] retained [0.231, 0.232, 0.232] days_under [92.3, 92.1, 92.2]
+== sim1_spacing hlr (3.5, 0.5, -1.0)
+fixed  reviews [18.71, 17.95, 18.23] retained [0.354, 0.337, 0.353] days_under [77.5, 79.6, 77.6]
+sm2    reviews [22.58, 21.75, 21.81] retained [0.337, 0.326, 0.34] days_under [79.6, 80.8, 79.2]
+fsrs   reviews [28.09, 27.28, 27.81] retained [0.332, 0.328, 0.341] days_under [80.2, 80.6, 79.0]
+hlr    reviews [56.17, 55.04, 55.73] retained [0.994, 0.994, 0.994] days_under [0.7, 0.8, 0.7]
+== sim1_power_spacing hlr (3.0, 0.5, -1.0)
+fixed  reviews [22.35, 21.61, 21.99] retained [0.217, 0.216, 0.22] days_under [93.9, 94.0, 93.6]
+sm2    reviews [26.31, 25.64, 25.84] retained [0.249, 0.234, 0.242] days_under [90.1, 91.9, 90.9]
+fsrs   reviews [30.59, 30.65, 30.96] retained [0.283, 0.282, 0.302] days_under [86.1, 86.2, 83.8]
+hlr    reviews [71.18, 69.66, 70.55] retained [0.996, 0.994, 0.996] days_under [0.5, 0.7, 0.5]

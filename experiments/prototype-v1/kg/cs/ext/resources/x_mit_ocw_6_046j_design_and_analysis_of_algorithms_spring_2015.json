@@ -1,0 +1,1380 @@
+{
+ "course": {
+  "id": "x_mit_ocw_6_046j_design_and_analysis_of_algorithms_spring_2015",
+  "name": "Design and Analysis of Algorithms",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:6-046j-design-and-analysis-of-algorithms-spring-2015"
+ },
+ "resources": [
+  {
+   "id": "r_806aa18a2c78",
+   "title": "Lecture 1 Notes",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-1-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_806aa18a2c78",
+   "covers": [
+    {
+     "skill": "class_p",
+     "w": 0.4
+    },
+    {
+     "skill": "class_np",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c13e0c7075f",
+   "title": "Recitation 1 Notes",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/recitation-1-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3c13e0c7075f",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.5
+    },
+    {
+     "skill": "master_theorem",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8474eb4a7240",
+   "title": "Design and Analysis of Algorithms: Recitation 1: Divide & Conquer: Smarter Interval Scheduling, Master Theorem, Strassen's Algorithm",
+   "role": "video",
+   "ord": 7,
+   "url": "https://www.youtube.com/watch?v=09vU-wVwW3U",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.4
+    },
+    {
+     "skill": "master_theorem",
+     "w": 0.2
+    },
+    {
+     "skill": "strassen_matrix_multiplication",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a63bd7158839",
+   "title": "Lecture 2 Notes",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-2-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a63bd7158839",
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.4
+    },
+    {
+     "skill": "linear_time_selection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3be805b6464e",
+   "title": "Recitation 2 Notes",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/recitation-2-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3be805b6464e",
+   "covers": [
+    {
+     "skill": "b_trees",
+     "w": 0.6
+    },
+    {
+     "skill": "avl_rotations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0026c4dfa657",
+   "title": "Design and Analysis of Algorithms: Lecture 2: Divide & Conquer: Convex Hull, Median Finding",
+   "role": "video",
+   "ord": 11,
+   "url": "https://www.youtube.com/watch?v=EzeYI7p9MjU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.4
+    },
+    {
+     "skill": "linear_time_selection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2567e93b821f",
+   "title": "Design and Analysis of Algorithms: Recitation 2: B-trees",
+   "role": "video",
+   "ord": 12,
+   "url": "https://www.youtube.com/watch?v=TOb1tuEZ2X4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "b_trees",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0ea2f25ebb4",
+   "title": "Lecture 3 Notes",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-3-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b0ea2f25ebb4",
+   "covers": [
+    {
+     "skill": "x_fft_polynomial_multiplication",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f02a375e002",
+   "title": "Recitation 3 Notes",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/recitation-3-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3f02a375e002",
+   "covers": [
+    {
+     "skill": "disjoint_set_union",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c84f38d91ecf",
+   "title": "Design and Analysis of Algorithms: Lecture 3: Divide & Conquer: FFT",
+   "role": "video",
+   "ord": 16,
+   "url": "https://www.youtube.com/watch?v=iTMn0Kt18tg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_fft_polynomial_multiplication",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e961dda08d49",
+   "title": "Recitation 4 Notes",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/recitation-4-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e961dda08d49",
+   "covers": [
+    {
+     "skill": "randomized_quicksort",
+     "w": 0.5
+    },
+    {
+     "skill": "linear_time_selection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_29cf1dc7ba5a",
+   "title": "Design and Analysis of Algorithms: Recitation 4: Randomization: Randomized Median",
+   "role": "video",
+   "ord": 21,
+   "url": "https://www.youtube.com/watch?v=QPk8MUtq5yA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "randomized_quicksort",
+     "w": 0.4
+    },
+    {
+     "skill": "linear_time_selection",
+     "w": 0.3
+    },
+    {
+     "skill": "b_trees",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffa704d20f19",
+   "title": "Lecture 5 Notes",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-5-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ffa704d20f19",
+   "covers": [
+    {
+     "skill": "amortized_analysis",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_56800d60c859",
+   "title": "Recitation 5 Notes",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/recitation-5-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_56800d60c859",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8de167c0e116",
+   "title": "Design and Analysis of Algorithms: Lecture 5: Amortization: Amortized Analysis",
+   "role": "video",
+   "ord": 25,
+   "url": "https://www.youtube.com/watch?v=3MpzavN3Mco",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "amortized_analysis",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2424336b6ce6",
+   "title": "Design and Analysis of Algorithms: Recitation 5: Dynamic Programming: More Examples",
+   "role": "video",
+   "ord": 26,
+   "url": "https://www.youtube.com/watch?v=krZI60lKPek",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fac37c9721e6",
+   "title": "Lecture 6 Notes",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-6-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fac37c9721e6",
+   "covers": [
+    {
+     "skill": "las_vegas_monte_carlo",
+     "w": 0.5
+    },
+    {
+     "skill": "randomized_quicksort",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b382fcdba8cb",
+   "title": "Recitation 6 Notes",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/recitation-6-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b382fcdba8cb",
+   "covers": [
+    {
+     "skill": "greedy_choice_property",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_913d88d3b02b",
+   "title": "Design and Analysis of Algorithms: Lecture 6: Randomization: Matrix Multiply, Quicksort",
+   "role": "video",
+   "ord": 30,
+   "url": "https://www.youtube.com/watch?v=cNB2lADK3_s",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "las_vegas_monte_carlo",
+     "w": 0.5
+    },
+    {
+     "skill": "randomized_quicksort",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c131faa0a686",
+   "title": "Design and Analysis of Algorithms: Recitation 6: Greedy Algorithms: More Examples",
+   "role": "video",
+   "ord": 31,
+   "url": "https://www.youtube.com/watch?v=-QcPo_DWJk4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "greedy_choice_property",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8b6c6677734",
+   "title": "Lecture 7 Notes",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-7-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a8b6c6677734",
+   "covers": [
+    {
+     "skill": "x_skip_list",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a51e2b17d3c6",
+   "title": "Recitation 7 Notes",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/recitation-7-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a51e2b17d3c6",
+   "covers": [
+    {
+     "skill": "ford_fulkerson_edmonds_karp",
+     "w": 0.6
+    },
+    {
+     "skill": "flow_networks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13408afa52f9",
+   "title": "Design and Analysis of Algorithms: Lecture 7: Randomization: Skip Lists",
+   "role": "video",
+   "ord": 35,
+   "url": "https://www.youtube.com/watch?v=2g9OSRKJuzM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_skip_list",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a3be8fc26207",
+   "title": "Design and Analysis of Algorithms: Recitation 7: Incremental Improvement: Applications of Network Flow & Matching",
+   "role": "video",
+   "ord": 36,
+   "url": "https://www.youtube.com/watch?v=0CdxkgAjsDA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ford_fulkerson_edmonds_karp",
+     "w": 0.4
+    },
+    {
+     "skill": "bipartite_matching",
+     "w": 0.3
+    },
+    {
+     "skill": "vertex_cover",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_831d63c0a1f0",
+   "title": "Lecture 8 Notes",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-8-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_831d63c0a1f0",
+   "covers": [
+    {
+     "skill": "hash_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "separate_chaining",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44bd93b0df4e",
+   "title": "Recitation 8 Notes",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/recitation-8-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_44bd93b0df4e",
+   "covers": [
+    {
+     "skill": "np_complete",
+     "w": 0.5
+    },
+    {
+     "skill": "class_p",
+     "w": 0.2
+    },
+    {
+     "skill": "class_np",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9179481eb29",
+   "title": "Design and Analysis of Algorithms: Lecture 8: Randomization: Universal & Perfect Hashing",
+   "role": "video",
+   "ord": 40,
+   "url": "https://www.youtube.com/watch?v=z0lJ2k0sl1g",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hash_functions",
+     "w": 0.6
+    },
+    {
+     "skill": "separate_chaining",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50e9a8812c86",
+   "title": "Design and Analysis of Algorithms: Recitation 8: Complexity: More Reductions",
+   "role": "video",
+   "ord": 41,
+   "url": "https://www.youtube.com/watch?v=G7mqtB6npfE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "np_hard",
+     "w": 0.5
+    },
+    {
+     "skill": "np_complete",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_193349c20728",
+   "title": "Lecture 9 Notes",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-9-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_193349c20728",
+   "covers": [
+    {
+     "skill": "x_augmented_balanced_trees",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b75d84f6e83",
+   "title": "Recitation 9 Notes",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/recitation-9-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2b75d84f6e83",
+   "covers": [
+    {
+     "skill": "approximation_ratio",
+     "w": 0.5
+    },
+    {
+     "skill": "travelling_salesman",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_683aa4688384",
+   "title": "Design and Analysis of Algorithms: Lecture 9: Augmentation: Range Trees",
+   "role": "video",
+   "ord": 45,
+   "url": "https://www.youtube.com/watch?v=xVka6z1hu-I",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_augmented_balanced_trees",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d895135172d",
+   "title": "Design and Analysis of Algorithms: Recitation 9: Complexity: Approximations",
+   "role": "video",
+   "ord": 46,
+   "url": "https://www.youtube.com/watch?v=zM5MW5NKZJg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "approximation_ratio",
+     "w": 0.5
+    },
+    {
+     "skill": "travelling_salesman",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25553e45500e",
+   "title": "Lecture 10 Notes",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-10-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_25553e45500e",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ad898fe7673",
+   "title": "Design and Analysis of Algorithms: Lecture 10: Dynamic Programming: Advanced DP",
+   "role": "video",
+   "ord": 50,
+   "url": "https://www.youtube.com/watch?v=Tw1k46ywN6E",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3e7244ae9e9",
+   "title": "Lecture 11 Notes",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-11-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f3e7244ae9e9",
+   "covers": [
+    {
+     "skill": "floyd_warshall",
+     "w": 0.4
+    },
+    {
+     "skill": "dijkstra",
+     "w": 0.2
+    },
+    {
+     "skill": "bellman_ford",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a5a84d25882",
+   "title": "Design and Analysis of Algorithms: Lecture 11: Dynamic Programming: All-Pairs Shortest Paths",
+   "role": "video",
+   "ord": 55,
+   "url": "https://www.youtube.com/watch?v=NzgFUwOaoIw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "floyd_warshall",
+     "w": 0.4
+    },
+    {
+     "skill": "dijkstra",
+     "w": 0.2
+    },
+    {
+     "skill": "bellman_ford",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71f2f3cfdb2b",
+   "title": "Lecture 12 Notes",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-12-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_71f2f3cfdb2b",
+   "covers": [
+    {
+     "skill": "prim_mst",
+     "w": 0.4
+    },
+    {
+     "skill": "kruskal_mst",
+     "w": 0.4
+    },
+    {
+     "skill": "greedy_choice_property",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc2fde654a1e",
+   "title": "Design and Analysis of Algorithms: Lecture 12: Greedy Algorithms: Minimum Spanning Tree",
+   "role": "video",
+   "ord": 59,
+   "url": "https://www.youtube.com/watch?v=tKwnms5iRBU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "prim_mst",
+     "w": 0.4
+    },
+    {
+     "skill": "kruskal_mst",
+     "w": 0.4
+    },
+    {
+     "skill": "greedy_choice_property",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_174cf8e71aef",
+   "title": "Lecture 13 Notes",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-13-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_174cf8e71aef",
+   "covers": [
+    {
+     "skill": "flow_networks",
+     "w": 0.4
+    },
+    {
+     "skill": "ford_fulkerson_edmonds_karp",
+     "w": 0.3
+    },
+    {
+     "skill": "max_flow_min_cut",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d77ec78ef465",
+   "title": "Design and Analysis of Algorithms: Lecture 13: Incremental Improvement: Max Flow, Min Cut",
+   "role": "video",
+   "ord": 61,
+   "url": "https://www.youtube.com/watch?v=VYZGlgzr_As",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "max_flow_min_cut",
+     "w": 0.4
+    },
+    {
+     "skill": "ford_fulkerson_edmonds_karp",
+     "w": 0.3
+    },
+    {
+     "skill": "flow_networks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e638bff4704",
+   "title": "Lecture 14A Notes",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-14a-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3e638bff4704",
+   "covers": [
+    {
+     "skill": "max_flow_min_cut",
+     "w": 0.4
+    },
+    {
+     "skill": "ford_fulkerson_edmonds_karp",
+     "w": 0.4
+    },
+    {
+     "skill": "flow_networks",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3b11637da67",
+   "title": "Lecture 14B Notes",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-14b-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c3b11637da67",
+   "covers": [
+    {
+     "skill": "flow_networks",
+     "w": 0.5
+    },
+    {
+     "skill": "max_flow_min_cut",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e96194514e48",
+   "title": "Design and Analysis of Algorithms: Lecture 14: Incremental Improvement: Matching",
+   "role": "video",
+   "ord": 64,
+   "url": "https://www.youtube.com/watch?v=8C_T4iTzPCU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "bipartite_matching",
+     "w": 0.5
+    },
+    {
+     "skill": "flow_networks",
+     "w": 0.3
+    },
+    {
+     "skill": "ford_fulkerson_edmonds_karp",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9e06301eee5",
+   "title": "Lecture 16 Notes",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-16-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e9e06301eee5",
+   "covers": [
+    {
+     "skill": "np_complete",
+     "w": 0.5
+    },
+    {
+     "skill": "np_hard",
+     "w": 0.3
+    },
+    {
+     "skill": "polynomial_reductions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e139eb6973cf",
+   "title": "Design and Analysis of Algorithms: Lecture 16: Complexity: P, NP, NP-completeness, Reductions",
+   "role": "video",
+   "ord": 70,
+   "url": "https://www.youtube.com/watch?v=eHZifpgyH_4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "np_complete",
+     "w": 0.4
+    },
+    {
+     "skill": "polynomial_reductions",
+     "w": 0.3
+    },
+    {
+     "skill": "class_np",
+     "w": 0.2
+    },
+    {
+     "skill": "class_p",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_912a80d0e985",
+   "title": "Lecture 17 Notes",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/lecture-17-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_912a80d0e985",
+   "covers": [
+    {
+     "skill": "approximation_ratio",
+     "w": 0.6
+    },
+    {
+     "skill": "vertex_cover_2_approx",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c8b2f6b98da",
+   "title": "Design and Analysis of Algorithms: Lecture 17: Complexity: Approximation Algorithms",
+   "role": "video",
+   "ord": 73,
+   "url": "https://www.youtube.com/watch?v=MEz1J9wY2iM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "approximation_ratio",
+     "w": 0.6
+    },
+    {
+     "skill": "np_hard",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f428726b6a3",
+   "title": "Problem Set 4",
+   "role": "practice",
+   "ord": 106,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/problem-set-4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1f428726b6a3",
+   "covers": [
+    {
+     "skill": "amortized_analysis",
+     "w": 0.4
+    },
+    {
+     "skill": "queue_operations",
+     "w": 0.3
+    },
+    {
+     "skill": "quick_sort",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0da3c7412f8c",
+   "title": "Problem Set 5",
+   "role": "practice",
+   "ord": 107,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/problem-set-5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0da3c7412f8c",
+   "covers": [
+    {
+     "skill": "x_skip_list",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_75e3f88ee0f1",
+   "title": "Problem Set 6",
+   "role": "practice",
+   "ord": 108,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/problem-set-6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_75e3f88ee0f1",
+   "covers": [
+    {
+     "skill": "floyd_warshall",
+     "w": 0.6
+    },
+    {
+     "skill": "dijkstra",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6c038d69154",
+   "title": "Problem Set 7",
+   "role": "practice",
+   "ord": 109,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/problem-set-7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a6c038d69154",
+   "covers": [
+    {
+     "skill": "flow_networks",
+     "w": 0.4
+    },
+    {
+     "skill": "max_flow_min_cut",
+     "w": 0.3
+    },
+    {
+     "skill": "ford_fulkerson_edmonds_karp",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63cad6bce4a9",
+   "title": "Problem Set 9",
+   "role": "practice",
+   "ord": 111,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/problem-set-9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_63cad6bce4a9",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 0.4
+    },
+    {
+     "skill": "vertex_cover_2_approx",
+     "w": 0.3
+    },
+    {
+     "skill": "approximation_ratio",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e347bf149b18",
+   "title": "Solutions to Problem Set 1",
+   "role": "practice",
+   "ord": 112,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/solutions-to-problem-set-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e347bf149b18",
+   "covers": [
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.6
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44cf11332701",
+   "title": "Solutions to Problem Set 2",
+   "role": "practice",
+   "ord": 114,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/solutions-to-problem-set-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_44cf11332701",
+   "covers": [
+    {
+     "skill": "naive_string_matching",
+     "w": 0.4
+    },
+    {
+     "skill": "b_trees",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c2c8e8181978",
+   "title": "Solutions to Problem Set 4",
+   "role": "practice",
+   "ord": 116,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/solutions-to-problem-set-4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c2c8e8181978",
+   "covers": [
+    {
+     "skill": "amortized_analysis",
+     "w": 0.4
+    },
+    {
+     "skill": "queue_operations",
+     "w": 0.3
+    },
+    {
+     "skill": "quick_sort",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48b193193c14",
+   "title": "Solutions to Problem Set 5",
+   "role": "practice",
+   "ord": 117,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/solutions-to-problem-set-5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_48b193193c14",
+   "covers": [
+    {
+     "skill": "x_skip_list",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_491545dcebc5",
+   "title": "Solutions to Problem Set 6",
+   "role": "practice",
+   "ord": 118,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/solutions-to-problem-set-6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_491545dcebc5",
+   "covers": [
+    {
+     "skill": "floyd_warshall",
+     "w": 0.6
+    },
+    {
+     "skill": "dijkstra",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17d9c912e98f",
+   "title": "Solutions to Problem Set 7",
+   "role": "practice",
+   "ord": 119,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/solutions-to-problem-set-7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_17d9c912e98f",
+   "covers": [
+    {
+     "skill": "flow_networks",
+     "w": 0.4
+    },
+    {
+     "skill": "max_flow_min_cut",
+     "w": 0.3
+    },
+    {
+     "skill": "ford_fulkerson_edmonds_karp",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4313aa03ac7",
+   "title": "Solutions to Problem Set 9",
+   "role": "practice",
+   "ord": 121,
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/resources/solutions-to-problem-set-9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f4313aa03ac7",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 0.4
+    },
+    {
+     "skill": "vertex_cover_2_approx",
+     "w": 0.3
+    },
+    {
+     "skill": "approximation_ratio",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+[
+  {
+    "id": "case_16",
+    "title": "A Runway Milestone With a Narrow Window",
+    "situation": "A workflow startup has $96,000 in cash and burns $24,000 monthly. A signed customer milestone worth $48,000 is payable after 30 consecutive days with at least 95% successful syncs; current sync success is 91% across 1,200 daily jobs. A four-week reliability sprint costs $18,000, while a planned sales hire would add $11,000 monthly.",
+    "question": "What should the founders prioritize over the next month?",
+    "options": {
+      "hire_sales": "Hire the salesperson this month, assign them to the existing pipeline, and review their impact before committing to the reliability sprint.",
+      "seek_bridge": "Delay both investments for a month and seek bridge financing to cover ongoing expenses.",
+      "reliability_sprint": "Fund the four-week reliability sprint and review how many consecutive days sync success meets the signed threshold for payment."
+    },
+    "expert": {
+      "decision": "reliability_sprint",
+      "reasons": [
+        "The $48,000 milestone payment is half the current cash balance and depends on reaching 95% sync success for 30 consecutive days.",
+        "At a $24,000 monthly burn, adding an $11,000 monthly salary increases near-term burn before the company has met its stated cash milestone."
+      ]
+    },
+    "outcome": "The sprint raised sync success to 97.2% by day 24 and held it above 95% for 30 days; the customer paid $48,000 on day 55, and the founders deferred the sales hire until the cash cleared.",
+    "skill_ids": [
+      "fnd_burn_rate_and_runway"
+    ]
+  },
+  {
+    "id": "case_17",
+    "title": "The Launch Date Before the Reliability Bar",
+    "situation": "A team has announced a public launch in three weeks. In a 40-person beta, 9 users hit a data-export error during the last week, and median support response is 19 hours against a planned four-hour target. The team has $28,000 in cash, spends $16,000 monthly, and a trade newsletter offered a launch-day placement that reaches about 8,000 subscribers.",
+    "question": "How should the founders handle the announced launch date?",
+    "options": {
+      "cancel_placement": "Give up the booked newsletter placement and wait until every beta user reports completing an export without assistance or errors.",
+      "launch_as_planned": "Keep the announced date and assign a support lead to handle launch-week export failures.",
+      "quiet_launch": "Ship to the beta group as scheduled, then open publicly once export reliability and response time meet targets."
+    },
+    "expert": {
+      "decision": "quiet_launch",
+      "reasons": [
+        "Nine of 40 beta users saw an export error, so the core path has a 22.5% observed failure incidence in the latest week.",
+        "With $28,000 cash and $16,000 monthly spend, a contained release preserves the chance to use the 8,000-subscriber placement after the team can support the added traffic."
+      ]
+    },
+    "outcome": "The team delayed the public announcement by 12 days, reduced export failures to 1 of 120 attempts, and cut median support response to 3.5 hours; the newsletter then sent 1,640 visitors, of whom 126 started a trial.",
+    "skill_ids": [
+      "fnd_a_first_version_iterating"
+    ]
+  },
+  {
+    "id": "case_18",
+    "title": "The Custom Scope That Keeps Growing",
+    "situation": "A six-person inventory software startup has $72,000 cash and spends $18,000 monthly. Its largest customer pays $6,000 monthly but has requested a custom approval workflow estimated at 160 engineering hours; the request has expanded twice from an original 40-hour estimate. The customer says it may add 30 seats at $80 each per month if the workflow ships, but has not signed an order.",
+    "question": "How should the founders respond to the expanded custom request?",
+    "options": {
+      "build_full_scope": "Take on the 160-hour build and ask the account lead to negotiate for the additional seats.",
+      "cap_and_price": "Offer a separate fixed-fee 40-hour phase. Require a signed change order before starting any work outside that first phase.",
+      "decline_entirely": "Decline the expansion request, end custom work for the account, and keep the customer on the standard roadmap and support plan."
+    },
+    "expert": {
+      "decision": "cap_and_price",
+      "reasons": [
+        "The estimate has grown from 40 to 160 hours, while the 30-seat expansion would add at most $2,400 monthly and remains unsigned.",
+        "The customer already pays $6,000 monthly, so a priced first phase gives both sides a bounded way to test value without committing four times the original engineering estimate."
+      ]
+    },
+    "outcome": "The customer signed a $7,500 fixed-fee 40-hour phase and a conditional 30-seat order starting only after acceptance; the first phase shipped in 38 hours, and the added seats contributed $2,400 monthly.",
+    "skill_ids": [
+      "fnd_scoping_an_mvp"
+    ]
+  },
+  {
+    "id": "case_19",
+    "title": "Preorders Before the Production Deposit",
+    "situation": "A hardware team has 180 email signups and a factory quote requiring a $36,000 non-refundable deposit for a 1,000-unit run. Each unit costs $42 to make and is planned to sell for $89. The team has $50,000 in cash, monthly operating costs of $12,000, and no confirmed orders; the factory will hold the quoted slot for 21 days.",
+    "question": "What should the founders do before committing to production?",
+    "options": {
+      "collect_paid_preorders": "Require 500 paid preorders and enough net receipts for the $42,000 bill before committing, with clear delivery and refund terms.",
+      "order_small_batch": "Ask the factory to quote a 200-unit run at a higher unit cost, and use the smaller batch to test sales at the planned price.",
+      "place_deposit": "Pay the $36,000 deposit to hold the factory slot, then open orders at $89 while production is already scheduled."
+    },
+    "expert": {
+      "decision": "collect_paid_preorders",
+      "reasons": [
+        "The 180 signups are not purchase commitments, and the $36,000 deposit is non-refundable against only $50,000 cash and $12,000 monthly costs.",
+        "A paid preorder measures conversion at the planned $89 price before the team puts most of its cash into a 1,000-unit run."
+      ]
+    },
+    "outcome": "In 18 days, 520 customers paid $89 under a stated eight-week delivery window. The team paid the $36,000 deposit from $46,280 in receipts and held $9,080 after $1,200 in fees. It reserved $6,000 for the final factory payment and sent preorder customers weekly production updates.",
+    "skill_ids": [
+      "fnd_problem_solution_fit"
+    ]
+  },
+  {
+    "id": "case_20",
+    "title": "Retiring a Feature With a Small Loyal Cohort",
+    "situation": "A collaboration app has 2,400 weekly active users. Its PDF annotation feature is used weekly by 36 accounts, including 8 of its 20 highest-revenue customers, and costs $7,500 per quarter in maintenance. The team has a six-week deadline to complete a permissions redesign estimated at 240 engineering hours; annotation fixes take about 30 hours each month.",
+    "question": "How should the team decide what to do with PDF annotation?",
+    "options": {
+      "keep_and_expand": "Keep annotation supported and reserve monthly maintenance time during the permissions redesign.",
+      "measure_usage": "Give affected accounts an export or migration window, then review customer retention and support needs before retiring PDF annotation.",
+      "retire_now": "Retire annotation now, notify all 36 active accounts when it closes, and put the freed maintenance hours into the permissions redesign."
+    },
+    "expert": {
+      "decision": "measure_usage",
+      "reasons": [
+        "Only 36 of 2,400 weekly active users use annotation, but 8 of the 20 highest-revenue accounts are in that cohort, so aggregate usage alone misses material account risk.",
+        "The 30 monthly maintenance hours compete with a 240-hour redesign due in six weeks, while a short migration window can reveal whether affected accounts will leave or accept alternatives."
+      ]
+    },
+    "outcome": "After a four-week migration window, 31 of 36 accounts exported their files, 3 accepted a supported alternative, and 2 of the 8 high-revenue accounts requested a paid extension; the team retired annotation for the remaining cohort and finished the redesign on schedule.",
+    "skill_ids": [
+      "fnd_retention_and_cohorts"
+    ]
+  }
+]

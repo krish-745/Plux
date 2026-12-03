@@ -1,0 +1,55 @@
+{
+  "course_id": "CSX37",
+  "course_name": "Social Networks",
+  "course_type": "DE",
+  "semester": 7,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "sn_intro", "name": "Introduction to social networks", "source": "syllabus", "children": [
+      {"id": "sn_mining_tasks", "name": "Social network mining tasks with real-world examples", "source": "syllabus"},
+      {"id": "sn_data_bias", "name": "Data characteristics and sampling biases", "source": "syllabus", "requires": ["sampling_distributions"]},
+      {"id": "sn_as_graphs", "name": "Social networks as graphs", "source": "syllabus", "requires": ["graph_terminology"]}
+    ]},
+    {"id": "network_models", "name": "Random graph models and degree distributions", "source": "syllabus", "children": [
+      {"id": "degree_distributions", "name": "Degree distributions and power laws", "source": "syllabus", "requires": ["handshaking_degree", "pmf_pdf"]},
+      {"id": "random_graph_models", "name": "Random graph models", "source": "syllabus", "children": [
+        {"id": "erdos_renyi", "name": "Erdős-Rényi random graphs", "source": "syllabus", "requires": ["binomial_distribution", "graph_terminology"]},
+        {"id": "preferential_attachment", "name": "Preferential attachment and scale-free networks", "source": "syllabus", "requires": ["degree_distributions"]},
+        {"id": "small_world", "name": "Small-world networks", "source": "syllabus", "requires": ["erdos_renyi"]},
+        {"id": "stochastic_block_model", "name": "Stochastic block models", "source": "syllabus", "requires": ["erdos_renyi"]},
+        {"id": "kronecker_graphs", "name": "Kronecker graphs", "source": "syllabus", "requires": ["erdos_renyi", "matrix_operations"]}
+      ]},
+      {"id": "evolving_networks", "name": "Models of evolving networks", "source": "syllabus", "requires": ["preferential_attachment"]}
+    ]},
+    {"id": "sn_node_metrics", "name": "Node metrics, ranking and visualisation", "source": "syllabus", "children": [
+      {"id": "centrality_measures", "name": "Degree, closeness, betweenness and eigenvector centrality", "source": "syllabus", "requires": ["bfs_unweighted_shortest_path", "eigenvalues_eigenvectors"]},
+      {"ref": "web_search_link_analysis"},
+      {"id": "graph_visualization", "name": "Graph visualisation and layouts", "source": "syllabus", "requires": ["sn_as_graphs"]}
+    ]},
+    {"id": "sn_processing", "name": "Social network exploration and processing", "source": "syllabus", "children": [
+      {"id": "graph_kernels_classification", "name": "Graph kernels and graph classification", "source": "syllabus", "requires": ["kernel_trick", "sn_as_graphs"]},
+      {"id": "community_detection", "name": "Community detection", "source": "syllabus", "children": [
+        {"id": "modularity", "name": "Modularity", "requires": ["sn_as_graphs"]},
+        {"id": "louvain_girvan_newman", "name": "Louvain and Girvan-Newman algorithms", "requires": ["modularity", "centrality_measures"]}
+      ]},
+      {"id": "k_core_degeneracy", "name": "Degeneracy and k-cores for outliers and centrality", "source": "syllabus", "requires": ["handshaking_degree"]},
+      {"id": "graph_partitioning", "name": "Graph partitioning and clustering of social graphs", "source": "syllabus", "requires": ["modularity"]}
+    ]},
+    {"id": "information_diffusion", "name": "Information diffusion", "source": "syllabus", "children": [
+      {"id": "cascades_threshold_models", "name": "Cascading behaviour: threshold and independent cascade models", "source": "syllabus", "requires": ["sn_as_graphs", "conditional_probability_bayes"]},
+      {"id": "epidemic_models", "name": "Epidemic models: SI, SIS, SIR", "source": "syllabus", "requires": ["cascades_threshold_models", "separable_linear_first_order"]},
+      {"id": "influence_maximization", "name": "Influence maximisation and submodularity", "source": "syllabus", "requires": ["cascades_threshold_models", "greedy_choice_property"]},
+      {"id": "outbreak_detection", "name": "Outbreak detection", "source": "syllabus", "requires": ["influence_maximization"]},
+      {"id": "heterogeneous_networks", "name": "Heterogeneous social network mining", "source": "syllabus", "requires": ["sn_as_graphs"]}
+    ]},
+    {"id": "opinion_dynamics", "name": "Opinion analysis on social networks", "source": "syllabus", "children": [
+      {"id": "contagion_opinion_formation", "name": "Contagion and opinion formation models", "source": "syllabus", "requires": ["cascades_threshold_models"]},
+      {"id": "coordination_cooperation", "name": "Coordination and cooperation games on networks", "source": "syllabus", "requires": ["saddle_point_pure"]}
+    ]},
+    {"id": "dynamic_networks", "name": "Dynamic networks, link prediction and social learning", "source": "syllabus", "children": [
+      {"id": "link_prediction", "name": "Link prediction with similarity heuristics and classifiers", "source": "syllabus", "requires": ["sn_as_graphs", "classification_metrics"]},
+      {"id": "social_learning", "name": "Social learning on networks", "source": "syllabus", "requires": ["contagion_opinion_formation"]}
+    ]}
+  ]
+}

@@ -1,0 +1,3472 @@
+[
+ {
+  "id": "n_csx03_0667db_51270da2",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Dijkstra definition and core approach",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_c8d278af",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Dijkstra worked example: first updates",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_3f2a1f99",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Dijkstra example: removing minimum vertex",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_b6e4b66b",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Dijkstra example: relaxing neighbours of B",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_cef71a2a",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Dijkstra example: relaxing neighbours of C",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_c2c6e046",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Dijkstra example: table after vertex C",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_3a41659f",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Dijkstra example: relaxing neighbours of E",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_29666acc",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Dijkstra example: second E relaxation",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_93379d92",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Dijkstra example: relaxing neighbours of G",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_9d934001",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Dijkstra example: relaxing neighbours of F",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_baadef0c",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Dijkstra example: F update, continued",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_7acab0c2",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Dijkstra example: final distances",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_eb06965e",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Dijkstra basic pseudocode",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_a1322502",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Dijkstra time complexity by implementation",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 0.5
+   },
+   {
+    "skill": "binary_heap",
+    "w": 0.3
+   },
+   {
+    "skill": "big_o",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_0c10e399",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Second example: five-node graph, set S",
+  "pages": [
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_eef406ea",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Second example: distances and source set",
+  "pages": [
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_94b94933",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Second example: visited set update",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_0667db_8d12f532",
+  "course_id": "CSX03",
+  "from_source": "src_0667db0dab1d",
+  "title": "Second example: final visited set",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "dijkstra",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_077c14_f24afa77",
+  "course_id": "CSX03",
+  "from_source": "src_077c148d699b",
+  "title": "Stack definition and basic operations",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "stack_operations",
+    "w": 0.7
+   },
+   {
+    "skill": "ds_classification",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_077c14_5a33fa77",
+  "course_id": "CSX03",
+  "from_source": "src_077c148d699b",
+  "title": "Array stack: push, pop, trade-offs",
+  "pages": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "stack_implementations",
+    "w": 0.6
+   },
+   {
+    "skill": "stack_operations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_077c14_df43da7e",
+  "course_id": "CSX03",
+  "from_source": "src_077c148d699b",
+  "title": "Linked-list stack: push, pop, comparison",
+  "pages": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "stack_implementations",
+    "w": 0.6
+   },
+   {
+    "skill": "array_vs_linked_list",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_077c14_3e6094f4",
+  "course_id": "CSX03",
+  "from_source": "src_077c148d699b",
+  "title": "Stack applications: reverse, parentheses",
+  "pages": [
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "stack_applications",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_077c14_b4353947",
+  "course_id": "CSX03",
+  "from_source": "src_077c148d699b",
+  "title": "Stack push pseudocode and complexity",
+  "pages": [
+   17,
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "stack_operations",
+    "w": 0.7
+   },
+   {
+    "skill": "big_o",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_077c14_6add86a7",
+  "course_id": "CSX03",
+  "from_source": "src_077c148d699b",
+  "title": "Array stack in C: push, pop, peek",
+  "pages": [
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "stack_implementations",
+    "w": 0.6
+   },
+   {
+    "skill": "c_function_definition_call",
+    "w": 0.2
+   },
+   {
+    "skill": "c_1d_arrays",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_077c14_b37fed0b",
+  "course_id": "CSX03",
+  "from_source": "src_077c148d699b",
+  "title": "Linked-list stack in C",
+  "pages": [
+   26,
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "stack_implementations",
+    "w": 0.5
+   },
+   {
+    "skill": "c_struct_pointers",
+    "w": 0.3
+   },
+   {
+    "skill": "c_malloc_calloc",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_04e281a4",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Circular linked list: definition and types",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_2c98d41e",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Singly and doubly circular lists, pros and cons",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   },
+   {
+    "skill": "doubly_linked_list",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_97cc5e1d",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Circular list memory layout as a table",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_856872c5",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Operations overview and insertion at front",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.7
+   },
+   {
+    "skill": "singly_linked_list",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_08bfb3eb",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Walking pointer to the last node",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   },
+   {
+    "skill": "singly_linked_list",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_28dd4b11",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Linking the new node to the header",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   },
+   {
+    "skill": "singly_linked_list",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_17951a32",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Algorithm for inserting at the front",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   },
+   {
+    "skill": "big_o",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_98f71239",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Insertion at the end: temporary pointer",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   },
+   {
+    "skill": "singly_linked_list",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_5b9eb2d8",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Walking pointer to the last node for insertion",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   },
+   {
+    "skill": "singly_linked_list",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_61eddd17",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Linking the new last node into the list",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   },
+   {
+    "skill": "big_o",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_782d5b4a",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Deletion cases and deleting the first node",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   },
+   {
+    "skill": "singly_linked_list",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_9347937c",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Walking pointer for deleting the first node",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   },
+   {
+    "skill": "singly_linked_list",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_46cde6c6",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Relinking the last node to the second node",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   },
+   {
+    "skill": "singly_linked_list",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_3627f5ff",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Destroying the first node and its algorithm",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   },
+   {
+    "skill": "big_o",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_349e2f1a",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Setting up pointers for deleting the last node",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   },
+   {
+    "skill": "singly_linked_list",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_8a51bc30",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Walking ptr and preptr to the last node",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   },
+   {
+    "skill": "singly_linked_list",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_da787df0",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Unlinking the last node from the list",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   },
+   {
+    "skill": "singly_linked_list",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_0c7cec80",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Destroying the last node and its algorithm",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   },
+   {
+    "skill": "big_o",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_28d6e394",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Traversal algorithm for circular lists",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_f0573561",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Displaying a circular list step by step",
+  "pages": [
+   29
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_0609dbfd",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Displaying a circular list: stop at last node",
+  "pages": [
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_09eb9e_de8682e0",
+  "course_id": "CSX03",
+  "from_source": "src_09eb9ec38644",
+  "title": "Josephus problem on a circular list",
+  "pages": [
+   32,
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "circular_linked_list",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_2ac938_ee61c8f5",
+  "course_id": "CSX03",
+  "from_source": "src_2ac9385f718a",
+  "title": "Rooted trees and their nodes",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "tree_terminology",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_2ac938_bfd2197a",
+  "course_id": "CSX03",
+  "from_source": "src_2ac9385f718a",
+  "title": "Trees as hierarchies: organisation chart example",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "tree_terminology",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_2ac938_021433d4",
+  "course_id": "CSX03",
+  "from_source": "src_2ac9385f718a",
+  "title": "Children, parents, degree and siblings",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "tree_terminology",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_2ac938_59004891",
+  "course_id": "CSX03",
+  "from_source": "src_2ac9385f718a",
+  "title": "Root, paths, depth and height",
+  "pages": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "tree_terminology",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_2ac938_4a636da9",
+  "course_id": "CSX03",
+  "from_source": "src_2ac9385f718a",
+  "title": "Ancestors, descendants and recursive trees",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "tree_terminology",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_2ac938_ed64939a",
+  "course_id": "CSX03",
+  "from_source": "src_2ac9385f718a",
+  "title": "Binary trees and expression trees",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "tree_terminology",
+    "w": 0.7
+   },
+   {
+    "skill": "binary_tree_representation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_2ac938_bc1e0ecf",
+  "course_id": "CSX03",
+  "from_source": "src_2ac9385f718a",
+  "title": "Leaves and height of proper binary trees",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "tree_terminology",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_2ac938_cda34089",
+  "course_id": "CSX03",
+  "from_source": "src_2ac9385f718a",
+  "title": "Counting internal nodes and total nodes",
+  "pages": [
+   19,
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "tree_terminology",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_2ac938_dcd59329",
+  "course_id": "CSX03",
+  "from_source": "src_2ac9385f718a",
+  "title": "Height from node count; full and complete trees",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "tree_terminology",
+    "w": 0.6
+   },
+   {
+    "skill": "binary_tree_representation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_2ac938_50270596",
+  "course_id": "CSX03",
+  "from_source": "src_2ac9385f718a",
+  "title": "Declaring a binary tree node in C",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "binary_tree_representation",
+    "w": 0.7
+   },
+   {
+    "skill": "c_struct_pointers",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_2ac938_e978ed9c",
+  "course_id": "CSX03",
+  "from_source": "src_2ac9385f718a",
+  "title": "Traversal kinds and a worked example",
+  "pages": [
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "preorder_traversal",
+    "w": 0.3
+   },
+   {
+    "skill": "inorder_traversal",
+    "w": 0.3
+   },
+   {
+    "skill": "postorder_traversal",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_4aca85_bdbc4b60",
+  "course_id": "CSX03",
+  "from_source": "src_4aca85373317",
+  "title": "Binary search tree property and examples",
+  "pages": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "bst_search_insert",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_4aca85_45bfb71c",
+  "course_id": "CSX03",
+  "from_source": "src_4aca85373317",
+  "title": "Searching a binary search tree",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "bst_search_insert",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_4aca85_38244400",
+  "course_id": "CSX03",
+  "from_source": "src_4aca85373317",
+  "title": "Why balance matters and AVL definition",
+  "pages": [
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "avl_rotations",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_4aca85_e026fe9f",
+  "course_id": "CSX03",
+  "from_source": "src_4aca85373317",
+  "title": "Left rotation for right-heavy trees",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "avl_rotations",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_4aca85_ef8a06c3",
+  "course_id": "CSX03",
+  "from_source": "src_4aca85373317",
+  "title": "Right rotation for left-heavy trees",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "avl_rotations",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_4aca85_c15c59c0",
+  "course_id": "CSX03",
+  "from_source": "src_4aca85373317",
+  "title": "Left-right rotation: two steps",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "avl_rotations",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_4aca85_30307ebf",
+  "course_id": "CSX03",
+  "from_source": "src_4aca85373317",
+  "title": "Right-left rotation: two steps",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "avl_rotations",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_4aca85_a4203a2e",
+  "course_id": "CSX03",
+  "from_source": "src_4aca85373317",
+  "title": "Prototypical rebalancing examples",
+  "pages": [
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "avl_rotations",
+    "w": 0.5
+   },
+   {
+    "skill": "avl_insert_delete",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_4aca85_4c5c135c",
+  "course_id": "CSX03",
+  "from_source": "src_4aca85373317",
+  "title": "Insertion changes height by at most one",
+  "pages": [
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "avl_insert_delete",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_4aca85_74b58920",
+  "course_id": "CSX03",
+  "from_source": "src_4aca85373317",
+  "title": "Finding the unbalanced node after insertion",
+  "pages": [
+   28,
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "avl_insert_delete",
+    "w": 0.6
+   },
+   {
+    "skill": "avl_rotations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_4aca85_6b70d26d",
+  "course_id": "CSX03",
+  "from_source": "src_4aca85373317",
+  "title": "Fixing the lowest unbalanced node",
+  "pages": [
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "avl_rotations",
+    "w": 0.6
+   },
+   {
+    "skill": "avl_insert_delete",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_4aca85_782843ab",
+  "course_id": "CSX03",
+  "from_source": "src_4aca85373317",
+  "title": "Inserting 6 and tracing height changes",
+  "pages": [
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "avl_insert_delete",
+    "w": 0.7
+   },
+   {
+    "skill": "avl_rotations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_4aca85_0b92d5e6",
+  "course_id": "CSX03",
+  "from_source": "src_4aca85373317",
+  "title": "Right rotation at the root",
+  "pages": [
+   38
+  ],
+  "covers": [
+   {
+    "skill": "avl_rotations",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_4aca85_675ba687",
+  "course_id": "CSX03",
+  "from_source": "src_4aca85373317",
+  "title": "Exercise: build an AVL tree",
+  "pages": [
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "avl_insert_delete",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_a12a25_6c332825",
+  "course_id": "CSX03",
+  "from_source": "src_a12a2586115c",
+  "title": "Graph definition, directed and undirected",
+  "pages": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "graph_terminology",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_a12a25_0ce28d5f",
+  "course_id": "CSX03",
+  "from_source": "src_a12a2586115c",
+  "title": "Trees as graphs and graph terms",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "graph_terminology",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_a12a25_c40e63b7",
+  "course_id": "CSX03",
+  "from_source": "src_a12a2586115c",
+  "title": "Complete graphs and weighted graphs",
+  "pages": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "graph_terminology",
+    "w": 0.7
+   },
+   {
+    "skill": "big_o",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_a12a25_a734bdc4",
+  "course_id": "CSX03",
+  "from_source": "src_a12a2586115c",
+  "title": "Array-based graph implementation",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "adjacency_matrix",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_a12a25_d1023b64",
+  "course_id": "CSX03",
+  "from_source": "src_a12a2586115c",
+  "title": "Graph representation by adjacency matrix and list",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "adjacency_matrix",
+    "w": 0.5
+   },
+   {
+    "skill": "adjacency_list",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_a12a25_b2b2a7a1",
+  "course_id": "CSX03",
+  "from_source": "src_a12a2586115c",
+  "title": "Graph traversal idea, then BFS and DFS overview",
+  "pages": [
+   17,
+   18,
+   19,
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "bfs",
+    "w": 0.5
+   },
+   {
+    "skill": "dfs",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_a12a25_d2d39e71",
+  "course_id": "CSX03",
+  "from_source": "src_a12a2586115c",
+  "title": "BFS worked example: queue steps 3 to 5",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "bfs",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_a12a25_5d78e57c",
+  "course_id": "CSX03",
+  "from_source": "src_a12a2586115c",
+  "title": "BFS worked example end and BFS pseudocode",
+  "pages": [
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "bfs",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_a12a25_d9ae5bac",
+  "course_id": "CSX03",
+  "from_source": "src_a12a2586115c",
+  "title": "DFS definition and worked example start",
+  "pages": [
+   29,
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "dfs",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_a12a25_16a115f7",
+  "course_id": "CSX03",
+  "from_source": "src_a12a2586115c",
+  "title": "DFS worked example: stack steps 4 to 6",
+  "pages": [
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "dfs",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_a12a25_375b4bad",
+  "course_id": "CSX03",
+  "from_source": "src_a12a2586115c",
+  "title": "DFS pseudocode with explicit stack",
+  "pages": [
+   36
+  ],
+  "covers": [
+   {
+    "skill": "dfs",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_4facb6c1",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Doubly linked list node fields and structure",
+  "pages": [
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_95bad55a",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Creating a doubly linked list step by step",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_61f9b628",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Traversing a doubly linked list: first example",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_7fdf388c",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Traversing a doubly linked list: second example",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_ea50dc68",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Operations overview and insertion at first",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_714a251c",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Insertion at first: pointer update steps",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_36fe958b",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Worked example: inserting 45 at first",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_b03c4514",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Insertion at last: list and first steps",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_c86da94a",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Insertion at last: remaining steps",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_8c985421",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Worked example: inserting 45 at last",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_c77d9e8f",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Insert before a given element: first steps",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_eec5448d",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Insert before a given element: full steps",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_5e1627a4",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Worked example: inserting 36 before 5",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_b43497a5",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Insert before example: pointer diagram",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_2fedfdcc",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Insert before example and first-node case",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_b73f986e",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Insert after a given element: steps",
+  "pages": [
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_112ef4c2",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Insert after example: inserting 10 after 5",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_dc8f8cd9",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Insert after example: pointer updates",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_392a7d8b",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Insert after example: final pointer state",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_525cee67",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Insert after: special case, last node",
+  "pages": [
+   29
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_b4df3da3",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Deleting the first node, with steps",
+  "pages": [
+   30,
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_ee661386",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Worked example: deleting the first node",
+  "pages": [
+   34
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_c44f1dad",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Deleting the last node: steps",
+  "pages": [
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_4133f32a",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Worked example: deleting the last node",
+  "pages": [
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_e79c0dcb",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Deleting a node given its element: steps",
+  "pages": [
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_0c62ccbb",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Worked example: deleting element 8",
+  "pages": [
+   41,
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_af69b116",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Deleting the node after a given element",
+  "pages": [
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_b946ce9b",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Worked example: deleting after element 1",
+  "pages": [
+   46,
+   47,
+   48
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_c399c83e",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Deleting the node before a given element",
+  "pages": [
+   49,
+   50
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_1db7d570",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Worked example: deleting before element 9",
+  "pages": [
+   51,
+   52
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_1b58ad3a",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Special cases when deleting before an element",
+  "pages": [
+   53
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_e4233f_9c509319",
+  "course_id": "CSX03",
+  "from_source": "src_e4233f0d8720",
+  "title": "Complexity, advantages and disadvantages of DLL",
+  "pages": [
+   54,
+   55,
+   56
+  ],
+  "covers": [
+   {
+    "skill": "doubly_linked_list",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_077c14_cf0d1225",
+  "course_id": "CSX03",
+  "from_source": "src_077c148d699b",
+  "title": "Main driver for linked-list stack",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "stack_operations",
+    "w": 0.6
+   },
+   {
+    "skill": "stack_implementations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_077c14_e330f444",
+  "course_id": "CSX03",
+  "from_source": "src_077c148d699b",
+  "title": "Palindrome check using a stack",
+  "pages": [
+   34
+  ],
+  "covers": [
+   {
+    "skill": "stack_applications",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_077c14_24bbcc44",
+  "course_id": "CSX03",
+  "from_source": "src_077c148d699b",
+  "title": "Decimal to binary using a stack",
+  "pages": [
+   35
+  ],
+  "covers": [
+   {
+    "skill": "stack_applications",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_71739a_efe87746",
+  "course_id": "CSX03",
+  "from_source": "src_71739ab7275f",
+  "title": "Sorting classes: memory, comparison and stability",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "sort_properties",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_71739a_245bfb4b",
+  "course_id": "CSX03",
+  "from_source": "src_71739ab7275f",
+  "title": "Sorting classes: adaptive and recursive",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "sort_properties",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_71739a_21f8489b",
+  "course_id": "CSX03",
+  "from_source": "src_71739ab7275f",
+  "title": "Bubble sort: idea, passes and code",
+  "pages": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "bubble_sort",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_71739a_423c56ee",
+  "course_id": "CSX03",
+  "from_source": "src_71739ab7275f",
+  "title": "Bubble sort complexity and optimized version",
+  "pages": [
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "bubble_sort",
+    "w": 0.5
+   },
+   {
+    "skill": "big_o",
+    "w": 0.3
+   },
+   {
+    "skill": "sort_properties",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_71739a_ffb3ad71",
+  "course_id": "CSX03",
+  "from_source": "src_71739ab7275f",
+  "title": "Selection sort: idea, example and code",
+  "pages": [
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "selection_sort",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_71739a_ae0abe5f",
+  "course_id": "CSX03",
+  "from_source": "src_71739ab7275f",
+  "title": "Selection sort complexity and advantages",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "selection_sort",
+    "w": 0.5
+   },
+   {
+    "skill": "big_o",
+    "w": 0.3
+   },
+   {
+    "skill": "sort_properties",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_71739a_2858fc8c",
+  "course_id": "CSX03",
+  "from_source": "src_71739ab7275f",
+  "title": "Insertion sort idea and worked example",
+  "pages": [
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "insertion_sort",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_71739a_bd862986",
+  "course_id": "CSX03",
+  "from_source": "src_71739ab7275f",
+  "title": "Insertion sort code and complexity",
+  "pages": [
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "insertion_sort",
+    "w": 0.6
+   },
+   {
+    "skill": "big_o",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_777739_a72e8d68",
+  "course_id": "CSX03",
+  "from_source": "src_777739af4c5a",
+  "title": "Expressions, operator priority and infix notation",
+  "pages": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "c_operator_precedence",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_777739_9133cd19",
+  "course_id": "CSX03",
+  "from_source": "src_777739af4c5a",
+  "title": "Postfix notation and postfix evaluation",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "stack_applications",
+    "w": 0.8
+   },
+   {
+    "skill": "stack_operations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_777739_66e5059f",
+  "course_id": "CSX03",
+  "from_source": "src_777739af4c5a",
+  "title": "Prefix notation and prefix evaluation",
+  "pages": [
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "stack_applications",
+    "w": 0.8
+   },
+   {
+    "skill": "stack_operations",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_777739_ce675d81",
+  "course_id": "CSX03",
+  "from_source": "src_777739af4c5a",
+  "title": "Infix to postfix conversion algorithm",
+  "pages": [
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "stack_applications",
+    "w": 0.8
+   },
+   {
+    "skill": "c_operator_precedence",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_777739_32f182bf",
+  "course_id": "CSX03",
+  "from_source": "src_777739af4c5a",
+  "title": "Infix to postfix exercises with evaluation",
+  "pages": [
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "stack_applications",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_777739_7a8d402d",
+  "course_id": "CSX03",
+  "from_source": "src_777739af4c5a",
+  "title": "Infix conversion with an operator stack",
+  "pages": [
+   24,
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "stack_applications",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_17196c7b",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Stack ADT: idea and representation",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "stack_operations",
+    "w": 0.6
+   },
+   {
+    "skill": "stack_implementations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_28587c2c",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Stack ADT operations and push/pop diagrams",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "stack_operations",
+    "w": 0.6
+   },
+   {
+    "skill": "stack_implementations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_f5105375",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Stack push and pop on a linked list",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "stack_implementations",
+    "w": 0.6
+   },
+   {
+    "skill": "singly_linked_list",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_df3e8108",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Stack declaration, creation, push and pop in C",
+  "pages": [
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "stack_implementations",
+    "w": 0.6
+   },
+   {
+    "skill": "stack_operations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_d4be3117",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Checking stack empty and stack full",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "stack_operations",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_0f742fe9",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Complete stack programs in C",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "stack_implementations",
+    "w": 0.7
+   },
+   {
+    "skill": "c_struct_basics",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_dc1d413f",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Stack holding mixed int, float and string",
+  "pages": [
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "stack_implementations",
+    "w": 0.5
+   },
+   {
+    "skill": "c_unions",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_d9505402",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Stack applications: bracket matching",
+  "pages": [
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "stack_applications",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_8dde1fa2",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Infix, postfix and prefix notation examples",
+  "pages": [
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "stack_applications",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_cfcb54e3",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Postfix expression evaluation with a stack",
+  "pages": [
+   31
+  ],
+  "covers": [
+   {
+    "skill": "stack_applications",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_87eb7aa7",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Infix to postfix conversion algorithm",
+  "pages": [
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "stack_applications",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_4c5b322e",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Prefix evaluation and infix to prefix conversion",
+  "pages": [
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "stack_applications",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_f7744e2f",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Postfix to infix and queue introduction",
+  "pages": [
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "queue_operations",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_22023d1e",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Queue representation and queue operations",
+  "pages": [
+   43,
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "queue_operations",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_ca26aea7",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Queue as a linked list",
+  "pages": [
+   46,
+   47,
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "linked_queue",
+    "w": 0.7
+   },
+   {
+    "skill": "queue_operations",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_1d04dc46",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Linked-list queue enqueue and dequeue code",
+  "pages": [
+   50,
+   51
+  ],
+  "covers": [
+   {
+    "skill": "linked_queue",
+    "w": 0.6
+   },
+   {
+    "skill": "queue_operations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_67bdb68b",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Array queues and the circular queue",
+  "pages": [
+   52,
+   53,
+   54,
+   55,
+   56
+  ],
+  "covers": [
+   {
+    "skill": "circular_queue",
+    "w": 0.6
+   },
+   {
+    "skill": "queue_operations",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_40b130e5",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Queue applications and priority queue definition",
+  "pages": [
+   57,
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "priority_queue_adt",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx03_cf525a_a738a0bd",
+  "course_id": "CSX03",
+  "from_source": "src_cf525a6bd6ab",
+  "title": "Priority queue operations and array implementation",
+  "pages": [
+   60,
+   61,
+   62,
+   63,
+   64,
+   65
+  ],
+  "covers": [
+   {
+    "skill": "priority_queue_adt",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

@@ -1,0 +1,1053 @@
+{
+ "course": {
+  "id": "x_lib_docs_pandas",
+  "name": "pandas documentation (getting started, user guide)",
+  "url": null,
+  "licence": null,
+  "item": "lib_docs:pandas"
+ },
+ "resources": [
+  {
+   "id": "r_083952d1ccc2",
+   "title": "comparison with r",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/comparison/comparison_with_r.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_083952d1ccc2",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.6
+    },
+    {
+     "skill": "r_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a979199994b",
+   "title": "comparison with sas",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/comparison/comparison_with_sas.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_3a979199994b",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31d5f5838224",
+   "title": "comparison with spreadsheets",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/comparison/comparison_with_spreadsheets.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_31d5f5838224",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d88abe459c70",
+   "title": "comparison with spss",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/comparison/comparison_with_spss.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_d88abe459c70",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_18f3b5698902",
+   "title": "comparison with sql",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/comparison/comparison_with_sql.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_18f3b5698902",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_select_where",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90bff74ec9e5",
+   "title": "comparison with stata",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/comparison/comparison_with_stata.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_90bff74ec9e5",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8e7dfedb101",
+   "title": "column operations",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/comparison/includes/column_operations.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_a8e7dfedb101",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c784ba6168c",
+   "title": "construct dataframe",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/comparison/includes/construct_dataframe.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_8c784ba6168c",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b003a3b7b9b",
+   "title": "copies",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/comparison/includes/copies.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_9b003a3b7b9b",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c5a883b5389",
+   "title": "filtering",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/comparison/includes/filtering.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_3c5a883b5389",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f0f37e5120c",
+   "title": "find substring",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/comparison/includes/find_substring.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_1f0f37e5120c",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b803c225fa8",
+   "title": "merge",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/comparison/includes/merge.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_2b803c225fa8",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa96613ba5cb",
+   "title": "missing",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/comparison/includes/missing.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_aa96613ba5cb",
+   "covers": [
+    {
+     "skill": "data_cleaning_pandas",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eeb4f9d23f7e",
+   "title": "missing intro",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/comparison/includes/missing_intro.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_eeb4f9d23f7e",
+   "covers": [
+    {
+     "skill": "data_cleaning_pandas",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_451f181b683c",
+   "title": "nth word",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/comparison/includes/nth_word.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_451f181b683c",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a233d4cafd2",
+   "title": "time date",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/comparison/includes/time_date.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_2a233d4cafd2",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d375d7fc1def",
+   "title": "01 table oriented",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/intro_tutorials/01_table_oriented.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_d375d7fc1def",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f06c761b6f7b",
+   "title": "02 read write",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/intro_tutorials/02_read_write.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_f06c761b6f7b",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7450ea25a7ee",
+   "title": "03 subset data",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/intro_tutorials/03_subset_data.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_7450ea25a7ee",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c944ae97251",
+   "title": "04 plotting",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/intro_tutorials/04_plotting.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_0c944ae97251",
+   "covers": [
+    {
+     "skill": "matplotlib_plots",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69d1a61c0304",
+   "title": "05 add columns",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/intro_tutorials/05_add_columns.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_69d1a61c0304",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e80fa1f05f20",
+   "title": "06 calculate statistics",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/intro_tutorials/06_calculate_statistics.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_e80fa1f05f20",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.6
+    },
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d56ebbe6b7d",
+   "title": "07 reshape table layout",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/intro_tutorials/07_reshape_table_layout.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_7d56ebbe6b7d",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e2cdd924cb6",
+   "title": "08 combine dataframes",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/intro_tutorials/08_combine_dataframes.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_5e2cdd924cb6",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_035353cb5b70",
+   "title": "09 timeseries",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/intro_tutorials/09_timeseries.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_035353cb5b70",
+   "covers": [
+    {
+     "skill": "x_pandas_time_series",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8293cee2da3",
+   "title": "10 text data",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/intro_tutorials/10_text_data.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_e8293cee2da3",
+   "covers": [
+    {
+     "skill": "x_pandas_text_columns",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e9056264656",
+   "title": "overview",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/getting_started/overview.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_1e9056264656",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e00bfaffd32",
+   "title": "10min",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/10min.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_6e00bfaffd32",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_18ecbacb8286",
+   "title": "advanced",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/advanced.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_18ecbacb8286",
+   "covers": [
+    {
+     "skill": "x_pandas_multiindex",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b66ef2da1d4b",
+   "title": "basics",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/basics.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_b66ef2da1d4b",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_250c8eaf8467",
+   "title": "boolean",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/boolean.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_250c8eaf8467",
+   "covers": [
+    {
+     "skill": "x_pandas_categorical_nullable",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fc8da0e9a01",
+   "title": "categorical",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/categorical.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_6fc8da0e9a01",
+   "covers": [
+    {
+     "skill": "x_pandas_categorical_nullable",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6284138e1a32",
+   "title": "cookbook",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/cookbook.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_6284138e1a32",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3dccf080a440",
+   "title": "dsintro",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/dsintro.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_3dccf080a440",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd4dfc7c5094",
+   "title": "duplicates",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/duplicates.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_cd4dfc7c5094",
+   "covers": [
+    {
+     "skill": "x_pandas_multiindex",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_56b156eb1da4",
+   "title": "enhancingperf",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/enhancingperf.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_56b156eb1da4",
+   "covers": [
+    {
+     "skill": "x_pandas_udfs_performance",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4f825edcbfe",
+   "title": "gotchas",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/gotchas.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_e4f825edcbfe",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b801e4b74228",
+   "title": "groupby",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/groupby.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_b801e4b74228",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91b8fdb79f1f",
+   "title": "indexing",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/indexing.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_91b8fdb79f1f",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b512e56e87d1",
+   "title": "integer na",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/integer_na.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_b512e56e87d1",
+   "covers": [
+    {
+     "skill": "x_pandas_categorical_nullable",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_090450f06e57",
+   "title": "io",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/io.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_090450f06e57",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7478049f3432",
+   "title": "merging",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/merging.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_7478049f3432",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d06535e096dd",
+   "title": "migration",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/migration.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_d06535e096dd",
+   "covers": [
+    {
+     "skill": "x_pandas_copy_on_write",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95b4776a2447",
+   "title": "missing data",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/missing_data.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_95b4776a2447",
+   "covers": [
+    {
+     "skill": "data_cleaning_pandas",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb87e4c53aa7",
+   "title": "pyarrow",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/pyarrow.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_eb87e4c53aa7",
+   "covers": [
+    {
+     "skill": "x_pandas_arrow_dtypes",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0a1f1cda562",
+   "title": "reshaping",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/reshaping.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_b0a1f1cda562",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce746eab4f15",
+   "title": "scale",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/scale.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_ce746eab4f15",
+   "covers": [
+    {
+     "skill": "x_pandas_larger_than_memory",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_374ea61c4242",
+   "title": "sparse",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/sparse.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_374ea61c4242",
+   "covers": [
+    {
+     "skill": "x_pandas_sparse_structures",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3661d10c2bf1",
+   "title": "text",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/text.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_3661d10c2bf1",
+   "covers": [
+    {
+     "skill": "x_pandas_text_columns",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d6833a0a6cc",
+   "title": "timedeltas",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/timedeltas.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_3d6833a0a6cc",
+   "covers": [
+    {
+     "skill": "x_pandas_time_series",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e849351cc553",
+   "title": "timeseries",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/timeseries.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_e849351cc553",
+   "covers": [
+    {
+     "skill": "x_pandas_time_series",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f3630f46c25",
+   "title": "user defined functions",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/user_defined_functions.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_8f3630f46c25",
+   "covers": [
+    {
+     "skill": "x_pandas_udfs_performance",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_751c7666dd81",
+   "title": "visualization",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/visualization.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_751c7666dd81",
+   "covers": [
+    {
+     "skill": "matplotlib_plots",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31a2b8c1eb82",
+   "title": "window",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/pandas-dev/pandas/blob/f1cc1a1bc979b83e641facf72ec6526593d61420/doc/source/user_guide/window.rst",
+   "licence": "BSD-3-Clause",
+   "from_source": "xsrc_31a2b8c1eb82",
+   "covers": [
+    {
+     "skill": "x_pandas_rolling_windows",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

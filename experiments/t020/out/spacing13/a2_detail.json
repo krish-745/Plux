@@ -1,0 +1,322 @@
+{
+ "provenance": {
+  "harness": "sim-1@47df556",
+  "engine": "0f6e645"
+ },
+ "start": 0.85,
+ "days": 120,
+ "shapes": {
+  "sim1": {
+   "hlr_fit": {
+    "theta": [
+     1.0,
+     0.25,
+     -0.5
+    ],
+    "rows": 143351
+   },
+   "per_seed": {
+    "1": {
+     "fixed": {
+      "reviews_per_card": 42.352380952380955,
+      "retained": 0.10818342151675485,
+      "days_under": 107.01798941798941
+     },
+     "sm2": {
+      "reviews_per_card": 48.17566137566138,
+      "retained": 0.10567019400352734,
+      "days_under": 107.31957671957672
+     },
+     "fsrs": {
+      "reviews_per_card": 49.89206349206349,
+      "retained": 0.1097795414462081,
+      "days_under": 106.82645502645502
+     },
+     "hlr": {
+      "reviews_per_card": 120,
+      "retained": 0.4338800705467372,
+      "days_under": 67.93439153439154
+     }
+    },
+    "2": {
+     "fixed": {
+      "reviews_per_card": 40.91005291005291,
+      "retained": 0.10811287477954144,
+      "days_under": 107.02645502645503
+     },
+     "sm2": {
+      "reviews_per_card": 47.096296296296295,
+      "retained": 0.1048589065255732,
+      "days_under": 107.41693121693122
+     },
+     "fsrs": {
+      "reviews_per_card": 49.356613756613754,
+      "retained": 0.11335097001763668,
+      "days_under": 106.39788359788359
+     },
+     "hlr": {
+      "reviews_per_card": 120,
+      "retained": 0.43229276895943564,
+      "days_under": 68.12486772486773
+     }
+    },
+    "3": {
+     "fixed": {
+      "reviews_per_card": 41.46137566137566,
+      "retained": 0.10849206349206349,
+      "days_under": 106.98095238095237
+     },
+     "sm2": {
+      "reviews_per_card": 47.75661375661376,
+      "retained": 0.10540564373897707,
+      "days_under": 107.35132275132275
+     },
+     "fsrs": {
+      "reviews_per_card": 51.70582010582011,
+      "retained": 0.11184303350970018,
+      "days_under": 106.57883597883598
+     },
+     "hlr": {
+      "reviews_per_card": 120,
+      "retained": 0.4374514991181658,
+      "days_under": 67.5058201058201
+     }
+    }
+   }
+  },
+  "sim1_power": {
+   "hlr_fit": {
+    "theta": [
+     1.0,
+     0.25,
+     -0.5
+    ],
+    "rows": 153732
+   },
+   "per_seed": {
+    "1": {
+     "fixed": {
+      "reviews_per_card": 47.72592592592593,
+      "retained": 0.07907407407407407,
+      "days_under": 110.5111111111111
+     },
+     "sm2": {
+      "reviews_per_card": 54.212698412698415,
+      "retained": 0.07922398589065256,
+      "days_under": 110.4931216931217
+     },
+     "fsrs": {
+      "reviews_per_card": 53.68888888888889,
+      "retained": 0.08044973544973545,
+      "days_under": 110.34603174603174
+     },
+     "hlr": {
+      "reviews_per_card": 120,
+      "retained": 0.23062610229276895,
+      "days_under": 92.32486772486773
+     }
+    },
+    "2": {
+     "fixed": {
+      "reviews_per_card": 45.98835978835979,
+      "retained": 0.07888888888888888,
+      "days_under": 110.53333333333333
+     },
+     "sm2": {
+      "reviews_per_card": 52.85079365079365,
+      "retained": 0.07900352733686067,
+      "days_under": 110.51957671957672
+     },
+     "fsrs": {
+      "reviews_per_card": 53.7978835978836,
+      "retained": 0.0797442680776014,
+      "days_under": 110.43068783068783
+     },
+     "hlr": {
+      "reviews_per_card": 120,
+      "retained": 0.23222222222222222,
+      "days_under": 92.13333333333334
+     }
+    },
+    "3": {
+     "fixed": {
+      "reviews_per_card": 47.06560846560846,
+      "retained": 0.07890652557319223,
+      "days_under": 110.53121693121693
+     },
+     "sm2": {
+      "reviews_per_card": 53.79153439153439,
+      "retained": 0.07895943562610229,
+      "days_under": 110.52486772486772
+     },
+     "fsrs": {
+      "reviews_per_card": 56.13650793650794,
+      "retained": 0.08097883597883598,
+      "days_under": 110.28253968253968
+     },
+     "hlr": {
+      "reviews_per_card": 120,
+      "retained": 0.2320458553791887,
+      "days_under": 92.15449735449735
+     }
+    }
+   }
+  },
+  "sim1_spacing": {
+   "hlr_fit": {
+    "theta": [
+     3.5,
+     0.5,
+     -1.0
+    ],
+    "rows": 87020
+   },
+   "per_seed": {
+    "1": {
+     "fixed": {
+      "reviews_per_card": 18.713227513227512,
+      "retained": 0.35385361552028216,
+      "days_under": 77.53756613756613
+     },
+     "sm2": {
+      "reviews_per_card": 22.57989417989418,
+      "retained": 0.33650793650793653,
+      "days_under": 79.61904761904762
+     },
+     "fsrs": {
+      "reviews_per_card": 28.08783068783069,
+      "retained": 0.33171075837742503,
+      "days_under": 80.19470899470899
+     },
+     "hlr": {
+      "reviews_per_card": 56.17248677248677,
+      "retained": 0.9938888888888889,
+      "days_under": 0.7333333333333333
+     }
+    },
+    "2": {
+     "fixed": {
+      "reviews_per_card": 17.953439153439152,
+      "retained": 0.33663139329805997,
+      "days_under": 79.60423280423281
+     },
+     "sm2": {
+      "reviews_per_card": 21.753439153439153,
+      "retained": 0.326331569664903,
+      "days_under": 80.84021164021163
+     },
+     "fsrs": {
+      "reviews_per_card": 27.28253968253968,
+      "retained": 0.32839506172839505,
+      "days_under": 80.5925925925926
+     },
+     "hlr": {
+      "reviews_per_card": 55.03703703703704,
+      "retained": 0.9937389770723104,
+      "days_under": 0.7513227513227513
+     }
+    },
+    "3": {
+     "fixed": {
+      "reviews_per_card": 18.227513227513228,
+      "retained": 0.35302469135802467,
+      "days_under": 77.63703703703703
+     },
+     "sm2": {
+      "reviews_per_card": 21.805291005291004,
+      "retained": 0.34037918871252204,
+      "days_under": 79.15449735449735
+     },
+     "fsrs": {
+      "reviews_per_card": 27.812698412698413,
+      "retained": 0.34134920634920635,
+      "days_under": 79.03809523809524
+     },
+     "hlr": {
+      "reviews_per_card": 55.72910052910053,
+      "retained": 0.9940388007054674,
+      "days_under": 0.7153439153439154
+     }
+    }
+   }
+  },
+  "sim1_power_spacing": {
+   "hlr_fit": {
+    "theta": [
+     3.0,
+     0.5,
+     -1.0
+    ],
+    "rows": 92704
+   },
+   "per_seed": {
+    "1": {
+     "fixed": {
+      "reviews_per_card": 22.348148148148148,
+      "retained": 0.2171604938271605,
+      "days_under": 93.94074074074074
+     },
+     "sm2": {
+      "reviews_per_card": 26.312169312169313,
+      "retained": 0.24895061728395063,
+      "days_under": 90.12592592592593
+     },
+     "fsrs": {
+      "reviews_per_card": 30.591534391534392,
+      "retained": 0.2826543209876543,
+      "days_under": 86.08148148148148
+     },
+     "hlr": {
+      "reviews_per_card": 71.17777777777778,
+      "retained": 0.9961199294532628,
+      "days_under": 0.4656084656084656
+     }
+    },
+    "2": {
+     "fixed": {
+      "reviews_per_card": 21.605291005291004,
+      "retained": 0.21625220458553793,
+      "days_under": 94.04973544973545
+     },
+     "sm2": {
+      "reviews_per_card": 25.642328042328042,
+      "retained": 0.2341710758377425,
+      "days_under": 91.8994708994709
+     },
+     "fsrs": {
+      "reviews_per_card": 30.64761904761905,
+      "retained": 0.2820017636684303,
+      "days_under": 86.15978835978837
+     },
+     "hlr": {
+      "reviews_per_card": 69.66349206349206,
+      "retained": 0.9944885361552028,
+      "days_under": 0.6613756613756614
+     }
+    },
+    "3": {
+     "fixed": {
+      "reviews_per_card": 21.994708994708994,
+      "retained": 0.21978835978835978,
+      "days_under": 93.62539682539682
+     },
+     "sm2": {
+      "reviews_per_card": 25.84232804232804,
+      "retained": 0.242336860670194,
+      "days_under": 90.91957671957672
+     },
+     "fsrs": {
+      "reviews_per_card": 30.960846560846562,
+      "retained": 0.30171075837742506,
+      "days_under": 83.794708994709
+     },
+     "hlr": {
+      "reviews_per_card": 70.54603174603174,
+      "retained": 0.9957407407407407,
+      "days_under": 0.5111111111111111
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,15 @@
+# Context is the repo root; send only what the API image copies.
+**
+!app/**
+!engine/data/**
+!experiments/kg/**
+!experiments/prototype_1/**
+!kg/**
+!kb/migrations/**
+!prototype/__init__.py
+!prototype/api/**
+**/__pycache__
+**/.env
+**/*.log
+prototype/api/tests
+kg/spikes

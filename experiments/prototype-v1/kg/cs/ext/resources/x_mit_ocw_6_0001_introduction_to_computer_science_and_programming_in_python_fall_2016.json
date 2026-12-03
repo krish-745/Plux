@@ -1,0 +1,1295 @@
+{
+ "course": {
+  "id": "x_mit_ocw_6_0001_introduction_to_computer_science_and_programming_in_python_fall_2016",
+  "name": "Introduction to Computer Science and Programming in Python",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016"
+ },
+ "resources": [
+  {
+   "id": "r_5b03019efaff",
+   "title": "Introduction to Computer Science and Programming in Python: Method Call",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=_ax4eNMI9Dw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_432d4f4400b8",
+   "title": "Lecture 1",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/in-class-questions-and-video-solutions/lecture-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_432d4f4400b8",
+   "covers": [
+    {
+     "skill": "x_expressions_variables",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26d1bd5f1c42",
+   "title": "Lecture 1: Welcome",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_26d1bd5f1c42",
+   "covers": [
+    {
+     "skill": "x_expressions_variables",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c073e68a38c1",
+   "title": "Introduction to Computer Science and Programming in Python: Bindings",
+   "role": "video",
+   "ord": 5,
+   "url": "https://www.youtube.com/watch?v=EFCdr_43qmU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_expressions_variables",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f247a6fa03d0",
+   "title": "Introduction to Computer Science and Programming in Python: Python vs. Math",
+   "role": "video",
+   "ord": 7,
+   "url": "https://www.youtube.com/watch?v=F-_PKUUM-qY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_expressions_variables",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc36051585dc",
+   "title": "Introduction to Computer Science and Programming in Python: Shell vs. Editor",
+   "role": "video",
+   "ord": 8,
+   "url": "https://www.youtube.com/watch?v=Y6J8I056Ffw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_running_scripts",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22ac40adb61f",
+   "title": "Lecture 2",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/in-class-questions-and-video-solutions/lecture-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_22ac40adb61f",
+   "covers": [
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.4
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c65fb02d7a68",
+   "title": "Lecture 2: Branching, Iteration",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c65fb02d7a68",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.35
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.3
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fba214669add",
+   "title": "Introduction to Computer Science and Programming in Python: Branching",
+   "role": "video",
+   "ord": 12,
+   "url": "https://www.youtube.com/watch?v=jjbWNcIjmzc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd4092341dda",
+   "title": "Introduction to Computer Science and Programming in Python: Comparisons",
+   "role": "video",
+   "ord": 13,
+   "url": "https://www.youtube.com/watch?v=lniF6ys2CIk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_583f8b2c76d5",
+   "title": "Introduction to Computer Science and Programming in Python: For Loops",
+   "role": "video",
+   "ord": 14,
+   "url": "https://www.youtube.com/watch?v=mrvBnZIEsZY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_break_continue",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c281410a1e4c",
+   "title": "Introduction to Computer Science and Programming in Python: Lecture 2: Branching and Iteration",
+   "role": "video",
+   "ord": 15,
+   "url": "https://www.youtube.com/watch?v=0jljZRnHwOI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd8e0ac15152",
+   "title": "Introduction to Computer Science and Programming in Python: Strings",
+   "role": "video",
+   "ord": 16,
+   "url": "https://www.youtube.com/watch?v=w4uxYDPsjbw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e361936e55f",
+   "title": "Introduction to Computer Science and Programming in Python: While Loops",
+   "role": "video",
+   "ord": 17,
+   "url": "https://www.youtube.com/watch?v=P-0w8xWcnDQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fbbfde8b55a",
+   "title": "Lecture 3",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/in-class-questions-and-video-solutions/lecture-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6fbbfde8b55a",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    },
+    {
+     "skill": "c_break_continue",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa3357521ac4",
+   "title": "Lecture 3: String Manipulation, Guess-and-Check, Approximations, Bisection",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fa3357521ac4",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.3
+    },
+    {
+     "skill": "c_string_library",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1476e51509f1",
+   "title": "Introduction to Computer Science and Programming in Python: For Loops With Strings",
+   "role": "video",
+   "ord": 21,
+   "url": "https://www.youtube.com/watch?v=4WtaFLayz_w",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.6
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_07ca63e90f09",
+   "title": "Introduction to Computer Science and Programming in Python: Lecture 3: String Manipulation, Guess and Check, Approximations, Bisection",
+   "role": "video",
+   "ord": 22,
+   "url": "https://www.youtube.com/watch?v=SE4P7IVCunE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "binary_search",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5832bfe0c594",
+   "title": "Introduction to Computer Science and Programming in Python: String Manipulations",
+   "role": "video",
+   "ord": 23,
+   "url": "https://www.youtube.com/watch?v=-jjUoTiaSHw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_string_library",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4b4138b3c11",
+   "title": "Lecture 4",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/in-class-questions-and-video-solutions/lecture-4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a4b4138b3c11",
+   "covers": [
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eac916af74cd",
+   "title": "Lecture 4: Decomposition, Abstraction, Functions",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eac916af74cd",
+   "covers": [
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.4
+    },
+    {
+     "skill": "c_scope_lifetime",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_615f10b6458c",
+   "title": "Introduction to Computer Science and Programming in Python: Function Calls",
+   "role": "video",
+   "ord": 27,
+   "url": "https://www.youtube.com/watch?v=4gPwo38MNss",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42321e18c33f",
+   "title": "Introduction to Computer Science and Programming in Python: Functions as Arguments",
+   "role": "video",
+   "ord": 28,
+   "url": "https://www.youtube.com/watch?v=QaOHeMnpnmU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.7
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8cd0fd279b97",
+   "title": "Introduction to Computer Science and Programming in Python: Lecture 4: Decomposition, Abstraction, and Functions",
+   "role": "video",
+   "ord": 29,
+   "url": "https://www.youtube.com/watch?v=MjbuarJ7SE0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.3
+    },
+    {
+     "skill": "binary_search",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d492ed2bf8d4",
+   "title": "Lecture 5",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/in-class-questions-and-video-solutions/lecture-5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d492ed2bf8d4",
+   "covers": [
+    {
+     "skill": "x_list_aliasing_cloning",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tuples_immutability",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5f0a9da11b4",
+   "title": "Lecture 5: Tuples, Lists, Aliasing, Mutability, Cloning",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a5f0a9da11b4",
+   "covers": [
+    {
+     "skill": "x_list_aliasing_cloning",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tuples_immutability",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77c2346ec366",
+   "title": "Introduction to Computer Science and Programming in Python: Lecture 5: Tuples, Lists, Aliasing, Mutability, and Cloning",
+   "role": "video",
+   "ord": 33,
+   "url": "https://www.youtube.com/watch?v=RvRKT-jXvko",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "procedural_data_abstraction",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fd7199a33e92",
+   "title": "Introduction to Computer Science and Programming in Python: List Aliasing / Mutation",
+   "role": "video",
+   "ord": 34,
+   "url": "https://www.youtube.com/watch?v=FKp-6sojt9A",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_list_aliasing_cloning",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a618198cb08",
+   "title": "Introduction to Computer Science and Programming in Python: List Operations",
+   "role": "video",
+   "ord": 35,
+   "url": "https://www.youtube.com/watch?v=SrkqbLOQcEo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_lists_mutation",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_095e199bb656",
+   "title": "Introduction to Computer Science and Programming in Python: Simple Lists",
+   "role": "video",
+   "ord": 36,
+   "url": "https://www.youtube.com/watch?v=zYVWQpCitKQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_lists_mutation",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1dd7d219ad0",
+   "title": "Introduction to Computer Science and Programming in Python: Tuples",
+   "role": "video",
+   "ord": 37,
+   "url": "https://www.youtube.com/watch?v=ncpb4wIsQu8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_tuples_immutability",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1611c2187fb",
+   "title": "Lecture 6: Recursion, Dictionaries",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b1611c2187fb",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b321e76bf75",
+   "title": "Introduction to Computer Science and Programming in Python: Lecture 6: Recursion and Dictionaries",
+   "role": "video",
+   "ord": 39,
+   "url": "https://www.youtube.com/watch?v=WPSeyjX1-4s",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a0c38fd7a20",
+   "title": "Lecture 7",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/in-class-questions-and-video-solutions/lecture-7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5a0c38fd7a20",
+   "covers": [
+    {
+     "skill": "x_black_glass_box_testing",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ca469bae444",
+   "title": "Lecture 7: Testing, Debugging, Exceptions, Assertions",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1ca469bae444",
+   "covers": [
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.5
+    },
+    {
+     "skill": "c_error_handling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f7f7e595011",
+   "title": "Introduction to Computer Science and Programming in Python: Black Box and Glass Box Testing",
+   "role": "video",
+   "ord": 43,
+   "url": "https://www.youtube.com/watch?v=5McjE8e5gIg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_black_glass_box_testing",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_467a3e93e45c",
+   "title": "Introduction to Computer Science and Programming in Python: Errors",
+   "role": "video",
+   "ord": 44,
+   "url": "https://www.youtube.com/watch?v=-wz4iU2V-Yo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_compile_errors",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61415fa63f32",
+   "title": "Introduction to Computer Science and Programming in Python: Exceptions",
+   "role": "video",
+   "ord": 45,
+   "url": "https://www.youtube.com/watch?v=0Whyfs88TYE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "exceptions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f388820e99ab",
+   "title": "Introduction to Computer Science and Programming in Python: Lecture 7: Testing, Debugging, Exceptions, and Assertions",
+   "role": "video",
+   "ord": 46,
+   "url": "https://www.youtube.com/watch?v=9H6muyZjms0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.4
+    },
+    {
+     "skill": "exceptions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8151bb74f59",
+   "title": "Lecture 8",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/in-class-questions-and-video-solutions/lecture-8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a8151bb74f59",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.5
+    },
+    {
+     "skill": "defining_classes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a60be130dd79",
+   "title": "Lecture 8: Object Oriented Programming",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a60be130dd79",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9c659d8d776",
+   "title": "Introduction to Computer Science and Programming in Python: Class Definition",
+   "role": "video",
+   "ord": 50,
+   "url": "https://www.youtube.com/watch?v=vqn_yk5aFcI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "defining_classes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0f88a9e6db7",
+   "title": "Introduction to Computer Science and Programming in Python: Class Instance",
+   "role": "video",
+   "ord": 51,
+   "url": "https://www.youtube.com/watch?v=2__KumJsGXc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "constructors_destructors",
+     "w": 0.5
+    },
+    {
+     "skill": "defining_classes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_98ea54e14450",
+   "title": "Introduction to Computer Science and Programming in Python: Lecture 8: Object Oriented Programming",
+   "role": "video",
+   "ord": 52,
+   "url": "https://www.youtube.com/watch?v=-DP1i2ZU9gk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0dd0fe751e8",
+   "title": "Introduction to Computer Science and Programming in Python: Methods",
+   "role": "video",
+   "ord": 53,
+   "url": "https://www.youtube.com/watch?v=goalLDamePE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "defining_classes",
+     "w": 0.6
+    },
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_faed7a140d5d",
+   "title": "Introduction to Computer Science and Programming in Python: Special Methods",
+   "role": "video",
+   "ord": 54,
+   "url": "https://www.youtube.com/watch?v=qq7I2MQNrtU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_special_methods",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8613108925ad",
+   "title": "Lecture 9",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/pages/in-class-questions-and-video-solutions/lecture-9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8613108925ad",
+   "covers": [
+    {
+     "skill": "getters_setters_invariants",
+     "w": 0.5
+    },
+    {
+     "skill": "inheritance_basics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e6bcf03609b4",
+   "title": "Lecture 9: Python Classes and Inheritance",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e6bcf03609b4",
+   "covers": [
+    {
+     "skill": "getters_setters_invariants",
+     "w": 0.3
+    },
+    {
+     "skill": "inheritance_basics",
+     "w": 0.3
+    },
+    {
+     "skill": "static_members",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9599f9a95941",
+   "title": "Introduction to Computer Science and Programming in Python: Getters and Setters",
+   "role": "video",
+   "ord": 58,
+   "url": "https://www.youtube.com/watch?v=C_pgH5QhIZ8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "getters_setters_invariants",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_483a90db3ea7",
+   "title": "Introduction to Computer Science and Programming in Python: Lecture 9: Python Classes and Inheritance",
+   "role": "video",
+   "ord": 59,
+   "url": "https://www.youtube.com/watch?v=FlGjISF3l78",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "inheritance_basics",
+     "w": 0.3
+    },
+    {
+     "skill": "getters_setters_invariants",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e25c25c6a710",
+   "title": "Introduction to Computer Science and Programming in Python: Subclass",
+   "role": "video",
+   "ord": 60,
+   "url": "https://www.youtube.com/watch?v=8s0d87sjy1A",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "inheritance_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af7deaa0170f",
+   "title": "Lecture 10: Understanding Program Efficiency: 1",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec10/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_af7deaa0170f",
+   "covers": [
+    {
+     "skill": "big_o",
+     "w": 0.6
+    },
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5cc6619ab898",
+   "title": "Introduction to Computer Science and Programming in Python: Lecture 10: Understanding Program Efficiency, Part 1",
+   "role": "video",
+   "ord": 62,
+   "url": "https://www.youtube.com/watch?v=o9nW0uBqvEo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "big_o",
+     "w": 0.3
+    },
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3948d6cfc00b",
+   "title": "Lecture 11: Understanding Program Efficiency: 2",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec11/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3948d6cfc00b",
+   "covers": [
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.5
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5eed18d84a0c",
+   "title": "Introduction to Computer Science and Programming in Python: Lecture 11: Understanding Program Efficiency, Part 2",
+   "role": "video",
+   "ord": 64,
+   "url": "https://www.youtube.com/watch?v=7lQXYl_L28w",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.4
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_171c99744ae5",
+   "title": "Lecture 12: Searching and Sorting Algorithms",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec12/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_171c99744ae5",
+   "covers": [
+    {
+     "skill": "linear_search",
+     "w": 0.4
+    },
+    {
+     "skill": "binary_search",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f361c92ccc95",
+   "title": "Introduction to Computer Science and Programming in Python: Lecture 12: Searching and Sorting",
+   "role": "video",
+   "ord": 66,
+   "url": "https://www.youtube.com/watch?v=6LOwPhPDwVc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.3
+    },
+    {
+     "skill": "binary_search",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d9a486809853",
+   "title": "ax4eNMI9Dw (transcript)",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/ax4enmi9dw-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d9a486809853",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.6
+    },
+    {
+     "skill": "defining_classes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_612645f54952",
+   "title": "Problem Set 1",
+   "role": "practice",
+   "ord": 74,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_ps1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_612645f54952",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.4
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b89818b3330a",
+   "title": "Style Guide",
+   "role": "practice",
+   "ord": 75,
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_styleguide/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b89818b3330a",
+   "covers": [
+    {
+     "skill": "c_data_types",
+     "w": 0.4
+    },
+    {
+     "skill": "array_vs_linked_list",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

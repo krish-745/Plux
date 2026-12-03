@@ -1,0 +1,57 @@
+{
+ "course": {
+  "id": "x_distill_post_selforg_textures",
+  "name": "Distill: selforg textures",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--selforg-textures"
+ },
+ "resources": [
+  {
+   "id": "r_e9a284fb4a76",
+   "title": "article",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/distillpub/post--selforg-textures/blob/24ef9c1eaf3bda8360abc331d5d9509bb7b2a1f1/article.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e9a284fb4a76",
+   "covers": [
+    {
+     "skill": "x_ca_training_by_regeneration",
+     "w": 0.5
+    },
+    {
+     "skill": "x_ca_local_update_rules",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a03edf80e21d",
+   "title": "index",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/distillpub/post--selforg-textures/blob/24ef9c1eaf3bda8360abc331d5d9509bb7b2a1f1/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a03edf80e21d",
+   "covers": [
+    {
+     "skill": "x_ca_local_update_rules",
+     "w": 0.5
+    },
+    {
+     "skill": "x_ca_training_by_regeneration",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

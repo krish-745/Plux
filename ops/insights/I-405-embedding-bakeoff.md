@@ -45,3 +45,19 @@ links: [T030, D020, D002]
 **Open.**
 - Review the 38 draft rows, then rerun (the vectors are cached; a rerun costs nothing).
 - Rerun when the gold set grows past 50; with 42 rows a one-question swing decides between sizes.
+
+## Rerun at 768 (2026-11-30, tech-1)
+
+The endterm guidelines fix 768 dimensions (T034 A.1), so the sweep was rerun at 768 from the same cached vectors (no API calls): -large cut from 3072, -small from 1536.
+
+| Setting (RRF k = 30) | Skill r@5 | Skill MRR | Note r@5 | Note MRR | Page hit |
+| --- | --- | --- | --- | --- | --- |
+| large @ 3072 | 92.9 | 0.812 | 85.7 | 0.624 | 21 of 31 |
+| **large @ 768** | **90.5** | **0.807** | **85.7** | **0.590** | **21 of 31** |
+| large @ 256 | 92.9 | 0.800 | 88.1 | 0.602 | 21 of 31 |
+| small @ 768 | 88.1 | 0.788 | 81.0 | 0.637 | 20 of 29 |
+
+- **Chosen: large @ 768.** It is one question behind 3072 on skills and level on notes. Small stays weaker.
+- RRF k = 30 still holds at 768: k = 10 and 60 each find one fewer right note.
+- **Shipped** on `wbs/4.1-knowledge-graphs` (197f18a7) as plain JSON, `seed_data/vectors/text-embedding-3-large@768/` (25,147 rows). Rows are keyed by model name without the provider route, so `openai/` and `openrouter/openai/` both load it. Rows added since the sweep were embedded at 768 through LiteLLM.
+- The open items above still apply: the 38 draft gold rows need a review before these numbers are more than a direction.

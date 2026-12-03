@@ -1,9 +1,9 @@
 {
  "version": "bank v35",
- "bank_sha": "ca5b25067203c2cdefd2c49cb5710b24d0eb86dd7025c6b7c24a68e0bf82b6a3",
+ "bank_sha": "f8881a0c52cb0b6732888d0167debb81c87aafa66d492f38dea180a000b10133",
  "tiers": {
-  "machine-checked": 6522,
-  "proposed": 4566
+  "machine-checked": 6466,
+  "proposed": 4484
  },
  "counts": {
   "common": [
@@ -82,8 +82,14 @@
    {
     "source": "pyq",
     "format": "mcq",
+    "tier": "machine-checked",
+    "items": 56
+   },
+   {
+    "source": "pyq",
+    "format": "mcq",
     "tier": "proposed",
-    "items": 385
+    "items": 329
    },
    {
     "source": "pyq",
@@ -193,7 +199,7 @@
     "source": "generated",
     "format": "mcq",
     "tier": "machine-checked",
-    "items": 1728
+    "items": 1607
    },
    {
     "source": "generated",
@@ -205,7 +211,7 @@
     "source": "generated",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 1848
+    "items": 1831
    },
    {
     "source": "pyq",
@@ -222,8 +228,14 @@
    {
     "source": "pyq",
     "format": "mcq",
+    "tier": "machine-checked",
+    "items": 42
+   },
+   {
+    "source": "pyq",
+    "format": "mcq",
     "tier": "proposed",
-    "items": 128
+    "items": 86
    },
    {
     "source": "pyq",
@@ -287,13 +299,13 @@
     "source": "assignment",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 4
+    "items": 1
    },
    {
     "source": "assignment",
     "format": "numeric",
     "tier": "proposed",
-    "items": 32
+    "items": 35
    },
    {
     "source": "assignment",
@@ -329,13 +341,13 @@
     "source": "pyq",
     "format": "mcq",
     "tier": "machine-checked",
-    "items": 39
+    "items": 32
    },
    {
     "source": "pyq",
     "format": "mcq",
     "tier": "proposed",
-    "items": 59
+    "items": 66
    },
    {
     "source": "pyq",
@@ -507,13 +519,13 @@
     "source": "pyq",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 19
+    "items": 14
    },
    {
     "source": "pyq",
     "format": "numeric",
     "tier": "proposed",
-    "items": 268
+    "items": 273
    },
    {
     "source": "pyq",
@@ -542,14 +554,8 @@
    {
     "source": "tutorial",
     "format": "numeric",
-    "tier": "machine-checked",
-    "items": 1
-   },
-   {
-    "source": "tutorial",
-    "format": "numeric",
     "tier": "proposed",
-    "items": 61
+    "items": 62
    },
    {
     "source": "tutorial",
@@ -567,16 +573,16 @@
  },
  "gates": {
   "G1": {
-   "fail": 2000,
-   "pass": 9088
+   "fail": 2076,
+   "pass": 8874
   },
   "G3": {
    "fail (both solvers against the key)": 9,
-   "pass": 2060
+   "pass": 2041
   },
   "G4": {
    "not run (hand-anchored key)": 347,
-   "pass": 4575
+   "pass": 4437
   },
   "G2": "not built",
   "G5": "not built",
@@ -584,6 +590,32 @@
   "G7": "not built",
   "G8": "not built",
   "G9": "not built"
+ },
+ "g3_receipts": {
+  "legacy_receipts_matching_historical_bank": 2041,
+  "prompt_bound_receipts": 0,
+  "rejected_or_unmatched_receipts": 19,
+  "quarantined_item_ids": [
+   "q_csx02_ese2024_cf66a9_31",
+   "q_csx02_ese2024_cf66a9_42",
+   "q_hsx35_quiz_c92b4f_1",
+   "q_hsx35_quiz_c92b4f_2",
+   "q_hsx35_quiz_c92b4f_4",
+   "q_hsx35_quiz_c92b4f_5",
+   "q_hsx35_quiz_c92b4f_6",
+   "q_hsx35_quiz_c92b4f_7",
+   "q_hsx41_quiz_322434_11",
+   "q_hsx42_assignment2023_5e2382_1_2",
+   "q_hsx42_assignment2023_be7ab2_2_2",
+   "q_hsx42_assignment2023_be7ab2_2_3",
+   "q_mex13_tutorial_ce8fd1_6",
+   "q_mex17_other_319fae_12_2",
+   "q_mex17_other_319fae_12_23",
+   "q_mex17_other_319fae_12_29",
+   "q_mex17_other_319fae_12_30",
+   "q_mex17_other_319fae_12_32",
+   "q_phx01_tutorial_aba711_4"
+  ]
  },
  "quality_sample": {
   "sheet": "kg/audit/sheet.csv",
@@ -596,26 +628,26 @@
    {
     "goal": "goal_ai_engineer",
     "units": 316,
-    "units_with_3_machine_checked": 93,
-    "share": 0.2943
+    "units_with_3_machine_checked": 83,
+    "share": 0.2627
    },
    {
     "goal": "goal_gate_cs",
     "units": 738,
-    "units_with_3_machine_checked": 356,
-    "share": 0.4824
+    "units_with_3_machine_checked": 337,
+    "share": 0.4566
    },
    {
     "goal": "goal_quant",
     "units": 240,
-    "units_with_3_machine_checked": 152,
-    "share": 0.6333
+    "units_with_3_machine_checked": 154,
+    "share": 0.6417
    },
    {
     "goal": "goal_software_engineer",
     "units": 253,
-    "units_with_3_machine_checked": 58,
-    "share": 0.2292
+    "units_with_3_machine_checked": 57,
+    "share": 0.2253
    },
    {
     "goal": "goal_designer",
@@ -633,15 +665,8 @@
  },
  "generation_queue": {
   "cs": {
-   "skills_below_3": 774,
+   "skills_below_3": 790,
    "top": [
-    {
-     "skill": "c_function_definition_call",
-     "priority": 12,
-     "need": 1,
-     "dependents": 11,
-     "machine_checked": 2
-    },
     {
      "skill": "cfg_design",
      "priority": 8,
@@ -665,13 +690,6 @@
     },
     {
      "skill": "rules_of_inference",
-     "priority": 6,
-     "need": 1,
-     "dependents": 5,
-     "machine_checked": 0
-    },
-    {
-     "skill": "x_http_https",
      "priority": 6,
      "need": 1,
      "dependents": 5,
@@ -706,13 +724,6 @@
      "machine_checked": 0
     },
     {
-     "skill": "acid_properties",
-     "priority": 4,
-     "need": 1,
-     "dependents": 3,
-     "machine_checked": 0
-    },
-    {
      "skill": "c_free_and_leaks",
      "priority": 4,
      "need": 1,
@@ -731,7 +742,7 @@
      "priority": 4,
      "need": 1,
      "dependents": 3,
-     "machine_checked": 0
+     "machine_checked": 2
     },
     {
      "skill": "deadlock_conditions",
@@ -745,7 +756,7 @@
      "priority": 4,
      "need": 1,
      "dependents": 3,
-     "machine_checked": 0
+     "machine_checked": 1
     },
     {
      "skill": "ipv4_subnetting_cidr",
@@ -766,7 +777,7 @@
      "priority": 4,
      "need": 1,
      "dependents": 3,
-     "machine_checked": 0
+     "machine_checked": 1
     },
     {
      "skill": "normal_forms_1nf_3nf",
@@ -781,6 +792,20 @@
      "need": 1,
      "dependents": 3,
      "machine_checked": 0
+    },
+    {
+     "skill": "partial_orders",
+     "priority": 4,
+     "need": 1,
+     "dependents": 3,
+     "machine_checked": 0
+    },
+    {
+     "skill": "preorder_traversal",
+     "priority": 4,
+     "need": 1,
+     "dependents": 3,
+     "machine_checked": 1
     },
     {
      "skill": "relation_properties",
@@ -846,13 +871,6 @@
      "machine_checked": 1
     },
     {
-     "skill": "divide_and_conquer_pattern",
-     "priority": 3,
-     "need": 1,
-     "dependents": 2,
-     "machine_checked": 2
-    },
-    {
      "skill": "email_protocols",
      "priority": 3,
      "need": 1,
@@ -879,6 +897,13 @@
      "need": 1,
      "dependents": 2,
      "machine_checked": 0
+    },
+    {
+     "skill": "inorder_traversal",
+     "priority": 3,
+     "need": 1,
+     "dependents": 2,
+     "machine_checked": 1
     },
     {
      "skill": "lexer_from_automata",
@@ -986,13 +1011,6 @@
      "machine_checked": 0
     },
     {
-     "skill": "x_memoization_vs_tabulation",
-     "priority": 3,
-     "need": 1,
-     "dependents": 2,
-     "machine_checked": 0
-    },
-    {
      "skill": "x_race_conditions",
      "priority": 3,
      "need": 1,
@@ -1007,35 +1025,7 @@
      "machine_checked": 0
     },
     {
-     "skill": "knn",
-     "priority": 2.8,
-     "need": 0.7,
-     "dependents": 3,
-     "machine_checked": 0
-    },
-    {
      "skill": "mips_arithmetic_memory",
-     "priority": 2.8,
-     "need": 0.7,
-     "dependents": 3,
-     "machine_checked": 0
-    },
-    {
-     "skill": "naive_bayes_ai",
-     "priority": 2.8,
-     "need": 0.7,
-     "dependents": 3,
-     "machine_checked": 0
-    },
-    {
-     "skill": "nlp_named_entity_recognition",
-     "priority": 2.8,
-     "need": 0.7,
-     "dependents": 3,
-     "machine_checked": 0
-    },
-    {
-     "skill": "pca",
      "priority": 2.8,
      "need": 0.7,
      "dependents": 3,
@@ -1105,7 +1095,7 @@
      "machine_checked": 0
     },
     {
-     "skill": "feature_selection_methods",
+     "skill": "fermat_euler",
      "priority": 2.1,
      "need": 0.7,
      "dependents": 2,
@@ -1137,14 +1127,14 @@
      "priority": 2.1,
      "need": 0.7,
      "dependents": 2,
-     "machine_checked": 0
+     "machine_checked": 2
     },
     {
-     "skill": "matrix_factorization_embeddings",
+     "skill": "modular_inverse_crt",
      "priority": 2.1,
      "need": 0.7,
      "dependents": 2,
-     "machine_checked": 0
+     "machine_checked": 1
     },
     {
      "skill": "mvn_linear_functions",
@@ -1182,13 +1172,6 @@
      "machine_checked": 0
     },
     {
-     "skill": "x_javascript_typescript_closures",
-     "priority": 2.1,
-     "need": 0.7,
-     "dependents": 2,
-     "machine_checked": 0
-    },
-    {
      "skill": "x_node_js_express",
      "priority": 2.1,
      "need": 0.7,
@@ -1197,13 +1180,6 @@
     },
     {
      "skill": "x_oop_principles_encapsulation",
-     "priority": 2.1,
-     "need": 0.7,
-     "dependents": 2,
-     "machine_checked": 0
-    },
-    {
-     "skill": "x_promises_async_await",
      "priority": 2.1,
      "need": 0.7,
      "dependents": 2,
@@ -1221,7 +1197,7 @@
      "priority": 2,
      "need": 1,
      "dependents": 1,
-     "machine_checked": 0
+     "machine_checked": 2
     },
     {
      "skill": "cap_theorem",
@@ -1235,7 +1211,7 @@
      "priority": 2,
      "need": 1,
      "dependents": 1,
-     "machine_checked": 0
+     "machine_checked": 1
     },
     {
      "skill": "clr_lalr",
@@ -1330,6 +1306,62 @@
     },
     {
      "skill": "integrity_constraints",
+     "priority": 2,
+     "need": 1,
+     "dependents": 1,
+     "machine_checked": 0
+    },
+    {
+     "skill": "ipc",
+     "priority": 2,
+     "need": 1,
+     "dependents": 1,
+     "machine_checked": 0
+    },
+    {
+     "skill": "lstm",
+     "priority": 2.0,
+     "need": 0.4,
+     "dependents": 4,
+     "machine_checked": 1
+    },
+    {
+     "skill": "monitors_condition_variables",
+     "priority": 2,
+     "need": 1,
+     "dependents": 1,
+     "machine_checked": 0
+    },
+    {
+     "skill": "multi_cycle_datapath",
+     "priority": 2,
+     "need": 1,
+     "dependents": 1,
+     "machine_checked": 0
+    },
+    {
+     "skill": "nested_quantifiers",
+     "priority": 2,
+     "need": 1,
+     "dependents": 1,
+     "machine_checked": 0
+    },
+    {
+     "skill": "page_replacement",
+     "priority": 2,
+     "need": 1,
+     "dependents": 1,
+     "machine_checked": 0
+    },
+    {
+     "skill": "prim_mst",
+     "priority": 2,
+     "need": 1,
+     "dependents": 1,
+     "machine_checked": 2
+    },
+    {
+     "skill": "priority_round_robin",
      "priority": 2,
      "need": 1,
      "dependents": 1,
@@ -1560,7 +1592,7 @@
    ]
   },
   "econ": {
-   "skills_below_3": 1059,
+   "skills_below_3": 1060,
    "top": [
     {
      "skill": "clrm_assumptions",
@@ -2466,7 +2498,7 @@
    ]
   },
   "me": {
-   "skills_below_3": 984,
+   "skills_below_3": 986,
    "top": [
     {
      "skill": "differential_mass_momentum",
@@ -3036,6 +3068,13 @@
      "machine_checked": 0
     },
     {
+     "skill": "simple_compound_gear_train_ratio",
+     "priority": 9,
+     "need": 3,
+     "dependents": 2,
+     "machine_checked": 2
+    },
+    {
      "skill": "solenoid_valve_actuation",
      "priority": 9,
      "need": 3,
@@ -3156,13 +3195,6 @@
     },
     {
      "skill": "adhesive_wear_archard",
-     "priority": 4,
-     "need": 2,
-     "dependents": 1,
-     "machine_checked": 0
-    },
-    {
-     "skill": "aero_drag_force",
      "priority": 4,
      "need": 2,
      "dependents": 1,
@@ -3412,150 +3444,6 @@
   "g_ai_numeric_0118": 7,
   "g_ai_numeric_0119": 9,
   "g_ai_numeric_0120": 10,
-  "g_ai_units1_0001": 3,
-  "g_ai_units1_0002": 3,
-  "g_ai_units1_0003": 6,
-  "g_ai_units1_0004": 6,
-  "g_ai_units1_0005": 10,
-  "g_ai_units1_0006": 10,
-  "g_ai_units1_0007": 4,
-  "g_ai_units1_0008": 4,
-  "g_ai_units1_0009": 7,
-  "g_ai_units1_0010": 7,
-  "g_ai_units1_0011": 10,
-  "g_ai_units1_0012": 10,
-  "g_ai_units1_0013": 3,
-  "g_ai_units1_0014": 3,
-  "g_ai_units1_0015": 6,
-  "g_ai_units1_0016": 6,
-  "g_ai_units1_0017": 10,
-  "g_ai_units1_0018": 10,
-  "g_ai_units1_0019": 3,
-  "g_ai_units1_0020": 3,
-  "g_ai_units1_0021": 6,
-  "g_ai_units1_0022": 6,
-  "g_ai_units1_0023": 10,
-  "g_ai_units1_0024": 10,
-  "g_ai_units1_0025": 3,
-  "g_ai_units1_0026": 3,
-  "g_ai_units1_0027": 6,
-  "g_ai_units1_0028": 6,
-  "g_ai_units1_0029": 10,
-  "g_ai_units1_0030": 10,
-  "g_ai_units1_0031": 4,
-  "g_ai_units1_0032": 4,
-  "g_ai_units1_0033": 7,
-  "g_ai_units1_0034": 7,
-  "g_ai_units1_0035": 10,
-  "g_ai_units1_0036": 10,
-  "g_ai_units1_0037": 3,
-  "g_ai_units1_0038": 3,
-  "g_ai_units1_0039": 6,
-  "g_ai_units1_0040": 6,
-  "g_ai_units1_0041": 10,
-  "g_ai_units1_0042": 10,
-  "g_ai_units1_0043": 4,
-  "g_ai_units1_0044": 4,
-  "g_ai_units1_0045": 7,
-  "g_ai_units1_0046": 7,
-  "g_ai_units1_0047": 10,
-  "g_ai_units1_0048": 10,
-  "g_ai_units1_0049": 4,
-  "g_ai_units1_0050": 4,
-  "g_ai_units1_0051": 7,
-  "g_ai_units1_0052": 7,
-  "g_ai_units1_0053": 10,
-  "g_ai_units1_0054": 10,
-  "g_ai_units1_0055": 4,
-  "g_ai_units1_0056": 4,
-  "g_ai_units1_0057": 7,
-  "g_ai_units1_0058": 7,
-  "g_ai_units1_0059": 10,
-  "g_ai_units1_0060": 10,
-  "g_ai_units1_0061": 4,
-  "g_ai_units1_0062": 7,
-  "g_ai_units1_0063": 7,
-  "g_ai_units1_0064": 10,
-  "g_ai_units1_0065": 10,
-  "g_ai_units1_0066": 4,
-  "g_ai_units2_0001": 3,
-  "g_ai_units2_0002": 3,
-  "g_ai_units2_0003": 6,
-  "g_ai_units2_0004": 6,
-  "g_ai_units2_0005": 10,
-  "g_ai_units2_0006": 10,
-  "g_ai_units2_0007": 3,
-  "g_ai_units2_0008": 3,
-  "g_ai_units2_0009": 6,
-  "g_ai_units2_0010": 6,
-  "g_ai_units2_0011": 10,
-  "g_ai_units2_0012": 10,
-  "g_ai_units2_0013": 3,
-  "g_ai_units2_0014": 3,
-  "g_ai_units2_0015": 6,
-  "g_ai_units2_0016": 6,
-  "g_ai_units2_0017": 10,
-  "g_ai_units2_0018": 10,
-  "g_ai_units2_0019": 3,
-  "g_ai_units2_0020": 3,
-  "g_ai_units2_0021": 6,
-  "g_ai_units2_0022": 6,
-  "g_ai_units2_0023": 10,
-  "g_ai_units2_0024": 10,
-  "g_ai_units2_0025": 3,
-  "g_ai_units2_0026": 3,
-  "g_ai_units2_0027": 6,
-  "g_ai_units2_0028": 6,
-  "g_ai_units2_0029": 10,
-  "g_ai_units2_0030": 10,
-  "g_ai_units2_0031": 3,
-  "g_ai_units2_0032": 3,
-  "g_ai_units2_0033": 6,
-  "g_ai_units2_0034": 6,
-  "g_ai_units2_0035": 10,
-  "g_ai_units2_0036": 10,
-  "g_ai_units2_0037": 3,
-  "g_ai_units2_0038": 3,
-  "g_ai_units2_0039": 6,
-  "g_ai_units2_0040": 10,
-  "g_ai_units2_0041": 10,
-  "g_ai_units2_0042": 6,
-  "g_ai_units2_0043": 3,
-  "g_ai_units2_0044": 3,
-  "g_ai_units2_0045": 6,
-  "g_ai_units2_0046": 6,
-  "g_ai_units2_0047": 10,
-  "g_ai_units2_0048": 10,
-  "g_ai_units2_0049": 3,
-  "g_ai_units2_0050": 3,
-  "g_ai_units2_0051": 6,
-  "g_ai_units2_0052": 6,
-  "g_ai_units2_0053": 10,
-  "g_ai_units2_0054": 10,
-  "g_ai_units2_0055": 3,
-  "g_ai_units2_0056": 3,
-  "g_ai_units2_0057": 6,
-  "g_ai_units2_0058": 6,
-  "g_ai_units2_0059": 10,
-  "g_ai_units2_0060": 10,
-  "g_ai_units2_0061": 3,
-  "g_ai_units2_0062": 3,
-  "g_ai_units2_0063": 6,
-  "g_ai_units2_0064": 6,
-  "g_ai_units2_0065": 10,
-  "g_ai_units2_0066": 10,
-  "g_ai_units2_0067": 3,
-  "g_ai_units2_0068": 3,
-  "g_ai_units2_0069": 6,
-  "g_ai_units2_0070": 6,
-  "g_ai_units2_0071": 10,
-  "g_ai_units2_0072": 10,
-  "g_ai_units2_0073": 3,
-  "g_ai_units2_0074": 3,
-  "g_ai_units2_0075": 6,
-  "g_ai_units2_0076": 6,
-  "g_ai_units2_0077": 10,
-  "g_ai_units2_0078": 10,
   "g_cs_automata_0001": 4,
   "g_cs_automata_0002": 5,
   "g_cs_automata_0003": 3,
@@ -3652,120 +3540,6 @@
   "g_cs_core2_0046": 7,
   "g_cs_core2_0047": 7,
   "g_cs_core2_0048": 7,
-  "g_cs_gate_ds_0001": 10,
-  "g_cs_gate_ds_0002": 8,
-  "g_cs_gate_ds_0003": 5,
-  "g_cs_gate_ds_0004": 9,
-  "g_cs_gate_ds_0005": 2,
-  "g_cs_gate_ds_0006": 2,
-  "g_cs_gate_ds_0007": 2,
-  "g_cs_gate_ds_0008": 7,
-  "g_cs_gate_ds_0009": 5,
-  "g_cs_gate_ds_0010": 9,
-  "g_cs_gate_ds_0011": 9,
-  "g_cs_gate_ds_0012": 4,
-  "g_cs_gate_ds_0013": 7,
-  "g_cs_gate_ds_0014": 10,
-  "g_cs_gate_ds_0015": 2,
-  "g_cs_gate_ds_0016": 2,
-  "g_cs_gate_ds_0017": 5,
-  "g_cs_gate_ds_0018": 10,
-  "g_cs_gate_ds_0019": 3,
-  "g_cs_gate_ds_0020": 3,
-  "g_cs_gate_ds_0021": 7,
-  "g_cs_gate_ds_0022": 7,
-  "g_cs_gate_ds_0023": 9,
-  "g_cs_gate_ds_0024": 9,
-  "g_cs_gate_ds_0025": 8,
-  "g_cs_gate_ds_0026": 10,
-  "g_cs_gate_ds_0027": 4,
-  "g_cs_gate_ds_0028": 8,
-  "g_cs_gate_ds_0029": 4,
-  "g_cs_gate_ds_0030": 10,
-  "g_cs_gate_ds_0031": 8,
-  "g_cs_gate_ds_0032": 9,
-  "g_cs_gate_ds_0033": 3,
-  "g_cs_gate_ds_0034": 6,
-  "g_cs_gate_ds_0035": 4,
-  "g_cs_gate_ds_0036": 10,
-  "g_cs_gate_ds_0037": 8,
-  "g_cs_gate_ds_0038": 8,
-  "g_cs_gate_ds_0039": 3,
-  "g_cs_gate_ds_0040": 10,
-  "g_cs_gate_ds_0041": 10,
-  "g_cs_gate_ds_0042": 4,
-  "g_cs_gate_ds_0043": 3,
-  "g_cs_gate_ds_0044": 10,
-  "g_cs_gate_ds_0045": 4,
-  "g_cs_gate_ds_0046": 7,
-  "g_cs_gate_ds_0047": 9,
-  "g_cs_gate_ds_0048": 8,
-  "g_cs_gate_ds_0049": 5,
-  "g_cs_gate_ds_0050": 3,
-  "g_cs_gate_ds_0051": 7,
-  "g_cs_gate_ds_0052": 4,
-  "g_cs_gate_ds_0053": 9,
-  "g_cs_gate_ds_0054": 9,
-  "g_cs_gate_ds_0055": 7,
-  "g_cs_gate_ds_0056": 4,
-  "g_cs_gate_ds_0057": 4,
-  "g_cs_gate_ds_0058": 5,
-  "g_cs_gate_ds_0059": 9,
-  "g_cs_gate_ds_0060": 9,
-  "g_cs_gate_ds_0061": 4,
-  "g_cs_gate_ds_0062": 4,
-  "g_cs_gate_ds_0063": 5,
-  "g_cs_gate_ds_0064": 8,
-  "g_cs_gate_ds_0065": 9,
-  "g_cs_gate_ds_0066": 9,
-  "g_cs_gate_ds_0067": 7,
-  "g_cs_gate_ds_0068": 6,
-  "g_cs_gate_ds_0069": 4,
-  "g_cs_gate_ds_0070": 4,
-  "g_cs_gate_ds_0071": 9,
-  "g_cs_gate_ds_0072": 9,
-  "g_cs_gate_math_0001": 6,
-  "g_cs_gate_math_0002": 6,
-  "g_cs_gate_math_0003": 9,
-  "g_cs_gate_math_0004": 9,
-  "g_cs_gate_math_0005": 3,
-  "g_cs_gate_math_0006": 3,
-  "g_cs_gate_math_0007": 6,
-  "g_cs_gate_math_0008": 3,
-  "g_cs_gate_math_0009": 6,
-  "g_cs_gate_math_0010": 3,
-  "g_cs_gate_math_0011": 9,
-  "g_cs_gate_math_0012": 9,
-  "g_cs_gate_math_0013": 3,
-  "g_cs_gate_math_0014": 9,
-  "g_cs_gate_math_0015": 6,
-  "g_cs_gate_math_0016": 3,
-  "g_cs_gate_math_0017": 6,
-  "g_cs_gate_math_0018": 9,
-  "g_cs_gate_math_0019": 9,
-  "g_cs_gate_math_0020": 6,
-  "g_cs_gate_math_0021": 9,
-  "g_cs_gate_math_0022": 6,
-  "g_cs_gate_math_0023": 3,
-  "g_cs_gate_math_0024": 3,
-  "g_cs_gate_math_0025": 9,
-  "g_cs_gate_math_0026": 3,
-  "g_cs_gate_math_0027": 9,
-  "g_cs_gate_math_0028": 6,
-  "g_cs_gate_math_0029": 6,
-  "g_cs_gate_math_0030": 3,
-  "g_cs_gate_math_0031": 9,
-  "g_cs_gate_math_0032": 9,
-  "g_cs_gate_math_0033": 3,
-  "g_cs_gate_math_0034": 6,
-  "g_cs_gate_math_0035": 3,
-  "g_cs_gate_math_0036": 6,
-  "g_cs_gate_math_0037": 9,
-  "g_cs_gate_math_0038": 9,
-  "g_cs_gate_math_0039": 6,
-  "g_cs_gate_math_0040": 3,
-  "g_cs_gate_math_0041": 3,
-  "g_cs_gate_math_0042": 6,
   "g_cs_logic_0001": 9,
   "g_cs_logic_0002": 7,
   "g_cs_logic_0003": 5,
@@ -6624,6 +6398,126 @@
   "g_options_kelly_0102": 9,
   "g_options_kelly_0103": 9,
   "g_options_kelly_0104": 10,
+  "g_priority_ai_boosting_01": 3,
+  "g_priority_ai_boosting_02": 3,
+  "g_priority_ai_boosting_03": 5,
+  "g_priority_ai_boosting_04": 5,
+  "g_priority_ai_boosting_05": 8,
+  "g_priority_ai_boosting_06": 8,
+  "g_priority_ai_da_logistic_classification_01": 3,
+  "g_priority_ai_da_logistic_classification_02": 3,
+  "g_priority_ai_da_logistic_classification_03": 5,
+  "g_priority_ai_da_logistic_classification_04": 5,
+  "g_priority_ai_da_logistic_classification_05": 8,
+  "g_priority_ai_da_logistic_classification_06": 8,
+  "g_priority_ai_dropout_01": 3,
+  "g_priority_ai_dropout_02": 3,
+  "g_priority_ai_dropout_03": 5,
+  "g_priority_ai_dropout_04": 5,
+  "g_priority_ai_dropout_05": 8,
+  "g_priority_ai_dropout_06": 8,
+  "g_priority_ai_early_stopping_01": 3,
+  "g_priority_ai_early_stopping_02": 3,
+  "g_priority_ai_early_stopping_03": 5,
+  "g_priority_ai_early_stopping_04": 5,
+  "g_priority_ai_early_stopping_05": 8,
+  "g_priority_ai_early_stopping_06": 8,
+  "g_priority_ai_feature_selection_methods_01": 3,
+  "g_priority_ai_feature_selection_methods_02": 3,
+  "g_priority_ai_feature_selection_methods_03": 5,
+  "g_priority_ai_feature_selection_methods_04": 5,
+  "g_priority_ai_feature_selection_methods_05": 8,
+  "g_priority_ai_feature_selection_methods_06": 8,
+  "g_priority_ai_knn_01": 3,
+  "g_priority_ai_knn_02": 3,
+  "g_priority_ai_knn_03": 5,
+  "g_priority_ai_knn_04": 5,
+  "g_priority_ai_knn_05": 8,
+  "g_priority_ai_knn_06": 8,
+  "g_priority_ai_matrix_factorization_embeddings_01": 3,
+  "g_priority_ai_matrix_factorization_embeddings_02": 3,
+  "g_priority_ai_matrix_factorization_embeddings_03": 5,
+  "g_priority_ai_matrix_factorization_embeddings_04": 5,
+  "g_priority_ai_matrix_factorization_embeddings_05": 8,
+  "g_priority_ai_matrix_factorization_embeddings_06": 8,
+  "g_priority_ai_naive_bayes_ai_01": 3,
+  "g_priority_ai_naive_bayes_ai_02": 3,
+  "g_priority_ai_naive_bayes_ai_03": 5,
+  "g_priority_ai_naive_bayes_ai_04": 5,
+  "g_priority_ai_naive_bayes_ai_05": 8,
+  "g_priority_ai_naive_bayes_ai_06": 8,
+  "g_priority_ai_nlp_named_entity_recognition_01": 3,
+  "g_priority_ai_nlp_named_entity_recognition_02": 3,
+  "g_priority_ai_nlp_named_entity_recognition_03": 5,
+  "g_priority_ai_nlp_named_entity_recognition_04": 5,
+  "g_priority_ai_nlp_named_entity_recognition_05": 8,
+  "g_priority_ai_nlp_named_entity_recognition_06": 8,
+  "g_priority_ai_pca_01": 3,
+  "g_priority_ai_pca_02": 3,
+  "g_priority_ai_pca_03": 5,
+  "g_priority_ai_pca_04": 5,
+  "g_priority_ai_pca_05": 8,
+  "g_priority_ai_pca_06": 8,
+  "g_priority_software_acid_properties_01": 3,
+  "g_priority_software_acid_properties_02": 4,
+  "g_priority_software_acid_properties_03": 6,
+  "g_priority_software_acid_properties_04": 7,
+  "g_priority_software_acid_properties_05": 8,
+  "g_priority_software_acid_properties_06": 9,
+  "g_priority_software_x_advanced_trie_01": 3,
+  "g_priority_software_x_advanced_trie_02": 4,
+  "g_priority_software_x_advanced_trie_03": 6,
+  "g_priority_software_x_advanced_trie_04": 7,
+  "g_priority_software_x_advanced_trie_05": 8,
+  "g_priority_software_x_advanced_trie_06": 9,
+  "g_priority_software_x_http_https_01": 3,
+  "g_priority_software_x_http_https_02": 4,
+  "g_priority_software_x_http_https_03": 6,
+  "g_priority_software_x_http_https_04": 7,
+  "g_priority_software_x_http_https_05": 8,
+  "g_priority_software_x_http_https_06": 9,
+  "g_priority_software_x_javascript_typescript_closures_01": 3,
+  "g_priority_software_x_javascript_typescript_closures_02": 4,
+  "g_priority_software_x_javascript_typescript_closures_03": 6,
+  "g_priority_software_x_javascript_typescript_closures_04": 7,
+  "g_priority_software_x_javascript_typescript_closures_05": 8,
+  "g_priority_software_x_javascript_typescript_closures_06": 9,
+  "g_priority_software_x_kadane_s_algorithm_01": 3,
+  "g_priority_software_x_kadane_s_algorithm_02": 4,
+  "g_priority_software_x_kadane_s_algorithm_03": 6,
+  "g_priority_software_x_kadane_s_algorithm_04": 7,
+  "g_priority_software_x_kadane_s_algorithm_05": 8,
+  "g_priority_software_x_kadane_s_algorithm_06": 9,
+  "g_priority_software_x_memoization_vs_tabulation_01": 3,
+  "g_priority_software_x_memoization_vs_tabulation_02": 4,
+  "g_priority_software_x_memoization_vs_tabulation_03": 6,
+  "g_priority_software_x_memoization_vs_tabulation_04": 7,
+  "g_priority_software_x_memoization_vs_tabulation_05": 8,
+  "g_priority_software_x_memoization_vs_tabulation_06": 9,
+  "g_priority_software_x_processes_and_threads_01": 3,
+  "g_priority_software_x_processes_and_threads_02": 4,
+  "g_priority_software_x_processes_and_threads_03": 6,
+  "g_priority_software_x_processes_and_threads_04": 7,
+  "g_priority_software_x_processes_and_threads_05": 8,
+  "g_priority_software_x_processes_and_threads_06": 9,
+  "g_priority_software_x_promises_async_await_01": 3,
+  "g_priority_software_x_promises_async_await_02": 4,
+  "g_priority_software_x_promises_async_await_03": 6,
+  "g_priority_software_x_promises_async_await_04": 7,
+  "g_priority_software_x_promises_async_await_05": 8,
+  "g_priority_software_x_promises_async_await_06": 9,
+  "g_priority_software_x_python_generators_01": 3,
+  "g_priority_software_x_python_generators_02": 4,
+  "g_priority_software_x_python_generators_03": 6,
+  "g_priority_software_x_python_generators_04": 7,
+  "g_priority_software_x_python_generators_05": 8,
+  "g_priority_software_x_python_generators_06": 9,
+  "g_priority_software_x_recursion_and_backtracking_subsets_01": 3,
+  "g_priority_software_x_recursion_and_backtracking_subsets_02": 4,
+  "g_priority_software_x_recursion_and_backtracking_subsets_03": 6,
+  "g_priority_software_x_recursion_and_backtracking_subsets_04": 7,
+  "g_priority_software_x_recursion_and_backtracking_subsets_05": 8,
+  "g_priority_software_x_recursion_and_backtracking_subsets_06": 9,
   "g_probability_0001": 3,
   "g_probability_0002": 3,
   "g_probability_0003": 3,

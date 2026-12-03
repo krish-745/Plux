@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_use_the_index",
+  "name": "use_the_index (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:use_the_index"
+ },
+ "resources": [
+  {
+   "id": "r_8d61737b628d",
+   "title": "Use The Index, Luke",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://use-the-index-luke.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sql_indexing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

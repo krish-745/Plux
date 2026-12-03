@@ -1,0 +1,226 @@
+event_id,day,bus,kind,context,check_id,signal_type,card,item_id,difficulty,correct,raw_score,hinted,confidence,time_spent_mins,expected_time_mins,detail
+1,0.5,evidence_recorded,attempt,practice,,active_exercise,framing_a_problem,syn:framing_a_problem:03,0.318,1,100,0,,13.5,15,
+2,0.51,evidence_recorded,attempt,practice,,active_exercise,framing_a_problem,syn:framing_a_problem:04,0.391,1,100,1,,37.2,15,
+3,0.52,evidence_recorded,attempt,practice,,active_exercise,framing_a_problem,syn:framing_a_problem:05,0.464,0,0,0,,15.4,15,
+4,0.53,evidence_recorded,attempt,practice,,active_exercise,framing_a_problem,syn:framing_a_problem:04,0.391,1,100,0,,17.4,15,
+5,0.545,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 4}"
+6,6.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 2}"
+7,6.6,evidence_recorded,attempt,weekly_check,S019-C01,diagnostic_quiz,framing_a_problem,syn:framing_a_problem:07,0.609,0,0,0,,6.3,9.0,
+8,6.61,evidence_recorded,attempt,weekly_check,S019-C01,diagnostic_quiz,framing_a_problem,syn:framing_a_problem:05,0.464,0,0,0,,9.8,9.0,
+9,6.62,evidence_recorded,attempt,weekly_check,S019-C01,diagnostic_quiz,framing_a_problem,syn:framing_a_problem:08,0.682,1,100,0,,8.4,9.0,
+10,6.63,evidence_recorded,attempt,weekly_check,S019-C01,diagnostic_quiz,framing_a_problem,syn:framing_a_problem:06,0.536,0,0,0,,9.6,9.0,
+11,6.64,evidence_recorded,attempt,weekly_check,S019-C01,diagnostic_quiz,framing_a_problem,syn:framing_a_problem:09,0.755,1,100,0,,10.2,9.0,
+12,7.5,evidence_recorded,attempt,practice,,active_exercise,framing_a_problem,syn:framing_a_problem:05,0.464,0,0,0,,9.0,15,
+13,7.51,evidence_recorded,attempt,practice,,active_exercise,framing_a_problem,syn:framing_a_problem:10,0.827,1,100,0,,21.6,15,
+14,7.52,evidence_recorded,attempt,practice,,active_exercise,framing_a_problem,syn:framing_a_problem:04,0.391,1,100,0,,15.5,15,
+15,7.53,evidence_recorded,attempt,practice,,active_exercise,framing_a_problem,syn:framing_a_problem:05,0.464,1,100,0,,10.4,15,
+16,7.54,evidence_recorded,attempt,practice,,active_exercise,framing_a_problem,syn:framing_a_problem:06,0.536,1,100,0,,17.3,15,
+17,7.55,evidence_recorded,attempt,practice,,active_exercise,framing_a_problem,syn:framing_a_problem:07,0.609,1,100,0,,14.2,15,
+18,7.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+19,8.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:03,0.318,1,100,0,,13.8,15,
+20,8.515,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 1}"
+21,13.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 4}"
+22,13.6,evidence_recorded,attempt,weekly_check,S019-C02,diagnostic_quiz,customer_interviews,syn:customer_interviews:07,0.609,0,0,0,,7.5,9.0,
+23,13.61,evidence_recorded,attempt,weekly_check,S019-C02,diagnostic_quiz,customer_interviews,syn:customer_interviews:06,0.536,0,0,0,,11.1,9.0,
+24,13.62,evidence_recorded,attempt,weekly_check,S019-C02,diagnostic_quiz,customer_interviews,syn:customer_interviews:05,0.464,0,0,0,,12.1,9.0,
+25,13.63,evidence_recorded,attempt,weekly_check,S019-C02,diagnostic_quiz,customer_interviews,syn:customer_interviews:08,0.682,0,0,0,,11.7,9.0,
+26,13.64,evidence_recorded,attempt,weekly_check,S019-C02,diagnostic_quiz,customer_interviews,syn:customer_interviews:09,0.755,0,0,0,,12.3,9.0,
+27,14.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:04,0.391,0,0,0,,17.9,15,
+28,14.51,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:03,0.318,0,0,0,,13.5,15,
+29,14.52,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:02,0.245,0,0,0,,13.4,15,
+30,14.53,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:01,0.173,1,100,0,,19.9,15,
+31,14.54,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:10,0.827,0,0,0,,20.0,15,
+32,14.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 5}"
+33,20.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 3}"
+34,21.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:02,0.245,1,100,0,,22.2,15,
+35,21.51,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:03,0.318,1,100,0,,21.6,15,
+36,21.52,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:04,0.391,1,100,0,,14.3,15,
+37,21.53,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:05,0.464,1,100,0,,16.4,15,
+38,21.54,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:06,0.536,0,0,0,,13.5,15,
+39,21.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 5}"
+40,27.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 3}"
+41,27.6,evidence_recorded,attempt,weekly_check,S019-C03,diagnostic_quiz,customer_interviews,syn:customer_interviews:08,0.682,0,0,0,,7.0,9.0,
+42,27.61,evidence_recorded,attempt,weekly_check,S019-C03,diagnostic_quiz,customer_interviews,syn:customer_interviews:06,0.536,1,100,0,,10.4,9.0,
+43,27.62,evidence_recorded,attempt,weekly_check,S019-C03,diagnostic_quiz,customer_interviews,syn:customer_interviews:09,0.755,0,0,0,,10.2,9.0,
+44,27.63,evidence_recorded,attempt,weekly_check,S019-C03,diagnostic_quiz,customer_interviews,syn:customer_interviews:07,0.609,0,0,0,,10.8,9.0,
+45,27.64,evidence_recorded,attempt,weekly_check,S019-C03,diagnostic_quiz,customer_interviews,syn:customer_interviews:05,0.464,0,0,0,,10.9,9.0,
+46,28.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:11,0.9,0,0,0,,14.6,15,
+47,28.51,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:05,0.464,0,0,0,,17.4,15,
+48,28.52,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:04,0.391,1,100,1,,20.9,15,
+49,28.53,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:05,0.464,0,0,0,,17.3,15,
+50,28.54,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:04,0.391,1,100,0,,16.1,15,
+51,28.55,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:05,0.464,1,100,0,,12.6,15,
+52,28.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+53,34.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 3}"
+54,35.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:10,0.827,0,0,0,,19.7,15,
+55,35.51,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:06,0.536,1,100,0,,16.7,15,
+56,35.52,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:07,0.609,1,100,0,,14.3,15,
+57,35.53,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,1,100,0,,11.3,15,
+58,35.54,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,1,100,0,,20.5,15,
+59,35.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 5}"
+60,41.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 3}"
+61,42.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,0,0,0,,15.1,15,
+62,42.51,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:11,0.9,0,0,0,,18.3,15,
+63,42.52,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,1,100,0,,18.8,15,
+64,42.53,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,0,0,0,,14.9,15,
+65,42.54,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,0,0,0,,15.5,15,
+66,42.55,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:07,0.609,1,100,0,,16.1,15,
+67,42.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+68,43.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,1,100,0,,9.9,15,
+69,43.515,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 1}"
+70,48.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 4}"
+71,49.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:10,0.827,0,0,0,,15.3,15,
+72,49.51,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,0,0,0,,20.0,15,
+73,49.52,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,0,0,0,,22.2,15,
+74,49.53,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:07,0.609,1,100,0,,10.6,15,
+75,49.54,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,1,100,0,,15.8,15,
+76,49.55,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,0,0,0,,17.2,15,
+77,49.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+78,55.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 3}"
+79,55.6,evidence_recorded,attempt,weekly_check,S019-C04,diagnostic_quiz,customer_interviews,syn:customer_interviews:07,0.609,0,0,0,,16.7,9.0,
+80,55.61,evidence_recorded,attempt,weekly_check,S019-C04,diagnostic_quiz,customer_interviews,syn:customer_interviews:09,0.755,1,100,0,,5.7,9.0,
+81,55.62,evidence_recorded,attempt,weekly_check,S019-C04,diagnostic_quiz,customer_interviews,syn:customer_interviews:08,0.682,0,0,0,,12.0,9.0,
+82,55.63,evidence_recorded,attempt,weekly_check,S019-C04,diagnostic_quiz,customer_interviews,syn:customer_interviews:06,0.536,1,100,0,,7.1,9.0,
+83,55.64,evidence_recorded,attempt,weekly_check,S019-C04,diagnostic_quiz,customer_interviews,syn:customer_interviews:05,0.464,0,0,0,,11.6,9.0,
+84,56.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:11,0.9,0,0,0,,10.7,15,
+85,56.51,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,1,100,0,,20.7,15,
+86,56.52,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,0,0,1,,23.4,15,
+87,56.53,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,1,100,0,,14.4,15,
+88,56.54,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,0,0,0,,17.3,15,
+89,56.55,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,1,100,0,,16.6,15,
+90,56.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+91,57.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:10,0.827,0,0,0,,18.1,15,
+92,57.51,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,0,0,0,,20.4,15,
+93,57.525,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 2}"
+94,62.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 4}"
+95,63.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,1,100,0,,13.9,15,
+96,63.51,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,1,100,0,,9.0,15,
+97,63.52,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,1,100,0,,15.9,15,
+98,63.53,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,0,0,0,,13.1,15,
+99,63.54,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:11,0.9,0,0,0,,14.6,15,
+100,63.55,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,0,0,0,,10.2,15,
+101,63.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+102,64.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:07,0.609,1,100,0,,13.6,15,
+103,64.51,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,0,0,0,,14.5,15,
+104,64.525,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 2}"
+105,69.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 4}"
+106,70.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:07,0.609,1,100,0,,15.3,15,
+107,70.51,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,1,100,1,,17.6,15,
+108,70.52,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:10,0.827,1,100,0,,15.2,15,
+109,70.53,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,1,100,0,,17.3,15,
+110,70.54,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,0,0,0,,11.6,15,
+111,70.55,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,1,100,0,,13.1,15,
+112,70.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+113,71.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,1,100,0,,20.4,15,
+114,71.515,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 1}"
+115,76.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 4}"
+116,77.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,0,0,0,,31.1,15,
+117,77.51,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:11,0.9,1,100,0,,18.2,15,
+118,77.52,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,0,0,0,,13.4,15,
+119,77.53,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:07,0.609,1,100,0,,22.0,15,
+120,77.54,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,0,0,0,,22.1,15,
+121,77.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 5}"
+122,83.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 3}"
+123,84.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:07,0.609,1,100,0,,15.1,15,
+124,84.51,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,1,100,0,,20.6,15,
+125,84.52,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:10,0.827,0,0,0,,12.9,15,
+126,84.53,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,1,100,0,,21.2,15,
+127,84.54,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,1,100,0,,18.5,15,
+128,84.55,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,1,100,0,,23.0,15,
+129,84.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+130,90.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 3}"
+131,91.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,0,0,0,,12.6,15,
+132,91.51,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,0,0,0,,13.2,15,
+133,91.52,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:11,0.9,0,0,0,,14.5,15,
+134,91.53,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:07,0.609,1,100,0,,13.2,15,
+135,91.54,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:08,0.682,1,100,0,,19.2,15,
+136,91.55,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,1,100,0,,18.0,15,
+137,91.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+138,92.5,evidence_recorded,attempt,practice,,active_exercise,customer_interviews,syn:customer_interviews:09,0.755,1,100,1,,27.6,15,
+139,92.515,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 1}"
+140,97.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 4}"
+141,97.6,evidence_recorded,attempt,weekly_check,S019-C05,diagnostic_quiz,customer_interviews,syn:customer_interviews:06,0.536,1,100,0,,6.2,9.0,
+142,97.61,evidence_recorded,attempt,weekly_check,S019-C05,diagnostic_quiz,customer_interviews,syn:customer_interviews:05,0.464,1,100,0,,7.0,9.0,
+143,97.62,evidence_recorded,attempt,weekly_check,S019-C05,diagnostic_quiz,customer_interviews,syn:customer_interviews:08,0.682,0,0,0,,9.4,9.0,
+144,97.63,evidence_recorded,attempt,weekly_check,S019-C05,diagnostic_quiz,customer_interviews,syn:customer_interviews:09,0.755,1,100,0,,9.7,9.0,
+145,97.64,evidence_recorded,attempt,weekly_check,S019-C05,diagnostic_quiz,customer_interviews,syn:customer_interviews:07,0.609,1,100,0,,9.6,9.0,
+146,98.5,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:03,0.318,0,0,0,,15.2,15,
+147,98.51,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:02,0.245,0,0,0,,17.4,15,
+148,98.52,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:01,0.173,1,100,0,,17.8,15,
+149,98.53,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:02,0.245,1,100,1,,18.2,15,
+150,98.54,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:03,0.318,0,0,1,,20.5,15,
+151,98.55,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:10,0.827,0,0,0,,15.4,15,
+152,98.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+153,99.5,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:02,0.245,1,100,0,,24.0,15,
+154,99.515,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 1}"
+155,104.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 4}"
+156,104.6,evidence_recorded,attempt,weekly_check,S019-C06,diagnostic_quiz,metrics,syn:metrics:09,0.755,0,0,0,,12.8,9.0,
+157,104.61,evidence_recorded,attempt,weekly_check,S019-C06,diagnostic_quiz,metrics,syn:metrics:07,0.609,0,0,0,,14.6,9.0,
+158,104.62,evidence_recorded,attempt,weekly_check,S019-C06,diagnostic_quiz,metrics,syn:metrics:06,0.536,1,100,0,,7.8,9.0,
+159,104.63,evidence_recorded,attempt,weekly_check,S019-C06,diagnostic_quiz,metrics,syn:metrics:05,0.464,1,100,0,,9.0,9.0,
+160,104.64,evidence_recorded,attempt,weekly_check,S019-C06,diagnostic_quiz,metrics,syn:metrics:08,0.682,0,0,0,,12.7,9.0,
+161,105.5,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:03,0.318,1,100,0,,15.5,15,
+162,105.51,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:04,0.391,1,100,0,,22.1,15,
+163,105.52,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:05,0.464,0,0,0,,13.5,15,
+164,105.53,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:04,0.391,1,100,0,,13.7,15,
+165,105.54,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:11,0.9,0,0,0,,15.4,15,
+166,105.55,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:05,0.464,1,100,0,,14.6,15,
+167,105.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+168,106.5,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:06,0.536,0,0,0,,21.7,15,
+169,106.51,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:05,0.464,0,0,0,,10.4,15,
+170,106.525,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 2}"
+171,111.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 4}"
+172,111.6,evidence_recorded,attempt,weekly_check,S019-C07,diagnostic_quiz,metrics,syn:metrics:06,0.536,0,0,0,,8.8,9.0,
+173,111.61,evidence_recorded,attempt,weekly_check,S019-C07,diagnostic_quiz,metrics,syn:metrics:09,0.755,0,0,0,,9.1,9.0,
+174,111.62,evidence_recorded,attempt,weekly_check,S019-C07,diagnostic_quiz,metrics,syn:metrics:07,0.609,0,0,0,,8.0,9.0,
+175,111.63,evidence_recorded,attempt,weekly_check,S019-C07,diagnostic_quiz,metrics,syn:metrics:05,0.464,1,100,0,,9.0,9.0,
+176,111.64,evidence_recorded,attempt,weekly_check,S019-C07,diagnostic_quiz,metrics,syn:metrics:08,0.682,0,0,0,,11.1,9.0,
+177,112.5,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:04,0.391,1,100,0,,7.8,15,
+178,112.51,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:05,0.464,1,100,0,,16.5,15,
+179,112.52,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:10,0.827,0,0,1,,14.3,15,
+180,112.53,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:06,0.536,1,100,0,,18.3,15,
+181,112.54,evidence_recorded,attempt,practice,,active_exercise,metrics,syn:metrics:07,0.609,0,0,0,,12.9,15,
+182,112.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 5}"
+183,118.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 3}"
+184,118.6,evidence_recorded,attempt,weekly_check,S019-C08,diagnostic_quiz,metrics,syn:metrics:08,0.682,1,100,0,,13.9,9.0,
+185,118.61,evidence_recorded,attempt,weekly_check,S019-C08,diagnostic_quiz,metrics,syn:metrics:05,0.464,1,100,0,,13.1,9.0,
+186,118.62,evidence_recorded,attempt,weekly_check,S019-C08,diagnostic_quiz,metrics,syn:metrics:09,0.755,1,100,0,,8.5,9.0,
+187,118.63,evidence_recorded,attempt,weekly_check,S019-C08,diagnostic_quiz,metrics,syn:metrics:06,0.536,0,0,0,,14.3,9.0,
+188,118.64,evidence_recorded,attempt,weekly_check,S019-C08,diagnostic_quiz,metrics,syn:metrics:07,0.609,1,100,0,,11.7,9.0,
+189,119.5,evidence_recorded,attempt,practice,,active_exercise,prototyping,syn:prototyping:03,0.318,1,100,0,,22.6,15,
+190,119.51,evidence_recorded,attempt,practice,,active_exercise,prototyping,syn:prototyping:04,0.391,0,0,0,,14.6,15,
+191,119.52,evidence_recorded,attempt,practice,,active_exercise,prototyping,syn:prototyping:03,0.318,1,100,0,,19.0,15,
+192,119.53,evidence_recorded,attempt,practice,,active_exercise,prototyping,syn:prototyping:04,0.391,1,100,0,,14.7,15,
+193,119.54,evidence_recorded,attempt,practice,,active_exercise,prototyping,syn:prototyping:05,0.464,0,0,0,,21.6,15,
+194,119.55,evidence_recorded,attempt,practice,,active_exercise,prototyping,syn:prototyping:10,0.827,0,0,0,,15.9,15,
+195,119.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 6}"
+196,125.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 3}"
+197,125.6,evidence_recorded,attempt,weekly_check,S019-C09,diagnostic_quiz,prototyping,syn:prototyping:06,0.536,0,0,0,,8.1,9.0,
+198,125.61,evidence_recorded,attempt,weekly_check,S019-C09,diagnostic_quiz,prototyping,syn:prototyping:08,0.682,1,100,0,,11.5,9.0,
+199,125.62,evidence_recorded,attempt,weekly_check,S019-C09,diagnostic_quiz,prototyping,syn:prototyping:05,0.464,0,0,0,,8.7,9.0,
+200,125.63,evidence_recorded,attempt,weekly_check,S019-C09,diagnostic_quiz,prototyping,syn:prototyping:07,0.609,1,100,0,,10.5,9.0,
+201,125.64,evidence_recorded,attempt,weekly_check,S019-C09,diagnostic_quiz,prototyping,syn:prototyping:09,0.755,1,100,0,,14.4,9.0,
+202,126.5,evidence_recorded,attempt,practice,,active_exercise,prototyping,syn:prototyping:04,0.391,1,100,0,,23.5,15,
+203,126.51,evidence_recorded,attempt,practice,,active_exercise,prototyping,syn:prototyping:05,0.464,1,100,0,,15.0,15,
+204,126.52,evidence_recorded,attempt,practice,,active_exercise,prototyping,syn:prototyping:06,0.536,0,0,0,,13.4,15,
+205,126.53,evidence_recorded,attempt,practice,,active_exercise,prototyping,syn:prototyping:05,0.464,1,100,0,,11.8,15,
+206,126.54,evidence_recorded,attempt,practice,,active_exercise,prototyping,syn:prototyping:06,0.536,0,0,0,,21.1,15,
+207,126.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 5}"
+208,132.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 3}"
+209,132.6,evidence_recorded,attempt,weekly_check,S019-C10,diagnostic_quiz,prototyping,syn:prototyping:09,0.755,0,0,0,,7.5,9.0,
+210,132.61,evidence_recorded,attempt,weekly_check,S019-C10,diagnostic_quiz,prototyping,syn:prototyping:07,0.609,0,0,0,,12.4,9.0,
+211,132.62,evidence_recorded,attempt,weekly_check,S019-C10,diagnostic_quiz,prototyping,syn:prototyping:08,0.682,1,100,0,,8.2,9.0,
+212,132.63,evidence_recorded,attempt,weekly_check,S019-C10,diagnostic_quiz,prototyping,syn:prototyping:06,0.536,1,100,0,,7.2,9.0,
+213,132.64,evidence_recorded,attempt,weekly_check,S019-C10,diagnostic_quiz,prototyping,syn:prototyping:05,0.464,1,100,0,,6.4,9.0,
+214,133.5,evidence_recorded,attempt,practice,,active_exercise,prototyping,syn:prototyping:11,0.9,0,0,0,,12.2,15,
+215,133.51,evidence_recorded,attempt,practice,,active_exercise,prototyping,syn:prototyping:05,0.464,1,100,0,,15.1,15,
+216,133.52,evidence_recorded,attempt,practice,,active_exercise,prototyping,syn:prototyping:06,0.536,1,100,0,,22.1,15,
+217,133.53,evidence_recorded,attempt,practice,,active_exercise,prototyping,syn:prototyping:07,0.609,1,100,0,,17.8,15,
+218,133.54,evidence_recorded,attempt,practice,,active_exercise,prototyping,syn:prototyping:08,0.682,1,100,0,,17.2,15,
+219,133.555,session_ended,session_ended,,,,,,,,,,,,,"{""items"": 5}"
+220,139.5,step_skipped,step_skipped,,,,,,,,,,,,,"{""planned_steps"": 6, ""done_steps"": 3}"
+221,139.6,evidence_recorded,attempt,weekly_check,S019-C11,diagnostic_quiz,prototyping,syn:prototyping:08,0.682,0,0,0,,8.9,9.0,
+222,139.61,evidence_recorded,attempt,weekly_check,S019-C11,diagnostic_quiz,prototyping,syn:prototyping:05,0.464,1,100,0,,10.7,9.0,
+223,139.62,evidence_recorded,attempt,weekly_check,S019-C11,diagnostic_quiz,prototyping,syn:prototyping:07,0.609,1,100,0,,16.1,9.0,
+224,139.63,evidence_recorded,attempt,weekly_check,S019-C11,diagnostic_quiz,prototyping,syn:prototyping:09,0.755,0,0,0,,10.1,9.0,
+225,139.64,evidence_recorded,attempt,weekly_check,S019-C11,diagnostic_quiz,prototyping,syn:prototyping:06,0.536,0,0,0,,9.1,9.0,

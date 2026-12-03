@@ -5,6 +5,8 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 FIELDS = 'item_id kind graph stratum src_id src_name dst_id dst_name weight context label labeller note label_b labeller_b'.split()
@@ -53,6 +55,19 @@ def allocate(groups, target=150):
     return result
 
 
+def journey_candidates():
+    cards_path = ROOT / 'evals/students/cards.yaml'
+    catalogue = yaml.safe_load(cards_path.read_text(encoding='utf-8'))
+    for card_id, card in catalogue['cards'].items():
+        journeys = ', '.join(f"{catalogue['journeys'][key]['name']} ({weight})"
+                             for key, weight in card['journeys'].items())
+        yield dict(
+            item_id=f'journey-{card_id}', kind='journey_skill_candidate', dst_id=card_id, dst_name=card['name'],
+            src_id='docs/product/journeys.md#appendix-a-journeys-and-cards', src_name='PRD Appendix A',
+            context=f"{card['domain']} | {journeys}",
+        )
+
+
 def build():
     sheet = HERE / 'sheet.csv'
     if sheet.exists():
@@ -68,9 +83,8 @@ def build():
             row = row.copy()
             row['item_id'] = f'audit-{len(rows)+1:04d}'
             rows.append(row)
-    cards = ROOT / 'evals/students/cards.yaml'
-    if cards.exists():
-        raise ValueError('Frozen skill cards exist; inspect their schema before sampling them')
+    # These use journey card IDs. The product lead's final selection is still pending.
+    rows.extend(journey_candidates())
     with (HERE / 'sheet.csv').open('w', encoding='utf-8', newline='') as f:
         writer = csv.DictWriter(f, FIELDS, lineterminator='\n')
         writer.writeheader()

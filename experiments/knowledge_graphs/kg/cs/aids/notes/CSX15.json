@@ -1,0 +1,1502 @@
+[
+ {
+  "id": "n_csx15_04a469_cb0a70f4",
+  "course_id": "CSX15",
+  "from_source": "src_04a46969dd88",
+  "title": "ARIMA forecast calculation in SPSS",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "da_arma_arima",
+    "w": 0.7
+   },
+   {
+    "skill": "da_ts_components",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_04a469_37571738",
+  "course_id": "CSX15",
+  "from_source": "src_04a46969dd88",
+  "title": "In-sample vs out-of-sample forecasts",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "da_forecast_accuracy",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_04a469_f87318ea",
+  "course_id": "CSX15",
+  "from_source": "src_04a46969dd88",
+  "title": "Forecast types and accuracy measures",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "da_forecast_accuracy",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_04a469_f7b6dfed",
+  "course_id": "CSX15",
+  "from_source": "src_04a46969dd88",
+  "title": "File formats and common data sources",
+  "pages": [
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_04a469_0c126f8a",
+  "course_id": "CSX15",
+  "from_source": "src_04a46969dd88",
+  "title": "Relational databases as data sources",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_04a469_1384edde",
+  "course_id": "CSX15",
+  "from_source": "src_04a46969dd88",
+  "title": "Flat files, web scraping and data streams",
+  "pages": [
+   17,
+   18,
+   19,
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 0.7
+   },
+   {
+    "skill": "da_etl",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_04a469_ade8a981",
+  "course_id": "CSX15",
+  "from_source": "src_04a46969dd88",
+  "title": "K-means clustering introduction and examples",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_intro",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_04a469_acf8c68c",
+  "course_id": "CSX15",
+  "from_source": "src_04a46969dd88",
+  "title": "K-means intro, steps and toy example",
+  "pages": [
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_intro",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_04a469_4cecffcc",
+  "course_id": "CSX15",
+  "from_source": "src_04a46969dd88",
+  "title": "Supervised vs unsupervised learning",
+  "pages": [
+   27,
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "supervised_vs_unsupervised",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_04a469_93748cbd",
+  "course_id": "CSX15",
+  "from_source": "src_04a46969dd88",
+  "title": "Clustering types and unsupervised uses",
+  "pages": [
+   31,
+   32,
+   33,
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_intro",
+    "w": 0.4
+   },
+   {
+    "skill": "supervised_vs_unsupervised",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_04a469_c790fe21",
+  "course_id": "CSX15",
+  "from_source": "src_04a46969dd88",
+  "title": "Real-world unsupervised learning examples",
+  "pages": [
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "supervised_vs_unsupervised",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_04a469_8f3ea164",
+  "course_id": "CSX15",
+  "from_source": "src_04a46969dd88",
+  "title": "K-means overview and algorithm",
+  "pages": [
+   39,
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_intro",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_04a469_efbd76b6",
+  "course_id": "CSX15",
+  "from_source": "src_04a46969dd88",
+  "title": "Euclidean distance and worked k-means",
+  "pages": [
+   42,
+   43,
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_intro",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_04a469_aee06ed2",
+  "course_id": "CSX15",
+  "from_source": "src_04a46969dd88",
+  "title": "Worked k-means examples in 3D",
+  "pages": [
+   46,
+   47,
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_intro",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_04a469_8303d104",
+  "course_id": "CSX15",
+  "from_source": "src_04a46969dd88",
+  "title": "Python K-means on iris dataset",
+  "pages": [
+   50,
+   51,
+   52
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_intro",
+    "w": 0.6
+   },
+   {
+    "skill": "da_matplotlib_seaborn",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_04a469_3b64988f",
+  "course_id": "CSX15",
+  "from_source": "src_04a46969dd88",
+  "title": "Elbow method for choosing K",
+  "pages": [
+   53,
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "kmeans_intro",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_16ebf5_81404e9c",
+  "course_id": "CSX15",
+  "from_source": "src_16ebf560bb7c",
+  "title": "Why visualisation communicates insight",
+  "pages": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "exploration_vs_presentation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_16ebf5_953d49cc",
+  "course_id": "CSX15",
+  "from_source": "src_16ebf560bb7c",
+  "title": "Chart types and comparison charts",
+  "pages": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "da_chart_selection",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_16ebf5_a8785add",
+  "course_id": "CSX15",
+  "from_source": "src_16ebf560bb7c",
+  "title": "Trend charts: line, area and scatter",
+  "pages": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "da_chart_selection",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_16ebf5_8ba0b798",
+  "course_id": "CSX15",
+  "from_source": "src_16ebf560bb7c",
+  "title": "Correlation charts and causation",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "da_chart_selection",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_16ebf5_8fd524b6",
+  "course_id": "CSX15",
+  "from_source": "src_16ebf560bb7c",
+  "title": "Distribution charts: histogram and box plot",
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 0.5
+   },
+   {
+    "skill": "da_chart_selection",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_16ebf5_1eed830c",
+  "course_id": "CSX15",
+  "from_source": "src_16ebf560bb7c",
+  "title": "Hierarchy and composition charts",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "da_chart_selection",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_16ebf5_b5350c86",
+  "course_id": "CSX15",
+  "from_source": "src_16ebf560bb7c",
+  "title": "Modern enterprise data ecosystem",
+  "pages": [
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_16ebf5_38f06512",
+  "course_id": "CSX15",
+  "from_source": "src_16ebf560bb7c",
+  "title": "Structured and unstructured data sources",
+  "pages": [
+   31,
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_16ebf5_e63e23a4",
+  "course_id": "CSX15",
+  "from_source": "src_16ebf560bb7c",
+  "title": "Enterprise data management and challenges",
+  "pages": [
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_78c119_507850d4",
+  "course_id": "CSX15",
+  "from_source": "src_78c1198686d2",
+  "title": "Five-number summary and boxplot",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_78c119_1f91b9ee",
+  "course_id": "CSX15",
+  "from_source": "src_78c1198686d2",
+  "title": "Box plots, IQR and outlier detection",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 0.5
+   },
+   {
+    "skill": "missing_values_outliers",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_78c119_0a94a048",
+  "course_id": "CSX15",
+  "from_source": "src_78c1198686d2",
+  "title": "Percentiles and percentile interpolation",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_78c119_6c11b2bb",
+  "course_id": "CSX15",
+  "from_source": "src_78c1198686d2",
+  "title": "Percentile algorithm and trimmed mean",
+  "pages": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_78c119_b7da4795",
+  "course_id": "CSX15",
+  "from_source": "src_78c1198686d2",
+  "title": "Trimmed and weighted mean examples",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_78c119_5b6d5218",
+  "course_id": "CSX15",
+  "from_source": "src_78c1198686d2",
+  "title": "Frequency tables and histograms",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 0.7
+   },
+   {
+    "skill": "da_chart_selection",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_78c119_d62af5a3",
+  "course_id": "CSX15",
+  "from_source": "src_78c1198686d2",
+  "title": "Pearson correlation and its limits",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_78c119_64c9d758",
+  "course_id": "CSX15",
+  "from_source": "src_78c1198686d2",
+  "title": "Analytics use cases and sales forecasting",
+  "pages": [
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "da_ts_components",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_78c119_98fabe44",
+  "course_id": "CSX15",
+  "from_source": "src_78c1198686d2",
+  "title": "Data formats and storage repositories",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_78c119_ac381e87",
+  "course_id": "CSX15",
+  "from_source": "src_78c1198686d2",
+  "title": "Structured, semi-structured and unstructured data",
+  "pages": [
+   28,
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_78c119_a30da736",
+  "course_id": "CSX15",
+  "from_source": "src_78c1198686d2",
+  "title": "Correlation introduction and example",
+  "pages": [
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "exploratory_data_analysis",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_78c119_7ace778e",
+  "course_id": "CSX15",
+  "from_source": "src_78c1198686d2",
+  "title": "Linear regression and correlation versus regression",
+  "pages": [
+   36,
+   37,
+   38,
+   39,
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "da_simple_multiple_regression",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_9b9c2263",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "AR, MA and ARMA models",
+  "pages": [
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "da_arma_arima",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_2077c483",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Stationarity, detrending and ARIMA differencing",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "da_ts_components",
+    "w": 0.5
+   },
+   {
+    "skill": "da_arma_arima",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_da516dc4",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "SARIMA and time series characteristics",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "da_arma_arima",
+    "w": 0.6
+   },
+   {
+    "skill": "da_ts_components",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_505597ba",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Time series decomposition and STL",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "da_ts_components",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_17da2d68",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Stationarity and unit root tests",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "da_ts_components",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_2c23a5f8",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "ACF and PACF definitions and plots",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "da_acf_pacf",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_b9f5f165",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Model order from ACF and PACF patterns",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "da_acf_pacf",
+    "w": 0.5
+   },
+   {
+    "skill": "da_arma_arima",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_45162462",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Reading sample ACF and PACF values",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "da_acf_pacf",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_7f15c2f8",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Box-Jenkins stages and identification",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "da_arma_arima",
+    "w": 0.7
+   },
+   {
+    "skill": "da_acf_pacf",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_d38af6e9",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Internet users series with trend",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "da_ts_components",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_5b3423cc",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "ACF and PACF of Internet users",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "da_acf_pacf",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_7759e590",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "First difference of Internet users",
+  "pages": [
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "da_ts_components",
+    "w": 0.6
+   },
+   {
+    "skill": "da_arma_arima",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_b01287ce",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Choosing ARIMA(3,1,0) from ACF and PACF",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "da_acf_pacf",
+    "w": 0.6
+   },
+   {
+    "skill": "da_arma_arima",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_6a8ff668",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Estimation and residual ACF checks",
+  "pages": [
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "da_arma_arima",
+    "w": 0.6
+   },
+   {
+    "skill": "da_acf_pacf",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_2598697e",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Generating forecasts from estimated model",
+  "pages": [
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "da_forecast_accuracy",
+    "w": 0.6
+   },
+   {
+    "skill": "da_arma_arima",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_79e07653",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Computing ARIMA(3,1,0) forecasts by hand",
+  "pages": [
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "da_arma_arima",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_2c6f6f2f",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Worked ARIMA forecast examples",
+  "pages": [
+   34,
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "da_arma_arima",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_7388b692",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "In-sample and out-of-sample forecasts",
+  "pages": [
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "da_forecast_accuracy",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_36f48559",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Multi-step, rolling and conditional forecasts",
+  "pages": [
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "da_forecast_accuracy",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_a844636e",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Forecast accuracy measures: MSE and others",
+  "pages": [
+   43,
+   44,
+   45,
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "da_forecast_accuracy",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_0b4cd021",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Delimited text and TSV file formats",
+  "pages": [
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_5fd20723",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "XLSX spreadsheet format and sample",
+  "pages": [
+   55
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_50369fc1",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "XLSX sample dataset worksheet",
+  "pages": [
+   56
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_38bdce7b",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "XML and JSON data formats",
+  "pages": [
+   57,
+   58
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_b7d6c217",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Data sources and relational databases",
+  "pages": [
+   59,
+   60,
+   61,
+   62,
+   63
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_6aaf79c1",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Flat file and XML dataset categories",
+  "pages": [
+   64,
+   65,
+   66,
+   67
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_58faedfc",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Flat files and CSV structure",
+  "pages": [
+   68,
+   69
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_17edf0bf",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "Spreadsheet files and worksheets",
+  "pages": [
+   70
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx15_9282a2_fa1f1e5f",
+  "course_id": "CSX15",
+  "from_source": "src_9282a267b19d",
+  "title": "XML files and markup",
+  "pages": [
+   71
+  ],
+  "covers": [
+   {
+    "skill": "da_data_types_repositories",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

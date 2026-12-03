@@ -1,0 +1,275 @@
+{
+ "stems": [
+  {
+   "id": "q_csx32_ese2025_8e9407_s6",
+   "from_source": "src_8e9407763545",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx32_ese2025_8e9407_s7",
+   "from_source": "src_8e9407763545",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx32_ese2025_8e9407_s9",
+   "from_source": "src_8e9407763545",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_csx32_ese2025_8e9407_5",
+   "course_id": "CSX32",
+   "source_kind": "pyq",
+   "from_source": "src_8e9407763545",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5",
+   "marks": 10,
+   "paper_marks": 100,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "beta_binomial_model",
+     "w": 0.5
+    },
+    {
+     "skill": "conjugate_priors",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx32_ese2025_8e9407_7_a",
+   "course_id": "CSX32",
+   "source_kind": "pyq",
+   "from_source": "src_8e9407763545",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7(a)",
+   "marks": null,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx32_ese2025_8e9407_s7",
+   "tests": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx32_ese2025_8e9407_8",
+   "course_id": "CSX32",
+   "source_kind": "pyq",
+   "from_source": "src_8e9407763545",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "8",
+   "marks": 10,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "prior_likelihood_posterior",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_csx32_ese2025_8e9407_1",
+   "course_id": "CSX32",
+   "source_kind": "pyq",
+   "from_source": "src_8e9407763545",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1",
+   "marks": 13,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "actor-critic reinforcement learning and advantage function"
+  },
+  {
+   "id": "q_csx32_ese2025_8e9407_2",
+   "course_id": "CSX32",
+   "source_kind": "pyq",
+   "from_source": "src_8e9407763545",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "LLM development pipeline and RLHF"
+  },
+  {
+   "id": "q_csx32_ese2025_8e9407_3",
+   "course_id": "CSX32",
+   "source_kind": "pyq",
+   "from_source": "src_8e9407763545",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3",
+   "marks": 7,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "meta-learning and MAML"
+  },
+  {
+   "id": "q_csx32_ese2025_8e9407_4",
+   "course_id": "CSX32",
+   "source_kind": "pyq",
+   "from_source": "src_8e9407763545",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4",
+   "marks": 12,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "roboethics, robot laws and AI bias"
+  },
+  {
+   "id": "q_csx32_ese2025_8e9407_6_a",
+   "course_id": "CSX32",
+   "source_kind": "pyq",
+   "from_source": "src_8e9407763545",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6(a)",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx32_ese2025_8e9407_s6",
+   "missing": "binomial tail probability"
+  },
+  {
+   "id": "q_csx32_ese2025_8e9407_6_b",
+   "course_id": "CSX32",
+   "source_kind": "pyq",
+   "from_source": "src_8e9407763545",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6(b)",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx32_ese2025_8e9407_s6",
+   "missing": "binomial mean and variance"
+  },
+  {
+   "id": "q_csx32_ese2025_8e9407_7_b",
+   "course_id": "CSX32",
+   "source_kind": "pyq",
+   "from_source": "src_8e9407763545",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7(b)",
+   "marks": null,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx32_ese2025_8e9407_s7",
+   "missing": "expected counts in a batch"
+  },
+  {
+   "id": "q_csx32_ese2025_8e9407_9_a",
+   "course_id": "CSX32",
+   "source_kind": "pyq",
+   "from_source": "src_8e9407763545",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "9(a)",
+   "marks": null,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx32_ese2025_8e9407_s9",
+   "missing": "binomial tail probability"
+  },
+  {
+   "id": "q_csx32_ese2025_8e9407_9_b",
+   "course_id": "CSX32",
+   "source_kind": "pyq",
+   "from_source": "src_8e9407763545",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "9(b)",
+   "marks": null,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx32_ese2025_8e9407_s9",
+   "missing": "binomial mean and standard deviation"
+  },
+  {
+   "id": "q_csx32_ese2025_8e9407_10",
+   "course_id": "CSX32",
+   "source_kind": "pyq",
+   "from_source": "src_8e9407763545",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "10",
+   "marks": 10,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "rejection sampling and its envelope assumption"
+  }
+ ]
+}

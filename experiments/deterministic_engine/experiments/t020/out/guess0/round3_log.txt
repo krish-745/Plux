@@ -1,0 +1,5 @@
+P-asbuilt                                     FP 0.341 share 0.851 checks 3.48 diagOK 0.457 reviews 0 lapsed 0.791 goal 0.036 end 0.541 flags 3.91 svw 1
+P-A_rules                                     FP 0.364 share 0.823 checks 3.52 diagOK 0.461 reviews 6.5 lapsed 0.705 goal 0.061 end 0.578 flags 2.5 svw 1
+P-B_classic                                   FP 0 share 0.116 checks 9.61 diagOK 0.768 reviews 1.7 lapsed 0.237 goal 0.559 end 0.711 flags 4.31 svw 1
+P-C_frontier                                  FP 0.5 share 0.04 checks 0.39 diagOK 0.757 reviews 1.9 lapsed 0.633 goal 0.576 end 0.719 flags 4.61 svw 1
+P-best                                        FP 0.006 share 0.37 checks 7.85 diagOK 0.461 reviews 3.3 lapsed 0.209 goal 0.487 end 0.69 flags 7.23 svw 1

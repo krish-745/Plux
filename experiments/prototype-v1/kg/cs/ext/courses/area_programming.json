@@ -1,0 +1,436 @@
+{
+ "course_id": "area_programming",
+ "course_name": "Programming",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [
+  "programming"
+ ],
+ "topics": [
+  {
+   "id": "x_prog_number_theory",
+   "name": "Number theory",
+   "children": [
+    {
+     "id": "x_primes_and_divisibility",
+     "name": "Prime numbers and divisibility tests"
+    },
+    {
+     "id": "x_sieve_of_eratosthenes",
+     "name": "Sieve of Eratosthenes",
+     "requires": [
+      "x_primes_and_divisibility"
+     ]
+    },
+    {
+     "id": "x_primality_testing",
+     "name": "Primality testing by trial division",
+     "requires": [
+      "x_primes_and_divisibility"
+     ]
+    },
+    {
+     "id": "x_divisor_sums",
+     "name": "Divisor sums and perfect numbers",
+     "requires": [
+      "x_sieve_of_eratosthenes"
+     ]
+    },
+    {
+     "id": "x_base_conversion",
+     "name": "Converting numbers between bases"
+    },
+    {
+     "id": "x_factorial_valuation",
+     "name": "p-adic valuation of factorials",
+     "requires": [
+      "x_primes_and_divisibility"
+     ]
+    },
+    {
+     "id": "x_integer_solution_counting",
+     "name": "Counting integer solutions of equations"
+    }
+   ]
+  },
+  {
+   "id": "x_dynamic_programming",
+   "name": "Dynamic programming",
+   "children": [
+    {
+     "id": "x_dp_memoization",
+     "name": "Memoization of overlapping subproblems",
+     "requires": [
+      "recursion_tracing"
+     ]
+    },
+    {
+     "id": "x_dp_tabulation",
+     "name": "Bottom-up tabulation",
+     "requires": [
+      "x_dp_memoization"
+     ]
+    },
+    {
+     "id": "x_coin_change",
+     "name": "Coin change: counting ways and minimum coins",
+     "requires": [
+      "x_dp_tabulation"
+     ]
+    },
+    {
+     "id": "x_knapsack_01",
+     "name": "0/1 knapsack",
+     "requires": [
+      "x_dp_tabulation"
+     ]
+    },
+    {
+     "id": "x_subset_sum_dp",
+     "name": "Subset sum counting",
+     "requires": [
+      "x_dp_tabulation"
+     ]
+    },
+    {
+     "id": "x_integer_partitions",
+     "name": "Counting integer partitions",
+     "requires": [
+      "x_dp_tabulation"
+     ]
+    },
+    {
+     "id": "x_max_subarray",
+     "name": "Maximum subarray sum",
+     "requires": [
+      "x_dp_tabulation"
+     ]
+    },
+    {
+     "id": "x_digit_sum_dp",
+     "name": "Digit-sum counting by digit DP",
+     "requires": [
+      "x_dp_tabulation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_search_and_games",
+   "name": "Search and games",
+   "children": [
+    {
+     "id": "x_backtracking_subsets",
+     "name": "Backtracking over subsets",
+     "requires": [
+      "recursion_tracing"
+     ]
+    },
+    {
+     "id": "x_constraint_satisfaction",
+     "name": "Constraint satisfaction problems",
+     "requires": [
+      "x_backtracking_subsets"
+     ]
+    },
+    {
+     "id": "x_combinatorial_counting",
+     "name": "Counting combinations and arrangements"
+    },
+    {
+     "id": "x_impartial_games",
+     "name": "Impartial games and winning positions"
+    },
+    {
+     "ref": "x_sprague_grundy"
+    }
+   ]
+  },
+  {
+   "id": "x_parsing_and_trees",
+   "name": "Parsing and trees",
+   "children": [
+    {
+     "id": "x_text_tokenizing",
+     "name": "Splitting a text expression into tokens",
+     "requires": [
+      "bnf_syntax"
+     ]
+    },
+    {
+     "id": "x_recursive_descent_parser",
+     "name": "Recursive-descent parser for a small language",
+     "requires": [
+      "x_text_tokenizing"
+     ]
+    },
+    {
+     "id": "x_nested_text_to_tree",
+     "name": "Parsing a nested text format into a tree",
+     "requires": [
+      "tree_terminology"
+     ]
+    },
+    {
+     "id": "x_tree_from_parent_records",
+     "name": "Building a tree from parent-child records",
+     "requires": [
+      "tree_terminology"
+     ]
+    },
+    {
+     "id": "x_rerooting_tree",
+     "name": "Rerooting a tree at a node",
+     "requires": [
+      "adjacency_list"
+     ]
+    },
+    {
+     "id": "x_text_encodings_utf8",
+     "name": "Text encodings and UTF-8 byte counts"
+    }
+   ]
+  },
+  {
+   "id": "x_data_dates_records",
+   "name": "Data, dates and records",
+   "children": [
+    {
+     "id": "x_word_frequency_maps",
+     "name": "Counting word frequencies with a map"
+    },
+    {
+     "id": "x_map_format_transform",
+     "name": "Transforming data between map formats",
+     "requires": [
+      "x_word_frequency_maps"
+     ]
+    },
+    {
+     "id": "x_csv_with_dictionaries",
+     "name": "Processing CSV data with dictionaries",
+     "requires": [
+      "x_word_frequency_maps"
+     ]
+    },
+    {
+     "id": "x_ordering_pieces_chain",
+     "name": "Ordering pieces into a valid chain",
+     "requires": [
+      "topological_sort"
+     ]
+    },
+    {
+     "id": "x_date_arithmetic",
+     "name": "Date and time arithmetic"
+    },
+    {
+     "id": "x_date_parsing",
+     "name": "Parsing dates and times from text",
+     "requires": [
+      "x_date_arithmetic"
+     ]
+    },
+    {
+     "id": "x_weekday_from_week",
+     "name": "Computing dates from weekday and week number",
+     "requires": [
+      "x_date_arithmetic"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_python_basics",
+   "name": "Python basics",
+   "children": [
+    {
+     "id": "x_python_io_fstrings",
+     "name": "Python input and f-strings"
+    },
+    {
+     "id": "x_python_conditionals_strings",
+     "name": "Python conditionals and string checks",
+     "requires": [
+      "x_python_io_fstrings"
+     ]
+    },
+    {
+     "id": "x_python_loops_collections",
+     "name": "Python loops over lists and dictionaries",
+     "requires": [
+      "x_python_io_fstrings"
+     ]
+    },
+    {
+     "id": "x_python_functions_modules",
+     "name": "Python functions and modules",
+     "requires": [
+      "x_python_loops_collections"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_web_and_databases",
+   "name": "Web apps and databases",
+   "children": [
+    {
+     "id": "x_html_css_layout",
+     "name": "HTML and CSS page layout"
+    },
+    {
+     "id": "x_javascript_pages",
+     "name": "Client-side JavaScript on web pages",
+     "requires": [
+      "x_html_css_layout"
+     ]
+    },
+    {
+     "id": "x_web_basics_http",
+     "name": "Web basics: DNS, HTTP and requests"
+    },
+    {
+     "id": "x_flask_routes_templates",
+     "name": "Flask routes and Jinja templates",
+     "requires": [
+      "x_python_functions_modules",
+      "x_html_css_layout"
+     ]
+    },
+    {
+     "id": "x_flask_requests_sessions",
+     "name": "Flask requests and sessions",
+     "requires": [
+      "x_flask_routes_templates"
+     ]
+    },
+    {
+     "id": "x_rest_api_json",
+     "name": "Building a REST API with JSON",
+     "requires": [
+      "x_flask_routes_templates"
+     ]
+    },
+    {
+     "id": "x_sql_select_queries",
+     "name": "SQL queries over relational tables"
+    },
+    {
+     "id": "x_sql_updates_constraints",
+     "name": "SQL updates, constraints and transactions",
+     "requires": [
+      "x_sql_select_queries"
+     ]
+    },
+    {
+     "id": "x_sql_schema_normalization",
+     "name": "Normalising a database schema",
+     "requires": [
+      "x_sql_select_queries"
+     ]
+    },
+    {
+     "id": "x_sql_from_python",
+     "name": "SQL queries from Python",
+     "requires": [
+      "x_sql_select_queries",
+      "x_python_functions_modules"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_geometry",
+   "name": "Geometry",
+   "children": [
+    {
+     "id": "x_cross_products_segments",
+     "name": "Segment intersection with cross products"
+    },
+    {
+     "id": "x_convex_hull_polygon_area",
+     "name": "Convex hull and polygon area",
+     "requires": [
+      "x_cross_products_segments"
+     ]
+    },
+    {
+     "id": "x_integer_triangles",
+     "name": "Integer triangles: Pythagorean triples and Heron's formula"
+    }
+   ]
+  },
+  {
+   "id": "x_numerics_simulation",
+   "name": "Numerics and simulation",
+   "children": [
+    {
+     "ref": "x_newton_root_finding"
+    },
+    {
+     "id": "x_polynomial_interpolation",
+     "name": "Polynomial interpolation"
+    },
+    {
+     "id": "x_numerical_differentiation",
+     "name": "Numerical differentiation"
+    },
+    {
+     "id": "x_ode_solvers",
+     "name": "Numerical solution of ODEs",
+     "requires": [
+      "x_numerical_differentiation"
+     ]
+    },
+    {
+     "id": "x_random_dice",
+     "name": "Simulating random dice rolls"
+    },
+    {
+     "id": "x_monte_carlo_integration",
+     "name": "Monte Carlo integration",
+     "requires": [
+      "x_random_dice"
+     ]
+    },
+    {
+     "id": "x_markov_chains",
+     "name": "Markov chains and simulation",
+     "requires": [
+      "x_random_dice"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_language_internals",
+   "name": "Language internals",
+   "children": [
+    {
+     "id": "x_lisp_pairs_boxes",
+     "name": "Pairs and box-and-pointer diagrams",
+     "requires": [
+      "singly_linked_list"
+     ]
+    },
+    {
+     "id": "x_symbolic_quoted_lists",
+     "name": "Symbolic data and quoted lists",
+     "requires": [
+      "x_lisp_pairs_boxes"
+     ]
+    },
+    {
+     "id": "x_c_buffer_overflow",
+     "name": "Preventing buffer overflows in C",
+     "requires": [
+      "c_string_char_arrays"
+     ]
+    }
+   ]
+  }
+ ]
+}

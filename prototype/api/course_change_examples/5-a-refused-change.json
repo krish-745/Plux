@@ -1,0 +1,9 @@
+{
+  "graph": "cs",
+  "title": "A change the checks refuse (a prerequisite taught later)",
+  "author": "tech-lead",
+  "ops": [
+    {"op": "add_skill", "topic_id": "linear_time_sorting", "id": "sorting_by_crypto", "name": "Sorting encrypted records",
+     "requires": ["crypto_rsa"]}
+  ]
+}

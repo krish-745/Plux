@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "blocks": [
+    {"kind":"headline","text":"Exam-week study-group finder","events":["page_view"]},
+    {"kind":"value","text":"Find classmates revising the same subject when you are free."},
+    {"kind":"cta","text":"Find a study group","events":["cta_click"]},
+    {"kind":"form","submit_label":"Save study request","fields":[{"name":"subject","label":"Subject","type":"text","required":true,"error":"Enter the subject you want to revise."},{"name":"study_slot","label":"Study slot","type":"choice","required":true,"error":"Choose a study slot before the exam.","options":["Before lunch","After dinner"]}],"events":["submit"]},
+    {"kind":"confirmation","text":"Study request saved. Check this page for a group in your slot.","events":["done"]},
+    {"kind":"list","items":["Before lunch","After dinner"]}
+  ]
+}

@@ -1,0 +1,2 @@
+# generated fixtures are compared byte for byte; keep LF on every OS
+* text eol=lf

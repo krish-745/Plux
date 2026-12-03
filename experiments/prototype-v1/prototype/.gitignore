@@ -1,0 +1,2 @@
+# Local engine store and the model door's call log/cache (P1_DATA_DIR default outside Docker)
+data/

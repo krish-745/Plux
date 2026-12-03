@@ -490,7 +490,7 @@
    "number": "2",
    "marks": 8,
    "paper_marks": 80,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -701,7 +701,7 @@
    "number": "8",
    "marks": 12,
    "paper_marks": 80,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -727,7 +727,7 @@
    "number": "9",
    "marks": 12,
    "paper_marks": 80,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -753,7 +753,7 @@
    "number": "1",
    "marks": 2,
    "paper_marks": 40,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1520,7 +1520,7 @@
    "number": "1",
    "marks": 5,
    "paper_marks": 100,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1739,7 +1739,7 @@
    "number": "11",
    "marks": 8,
    "paper_marks": 100,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -2031,7 +2031,7 @@
    "number": "11",
    "marks": 4,
    "paper_marks": 40,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -2057,7 +2057,7 @@
    "number": "12",
    "marks": 4,
    "paper_marks": 40,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -2361,7 +2361,7 @@
    "number": "1(a)",
    "marks": 5,
    "paper_marks": null,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -3690,7 +3690,7 @@
    "number": "12",
    "marks": 5,
    "paper_marks": 40,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"

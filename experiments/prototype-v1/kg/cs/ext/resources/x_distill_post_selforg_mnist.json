@@ -1,0 +1,76 @@
+{
+ "course": {
+  "id": "x_distill_post_selforg_mnist",
+  "name": "Distill: selforg mnist",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--selforg-mnist"
+ },
+ "resources": [
+  {
+   "id": "r_5866b3d89927",
+   "title": "article",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/distillpub/post--selforg-mnist/blob/b51a6617987f093fdbe72dac5ae9c6be73392233/article.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5866b3d89927",
+   "covers": [
+    {
+     "skill": "x_ca_training_by_regeneration",
+     "w": 0.5
+    },
+    {
+     "skill": "x_ca_local_update_rules",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_424ca9518c75",
+   "title": "demo",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/distillpub/post--selforg-mnist/blob/b51a6617987f093fdbe72dac5ae9c6be73392233/demo.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_424ca9518c75",
+   "covers": [
+    {
+     "skill": "x_ca_local_update_rules",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_23b82990c338",
+   "title": "index",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/distillpub/post--selforg-mnist/blob/b51a6617987f093fdbe72dac5ae9c6be73392233/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_23b82990c338",
+   "covers": [
+    {
+     "skill": "x_ca_local_update_rules",
+     "w": 0.5
+    },
+    {
+     "skill": "x_ca_training_by_regeneration",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

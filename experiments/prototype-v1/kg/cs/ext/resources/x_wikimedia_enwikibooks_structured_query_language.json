@@ -1,0 +1,1163 @@
+{
+ "course": {
+  "id": "x_wikimedia_enwikibooks_structured_query_language",
+  "name": "Wikibooks: Structured Query Language",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikibooks/Structured_Query_Language"
+ },
+ "resources": [
+  {
+   "id": "r_983e1e0fefab",
+   "title": "Structured Query Language/Return Codes",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Return_Codes",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_983e1e0fefab",
+   "covers": [
+    {
+     "skill": "x_sqlstate_return_codes",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c62a99803f4",
+   "title": "Structured Query Language/Introduction to SQL",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Introduction_to_SQL",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_6c62a99803f4",
+   "covers": [
+    {
+     "skill": "dbms_vs_files",
+     "w": 0.6
+    },
+    {
+     "skill": "database_models",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf0baa672f81",
+   "title": "Structured Query Language/Data Manipulation Language",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Data_Manipulation_Language",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_cf0baa672f81",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f102e0c3f5a0",
+   "title": "Structured Query Language/Data Definition Language",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Data_Definition_Language",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f102e0c3f5a0",
+   "covers": [
+    {
+     "skill": "sql_ddl",
+     "w": 0.7
+    },
+    {
+     "skill": "integrity_constraints",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22c07a2260f8",
+   "title": "Structured Query Language/Data Control Language",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Data_Control_Language",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_22c07a2260f8",
+   "covers": [
+    {
+     "skill": "db_security_users",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b8bc2a1e85f",
+   "title": "Structured Query Language/Performance",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Performance",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_3b8bc2a1e85f",
+   "covers": [
+    {
+     "skill": "query_optimization",
+     "w": 0.6
+    },
+    {
+     "skill": "sql_select_where",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cda69ee61bdb",
+   "title": "Structured Query Language/Relational Databases",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Relational_Databases",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_cda69ee61bdb",
+   "covers": [
+    {
+     "skill": "relations_keys",
+     "w": 0.5
+    },
+    {
+     "skill": "database_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b8c91f565f9",
+   "title": "Structured Query Language/Data Query Language",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Data_Query_Language",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5b8c91f565f9",
+   "covers": [
+    {
+     "skill": "sql_ddl",
+     "w": 0.4
+    },
+    {
+     "skill": "sql_select_where",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3df2d5eac315",
+   "title": "Structured Query Language/Database Management Systems (DBMS)",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Database_Management_Systems_(DBMS)",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3df2d5eac315",
+   "covers": [
+    {
+     "skill": "dbms_vs_files",
+     "w": 0.6
+    },
+    {
+     "skill": "db_architecture",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f008494830b",
+   "title": "Structured Query Language/Relational DBMS (rDBMS)",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Relational_DBMS_(rDBMS)",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5f008494830b",
+   "covers": [
+    {
+     "skill": "relational_algebra",
+     "w": 0.6
+    },
+    {
+     "skill": "relations_keys",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7273901fa20",
+   "title": "Structured Query Language/SQL: A Language for Working with rDBMS",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/SQL:_A_Language_for_Working_with_rDBMS",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c7273901fa20",
+   "covers": [
+    {
+     "skill": "relational_algebra",
+     "w": 0.3
+    },
+    {
+     "skill": "database_models",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2671d5b892bd",
+   "title": "Structured Query Language/SQL: The Standard ISO IEC 9075 and various Implementations",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/SQL:_The_Standard_ISO_IEC_9075_and_various_Implementations",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2671d5b892bd",
+   "covers": [
+    {
+     "skill": "x_sql_standard_dialects",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_29954b33c53b",
+   "title": "Structured Query Language/Create a simple Table",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Create_a_simple_Table",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_29954b33c53b",
+   "covers": [
+    {
+     "skill": "sql_ddl",
+     "w": 0.6
+    },
+    {
+     "skill": "sql_dml",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_78ff98fb828a",
+   "title": "Structured Query Language/Handle Data",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Handle_Data",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_78ff98fb828a",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.6
+    },
+    {
+     "skill": "sql_select_where",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e7c4567ab81a",
+   "title": "Structured Query Language/Example Database Structure",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Example_Database_Structure",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e7c4567ab81a",
+   "covers": [
+    {
+     "skill": "relations_keys",
+     "w": 0.5
+    },
+    {
+     "skill": "er_relationships_cardinality",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4bea3ba3ae54",
+   "title": "Structured Query Language/Example Database Data",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Example_Database_Data",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4bea3ba3ae54",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36d2e8c0bb68",
+   "title": "Structured Query Language/SELECT: Fundamentals",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/SELECT:_Fundamentals",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_36d2e8c0bb68",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06a11d82e4db",
+   "title": "Structured Query Language/COMMIT and ROLLBACK",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/COMMIT_and_ROLLBACK",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_06a11d82e4db",
+   "covers": [
+    {
+     "skill": "acid_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "backup_recovery",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c5bd1912ea1",
+   "title": "Structured Query Language/INSERT 1",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/INSERT_1",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0c5bd1912ea1",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a0a7941f1d0",
+   "title": "Structured Query Language/UPDATE 1",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/UPDATE_1",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2a0a7941f1d0",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4e9fcb53aa94",
+   "title": "Structured Query Language/DELETE 1",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/DELETE_1",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4e9fcb53aa94",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0255493b914",
+   "title": "Structured Query Language/SELECT: Join Operation",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/SELECT:_Join_Operation",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c0255493b914",
+   "covers": [
+    {
+     "skill": "sql_joins",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_forms_1nf_3nf",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1273a8a671de",
+   "title": "Structured Query Language/SELECT: Grouping",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/SELECT:_Grouping",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1273a8a671de",
+   "covers": [
+    {
+     "skill": "sql_aggregation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2896b24a367",
+   "title": "Structured Query Language/SELECT: IS NULL Predicate",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/SELECT:_IS_NULL_Predicate",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e2896b24a367",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e10ec71b106a",
+   "title": "Structured Query Language/SELECT: Predefined Functions",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/SELECT:_Predefined_Functions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e10ec71b106a",
+   "covers": [
+    {
+     "skill": "sql_aggregation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62100e00c3f1",
+   "title": "Structured Query Language/SELECT: Set Operations",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/SELECT:_Set_Operations",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_62100e00c3f1",
+   "covers": [
+    {
+     "skill": "relational_algebra",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_18ca10b9621f",
+   "title": "Structured Query Language/SELECT: Case Expression",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/SELECT:_Case_Expression",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_18ca10b9621f",
+   "covers": [
+    {
+     "skill": "x_case_expressions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a851c6bfcb8",
+   "title": "Structured Query Language/Views",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Views",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8a851c6bfcb8",
+   "covers": [
+    {
+     "skill": "sql_views",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_744abff849af",
+   "title": "Structured Query Language/SELECT: Subquery",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/SELECT:_Subquery",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_744abff849af",
+   "covers": [
+    {
+     "skill": "sql_subqueries",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2250b1b7e24",
+   "title": "Structured Query Language/INSERT 2",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/INSERT_2",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e2250b1b7e24",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_subqueries",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c955af66353f",
+   "title": "Structured Query Language/UPDATE 2",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/UPDATE_2",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c955af66353f",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_subqueries",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3685c82c1a30",
+   "title": "Structured Query Language/DELETE 2",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/DELETE_2",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3685c82c1a30",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_subqueries",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2efccea58853",
+   "title": "Structured Query Language/TRUNCATE",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/TRUNCATE",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2efccea58853",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_767c2c0d6050",
+   "title": "Structured Query Language/MERGE",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/MERGE",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_767c2c0d6050",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e870aef960d",
+   "title": "Structured Query Language/Create Table",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Create_Table",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6e870aef960d",
+   "covers": [
+    {
+     "skill": "sql_ddl",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be296fdf4c4e",
+   "title": "Structured Query Language/Data Types",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Data_Types",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_be296fdf4c4e",
+   "covers": [
+    {
+     "skill": "sql_ddl",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f4ea9f56bdf",
+   "title": "Structured Query Language/Snippets",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Snippets",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_0f4ea9f56bdf",
+   "covers": [
+    {
+     "skill": "sql_ddl",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_dml",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_70d23b67e0aa",
+   "title": "Structured Query Language/Foreign Key",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Foreign_Key",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_70d23b67e0aa",
+   "covers": [
+    {
+     "skill": "integrity_constraints",
+     "w": 0.7
+    },
+    {
+     "skill": "relations_keys",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_963f9c0e498d",
+   "title": "Structured Query Language/Alter Table",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Alter_Table",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_963f9c0e498d",
+   "covers": [
+    {
+     "skill": "sql_ddl",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43ad5685e256",
+   "title": "Structured Query Language/Drop Table",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Drop_Table",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_43ad5685e256",
+   "covers": [
+    {
+     "skill": "sql_ddl",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a14622d96cbc",
+   "title": "Structured Query Language/Temporary Table",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Temporary_Table",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a14622d96cbc",
+   "covers": [
+    {
+     "skill": "x_temporary_tables",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e53c93b1c74",
+   "title": "Structured Query Language/Managing Indexes",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Managing_Indexes",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3e53c93b1c74",
+   "covers": [
+    {
+     "skill": "sql_indexing",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d02c050d5bb",
+   "title": "Structured Query Language/Managing Rights",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Managing_Rights",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4d02c050d5bb",
+   "covers": [
+    {
+     "skill": "db_security_users",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76d26eb5d3c9",
+   "title": "Structured Query Language/Like Predicate",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Like_Predicate",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_76d26eb5d3c9",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae6ccf2f12b3",
+   "title": "Structured Query Language/Quantified Comparison",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Quantified_Comparison",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ae6ccf2f12b3",
+   "covers": [
+    {
+     "skill": "sql_subqueries",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ecadcecb70eb",
+   "title": "Structured Query Language/NULLs and the Three Valued Logic",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/NULLs_and_the_Three_Valued_Logic",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ecadcecb70eb",
+   "covers": [
+    {
+     "skill": "x_null_three_valued_logic",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33003a05bd96",
+   "title": "Structured Query Language/Transactions",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Transactions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_33003a05bd96",
+   "covers": [
+    {
+     "skill": "acid_properties",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc462e6dc4b6",
+   "title": "Structured Query Language/SQLSTATE",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/SQLSTATE",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_cc462e6dc4b6",
+   "covers": [
+    {
+     "skill": "x_sqlstate_return_codes",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63646e8c80a9",
+   "title": "Structured Query Language/Rollup Cube",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Rollup_Cube",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_63646e8c80a9",
+   "covers": [
+    {
+     "skill": "olap_operations",
+     "w": 0.6
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_127c41dbdac2",
+   "title": "Structured Query Language/Language Elements",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Language_Elements",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_127c41dbdac2",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2f91e743e3e9",
+   "title": "Structured Query Language/Recursions",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Recursions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2f91e743e3e9",
+   "covers": [
+    {
+     "skill": "x_recursive_queries",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_928c1bb44682",
+   "title": "Structured Query Language/Window functions",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Window_functions",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_928c1bb44682",
+   "covers": [
+    {
+     "skill": "x_window_functions_frames",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93f55ca32b2b",
+   "title": "Structured Query Language/with clause",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/with_clause",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_93f55ca32b2b",
+   "covers": [
+    {
+     "skill": "sql_subqueries",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a73e5a1f2ce",
+   "title": "Structured Query Language/Retrieve Top N Rows per Group",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Retrieve_Top_N_Rows_per_Group",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8a73e5a1f2ce",
+   "covers": [
+    {
+     "skill": "sql_aggregation",
+     "w": 0.5
+    },
+    {
+     "skill": "sql_subqueries",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c02d3c5ae4f5",
+   "title": "Structured Query Language/Eliminate Duplicates",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/Eliminate_Duplicates",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c02d3c5ae4f5",
+   "covers": [
+    {
+     "skill": "sql_dml",
+     "w": 0.5
+    },
+    {
+     "skill": "integrity_constraints",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bcd97e5ddf1c",
+   "title": "Structured Query Language/WHERE",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://en.wikibooks.org/wiki/Structured_Query_Language/WHERE",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_bcd97e5ddf1c",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,326 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <style>
+      .t { fill:#1f2937; font-size:13px; }
+      .s { fill:#475569; font-size:12px; }
+      .h { fill:#0f172a; font-size:15px; font-weight:600; }
+      .H { fill:#0f172a; font-size:24px; font-weight:700; }
+      .sec { fill:#ffffff; stroke:#cbd5e1; stroke-width:1.5; }
+      .built { fill:#e7f5ec; stroke:#2e8b57; stroke-width:1.5; }
+      .build { fill:#fff4dd; stroke:#c98a00; stroke-width:1.5; }
+      .later { fill:#f3f4f6; stroke:#9ca3af; stroke-width:1.5; stroke-dasharray:6 4; }
+      .shadow { fill:#fffaf0; stroke:#c98a00; stroke-width:1.5; stroke-dasharray:6 4; }
+      .ext { fill:#eef2ff; stroke:#4f46e5; stroke-width:1.5; }
+      .db { fill:#eff6ff; stroke:#2563eb; stroke-width:1.5; }
+      .ln { stroke:#475569; stroke-width:1.6; fill:none; }
+    </style>
+  </defs>
+  <rect width="1600" height="1120" fill="#f8fafc"/>
+
+  <!-- Title -->
+  <text x="40" y="44" class="H">Funda backend: what runs, and what is being built</text>
+  <text x="40" y="68" class="s">Frozen v1.0, 1 Dec 2026 · base branch wbs/6.4-unified-backend · details: docs/backend/ARCHITECTURE.md, PLAN.md, DECISIONS.md</text>
+
+  <!-- Clients -->
+  <rect x="40" y="88" width="340" height="62" rx="10" class="built"/>
+  <text x="56" y="113" class="h">Student app</text>
+  <text x="56" y="134" class="t">Next.js, :3000 · Today, Plan, Board, You</text>
+  <rect x="400" y="88" width="380" height="62" rx="10" class="built"/>
+  <text x="416" y="113" class="h">Admin and lab pages</text>
+  <text x="416" y="134" class="t">/admin · /lab (per-turn trace) · /lab/plan (Adobe cases)</text>
+  <rect x="800" y="88" width="400" height="62" rx="10" class="built"/>
+  <text x="816" y="113" class="h">Adminer: see and edit any table</text>
+  <text x="816" y="134" class="t">127.0.0.1:8080 · judges change data, the plan re-processes</text>
+  <path d="M210 150 V178" class="ln" marker-end="url(#arr)"/>
+  <path d="M590 150 V178" class="ln" marker-end="url(#arr)"/>
+  <path d="M1000 150 V178" class="ln" marker-end="url(#arr)"/>
+
+  <!-- API box -->
+  <rect x="40" y="180" width="1160" height="630" rx="14" class="sec"/>
+  <text x="60" y="206" class="h">api: FastAPI on Python 3.12, port 8001, one process with one background worker</text>
+
+  <!-- Turn: guard, pick a path, five paths -->
+  <text x="60" y="238" class="h">The turn: Plux v2. Every message: guard, pick a path. Then only that path's steps</text>
+  <text x="60" y="256" class="s">The model proposes, code checks, the student decides. Most messages are taps and fixed questions: instant, no AI. Detail: 02-message-flow.</text>
+
+  <rect x="60" y="290" width="100" height="70" rx="8" class="sec"/>
+  <text x="72" y="314" class="h">Message</text>
+  <text x="72" y="334" class="t">typed or tap</text>
+  <text x="72" y="350" class="s">(voice later)</text>
+  <path d="M160 325 H178" class="ln" marker-end="url(#arr)"/>
+
+  <rect x="180" y="280" width="130" height="90" rx="8" class="built"/>
+  <text x="192" y="302" class="h">Guard</text>
+  <text x="192" y="322" class="t">rules, instant;</text>
+  <text x="192" y="340" class="t">small AI call</text>
+  <text x="192" y="358" class="t">only if unsure</text>
+  <path d="M310 325 H328" class="ln" marker-end="url(#arr)"/>
+
+  <rect x="330" y="280" width="140" height="90" rx="8" class="build"/>
+  <text x="342" y="302" class="h">Pick a path</text>
+  <text x="342" y="322" class="t">code rules, in</text>
+  <text x="342" y="340" class="t">order; anything</text>
+  <text x="342" y="358" class="t">unclear goes to D</text>
+
+  <path d="M470 325 H486 V262 H1116" class="ln"/>
+  <path d="M564 262 V268" class="ln" marker-end="url(#arr)"/>
+  <path d="M702 262 V268" class="ln" marker-end="url(#arr)"/>
+  <path d="M840 262 V268" class="ln" marker-end="url(#arr)"/>
+  <path d="M978 262 V268" class="ln" marker-end="url(#arr)"/>
+  <path d="M1116 262 V268" class="ln" marker-end="url(#arr)"/>
+
+  <rect x="500" y="270" width="128" height="112" rx="8" class="built"/>
+  <text x="510" y="292" class="h">A Tap</text>
+  <text x="510" y="312" class="t">Accept, answer,</text>
+  <text x="510" y="330" class="t">open a screen;</text>
+  <text x="510" y="348" class="t">code only</text>
+  <text x="510" y="370" class="t" font-weight="600">0 AI calls</text>
+
+  <rect x="638" y="270" width="128" height="112" rx="8" class="built"/>
+  <text x="648" y="292" class="h">B Fixed ask</text>
+  <text x="648" y="312" class="t">what next, why,</text>
+  <text x="648" y="330" class="t">my plan; code</text>
+  <text x="648" y="348" class="t">answers</text>
+  <text x="648" y="370" class="t" font-weight="600">0-1 AI call</text>
+
+  <rect x="776" y="270" width="128" height="112" rx="8" class="built"/>
+  <text x="786" y="292" class="h">C Learn</text>
+  <text x="786" y="312" class="t">find notes, AI</text>
+  <text x="786" y="330" class="t">answers with</text>
+  <text x="786" y="348" class="t">sources</text>
+  <text x="786" y="370" class="t" font-weight="600">1 AI call</text>
+
+  <rect x="914" y="270" width="128" height="112" rx="8" class="build"/>
+  <text x="924" y="292" class="h">D Change</text>
+  <text x="924" y="312" class="t">or unclear: AI</text>
+  <text x="924" y="330" class="t">+ tools, proposes;</text>
+  <text x="924" y="348" class="t">code checks</text>
+  <text x="924" y="370" class="t" font-weight="600">1-4 AI calls</text>
+
+  <rect x="1052" y="270" width="128" height="112" rx="8" class="built"/>
+  <text x="1062" y="292" class="h">E Side</text>
+  <text x="1062" y="312" class="t">aside question,</text>
+  <text x="1062" y="330" class="t">small talk;</text>
+  <text x="1062" y="348" class="t">then resume</text>
+  <text x="1062" y="370" class="t" font-weight="600">1 AI call</text>
+
+  <text x="60" y="400" class="t"><tspan font-weight="600">Only path D uses the 12 tools</tspan> (6 from 6.4, 6 new). A plan changes only when the student taps Accept (path A). AI text is checked sentence by sentence.</text>
+  <text x="60" y="417" class="s">If the AI is down: A works as is; B, C and E fall back to templates and word-only search; D asks a clarifying question from rules. Every fallback is counted.</text>
+
+  <!-- Services row 1 -->
+  <g>
+    <rect x="60" y="428" width="214" height="172" rx="10" class="built"/>
+    <text x="74" y="452" class="h">Memory</text>
+    <text x="74" y="474" class="t">typed memories, one gate</text>
+    <text x="74" y="492" class="t">saved on the turn they're said</text>
+    <text x="74" y="510" class="t">stemmed word match now;</text>
+    <text x="74" y="528" class="t">+ meaning match after</text>
+    <text x="74" y="546" class="t">calibration (&lt; 1 cent)</text>
+    <text x="74" y="564" class="t">Forget reaches everything</text>
+    <text x="74" y="584" class="s">tech lead</text>
+
+    <rect x="288" y="428" width="214" height="172" rx="10" class="build"/>
+    <text x="302" y="452" class="h">Retrieval: ground()</text>
+    <text x="302" y="474" class="t">graph nodes first, then</text>
+    <text x="302" y="492" class="t">notes through edges</text>
+    <text x="302" y="510" class="t">word + vector lists (RRF)</text>
+    <text x="302" y="528" class="t">floors: note 0.43, link 0.49</text>
+    <text x="302" y="546" class="t">falls back to words only</text>
+    <text x="302" y="564" class="t">logs every fallback</text>
+    <text x="302" y="584" class="s">tech-1</text>
+
+    <rect x="516" y="428" width="214" height="172" rx="10" class="built"/>
+    <text x="530" y="452" class="h">Engine and plans</text>
+    <text x="530" y="474" class="t">current engine kept</text>
+    <text x="530" y="492" class="t">CP-SAT planner, real rules</text>
+    <text x="530" y="510" class="t">change = preview on a copy</text>
+    <text x="530" y="528" class="t">→ student accepts → new plan</text>
+    <text x="530" y="546" class="t">impossible ask → "blocked"</text>
+    <text x="530" y="564" class="t">+ best valid option</text>
+    <text x="530" y="584" class="s">tech-2</text>
+
+    <rect x="744" y="428" width="214" height="172" rx="10" class="built"/>
+    <text x="758" y="452" class="h">Model door</text>
+    <text x="758" y="474" class="t">the only path to LiteLLM</text>
+    <text x="758" y="492" class="t">start-up probe: tools, JSON</text>
+    <text x="758" y="510" class="t">retries, slots, daily cap</text>
+    <text x="758" y="528" class="t">personal details stripped</text>
+    <text x="758" y="546" class="t">call log, cost, fake mode</text>
+    <text x="758" y="564" class="t">tune plan (≤ $5) sets limits</text>
+    <text x="758" y="584" class="s">tech lead</text>
+
+    <rect x="972" y="428" width="208" height="172" rx="10" class="built"/>
+    <text x="986" y="452" class="h">Admin and data control</text>
+    <text x="986" y="474" class="t">edits re-plan at once</text>
+    <text x="986" y="492" class="t">course changes: preview,</text>
+    <text x="986" y="510" class="t">apply, revert, re-embed</text>
+    <text x="986" y="528" class="t">time machine, twins, lab</text>
+    <text x="986" y="546" class="t">reset restores the seed</text>
+    <text x="986" y="564" class="t">status: probe, fallbacks</text>
+    <text x="986" y="584" class="s">tech lead</text>
+  </g>
+
+  <!-- Services row 2 -->
+  <g>
+    <rect x="60" y="618" width="214" height="172" rx="10" class="built"/>
+    <text x="74" y="642" class="h">Job queue (Postgres)</text>
+    <text x="74" y="664" class="t">queued with the turn</text>
+    <text x="74" y="682" class="t">survives a crash</text>
+    <text x="74" y="700" class="t">compact · memory scan</text>
+    <text x="74" y="718" class="t">embed · re-embed course</text>
+    <text x="74" y="736" class="t">idle sweep every ~10 min</text>
+    <text x="74" y="754" class="t">retries 30 s, 2 min, 10 min</text>
+
+    <rect x="288" y="618" width="214" height="172" rx="10" class="shadow"/>
+    <text x="302" y="642" class="h">engine2 (shadow)</text>
+    <text x="302" y="664" class="t">Prototype 2 runs beside</text>
+    <text x="302" y="682" class="t">the live engine</text>
+    <text x="302" y="700" class="t">off by default</text>
+    <text x="302" y="718" class="t">admin lab only; never</text>
+    <text x="302" y="736" class="t">shown to a student</text>
+    <text x="302" y="774" class="s">tech-2</text>
+
+    <rect x="516" y="618" width="214" height="172" rx="10" class="built"/>
+    <text x="530" y="642" class="h">Safety</text>
+    <text x="530" y="664" class="t">guard before any model call</text>
+    <text x="530" y="682" class="t">suspect turns can talk,</text>
+    <text x="530" y="700" class="t">but can't write</text>
+    <text x="530" y="718" class="t">course and note text = data</text>
+    <text x="530" y="736" class="t">no outbound call except</text>
+    <text x="530" y="754" class="t">the model provider</text>
+
+    <rect x="744" y="618" width="214" height="172" rx="10" class="build"/>
+    <text x="758" y="642" class="h">Evals that guard it</text>
+    <text x="758" y="664" class="t">pytest · journey (3 goals)</text>
+    <text x="758" y="682" class="t">behaviour · routing</text>
+    <text x="758" y="700" class="t">Adobe 8 cases · memory</text>
+    <text x="758" y="718" class="t">retrieval · egress</text>
+    <text x="758" y="736" class="t">run at every merge window</text>
+    <text x="758" y="774" class="s">tech-pm</text>
+
+    <rect x="972" y="618" width="208" height="172" rx="10" class="later"/>
+    <text x="986" y="642" class="h">Later phase</text>
+    <text x="986" y="664" class="t">Board runtime</text>
+    <text x="986" y="682" class="t">proactive to-dos</text>
+    <text x="986" y="700" class="t">talk and role-play</text>
+    <text x="986" y="718" class="t">Studio grading</text>
+    <text x="986" y="736" class="t">milestones · voice</text>
+    <text x="986" y="754" class="t">note uploads</text>
+  </g>
+
+  <!-- API to DB -->
+  <path d="M620 810 V842" class="ln" marker-end="url(#arr)"/>
+  <text x="630" y="832" class="s">reads and writes</text>
+
+  <!-- Database -->
+  <rect x="40" y="844" width="1160" height="196" rx="14" class="sec"/>
+  <text x="60" y="870" class="h">Postgres 16 + pgvector: one database "funda" (127.0.0.1:5433)</text>
+  <g>
+    <rect x="60" y="884" width="180" height="120" rx="10" class="db"/>
+    <text x="72" y="906" class="h">Graph (kg_*)</text>
+    <text x="72" y="926" class="t">6 graphs: courses,</text>
+    <text x="72" y="943" class="t">skills, notes, questions</text>
+    <text x="72" y="960" class="t">vectors at 768</text>
+    <text x="72" y="977" class="t">(25,455 + 2,301 parts)</text>
+
+    <rect x="252" y="884" width="180" height="120" rx="10" class="db"/>
+    <text x="264" y="906" class="h">App (p1_*)</text>
+    <text x="264" y="926" class="t">turns, threads, memory,</text>
+    <text x="264" y="943" class="t">proposals, jobs, notes,</text>
+    <text x="264" y="960" class="t">course changes,</text>
+    <text x="264" y="977" class="t">fallback counts</text>
+
+    <rect x="444" y="884" width="180" height="120" rx="10" class="db"/>
+    <text x="456" y="906" class="h">Question bank</text>
+    <text x="456" y="926" class="t">generated questions,</text>
+    <text x="456" y="943" class="t">what each student saw,</text>
+    <text x="456" y="960" class="t">answer events</text>
+
+    <rect x="636" y="884" width="180" height="120" rx="10" class="db"/>
+    <text x="648" y="906" class="h">engine schema</text>
+    <text x="648" y="926" class="t">students (the one</text>
+    <text x="648" y="943" class="t">students table), evidence,</text>
+    <text x="648" y="960" class="t">skill states,</text>
+    <text x="648" y="977" class="t">plan versions</text>
+
+    <rect x="828" y="884" width="180" height="120" rx="10" class="db"/>
+    <text x="840" y="906" class="h">llm schema</text>
+    <text x="840" y="926" class="t">every model call:</text>
+    <text x="840" y="943" class="t">tokens, cost, latency;</text>
+    <text x="840" y="960" class="t">cache, fallbacks</text>
+
+    <rect x="1020" y="884" width="160" height="120" rx="10" class="shadow"/>
+    <text x="1032" y="906" class="h">p2_* (shadow)</text>
+    <text x="1032" y="926" class="t">engine2 state</text>
+    <text x="1032" y="943" class="t">and verdicts</text>
+  </g>
+  <text x="60" y="1028" class="s">Seeded at start from plain files (seed_data/ JSON, 63 students, memory seed). Reset restores all of it; admin course changes are kept and replayed.</text>
+
+  <!-- Outside world -->
+  <rect x="1236" y="180" width="324" height="170" rx="14" class="ext"/>
+  <text x="1254" y="208" class="h">OpenRouter, via LiteLLM</text>
+  <text x="1254" y="230" class="s">the only outbound network call</text>
+  <text x="1254" y="256" class="t">chat: gpt-5.6-terra</text>
+  <text x="1254" y="276" class="t">embeddings: text-embedding-3-large</text>
+  <text x="1254" y="294" class="t">   at 768 dimensions</text>
+  <text x="1254" y="318" class="t">provider data collection: deny</text>
+  <text x="1254" y="336" class="t">tests run with a fake model</text>
+  <path d="M1200 215 H1234" class="ln" marker-end="url(#arr)"/>
+  <text x="1006" y="230" class="s">model door → OpenRouter</text>
+
+  <!-- Build plan -->
+  <rect x="1236" y="372" width="324" height="438" rx="14" class="sec"/>
+  <text x="1254" y="400" class="h">Build plan, 2 to 6 Dec</text>
+  <g>
+    <circle cx="1264" cy="428" r="7" fill="#2e8b57"/>
+    <text x="1280" y="424" class="t" font-weight="600">0 Land tonight's work</text>
+    <text x="1280" y="442" class="s">test, commit; push on your yes</text>
+
+    <circle cx="1264" cy="474" r="7" fill="#c98a00"/>
+    <text x="1280" y="470" class="t" font-weight="600">1 One base · 2 Dec</text>
+    <text x="1280" y="488" class="s">merge the team's 2.5 into 6.4</text>
+
+    <circle cx="1264" cy="520" r="7" fill="#c98a00"/>
+    <text x="1280" y="516" class="t" font-weight="600">2 Plux and the core · 2-4 Dec</text>
+    <text x="1280" y="534" class="s">Plux (tech-3) · ground() (tech-1)</text>
+    <text x="1280" y="550" class="s">engine levers (tech-2) · evals (tech-pm)</text>
+    <text x="1280" y="566" class="s">memory, model door (tech lead)</text>
+
+    <rect x="1256" y="586" width="288" height="44" rx="8" fill="#fde68a" stroke="#c98a00"/>
+    <text x="1268" y="605" class="t" font-weight="600">Cut-over gate · 4 Dec 17:00</text>
+    <text x="1268" y="622" class="s">Plux passes the evals, or the Professor ships</text>
+
+    <circle cx="1264" cy="656" r="7" fill="#64748b"/>
+    <text x="1280" y="652" class="t" font-weight="600">3 Freeze and harden · 5 Dec</text>
+    <text x="1280" y="670" class="s">clean clone &lt; 5 GB, README, key rotated</text>
+
+    <circle cx="1264" cy="702" r="7" fill="#64748b"/>
+    <text x="1280" y="698" class="t" font-weight="600">4 Submit · 6 Dec</text>
+    <text x="1280" y="716" class="s">anonymity check, snapshot, push</text>
+
+    <circle cx="1264" cy="748" r="7" fill="none" stroke="#9ca3af" stroke-width="2" stroke-dasharray="3 2"/>
+    <text x="1280" y="744" class="t" font-weight="600">L Later</text>
+    <text x="1280" y="762" class="s">only if the core is green by noon, 4 Dec</text>
+    <path d="M1264 436 V466 M1264 482 V512 M1264 528 V584 M1264 632 V648 M1264 664 V694 M1264 710 V740" stroke="#cbd5e1" stroke-width="2"/>
+  </g>
+
+  <!-- Legend -->
+  <rect x="1236" y="832" width="324" height="208" rx="14" class="sec"/>
+  <text x="1254" y="860" class="h">Key</text>
+  <rect x="1254" y="874" width="34" height="20" rx="4" class="built"/>
+  <text x="1298" y="889" class="t">Built and running on 6.4</text>
+  <rect x="1254" y="904" width="34" height="20" rx="4" class="build"/>
+  <text x="1298" y="919" class="t">Being built (PLAN.md tasks)</text>
+  <rect x="1254" y="934" width="34" height="20" rx="4" class="shadow"/>
+  <text x="1298" y="949" class="t">Shadow: runs, never shown</text>
+  <rect x="1254" y="964" width="34" height="20" rx="4" class="later"/>
+  <text x="1298" y="979" class="t">Later phase</text>
+  <rect x="1254" y="994" width="34" height="20" rx="4" class="db"/>
+  <text x="1298" y="1009" class="t">Data in Postgres</text>
+  <text x="1254" y="1030" class="s">Owners by handle; the tech lead signs each gate.</text>
+
+  <text x="40" y="1080" class="s">Voice is deferred. Admin routes have no login (local judged demo); Postgres and Adminer listen on this machine only.</text>
+</svg>

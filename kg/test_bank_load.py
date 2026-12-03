@@ -14,6 +14,7 @@ def test_bank_notes_parse_for_their_graph(graph, monkeypatch):
     importlib.reload(load_pg)  # later tests import load_pg for the default graph
     notes = [n for ns in files.values() for n in ns]
     assert notes and len(srcs) == len(notes) == len(texts)
+    assert {s["kind"] for s in srcs} == {"project_note"}
     for n in notes:
         assert n["id"].startswith("note_") and n["covers"] and texts[n["id"]]
         assert n["from_source"] in {s["id"] for s in srcs}
