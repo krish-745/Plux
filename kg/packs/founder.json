@@ -123,10 +123,11 @@
       "link_refs": [],
       "prove": {
         "candidate": "viva_briefs",
+        "human_gate": "STU-04 project viva on the MVP and iteration evidence.",
         "practice_sources": [
           "local:viva"
         ],
-        "reason": "No released assessment for the declared proof, or a human gate is pending.",
+        "reason": "A synthetic scenario cannot establish whether the learner shipped, observed onboarding and iterated on an actual MVP.",
         "status": "deferred"
       },
       "units": {
@@ -362,10 +363,11 @@
       "link_refs": [],
       "prove": {
         "candidate": "pitch_panel",
+        "human_gate": "STU-03 human-labelled investor-panel and Q&A rubric.",
         "practice_sources": [
           "local:pitch"
         ],
-        "reason": "No released assessment for the declared proof, or a human gate is pending.",
+        "reason": "Coverage of anticipated questions cannot establish whether the learner answers follow-up probes accurately and persuasively.",
         "status": "deferred"
       },
       "units": {
@@ -454,10 +456,11 @@
       "link_refs": [],
       "prove": {
         "candidate": "pitch_panel",
+        "human_gate": "STU-03 human-labelled pitch rubric for narrative and delivery.",
         "practice_sources": [
           "local:pitch"
         ],
-        "reason": "No released assessment for the declared proof, or a human gate is pending.",
+        "reason": "Deck order can be checked mechanically, while narrative quality and delivery require judgement. The M19 pitch remains practice.",
         "status": "deferred"
       },
       "units": {

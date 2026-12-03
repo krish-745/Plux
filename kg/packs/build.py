@@ -38,6 +38,10 @@ STUDIO_CODE_ASSETS = {
     "planted_screens": ("bank/scripts/planted_screens", "bank/scripts/planted_screens/check.py"),
     "ax": ("bank/scripts/ax", "bank/scripts/ax/check.py"),
     "founder_cases": ("bank/scripts/founder_cases", "bank/scripts/founder_cases/check.py"),
+    "design_framing": ("bank/scripts/design_framing", "bank/scripts/design_framing/check.py"),
+    "gs_prelims": ("bank/scripts/gs_prelims", "bank/scripts/gs_prelims/check.py"),
+    "mains_writing": ("bank/scripts/mains_writing", "bank/scripts/mains_writing/check.py"),
+    "sop_structure": ("bank/scripts/sop_structure", "bank/scripts/sop_structure/check.py"),
 }
 RUBRIC_ONLY_ASSET_PATHS = set(json.loads((ROOT / "bank/scripts/skill_map.json").read_text(encoding="utf-8"))[
     "rules"]["rubric_only"]["never_prove_paths"]
@@ -281,9 +285,15 @@ def make_card(goal, card_id, config, mapped, catalogue, notes, families, bank_un
         skill_id for candidate in studio_candidates for skill_id in candidate[1]["skill_ids"]
     }
     studio_prove = bool(studio_candidates) and set(units) <= studio_skill_ids
+    assessment = {key: config[key] for key in ("assessment_scope", "human_gate") if key in config}
+    if practice:
+        assessment["practice_sources"] = [practice]
     if studio_prove:
         sources.update(dict(studio_candidates))
-        prove = covered([source_id for source_id, _ in studio_candidates], evidence="code_graded_studio_asset")
+        prove = covered([source_id for source_id, _ in studio_candidates], evidence="code_graded_studio_asset",
+                        **assessment)
+    elif "prove_defer" in config:
+        prove = defer(config["prove_defer"], ", ".join(mapped.get("prove", ())) or card_id, **assessment)
     elif asset:
         prove = covered([asset], evidence="code_or_known_answer")
     elif family_refs and mapped["proof"] in {"code", "known"} and config.get("asset") != "mock":
@@ -291,7 +301,7 @@ def make_card(goal, card_id, config, mapped, catalogue, notes, families, bank_un
     else:
         proof_candidate = ", ".join(mapped.get("prove", ()))
         prove = defer("No released assessment for the declared proof, or a human gate is pending.",
-                      proof_candidate or card_id, **({"practice_sources": [practice]} if practice else {}))
+                      proof_candidate or card_id, **assessment)
     return {"units": stock, "learn": learn, "prove": prove,
             "link_refs": sorted(set(config.get("links", ())) | set(mapped.get("links", ()))),
             "declared_proof": mapped["proof"], "labelled_by": None}

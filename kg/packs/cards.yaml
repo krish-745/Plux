@@ -52,10 +52,14 @@ designer:
     units: [des_figma_frames, des_auto_layout, des_working_in_a_design_tool_styles]
     candidate: openly licensed design-tool practice guide
     practice: viva
+    prove_defer: Checking a synthetic record cannot establish how the learner built frames, responsive layouts and styles in their design file.
+    human_gate: STU-04 project viva on the learner's design file and export.
   case_study:
     units: [des_a_case_study_problem, des_a_case_study_process, des_a_case_study_outcome, des_a_case_study_storytelling]
     resources: [des_r_b9511bb01ea3]
     practice: viva
+    prove_defer: Section checks cannot establish whether the case study supports its outcome claim or explains the reasoning behind the design.
+    human_gate: STU-03 human-labelled case-study rubric and STU-04 portfolio viva for outside work.
   design_critique:
     units: [des_design_critique_round_iterating, des_giving_and_receiving_feedback, des_defending_decisions]
     candidate: UICrit rights and approved planted-screen issue lists
@@ -66,6 +70,9 @@ designer:
   framing_a_problem:
     units: [des_problem_statements, des_assumption_mapping, des_how_might_we_questions]
     resources: [des_r_abc9c1b02c32]
+    studio_assets: [design_framing]
+    assessment_scope: Evidence-grounded problem, assumption and How Might We choices in bounded M18 cases.
+    human_gate: STU-03 human-labelled rubric for the quality of open-ended framing and justification.
   prototyping:
     units: [des_interactive_prototypes, des_testing_with_prototypes]
     resources: [des_r_17c64e9401b9]
@@ -111,42 +118,61 @@ founder:
     units: [fnd_pitching_storytelling, fnd_pitch_deck_structure]
     resources: [fnd_r_accbc4053d92, fnd_r_eef22b317826]
     practice: pitch
+    prove_defer: Deck order can be checked mechanically, while narrative quality and delivery require judgement. The M19 pitch remains practice.
+    human_gate: STU-03 human-labelled pitch rubric for narrative and delivery.
   first_version:
     units: [fnd_a_first_version_iterating, fnd_a_first_version_onboarding, fnd_scoping_an_mvp]
     resources: [fnd_r_fa2c6dca7e01]
     practice: viva
+    prove_defer: A synthetic scenario cannot establish whether the learner shipped, observed onboarding and iterated on an actual MVP.
+    human_gate: STU-04 project viva on the MVP and iteration evidence.
   mock_investor_round:
     units: [fnd_pitching_to_a_panel, fnd_handling_q_and_a, fnd_common_investor_questions]
     notes: [mock_investor_round]
     practice: pitch
     candidate: openly licensed investor Q&A workshop
+    prove_defer: Coverage of anticipated questions cannot establish whether the learner answers follow-up probes accurately and persuasively.
+    human_gate: STU-03 human-labelled investor-panel and Q&A rubric.
   f_market_sizing:
     units: [fnd_tam_sam_som, fnd_bottom_up_sizing, fnd_top_down_sizing]
     resources: [fnd_r_321d31318499]
 upsc:
   u_gs_prelims:
+    units: [government_unitary_federal, unconditional_conditional_grants, balanced_surplus_deficit_budget, direct_indirect_taxes, national_local_public_goods, carbon_pricing_global_warming, emissions_cap_permit_price, social_private_costs_benefits]
     candidate: PRS Legislative Research plus a rights-checked GS outline
     links: [upsc_question_papers, upsc_answer_keys, nios_material, ncert_textbooks]
+    studio_assets: [gs_prelims]
+    assessment_scope: Original known-answer items for polity, public finance and environment within GS prelims.
   u_csat:
     units: [x_numerical_aptitude, x_analytical_reasoning, x_data_interpretation, x_speed_arithmetic, x_fractions_and_percentages, reading_comprehension]
     notes: [notes_csat]
     candidate: dated open CSAT comprehension and reasoning materials
   u_mains_writing:
+    units: [reading_comprehension, summarisation_precis]
     candidate: dated open technical-writing course plus reviewed original mains prompts
     links: [upsc_question_papers]
+    studio_assets: [mains_writing]
+    assessment_scope: M23 word limit, structure and prompted coverage. Full mains writing remains Practised.
+    human_gate: STU-03 human-labelled M23 content rubric.
   u_interview:
     notes: [notes_upsc_interview]
     candidate: official Civil Services Examination notification as a link and original UPSC board scenarios
     links: [upsc_notification]
+    prove_defer: A scripted checklist cannot assess judgement, candour under pressure or responsiveness to an interview board's follow-up questions.
+    human_gate: STU-03 human-labelled UPSC board interview rubric on observed responses.
 ms:
   h_gre_quant:
     units: [x_numerical_aptitude, x_fractions_and_percentages, x_number_sequence_patterns, area_volume_applications, linear_systems, x_data_interpretation]
     notes: [q_mental_arithmetic, notes_csat]
     asset: gre_quant
   h_research_and_sop:
+    units: [statement_of_purpose, reading_comprehension, summarisation_precis]
     notes: [h_research_and_sop]
     practice: sop
     candidate: open paper-reading and technical-writing course
+    studio_assets: [sop_structure]
+    assessment_scope: SOP and paper-summary word limits, section structure and prompted coverage.
+    human_gate: STU-03 human-labelled rubric for interpretation, research fit and writing quality.
 gate:
   h_gate_cs:
     all_goal_units: true

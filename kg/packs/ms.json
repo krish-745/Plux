@@ -127,14 +127,33 @@
         "openstax_writing_guide"
       ],
       "prove": {
-        "candidate": "sop_prompts, roleplay_briefs",
+        "assessment_scope": "SOP and paper-summary word limits, section structure and prompted coverage.",
+        "evidence": "code_graded_studio_asset",
+        "human_gate": "STU-03 human-labelled rubric for interpretation, research fit and writing quality.",
         "practice_sources": [
           "local:sop"
         ],
-        "reason": "No released assessment for the declared proof, or a human gate is pending.",
-        "status": "deferred"
+        "sources": [
+          "studio:sop_structure:sop_structure_paper",
+          "studio:sop_structure:sop_structure_transit"
+        ],
+        "status": "covered"
       },
-      "units": {}
+      "units": {
+        "reading_comprehension": [
+          {
+            "count": 7,
+            "sample_items": [
+              "g_gate_verbal_0027",
+              "g_gate_verbal_0028",
+              "g_gate_verbal_0029"
+            ],
+            "source": "bank:gate_verbal"
+          }
+        ],
+        "statement_of_purpose": [],
+        "summarisation_precis": []
+      }
     }
   },
   "external_source_status": "existing_kg_metadata_only_t124_manifest_pending",
@@ -174,6 +193,14 @@
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/gate_numeric6.jsonl"
+    },
+    "bank:gate_verbal": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "gate_verbal",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/gate_verbal.jsonl"
     },
     "bank:gre_algebra": {
       "access_date": "2026-12-03",
@@ -396,6 +423,31 @@
       "licence": "CC BY 4.0",
       "path": "kg/packs/notes/research_and_sop.md",
       "title": "Reading research and planning a statement"
+    },
+    "studio:sop_structure:sop_structure_paper": {
+      "access_date": "2026-12-03",
+      "asset_group": "sop_structure",
+      "asset_id": "sop_structure_paper",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/sop_structure/prompts.json",
+      "skill_ids": [
+        "reading_comprehension",
+        "summarisation_precis"
+      ],
+      "verifier": "bank/scripts/sop_structure/check.py"
+    },
+    "studio:sop_structure:sop_structure_transit": {
+      "access_date": "2026-12-03",
+      "asset_group": "sop_structure",
+      "asset_id": "sop_structure_transit",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/sop_structure/prompts.json",
+      "skill_ids": [
+        "statement_of_purpose"
+      ],
+      "verifier": "bank/scripts/sop_structure/check.py"
     }
   }
 }

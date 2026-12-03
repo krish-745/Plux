@@ -88,3 +88,15 @@ def test_studio_skill_map_matches_asset_annotations():
                 assert row["skill_ids"] == case_skills[row["id"]]
             else:
                 assert row["skill_unmapped_reason"] == case_unmapped[row["id"]]
+
+
+def test_t179_skill_map_matches_asset_annotations():
+    scripts = ROOT / "bank/scripts"
+    rules = json.loads((scripts / "skill_map.json").read_text())["rules"]
+    for group in ("design_framing", "gs_prelims", "mains_writing", "sop_structure"):
+        rule = rules[group]
+        rows = json.loads((scripts / group / rule["asset_file"]).read_text())
+        if "asset_skill_ids" in rule:
+            assert {row["id"]: row["skill_ids"] for row in rows} == rule["asset_skill_ids"]
+        else:
+            assert all(row["skill_ids"] == rule["skill_ids"] for row in rows)

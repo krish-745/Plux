@@ -6,16 +6,18 @@ Run `uv run --project kb python -m kg.packs.build` from the repository root. Use
 
 Each card has `learn` and `prove` outcomes. A `covered` outcome references dated records in `sources`. A `deferred` outcome gives a reason and a candidate, and may include practice sources. Each card's `units` maps exact KG skill IDs to original checked bank-family counts and sample IDs. An empty list records a unit without eligible items. Counts are per unit, so an item tagged to several units can occur more than once. Use the pack's `bank_sha` when resolving the sample IDs. No stems or answer keys are stored in the packs. A code-checked source is usable for the stated assessment. Learner proof still depends on the applicable assessment rules, including any human gate.
 
-## T195 code-graded studio proof
+## Code-graded studio proof
 
 The Designer color-contrast card can point to planted screens, and the Founder problem-framing card can point to known-answer decision cases. Each pointer records the source path and asset ID; eligible assets' `skill_ids` must collectively cover every skill on the card. The mapping rules and unmapped reasons live in `bank/scripts/skill_map.json`, with source skill IDs checked against authored and seeded KG skills. AX scenarios use the same metadata contract. Rubric-only pitch, role-play, viva, and SOP assets remain practice sources under PRD 03g STU-03.
 
-| Goal | Prove-covered cards before | After |
+T179 adds evidence-grounded design framing cases, original GS prelims items for polity, public finance and environment, M23 answer checks, and SOP and paper-summary checks. The writing checks measure the word limit, section structure and explicit prompt coverage. Content quality remains gated by STU-03. A card with a code-check source records its `assessment_scope`, and `human_gate` records any pending judgement or outside-work viva. The counts track pack coverage by usable assessment sources.
+
+| Goal | Prove-covered cards at 8b17dd2b | After |
 | --- | ---: | ---: |
-| Designer | 12/15 | 12/15 |
-| Founder | 8/12 | 9/12 |
-| UPSC | 1/4 | 1/4 |
-| MS | 1/2 | 1/2 |
+| Designer | 12/15 | 13/15 |
+| Founder | 9/12 | 9/12 |
+| UPSC | 1/4 | 3/4 |
+| MS | 1/2 | 2/2 |
 
 The source catalogue preserves licence and access date for dated external records. Dates for existing project-original assets are the v51 snapshot date. External entries are metadata pointers to existing KG records, pending the T124 approved manifest. The `project-original` marker identifies local authored material. New T179 notes carry CC BY 4.0 in their own front matter. Permitted noncommercial resources retain that restriction. Link-only references are kept in `links` with no redistributed material. Null URLs preserve masked or unavailable source-map links. Human-label slots stay empty for T196.
 
@@ -32,7 +34,7 @@ The source map's summary says 30 notes. Its six concrete generation rows specify
 
 Eleven slots were missing before this change. The new CSAT IDs are `note_csat_percentages_ratios`, `note_csat_tables`, `note_csat_rates`, `note_csat_counting`, `note_csat_passage_inference`, `note_csat_argument_assumptions`, `note_csat_ordering_constraints`, and `note_csat_sufficiency`. The new interview IDs are `note_upsc_interview_judgment`, `note_upsc_interview_profile`, and `note_upsc_interview_uncertainty`. All are original. The interview notes teach transferable skills with fictional examples. The official interview scheme remains a link and needs a checked notification through T124.
 
-Four additional gap notes cover mental arithmetic, interface heuristics, investor Q&A, and research/SOP writing. Quant linear algebra uses the existing dated linear algebra worked-answers record. The learning gaps and the card proof outcomes are independent. The investor pitch and SOP practice assets still have human gates, and the checkout has no approved UPSC interview-board brief.
+Four additional gap notes cover mental arithmetic, interface heuristics, investor Q&A, and research/SOP writing. Quant linear algebra uses the existing dated linear algebra worked-answers record. The learning gaps and the card proof outcomes are independent. Investor pitching, the qualitative parts of SOP writing, and the UPSC interview still depend on human scoring.
 
 ## Quant and GATE forms reconciliation
 

@@ -162,11 +162,30 @@
         "upsc_question_papers"
       ],
       "prove": {
-        "candidate": "prelims_items",
-        "reason": "No released assessment for the declared proof, or a human gate is pending.",
-        "status": "deferred"
+        "assessment_scope": "Original known-answer items for polity, public finance and environment within GS prelims.",
+        "evidence": "code_graded_studio_asset",
+        "sources": [
+          "studio:gs_prelims:gs_budget",
+          "studio:gs_prelims:gs_cap",
+          "studio:gs_prelims:gs_carbon",
+          "studio:gs_prelims:gs_externality",
+          "studio:gs_prelims:gs_grant",
+          "studio:gs_prelims:gs_powers",
+          "studio:gs_prelims:gs_public_good",
+          "studio:gs_prelims:gs_tax"
+        ],
+        "status": "covered"
       },
-      "units": {}
+      "units": {
+        "balanced_surplus_deficit_budget": [],
+        "carbon_pricing_global_warming": [],
+        "direct_indirect_taxes": [],
+        "emissions_cap_permit_price": [],
+        "government_unitary_federal": [],
+        "national_local_public_goods": [],
+        "social_private_costs_benefits": [],
+        "unconditional_conditional_grants": []
+      }
     },
     "u_interview": {
       "declared_proof": "kappa",
@@ -184,7 +203,8 @@
       ],
       "prove": {
         "candidate": "roleplay_briefs",
-        "reason": "No released assessment for the declared proof, or a human gate is pending.",
+        "human_gate": "STU-03 human-labelled UPSC board interview rubric on observed responses.",
+        "reason": "A scripted checklist cannot assess judgement, candour under pressure or responsiveness to an interview board's follow-up questions.",
         "status": "deferred"
       },
       "units": {}
@@ -201,11 +221,29 @@
         "upsc_question_papers"
       ],
       "prove": {
-        "candidate": "mains_prompts",
-        "reason": "No released assessment for the declared proof, or a human gate is pending.",
-        "status": "deferred"
+        "assessment_scope": "M23 word limit, structure and prompted coverage. Full mains writing remains Practised.",
+        "evidence": "code_graded_studio_asset",
+        "human_gate": "STU-03 human-labelled M23 content rubric.",
+        "sources": [
+          "studio:mains_writing:mains_grant_recusal",
+          "studio:mains_writing:mains_water_alert"
+        ],
+        "status": "covered"
       },
-      "units": {}
+      "units": {
+        "reading_comprehension": [
+          {
+            "count": 7,
+            "sample_items": [
+              "g_gate_verbal_0027",
+              "g_gate_verbal_0028",
+              "g_gate_verbal_0029"
+            ],
+            "source": "bank:gate_verbal"
+          }
+        ],
+        "summarisation_precis": []
+      }
     }
   },
   "external_source_status": "existing_kg_metadata_only_t124_manifest_pending",
@@ -419,6 +457,128 @@
       "licence": "CC BY 4.0",
       "path": "kg/packs/notes/upsc_interview_uncertainty.md",
       "title": "Separating facts from inference"
+    },
+    "studio:gs_prelims:gs_budget": {
+      "access_date": "2026-12-03",
+      "asset_group": "gs_prelims",
+      "asset_id": "gs_budget",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/gs_prelims/items.json",
+      "skill_ids": [
+        "balanced_surplus_deficit_budget"
+      ],
+      "verifier": "bank/scripts/gs_prelims/check.py"
+    },
+    "studio:gs_prelims:gs_cap": {
+      "access_date": "2026-12-03",
+      "asset_group": "gs_prelims",
+      "asset_id": "gs_cap",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/gs_prelims/items.json",
+      "skill_ids": [
+        "emissions_cap_permit_price"
+      ],
+      "verifier": "bank/scripts/gs_prelims/check.py"
+    },
+    "studio:gs_prelims:gs_carbon": {
+      "access_date": "2026-12-03",
+      "asset_group": "gs_prelims",
+      "asset_id": "gs_carbon",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/gs_prelims/items.json",
+      "skill_ids": [
+        "carbon_pricing_global_warming"
+      ],
+      "verifier": "bank/scripts/gs_prelims/check.py"
+    },
+    "studio:gs_prelims:gs_externality": {
+      "access_date": "2026-12-03",
+      "asset_group": "gs_prelims",
+      "asset_id": "gs_externality",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/gs_prelims/items.json",
+      "skill_ids": [
+        "social_private_costs_benefits"
+      ],
+      "verifier": "bank/scripts/gs_prelims/check.py"
+    },
+    "studio:gs_prelims:gs_grant": {
+      "access_date": "2026-12-03",
+      "asset_group": "gs_prelims",
+      "asset_id": "gs_grant",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/gs_prelims/items.json",
+      "skill_ids": [
+        "unconditional_conditional_grants"
+      ],
+      "verifier": "bank/scripts/gs_prelims/check.py"
+    },
+    "studio:gs_prelims:gs_powers": {
+      "access_date": "2026-12-03",
+      "asset_group": "gs_prelims",
+      "asset_id": "gs_powers",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/gs_prelims/items.json",
+      "skill_ids": [
+        "government_unitary_federal"
+      ],
+      "verifier": "bank/scripts/gs_prelims/check.py"
+    },
+    "studio:gs_prelims:gs_public_good": {
+      "access_date": "2026-12-03",
+      "asset_group": "gs_prelims",
+      "asset_id": "gs_public_good",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/gs_prelims/items.json",
+      "skill_ids": [
+        "national_local_public_goods"
+      ],
+      "verifier": "bank/scripts/gs_prelims/check.py"
+    },
+    "studio:gs_prelims:gs_tax": {
+      "access_date": "2026-12-03",
+      "asset_group": "gs_prelims",
+      "asset_id": "gs_tax",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/gs_prelims/items.json",
+      "skill_ids": [
+        "direct_indirect_taxes"
+      ],
+      "verifier": "bank/scripts/gs_prelims/check.py"
+    },
+    "studio:mains_writing:mains_grant_recusal": {
+      "access_date": "2026-12-03",
+      "asset_group": "mains_writing",
+      "asset_id": "mains_grant_recusal",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/mains_writing/prompts.json",
+      "skill_ids": [
+        "reading_comprehension",
+        "summarisation_precis"
+      ],
+      "verifier": "bank/scripts/mains_writing/check.py"
+    },
+    "studio:mains_writing:mains_water_alert": {
+      "access_date": "2026-12-03",
+      "asset_group": "mains_writing",
+      "asset_id": "mains_water_alert",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/mains_writing/prompts.json",
+      "skill_ids": [
+        "reading_comprehension",
+        "summarisation_precis"
+      ],
+      "verifier": "bank/scripts/mains_writing/check.py"
     }
   }
 }

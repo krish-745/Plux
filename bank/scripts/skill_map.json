@@ -56,6 +56,42 @@
     "flows": {
       "rule": "Copy the existing KG IDs from each flow's skills field into skill_ids."
     },
+    "design_framing": {
+      "prd_modalities": ["M18"],
+      "asset_file": "cases.json",
+      "skill_ids": ["des_assumption_mapping", "des_how_might_we_questions", "des_problem_statements"],
+      "rule": "Each case checks one evidence-grounded choice per skill. Open-ended justification requires STU-03."
+    },
+    "gs_prelims": {
+      "prd_modalities": ["M4"],
+      "asset_file": "items.json",
+      "asset_skill_ids": {
+        "gs_powers": ["government_unitary_federal"],
+        "gs_grant": ["unconditional_conditional_grants"],
+        "gs_budget": ["balanced_surplus_deficit_budget"],
+        "gs_tax": ["direct_indirect_taxes"],
+        "gs_public_good": ["national_local_public_goods"],
+        "gs_carbon": ["carbon_pricing_global_warming"],
+        "gs_cap": ["emissions_cap_permit_price"],
+        "gs_externality": ["social_private_costs_benefits"]
+      },
+      "rule": "Tag each known-answer item to the principle or calculation it directly tests."
+    },
+    "mains_writing": {
+      "prd_modalities": ["M23"],
+      "asset_file": "prompts.json",
+      "skill_ids": ["reading_comprehension", "summarisation_precis"],
+      "rule": "Score section structure, word limits and explicit coverage of prompts. Content quality requires STU-03."
+    },
+    "sop_structure": {
+      "prd_rule": "STU-02",
+      "asset_file": "prompts.json",
+      "asset_skill_ids": {
+        "sop_structure_transit": ["statement_of_purpose"],
+        "sop_structure_paper": ["reading_comprehension", "summarisation_precis"]
+      },
+      "rule": "Tag the type of writing requested. Only section structure, word limits and prompted coverage receive code scores."
+    },
     "rubric_only": {
       "prd_rule": "STU-03",
       "never_prove_paths": [

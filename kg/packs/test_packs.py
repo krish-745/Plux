@@ -97,6 +97,36 @@ def test_rubric_only_asset_is_never_a_prove_source(packs, source_map):
         validate_pack(pack, source_map)
 
 
+@pytest.mark.parametrize(("goal", "card", "group", "gate"), [
+    ("designer", "framing_a_problem", "design_framing", "STU-03"),
+    ("upsc", "u_gs_prelims", "gs_prelims", None),
+    ("upsc", "u_mains_writing", "mains_writing", "STU-03"),
+    ("ms", "h_research_and_sop", "sop_structure", "STU-03"),
+])
+def test_t179_code_checks_are_scoped_to_the_assessed_skills(packs, goal, card, group, gate):
+    pack = packs[goal]
+    prove = pack["cards"][card]["prove"]
+    assert prove["status"] == "covered"
+    assert prove["assessment_scope"]
+    assert {pack["sources"][source]["asset_group"] for source in prove["sources"]} == {group}
+    if gate:
+        assert prove["human_gate"].startswith(gate)
+
+
+@pytest.mark.parametrize(("goal", "card", "gate"), [
+    ("designer", "case_study", "STU-03"),
+    ("designer", "design_tool", "STU-04"),
+    ("founder", "first_version", "STU-04"),
+    ("founder", "mock_investor_round", "STU-03"),
+    ("founder", "pitching", "STU-03"),
+    ("upsc", "u_interview", "STU-03"),
+])
+def test_t179_deferred_cards_name_the_required_human_gate(packs, goal, card, gate):
+    prove = packs[goal]["cards"][card]["prove"]
+    assert prove["status"] == "deferred"
+    assert prove["human_gate"].startswith(gate)
+
+
 @pytest.mark.parametrize("path", sorted((HERE / "notes").glob("*.md")), ids=lambda path: path.stem)
 def test_original_note_structure(path):
     meta, body = front_matter(path)

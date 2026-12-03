@@ -16,10 +16,11 @@
       ],
       "prove": {
         "candidate": "viva_briefs",
+        "human_gate": "STU-03 human-labelled case-study rubric and STU-04 portfolio viva for outside work.",
         "practice_sources": [
           "local:viva"
         ],
-        "reason": "No released assessment for the declared proof, or a human gate is pending.",
+        "reason": "Section checks cannot establish whether the case study supports its outcome claim or explains the reasoning behind the design.",
         "status": "deferred"
       },
       "units": {
@@ -451,10 +452,11 @@
       "link_refs": [],
       "prove": {
         "candidate": "viva_briefs",
+        "human_gate": "STU-04 project viva on the learner's design file and export.",
         "practice_sources": [
           "local:viva"
         ],
-        "reason": "No released assessment for the declared proof, or a human gate is pending.",
+        "reason": "Checking a synthetic record cannot establish how the learner built frames, responsive layouts and styles in their design file.",
         "status": "deferred"
       },
       "units": {
@@ -504,9 +506,16 @@
       },
       "link_refs": [],
       "prove": {
-        "candidate": "decision_cases",
-        "reason": "No released assessment for the declared proof, or a human gate is pending.",
-        "status": "deferred"
+        "assessment_scope": "Evidence-grounded problem, assumption and How Might We choices in bounded M18 cases.",
+        "evidence": "code_graded_studio_asset",
+        "human_gate": "STU-03 human-labelled rubric for the quality of open-ended framing and justification.",
+        "sources": [
+          "studio:design_framing:framing_ferry",
+          "studio:design_framing:framing_locker",
+          "studio:design_framing:framing_market",
+          "studio:design_framing:framing_studio"
+        ],
+        "status": "covered"
       },
       "units": {
         "des_assumption_mapping": [
@@ -1289,6 +1298,62 @@
       "licence": "CC BY 4.0",
       "path": "kg/packs/notes/laws_of_ux.md",
       "title": "Interface choices and learning effort"
+    },
+    "studio:design_framing:framing_ferry": {
+      "access_date": "2026-12-03",
+      "asset_group": "design_framing",
+      "asset_id": "framing_ferry",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/design_framing/cases.json",
+      "skill_ids": [
+        "des_assumption_mapping",
+        "des_how_might_we_questions",
+        "des_problem_statements"
+      ],
+      "verifier": "bank/scripts/design_framing/check.py"
+    },
+    "studio:design_framing:framing_locker": {
+      "access_date": "2026-12-03",
+      "asset_group": "design_framing",
+      "asset_id": "framing_locker",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/design_framing/cases.json",
+      "skill_ids": [
+        "des_assumption_mapping",
+        "des_how_might_we_questions",
+        "des_problem_statements"
+      ],
+      "verifier": "bank/scripts/design_framing/check.py"
+    },
+    "studio:design_framing:framing_market": {
+      "access_date": "2026-12-03",
+      "asset_group": "design_framing",
+      "asset_id": "framing_market",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/design_framing/cases.json",
+      "skill_ids": [
+        "des_assumption_mapping",
+        "des_how_might_we_questions",
+        "des_problem_statements"
+      ],
+      "verifier": "bank/scripts/design_framing/check.py"
+    },
+    "studio:design_framing:framing_studio": {
+      "access_date": "2026-12-03",
+      "asset_group": "design_framing",
+      "asset_id": "framing_studio",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/design_framing/cases.json",
+      "skill_ids": [
+        "des_assumption_mapping",
+        "des_how_might_we_questions",
+        "des_problem_statements"
+      ],
+      "verifier": "bank/scripts/design_framing/check.py"
     },
     "studio:planted_screens:screen_01": {
       "access_date": "2026-12-03",
