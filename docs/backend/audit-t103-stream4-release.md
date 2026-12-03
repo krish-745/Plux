@@ -58,7 +58,7 @@ Questions carry `trust` and the picker filters on it. Notes and goals do not car
 
 Proposed fix (not applied; it changes ranking for the whole product, so it belongs to the retrieval owner and the tech lead): order floor-eligible notes by cosine within the note-first rule, in `prototype/api/retrieval_port.py:260-265` and the matching rule in `evals/retrieval_port/run.py:82-86`.
 
-The 72 bar itself could not be reached or checked here because embedding calls fail intermittently (R5 in `audit-2026-12-01.md`), so both base and branch score about 60-62. Section 10 records the paired rerun with zero embedding fallbacks.
+The first comparison had intermittent embedding failures (R5 in `audit-2026-12-01.md`). Section 10 records the paired rerun with zero embedding fallbacks, which also fell below 72.
 
 ## 7. Open before merging
 
@@ -106,7 +106,7 @@ The branch regression was in `_load_priority_items`. The v38 seed carries all 30
 Pre-existing findings on the pinned base:
 
 - `priority_ai` and `priority_software` seed-zero determinism checks differ only in item order. All 60 items per family match by ID and content. The base-only mock snapshot check passed on the release branch.
-- The base seed parity check saw 27,521 nodes against 27,642 in graph JSON. It passed on the release branch. Both trees failed the byte-for-byte seed round trip for CS edge weight serialization and two common answer escapes. The first base suite also hit a scratch-database schema lock during the trust check. The isolated trust tests passed on both trees.
+- The base seed parity check saw 27,521 nodes against 27,642 in graph JSON. It passed on the release branch. Both trees failed the byte-for-byte seed round trip. The branch diagnostic below identifies the current differences. The first base suite also hit a scratch-database schema lock during the trust check. The isolated trust tests passed on both trees.
 - The API credit-edit check read the updated credits but selected the same semesters on both trees. Two Adobe credit-limit checks reproduced the unexpected response and missing `detail`. The score-replay check reproduced `AttributeError: 'World' object has no attribute 'path'`.
 
 Retrieval used separate read-only, preloaded comparison databases and `EMBED_TIMEOUT_MS=10000`. Both runs had zero embedding fallbacks and zero candidate-bearing rows without cosines.
@@ -123,3 +123,25 @@ Both runs missed the shipped evaluator bars of 69 hits and 80 in-pool, and T103'
 A fresh fetch confirmed the base was already included. Dropped the designated regen, test and comparison scratch databases and removed the detached base worktree and release worktree's duplicate `.env`. Before cleanup, both duplicate env files matched the original byte-for-byte. The original file and `kb_kbdata` were verified present afterward. The idle Postgres service was stopped.
 
 After cleanup, a separate run of `prototype/api/tests/test_retrieval_port.py` against a fresh scratch database passed all 21 tests in 139.35 seconds. This covered the no-vector and retrieval-error fallbacks. The scratch database was dropped and the idle service stopped.
+
+A fresh scratch-database round trip compared all 199,902 packaged seed rows across 96 files. The two byte differences on the current branch were `common/kg_answers.json` and `cs/kg_edges.json`. All 1,706 common answers matched by question ID and decoded field value, with zero additions, removals or duplicate IDs. Their row order differed. All 51,793 CS edges matched in order after parsing JSON numbers by value. Reloading Founder alone and exporting again left all 96 files byte-identical to the first database export. The scratch database was dropped and the idle service stopped.
+
+A subsequent run of the hardened `kg/regen_all.sh` reached all eight phases. It exported 26,960 vectors with zero missing or newly embedded. Phase 8 reported `1 failed, 13 passed in 51.89s`. The sole failure was the byte-for-byte `test_seed_round_trip` assertion. Git showed no changes to packaged seed, vectors, bank outputs, gate reports or release manifests. The regenerated graph outputs and pytest diagnostics were preserved separately. The private export directory and scratch databases were removed.
+
+The serial API runs exposed a course-change regression. The stream 4 merge replaced the ingest skill-index cache, but the API still called `locate._index.clear()` before synchronizing notes and replanning. Removed the obsolete call because the merged index reads course and skill metadata fresh. All four affected course-change tests passed on the pinned base and passed on the release branch after the fix (`a97bb2d0`). The simulation assertion `0 > 0` reproduced on both trees.
+
+Through serial batch five, the branch logged 265 passes, six failures and 18 expected failures, counting the four verified course-change reruns as passes. The pinned base logged 232 passes, the same six failures and 18 expected failures. The targeted base replay reproduced the prerequisite assertion `0 == 2` and the paired egress check reproduced the default-versus-template assertion. These are partial totals. Several timed batches left cases unexecuted and the remaining batches continue serially.
+
+Serial batch six added 60 branch passes and one failure in `test_goal_round_trip_preserves_the_learner_record`. The same test failed on the pinned base. The unchanged test still expects `World.path` for a SQLite connection, while the engine persists in Postgres.
+
+Serial batch seven finished with 17 passes and one skip on each tree. Serial batch eight finished with 50 passes and the same three planner-lever failures on each tree: prerequisite-grade minutes, an offering change returning HTTP 409, and a first plan missing the expected course.
+
+Serial batch nine passed on both trees (73 branch tests and 53 pinned-base tests). The ten observed failures through that batch all reproduced on both trees after the course-change fix.
+
+The integration base advanced from `9deb8a30` to `420052dc` during the serial comparison. A merge-tree preflight against `a97bb2d0` completed without conflicts and preserved the seed, bank outputs, gate reports and release manifests. The base changes add Plux and model/fallback accounting. The current API comparison still uses the candidate above and the original `pre-t103/base` baseline. The updated integration base needs to be merged into the release branch and its affected paths rechecked after the running comparison releases the checkout.
+
+Serial batch ten passed all 66 tests on the branch. Its pinned-base counterpart passed 65 and failed the guide fallback test with `NameError: name 'COVERED' is not defined`. Batch eleven finished with 16 passes and the same credit-replan assertion on both trees.
+
+The detached `420052dc` merge preview matched the preflight tree. All 53 incoming Python files parsed, and four focused checks passed in 16.85 seconds. Those checks covered the v38 manifest, Plux fake-mode turn, lane defaults and fallback call-type registration. Five further checks passed against a fresh scratch database in 209.00 seconds. They covered the fallback counters, embedding failure accounting, retrieval fallback and a course change that takes effect and reverts. The preview scratch database was dropped.
+
+Serial batch twelve passed all 43 branch tests and all 38 pinned-base tests. Batch thirteen passed all 47 tests on each tree. Batch fourteen finished with 20 passes and 28 skips on each tree.
