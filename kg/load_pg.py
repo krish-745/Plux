@@ -277,7 +277,8 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
         for r in f["resources"]:
             nodes.append((r["id"], "resource", "external"))
             resources_r.append((r["id"], r["title"], r["role"], r.get("ord"), r.get("url"), r.get("licence"),
-                                sha_of.get(r.get("from_source")), r.get("solution_sha256"), rtext.get(r["id"]), r.get("duration_s")))
+                                sha_of.get(r.get("from_source")), r.get("solution_sha256"), rtext.get(r["id"]), r.get("duration_s"),
+                                r.get("nc"), r.get("attribution")))
             edges[(r["id"], c["id"], "part_of")] = None
             for cv in r["covers"]:
                 edges[(r["id"], cv["skill"], "covers")] = cv["w"]
@@ -362,7 +363,7 @@ def load(conn, data, sources, reset=False):
     copy("kg_hints", ("question_id", "nudge", "step"), data.get("hints", []))
     copy("kg_notes", ("id", "name", "document_id", "pages", "note_text"), [(r[0], r[1], doc_of[r[2]], *r[3:]) for r in data["notes"]])
     by_sha = {s["sha256"]: doc[s["sha256"]] for s in sources}
-    copy("kg_resources", ("id", "name", "role", "ord", "url", "licence", "document_id", "solution_sha256", "summary", "duration_s"),
+    copy("kg_resources", ("id", "name", "role", "ord", "url", "licence", "document_id", "solution_sha256", "summary", "duration_s", "nc", "attribution"),
          [(*r[:6], by_sha.get(r[6]), *r[7:]) for r in data.get("resources", [])])
     copy("kg_edges", ("src", "dst", "type", "w"), data["edges"])
     if WORK.parent.is_dir():  # page-level parts of grouped notes (kg/note_parts.py), from the pipeline's chunk folders
@@ -416,9 +417,9 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
                  " JOIN documents d ON d.id = n.document_id WHERE n.id IN {own} ORDER BY 1", "id, name, sha256, pages, note_text"),
     ("kg_note_parts", "SELECT note_id, ord, pages, part_text FROM kg_note_parts WHERE note_id IN {own} ORDER BY 1, 2",
      "note_id, ord, pages, part_text"),
-    ("kg_resources", "SELECT r.id, r.name, d.sha256, r.role, r.ord, r.url, r.licence, r.solution_sha256, r.summary, r.duration_s"
+    ("kg_resources", "SELECT r.id, r.name, d.sha256, r.role, r.ord, r.url, r.licence, r.solution_sha256, r.summary, r.duration_s, r.nc, r.attribution"
                      " FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id WHERE r.id IN {own} ORDER BY 1",
-     "id, name, sha256, role, ord, url, licence, solution_sha256, summary, duration_s"),
+     "id, name, sha256, role, ord, url, licence, solution_sha256, summary, duration_s, nc, attribution"),
     ("kg_edges", "SELECT src, dst, type, w FROM kg_edges WHERE graph = '{g}' AND src NOT IN (SELECT id FROM kg_nodes"
                  " WHERE origin = 'upload') ORDER BY type, src, dst", "src, dst, type, w"),
 ]

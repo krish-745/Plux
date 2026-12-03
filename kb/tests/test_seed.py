@@ -88,8 +88,9 @@ def test_seed_has_slots_and_ltpc():
     want = {(p["program_id"], s, c) for p in every for s, cs in p["electives"].items() for c in cs}
     assert slots | slot_set("me") | slot_set("econ") == want
     assert not section("common", "kg_programme_slots")
-    ltpc = {r["id"]: r["ltpc"] for g in ("cs", "me", "econ", "common") for r in section(g, "kg_courses")}
-    assert ltpc["CSX29"] == "3-0-0-3" and all(v is not None for k, v in ltpc.items() if not k.startswith(("x_", "des_", "fnd_")))
+    ltpc = {r["id"]: r["ltpc"] for g in ("cs", "me", "econ", "common") for r in section(g, "kg_courses")
+            if r["course_type"] != "External"}
+    assert ltpc["CSX29"] == "3-0-0-3" and all(v is not None for v in ltpc.values())
 
 
 def test_seeds_share_a_database(test_dsn):

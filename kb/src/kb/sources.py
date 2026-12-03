@@ -78,6 +78,8 @@ def _resource_source(r: dict) -> dict:
     s["course_code"] = r["course_code"]
     s["doc_sha"] = r["sha256"]
     s["licence"] = r["licence"]
+    if r.get("nc"):
+        s.update(nc=True, attribution=r["attribution"])
     if r["url"]:
         s["recorded"] = True
         s["label"] = f"Link · {_host(r['url'])}"
@@ -154,7 +156,7 @@ def sources_of(ids: list[str]) -> dict[str, dict]:
         resources: dict[str, dict] = {}
         if rids:
             cur.execute(
-                """SELECT r.id, r.url, r.licence, r.document_id, d.course_code, d.sha256, coalesce(d.dev_only, false) AS dev_only,
+                """SELECT r.id, r.url, r.licence, r.nc, r.attribution, r.document_id, d.course_code, d.sha256, coalesce(d.dev_only, false) AS dev_only,
                           rn.graph
                    FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id
                    JOIN kg_nodes rn ON rn.id = r.id AND rn.kind = 'resource'

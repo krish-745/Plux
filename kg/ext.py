@@ -53,6 +53,11 @@ def check_resources(rfiles, leaf_ids, source_ids, handles):
                 errors.append(f"{where}: unknown from_source '{r['from_source']}'")
             if r.get("from_source") is None and not r.get("url"):
                 errors.append(f"{where}: a file we do not hold needs a url")
+            if "nc" in r and not isinstance(r["nc"], bool):
+                errors.append(f"{where}: nc must be a boolean")
+            if r.get("nc") and "attribution" in r and not all(
+                    isinstance(r.get(field), str) and r[field].strip() for field in ("url", "licence", "attribution")):
+                errors.append(f"{where}: noncommercial resources need a source URL, licence and attribution")
             d = r.get("duration_s")
             if d is not None and (not isinstance(d, int) or isinstance(d, bool) or d <= 0 or r.get("role") != "video"):
                 errors.append(f"{where}: duration_s must be a positive whole number of seconds, on a video")
