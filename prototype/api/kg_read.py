@@ -28,6 +28,7 @@ def preload() -> int:
     with db.cursor() as cur:
         cur.execute(
             """SELECT q.id, q.format, q.question_text, q.difficulty, q.source, s.question_text AS stem_text,
+                      CASE WHEN q.figure_checked THEN q.figure_image END AS figure,
                       a.options, a.answer, a.solution, h.nudge, h.step
                FROM kg_questions q
                LEFT JOIN kg_hints h ON h.question_id = q.id

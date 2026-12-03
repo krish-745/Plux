@@ -46,7 +46,7 @@ def merge(per_graph: list[list[dict]], limit: int | None = None) -> list[dict]:
 def questions_for(graph: str, skill: str, difficulty: tuple[int, int] = (0, 10), exclude: list[str] | None = None,
                   limit: int = 10, with_sources: bool = True) -> list[dict]:
     """Questions that test the skill or its `same_as` duplicates, by edge weight, then closeness to the wanted difficulty.
-    A question flagged needs_figure is never served (R-039): its figure is not attached."""
+    A question flagged needs_figure is never served (R-039) unless a person checked its figure image (load_pg.stamp clears the flag then)."""
     lo, hi = difficulty
     mid = (lo + hi) / 2
     with db.cursor() as cur:

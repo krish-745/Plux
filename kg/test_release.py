@@ -104,7 +104,7 @@ def test_disputed_keys_are_listed_in_the_manifest_and_stamped_as_unservable():
     conn = MagicMock()
     load_pg.stamp(conn, load_pg.SEED_ORDER)
     updates = conn.cursor.return_value.__enter__.return_value.executemany.call_args.args[1]
-    assert {row[4]: row[:2] for row in updates if row[4] in quarantined} == dict.fromkeys(
+    assert {row[6]: row[:2] for row in updates if row[6] in quarantined} == dict.fromkeys(
         quarantined, ("proposed", True)
     )
 

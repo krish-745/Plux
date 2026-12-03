@@ -101,7 +101,7 @@ def questions_for(graph: str, skill: str, difficulty: tuple[int, int] = (0, 10),
                   limit: int = 10, with_sources: bool = True, *, return_check: bool = False,
                   item_id: str | None = None, source_kinds: tuple[str, ...] | None = None) -> list[dict]:
     """Questions that test the skill or its `same_as` duplicates, by edge weight, then closeness to the wanted difficulty.
-    A question flagged needs_figure is never served (R-039). Return checks require a trusted, active question
+    A question flagged needs_figure is never served (R-039); one whose figure image a person checked is unflagged and returns it as `figure`. Return checks require a trusted, active question
     directly testing the offered skill in the goal's own graph. An optional source filter applies before ranking."""
     lo, hi = difficulty
     mid = (lo + hi) / 2
@@ -109,7 +109,8 @@ def questions_for(graph: str, skill: str, difficulty: tuple[int, int] = (0, 10),
     kinds = list(source_kinds) if source_kinds is not None else None
     with db.cursor() as cur:
         cur.execute(
-            """SELECT q.id, q.format, q.question_text AS text, q.difficulty, q.source, nq.graph, max(m.w) AS w
+            """SELECT q.id, q.format, q.question_text AS text, q.difficulty, q.source, nq.graph, max(m.w) AS w,
+                      max(CASE WHEN q.figure_checked THEN q.figure_image END) AS figure
                FROM kg_skill_material m
                JOIN kg_questions q ON q.id = m.item AND q.kind = 'question' AND NOT q.needs_figure
                JOIN kg_nodes nq ON nq.id = q.id AND nq.kind = 'question'
@@ -134,6 +135,8 @@ def questions_for(graph: str, skill: str, difficulty: tuple[int, int] = (0, 10),
     srcs = sources.sources_of([r["id"] for r in rows]) if with_sources else {}
     for r in rows:
         w = float(r.pop("w") or 0.0)
+        if r["figure"] is None:
+            del r["figure"]
         r["rank"] = w - 0.001 * abs((r["difficulty"] if r["difficulty"] is not None else mid) - mid)
         if with_sources:
             r["sources"] = [srcs[r["id"]]]

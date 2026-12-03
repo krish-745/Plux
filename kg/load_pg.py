@@ -1059,6 +1059,23 @@ def record_bank_release(conn, version, manifest):
 
 
 
+FIGURE_IMAGES = HERE / "gates" / "figure_images.json"
+FIGURE_DIR = HERE.parent / "seed_data" / "figures"
+
+
+def checked_figures(evidence=FIGURE_IMAGES, folder=FIGURE_DIR):
+    """question id -> image path, for questions whose figure a person has checked (R-039, T105, T203 section 2).
+    An entry counts only with a named checker and an image file that exists under seed_data/figures/. A written
+    description of the figure is never evidence: the question stays hidden without one."""
+    if not evidence.exists():
+        return {}
+    rows = json.loads(evidence.read_text(encoding="utf-8"))
+    return {qid: row["image"] for qid, row in rows.items()
+            if str(row.get("checked_by") or "").strip() and row.get("image")
+            and (folder / row["image"]).resolve().is_relative_to(folder.resolve())
+            and (folder / row["image"]).is_file()}
+
+
 def stamp(conn, graphs, path=SEED):
     """Bank trust (R-026, R-039, kb/migrations/019), worked out from the seed files and the gates, never stored in the
     seed. bank_version is set only when the seed is the one the latest release was cut from."""
@@ -1070,11 +1087,16 @@ def stamp(conn, graphs, path=SEED):
     raw = {it["id"]: it["difficulty_raw"] for p in sorted(BANK.glob("*.jsonl"))
            for it in map(json.loads, p.read_text(encoding="utf-8").splitlines())}
     quarantined = release.serving_quarantine()
-    found = [(tier, "needs_figure" in fails or q["id"] in quarantined, version, raw.get(q["id"]), q["id"])
-             for g in graphs for q, fails, _, _, tier in release.judge(g, path)]
+    figures = checked_figures()
+    found = []
+    for g in graphs:
+        for q, fails, _, _, tier in release.judge(g, path):
+            image = figures.get(q["id"])
+            hidden = ("needs_figure" in fails and image is None) or q["id"] in quarantined
+            found.append((tier, hidden, version, raw.get(q["id"]), image, image is not None, q["id"]))
     with conn.cursor() as cur:
-        cur.executemany("UPDATE kg_questions SET trust = %s, needs_figure = %s, bank_version = %s, raw_difficulty = %s"
-                        " WHERE id = %s", found)
+        cur.executemany("UPDATE kg_questions SET trust = %s, needs_figure = %s, bank_version = %s, raw_difficulty = %s,"
+                        " figure_image = %s, figure_checked = %s WHERE id = %s", found)
     if version is not None:
         record_bank_release(conn, version, m)
 
