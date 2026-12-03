@@ -60,6 +60,27 @@
           "limitation"
         ]
       }
+    ],
+    "skill_ids": [
+      "des_research_planning"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Own contribution and traceable evidence",
+        "anchors": {
+          "0": "Gives no account of what they did or the evidence used.",
+          "1": "Describes the design case study but cannot connect a specific contribution to its evidence.",
+          "2": "Reconstructs a step they personally completed in the design case study, identifies the observation or source, and explains what it changed."
+        }
+      },
+      {
+        "criterion": "Decision, outcome and next check",
+        "anchors": {
+          "0": "States no decision or outcome.",
+          "1": "Names a decision with little rationale, or gives an outcome without a check.",
+          "2": "Compares two options considered for the design case study, explains a trade-off, cites the result of a check, and proposes a next change tied to a limitation."
+        }
+      }
     ]
   },
   {
@@ -122,6 +143,27 @@
           "reason",
           "limitation"
         ]
+      }
+    ],
+    "skill_ids": [
+      "des_interactive_prototypes"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Own contribution and traceable evidence",
+        "anchors": {
+          "0": "Gives no account of what they did or the evidence used.",
+          "1": "Describes the design tool file but cannot connect a specific contribution to its evidence.",
+          "2": "Reconstructs a step they personally completed in the design tool file, identifies the observation or source, and explains what it changed."
+        }
+      },
+      {
+        "criterion": "Decision, outcome and next check",
+        "anchors": {
+          "0": "States no decision or outcome.",
+          "1": "Names a decision with little rationale, or gives an outcome without a check.",
+          "2": "Compares two options considered for the design tool file, explains a trade-off, cites the result of a check, and proposes a next change tied to a limitation."
+        }
       }
     ]
   },
@@ -186,6 +228,27 @@
           "limitation"
         ]
       }
+    ],
+    "skill_ids": [
+      "fnd_problem_solution_fit"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Own contribution and traceable evidence",
+        "anchors": {
+          "0": "Gives no account of what they did or the evidence used.",
+          "1": "Describes the first version of a product but cannot connect a specific contribution to its evidence.",
+          "2": "Reconstructs a step they personally completed in the first version of a product, identifies the observation or source, and explains what it changed."
+        }
+      },
+      {
+        "criterion": "Decision, outcome and next check",
+        "anchors": {
+          "0": "States no decision or outcome.",
+          "1": "Names a decision with little rationale, or gives an outcome without a check.",
+          "2": "Compares two options considered for the first version of a product, explains a trade-off, cites the result of a check, and proposes a next change tied to a limitation."
+        }
+      }
     ]
   },
   {
@@ -248,6 +311,27 @@
           "reason",
           "limitation"
         ]
+      }
+    ],
+    "skill_ids": [
+      "des_testing_with_prototypes"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Own contribution and traceable evidence",
+        "anchors": {
+          "0": "Gives no account of what they did or the evidence used.",
+          "1": "Describes the interactive prototype but cannot connect a specific contribution to its evidence.",
+          "2": "Reconstructs a step they personally completed in the interactive prototype, identifies the observation or source, and explains what it changed."
+        }
+      },
+      {
+        "criterion": "Decision, outcome and next check",
+        "anchors": {
+          "0": "States no decision or outcome.",
+          "1": "Names a decision with little rationale, or gives an outcome without a check.",
+          "2": "Compares two options considered for the interactive prototype, explains a trade-off, cites the result of a check, and proposes a next change tied to a limitation."
+        }
       }
     ]
   },
@@ -312,6 +396,27 @@
           "limitation"
         ]
       }
+    ],
+    "skill_ids": [
+      "des_research_planning"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Own contribution and traceable evidence",
+        "anchors": {
+          "0": "Gives no account of what they did or the evidence used.",
+          "1": "Describes the research report but cannot connect a specific contribution to its evidence.",
+          "2": "Reconstructs a step they personally completed in the research report, identifies the observation or source, and explains what it changed."
+        }
+      },
+      {
+        "criterion": "Decision, outcome and next check",
+        "anchors": {
+          "0": "States no decision or outcome.",
+          "1": "Names a decision with little rationale, or gives an outcome without a check.",
+          "2": "Compares two options considered for the research report, explains a trade-off, cites the result of a check, and proposes a next change tied to a limitation."
+        }
+      }
     ]
   },
   {
@@ -374,6 +479,27 @@
           "reason",
           "limitation"
         ]
+      }
+    ],
+    "skill_ids": [
+      "fnd_pitch_deck_structure"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Own contribution and traceable evidence",
+        "anchors": {
+          "0": "Gives no account of what they did or the evidence used.",
+          "1": "Describes the pitch deck but cannot connect a specific contribution to its evidence.",
+          "2": "Reconstructs a step they personally completed in the pitch deck, identifies the observation or source, and explains what it changed."
+        }
+      },
+      {
+        "criterion": "Decision, outcome and next check",
+        "anchors": {
+          "0": "States no decision or outcome.",
+          "1": "Names a decision with little rationale, or gives an outcome without a check.",
+          "2": "Compares two options considered for the pitch deck, explains a trade-off, cites the result of a check, and proposes a next change tied to a limitation."
+        }
       }
     ]
   },
@@ -438,6 +564,27 @@
           "limitation"
         ]
       }
+    ],
+    "skill_ids": [
+      "fnd_paper_prototypes"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Own contribution and traceable evidence",
+        "anchors": {
+          "0": "Gives no account of what they did or the evidence used.",
+          "1": "Describes the paper prototype but cannot connect a specific contribution to its evidence.",
+          "2": "Reconstructs a step they personally completed in the paper prototype, identifies the observation or source, and explains what it changed."
+        }
+      },
+      {
+        "criterion": "Decision, outcome and next check",
+        "anchors": {
+          "0": "States no decision or outcome.",
+          "1": "Names a decision with little rationale, or gives an outcome without a check.",
+          "2": "Compares two options considered for the paper prototype, explains a trade-off, cites the result of a check, and proposes a next change tied to a limitation."
+        }
+      }
     ]
   },
   {
@@ -500,6 +647,27 @@
           "reason",
           "limitation"
         ]
+      }
+    ],
+    "skill_ids": [
+      "fnd_synthesis_and_affinity_mapping"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Own contribution and traceable evidence",
+        "anchors": {
+          "0": "Gives no account of what they did or the evidence used.",
+          "1": "Describes the customer interview synthesis but cannot connect a specific contribution to its evidence.",
+          "2": "Reconstructs a step they personally completed in the customer interview synthesis, identifies the observation or source, and explains what it changed."
+        }
+      },
+      {
+        "criterion": "Decision, outcome and next check",
+        "anchors": {
+          "0": "States no decision or outcome.",
+          "1": "Names a decision with little rationale, or gives an outcome without a check.",
+          "2": "Compares two options considered for the customer interview synthesis, explains a trade-off, cites the result of a check, and proposes a next change tied to a limitation."
+        }
       }
     ]
   },
@@ -564,6 +732,27 @@
           "limitation"
         ]
       }
+    ],
+    "skill_ids": [
+      "des_user_flows"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Own contribution and traceable evidence",
+        "anchors": {
+          "0": "Gives no account of what they did or the evidence used.",
+          "1": "Describes the user flow but cannot connect a specific contribution to its evidence.",
+          "2": "Reconstructs a step they personally completed in the user flow, identifies the observation or source, and explains what it changed."
+        }
+      },
+      {
+        "criterion": "Decision, outcome and next check",
+        "anchors": {
+          "0": "States no decision or outcome.",
+          "1": "Names a decision with little rationale, or gives an outcome without a check.",
+          "2": "Compares two options considered for the user flow, explains a trade-off, cites the result of a check, and proposes a next change tied to a limitation."
+        }
+      }
     ]
   },
   {
@@ -626,6 +815,27 @@
           "reason",
           "limitation"
         ]
+      }
+    ],
+    "skill_ids": [
+      "fnd_market_segmentation"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Own contribution and traceable evidence",
+        "anchors": {
+          "0": "Gives no account of what they did or the evidence used.",
+          "1": "Describes the market segment analysis but cannot connect a specific contribution to its evidence.",
+          "2": "Reconstructs a step they personally completed in the market segment analysis, identifies the observation or source, and explains what it changed."
+        }
+      },
+      {
+        "criterion": "Decision, outcome and next check",
+        "anchors": {
+          "0": "States no decision or outcome.",
+          "1": "Names a decision with little rationale, or gives an outcome without a check.",
+          "2": "Compares two options considered for the market segment analysis, explains a trade-off, cites the result of a check, and proposes a next change tied to a limitation."
+        }
       }
     ]
   },
@@ -690,6 +900,27 @@
           "limitation"
         ]
       }
+    ],
+    "skill_ids": [
+      "fnd_riskiest_assumption"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Own contribution and traceable evidence",
+        "anchors": {
+          "0": "Gives no account of what they did or the evidence used.",
+          "1": "Describes the experiment plan but cannot connect a specific contribution to its evidence.",
+          "2": "Reconstructs a step they personally completed in the experiment plan, identifies the observation or source, and explains what it changed."
+        }
+      },
+      {
+        "criterion": "Decision, outcome and next check",
+        "anchors": {
+          "0": "States no decision or outcome.",
+          "1": "Names a decision with little rationale, or gives an outcome without a check.",
+          "2": "Compares two options considered for the experiment plan, explains a trade-off, cites the result of a check, and proposes a next change tied to a limitation."
+        }
+      }
     ]
   },
   {
@@ -752,6 +983,27 @@
           "reason",
           "limitation"
         ]
+      }
+    ],
+    "skill_ids": [
+      "fnd_pitching_to_a_panel"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Own contribution and traceable evidence",
+        "anchors": {
+          "0": "Gives no account of what they did or the evidence used.",
+          "1": "Describes the product launch plan but cannot connect a specific contribution to its evidence.",
+          "2": "Reconstructs a step they personally completed in the product launch plan, identifies the observation or source, and explains what it changed."
+        }
+      },
+      {
+        "criterion": "Decision, outcome and next check",
+        "anchors": {
+          "0": "States no decision or outcome.",
+          "1": "Names a decision with little rationale, or gives an outcome without a check.",
+          "2": "Compares two options considered for the product launch plan, explains a trade-off, cites the result of a check, and proposes a next change tied to a limitation."
+        }
       }
     ]
   }

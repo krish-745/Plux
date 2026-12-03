@@ -1,0 +1,111 @@
+[
+  {
+    "id": "screen_16",
+    "title": "Return a bicycle brake set",
+    "brief": "Choose the unused brake set and arrange its return to the shared parts shelf.",
+    "expected_action": "Return brake set",
+    "reference": {
+      "text_color": "#203044",
+      "surface_color": "#F5F8FC",
+      "target_size": [48, 48],
+      "column_starts": [24, 216, 408],
+      "error_message": "Return not recorded. Check the part condition and try again.",
+      "primary_labels": ["Return brake set"],
+      "status_message": "Brake set return is ready to record.",
+      "back_label": "Back to bicycle parts"
+    },
+    "planting": {
+      "text_color": "#777777",
+      "target_size": [20, 48],
+      "error_message": "",
+      "primary_labels": ["Start"]
+    }
+  },
+  {
+    "id": "screen_17",
+    "title": "Pick up a museum audio guide",
+    "brief": "Confirm the selected audio guide is ready for pickup at the visitor desk.",
+    "expected_action": "Confirm audio guide pickup",
+    "reference": {
+      "text_color": "#243044",
+      "surface_color": "#F8F5EF",
+      "target_size": [48, 48],
+      "column_starts": [16, 224, 432],
+      "error_message": "Guide is unavailable. Choose another audio guide before pickup.",
+      "primary_labels": ["Confirm audio guide pickup"],
+      "status_message": "Audio guide reserved for pickup.",
+      "back_label": "Back to audio guide choices"
+    },
+    "planting": {
+      "column_starts": [16, 230, 432],
+      "status_message": "",
+      "back_label": "",
+      "primary_labels": ["Confirm", "Pick up"]
+    }
+  },
+  {
+    "id": "screen_18",
+    "title": "Restock the community fridge",
+    "brief": "Record a fresh meal tray placed on the community fridge's shared shelf.",
+    "expected_action": "Record fridge restock",
+    "reference": {
+      "text_color": "#173B2B",
+      "surface_color": "#F1F8F2",
+      "target_size": [48, 48],
+      "column_starts": [24, 208, 392],
+      "error_message": "Restock not saved. Check the item and try recording it again.",
+      "primary_labels": ["Record fridge restock"],
+      "status_message": "Meal tray is ready to add to the restock list.",
+      "back_label": "Back to fridge inventory"
+    },
+    "planting": {
+      "target_size": [48, 20],
+      "primary_labels": ["OK"],
+      "error_message": ""
+    }
+  },
+  {
+    "id": "screen_19",
+    "title": "Review a workshop safety checklist",
+    "brief": "Mark the eye protection station as checked before the workshop begins.",
+    "expected_action": "Mark station checked",
+    "reference": {
+      "text_color": "#263126",
+      "surface_color": "#F4F7F1",
+      "target_size": [48, 52],
+      "column_starts": [32, 240, 448],
+      "error_message": "Checklist not updated. Review the station and try once more.",
+      "primary_labels": ["Mark station checked"],
+      "status_message": "Eye protection station is ready to be marked checked.",
+      "back_label": "Back to safety checklist"
+    },
+    "planting": {
+      "text_color": "#A3AAA0",
+      "column_starts": [32, 243, 448],
+      "status_message": "",
+      "back_label": "",
+      "primary_labels": ["Continue"]
+    }
+  },
+  {
+    "id": "screen_20",
+    "title": "Upload a rehearsal track",
+    "brief": "Add the latest rehearsal recording to the shared track list for the group.",
+    "expected_action": "Upload rehearsal track",
+    "reference": {
+      "text_color": "#222B3A",
+      "surface_color": "#F4F6FB",
+      "target_size": [48, 48],
+      "column_starts": [16, 224, 416],
+      "error_message": "Track upload failed. Check the audio file and try the upload again.",
+      "primary_labels": ["Upload rehearsal track"],
+      "status_message": "Rehearsal track is ready to upload.",
+      "back_label": "Back to rehearsal tracks"
+    },
+    "planting": {
+      "target_size": [20, 32],
+      "error_message": "",
+      "primary_labels": ["Send"]
+    }
+  }
+]

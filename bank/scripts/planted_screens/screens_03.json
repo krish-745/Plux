@@ -1,0 +1,111 @@
+[
+  {
+    "id": "screen_11",
+    "title": "Renew a shared tool",
+    "brief": "Choose a renewal period for the borrowed tool and send the request.",
+    "expected_action": "Request renewal",
+    "reference": {
+      "text_color": "#20252b",
+      "surface_color": "#f7f5ef",
+      "target_size": [48, 48],
+      "column_starts": [16, 240, 464],
+      "error_message": "Choose a renewal period before sending the request.",
+      "primary_labels": ["Request renewal"],
+      "status_message": "Renewal request ready to send.",
+      "back_label": "Back to borrowed tools"
+    },
+    "planting": {
+      "text_color": "#777777",
+      "target_size": [20, 40],
+      "column_starts": [16, 242, 464],
+      "primary_labels": ["OK"]
+    }
+  },
+  {
+    "id": "screen_12",
+    "title": "Record a glaze test",
+    "brief": "Save the firing temperature and finish notes for this glaze test.",
+    "expected_action": "Save glaze record",
+    "reference": {
+      "text_color": "#28342d",
+      "surface_color": "#edf3ec",
+      "target_size": [44, 52],
+      "column_starts": [24, 208, 392],
+      "error_message": "Add a firing temperature to save this glaze record.",
+      "primary_labels": ["Save glaze record"],
+      "status_message": "Glaze record saved.",
+      "back_label": "Return to glaze tests"
+    },
+    "planting": {
+      "text_color": "#edf3ec",
+      "column_starts": [24, 208, 394],
+      "error_message": "",
+      "status_message": ""
+    }
+  },
+  {
+    "id": "screen_13",
+    "title": "Submit a rain gauge report",
+    "brief": "Enter the collected rainfall and submit today's gauge report.",
+    "expected_action": "Submit rainfall report",
+    "reference": {
+      "text_color": "#24354a",
+      "surface_color": "#edf4fa",
+      "target_size": [52, 44],
+      "column_starts": [32, 256, 480],
+      "error_message": "Enter a rainfall amount greater than zero before submitting.",
+      "primary_labels": ["Submit rainfall report"],
+      "status_message": "Rainfall report submitted.",
+      "back_label": "Return to gauge readings"
+    },
+    "planting": {
+      "target_size": [44, 22],
+      "primary_labels": ["Submit", "Save draft"],
+      "back_label": ""
+    }
+  },
+  {
+    "id": "screen_14",
+    "title": "Swap a volunteer shift",
+    "brief": "Offer your shift to another volunteer and send the swap request.",
+    "expected_action": "Send shift swap",
+    "reference": {
+      "text_color": "#332c25",
+      "surface_color": "#f6eee5",
+      "target_size": [48, 56],
+      "column_starts": [16, 200, 384],
+      "error_message": "Choose an available shift before sending a swap request.",
+      "primary_labels": ["Send shift swap"],
+      "status_message": "Shift swap request sent.",
+      "back_label": "Return to my shifts"
+    },
+    "planting": {
+      "text_color": "#f6eee5",
+      "column_starts": [16, 200, 386],
+      "error_message": "",
+      "primary_labels": ["Swap"]
+    }
+  },
+  {
+    "id": "screen_15",
+    "title": "Request an archive scan",
+    "brief": "Select a page range and request a digital scan of the archive item.",
+    "expected_action": "Request archive scan",
+    "reference": {
+      "text_color": "#303044",
+      "surface_color": "#f1f0f8",
+      "target_size": [40, 48],
+      "column_starts": [40, 264, 488],
+      "error_message": "Enter a page range to request an archive scan.",
+      "primary_labels": ["Request archive scan"],
+      "status_message": "Archive scan request complete.",
+      "back_label": "Back to archive item"
+    },
+    "planting": {
+      "target_size": [20, 40],
+      "column_starts": [40, 266, 488],
+      "status_message": "",
+      "back_label": ""
+    }
+  }
+]

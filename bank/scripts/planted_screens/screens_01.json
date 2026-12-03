@@ -1,0 +1,118 @@
+[
+  {
+    "id": "screen_01",
+    "title": "Reserve a community kiln slot",
+    "brief": "Choose an open kiln session for your clay project and reserve one space.",
+    "expected_action": "Reserve this kiln slot",
+    "reference": {
+      "text_color": "#243247",
+      "surface_color": "#F7F9FC",
+      "target_size": [48, 48],
+      "column_starts": [24, 232],
+      "error_message": "That session filled up. Choose another open kiln time.",
+      "primary_labels": ["Reserve this kiln slot"],
+      "status_message": "Checking available kiln sessions",
+      "back_label": "Back to kiln sessions"
+    },
+    "planting": {
+      "text_color": "#777777",
+      "target_size": [20, 48],
+      "error_message": "",
+      "primary_labels": ["OK"],
+      "status_message": "",
+      "back_label": ""
+    }
+  },
+  {
+    "id": "screen_02",
+    "title": "Log a creek water sample",
+    "brief": "Record the latest creek sample's temperature and save it to today's field log.",
+    "expected_action": "Save sample to log",
+    "reference": {
+      "text_color": "#17324D",
+      "surface_color": "#F4FAFC",
+      "target_size": [44, 44],
+      "column_starts": [32, 224],
+      "error_message": "Sample not saved. Check the temperature and try again.",
+      "primary_labels": ["Save sample to log"],
+      "status_message": "Sample details are ready to save",
+      "back_label": "Back to sample list"
+    },
+    "planting": {
+      "text_color": "#888888",
+      "target_size": [40, 20],
+      "column_starts": [34, 218],
+      "error_message": "",
+      "primary_labels": ["Submit"],
+      "status_message": ""
+    }
+  },
+  {
+    "id": "screen_03",
+    "title": "Transfer a library cart",
+    "brief": "Move the selected return cart from the sorting room to the children's shelves.",
+    "expected_action": "Confirm cart transfer",
+    "reference": {
+      "text_color": "#26364A",
+      "surface_color": "#FFF9EC",
+      "target_size": [48, 48],
+      "column_starts": [40, 280],
+      "error_message": "Cart transfer failed. Check the destination and try once more.",
+      "primary_labels": ["Confirm cart transfer"],
+      "status_message": "Cart is ready for transfer",
+      "back_label": "Back to cart details"
+    },
+    "planting": {
+      "text_color": "#808080",
+      "target_size": [52, 20],
+      "column_starts": [42, 282],
+      "primary_labels": ["Continue", "Send transfer"],
+      "back_label": ""
+    }
+  },
+  {
+    "id": "screen_04",
+    "title": "Join the poster print queue",
+    "brief": "Add your approved event poster to the shared printer queue for one copy.",
+    "expected_action": "Add poster to queue",
+    "reference": {
+      "text_color": "#202B36",
+      "surface_color": "#F3F5F7",
+      "target_size": [48, 56],
+      "column_starts": [16, 208],
+      "error_message": "Printer is busy. Keep this page open and retry in a moment.",
+      "primary_labels": ["Add poster to queue"],
+      "status_message": "Poster is waiting for print confirmation",
+      "back_label": "Back to poster preview"
+    },
+    "planting": {
+      "text_color": "#888888",
+      "error_message": "",
+      "primary_labels": ["Print"],
+      "status_message": ""
+    }
+  },
+  {
+    "id": "screen_05",
+    "title": "Offer seeds in the neighborhood swap",
+    "brief": "List your saved packet of bean seeds so a neighbor can request it.",
+    "expected_action": "Offer packet for swap",
+    "reference": {
+      "text_color": "#173C2C",
+      "surface_color": "#F2F8F1",
+      "target_size": [56, 48],
+      "column_starts": [24, 192],
+      "error_message": "Offer not posted. Add a packet quantity and try again.",
+      "primary_labels": ["Offer packet for swap"],
+      "status_message": "Your seed offer is ready to post",
+      "back_label": "Back to swap listings"
+    },
+    "planting": {
+      "target_size": [24, 18],
+      "column_starts": [26, 192],
+      "primary_labels": ["Start"],
+      "status_message": "",
+      "back_label": ""
+    }
+  }
+]
