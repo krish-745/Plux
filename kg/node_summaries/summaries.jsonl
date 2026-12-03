@@ -138,12 +138,14 @@
 {"id": "case_analysis", "graph": "common", "summary": "Compare best, worst, and average cases to describe how an algorithm's running time varies with its input.", "from_note_ids": []}
 {"id": "cayley_hamilton", "graph": "common", "summary": "Apply the Cayley Hamilton theorem, which states that a square matrix satisfies its own characteristic polynomial.", "from_note_ids": []}
 {"id": "cdf", "graph": "common", "summary": "Describe the probability that a random variable is at or below each possible value using its cumulative distribution function.", "from_note_ids": []}
+{"id": "central_limit_theorem", "graph": "common", "summary": "The central limit theorem describes how sums or averages of many independent observations tend toward a normal distribution under suitable conditions.", "from_note_ids": []}
 {"id": "central_tendency_variability", "graph": "cs", "summary": "Summarize data with measures such as mean, median, mode, range, and variance to describe center and spread.", "from_note_ids": []}
 {"id": "centrality_measures", "graph": "cs", "summary": "Describe or rank graph vertices by position using degree, closeness, betweenness, and eigenvector centrality measures.", "from_note_ids": []}
 {"id": "cfg_design", "graph": "cs", "summary": "Write context free grammars that generate a language by specifying production rules for its valid strings.", "from_note_ids": []}
 {"id": "cfl_closure_properties", "graph": "cs", "summary": "Determine which language operations preserve context free languages, such as union, concatenation, and Kleene star.", "from_note_ids": []}
 {"id": "change_order_integration", "graph": "common", "summary": "Changing the order of integration rewrites a multiple integral with a different variable order and corresponding bounds.", "from_note_ids": []}
 {"id": "change_variables_integration", "graph": "common", "summary": "Transform coordinates in a multiple integral and include the appropriate Jacobian factor to account for area or volume scaling.", "from_note_ids": []}
+{"id": "chart_choice_principles", "graph": "common", "summary": "Chart selection matches visual encodings and chart forms to the data types and comparison task so patterns can be read clearly.", "from_note_ids": []}
 {"id": "cheeger_inequality", "graph": "cs", "summary": "Cheeger’s inequality links graph connectivity to Laplacian eigenvalues and helps relate spectral clustering to cuts.", "from_note_ids": []}
 {"id": "chi_square_tests", "graph": "common", "summary": "Use chi-square statistics to compare observed counts with expected counts for fit, independence, or homogeneity questions.", "from_note_ids": []}
 {"id": "chomsky_hierarchy", "graph": "cs", "summary": "Classify formal grammars and languages by expressive power, from regular languages through context free and beyond.", "from_note_ids": []}
@@ -190,6 +192,7 @@
 {"id": "convex_functions", "graph": "cs", "summary": "Recognize convex functions, whose line segments lie above their graphs, and understand why they simplify optimization.", "from_note_ids": []}
 {"id": "convex_sets_geometry", "graph": "cs", "summary": "Use convex geometry to identify feasible regions and extreme points that contain optimal solutions to linear programs.", "from_note_ids": []}
 {"id": "cool_language", "graph": "cs", "summary": "COOL is a small object-oriented language used to illustrate how programming language syntax and meaning can be specified.", "from_note_ids": []}
+{"id": "correlation_covariance", "graph": "common", "summary": "Covariance measures how two variables vary together, while Pearson correlation standardizes that relationship to a value between -1 and 1.", "from_note_ids": []}
 {"id": "correlation_sampling", "graph": "cs", "summary": "Describe the sample-to-sample variability of correlation estimates and use it to support inference about association.", "from_note_ids": []}
 {"id": "cosine_similarity_ranking", "graph": "cs", "summary": "Rank documents or other items by comparing their feature vectors with a query using cosine similarity.", "from_note_ids": []}
 {"id": "countability", "graph": "cs", "summary": "Pair elements or construct enumerations to decide whether a set is finite, countably infinite, or uncountable.", "from_note_ids": []}
@@ -212,6 +215,11 @@
 {"id": "data_reduction_sampling", "graph": "cs", "summary": "Reduce dataset size or complexity through sampling, aggregation, or projection while preserving useful information.", "from_note_ids": []}
 {"id": "database_models", "graph": "cs", "summary": "Compare relational, document, key-value, and graph databases by how each model organizes data and supports different kinds of access.", "from_note_ids": []}
 {"id": "dataflow_framework", "graph": "cs", "summary": "Solve data-flow equations over a monotone framework by iterating a worklist until the facts stabilize.", "from_note_ids": []}
+{"id": "dav_hierarchical", "graph": "common", "summary": "Hierarchical clustering builds nested groups by repeatedly merging clusters or splitting them, often represented as a dendrogram.", "from_note_ids": []}
+{"id": "dav_logistic_regression", "graph": "common", "summary": "Logistic regression models class probabilities by applying a logistic link to a linear predictor, commonly for binary classification.", "from_note_ids": []}
+{"id": "dav_multiple_regression", "graph": "common", "summary": "Multiple linear regression relates a response to several predictors through a linear model, commonly estimating coefficients with ordinary least squares.", "from_note_ids": []}
+{"id": "dav_naive_bayes", "graph": "common", "summary": "Naive Bayes is a probabilistic classifier that combines Bayes' theorem with a conditional independence assumption among features.", "from_note_ids": []}
+{"id": "dav_simple_regression", "graph": "common", "summary": "Simple linear regression models the relationship between one predictor and a response with a straight line, often estimated by ordinary least squares.", "from_note_ids": []}
 {"id": "db_architecture", "graph": "cs", "summary": "Explain external, conceptual, and internal database schemas and how data independence separates their changes.", "from_note_ids": []}
 {"id": "db_security_users", "graph": "cs", "summary": "Database user management assigns privileges, while GRANT and REVOKE commands give or remove access to database objects.", "from_note_ids": []}
 {"id": "dbms_vs_files", "graph": "cs", "summary": "Explain how a DBMS reduces common problems with separate files, such as duplication, inconsistent updates, and limited sharing.", "from_note_ids": []}
@@ -311,6 +319,7 @@
 {"id": "des_wcag_contrast_ratios", "graph": "design", "summary": "Compare text and background colors using accessibility contrast requirements to check whether content is readable by more people.", "from_note_ids": []}
 {"id": "des_wcag_guidelines", "graph": "design", "summary": "Apply the Web Content Accessibility Guidelines to make digital content more perceivable, operable, understandable, and robust.", "from_note_ids": []}
 {"id": "des_working_in_a_design_tool_styles", "graph": "design", "summary": "Define reusable visual properties such as color, typography, and effects so interface elements remain consistent.", "from_note_ids": []}
+{"id": "descriptive_statistics", "graph": "common", "summary": "Descriptive statistics summarize observed data with measures such as center, spread, and frequency, without by themselves modeling unobserved cases.", "from_note_ids": []}
 {"id": "determinants", "graph": "common", "summary": "Calculate determinants and use them to characterize square matrices, including whether they are invertible.", "from_note_ids": []}
 {"id": "dfa", "graph": "cs", "summary": "Model regular languages with finite states and deterministic transitions, accepting strings whose input-driven path ends in an accepting state.", "from_note_ids": []}
 {"id": "dfa_minimization", "graph": "cs", "summary": "Refine state partitions to merge equivalent DFA states while preserving the accepted language, producing a smaller equivalent automaton.", "from_note_ids": []}
@@ -330,6 +339,7 @@
 {"id": "distance_vector_routing", "graph": "cs", "summary": "Exchange route-distance information with neighbors and update paths using Bellman-Ford; explain RIP's hop-count metric and limits.", "from_note_ids": []}
 {"id": "distributed_caching", "graph": "cs", "summary": "Caching stores reusable data closer to users or services, reducing repeated work and improving response time under suitable workloads.", "from_note_ids": []}
 {"id": "distributed_file_systems", "graph": "cs", "summary": "Distributed file systems such as HDFS and GFS split and replicate data across machines so clients can access large files reliably.", "from_note_ids": []}
+{"id": "distributions_outliers", "graph": "common", "summary": "A data distribution describes values and their frequencies or probabilities; outliers are observations unusually distant from the overall pattern.", "from_note_ids": []}
 {"id": "divide_and_conquer_pattern", "graph": "cs", "summary": "Split a problem into subproblems, solve them recursively, combine results, and analyze the recurrence for time and space.", "from_note_ids": []}
 {"id": "divisibility_gcd", "graph": "cs", "summary": "Use divisibility, prime factorization, and the Euclidean algorithm to find greatest common divisors of integers.", "from_note_ids": []}
 {"id": "dma", "graph": "cs", "summary": "Transfer blocks between devices and memory through a DMA controller, letting the CPU initiate operations and handle completion instead of each byte.", "from_note_ids": []}
@@ -340,6 +350,11 @@
 {"id": "dpda", "graph": "cs", "summary": "Describe pushdown automata with at most one enabled transition per configuration and relate deterministic recognition to context-free languages.", "from_note_ids": []}
 {"id": "dropout", "graph": "cs", "summary": "Dropout reduces overfitting by temporarily omitting selected network units during training, encouraging the model to avoid relying on any one unit.", "from_note_ids": []}
 {"id": "ds_classification", "graph": "common", "summary": "Classify data structures by linearity and by whether their size or organization can change during use.", "from_note_ids": []}
+{"id": "ds_decision_trees", "graph": "common", "summary": "Decision trees predict outcomes by recursively splitting observations according to feature-based rules, forming branches that end in class labels or values.", "from_note_ids": []}
+{"id": "ds_gmm", "graph": "common", "summary": "A Gaussian mixture model represents a distribution as a weighted combination of Gaussian components, often used to describe clustered or multimodal data.", "from_note_ids": []}
+{"id": "ds_linear_regression", "graph": "common", "summary": "Linear regression fits a model for a continuous response from input features; scikit-learn provides Python estimators for fitting and prediction.", "from_note_ids": []}
+{"id": "ds_naive_bayes", "graph": "common", "summary": "Naive Bayes is a probabilistic classifier that combines Bayes' theorem with a conditional independence assumption among features.", "from_note_ids": []}
+{"id": "ds_population_sample", "graph": "common", "summary": "A population is the full group of interest, while a sample is a subset observed to describe or make inferences about it.", "from_note_ids": []}
 {"id": "dsge_simulated_moments", "graph": "cs", "summary": "Estimate parameters of a dynamic stochastic general equilibrium model by matching observed moments to moments from simulated data.", "from_note_ids": []}
 {"id": "early_stopping", "graph": "cs", "summary": "Early stopping ends model training when validation performance stops improving, helping limit overfitting to the training data.", "from_note_ids": []}
 {"id": "edge_colouring", "graph": "cs", "summary": "Color graph edges so incident edges differ, and use Vizing's theorem to bound the edge chromatic number.", "from_note_ids": []}
@@ -736,6 +751,7 @@
 {"id": "push_relabel", "graph": "cs", "summary": "Compute maximum flow by pushing excess along admissible residual edges and relabeling vertices when no push is possible.", "from_note_ids": []}
 {"id": "q_learning", "graph": "cs", "summary": "Q-learning improves action choices by updating estimates of future reward for taking actions in different states.", "from_note_ids": []}
 {"id": "qos_service_classes", "graph": "cs", "summary": "CBR, VBR, ABR, and best-effort classes describe traffic service needs and how a network can allocate quality of service.", "from_note_ids": []}
+{"id": "quadtree_octree", "graph": "common", "summary": "Quadtrees and octrees recursively partition two-dimensional and three-dimensional space, respectively, into regions represented by tree structures.", "from_note_ids": []}
 {"id": "quantifiers", "graph": "cs", "summary": "Translate statements with universal and existential quantifiers, then negate them by switching quantifiers and negating the predicate.", "from_note_ids": []}
 {"id": "quantum_phase_estimation", "graph": "cs", "summary": "Estimate an eigenphase of a unitary operator with a quantum circuit, a building block for several quantum algorithms.", "from_note_ids": []}
 {"id": "query_optimization", "graph": "cs", "summary": "Read query plans and tune database queries by considering operations such as scans, joins, and the order they are performed.", "from_note_ids": []}
@@ -811,6 +827,7 @@
 {"id": "sigmoid_log_loss", "graph": "cs", "summary": "Connect sigmoid outputs, log loss, and likelihood maximization when fitting models for binary outcomes.", "from_note_ids": []}
 {"id": "signed_number_representation", "graph": "cs", "summary": "Encode and decode signed integers with sign-magnitude and complement representations, identifying representable ranges and overflow.", "from_note_ids": []}
 {"id": "simple_partial_multiple_correlation", "graph": "cs", "summary": "Measure pairwise association, association adjusted for other variables, and the joint relationship among several variables.", "from_note_ids": []}
+{"id": "simulating_distributions", "graph": "common", "summary": "Probability distribution simulation uses random draws, often in repeated Monte Carlo trials, to approximate patterns or quantities from a probabilistic model.", "from_note_ids": []}
 {"id": "single_cycle_datapath", "graph": "cs", "summary": "Trace instructions through a single-cycle MIPS datapath and identify the paths used for data and control.", "from_note_ids": []}
 {"id": "singleton_pattern", "graph": "cs", "summary": "Use the Singleton pattern when an application needs one shared instance of a class and controlled access to it.", "from_note_ids": []}
 {"id": "singly_linked_list", "graph": "common", "summary": "Insert, delete, search, and reverse linked-list nodes while updating pointers without losing the remaining links.", "from_note_ids": []}
