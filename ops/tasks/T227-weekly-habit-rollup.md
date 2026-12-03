@@ -2,12 +2,12 @@
 id: T227
 type: task
 owner: tech-3
-status: open
+status: doing
 stream: 6
 approver: tech-lead
 links: [T155, G-5]
 assigned_by: product-lead
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 # T227: Weekly habit rollup (G-5)
 
@@ -18,3 +18,5 @@ updated: 2026-12-03
 **Check first:** a test on a seeded event log asserts the weekly rollup, the opt-in gate and that nothing reaches mastery.
 
 **Done when:** the test passes on the base and the `03f` habit line renders from real rollup data.
+
+**4 Dec (tech-3):** built on `wbs/6.29-habit-rollup` (d82fbc8e). 6/6 habit tests and 263 context/Plux tests pass. Calls: a skip is a planned session never started or under 25% done; opt-in is `p1_instructions.habits_on`; the line is a Today card for now (T232 moves it). The `context.py` habits block touches shared code, so the tech lead should check it.
