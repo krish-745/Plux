@@ -1,0 +1,111 @@
+[
+  {
+    "id": "screen_26",
+    "title": "Garden Harvest Sort",
+    "brief": "Sort the school garden harvest into baskets, then save the count for the class garden log.",
+    "expected_action": "Save harvest count",
+    "reference": {
+      "text_color": "#243746",
+      "surface_color": "#f4f7f2",
+      "target_size": [48, 48],
+      "column_starts": [24, 176, 328],
+      "error_message": "The count could not be saved. Check the total and try again.",
+      "primary_labels": ["Save harvest count"],
+      "status_message": "Harvest count saved to the garden log.",
+      "back_label": "Back to harvest baskets"
+    },
+    "planting": {
+      "target_size": [20, 32],
+      "error_message": "",
+      "status_message": "",
+      "primary_labels": ["OK"]
+    }
+  },
+  {
+    "id": "screen_27",
+    "title": "Campsite Litter Check",
+    "brief": "Record the waste picked up around the campsite before the group leaves the trail area.",
+    "expected_action": "Record pickup",
+    "reference": {
+      "text_color": "#263b35",
+      "surface_color": "#f2f6ed",
+      "target_size": [44, 44],
+      "column_starts": [16, 160, 304],
+      "error_message": "Pickup could not be recorded. Review the item count and try again.",
+      "primary_labels": ["Record pickup"],
+      "status_message": "Pickup record saved for this campsite.",
+      "back_label": "Back to campsite checklist"
+    },
+    "planting": {
+      "text_color": "#777777",
+      "column_starts": [16, 178, 320],
+      "back_label": ""
+    }
+  },
+  {
+    "id": "screen_28",
+    "title": "Gallery Artwork Intake",
+    "brief": "Add a short condition note for an artwork arriving at the pop-up gallery.",
+    "expected_action": "Add intake note",
+    "reference": {
+      "text_color": "#312b40",
+      "surface_color": "#faf5ed",
+      "target_size": [40, 48],
+      "column_starts": [32, 184, 336],
+      "error_message": "The intake note was not saved. Review the note and retry.",
+      "primary_labels": ["Add intake note"],
+      "status_message": "Intake note added to this artwork record.",
+      "back_label": "Back to artwork intake list"
+    },
+    "planting": {
+      "primary_labels": ["OK", "Continue"],
+      "error_message": "",
+      "status_message": "",
+      "target_size": [22, 28]
+    }
+  },
+  {
+    "id": "screen_29",
+    "title": "Tree Planting Route",
+    "brief": "Mark the next planting stop as complete and continue along the route map.",
+    "expected_action": "Mark stop complete",
+    "reference": {
+      "text_color": "#273b2a",
+      "surface_color": "#f3f7e9",
+      "target_size": [48, 40],
+      "column_starts": [24, 168, 312],
+      "error_message": "This stop could not be updated. Check the route and try again.",
+      "primary_labels": ["Mark stop complete"],
+      "status_message": "Planting stop marked complete.",
+      "back_label": "Back to route map"
+    },
+    "planting": {
+      "target_size": [32, 21],
+      "column_starts": [24, 170, 312],
+      "primary_labels": ["Next"],
+      "back_label": ""
+    }
+  },
+  {
+    "id": "screen_30",
+    "title": "Nature Journal Export",
+    "brief": "Choose a format and export the day's nature journal entries for offline reading.",
+    "expected_action": "Export journal",
+    "reference": {
+      "text_color": "#29384a",
+      "surface_color": "#f5f6fb",
+      "target_size": [44, 44],
+      "column_starts": [40, 192, 344],
+      "error_message": "The journal export failed. Confirm the format and try again.",
+      "primary_labels": ["Export journal"],
+      "status_message": "Journal export is ready for offline reading.",
+      "back_label": "Back to journal entries"
+    },
+    "planting": {
+      "text_color": "#888888",
+      "status_message": "",
+      "error_message": "",
+      "primary_labels": ["Do it"]
+    }
+  }
+]
