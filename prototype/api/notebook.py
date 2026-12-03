@@ -1,4 +1,7 @@
-"""Student-owned notebook blocks and their saved versions."""
+"""Student-owned notebook blocks and their saved versions.
+
+Notebook text never feeds proof, the plan or any model call (guarded by a test). If a later feature feeds notebook text to Plux, Forget everything must stop that use; it still never deletes the notes unless the student ticks Also delete my Notebook.
+"""
 
 from __future__ import annotations
 
