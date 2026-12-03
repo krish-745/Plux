@@ -135,3 +135,26 @@ def test_near_code_is_suggested_not_swapped():
                              "grade": "A", "result": "pass"}], {"CS101": {"title": "Other", "credits": "4"}})
     assert row.course_code == "CS1011" and row.course_name == "Read Name" and row.credits == 3
     assert not row.in_catalogue and "Did you mean CS101?" in row.notes[0]
+
+
+def test_pass_no_pass_grades_are_no_credit_results():
+    pp, np_ = tr.check_rows([
+        {"term": 1, "course_code": "CS101", "course_name": "", "credits": 2, "grade": "PP", "result": "unknown"},
+        {"term": 1, "course_code": "CS102", "course_name": "", "credits": None, "grade": "NP", "result": "pass"},
+    ], CAT)
+    assert (pp.result, pp.credits, pp.grade_points, pp.confidence) == ("pass", 0.0, None, "high")
+    assert (np_.result, np_.credits) == ("fail", 0.0)
+
+
+def test_pdf_text_corrects_a_swapped_grade(monkeypatch):
+    monkeypatch.setenv("LLM_MODEL", "openai/gpt-5.6-terra")
+    pdf = _text_pdf(["Semester 4", "CS101 Introduction to Programming 4 AB Pass", "CS102 Data Structures 4 BB Pass"])
+    completion, _ = _fake_completion([
+        {"term": 4, "course_code": "CS101", "course_name": "x", "credits": 4, "grade": "BA", "result": "pass"},
+        {"term": 4, "course_code": "CS102", "course_name": "x", "credits": 4, "grade": "BB", "result": "pass"},
+    ])
+    r = tr.read_transcript(pdf, "application/pdf", completion=completion)
+    fixed, kept = r.rows
+    assert r.route == "vision"
+    assert fixed.grade_raw == "AB" and fixed.confidence == "low" and "the PDF text says AB" in fixed.notes[0]
+    assert kept.grade_raw == "BB" and kept.confidence == "high"
