@@ -117,7 +117,7 @@ def features(bank, base_paths, stock_count, rows, coverage):
                   "git ls-tree base; frontend/src/scenes/stock.ts and scene/lesson registry search", "T170"),
             asset("Generated lesson validation or fallback cases", None, 20, p0 + ":89",
                   "Base evals/ and prototype/api/tests/ search for Board generation and fallback", "T170"),
-        ], [pending("Transfer to an unseen item", "T092")]),
+        ], [pending("Transfer to an unseen item", "T183")]),
         feature("Arena", "Give feedback and simulate roles. Code controls the clock, selection and marks.", [
             asset("Pinned mock forms without short slots", forms, len(coverage), PRD + "02-scope-and-students.md:43–48",
                   "bank/mocks/build.py; seed 0, including practice-only forms", "T193", quality="machine-checked"),
