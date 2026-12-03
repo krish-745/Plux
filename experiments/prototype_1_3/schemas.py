@@ -22,6 +22,7 @@ class AssessmentProof(BaseModel):
     eligible: bool
     strong: bool
     unseen: bool
+    confident_eligible: bool | None = None  # absent on events recorded before confident checked for hints
 
 
 class EvidenceEvent(BaseModel):
@@ -60,7 +61,7 @@ class SkillKTState(BaseModel):
     proficiency_demonstrated: bool = False
     # used by the D017 rules (settings.py); the baseline rules ignore them
     elo_theta: float = 0.0  # online Elo ability on the logit scale
-    # confident_elo: the uncertainty (variance) of elo_theta; shrinks with every answer. A row saved before this field
+    # confident_elo: the uncertainty (variance) of elo_theta; shrinks with each eligible answer. A row saved before this field
     # existed loads at the prior (FP-3), read from settings when it loads.
     elo_var: float = Field(default_factory=lambda: settings.CONF_PRIOR_VAR)
     passed_items: list[str] = []  # distinct items answered at or above the pass line
@@ -68,6 +69,7 @@ class SkillKTState(BaseModel):
     proof_passed_questions: list[str] = []
     proof_unseen_pass: bool = False
     proof_latest_pass: bool = False
+    proof_timestamp_days: float = 0.0  # confident_elo: last eligible check, independent of the practice clock
     run: int = 0  # right answers in a row now
     ever_run: bool = False  # has the student ever had three right in a row on this topic
     review_k: int = 0  # steps up the review ladder
