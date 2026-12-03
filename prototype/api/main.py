@@ -45,6 +45,7 @@ from prototype.api import (
     livesim,
     onboarding,
     outside,
+    outside_work,
     progress,
     mock,
     perf,
@@ -136,6 +137,8 @@ app.include_router(academic_record.router)
 app.include_router(onboarding.router)
 app.include_router(outside.router)
 app.include_router(todos.router)
+if outside_work.enabled():
+    app.include_router(outside_work.router)
 app.include_router(behaviour.router)  # p1.1 C2
 app.include_router(strength.router)  # B3 S2
 app.include_router(feedback.router)  # B3 S5

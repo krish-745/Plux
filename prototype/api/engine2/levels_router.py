@@ -12,7 +12,7 @@ from fastapi import APIRouter, HTTPException
 from bank.mocks.bands import advanced_allowed, band_of
 from experiments.prototype_1_3 import settings
 from experiments.prototype_1_3.normalizer import normalize_signal
-from prototype.api import explain, flags, kg_read, mock_bank, retrieve
+from prototype.api import explain, flags, kg_read, mock_bank, outside_work, retrieve
 from prototype.api.engine import world
 from prototype.api.engine2 import events_v2, levels
 
@@ -95,12 +95,15 @@ def lab_levels(sid: str) -> dict:
             events[event.node_id].append(event)
         release = mock_bank.active_bank(held=flags.held_questions(sid))
         receipt = release.receipts.get(retrieve.ENGINE_GOALS.get(goal.id), {}).get("units", {})
-    topics = sorted(set(goal.targets) | set(w.kg.ext_goal_targets.get(goal.id, {})) | set(receipt) | set(events))
+    confirmed = outside_work.confirmed_skills(sid) if outside_work.enabled() else set()
+    topics = sorted(set(goal.targets) | set(w.kg.ext_goal_targets.get(goal.id, {})) | set(receipt) | set(events) | confirmed)
     units = []
     for t in topics:
         state = states.get(t)
         r = present_level(list(_passes(t, events[t], state, now, release)), bool(state and state.proficiency_demonstrated),
                           receipt.get(t), release.policy)
+        if t in confirmed:
+            levels.apply_outside_credit(r)
         units.append({"topic": t, "name": explain.topic_name(t), **r})
     return {"student": sid, "goal": goal.name, "bank_release": release.version, "units": units,
             "untested": list(levels.UNTESTED)}
@@ -110,4 +113,7 @@ def lab_levels(sid: str) -> dict:
 def lab_evidence(sid: str) -> dict:
     if sid not in world().student_ids:
         raise HTTPException(404, f"unknown student {sid}")
-    return {"student": sid, "rows": events_v2.evidence_rows(sid)}
+    result = {"student": sid, "rows": events_v2.evidence_rows(sid)}
+    if outside_work.enabled():
+        result["outside_work"] = outside_work.evidence(sid)
+    return result
