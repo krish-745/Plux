@@ -1,8 +1,8 @@
 {
  "version": "bank v50",
- "bank_sha": "a6a30be1a34b0068d749897cda9cf829a6e36b609f8fec55b59d70db010a2d8c",
+ "bank_sha": "d73d2adddcab5be8b15aa8ee67d288857b969ab1408ee8012a7bd809ce66af28",
  "tiers": {
-  "machine-checked": 11271,
+  "machine-checked": 11283,
   "proposed": 4396
  },
  "counts": {
@@ -77,7 +77,7 @@
     "source": "generated",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 575
+    "items": 581
    },
    {
     "source": "pyq",
@@ -223,7 +223,7 @@
     "source": "generated",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 5612
+    "items": 5618
    },
    {
     "source": "pyq",
@@ -586,7 +586,7 @@
  "gates": {
   "G1": {
    "fail": 2029,
-   "pass": 13638
+   "pass": 13650
   },
   "G3": {
    "fail (both solvers against the key)": 13,
@@ -594,7 +594,7 @@
   },
   "G4": {
    "no matching code receipt": 467,
-   "pass": 9034
+   "pass": 9046
   },
   "G2": "not built",
   "G5": "not built",
@@ -9885,6 +9885,18 @@
   "g_quick_noncs_c03_fnd_market_segmentation_01": 3,
   "g_quick_noncs_c03_fnd_market_segmentation_02": 3,
   "g_quick_noncs_c03_fnd_market_segmentation_03": 3,
+  "g_quick_probdist_c01_01": 3,
+  "g_quick_probdist_c01_02": 3,
+  "g_quick_probdist_c01_03": 3,
+  "g_quick_probdist_c01_04": 3,
+  "g_quick_probdist_c01_05": 3,
+  "g_quick_probdist_c01_06": 3,
+  "g_quick_probdist_c01_07": 2,
+  "g_quick_probdist_c01_08": 2,
+  "g_quick_probdist_c01_09": 2,
+  "g_quick_probdist_c01_10": 2,
+  "g_quick_probdist_c01_11": 2,
+  "g_quick_probdist_c01_12": 2,
   "g_quick_rest_c01_adt_interface_vs_implementation_01": 3,
   "g_quick_rest_c01_adt_interface_vs_implementation_02": 3,
   "g_quick_rest_c01_adt_interface_vs_implementation_03": 3,
