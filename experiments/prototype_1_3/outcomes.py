@@ -43,5 +43,13 @@ def empty_plan_note() -> dict:
     }
 
 
+def no_goal_note() -> dict:
+    return {
+        "type": "no_goal",
+        "rule": "goal_not_declared",
+        "rule_text": "No goal has been declared; this plan follows programme and catalogue requirements.",
+    }
+
+
 def _unpublished_text(subject: str) -> str:
     return f"The planning rules for {subject} are not published."

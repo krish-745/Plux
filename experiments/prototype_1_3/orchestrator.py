@@ -25,6 +25,7 @@ from experiments.prototype_1_3.outcomes import (
     blocked_answer,
     empty_plan_note,
     missing_rule,
+    no_goal_note,
     planning_answer,
     target_passed_note,
     unpublished_note,
@@ -63,6 +64,15 @@ class Buddy:
         self.rules = dict(self._rules0)
         self.store.reset_all(students)
 
+    def _goal(self, profile: StudentProfile) -> Goal:
+        """Use an empty goal map for a profile that has no published/declared goal."""
+        goal = self.kg.goals.get(profile.goal_id)
+        if goal is not None:
+            return goal
+        if profile.goal_id == "":
+            return Goal("", profile.declared_goal_raw or "No declared goal", {}, {}, [])
+        raise KeyError(profile.goal_id)
+
     # ---- building plans ----
 
     def _macro(self, student_id: str, requests=None) -> macro.MacroResult:
@@ -77,7 +87,7 @@ class Buddy:
                       and code not in overridden]
         return macro.solve_macro(
             profile,
-            self.kg.goals[profile.goal_id],
+            self._goal(profile),
             self.kg,
             states,
             requests=placements + explicit,
@@ -112,7 +122,7 @@ class Buddy:
                  profile: StudentProfile | None = None, states: dict[str, SkillKTState] | None = None) -> dict:
         p = self.store.profile(student_id) if profile is None else profile
         states = self.store.planning_states(student_id) if states is None else states
-        goal = self.kg.goals[p.goal_id]
+        goal = self._goal(p)
         unavailable = divergence.unavailable_targets(decisions, goal, self.kg, states, p)
         decisions = divergence.settle(decisions, goal, states, unavailable)
         gaps = divergence.gap_paths(decisions, goal, self.kg, states)
@@ -140,8 +150,8 @@ class Buddy:
             week.update(mode="sprint", sprint_reason=sprint)
         release = self.rules.get("academic_rules")
         registration = Registration(self.kg, p, release) if release else None
-        notes = self._goal_notes(goal)
-        if p.weeks_to_target is not None and p.weeks_to_target < 0:
+        notes = self._goal_notes(goal, p)
+        if p.goal_id and p.weeks_to_target is not None and p.weeks_to_target < 0:
             notes.append(target_passed_note())
         if not any(mres.semesters.values()) and not week.get("self_study") and not notes:
             notes.append(empty_plan_note())
@@ -166,7 +176,11 @@ class Buddy:
             plan["ask"] = ask
         return plan
 
-    def _goal_notes(self, goal: Goal) -> list[dict]:
+    def _goal_notes(self, goal: Goal, profile: StudentProfile) -> list[dict]:
+        if profile.goal_id == "":
+            if profile.declared_goal_raw:
+                return [unpublished_note(GOAL_PLANNING_MAP, profile.declared_goal_raw)]
+            return [no_goal_note()]
         missing_courses = sorted(set(goal.courses).difference(self.kg.courses))
         has_source = (
             self.kg.ext_goal_targets.get(goal.id)
@@ -180,7 +194,7 @@ class Buddy:
     def _option_details(self, student_id: str, plan: dict, topics=None) -> dict:
         p = self.store.profile(student_id)
         states = self.store.planning_states(student_id)
-        goal = self.kg.goals[p.goal_id]
+        goal = self._goal(p)
         sems = {int(s): cs for s, cs in plan["semesters"].items()}
         return {
             k: divergence.details(k, o, p, goal, self.kg, states, self.store.calib, self.rules, sems)
@@ -221,7 +235,7 @@ class Buddy:
     def _horizon_refusal(self, profile: StudentProfile, plan: dict, states: dict[str, SkillKTState]) -> dict | None:
         if plan["coverage"]["level"] != "none" or plan["week"].get("self_study"):
             return None
-        goal = self.kg.goals[profile.goal_id]
+        goal = self._goal(profile)
         if any(states[t].proficiency_demonstrated for t in goal.targets):
             return None
         courses = sorted(set(goal.courses) | {c for t in goal.targets for c in self.kg.courses_teaching(t)})
@@ -334,7 +348,7 @@ class Buddy:
         event, prev, new = self.store.append_event(event)
         y_eff, _, _ = normalize_signal(event)
         p = self.store.profile(sid)
-        found = triggers.detect_triggers(prev, new, event, y_eff, self.kg.goals[p.goal_id], self._unit(sid, event.node_id))
+        found = triggers.detect_triggers(prev, new, event, y_eff, self._goal(p), self._unit(sid, event.node_id))
         states = self.store.planning_states(sid)
         remediation = _prune_remediation(old.get("remediation", {}), states)
         for t in found:
@@ -361,7 +375,7 @@ class Buddy:
         its triggers as in process_event; the week, the verifier and the saved version come once at the end."""
         sid = events[0].student_id
         old = self._current(sid)
-        goal = self.kg.goals[self.store.profile(sid).goal_id]
+        goal = self._goal(self.store.profile(sid))
         first_prev: dict[str, SkillKTState] = {}
         last: dict[str, SkillKTState] = {}
         found_all, last_id = [], None
@@ -686,7 +700,7 @@ class Buddy:
     def _keep_goal(self, profile: StudentProfile, states: dict[str, SkillKTState]) -> str | None:
         latest = self.store.latest_plan(profile.student_id)
         if latest and self.valid_candidate(latest[1], profile, states):
-            return f"Keep {self.kg.goals[profile.goal_id].name}"
+            return f"Keep {self._goal(profile).name}"
         return None
 
     def change_goal(self, sid: str, goal_id: str, *, require_route: bool = False) -> dict:

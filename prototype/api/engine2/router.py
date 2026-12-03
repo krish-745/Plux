@@ -60,7 +60,7 @@ def _level(state, status, evidence, bands, now):
 def state(sid: str):
     world = _live_student(sid)
     _, plan = world.latest(sid)
-    goal = world.kg.goals[world.profile(sid).goal_id]
+    goal = world.buddy._goal(world.profile(sid))
     now = shadow.live_at(world.clock(sid))
     with suppress(UndefinedTable, store.MissingActiveVersion), _lab_read() as conn:
         engine = _lab_engine(conn)

@@ -621,7 +621,7 @@ def restart_offer(w: World, sid: str) -> dict:
 
     with w.lock:
         profile = w.profile(sid)
-        goal = w.kg.goals[profile.goal_id]
+        goal = w.buddy._goal(profile)
         relevant = set(goal.targets)
         for topic in goal.targets:
             relevant.update(w.kg.prereqs(topic))
@@ -762,7 +762,7 @@ def build_profile(w: World, facts: dict, cs: dict, student_id: str,
     v2 = (version or _version()) == 2
     bg = facts["background"]["value"]
     goal = _plan_goal(facts)
-    if goal is None:
+    if not goal:
         raise HTTPException(409, "the goal isn't settled yet: answer the sharpen step")
     tm = facts["time"]["value"]
     passed = facts.get("passed", {}).get("value") or []

@@ -112,6 +112,7 @@ class StudentProfile(BaseModel):
     consecutive_low_cpi_semesters: int = 0  # earlier semesters that ended with a CPI under 5.0 (12.1(a))
     goal_id: str
     goal_ids: list[str] = []  # T165: ordered goals; goal_id stays the primary and comes first
+    declared_goal_raw: str | None = None  # preserved when the declared goal has no published planner mapping
     weeks_to_target: int | None = None  # negative means the student's goal target date has passed
     completed_courses: dict[str, float | None] = {}  # course code -> grade in [0, 1], or unknown
     simulated_completed_courses: list[str] = []  # completions created by the admin lab

@@ -172,6 +172,9 @@ def test_every_seed_student_gets_a_step_outside_steps_or_an_honest_not_covered_s
     bad = []
     for s in client.get("/api/students").json():
         t = client.get(f"/api/students/{s['id']}/today").json()
+        if t.get("error") == "blocked":
+            assert t["detail"]["blocked_by"] == "PLANNING_HORIZON", (s["id"], t)
+            continue
         cov = t["coverage"]
         if not (t["step"] or t["outside"] or t["blocks_total"] or (not cov["covered"] and cov.get("missing"))):
             bad.append(s["id"])

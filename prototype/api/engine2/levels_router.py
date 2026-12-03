@@ -89,7 +89,8 @@ def lab_levels(sid: str) -> dict:
     with w.lock:
         if sid not in w.student_ids:
             raise HTTPException(404, f"unknown student {sid}")
-        goal = w.kg.goals[w.profile(sid).goal_id]
+        profile = w.profile(sid)
+        goal = w.buddy._goal(profile)
         states, now = w.states(sid), w.clock(sid)
         for event in w.store.events(sid):
             events[event.node_id].append(event)
@@ -105,7 +106,7 @@ def lab_levels(sid: str) -> dict:
         if t in confirmed:
             levels.apply_outside_credit(r)
         units.append({"topic": t, "name": explain.topic_name(t), **r})
-    return {"student": sid, "goal": goal.name, "bank_release": release.version, "units": units,
+    return {"student": sid, "goal": goal.name if profile.goal_id else None, "bank_release": release.version, "units": units,
             "untested": list(levels.UNTESTED)}
 
 

@@ -101,6 +101,8 @@ GUIDANCE_LINKS = {
 
 def plan_scope(kg, goal_id: str) -> dict:
     """Describe the goal plan and the timed practice a learner can actually reach."""
+    if not goal_id:
+        return {"id": "", "name": "No declared goal", "mapped": False, "plan_mode": "guidance", "mock": None}
     goal = kg.goals[goal_id]
     outside = bool(kg.ext_goal_targets.get(goal_id))
     mode = "weekly" if goal.targets else "outside" if outside else "guidance"

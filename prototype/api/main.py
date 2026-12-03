@@ -263,8 +263,11 @@ def students() -> list[dict]:
 def today(sid: str, minutes: int = Query(30, ge=5, le=600)) -> dict:
     w = world()
     admin_edit.sync_record_edits(w, _sid(sid))
+    result = views.today(w, sid, minutes)
+    if "error" in result:
+        return result
     offer = onboarding.restart_offer(w, sid)
-    return {**views.today(w, sid, minutes), "restart": offer if offer["status"] == "ready" else None}
+    return {**result, "restart": offer if offer["status"] == "ready" else None}
 
 
 @app.get("/api/students/{sid}/restart")
