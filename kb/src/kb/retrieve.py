@@ -216,6 +216,8 @@ def _vector_ids(cur, qv, graphs, kinds, n=POOL, within=None) -> list[str]:
     cur.execute(
         """SELECT v.item_id FROM kg_vectors v JOIN kg_nodes n ON n.id = v.item_id
            WHERE v.model = %s AND n.graph = ANY(%s) AND n.kind = ANY(%s) AND (%s::text[] IS NULL OR v.item_id = ANY(%s))
+             AND (n.kind <> 'resource' OR NOT EXISTS (
+                 SELECT 1 FROM kg_resources r WHERE r.id = n.id AND r.licence = 'link_only'))
            ORDER BY v.embedding <=> %s::halfvec, v.item_id LIMIT %s""",
         (model, list(graphs), list(kinds), within, within, vec, n))
     return [r["item_id"] for r in cur.fetchall()]
@@ -384,7 +386,8 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
                      UNION ALL
                      SELECT x.id, ts_rank_cd(x.tsv, q) FROM kg_resources x JOIN kg_nodes n ON n.id = x.id,
                             to_tsquery('english', %(q)s) q
-                     WHERE x.tsv @@ q AND n.graph = ANY(%(g)s) AND (%(w)s::text[] IS NULL OR x.id = ANY(%(w)s))) t
+                     WHERE x.tsv @@ q AND n.graph = ANY(%(g)s) AND x.licence IS DISTINCT FROM 'link_only'
+                       AND (%(w)s::text[] IS NULL OR x.id = ANY(%(w)s))) t
                    ORDER BY r DESC, id LIMIT %(n)s""",
                 {"q": q, "g": graphs, "w": within, "n": POOL})
             words = [r["id"] for r in cur.fetchall()]
@@ -394,7 +397,7 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
         rows = {}
         if ids:
             cur.execute("""SELECT n.id, n.kind, n.graph, coalesce(k.name, x.name) AS name, left(k.note_text, %s) AS text,
-                                  x.url, x.licence FROM kg_nodes n LEFT JOIN kg_notes k ON k.id = n.id
+                                  x.licence FROM kg_nodes n LEFT JOIN kg_notes k ON k.id = n.id
                            LEFT JOIN kg_resources x ON x.id = n.id WHERE n.id = ANY(%s)""", (text_chars, ids))
             rows = {r["id"]: dict(r) for r in cur.fetchall()}
     srcs = sources.sources_of(ids)
@@ -408,6 +411,7 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
                 s["label"] = " ".join(x for x in (s["course_code"], "notes") if x) + " · " + sources.pages_text(r["pages"])
         else:
             r.pop("text", None)
+        r["url"] = s["url"]
         out.append({**r, "rank": sc, "in_scope": bool(scope), "sources": [s]})
     return out
 

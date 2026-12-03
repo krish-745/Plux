@@ -23,10 +23,7 @@ def load_resources(root):
     rfiles = {p.relative_to(root).as_posix(): json.loads(p.read_text(encoding="utf-8"))
               for p in sorted(root.glob("*/resources/*.json"))}
     policy = root / "ext" / "resource_rights.json"
-    if not policy.exists():
-        return rfiles
-
-    rights = json.loads(policy.read_text(encoding="utf-8"))
+    rights = json.loads(policy.read_text(encoding="utf-8")) if policy.exists() else {}
     remaining = set(rights)
     loaded = {}
     for path, data in rfiles.items():
@@ -34,6 +31,8 @@ def load_resources(root):
         for resource in data["resources"]:
             rid = resource["id"]
             if rid not in rights:
+                if resource.get("licence") == "proprietary":
+                    raise ValueError(f"{policy}: missing resource rights decision for {rid}")
                 resources.append(resource)
                 continue
             decision = rights[rid]
@@ -57,7 +56,7 @@ def load_resources(root):
             if decision.get("homepage"):
                 reference["title"] += " (publisher homepage)"
             resources.append(reference)
-        if resources:
+        if resources or not data["resources"]:
             loaded[path] = {**data, "resources": resources}
     if remaining:
         raise ValueError(f"{policy}: unknown resource IDs: {', '.join(sorted(remaining))}")

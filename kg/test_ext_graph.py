@@ -72,7 +72,7 @@ class ResourceRightsTest(unittest.TestCase):
             content = res()["x.json"]
             content["resources"] = [
                 {**content["resources"][0], "id": key, "url": f"https://example.com/{key}",
-                 "licence": "proprietary", "from_source": None}
+                 "licence": "CC-BY-4.0" if key == "unreviewed" else "proprietary", "from_source": None}
                 for key in keys
             ]
             source.write_text(json.dumps(content), encoding="utf-8")
@@ -84,6 +84,8 @@ class ResourceRightsTest(unittest.TestCase):
                            "url": "https://example.com/", "homepage": True},
                 "held": {"source_url": "https://example.com/held", "disposition": "unverified"},
             }
+            with self.assertRaisesRegex(ValueError, "missing resource rights decision for open"):
+                load_resources(root)
             policy.write_text(json.dumps(rights), encoding="utf-8")
 
             open_link, closed_link, unchanged = load_resources(root)["ext/resources/example.json"]["resources"]

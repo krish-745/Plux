@@ -65,7 +65,12 @@ def _sources(conn, rows: list[dict]) -> dict[str, dict]:
                       for row in cur.fetchall()})
         cur.execute("SELECT id, course_code FROM kg_courses WHERE id = ANY(%s)", (ids,))
         found.update({row["id"]: {"kind": "course", "course_code": row["course_code"]} for row in cur.fetchall()})
-        cur.execute("SELECT id, url, licence, document_id FROM kg_resources WHERE id = ANY(%s)", (ids,))
+        cur.execute(
+            """SELECT r.id, CASE WHEN NOT coalesce(d.dev_only, false) THEN r.url END AS url,
+                      r.licence, r.document_id
+               FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id WHERE r.id = ANY(%s)""",
+            (ids,),
+        )
         found.update({row["id"]: {"kind": "resource", "url": row["url"], "licence": row["licence"],
                                   "document_id": row["document_id"]} for row in cur.fetchall()})
     return found

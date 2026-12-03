@@ -84,6 +84,53 @@ def test_source_shapes_for_course_skill_topic_and_resource():
     assert set(by_kind["resource"]) == {"kind", "url", "licence", "document_id"} and by_kind["resource"]["kind"] == "resource"
 
 
+def test_dev_only_resource_urls_stay_hidden_in_grounded_sources():
+    private_id, public_id = "test_resource_private", "test_resource_public"
+    private_url, public_url = "https://example.invalid/private", "https://example.invalid/public"
+    with db.cursor() as cur, cur.connection.transaction(force_rollback=True):
+        doc = cur.execute(
+            "INSERT INTO documents (sha256, bucket, dev_only) VALUES (%s, 'test', true) RETURNING id",
+            ("e" * 64,),
+        ).fetchone()["id"]
+        cur.executemany("INSERT INTO kg_nodes (id, kind, graph) VALUES (%s, 'resource', 'cs')", [(private_id,), (public_id,)])
+        cur.executemany(
+            "INSERT INTO kg_resources (id, name, role, url, document_id) VALUES (%s, %s, 'platform', %s, %s)",
+            [(private_id, "auditfjord private reference", private_url, doc),
+             (public_id, "auditfjord public reference", public_url, None)],
+        )
+        expected = {private_id: None, public_id: public_url}
+        locators = node_contract.enrich_rows(cur.connection, [{"id": private_id}, {"id": public_id}])
+        assert {r["id"]: r["source"]["url"] for r in locators} == expected
+        passages = retrieve.passages("cs", "auditfjord", skills=[], qv=False)
+        assert {r["id"]: r["url"] for r in passages} == expected
+        assert {r["id"]: r["sources"][0]["url"] for r in passages} == expected
+
+
+def test_link_only_resources_are_references_not_passages():
+    resource, skill = "test_external_reference", "test_external_reference_skill"
+    url = "https://example.invalid/reference"
+    with db.cursor() as cur, cur.connection.transaction(force_rollback=True):
+        cur.execute(
+            "INSERT INTO kg_nodes (id, kind, graph) VALUES (%s, 'resource', 'cs'), (%s, 'skill', 'cs')",
+            (resource, skill),
+        )
+        cur.execute("INSERT INTO kg_skills (id, name) VALUES (%s, 'Example skill')", (skill,))
+        cur.execute(
+            "INSERT INTO kg_resources (id, name, role, url, licence) VALUES (%s, 'auditfjord', 'platform', %s, 'link_only')",
+            (resource, url),
+        )
+        cur.execute("INSERT INTO kg_edges (src, dst, type, w) VALUES (%s, %s, 'covers', 1)", (resource, skill))
+        cur.execute(
+            "INSERT INTO kg_vectors (model, item_id, text_sha, embedding) VALUES ('test-reference', %s, 'test', '[1,0]')",
+            (resource,),
+        )
+
+        materials = retrieve.skill_materials("cs", skill)["resources"]
+        assert [(row["id"], row["url"]) for row in materials] == [(resource, url)]
+        assert retrieve.passages("cs", "auditfjord", skills=[skill], qv=False) == []
+        assert retrieve.passages("cs", "", skills=[skill], qv=("test-reference", "[1,0]")) == []
+
+
 def test_coverage_matches_direct_sql_counts(tmp_path):
     node = _q("SELECT id, graph FROM kg_nodes WHERE graph = 'cs' ORDER BY id LIMIT 1")[0]
     path = tmp_path / "one.jsonl"
