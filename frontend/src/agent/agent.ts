@@ -11,7 +11,6 @@ import { proxy, ref } from 'valtio/vanilla'
 import { aboutSubject, dock, turn, type Subject, type Turn } from '@/mvp/dock'
 import { find, undo as undoChange } from '@/mvp/log'
 import { notebook, uncapture } from '@/mvp/notebook'
-import { sweepInto } from '@/base/glass/sweep'
 
 /** What Plux did on the surface for one turn: where it went, what it points at, and the words on the tool card. */
 export interface Act {
@@ -49,8 +48,6 @@ export const agent = proxy({
   working: false,
   /** The element Plux is acting on, found on the surface after it moved there. */
   target: null as Element | null,
-  /** Bumps when Plux swaps the view, so the surface can play its wave. */
-  swaps: 0,
   /** Where the prompt was typed (the dock's box), so it can fly from there into the conversation. */
   from: null as DOMRect | null,
   /** Talk (Just talk) is open full screen: a mode of the dock, not a place (NAV-02). */
@@ -113,9 +110,7 @@ export function dropOffRecord() {
 export function perform(a: Act) {
   if (typeof location === 'undefined') return
   if (place(here()) !== place(a.href) || here() !== a.href) {
-    agent.swaps += 1
-    const to = a.href
-    sweepInto(() => (location.hash = to), { from: 'left' })
+    location.hash = a.href
   }
 }
 
@@ -132,9 +127,7 @@ export function undoTurn(id: string) {
   }
   agent.target = null
   if (typeof location !== 'undefined' && here() === at.act.href && at.act.from !== at.act.href) {
-    agent.swaps += 1
-    const back = at.act.from || 'today'
-    sweepInto(() => (location.hash = back), { from: 'left' })
+    location.hash = at.act.from || 'today'
   }
 }
 

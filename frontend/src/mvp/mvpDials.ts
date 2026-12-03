@@ -67,7 +67,7 @@ export function MvpDials() {
       onAction: (action) => {
         if (action.endsWith('Toggle sidebar')) agent.open ? closeAgent() : openAgent()
         else if (action.endsWith('Toggle Just talk')) agent.talk = !agent.talk
-        else if (action.endsWith('Replay wave') && agent.open) sweepInto(() => {}, { from: 'left' })
+        else if (action.endsWith('Replay wave')) sweepInto(() => {})
       }
     }
   )

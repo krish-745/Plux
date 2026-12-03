@@ -4,8 +4,8 @@
  * - `Beam`  (border-beam): a glow riding the border of whatever Plux is acting on, and of the sidebar while it works.
  * - `Voice` (voice-glow): a sound-reactive glow on the bottom edge of an input or the voice orb, gathering while it
  *   thinks. Driven by the microphone's level (if the student allows it) or by a level we make up from the speech.
- * The third, the wave across the surface for the big moments (the hand-over to Plux, Plux swapping the view), is now
- * Liquid Glass's sweep in our glow: `sweepInto` in `src/base/glass/sweep.ts`.
+ * The third, the wave across the surface, is Liquid Glass's sweep in our glow (`sweepInto`, `src/base/glass/sweep.ts`).
+ * It is kept for the few big moments (entering the app, picking your path), never for Plux's everyday view swaps.
  *
  * Every one of them: respects reduced motion (a still glow, or a plain crossfade), falls back cleanly without
  * WebGL 2, pauses while the tab is hidden, and stays off for frequent actions (the caller decides; nothing here loops

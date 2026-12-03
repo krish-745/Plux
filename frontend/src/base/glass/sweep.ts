@@ -1,6 +1,7 @@
 /*
- * Funda's page turn: Liquid Glass's sweep (glass-sweep.ts) in our warm sky glow. For the big moments only: the
- * product handing over to Plux, Plux swapping the view, and the onboarding entering the app.
+ * Funda's page turn: Liquid Glass's sweep (glass-sweep.ts) in our warm sky glow. For the few big moments only: the
+ * onboarding entering the app, and picking your path on the Fork. Never an ordinary screen change or a Plux view swap:
+ * those keep the page's own short fade, and the wave keeps its weight because it is rare.
  *
  *   sweepInto(() => (location.hash = 'today'))                      // a wave rises from below, the new view behind it
  *   sweepInto(go, { from: button, work: save() })                    // a ring out of what was pressed, once `save()` settles
