@@ -35,3 +35,5 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/4.2-stream4-release`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T030, T076, T071 (kept for history, marked superseded).
+
+3 Dec: product lead signed bank v51 (ed284d0d) as the one stream-4 release; merge at the tech lead window. ops/handoffs/2026-12-03-product-lead-stream4-signoff.md
