@@ -1,0 +1,277 @@
+{
+ "course": {
+  "id": "x_swcarpentry_git_novice",
+  "name": "Software Carpentry: Version Control with Git",
+  "url": null,
+  "licence": null,
+  "item": "swcarpentry:git-novice"
+ },
+ "resources": [
+  {
+   "id": "r_e362715f1e66",
+   "title": "01 basics",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/01-basics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e362715f1e66",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5121cb715ffa",
+   "title": "02 setup",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/02-setup.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5121cb715ffa",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e1f25570f0d",
+   "title": "03 create",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/03-create.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9e1f25570f0d",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e4bc2322063",
+   "title": "04 changes",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/04-changes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1e4bc2322063",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c44860d2666",
+   "title": "05 history",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/05-history.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4c44860d2666",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00463338ad17",
+   "title": "06 ignore",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/06-ignore.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_00463338ad17",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ec164740235",
+   "title": "07 github",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/07-github.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5ec164740235",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5bbaf71efef4",
+   "title": "08 collab",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/08-collab.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5bbaf71efef4",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fbf3c23cbc2a",
+   "title": "09 conflict",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/09-conflict.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_fbf3c23cbc2a",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7914f329bc80",
+   "title": "10 open",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/10-open.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7914f329bc80",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd5bcc9874af",
+   "title": "11 licensing",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/11-licensing.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cd5bcc9874af",
+   "covers": [
+    {
+     "skill": "x_open_source_licences",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c10443a4bbc2",
+   "title": "12 citation",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/12-citation.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c10443a4bbc2",
+   "covers": [
+    {
+     "skill": "x_citing_software",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6d4f3fe6d0b",
+   "title": "13 hosting",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/13-hosting.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a6d4f3fe6d0b",
+   "covers": [
+    {
+     "skill": "x_hosting_scientific_code",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3305a0cf97f5",
+   "title": "14 supplemental rstudio",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/swcarpentry/git-novice/blob/d361fe95d067fbdd86bd2c862d4b11b0df34ce02/episodes/14-supplemental-rstudio.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3305a0cf97f5",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

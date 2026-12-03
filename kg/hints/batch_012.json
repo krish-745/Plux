@@ -1,0 +1,202 @@
+{
+ "g_options_kelly_0074": {
+  "nudge": "Breakeven is where the position's profit is zero. Start by writing the profit below the strike.",
+  "step": "Below the strike the call expires worthless, so profit is the stock price plus the premium kept, minus the share cost. Set that profit equal to zero and solve for the stock price."
+ },
+ "g_options_kelly_0075": {
+  "nudge": "A collar's upside is capped by the call you sold.",
+  "step": "Above the call's strike the position stops gaining, so its value is the call strike. Subtract the net cost, which is the share price plus the put premium minus the call premium."
+ },
+ "g_options_kelly_0076": {
+  "nudge": "The bought put sets a floor under the position.",
+  "step": "Below the put's strike the put pays the gap, so the position is worth the put strike. Compare that floor with the net cost."
+ },
+ "g_options_kelly_0077": {
+  "nudge": "Breakeven sits in the middle range, where neither option pays.",
+  "step": "Between the two strikes both options expire worthless, so the position is worth the stock price. Set that equal to the net cost and solve for the stock price."
+ },
+ "g_options_kelly_0078": {
+  "nudge": "A butterfly's payoff peaks at the middle strike.",
+  "step": "At the middle strike the lowest call pays its full width, while the sold calls are at the money and pay nothing. Subtract the net debit paid for the position."
+ },
+ "g_options_kelly_0079": {
+  "nudge": "The loss is limited to what you paid to set up the trade.",
+  "step": "Far below the lowest strike every call expires worthless. Compare the net amount paid with nothing returned."
+ },
+ "g_options_kelly_0080": {
+  "nudge": "The breakeven is on the lower wing, where the lowest call is the only one paying.",
+  "step": "Between the lowest strike and the middle strike, the lower call pays the stock price minus its strike. Set that payoff equal to the net debit and solve."
+ },
+ "g_options_kelly_0081": {
+  "nudge": "A credit spread's best case is keeping the net credit.",
+  "step": "Above the higher strike both puts expire worthless. The net credit is the premium from the put sold minus the premium paid for the put bought."
+ },
+ "g_options_kelly_0082": {
+  "nudge": "The loss is the strike gap less the credit collected.",
+  "step": "Below the lower strike the spread owes the full gap between the strikes. Subtract the net credit from that gap."
+ },
+ "g_options_kelly_0083": {
+  "nudge": "The breakeven sits between the strikes, where only the put you sold pays.",
+  "step": "Between the strikes the sold put owes the higher strike minus the stock price. Set that equal to the net credit and solve for the stock price."
+ },
+ "g_options_kelly_0084": {
+  "nudge": "A debit spread's best case is the strike gap minus the debit.",
+  "step": "Below the lower strike both puts are in the money, and their payoffs differ by the strike gap. Subtract the net debit paid."
+ },
+ "g_options_kelly_0085": {
+  "nudge": "The most a debit spread can lose is the debit itself.",
+  "step": "Above the higher strike both puts expire worthless. Compare the net amount paid with nothing returned."
+ },
+ "g_options_kelly_0086": {
+  "nudge": "Breakeven is where the spread's payoff equals the debit paid.",
+  "step": "Between the strikes only the bought put pays, at the higher strike minus the stock price. Set that equal to the net debit and solve."
+ },
+ "g_options_kelly_0087": {
+  "nudge": "The best case is the strike gap minus the net debit.",
+  "step": "Above the upper strike both calls are in the money, and their payoffs differ by the strike gap. Subtract the net debit paid."
+ },
+ "g_options_kelly_0088": {
+  "nudge": "The most a debit spread can lose is the net debit.",
+  "step": "Below the lower strike both calls expire worthless. Compare the net amount paid with nothing returned."
+ },
+ "g_options_kelly_0089": {
+  "nudge": "Breakeven sits between the strikes, where only the bought call pays.",
+  "step": "Between the strikes the bought call pays the stock price minus its lower strike. Set that equal to the net debit and solve."
+ },
+ "g_options_kelly_0090": {
+  "nudge": "A credit spread's best case is keeping the net credit.",
+  "step": "Below the lower strike both calls expire worthless. The net credit is the premium from the call sold minus the premium paid for the call bought."
+ },
+ "g_options_kelly_0091": {
+  "nudge": "The loss is the strike gap less the credit collected.",
+  "step": "Above the upper strike the spread owes the full gap between the strikes. Subtract the net credit from that gap."
+ },
+ "g_options_kelly_0092": {
+  "nudge": "Breakeven sits between the strikes, where only the call you sold pays.",
+  "step": "Between the strikes the sold call owes the stock price minus its lower strike. Set that equal to the net credit and solve."
+ },
+ "g_options_kelly_0093": {
+  "nudge": "The best case is the net credit, when the stock stays between the inner strikes.",
+  "step": "Between the two sold strikes every option expires worthless. Add up the premiums received, then subtract the premiums paid for the two bought options."
+ },
+ "g_options_kelly_0094": {
+  "nudge": "Only one side can lose at a time, so look at a single wing's strike gap.",
+  "step": "Take one wing's strike gap, which is the most that side can cost. Subtract the net credit from it."
+ },
+ "g_options_kelly_0095": {
+  "nudge": "The lower breakeven sits just below the strike of the put you sold.",
+  "step": "Below the sold put, the spread owes the put strike minus the stock price. Set what it owes, less the net credit, equal to zero and solve."
+ },
+ "g_options_kelly_0096": {
+  "nudge": "Discount the future amount back one year at the effective rate.",
+  "step": "Divide the strike by $1 + r$, with $r = 0.10$. Use the effective annual rate as given."
+ },
+ "g_options_kelly_0097": {
+  "nudge": "Use parity with the present value of the strike, not the strike itself.",
+  "step": "Discount the strike by one year at 10% to get $PV(K)$. Then compute $C = S + P - PV(K)$ with the stock price and put price."
+ },
+ "g_options_kelly_0098": {
+  "nudge": "Price both sides of the parity identity today and compare their costs.",
+  "step": "One side is the call plus the discounted strike, and the other is the stock plus the put. Subtract the cheaper side's cost from the dearer side's price to get the initial profit."
+ },
+ "g_options_kelly_0099": {
+  "nudge": "Price the call plus discounted strike, and the stock plus put, at time zero.",
+  "step": "Buy the cheaper side and sell the dearer side. Option A buys the dearer side, so it cannot lock in a gain."
+ },
+ "g_options_kelly_0100": {
+  "nudge": "Expected log growth averages the log of the wealth multiplier across the outcomes.",
+  "step": "After a win the wealth multiplier is $1 + f$, and after a loss it is $1 - f$, each with probability $1/2$ at even odds. Take the natural log of each multiplier and average them with those weights."
+ },
+ "g_options_kelly_0101": {
+  "nudge": "The best fraction is where the expected log growth stops increasing.",
+  "step": "Write the expected log growth as $0.3\\ln(1-f) + 0.4\\ln(1+f) + 0.3\\ln(1+2f)$, one term per outcome. Differentiate with respect to $f$ and set the result to zero."
+ },
+ "g_options_kelly_0102": {
+  "nudge": "Find the full Kelly fraction first, then take half of it.",
+  "step": "With even odds, the full Kelly fraction is $2p - 1$, using $p = 0.6$. Halve that to get $f$, then average $p\\ln(1+f)$ and $(1-p)\\ln(1-f)$."
+ },
+ "g_options_kelly_0103": {
+  "nudge": "Use the same setup as the half-Kelly case, with a larger stake.",
+  "step": "Double the full Kelly fraction to get $f$. Then average $p\\ln(1+f)$ and $(1-p)\\ln(1-f)$ with $p = 0.6$."
+ },
+ "g_options_kelly_0104": {
+  "nudge": "Compute the growth at each stake, then compare the two results.",
+  "step": "Full Kelly stakes $2p - 1$ and half Kelly stakes half of that. Work out the expected log growth at each stake, then subtract the smaller from the larger."
+ },
+ "g_probability_0001": {
+  "nudge": "List the pairs whose faces add to the target, then divide by all equally likely pairs.",
+  "step": "Count the ordered pairs from two dice with faces 1 to 4 whose sum is 4. Option D allows just one pair, but more than one ordered pair adds to 4."
+ },
+ "g_probability_0002": {
+  "nudge": "Count ordered pairs whose faces add to 5, then divide by the total number of pairs.",
+  "step": "Start with the first die showing 1, then find the second face that completes the sum. Repeat for each first face from 1 to 5."
+ },
+ "g_probability_0003": {
+  "nudge": "Count ordered pairs, not unordered ones, and divide by all the ordered pairs.",
+  "step": "Start with the first die showing 1 and find the second face that makes 6, then repeat for the other first faces. Option A counts one pair only, but several ordered pairs make 6."
+ },
+ "g_probability_0004": {
+  "nudge": "Same method with bigger dice: count the ordered pairs that reach the target.",
+  "step": "For each first face, find the second face that makes 7, and check the second face is in range. Count the valid first faces."
+ },
+ "g_probability_0005": {
+  "nudge": "Count ordered pairs whose faces add to 8, then divide by all ordered pairs.",
+  "step": "Pair each first face with the second face that completes 8, starting from 1, and stop when the second face leaves the range. Option C counts only one pair, which is too few."
+ },
+ "g_probability_0006": {
+  "nudge": "Three dice give more ordered outcomes, so count carefully by sets of values.",
+  "step": "Find the sets of three faces from 1 to 4 that add to 5. Count the orderings of each set, then divide by the total number of triples."
+ },
+ "g_probability_0007": {
+  "nudge": "Count ordered triples whose faces add to 6, then divide by all triples.",
+  "step": "Find the sets of three faces that add to 6, then count the arrangements of each set. Option B is far too large for a sum this small."
+ },
+ "g_probability_0008": {
+  "nudge": "Count ordered triples, not sets, and divide by the total number of triples.",
+  "step": "Use the sets of three faces that sum to 7, then count the orderings of each set."
+ },
+ "g_probability_0009": {
+  "nudge": "Find the ways three faces add to 8, then count the orderings of each way.",
+  "step": "Start with the smallest first face that could make 8, then count the valid sets and their orderings. Option C is far too large for an uncommon sum."
+ },
+ "g_probability_0010": {
+  "nudge": "Count the sets of three faces that add to 9, and their orderings, then divide by all triples.",
+  "step": "Start with the smallest possible first face and list the second and third faces that finish the sum."
+ },
+ "g_probability_0011": {
+  "nudge": "Condition on the sum first: list the outcomes that reach it, then count the ones with no 1.",
+  "step": "Write out the ordered triples from faces 1 to 4 that sum to 6, and count them. Then find which of those have no 1. Option B is the chance of no 1, the opposite of what is asked."
+ },
+ "g_probability_0012": {
+  "nudge": "Condition on the sum first, then count the outcomes with no 1 and subtract.",
+  "step": "Count ordered triples of faces 1 to 5 that add to 7, then count how many of them avoid a 1."
+ },
+ "g_probability_0013": {
+  "nudge": "Count the sum-8 outcomes first. Then count those without any 1 and subtract.",
+  "step": "Work out how many ordered triples of faces 1 to 6 sum to 8, then count the ones that avoid a 1. Option B is the chance of no 1, which is not what is asked."
+ },
+ "g_probability_0014": {
+  "nudge": "Condition on the sum first, then count outcomes with no 1 and subtract.",
+  "step": "List the ordered triples of faces 1 to 7 that add to 9, then identify which of them avoid a 1."
+ },
+ "g_probability_0015": {
+  "nudge": "Count the conditional sample space, then find the complement.",
+  "step": "Count ordered triples of faces 1 to 8 that add to 10, then count those without a 1. Option D divides by all 512 outcomes and ignores the sum condition."
+ },
+ "g_probability_0016": {
+  "nudge": "Write down the four equally likely sequences and mark the ones with exactly one head.",
+  "step": "Count the sequences with exactly one head, then divide by the total number of sequences."
+ },
+ "g_probability_0017": {
+  "nudge": "Count the sequences with exactly one head, out of all the sequences.",
+  "step": "Choose which of the three tosses shows the head. Option A is the chance of zero heads, or of three heads, not one."
+ },
+ "g_probability_0018": {
+  "nudge": "Choose the position of the single head among the tosses, then divide by all sequences.",
+  "step": "Count the ways to choose which toss is the head, and remember the total number of sequences is $2^4$."
+ },
+ "g_probability_0019": {
+  "nudge": "Same method: choose the position of the one head.",
+  "step": "Count how many ways to pick one toss out of five to show heads, then divide by $2^5$. Option D is the chance of not getting exactly one head."
+ }
+}

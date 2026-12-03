@@ -1,0 +1,1096 @@
+{
+ "course": {
+  "id": "x_openintro_stats_openintro_statistics",
+  "name": "OpenIntro Statistics (LaTeX source)",
+  "url": null,
+  "licence": null,
+  "item": "openintro_stats:openintro-statistics"
+ },
+ "resources": [
+  {
+   "id": "r_ac032b874923",
+   "title": "binomial distribution",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_distributions/TeX/binomial_distribution.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ac032b874923",
+   "covers": [
+    {
+     "skill": "binomial_distribution",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71e4985a1bf3",
+   "title": "ch distributions",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_distributions/TeX/ch_distributions.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_71e4985a1bf3",
+   "covers": [
+    {
+     "skill": "normal_distribution",
+     "w": 0.3
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.2
+    },
+    {
+     "skill": "poisson_distribution",
+     "w": 0.2
+    },
+    {
+     "skill": "geometric_negative_binomial",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3835748279cc",
+   "title": "geometric distribution",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_distributions/TeX/geometric_distribution.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_3835748279cc",
+   "covers": [
+    {
+     "skill": "geometric_negative_binomial",
+     "w": 0.6
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d6bf067db16",
+   "title": "negative binomial distribution",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_distributions/TeX/negative_binomial_distribution.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4d6bf067db16",
+   "covers": [
+    {
+     "skill": "geometric_negative_binomial",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7d98aff4f42",
+   "title": "normal distribution",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_distributions/TeX/normal_distribution.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c7d98aff4f42",
+   "covers": [
+    {
+     "skill": "normal_distribution",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80ac92c8d6c7",
+   "title": "poisson distribution",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_distributions/TeX/poisson_distribution.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_80ac92c8d6c7",
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91a80896ccfd",
+   "title": "review exercises",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_distributions/TeX/review_exercises.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_91a80896ccfd",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.3
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.3
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03f758a772f2",
+   "title": "ch foundations for inf",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_foundations_for_inf/TeX/ch_foundations_for_inf.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_03f758a772f2",
+   "covers": [
+    {
+     "skill": "sampling_distributions",
+     "w": 0.3
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.3
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c711d4f2c090",
+   "title": "confidence intervals",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_foundations_for_inf/TeX/confidence_intervals.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c711d4f2c090",
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_21c7878b600d",
+   "title": "hypothesis testing",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_foundations_for_inf/TeX/hypothesis_testing.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_21c7878b600d",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6794b28872e",
+   "title": "one sided tests",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_foundations_for_inf/TeX/one_sided_tests.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c6794b28872e",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c749e03e76c4",
+   "title": "review exercises",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_foundations_for_inf/TeX/review_exercises.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_c749e03e76c4",
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b45878e12752",
+   "title": "variability in estimates",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_foundations_for_inf/TeX/variability_in_estimates.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b45878e12752",
+   "covers": [
+    {
+     "skill": "population_vs_sample",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d818b24b8e8d",
+   "title": "ch inference for means",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_inference_for_means/TeX/ch_inference_for_means.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d818b24b8e8d",
+   "covers": [
+    {
+     "skill": "test_normal_mean",
+     "w": 0.5
+    },
+    {
+     "skill": "anova",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4361fa16e8b8",
+   "title": "comparing many means with anova",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_inference_for_means/TeX/comparing_many_means_with_anova.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4361fa16e8b8",
+   "covers": [
+    {
+     "skill": "anova",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4f52c1062a7",
+   "title": "difference of two means",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_inference_for_means/TeX/difference_of_two_means.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a4f52c1062a7",
+   "covers": [
+    {
+     "skill": "test_normal_mean",
+     "w": 0.6
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d41cfe653f9",
+   "title": "one sample means with the t distribution",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_inference_for_means/TeX/one-sample_means_with_the_t-distribution.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5d41cfe653f9",
+   "covers": [
+    {
+     "skill": "test_normal_mean",
+     "w": 0.6
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dab4aa293fc0",
+   "title": "paired data",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_inference_for_means/TeX/paired_data.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_dab4aa293fc0",
+   "covers": [
+    {
+     "skill": "test_normal_mean",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0d6b9e02d9a",
+   "title": "power calculations for a difference of means",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_inference_for_means/TeX/power_calculations_for_a_difference_of_means.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b0d6b9e02d9a",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b07c9b78c7c",
+   "title": "review exercises",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_inference_for_means/TeX/review_exercises.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_2b07c9b78c7c",
+   "covers": [
+    {
+     "skill": "test_normal_mean",
+     "w": 0.6
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2470ca30412",
+   "title": "ch inference for props",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_inference_for_props/TeX/ch_inference_for_props.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a2470ca30412",
+   "covers": [
+    {
+     "skill": "chi_square_tests",
+     "w": 0.3
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_443eb8835af9",
+   "title": "difference of two proportions",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_inference_for_props/TeX/difference_of_two_proportions.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_443eb8835af9",
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.6
+    },
+    {
+     "skill": "chi_square_tests",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d78fcc296eb2",
+   "title": "inference for a single proportion",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_inference_for_props/TeX/inference_for_a_single_proportion.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d78fcc296eb2",
+   "covers": [
+    {
+     "skill": "sampling_distributions",
+     "w": 0.5
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_04ce4115af4d",
+   "title": "review exercises",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_inference_for_props/TeX/review_exercises.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_04ce4115af4d",
+   "covers": [
+    {
+     "skill": "chi_square_tests",
+     "w": 0.6
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a57a04b1230",
+   "title": "testing for goodness of fit using chi square",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_inference_for_props/TeX/testing_for_goodness_of_fit_using_chi-square.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5a57a04b1230",
+   "covers": [
+    {
+     "skill": "chi_square_tests",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f22aeaa2560",
+   "title": "testing for independence in two way tables",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_inference_for_props/TeX/testing_for_independence_in_two-way_tables.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5f22aeaa2560",
+   "covers": [
+    {
+     "skill": "chi_square_tests",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_97a1e3a6c561",
+   "title": "case study using stents to prevent strokes",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_intro_to_data/TeX/case_study_using_stents_to_prevent_strokes.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_97a1e3a6c561",
+   "covers": [
+    {
+     "skill": "chi_square_tests",
+     "w": 0.4
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26737f9b6863",
+   "title": "ch intro to data",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_intro_to_data/TeX/ch_intro_to_data.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_26737f9b6863",
+   "covers": [
+    {
+     "skill": "x_data_collection",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_81e61562ee3f",
+   "title": "sampling principles and strategies",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_intro_to_data/TeX/sampling_principles_and_strategies.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_81e61562ee3f",
+   "covers": [
+    {
+     "skill": "population_vs_sample",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f07fcf0e71e",
+   "title": "ch probability",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_probability/TeX/ch_probability.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4f07fcf0e71e",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.4
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ebbd61bdaafe",
+   "title": "conditional probability",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_probability/TeX/conditional_probability.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ebbd61bdaafe",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42de1d525152",
+   "title": "continuous distributions",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_probability/TeX/continuous_distributions.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_42de1d525152",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0ad00ef9795",
+   "title": "defining probability",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_probability/TeX/defining_probability.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e0ad00ef9795",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e6b7dd329d07",
+   "title": "random variables",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_probability/TeX/random_variables.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e6b7dd329d07",
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5978940585a9",
+   "title": "review exercises",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_probability/TeX/review_exercises.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5978940585a9",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_896af1ed6914",
+   "title": "sampling from a small population",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_probability/TeX/sampling_from_a_small_population.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_896af1ed6914",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8bb86a9b4a07",
+   "title": "ch regr mult and log",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_regr_mult_and_log/TeX/ch_regr_mult_and_log.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_8bb86a9b4a07",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.5
+    },
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f8934be7529",
+   "title": "checking model assumptions using graphs",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_regr_mult_and_log/TeX/checking_model_assumptions_using_graphs.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_0f8934be7529",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a08d2950059",
+   "title": "introduction to logistic regression",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_regr_mult_and_log/TeX/introduction_to_logistic_regression.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_3a08d2950059",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b928996855e",
+   "title": "introduction to multiple regression",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_regr_mult_and_log/TeX/introduction_to_multiple_regression.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7b928996855e",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.7
+    },
+    {
+     "skill": "x_p_values",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_745b438719e8",
+   "title": "model selection",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_regr_mult_and_log/TeX/model_selection.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_745b438719e8",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.6
+    },
+    {
+     "skill": "model_selection_criteria",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80f6d18dacae",
+   "title": "review exercises",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_regr_mult_and_log/TeX/review_exercises.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_80f6d18dacae",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0007f2802de5",
+   "title": "ch regr simple linear",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_regr_simple_linear/TeX/ch_regr_simple_linear.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_0007f2802de5",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.6
+    },
+    {
+     "skill": "simple_partial_multiple_correlation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e3ddfca25df9",
+   "title": "fitting a line by least squares regression",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_regr_simple_linear/TeX/fitting_a_line_by_least_squares_regression.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e3ddfca25df9",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_376669d6ebd0",
+   "title": "inference for linear regression",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_regr_simple_linear/TeX/inference_for_linear_regression.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_376669d6ebd0",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.6
+    },
+    {
+     "skill": "x_confidence_intervals",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5806569ba5c2",
+   "title": "line fitting residuals and correlation",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_regr_simple_linear/TeX/line_fitting_residuals_and_correlation.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_5806569ba5c2",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7ca163bf6f2",
+   "title": "review exercises",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_regr_simple_linear/TeX/review_exercises.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a7ca163bf6f2",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.5
+    },
+    {
+     "skill": "simple_partial_multiple_correlation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_782cd7bf220c",
+   "title": "types of outliers in linear regression",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_regr_simple_linear/TeX/types_of_outliers_in_linear_regression.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_782cd7bf220c",
+   "covers": [
+    {
+     "skill": "x_data_processing_outliers",
+     "w": 0.6
+    },
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d31f5dc0611b",
+   "title": "case study malaria vaccine",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_summarizing_data/TeX/case_study_malaria_vaccine.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d31f5dc0611b",
+   "covers": [
+    {
+     "skill": "chi_square_tests",
+     "w": 0.6
+    },
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00fb04470782",
+   "title": "ch summarizing data",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_summarizing_data/TeX/ch_summarizing_data.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_00fb04470782",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea3fc3367399",
+   "title": "review exercises",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/OpenIntroStat/openintro-statistics/blob/fee25091fb24e89c36296fd67c48c1fcf7a93b6e/ch_summarizing_data/TeX/review_exercises.tex",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_ea3fc3367399",
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.6
+    },
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

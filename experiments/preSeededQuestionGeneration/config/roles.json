@@ -1,0 +1,103 @@
+{
+  "version": "1.0",
+  "note": "Each role uses either a CLI command template with {prompt_file} and {output_file}, or 'manual' (agent opens a fresh session with the prompt file and writes the JSON reply). No model names are hardcoded in Python.",
+  "session_rule": "One fresh session per call, no chat history, only the prompt file as input.",
+  "roles": {
+    "card_writer": {
+      "mode": "manual",
+      "command": null,
+      "model": "gemini-pro-or-claude-opus",
+      "family": "strongest",
+      "thinking": "high",
+      "notes": "Once per skill. Human approves all 12 cards before generation starts."
+    },
+    "generator": {
+      "mode": "manual",
+      "command": null,
+      "model": "claude-sonnet",
+      "family": "claude",
+      "thinking": "medium",
+      "notes": "6 candidates per call (2 levels x 3 types). Fallback: gemini-flash if Sonnet unavailable."
+    },
+    "solver_1": {
+      "mode": "manual",
+      "command": null,
+      "model": "gemini-pro",
+      "family": "gemini",
+      "thinking": "medium",
+      "notes": "Blind solver #1 with permuted options; never sees key, solution, or misconceptions."
+    },
+    "solver_2": {
+      "mode": "manual",
+      "command": null,
+      "model": "gemini-pro",
+      "family": "gemini",
+      "thinking": "medium",
+      "notes": "Blind solver #2 with a distinct option permutation."
+    },
+    "solver_3": {
+      "mode": "manual",
+      "command": null,
+      "model": "gemini-pro",
+      "family": "gemini",
+      "thinking": "medium",
+      "notes": "Tie-breaker blind solver only when solver_1 and solver_2 disagree."
+    },
+    "judge_1": {
+      "mode": "manual",
+      "command": null,
+      "model": "gemini-pro",
+      "family": "gemini",
+      "thinking": "medium",
+      "notes": "Cross-family judge #1 (different family from generator). Criteria and options permuted."
+    },
+    "judge_2": {
+      "mode": "manual",
+      "command": null,
+      "model": "claude-sonnet",
+      "family": "claude",
+      "thinking": "medium",
+      "notes": "Cross-family judge #2. Criteria and options permuted differently from judge_1."
+    },
+    "judge_3": {
+      "mode": "manual",
+      "command": null,
+      "model": "gemini-pro",
+      "family": "gemini",
+      "thinking": "medium",
+      "notes": "3rd vote only when judge_1 and judge_2 split on any criterion."
+    },
+    "escalator": {
+      "mode": "manual",
+      "command": null,
+      "model": "gemini-pro-or-claude-opus",
+      "family": "strongest",
+      "thinking": "high",
+      "notes": "Only on a 2-1 split on a hard criterion (grounded, distractors, solution). Blind to earlier votes."
+    },
+    "repair": {
+      "mode": "manual",
+      "command": null,
+      "model": "claude-sonnet",
+      "family": "claude",
+      "thinking": "low",
+      "notes": "Generator model. Once per item, soft criteria only; skill_fit is never repaired."
+    },
+    "find_refs": {
+      "mode": "manual",
+      "command": null,
+      "model": "gemini-pro",
+      "family": "gemini",
+      "thinking": "medium",
+      "notes": "Track B: agent + web/browser search to collect 4-5 candidate public references per skill x level."
+    },
+    "adapt": {
+      "mode": "manual",
+      "command": null,
+      "model": "claude-sonnet",
+      "family": "claude",
+      "thinking": "medium",
+      "notes": "Track B: reformat or isomorphic-rewrite 6 references per call into Funda schema with code-verifiable check_expr/code."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "des_x_links_refactoringui",
+  "name": "refactoringui (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:refactoringui"
+ },
+ "resources": [
+  {
+   "id": "des_r_bfda7f813ddb",
+   "title": "Refactoring UI (Wathan & Schoger)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.refactoringui.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_hierarchy_with_type",
+     "w": 0.3
+    },
+    {
+     "skill": "des_visual_hierarchy_contrast",
+     "w": 0.3
+    },
+    {
+     "skill": "des_building_palettes",
+     "w": 0.2
+    },
+    {
+     "skill": "des_8pt_spacing_system",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

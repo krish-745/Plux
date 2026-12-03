@@ -1,0 +1,274 @@
+{
+ "course_id": "HSX72",
+ "course_name": "Financial Market and Derivative",
+ "course_type": "DE",
+ "semester": 8,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "derivative_market_intro",
+   "name": "Introduction to derivative markets",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fin_market_vocabulary",
+     "name": "Vocabulary of financial markets",
+     "source": "syllabus"
+    },
+    {
+     "id": "trading_assets_and_commodities",
+     "name": "Trading of financial assets and commodities",
+     "source": "syllabus"
+    },
+    {
+     "id": "stock_bond_currency_markets",
+     "name": "Stock, bond and currency markets",
+     "source": "syllabus"
+    },
+    {
+     "id": "derivative_contract_basics",
+     "name": "Basic aspects of derivative contracts",
+     "source": "syllabus"
+    },
+    {
+     "id": "basis_risk_definition",
+     "name": "Basis risk in hedging",
+     "source": "syllabus"
+    },
+    {
+     "id": "buying_and_shorting_assets",
+     "name": "Buying and shorting financial assets",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "discounting_time_value",
+   "name": "Discounting and the time value of money",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "annual_discounting",
+     "name": "Annual discounting",
+     "source": "syllabus"
+    },
+    {
+     "ref": "interest_rates_compounding"
+    },
+    {
+     "id": "continuous_compounding",
+     "name": "Continuous compounding",
+     "source": "syllabus",
+     "requires": [
+      "interest_rates_compounding"
+     ]
+    },
+    {
+     "id": "changing_rates_discounting",
+     "name": "Discounting when interest rates change",
+     "source": "syllabus"
+    },
+    {
+     "id": "pure_discount_vs_coupon_bonds",
+     "name": "Pure discount versus coupon-paying bonds",
+     "source": "syllabus"
+    },
+    {
+     "ref": "present_value_discounting"
+    },
+    {
+     "ref": "future_value_compounding"
+    },
+    {
+     "id": "leverage_returns",
+     "name": "Leverage and its effect on returns",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "forward_futures_markets",
+   "name": "Forward and futures markets",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "forward_price_time_value",
+     "name": "How time value is reflected in forward prices",
+     "source": "syllabus"
+    },
+    {
+     "id": "currency_forwards_cross_market_rates",
+     "name": "Cross-market interest rates and currency forwards",
+     "source": "syllabus"
+    },
+    {
+     "id": "forward_settlement",
+     "name": "Settlement of forward contracts",
+     "source": "syllabus"
+    },
+    {
+     "id": "futures_vs_forwards",
+     "name": "How futures markets differ from forwards",
+     "source": "syllabus",
+     "requires": [
+      "forward_price_time_value"
+     ]
+    },
+    {
+     "id": "index_futures",
+     "name": "Futures on stock indices",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "plain_vanilla_options_strategies",
+   "name": "Plain vanilla options and basic strategies",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "option_basics"
+    },
+    {
+     "ref": "option_payoffs_expiration"
+    },
+    {
+     "id": "option_futures_forward_profit",
+     "name": "Profit from options, futures and forwards",
+     "source": "syllabus",
+     "requires": [
+      "option_payoffs_expiration"
+     ]
+    },
+    {
+     "id": "options_insurance_strategies",
+     "name": "Insurance strategies with options",
+     "source": "syllabus"
+    },
+    {
+     "id": "option_spreads_straddles",
+     "name": "Spreads, straddles and related strategies",
+     "source": "syllabus"
+    },
+    {
+     "id": "simple_derivative_hedging",
+     "name": "Simple hedging with derivatives",
+     "source": "syllabus"
+    },
+    {
+     "id": "put_call_parity",
+     "name": "Put-call parity",
+     "source": "syllabus",
+     "requires": [
+      "option_basics"
+     ]
+    },
+    {
+     "id": "option_style_maturity",
+     "name": "Option style and maturity",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "black_scholes_valuation",
+   "name": "Black-Scholes valuation",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "black_scholes_model"
+    },
+    {
+     "id": "historical_implied_volatility",
+     "name": "Historical and implied volatility",
+     "source": "syllabus",
+     "requires": [
+      "black_scholes_model"
+     ]
+    },
+    {
+     "ref": "volatility_smile"
+    },
+    {
+     "id": "vix_fear_gauge",
+     "name": "The VIX fear gauge",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "greeks_and_dynamic_hedging",
+   "name": "The Greeks and dynamic hedging",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "greek_delta_gamma"
+    },
+    {
+     "ref": "greek_vega"
+    },
+    {
+     "ref": "greek_theta_rho"
+    },
+    {
+     "id": "dynamic_delta_hedging",
+     "name": "Dynamic delta hedging",
+     "source": "syllabus",
+     "requires": [
+      "greek_delta_gamma"
+     ]
+    },
+    {
+     "id": "extended_hedging_beyond_delta",
+     "name": "Extended hedging beyond delta",
+     "source": "syllabus",
+     "requires": [
+      "dynamic_delta_hedging"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interest_rate_swaps",
+   "name": "Interest rate swaps and related topics",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "yield_curve"
+    },
+    {
+     "id": "swap_cash_flow_discounting",
+     "name": "Discounting swap cash flows",
+     "source": "syllabus",
+     "requires": [
+      "yield_curve"
+     ]
+    },
+    {
+     "id": "swap_two_sides_valuation",
+     "name": "Valuation of the two sides of a swap",
+     "source": "syllabus",
+     "requires": [
+      "swap_cash_flow_discounting"
+     ]
+    },
+    {
+     "id": "swap_rate_term_structure",
+     "name": "The swap rate and the swap rate term structure",
+     "source": "syllabus"
+    },
+    {
+     "id": "interest_rate_and_currency_swaps",
+     "name": "Interest rate and currency swaps",
+     "source": "syllabus"
+    },
+    {
+     "id": "swap_options_intro",
+     "name": "Introduction to swap options",
+     "source": "syllabus"
+    }
+   ]
+  }
+ ]
+}

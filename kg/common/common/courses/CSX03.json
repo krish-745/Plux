@@ -1,0 +1,99 @@
+{
+  "course_id": "CSX03",
+  "course_name": "Data Structure",
+  "course_type": "Core",
+  "semester": 2,
+  "ltpc": "3-0-3-4.5",
+  "credits": 4.5,
+  "topics": [
+    {"id": "complexity_basics", "name": "Time and space requirements, asymptotic notations", "source": "syllabus", "children": [
+      {"id": "step_counting", "name": "Counting the steps of loops and nested loops", "requires": ["c_nested_loops"]},
+      {"id": "space_complexity", "name": "Space complexity, including recursion stack space", "source": "syllabus", "requires": ["recursion_call_stack"]},
+      {"id": "case_analysis", "name": "Best, worst and average case", "requires": ["step_counting"]},
+      {"id": "big_o", "name": "Big-O: upper bounds", "requires": ["step_counting"]},
+      {"id": "big_omega", "name": "Big-Omega: lower bounds", "requires": ["big_o"]},
+      {"id": "big_theta", "name": "Big-Theta: tight bounds", "requires": ["big_o", "big_omega"]},
+      {"id": "growth_rate_ordering", "name": "Ordering common growth rates: log, linear, n log n, polynomial, exponential", "requires": ["big_o"]}
+    ]},
+    {"id": "abstract_data_types", "name": "Data structures and abstract data types", "source": "syllabus", "children": [
+      {"id": "ds_classification", "name": "Linear vs. non-linear and static vs. dynamic data structures"},
+      {"id": "adt_interface_vs_implementation", "name": "Separating an ADT's interface from its implementation", "requires": ["c_struct_basics", "c_function_definition_call"]}
+    ]},
+    {"id": "linked_lists", "name": "Lists and linked structures", "source": "syllabus", "children": [
+      {"id": "singly_linked_list", "name": "Singly linked list: insert, delete, search, reverse", "requires": ["c_struct_pointers", "c_malloc_calloc", "c_free_and_leaks"]},
+      {"id": "doubly_linked_list", "name": "Doubly linked list", "requires": ["singly_linked_list"]},
+      {"id": "circular_linked_list", "name": "Circular linked list", "requires": ["singly_linked_list"]},
+      {"id": "array_vs_linked_list", "name": "Choosing between arrays and linked lists", "requires": ["singly_linked_list", "big_o"]}
+    ]},
+    {"id": "stacks", "name": "Stacks", "source": "syllabus", "children": [
+      {"id": "stack_operations", "name": "Stack ADT: push, pop, peek, overflow and underflow", "requires": ["adt_interface_vs_implementation"]},
+      {"id": "stack_implementations", "name": "Array and linked-list implementations of a stack", "requires": ["stack_operations", "singly_linked_list"]},
+      {"id": "stack_applications", "name": "Stack applications: bracket matching, infix to postfix, postfix evaluation", "requires": ["stack_operations"]}
+    ]},
+    {"id": "queues", "name": "Queues", "source": "syllabus", "children": [
+      {"id": "queue_operations", "name": "Queue ADT: enqueue, dequeue, front", "requires": ["adt_interface_vs_implementation"]},
+      {"id": "circular_queue", "name": "Circular array queue", "requires": ["queue_operations", "c_1d_arrays"]},
+      {"id": "linked_queue", "name": "Linked-list queue", "requires": ["queue_operations", "singly_linked_list"]},
+      {"id": "deque", "name": "Double-ended queue", "requires": ["queue_operations"]}
+    ]},
+    {"id": "recursion_unfolding", "name": "Unfolding the recursion", "source": "syllabus", "children": [
+      {"id": "recursion_tracing", "name": "Tracing a recursion as a call tree", "requires": ["recursion_call_stack"]},
+      {"id": "recursion_with_explicit_stack", "name": "Removing recursion with an explicit stack", "requires": ["recursion_tracing", "stack_operations"]}
+    ]},
+    {"id": "trees", "name": "Tree, binary tree, traversal", "source": "syllabus", "children": [
+      {"id": "tree_terminology", "name": "Tree terminology: root, leaf, height, depth, degree"},
+      {"id": "binary_tree_representation", "name": "Linked and array representations of binary trees", "requires": ["tree_terminology", "c_struct_pointers"]},
+      {"id": "binary_heap", "name": "Binary heap: heapify, insert, extract-min/max", "requires": ["binary_tree_representation", "c_1d_arrays"]},
+      {"id": "priority_queue_adt", "name": "Priority queue ADT and its array, list and heap implementations"}
+    ]},
+    {"id": "tree_traversals", "name": "Traversals", "source": "syllabus", "children": [
+      {"id": "preorder_traversal", "name": "Preorder traversal", "requires": ["binary_tree_representation", "recursion_tracing"]},
+      {"id": "inorder_traversal", "name": "Inorder traversal", "requires": ["binary_tree_representation", "recursion_tracing"]},
+      {"id": "postorder_traversal", "name": "Postorder traversal", "requires": ["binary_tree_representation", "recursion_tracing"]},
+      {"id": "level_order_traversal", "name": "Level-order traversal", "requires": ["binary_tree_representation", "queue_operations"]},
+      {"id": "tree_from_traversals", "name": "Rebuilding a tree from two traversals", "requires": ["inorder_traversal", "preorder_traversal"]}
+    ]},
+    {"id": "searching", "name": "Searching", "source": "syllabus", "children": [
+      {"id": "linear_search", "name": "Linear search", "requires": ["c_1d_arrays"]},
+      {"id": "binary_search", "name": "Binary search on a sorted array", "requires": ["c_1d_arrays", "growth_rate_ordering"]}
+    ]},
+    {"id": "sorting", "name": "Sorting", "source": "syllabus", "children": [
+      {"id": "bubble_sort", "name": "Bubble sort", "requires": ["c_nested_loops"]},
+      {"id": "selection_sort", "name": "Selection sort", "requires": ["c_nested_loops"]},
+      {"id": "insertion_sort", "name": "Insertion sort", "requires": ["c_nested_loops"]},
+      {"id": "merge_sort", "name": "Merge sort", "requires": ["recursion_tracing"]},
+      {"id": "quick_sort", "name": "Quick sort and partitioning", "requires": ["recursion_tracing"]},
+      {"id": "heap_sort", "name": "Heap sort", "requires": ["binary_heap"]},
+      {"id": "sort_properties", "name": "Comparing sorts: stability, in-place, best and worst case", "requires": ["case_analysis", "insertion_sort", "merge_sort", "quick_sort"]}
+    ]},
+    {"id": "graphs", "name": "Graph, traversal, MST, shortest distance", "source": "syllabus", "children": [
+      {"id": "graph_terminology", "name": "Graph terminology: directed, weighted, degree, path, cycle, connectivity"},
+      {"id": "adjacency_matrix", "name": "Adjacency matrix", "requires": ["graph_terminology", "c_2d_arrays"]},
+      {"id": "adjacency_list", "name": "Adjacency list", "requires": ["graph_terminology", "singly_linked_list"]}
+    ]},
+    {"id": "graph_traversal", "name": "Graph traversal", "source": "syllabus", "children": [
+      {"id": "bfs", "name": "Breadth-first search", "requires": ["adjacency_list", "queue_operations"]},
+      {"id": "dfs", "name": "Depth-first search", "requires": ["adjacency_list", "stack_operations"]},
+      {"id": "topological_sort", "name": "Topological sort of a DAG", "requires": ["dfs"]}
+    ]},
+    {"id": "minimum_spanning_tree", "name": "Minimum spanning tree", "source": "syllabus", "children": [
+      {"id": "disjoint_set_union", "name": "Disjoint-set union: find and union", "requires": ["tree_terminology"]},
+      {"id": "kruskal_mst", "name": "Kruskal's algorithm", "requires": ["disjoint_set_union", "sort_properties"]},
+      {"id": "prim_mst", "name": "Prim's algorithm", "requires": ["binary_heap", "adjacency_list"]}
+    ]},
+    {"id": "shortest_paths", "name": "Shortest distance", "source": "syllabus", "children": [
+      {"id": "bfs_unweighted_shortest_path", "name": "Shortest paths in unweighted graphs with BFS", "requires": ["bfs"]},
+      {"id": "dijkstra", "name": "Dijkstra's algorithm", "requires": ["binary_heap", "adjacency_list"]},
+      {"id": "bellman_ford", "name": "Bellman-Ford and negative edges", "requires": ["dijkstra"]}
+    ]},
+    {"id": "balanced_trees", "name": "Balanced tree", "source": "syllabus", "children": [
+      {"id": "bst_search_insert", "name": "BST search and insert", "requires": ["binary_tree_representation"]},
+      {"id": "bst_delete", "name": "BST delete, including the two-child case", "requires": ["bst_search_insert", "inorder_traversal"]},
+      {"id": "avl_rotations", "name": "AVL balance factor and rotations", "requires": ["bst_search_insert"]},
+      {"id": "avl_insert_delete", "name": "AVL insert and delete with rebalancing", "requires": ["avl_rotations", "bst_delete"]},
+      {"id": "b_trees", "name": "B-trees: node splitting and merging", "requires": ["bst_search_insert"]},
+      {"id": "red_black_trees", "name": "Red-black trees: properties, insertion and recolouring", "requires": ["bst_search_insert"]},
+      {"id": "splay_trees", "name": "Splay trees and splaying rotations", "requires": ["avl_rotations"]}
+    ]}
+  ]
+}

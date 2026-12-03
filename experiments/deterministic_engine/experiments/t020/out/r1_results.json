@@ -1,0 +1,21 @@
+{
+ "experiment": "R1",
+ "stage": "personalisation",
+ "baseline": "cpsat_app",
+ "harness": "app seed catalogue",
+ "arms": {
+  "cpsat_app": {
+   "complexity": 2,
+   "metrics": {
+    "plan_valid": 1,
+    "kb_only": 1,
+    "rerun_same": 1,
+    "plan_fit": 1,
+    "latency_p50_ms": 4.581561999657424,
+    "tokens_per_plan": 0,
+    "works_without_model": 1.0,
+    "llm_computes_checkable": 0
+   }
+  }
+ }
+}

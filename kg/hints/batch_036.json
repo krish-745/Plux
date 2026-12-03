@@ -1,0 +1,202 @@
+{
+ "n_csx44_5b71d4_846829f5_d1": {
+  "nudge": "Think about what a UTXO transaction consumes and what it creates.",
+  "step": "Check which option describes consumed selected outputs and newly created outputs. Rule out C: an account keeps one balance field, not one per transaction."
+ },
+ "n_csx44_5b71d4_8e6aa4e2_d1": {
+  "nudge": "Outputs can exceed inputs when new value enters through one special transaction in each block.",
+  "step": "Think about which transaction creates value under protocol rules. Rule out C: miners cannot add their own coins to outputs."
+ },
+ "n_csx44_5b71d4_8f718389_d1": {
+  "nudge": "The median is the middle value once the values are sorted.",
+  "step": "Sort the five values and pick the middle one."
+ },
+ "n_csx44_5b71d4_9163ccc9_d1": {
+  "nudge": "The account nonce is a counter kept per account.",
+  "step": "Think about what a counter does for transaction order and for old signed messages. Rule out C: account models do not keep lists of unspent outputs."
+ },
+ "n_csx44_5b71d4_93f1133e_d1": {
+  "nudge": "A later transaction in the same block may spend an output made earlier in that block.",
+  "step": "Think about what the order of transactions inside a block's list must allow. Rule out D: spending within the same block is possible."
+ },
+ "n_csx44_5b71d4_9892844e_d1": {
+  "nudge": "A UTXO wallet's balance comes from the outputs it can spend.",
+  "step": "Check which option adds up the spendable outputs. Rule out D: an accepted output can be spent only once."
+ },
+ "n_csx44_5b71d4_9ba81412_d1": {
+  "nudge": "A transaction ID is a hash of the serialised bytes of the transaction.",
+  "step": "Think about what changes the bytes, and therefore the hash, when the same logical fields are encoded. Rule out C: a transaction ID is a hash, not a signature."
+ },
+ "n_csx44_5b71d4_a795718b_d1": {
+  "nudge": "The fee is the total of the inputs minus the total of the ordinary outputs.",
+  "step": "Subtract the output total from the input total."
+ },
+ "n_csx44_5b71d4_a8dd460e_d1": {
+  "nudge": "A Merkle root is built by hashing transactions in pairs.",
+  "step": "Think about what happens to the root when the set or the order of transactions changes. Rule out C: a Merkle proof shows inclusion only, not full validity."
+ },
+ "n_csx44_5b71d4_aad89220_d1": {
+  "nudge": "Pending transactions are not yet part of accepted history.",
+  "step": "Think about what can happen to a pending transaction before it is accepted. Rule out B: a signature alone does not make a transaction valid."
+ },
+ "n_csx44_5b71d4_b4449c28_d1": {
+  "nudge": "Tokens are usually defined on top of an existing platform.",
+  "step": "Think about where a token's balance is recorded. Rule out A: tokens are not separate blockchains."
+ },
+ "n_csx44_5b71d4_c2fed290_d1": {
+  "nudge": "The coinbase transaction is the one that creates the block reward.",
+  "step": "Check which option describes value that the protocol creates rather than transfers. Rule out C: labelling a transaction does not make it a coinbase."
+ },
+ "n_csx44_5b71d4_d752cfe1_d1": {
+  "nudge": "Validity depends on the current state and on the node's policies.",
+  "step": "Check which option gives a case where a correctly signed transaction can still be invalid. Rule out B: validity is judged before inclusion, not after."
+ },
+ "n_csx44_5b71d4_de092aae_d1": {
+  "nudge": "In the account model the sender's balance is updated directly.",
+  "step": "Subtract the amount sent and the fee from the starting balance."
+ },
+ "n_csx44_5b71d4_de5c3653_d1": {
+  "nudge": "Independent nodes must reach the same result from the same data.",
+  "step": "Think about what makes the encoding and the rules deterministic. Rule out A: anonymity does not give nodes the same result."
+ },
+ "n_csx44_5b71d4_e765f985_d1": {
+  "nudge": "Two spends of the same output cannot both be accepted in one history.",
+  "step": "Think about which of the two spends consensus and ordering put into accepted history. Rule out A: each spend being valid alone does not make both accepted."
+ },
+ "n_csx44_5b71d4_edeb55be_d1": {
+  "nudge": "A local pending pool shows only what this node knows.",
+  "step": "Check which option describes the limited meaning of a transaction in a local pending pool. Rule out D: block producers may choose other transactions first."
+ },
+ "n_csx44_5b71d4_f0f2792d_d1": {
+  "nudge": "Consensus is about accepted blocks and the resulting state.",
+  "step": "Check which option says what agreement is actually required. Rule out D: a pending transaction is not final."
+ },
+ "n_csx44_5b71d4_f1f62235_d1": {
+  "nudge": "Full nodes check rules with their own data, while light clients rely on summaries and proofs.",
+  "step": "Check which option describes what a light client must trust. Rule out D: light clients need less storage, not more."
+ },
+ "n_csx44_5b71d4_fd246075_d1": {
+  "nudge": "To convert bytes to KiB, divide by 1024.",
+  "step": "Divide 89912 by 1024 and round the result to one decimal place."
+ },
+ "n_csx44_fdb52e_0fe1c8bc_d1": {
+  "nudge": "The hash field refers to an earlier block.",
+  "step": "Think about what happens to the link if an earlier block changes. Rule out D: a hash field does not give an ownership position."
+ },
+ "n_csx44_fdb52e_248d8735_d1": {
+  "nudge": "An address is a pseudonym, and linked records can connect it to a person.",
+  "step": "Check which option says the address is pseudonymous but not guaranteed anonymous. Rule out C: exchange and network records can link addresses to people."
+ },
+ "n_csx44_fdb52e_2790a616_d1": {
+  "nudge": "Decentralization has several dimensions, and copies of data help with failures.",
+  "step": "Check each statement, separating control over machines from influence over accepted history. Rule out C: one company running every machine is not administrative decentralization."
+ },
+ "n_csx44_fdb52e_378c2368_d1": {
+  "nudge": "Tamper evidence shows that changes happened, but it cannot judge whether an entry was honest.",
+  "step": "Check which option separates tamper evidence from the truth of the entries. Rule out D: tamper evidence does not stop all access."
+ },
+ "n_csx44_fdb52e_4c79f0cb_d1": {
+  "nudge": "Think about how nodes connect, how they relay data, and what consensus can verify.",
+  "step": "Check each statement about direct connections, basic validity checks, and temporary differences. Rule out C: consensus does not verify off-chain facts."
+ },
+ "n_csx44_fdb52e_57ab18f4_d1": {
+  "nudge": "A transfer changes the shared ledger state, not the physical world.",
+  "step": "Check what happens to the recorded balances once the block is accepted. Rule out B: no physical token moves."
+ },
+ "n_csx44_fdb52e_5f34706c_d1": {
+  "nudge": "Transparency and privacy can pull in opposite directions.",
+  "step": "Check which option says visibility must be set by role. Rule out C: traceability and auditability ask different questions."
+ },
+ "n_csx44_fdb52e_6f263cf2_d1": {
+  "nudge": "Apply the events in the order they were recorded.",
+  "step": "Start from the opening balance, subtract the payment, then add the credit."
+ },
+ "n_csx44_fdb52e_7fc1feb2_d1": {
+  "nudge": "A hash changes whenever the data it covers changes.",
+  "step": "Think about what the next block's stored reference then does. Rule out D: a fixed output length does not mean the value stays the same."
+ },
+ "n_csx44_fdb52e_96422ed7_d1": {
+  "nudge": "Compare each statement with what a blockchain and its cryptography actually guarantee.",
+  "step": "Check which statement assumes that anonymity comes automatically from cryptography. Rule out A: Bitcoin uses a blockchain, and the two terms are not identical."
+ },
+ "n_csx44_fdb52e_a8f2a7e7_d1": {
+  "nudge": "A signature covers the exact data that was signed.",
+  "step": "Think about what a verifier compares when it checks a signature. Rule out B: the network does not sign on the sender's behalf."
+ },
+ "n_csx44_fdb52e_c7ddf1c3_d1": {
+  "nudge": "Where data is stored and who makes decisions are separate questions.",
+  "step": "Check which option separates storage from decision authority. Rule out A: many machines do not by themselves mean decentralized decisions."
+ },
+ "n_csx44_fdb52e_ca74a075_d1": {
+  "nudge": "A blockchain keeps running as long as enough nodes stay connected and honest.",
+  "step": "Think about what happens to the rest of the network when one node goes offline. Rule out D: a node that goes offline keeps its ledger copy and catches up later."
+ },
+ "n_csx44_fdb52e_cd2b3fae_d1": {
+  "nudge": "Think about when a shared ledger with many writers is needed, and when a database fits better.",
+  "step": "Check each situation for whether one trusted owner, frequent edits or high speed favour a database. Rule out C: several organizations without one controller favour a shared ledger."
+ },
+ "n_csx44_fdb52e_cf0ea816_d1": {
+  "nudge": "Ordering agreement settles which entry came first.",
+  "step": "Think about which question agreement on order cannot answer. Rule out D: an agreed history cannot be silently rewritten by a later change."
+ },
+ "n_csx44_fdb52e_d71d3614_d1": {
+  "nudge": "Hash links show whether an earlier block has been changed.",
+  "step": "Check which option says the link gives evidence of alteration. Rule out D: hash links do not identify miners."
+ },
+ "n_csx44_fdb52e_dd1daa3c_d1": {
+  "nudge": "Digital value can be copied, so one unit could be spent twice.",
+  "step": "Think about what happens when two conflicting payments reach nodes in different orders. Rule out C: physical notes do not apply to digital payments."
+ },
+ "n_csx44_fdb52e_ed1d2e5b_d1": {
+  "nudge": "A blockchain brings both benefits and costs.",
+  "step": "Check which option makes the choice depend on comparing trust benefits with costs. Rule out B: tamper evidence alone can often be solved by simpler tools."
+ },
+ "n_csx44_fdb52e_fd60ab01_d1": {
+  "nudge": "An approved member group that shares control describes one particular kind of network.",
+  "step": "Match the governance description to the kind of blockchain. Rule out A: a public blockchain has no approved member group."
+ },
+ "q_csx02_ese2018_9bc2fd_2_b": {
+  "nudge": "Count how often each character appears, including spaces, before you merge anything.",
+  "step": "Apply the tie-breaking rules when two weights are equal, merge the two lightest trees each time, and label the left branch 0 and the right branch 1. Multiply each code length by its frequency and add the products."
+ },
+ "q_csx02_ese2018_9bc2fd_3_f": {
+  "nudge": "Merge the two smallest weights each time, starting from the six frequencies given.",
+  "step": "After each merge, record the new weight. Read each code from the root down, using a consistent 0 for one branch and 1 for the other."
+ },
+ "q_csx03_ese2014_024187_1d": {
+  "nudge": "For uniform hashing, count the pairs of keys and the chance that each pair collides.",
+  "step": "Multiply the number of pairs by one over m for the expected collisions. For chaining, put each key in slot key mod 9 at the front of its chain, and note which chains grow."
+ },
+ "q_csx03_mse2025_512892_3": {
+  "nudge": "Track how the argument shrinks with each recursive call.",
+  "step": "Each call replaces n with its square root. Find how many square roots it takes to reach a value of 3 or less, then add the constant work done per call."
+ },
+ "q_csx03_mse2025_512892_4": {
+  "nudge": "Compare the work added per level with n raised to the log base 3 of 3.",
+  "step": "Apply the master theorem with a equal to 3, b equal to 3 and f(n) equal to n over 2. Compare f(n) with n raised to the log base b of a, then state the bound."
+ },
+ "q_csx03_quiz2011_434010_a28": {
+  "nudge": "Find the home slot, then try the probe positions in order.",
+  "step": "The home slot is key mod 100. Then try home plus i squared, taken mod 100, for i equal to 1, 2, 3 in turn, until you reach a free cell."
+ },
+ "q_csx03_quiz2011_434010_a29": {
+  "nudge": "Relate the number of elements to the number of lists.",
+  "step": "In separate chaining the average list length is elements divided by lists. Check whether the given load factor already gives that ratio, then compare with the options."
+ },
+ "q_csx03_quiz2011_434010_a30": {
+  "nudge": "Check each function's output range, and whether it gives distinct slots for distinct digit pairs.",
+  "step": "For each candidate, count the distinct slots it can reach in a table of size 200, and check whether any two digit pairs share a slot."
+ },
+ "q_csx03_quiz2011_434010_a6": {
+  "nudge": "Look at every way to split the chain, not only the two groupings named in the question.",
+  "step": "The cost of a split is the product of the three outer dimensions at that split, plus the costs of the two sides. Compare the smallest totals over all the splits."
+ },
+ "q_csx06_ese2014_f3a064_10": {
+  "nudge": "Use discovery and finish times, and the colour of an edge's target when the edge is examined.",
+  "step": "Classify each edge by the colour of its target. For topological order, sort by decreasing finish time. For strongly connected components, run DFS on the reversed graph in decreasing finish order."
+ },
+ "q_csx06_ese2014_f3a064_1_a": {
+  "nudge": "Recall what a certificate is, and what a reduction proves.",
+  "step": "Work out what each class requires: a checkable certificate for NP, membership in both NP and hardness for NP-complete, and polynomial reductions from every NP problem for NP-hard."
+ }
+}

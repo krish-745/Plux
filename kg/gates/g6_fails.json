@@ -1,0 +1,2626 @@
+[
+ {
+  "graph": "common",
+  "unit": "axially_loaded_members",
+  "a": "q_mex04_ese2024_491f16_2_b",
+  "b": "q_mex04_ese2024_e8dd3c_2_b",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "axially_loaded_members",
+  "a": "q_mex04_ese2024_491f16_2_c",
+  "b": "q_mex04_ese2024_e8dd3c_2_c",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "axially_loaded_members",
+  "a": "q_mex04_ese2024_491f16_4_e",
+  "b": "q_mex04_ese2024_e8dd3c_4_e",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "axially_loaded_members",
+  "a": "q_mex04_ese2024_491f16_4_f",
+  "b": "q_mex04_ese2024_e8dd3c_4_f",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "equilibrium_equations",
+  "a": "q_mex04_tutorial_4a98a9_2_b",
+  "b": "q_mex04_tutorial_9d06d8_1_b",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "equivalent_force_systems",
+  "a": "q_mex04_tutorial_6bf497_2_c",
+  "b": "q_mex04_tutorial_7e1a53_2_c",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_quiz2026_610164_1_a",
+  "b": "q_mex04_quiz2026_d9193c_1_a",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_quiz2026_610164_1_b",
+  "b": "q_mex04_quiz2026_d9193c_1_b",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_quiz2026_610164_1_c",
+  "b": "q_mex04_quiz2026_d9193c_1_c",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_quiz_275564_1_a",
+  "b": "q_mex04_quiz_44c3be_1_a",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_quiz_275564_1_b",
+  "b": "q_mex04_quiz_44c3be_1_b",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_quiz_275564_1_c",
+  "b": "q_mex04_quiz_44c3be_1_c",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_quiz_275564_1_e",
+  "b": "q_mex04_quiz_44c3be_1_e",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_quiz_275564_1_f",
+  "b": "q_mex04_quiz_44c3be_1_f",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_tutorial_6bf497_1_a",
+  "b": "q_mex04_tutorial_7e1a53_1_a",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_tutorial_6bf497_2_a",
+  "b": "q_mex04_tutorial_7e1a53_2_a",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_tutorial_6bf497_2_b",
+  "b": "q_mex04_tutorial_7e1a53_2_b",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_ese2024_491f16_4_a",
+  "b": "q_mex04_ese2024_e8dd3c_4_a",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "normal_shear_stress",
+  "a": "q_mex04_ese2024_491f16_2_d",
+  "b": "q_mex04_ese2024_e8dd3c_2_d",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "normal_shear_stress",
+  "a": "q_mex04_ese2024_491f16_2_e",
+  "b": "q_mex04_ese2024_e8dd3c_2_e",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_e29502_e7721514_d1",
+  "b": "n_cex01_e2e18e_072dc36a_d1",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "projection_principles",
+  "a": "n_cex01_e018cb_31af857a_d1",
+  "b": "n_cex01_e2e18e_3d0631c8_d1",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "static_indeterminacy",
+  "a": "q_mex04_ese2024_491f16_4_b",
+  "b": "q_mex04_ese2024_e8dd3c_4_b",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "stress_strain_relation",
+  "a": "q_mex04_ese2024_491f16_4_c",
+  "b": "q_mex04_ese2024_e8dd3c_4_c",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "stress_strain_relation",
+  "a": "q_mex04_ese2024_491f16_4_d",
+  "b": "q_mex04_ese2024_e8dd3c_4_d",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_a",
+  "b": "q_mex04_ese2024_e8dd3c_3_a",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_b",
+  "b": "q_mex04_ese2024_e8dd3c_3_b",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_c",
+  "b": "q_mex04_ese2024_e8dd3c_3_c",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_d",
+  "b": "q_mex04_ese2024_e8dd3c_3_d",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_e",
+  "b": "q_mex04_ese2024_e8dd3c_3_e",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_f",
+  "b": "q_mex04_ese2024_e8dd3c_3_f",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_g",
+  "b": "q_mex04_ese2024_e8dd3c_3_g",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "cs",
+  "unit": "class_np",
+  "a": "n_csx06_36ffa4_31f25b28_d1",
+  "b": "n_csx06_36ffa4_d2f19476_d1",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "cs",
+  "unit": "longest_common_subsequence",
+  "a": "n_csx06_3030cc_b5938948_d1",
+  "b": "n_csx06_36ffa4_0c1399a9_d1",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "econ",
+  "unit": "beta_gamma",
+  "a": "q_hsx35_ese2024_59456a_1",
+  "b": "q_hsx35_ese2024_5c0ac1_1",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "econ",
+  "unit": "expectation_variance",
+  "a": "q_hsx35_quiz2025_3157e3_4",
+  "b": "q_hsx35_quiz2025_9b8692_4",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "econ",
+  "unit": "mle_derivation",
+  "a": "q_hsx35_ese2024_59456a_2",
+  "b": "q_hsx35_ese2024_5c0ac1_2",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "econ",
+  "unit": "moment_method_estimation",
+  "a": "q_hsx35_ese2024_59456a_3",
+  "b": "q_hsx35_ese2024_5c0ac1_3",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "econ",
+  "unit": "t_and_f_distributions",
+  "a": "q_hsx35_ese2024_59456a_6",
+  "b": "q_hsx35_ese2024_5c0ac1_6",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "me",
+  "unit": "air_standard_cycles",
+  "a": "q_mex31_mse2025_618c1d_3_b",
+  "b": "q_mex31_mse2025_f8a207_3_b",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "me",
+  "unit": "buckingham_pi_count",
+  "a": "q_mex13_mse2023_9e30e5_1_a",
+  "b": "q_mex13_mse2024_e0f2c5_1_a",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "me",
+  "unit": "buoyancy_floating_stability",
+  "a": "q_mex13_mse2023_9e30e5_3",
+  "b": "q_mex13_mse2024_e0f2c5_3",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "me",
+  "unit": "cogeneration_fuel_utilisation",
+  "a": "q_mex31_mse2025_618c1d_2",
+  "b": "q_mex31_mse2025_f8a207_2",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "me",
+  "unit": "engine_combustion_injection",
+  "a": "q_mex31_mse2025_618c1d_5",
+  "b": "q_mex31_mse2025_f8a207_5",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "me",
+  "unit": "ic_engine_classification",
+  "a": "q_mex31_mse2025_618c1d_4",
+  "b": "q_mex31_mse2025_f8a207_4",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "me",
+  "unit": "pascal_pressure_variation",
+  "a": "q_mex13_mse2023_9e30e5_2",
+  "b": "q_mex13_mse2024_e0f2c5_2",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "me",
+  "unit": "plane_surface_centre_of_pressure",
+  "a": "q_mex13_mse2023_9e30e5_4",
+  "b": "q_mex13_mse2024_e0f2c5_4",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "me",
+  "unit": "rankine_cycle_efficiency",
+  "a": "q_mex31_mse2025_618c1d_1",
+  "b": "q_mex31_mse2025_f8a207_1",
+  "cosine": 1.0,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "me",
+  "unit": "similitude_geometric_kinematic_dynamic",
+  "a": "q_mex13_mse2023_9e30e5_1_b",
+  "b": "q_mex13_mse2024_e0f2c5_1_b",
+  "cosine": 0.9994,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "econ",
+  "unit": "bayes_binomial_beta",
+  "a": "q_hsx35_ese2024_59456a_4",
+  "b": "q_hsx35_ese2024_5c0ac1_4",
+  "cosine": 0.9993,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_h",
+  "b": "q_mex04_ese2024_e8dd3c_3_h",
+  "cosine": 0.9981,
+  "jaccard": 0.941
+ },
+ {
+  "graph": "common",
+  "unit": "axially_loaded_members",
+  "a": "q_mex04_ese2025_75ac63_3_d",
+  "b": "q_mex04_mse_489910_3_d",
+  "cosine": 0.9976,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_quiz_275564_1_d",
+  "b": "q_mex04_quiz_44c3be_1_d",
+  "cosine": 0.9972,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_tutorial_4a98a9_2_a",
+  "b": "q_mex04_tutorial_9d06d8_1_a",
+  "cosine": 0.9967,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "me",
+  "unit": "brayton_cycle_efficiency",
+  "a": "q_mex31_assignment_7428ad_9_iv",
+  "b": "q_mex31_assignment_a15d97_9_iv",
+  "cosine": 0.9962,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_ese2025_75ac63_3_a",
+  "b": "q_mex04_mse_489910_3_a",
+  "cosine": 0.996,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "static_indeterminacy",
+  "a": "q_mex04_quiz2026_610164_2_b",
+  "b": "q_mex04_quiz2026_d9193c_2_b",
+  "cosine": 0.9953,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "equilibrium_equations",
+  "a": "q_mex04_ese2024_491f16_2_a",
+  "b": "q_mex04_ese2024_e8dd3c_2_a",
+  "cosine": 0.9952,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "static_indeterminacy",
+  "a": "q_mex04_ese2025_75ac63_3_b",
+  "b": "q_mex04_mse_489910_3_b",
+  "cosine": 0.995,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_ese2025_75ac63_4_a",
+  "b": "q_mex04_mse_489910_4_a",
+  "cosine": 0.9949,
+  "jaccard": 0.984
+ },
+ {
+  "graph": "me",
+  "unit": "gas_turbine_intercooling_reheat",
+  "a": "q_mex31_assignment_7428ad_9_iii",
+  "b": "q_mex31_assignment_a15d97_9_iii",
+  "cosine": 0.9949,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "me",
+  "unit": "gas_turbine_intercooling_reheat",
+  "a": "q_mex31_assignment_7428ad_9_i",
+  "b": "q_mex31_assignment_a15d97_9_i",
+  "cosine": 0.9948,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "equilibrium_equations",
+  "a": "q_mex04_ese2024_491f16_1_b",
+  "b": "q_mex04_ese2024_e8dd3c_1_b",
+  "cosine": 0.9941,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "equivalent_force_systems",
+  "a": "q_mex04_ese2024_491f16_1_f",
+  "b": "q_mex04_ese2024_e8dd3c_1_f",
+  "cosine": 0.9937,
+  "jaccard": 0.962
+ },
+ {
+  "graph": "common",
+  "unit": "static_indeterminacy",
+  "a": "q_mex04_ese2025_75ac63_4_b",
+  "b": "q_mex04_mse_489910_4_b",
+  "cosine": 0.9937,
+  "jaccard": 0.987
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_ese2024_491f16_1_a",
+  "b": "q_mex04_ese2024_e8dd3c_1_a",
+  "cosine": 0.9932,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "sfd_bmd",
+  "a": "q_mex04_ese2024_491f16_1_d",
+  "b": "q_mex04_ese2024_e8dd3c_1_d",
+  "cosine": 0.9932,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "sfd_bmd",
+  "a": "q_mex04_ese2024_491f16_1_e",
+  "b": "q_mex04_ese2024_e8dd3c_1_e",
+  "cosine": 0.9922,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "beams_frames_loading",
+  "a": "q_mex04_mse2026_af85dd_2_c",
+  "b": "q_mex04_mse2026_b9f5c8_2_c",
+  "cosine": 0.9921,
+  "jaccard": 0.934
+ },
+ {
+  "graph": "me",
+  "unit": "gas_turbine_intercooling_reheat",
+  "a": "q_mex31_assignment_7428ad_9_ii",
+  "b": "q_mex31_assignment_a15d97_9_ii",
+  "cosine": 0.9914,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "equivalent_force_systems",
+  "a": "q_mex04_mse2026_af85dd_2_b",
+  "b": "q_mex04_mse2026_b9f5c8_2_b",
+  "cosine": 0.9913,
+  "jaccard": 0.947
+ },
+ {
+  "graph": "common",
+  "unit": "beams_frames_loading",
+  "a": "q_mex04_ese_07a1ea_2_c",
+  "b": "q_mex04_mse2026_af85dd_2_c",
+  "cosine": 0.9907,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "equivalent_force_systems",
+  "a": "q_mex04_ese_07a1ea_2_b",
+  "b": "q_mex04_mse2026_b9f5c8_2_b",
+  "cosine": 0.99,
+  "jaccard": 0.947
+ },
+ {
+  "graph": "common",
+  "unit": "equivalent_force_systems",
+  "a": "q_mex04_ese_07a1ea_2_b",
+  "b": "q_mex04_mse2026_af85dd_2_b",
+  "cosine": 0.9895,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_e018cb_20aaeeca_d1",
+  "b": "n_cex01_e2e18e_eaf10b70_d1",
+  "cosine": 0.9893,
+  "jaccard": 0.895
+ },
+ {
+  "graph": "common",
+  "unit": "beams_frames_loading",
+  "a": "q_mex04_ese_07a1ea_2_c",
+  "b": "q_mex04_mse2026_b9f5c8_2_c",
+  "cosine": 0.9888,
+  "jaccard": 0.934
+ },
+ {
+  "graph": "common",
+  "unit": "static_indeterminacy",
+  "a": "q_mex04_ese_07a1ea_3_f",
+  "b": "q_mex04_mse2026_b9f5c8_3_f",
+  "cosine": 0.9887,
+  "jaccard": 0.949
+ },
+ {
+  "graph": "cs",
+  "unit": "partial_orders",
+  "a": "q_csx09_mse2014_4bc33a_6_b",
+  "b": "q_csx09_mse2015_90551b_6_a",
+  "cosine": 0.9886,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "truss_method_of_joints",
+  "a": "q_mex04_mse2024_0e5dc6_4_a",
+  "b": "q_mex04_mse2026_b9f5c8_4_a",
+  "cosine": 0.9885,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "sfd_bmd",
+  "a": "q_mex04_ese2024_491f16_1_c",
+  "b": "q_mex04_ese2024_e8dd3c_1_c",
+  "cosine": 0.9883,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "me",
+  "unit": "air_standard_cycles",
+  "a": "q_mex31_mse2025_618c1d_3",
+  "b": "q_mex31_mse2025_f8a207_3_a",
+  "cosine": 0.9883,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "econ",
+  "unit": "expectation_variance",
+  "a": "q_hsx35_mse2025_2be104_3_a",
+  "b": "q_hsx35_mse2025_69bbd5_3_a",
+  "cosine": 0.9882,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "truss_method_of_joints",
+  "a": "q_mex04_mse2024_0e5dc6_4_e",
+  "b": "q_mex04_mse2026_b9f5c8_4_e",
+  "cosine": 0.9879,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "equivalent_force_systems",
+  "a": "q_mex04_ese_07a1ea_2_a",
+  "b": "q_mex04_mse2026_b9f5c8_2_a",
+  "cosine": 0.9878,
+  "jaccard": 0.887
+ },
+ {
+  "graph": "me",
+  "unit": "rankine_max_normal_stress",
+  "a": "q_mex19_ese_a27e37_5",
+  "b": "q_mex19_other_3fe1ec_2",
+  "cosine": 0.9875,
+  "jaccard": 0.949
+ },
+ {
+  "graph": "me",
+  "unit": "brayton_cycle_efficiency",
+  "a": "q_mex31_assignment_7428ad_1",
+  "b": "q_mex31_assignment_a15d97_1",
+  "cosine": 0.9873,
+  "jaccard": 0.833
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_mse2024_0e5dc6_4_h",
+  "b": "q_mex04_mse2026_b9f5c8_4_h",
+  "cosine": 0.987,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "avl_rotations",
+  "a": "n_csx03_4aca85_30307ebf_d1",
+  "b": "n_csx03_4aca85_c15c59c0_d1",
+  "cosine": 0.9866,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "econ",
+  "unit": "chi_square_distribution",
+  "a": "q_hsx35_mse2024_5344c6_6",
+  "b": "q_hsx35_mse2024_77fd64_6",
+  "cosine": 0.986,
+  "jaccard": 0.935
+ },
+ {
+  "graph": "common",
+  "unit": "truss_method_of_joints",
+  "a": "q_mex04_mse2024_0e5dc6_4_f",
+  "b": "q_mex04_mse2026_b9f5c8_4_f",
+  "cosine": 0.9844,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "econ",
+  "unit": "test_statistic_critical_region",
+  "a": "q_hsx35_ese2024_59456a_8_i",
+  "b": "q_hsx35_ese2024_5c0ac1_8_i",
+  "cosine": 0.984,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "sfd_bmd",
+  "a": "q_mex04_tutorial2026_6b088e_1_c",
+  "b": "q_mex04_tutorial2026_809809_1_c",
+  "cosine": 0.9832,
+  "jaccard": 0.873
+ },
+ {
+  "graph": "cs",
+  "unit": "connectives_truth_tables",
+  "a": "q_csx09_mse2014_4bc33a_1",
+  "b": "q_csx09_mse2015_90551b_1",
+  "cosine": 0.9831,
+  "jaccard": 0.95
+ },
+ {
+  "graph": "me",
+  "unit": "brayton_cycle_efficiency",
+  "a": "q_mex31_assignment_7428ad_2",
+  "b": "q_mex31_assignment_a15d97_2",
+  "cosine": 0.9831,
+  "jaccard": 0.907
+ },
+ {
+  "graph": "common",
+  "unit": "normal_shear_stress",
+  "a": "q_mex04_ese2026_6f28c4_5_a",
+  "b": "q_mex04_ese2026_d5568e_5_a",
+  "cosine": 0.983,
+  "jaccard": 0.987
+ },
+ {
+  "graph": "common",
+  "unit": "stress_strain_relation",
+  "a": "q_mex04_ese2026_6f28c4_5_b",
+  "b": "q_mex04_ese2026_d5568e_5_b",
+  "cosine": 0.9829,
+  "jaccard": 0.987
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_tutorial2026_6b088e_1_a",
+  "b": "q_mex04_tutorial2026_809809_1_a",
+  "cosine": 0.9827,
+  "jaccard": 0.818
+ },
+ {
+  "graph": "common",
+  "unit": "truss_method_of_joints",
+  "a": "q_mex04_mse2024_0e5dc6_4_g",
+  "b": "q_mex04_mse2026_b9f5c8_4_g",
+  "cosine": 0.9826,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "me",
+  "unit": "endurance_limit_marin_factors",
+  "a": "q_mex23_other_8c8ac5_4",
+  "b": "q_mex23_quiz_86d2dc_6",
+  "cosine": 0.9825,
+  "jaccard": 0.815
+ },
+ {
+  "graph": "econ",
+  "unit": "t_and_f_distributions",
+  "a": "q_hsx35_mse2024_5344c6_4",
+  "b": "q_hsx35_mse2024_77fd64_4",
+  "cosine": 0.9822,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_tutorial_601d5c_1_a",
+  "b": "q_mex04_tutorial_9d06d8_1_a",
+  "cosine": 0.9817,
+  "jaccard": 0.944
+ },
+ {
+  "graph": "common",
+  "unit": "geometric_constructions",
+  "a": "n_cex01_138d46_4bfbf996_d1",
+  "b": "n_cex01_f27422_4a40be3c_d1",
+  "cosine": 0.9816,
+  "jaccard": 0.607
+ },
+ {
+  "graph": "common",
+  "unit": "truss_method_of_joints",
+  "a": "q_mex04_mse2024_0e5dc6_4_d",
+  "b": "q_mex04_mse2026_b9f5c8_4_d",
+  "cosine": 0.9816,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "equilibrium_equations",
+  "a": "q_mex04_tutorial_4a98a9_2_b",
+  "b": "q_mex04_tutorial_601d5c_1_b",
+  "cosine": 0.9814,
+  "jaccard": 0.944
+ },
+ {
+  "graph": "common",
+  "unit": "equilibrium_equations",
+  "a": "q_mex04_tutorial_601d5c_1_b",
+  "b": "q_mex04_tutorial_9d06d8_1_b",
+  "cosine": 0.9814,
+  "jaccard": 0.944
+ },
+ {
+  "graph": "econ",
+  "unit": "binomial_distribution",
+  "a": "q_hsx35_mse2025_2be104_2_a",
+  "b": "q_hsx35_mse2025_69bbd5_2_a",
+  "cosine": 0.9803,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "projections_vanishing_points",
+  "a": "q_csx24_ese2017_c682f0_3",
+  "b": "q_csx24_ese2022_2ce2dd_1",
+  "cosine": 0.98,
+  "jaccard": 0.924
+ },
+ {
+  "graph": "me",
+  "unit": "brayton_cycle_efficiency",
+  "a": "q_mex31_assignment_7428ad_8",
+  "b": "q_mex31_assignment_a15d97_8",
+  "cosine": 0.98,
+  "jaccard": 0.92
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_tutorial_4a98a9_2_a",
+  "b": "q_mex04_tutorial_601d5c_1_a",
+  "cosine": 0.9796,
+  "jaccard": 0.944
+ },
+ {
+  "graph": "common",
+  "unit": "static_indeterminacy",
+  "a": "q_mex04_ese2026_6f28c4_2_e",
+  "b": "q_mex04_ese2026_d5568e_2_e",
+  "cosine": 0.9796,
+  "jaccard": 0.952
+ },
+ {
+  "graph": "common",
+  "unit": "equilibrium_equations",
+  "a": "q_mex04_tutorial2026_6b088e_1_b",
+  "b": "q_mex04_tutorial2026_809809_1_b",
+  "cosine": 0.9795,
+  "jaccard": 0.812
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_3524c2_425cad89_d1",
+  "b": "n_cex01_e2e18e_64aa9dea_d1",
+  "cosine": 0.9792,
+  "jaccard": 0.743
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2026_6f28c4_2_d",
+  "b": "q_mex04_ese2026_d5568e_2_d",
+  "cosine": 0.9792,
+  "jaccard": 0.929
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_mse2025_698dc7_2_a",
+  "b": "q_mex04_mse2025_7ff209_2_a",
+  "cosine": 0.9787,
+  "jaccard": 0.835
+ },
+ {
+  "graph": "common",
+  "unit": "equilibrium_equations",
+  "a": "q_mex04_mse2025_698dc7_2_d",
+  "b": "q_mex04_mse2025_7ff209_2_d",
+  "cosine": 0.9782,
+  "jaccard": 0.802
+ },
+ {
+  "graph": "me",
+  "unit": "brayton_cycle_efficiency",
+  "a": "q_mex31_assignment_7428ad_5",
+  "b": "q_mex31_assignment_a15d97_5",
+  "cosine": 0.9781,
+  "jaccard": 0.914
+ },
+ {
+  "graph": "common",
+  "unit": "static_indeterminacy",
+  "a": "q_mex04_ese_07a1ea_3_g",
+  "b": "q_mex04_mse2026_af85dd_3_g",
+  "cosine": 0.9779,
+  "jaccard": 0.732
+ },
+ {
+  "graph": "econ",
+  "unit": "ci_variance_proportion",
+  "a": "q_hsx35_ese2024_59456a_5_i",
+  "b": "q_hsx35_ese2024_5c0ac1_5_i",
+  "cosine": 0.9779,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2026_6f28c4_2_f",
+  "b": "q_mex04_ese2026_d5568e_2_f",
+  "cosine": 0.9777,
+  "jaccard": 0.967
+ },
+ {
+  "graph": "econ",
+  "unit": "cramer_rao_bound",
+  "a": "q_hsx35_mse2024_5344c6_3",
+  "b": "q_hsx35_mse2024_77fd64_3",
+  "cosine": 0.9777,
+  "jaccard": 0.972
+ },
+ {
+  "graph": "common",
+  "unit": "stress_strain_relation",
+  "a": "q_mex04_ese2026_6f28c4_5_c",
+  "b": "q_mex04_ese2026_d5568e_5_c",
+  "cosine": 0.9774,
+  "jaccard": 0.959
+ },
+ {
+  "graph": "econ",
+  "unit": "expectation_variance",
+  "a": "q_hsx35_mse2025_2be104_3_c",
+  "b": "q_hsx35_mse2025_69bbd5_3_c",
+  "cosine": 0.9765,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_3524c2_34f7446e_d1",
+  "b": "n_cex01_e2e18e_535c1fcc_d1",
+  "cosine": 0.9764,
+  "jaccard": 0.688
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_9a663a_d0895eec_d1",
+  "b": "n_cex01_e2e18e_64aa9dea_d1",
+  "cosine": 0.9762,
+  "jaccard": 0.735
+ },
+ {
+  "graph": "econ",
+  "unit": "power_and_significance",
+  "a": "q_hsx35_mse2025_2be104_1_a",
+  "b": "q_hsx35_mse2025_69bbd5_1_a",
+  "cosine": 0.976,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "sfd_bmd",
+  "a": "q_mex04_tutorial2026_809809_2_e",
+  "b": "q_mex04_tutorial2026_bf95ac_2_e",
+  "cosine": 0.9759,
+  "jaccard": 0.721
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_3524c2_ecebae60_d1",
+  "b": "n_cex01_e29502_e7721514_d1",
+  "cosine": 0.9752,
+  "jaccard": 0.8
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_3524c2_ecebae60_d1",
+  "b": "n_cex01_e2e18e_072dc36a_d1",
+  "cosine": 0.9752,
+  "jaccard": 0.8
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_3524c2_425cad89_d1",
+  "b": "n_cex01_9a663a_d0895eec_d1",
+  "cosine": 0.9751,
+  "jaccard": 0.632
+ },
+ {
+  "graph": "common",
+  "unit": "sfd_bmd",
+  "a": "q_mex04_tutorial2026_809809_1_d",
+  "b": "q_mex04_tutorial2026_bf95ac_1_d",
+  "cosine": 0.9748,
+  "jaccard": 0.909
+ },
+ {
+  "graph": "common",
+  "unit": "equivalent_force_systems",
+  "a": "q_mex04_mse2025_698dc7_2_c",
+  "b": "q_mex04_mse2025_7ff209_2_c",
+  "cosine": 0.9745,
+  "jaccard": 0.838
+ },
+ {
+  "graph": "common",
+  "unit": "sfd_bmd",
+  "a": "q_mex04_tutorial2026_809809_1_c",
+  "b": "q_mex04_tutorial2026_bf95ac_1_c",
+  "cosine": 0.9745,
+  "jaccard": 0.785
+ },
+ {
+  "graph": "cs",
+  "unit": "avl_insert_delete",
+  "a": "n_csx06_a379d0_3c71aed6_d1",
+  "b": "n_csx06_a379d0_cb675306_d1",
+  "cosine": 0.9744,
+  "jaccard": 0.84
+ },
+ {
+  "graph": "econ",
+  "unit": "ci_variance_proportion",
+  "a": "q_hsx35_ese2024_59456a_5_ii",
+  "b": "q_hsx35_ese2024_5c0ac1_5_ii",
+  "cosine": 0.9744,
+  "jaccard": 0.98
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_9a663a_e8c8dd80_d1",
+  "b": "n_cex01_e2e18e_7f1fae3d_d1",
+  "cosine": 0.9737,
+  "jaccard": 0.75
+ },
+ {
+  "graph": "common",
+  "unit": "sfd_bmd",
+  "a": "q_mex04_ese2024_491f16_1_d",
+  "b": "q_mex04_ese2025_db20cc_1_d",
+  "cosine": 0.9732,
+  "jaccard": 0.975
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_3524c2_5c772cb6_d1",
+  "b": "n_cex01_9a663a_197d1f4b_d1",
+  "cosine": 0.9725,
+  "jaccard": 0.647
+ },
+ {
+  "graph": "econ",
+  "unit": "joint_pmf_pdf_vector",
+  "a": "q_hsx35_mse2024_5344c6_1",
+  "b": "q_hsx35_mse2024_77fd64_1",
+  "cosine": 0.9724,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "me",
+  "unit": "brayton_cycle_efficiency",
+  "a": "q_mex31_assignment_7428ad_3",
+  "b": "q_mex31_assignment_a15d97_3",
+  "cosine": 0.9715,
+  "jaccard": 0.848
+ },
+ {
+  "graph": "cs",
+  "unit": "longest_common_subsequence",
+  "a": "n_csx06_3030cc_bf3a64af_d1",
+  "b": "n_csx06_36ffa4_21f997ae_d1",
+  "cosine": 0.9709,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "sfd_bmd",
+  "a": "q_mex04_ese2024_e8dd3c_1_d",
+  "b": "q_mex04_ese2025_db20cc_1_d",
+  "cosine": 0.9706,
+  "jaccard": 0.975
+ },
+ {
+  "graph": "common",
+  "unit": "equivalent_force_systems",
+  "a": "q_mex04_mse2026_99c804_1_b",
+  "b": "q_mex04_mse2026_b9f5c8_2_b",
+  "cosine": 0.9703,
+  "jaccard": 0.81
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_ese2026_6f28c4_2_b",
+  "b": "q_mex04_ese2026_d5568e_2_b",
+  "cosine": 0.9699,
+  "jaccard": 0.962
+ },
+ {
+  "graph": "common",
+  "unit": "equivalent_force_systems",
+  "a": "q_mex04_mse2026_99c804_1_b",
+  "b": "q_mex04_mse2026_af85dd_2_b",
+  "cosine": 0.9698,
+  "jaccard": 0.854
+ },
+ {
+  "graph": "common",
+  "unit": "equivalent_force_systems",
+  "a": "q_mex04_ese_07a1ea_2_b",
+  "b": "q_mex04_mse2026_99c804_1_b",
+  "cosine": 0.9695,
+  "jaccard": 0.854
+ },
+ {
+  "graph": "common",
+  "unit": "sfd_bmd",
+  "a": "q_mex04_ese2024_e8dd3c_1_e",
+  "b": "q_mex04_ese2025_db20cc_1_e",
+  "cosine": 0.9693,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_a",
+  "b": "q_mex04_ese2024_e8dd3c_3_c",
+  "cosine": 0.9689,
+  "jaccard": 0.955
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_c",
+  "b": "q_mex04_ese2024_e8dd3c_3_a",
+  "cosine": 0.9689,
+  "jaccard": 0.955
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_9a663a_9c000f6d_d1",
+  "b": "n_cex01_e018cb_9941a263_d1",
+  "cosine": 0.9688,
+  "jaccard": 0.737
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_other_91816f_1_a",
+  "b": "q_mex04_quiz_9531b4_1_a",
+  "cosine": 0.9686,
+  "jaccard": 0.872
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_tutorial2026_809809_1_a",
+  "b": "q_mex04_tutorial2026_bf95ac_1_a",
+  "cosine": 0.9683,
+  "jaccard": 0.719
+ },
+ {
+  "graph": "common",
+  "unit": "confidence_intervals",
+  "a": "n_max02_341848_a03d4a14_d1",
+  "b": "n_max02_341848_be4da6fd_d1",
+  "cosine": 0.9674,
+  "jaccard": 0.833
+ },
+ {
+  "graph": "common",
+  "unit": "equilibrium_equations",
+  "a": "q_mex04_tutorial2026_809809_1_b",
+  "b": "q_mex04_tutorial2026_bf95ac_1_b",
+  "cosine": 0.9674,
+  "jaccard": 0.686
+ },
+ {
+  "graph": "common",
+  "unit": "sfd_bmd",
+  "a": "q_mex04_tutorial2026_6b088e_1_c",
+  "b": "q_mex04_tutorial2026_bf95ac_1_c",
+  "cosine": 0.9672,
+  "jaccard": 0.794
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_ese2026_6f28c4_2_a",
+  "b": "q_mex04_ese2026_d5568e_2_a",
+  "cosine": 0.9671,
+  "jaccard": 0.961
+ },
+ {
+  "graph": "cs",
+  "unit": "latches_flipflops",
+  "a": "n_csx07_46eb6c_38a7939f_d1",
+  "b": "n_csx07_fbd9fc_a50d1142_d1",
+  "cosine": 0.9671,
+  "jaccard": 0.733
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_e29502_0fdc305a_d1",
+  "b": "n_cex01_e2e18e_7f1fae3d_d1",
+  "cosine": 0.9668,
+  "jaccard": 0.833
+ },
+ {
+  "graph": "econ",
+  "unit": "correlation_covariance",
+  "a": "q_hsx35_mse2024_5344c6_2",
+  "b": "q_hsx35_mse2024_77fd64_2",
+  "cosine": 0.9666,
+  "jaccard": 0.96
+ },
+ {
+  "graph": "me",
+  "unit": "brayton_cycle_efficiency",
+  "a": "q_mex31_assignment_7428ad_6",
+  "b": "q_mex31_assignment_a15d97_6",
+  "cosine": 0.9666,
+  "jaccard": 0.901
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_tutorial2026_6b088e_1_a",
+  "b": "q_mex04_tutorial2026_bf95ac_1_a",
+  "cosine": 0.966,
+  "jaccard": 0.733
+ },
+ {
+  "graph": "me",
+  "unit": "gas_turbine_intercooling_reheat",
+  "a": "q_mex31_assignment_7428ad_9_i",
+  "b": "q_mex31_assignment_a15d97_9_iv",
+  "cosine": 0.966,
+  "jaccard": 0.897
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_ese2026_6f28c4_2_c",
+  "b": "q_mex04_ese2026_d5568e_2_c",
+  "cosine": 0.9656,
+  "jaccard": 0.942
+ },
+ {
+  "graph": "me",
+  "unit": "gas_turbine_intercooling_reheat",
+  "a": "q_mex31_assignment_7428ad_9_iv",
+  "b": "q_mex31_assignment_a15d97_9_i",
+  "cosine": 0.9652,
+  "jaccard": 0.897
+ },
+ {
+  "graph": "cs",
+  "unit": "convolution_operation",
+  "a": "n_csx26_f09640_6bab5778_d1",
+  "b": "n_csx26_f09640_d753ea25_d1",
+  "cosine": 0.9643,
+  "jaccard": 0.917
+ },
+ {
+  "graph": "common",
+  "unit": "equilibrium_equations",
+  "a": "q_mex04_tutorial2026_6b088e_1_b",
+  "b": "q_mex04_tutorial2026_bf95ac_1_b",
+  "cosine": 0.9642,
+  "jaccard": 0.717
+ },
+ {
+  "graph": "me",
+  "unit": "simplex_dual_simplex_sensitivity",
+  "a": "q_mex34_assignment_9b9107_15_a",
+  "b": "q_mex34_ese2025_0c2231_5_b",
+  "cosine": 0.9641,
+  "jaccard": 0.808
+ },
+ {
+  "graph": "common",
+  "unit": "sfd_bmd",
+  "a": "q_mex04_ese2024_491f16_1_e",
+  "b": "q_mex04_ese2025_db20cc_1_e",
+  "cosine": 0.9639,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "cs",
+  "unit": "relation_closures",
+  "a": "q_csx09_mse2014_4bc33a_6_e",
+  "b": "q_csx09_mse2015_90551b_6_b",
+  "cosine": 0.9638,
+  "jaccard": 0.9
+ },
+ {
+  "graph": "common",
+  "unit": "avl_rotations",
+  "a": "n_csx03_4aca85_e026fe9f_d1",
+  "b": "n_csx03_4aca85_ef8a06c3_d1",
+  "cosine": 0.9631,
+  "jaccard": 0.92
+ },
+ {
+  "graph": "cs",
+  "unit": "mux_demux",
+  "a": "q_csx07_ese2019_fce636_9_a",
+  "b": "q_csx07_mse_7b0d72_5",
+  "cosine": 0.9631,
+  "jaccard": 0.821
+ },
+ {
+  "graph": "me",
+  "unit": "bolt_preload_joint_stiffness",
+  "a": "q_mex23_other_8c8ac5_5",
+  "b": "q_mex23_tutorial_05ce9f_4",
+  "cosine": 0.9629,
+  "jaccard": 0.927
+ },
+ {
+  "graph": "me",
+  "unit": "simplex_dual_simplex_sensitivity",
+  "a": "q_mex34_assignment_9b9107_15_c",
+  "b": "q_mex34_ese2025_0c2231_5_d",
+  "cosine": 0.9628,
+  "jaccard": 0.811
+ },
+ {
+  "graph": "me",
+  "unit": "principal_stresses_strains",
+  "a": "q_mex19_other_3fe1ec_1",
+  "b": "q_mex19_tutorial2025_fd7082_1",
+  "cosine": 0.962,
+  "jaccard": 0.818
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_ese2024_e8dd3c_1_a",
+  "b": "q_mex04_ese2025_db20cc_1_a",
+  "cosine": 0.9619,
+  "jaccard": 0.92
+ },
+ {
+  "graph": "common",
+  "unit": "static_indeterminacy",
+  "a": "q_mex04_mse2024_0e5dc6_4_b",
+  "b": "q_mex04_mse2026_b9f5c8_4_b",
+  "cosine": 0.9619,
+  "jaccard": 0.889
+ },
+ {
+  "graph": "cs",
+  "unit": "matrix_chain_multiplication",
+  "a": "n_csx06_3030cc_9349d8ad_d1",
+  "b": "n_csx06_36ffa4_4dc4f187_d1",
+  "cosine": 0.9617,
+  "jaccard": 0.696
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_ese2026_6f28c4_2_b",
+  "b": "q_mex04_ese2026_d5568e_2_a",
+  "cosine": 0.9611,
+  "jaccard": 0.962
+ },
+ {
+  "graph": "me",
+  "unit": "gas_turbine_intercooling_reheat",
+  "a": "q_mex31_assignment_7428ad_7",
+  "b": "q_mex31_assignment_a15d97_7",
+  "cosine": 0.961,
+  "jaccard": 0.905
+ },
+ {
+  "graph": "common",
+  "unit": "equivalent_force_systems",
+  "a": "q_mex04_ese_07a1ea_2_a",
+  "b": "q_mex04_mse2026_99c804_1_a",
+  "cosine": 0.9601,
+  "jaccard": 0.821
+ },
+ {
+  "graph": "me",
+  "unit": "brayton_cycle_efficiency",
+  "a": "q_mex31_assignment_7428ad_6",
+  "b": "q_mex31_ese2024_b1684f_7_a",
+  "cosine": 0.9601,
+  "jaccard": 0.873
+ },
+ {
+  "graph": "common",
+  "unit": "equivalent_force_systems",
+  "a": "q_mex04_tutorial_4bae0f_1_a",
+  "b": "q_mex04_tutorial_7f0d61_1_a",
+  "cosine": 0.9594,
+  "jaccard": 0.939
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_9a663a_198e2882_d1",
+  "b": "n_cex01_9a663a_d2c0afac_d1",
+  "cosine": 0.9592,
+  "jaccard": 0.867
+ },
+ {
+  "graph": "common",
+  "unit": "truss_method_of_sections",
+  "a": "q_mex04_tutorial_797f57_4",
+  "b": "q_mex04_tutorial_cfeb2b_4",
+  "cosine": 0.9592,
+  "jaccard": 0.508
+ },
+ {
+  "graph": "me",
+  "unit": "key_shear_crushing_design",
+  "a": "q_mex23_ese2025_2b0b3f_3",
+  "b": "q_mex23_other_df7d6f_2",
+  "cosine": 0.9592,
+  "jaccard": 0.851
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_other_91816f_1_b",
+  "b": "q_mex04_quiz_9531b4_1_b",
+  "cosine": 0.9588,
+  "jaccard": 0.633
+ },
+ {
+  "graph": "cs",
+  "unit": "fractional_knapsack",
+  "a": "n_csx06_36ffa4_843fd9b4_d1",
+  "b": "n_csx06_36ffa4_d2d935cf_d1",
+  "cosine": 0.9588,
+  "jaccard": 0.7
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_a",
+  "b": "q_mex04_ese2024_e8dd3c_3_b",
+  "cosine": 0.9587,
+  "jaccard": 0.955
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_b",
+  "b": "q_mex04_ese2024_e8dd3c_3_a",
+  "cosine": 0.9587,
+  "jaccard": 0.955
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_other_91816f_1_c",
+  "b": "q_mex04_quiz_9531b4_1_c",
+  "cosine": 0.9581,
+  "jaccard": 0.875
+ },
+ {
+  "graph": "me",
+  "unit": "gas_turbine_intercooling_reheat",
+  "a": "q_mex31_assignment_7428ad_9_iv",
+  "b": "q_mex31_assignment_a15d97_9_iii",
+  "cosine": 0.958,
+  "jaccard": 0.897
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_b",
+  "b": "q_mex04_ese2024_e8dd3c_3_c",
+  "cosine": 0.9579,
+  "jaccard": 0.941
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_c",
+  "b": "q_mex04_ese2024_e8dd3c_3_b",
+  "cosine": 0.9579,
+  "jaccard": 0.941
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_d",
+  "b": "q_mex04_ese2024_e8dd3c_3_f",
+  "cosine": 0.9578,
+  "jaccard": 0.956
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_f",
+  "b": "q_mex04_ese2024_e8dd3c_3_d",
+  "cosine": 0.9578,
+  "jaccard": 0.956
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_ese2024_491f16_1_a",
+  "b": "q_mex04_ese2025_db20cc_1_a",
+  "cosine": 0.9575,
+  "jaccard": 0.92
+ },
+ {
+  "graph": "common",
+  "unit": "projection_planes",
+  "a": "n_cex01_c43db4_1407c39f_d1",
+  "b": "n_cex01_c43db4_8be1b345_d1",
+  "cosine": 0.9575,
+  "jaccard": 0.71
+ },
+ {
+  "graph": "common",
+  "unit": "beams_frames_loading",
+  "a": "q_mex04_ese_07a1ea_2_c",
+  "b": "q_mex04_mse2026_99c804_1_c",
+  "cosine": 0.9573,
+  "jaccard": 0.818
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_ese2026_6f28c4_2_c",
+  "b": "q_mex04_ese2026_d5568e_2_a",
+  "cosine": 0.9573,
+  "jaccard": 0.942
+ },
+ {
+  "graph": "common",
+  "unit": "beams_frames_loading",
+  "a": "q_mex04_mse2026_99c804_1_c",
+  "b": "q_mex04_mse2026_b9f5c8_2_c",
+  "cosine": 0.9566,
+  "jaccard": 0.818
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_e",
+  "b": "q_mex04_ese2024_e8dd3c_3_f",
+  "cosine": 0.9565,
+  "jaccard": 0.956
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_f",
+  "b": "q_mex04_ese2024_e8dd3c_3_e",
+  "cosine": 0.9565,
+  "jaccard": 0.956
+ },
+ {
+  "graph": "common",
+  "unit": "beams_frames_loading",
+  "a": "q_mex04_mse2026_99c804_1_c",
+  "b": "q_mex04_mse2026_af85dd_2_c",
+  "cosine": 0.9564,
+  "jaccard": 0.818
+ },
+ {
+  "graph": "common",
+  "unit": "geometric_constructions",
+  "a": "n_cex01_138d46_071ab7e1_d1",
+  "b": "n_cex01_f27422_a2704cf8_d1",
+  "cosine": 0.9563,
+  "jaccard": 0.621
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_e018cb_54e54398_d1",
+  "b": "n_cex01_e2e18e_1841d863_d1",
+  "cosine": 0.9562,
+  "jaccard": 0.842
+ },
+ {
+  "graph": "common",
+  "unit": "equivalent_force_systems",
+  "a": "q_mex04_mse2026_99c804_1_a",
+  "b": "q_mex04_mse2026_b9f5c8_2_a",
+  "cosine": 0.9561,
+  "jaccard": 0.747
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_ese2026_6f28c4_2_c",
+  "b": "q_mex04_ese2026_d5568e_2_b",
+  "cosine": 0.9554,
+  "jaccard": 0.942
+ },
+ {
+  "graph": "me",
+  "unit": "simplex_dual_simplex_sensitivity",
+  "a": "q_mex34_assignment_9b9107_15_b",
+  "b": "q_mex34_ese2025_0c2231_5_c",
+  "cosine": 0.9554,
+  "jaccard": 0.787
+ },
+ {
+  "graph": "me",
+  "unit": "solidification_heat_transfer_phase_change",
+  "a": "q_mex24_mse2025_65b7e0_3",
+  "b": "q_mex24_other_c10fd2_8b",
+  "cosine": 0.9554,
+  "jaccard": 0.938
+ },
+ {
+  "graph": "me",
+  "unit": "gas_turbine_intercooling_reheat",
+  "a": "q_mex31_assignment_7428ad_9_iii",
+  "b": "q_mex31_assignment_a15d97_9_iv",
+  "cosine": 0.9548,
+  "jaccard": 0.897
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_tutorial_45057f_2",
+  "b": "q_mex04_tutorial_a2644e_1",
+  "cosine": 0.9547,
+  "jaccard": 0.699
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_ese2026_6f28c4_2_a",
+  "b": "q_mex04_ese2026_d5568e_2_b",
+  "cosine": 0.9543,
+  "jaccard": 0.961
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_ese2026_6f28c4_2_b",
+  "b": "q_mex04_ese2026_d5568e_2_c",
+  "cosine": 0.9542,
+  "jaccard": 0.962
+ },
+ {
+  "graph": "common",
+  "unit": "doubly_linked_list",
+  "a": "n_csx03_e4233f_0c62ccbb_d1",
+  "b": "n_csx03_e4233f_4133f32a_d1",
+  "cosine": 0.9541,
+  "jaccard": 0.808
+ },
+ {
+  "graph": "common",
+  "unit": "normal_shear_stress",
+  "a": "q_mex04_ese2025_75ac63_2_f",
+  "b": "q_mex04_mse_489910_2_f",
+  "cosine": 0.9541,
+  "jaccard": 0.598
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_other_91816f_1_d",
+  "b": "q_mex04_quiz_9531b4_1_d",
+  "cosine": 0.954,
+  "jaccard": 0.911
+ },
+ {
+  "graph": "me",
+  "unit": "gas_turbine_intercooling_reheat",
+  "a": "q_mex31_assignment_7428ad_9_ii",
+  "b": "q_mex31_assignment_a15d97_9_iv",
+  "cosine": 0.954,
+  "jaccard": 0.897
+ },
+ {
+  "graph": "me",
+  "unit": "simplex_dual_simplex_sensitivity",
+  "a": "q_mex34_assignment_9b9107_15_d",
+  "b": "q_mex34_ese2025_0c2231_5_e",
+  "cosine": 0.954,
+  "jaccard": 0.804
+ },
+ {
+  "graph": "common",
+  "unit": "truss_method_of_joints",
+  "a": "q_mex04_tutorial_797f57_2",
+  "b": "q_mex04_tutorial_cfeb2b_2",
+  "cosine": 0.9537,
+  "jaccard": 0.733
+ },
+ {
+  "graph": "me",
+  "unit": "instantaneous_centres_kennedy",
+  "a": "q_mex17_mse2018_58cf85_1_v",
+  "b": "q_mex17_quiz_f5635c_1_ii",
+  "cosine": 0.9537,
+  "jaccard": 0.788
+ },
+ {
+  "graph": "common",
+  "unit": "truss_method_of_joints",
+  "a": "q_mex04_tutorial_797f57_3",
+  "b": "q_mex04_tutorial_cfeb2b_3",
+  "cosine": 0.9536,
+  "jaccard": 0.654
+ },
+ {
+  "graph": "me",
+  "unit": "simplex_dual_simplex_sensitivity",
+  "a": "q_mex34_assignment_9b9107_15_e",
+  "b": "q_mex34_ese2025_0c2231_5_f",
+  "cosine": 0.9532,
+  "jaccard": 0.823
+ },
+ {
+  "graph": "common",
+  "unit": "equivalent_force_systems",
+  "a": "q_mex04_ese2024_e8dd3c_1_f",
+  "b": "q_mex04_ese2025_db20cc_1_f",
+  "cosine": 0.9519,
+  "jaccard": 0.519
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_d",
+  "b": "q_mex04_ese2024_e8dd3c_3_e",
+  "cosine": 0.9519,
+  "jaccard": 0.942
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_e",
+  "b": "q_mex04_ese2024_e8dd3c_3_d",
+  "cosine": 0.9519,
+  "jaccard": 0.942
+ },
+ {
+  "graph": "common",
+  "unit": "static_indeterminacy",
+  "a": "q_mex04_mse2026_af85dd_3_g",
+  "b": "q_mex04_mse2026_b9f5c8_3_g",
+  "cosine": 0.9518,
+  "jaccard": 0.683
+ },
+ {
+  "graph": "common",
+  "unit": "free_body_diagrams",
+  "a": "q_mex04_ese2026_6f28c4_2_a",
+  "b": "q_mex04_ese2026_d5568e_2_c",
+  "cosine": 0.9516,
+  "jaccard": 0.961
+ },
+ {
+  "graph": "econ",
+  "unit": "binomial_distribution",
+  "a": "q_hsx35_mse2025_2be104_1_b",
+  "b": "q_hsx35_mse2025_69bbd5_1_b",
+  "cosine": 0.9516,
+  "jaccard": 0.975
+ },
+ {
+  "graph": "common",
+  "unit": "truss_method_of_joints",
+  "a": "q_mex04_mse2024_0e5dc6_4_e",
+  "b": "q_mex04_mse2026_b9f5c8_4_g",
+  "cosine": 0.9513,
+  "jaccard": 0.789
+ },
+ {
+  "graph": "cs",
+  "unit": "quantifiers",
+  "a": "q_csx09_mse2014_4bc33a_5",
+  "b": "q_csx09_mse2015_90551b_5_a",
+  "cosine": 0.9511,
+  "jaccard": 0.81
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_e018cb_9941a263_d1",
+  "b": "n_cex01_e2e18e_1841d863_d1",
+  "cosine": 0.9509,
+  "jaccard": 0.882
+ },
+ {
+  "graph": "econ",
+  "unit": "beta_gamma",
+  "a": "q_hsx35_mse2024_5344c6_5",
+  "b": "q_hsx35_mse2024_77fd64_5",
+  "cosine": 0.9508,
+  "jaccard": 0.968
+ },
+ {
+  "graph": "me",
+  "unit": "brayton_cycle_efficiency",
+  "a": "q_mex31_assignment_7428ad_4",
+  "b": "q_mex31_assignment_a15d97_4",
+  "cosine": 0.9507,
+  "jaccard": 0.81
+ },
+ {
+  "graph": "me",
+  "unit": "psychrometric_processes",
+  "a": "q_mex31_assignment_ac9be1_7",
+  "b": "q_mex31_ese2024_b1684f_4",
+  "cosine": 0.9492,
+  "jaccard": 0.881
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_c",
+  "b": "q_mex04_ese2024_e8dd3c_3_f",
+  "cosine": 0.9481,
+  "jaccard": 0.913
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_f",
+  "b": "q_mex04_ese2024_e8dd3c_3_c",
+  "cosine": 0.9481,
+  "jaccard": 0.913
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_e018cb_13968fd0_d1",
+  "b": "n_cex01_e29502_1ce52409_d1",
+  "cosine": 0.9477,
+  "jaccard": 0.8
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_3524c2_ecebae60_d1",
+  "b": "n_cex01_e018cb_07bee0a0_d1",
+  "cosine": 0.9475,
+  "jaccard": 0.85
+ },
+ {
+  "graph": "me",
+  "unit": "gas_turbine_intercooling_reheat",
+  "a": "q_mex31_assignment_7428ad_9_iv",
+  "b": "q_mex31_assignment_a15d97_9_ii",
+  "cosine": 0.9472,
+  "jaccard": 0.897
+ },
+ {
+  "graph": "common",
+  "unit": "sfd_bmd",
+  "a": "q_mex04_ese2024_491f16_1_c",
+  "b": "q_mex04_ese2025_db20cc_1_c",
+  "cosine": 0.9469,
+  "jaccard": 0.86
+ },
+ {
+  "graph": "cs",
+  "unit": "ford_fulkerson_edmonds_karp",
+  "a": "n_csx06_36ffa4_b763da8c_d1",
+  "b": "n_csx06_36ffa4_b89a17d4_d1",
+  "cosine": 0.9466,
+  "jaccard": 0.857
+ },
+ {
+  "graph": "econ",
+  "unit": "binomial_distribution",
+  "a": "q_hsx35_mse2025_2be104_2_b",
+  "b": "q_hsx35_mse2025_69bbd5_2_b",
+  "cosine": 0.9462,
+  "jaccard": 0.971
+ },
+ {
+  "graph": "cs",
+  "unit": "quantifiers",
+  "a": "q_csx09_mse2013_d80f30_1",
+  "b": "q_csx09_mse2015_90551b_5_b",
+  "cosine": 0.9461,
+  "jaccard": 0.826
+ },
+ {
+  "graph": "me",
+  "unit": "gas_turbine_intercooling_reheat",
+  "a": "q_mex31_assignment_7428ad_9_ii",
+  "b": "q_mex31_assignment_a15d97_9_i",
+  "cosine": 0.9459,
+  "jaccard": 0.862
+ },
+ {
+  "graph": "common",
+  "unit": "damped_forced_oscillations",
+  "a": "q_phx01_ese_bf418d_3",
+  "b": "q_phx01_tutorial2025_327aa1_4",
+  "cosine": 0.9457,
+  "jaccard": 0.909
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_tutorial_1aacbc_2_a",
+  "b": "q_mex04_tutorial_922f4f_2_a",
+  "cosine": 0.9456,
+  "jaccard": 0.881
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_e018cb_07bee0a0_d1",
+  "b": "n_cex01_e29502_e7721514_d1",
+  "cosine": 0.944,
+  "jaccard": 0.85
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_e018cb_07bee0a0_d1",
+  "b": "n_cex01_e2e18e_072dc36a_d1",
+  "cosine": 0.944,
+  "jaccard": 0.85
+ },
+ {
+  "graph": "common",
+  "unit": "projection_planes",
+  "a": "n_cex01_b7b3b1_2748dab4_d1",
+  "b": "n_cex01_b7b3b1_7cf38493_d1",
+  "cosine": 0.9433,
+  "jaccard": 0.806
+ },
+ {
+  "graph": "me",
+  "unit": "gas_turbine_intercooling_reheat",
+  "a": "q_mex31_assignment_7428ad_9_i",
+  "b": "q_mex31_assignment_a15d97_9_ii",
+  "cosine": 0.9431,
+  "jaccard": 0.862
+ },
+ {
+  "graph": "me",
+  "unit": "gas_turbine_intercooling_reheat",
+  "a": "q_mex31_assignment_7428ad_9_i",
+  "b": "q_mex31_assignment_a15d97_9_iii",
+  "cosine": 0.943,
+  "jaccard": 0.862
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_tutorial_6bf497_2_a",
+  "b": "q_mex04_tutorial_7e1a53_2_b",
+  "cosine": 0.9414,
+  "jaccard": 0.83
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_tutorial_6bf497_2_b",
+  "b": "q_mex04_tutorial_7e1a53_2_a",
+  "cosine": 0.9414,
+  "jaccard": 0.83
+ },
+ {
+  "graph": "econ",
+  "unit": "poisson_distribution",
+  "a": "q_hsx35_mse2025_2be104_1_d",
+  "b": "q_hsx35_mse2025_69bbd5_1_d",
+  "cosine": 0.9412,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "common",
+  "unit": "sfd_bmd",
+  "a": "q_mex04_ese2024_e8dd3c_1_c",
+  "b": "q_mex04_ese2025_db20cc_1_c",
+  "cosine": 0.9409,
+  "jaccard": 0.86
+ },
+ {
+  "graph": "common",
+  "unit": "damped_forced_oscillations",
+  "a": "q_phx01_ese2024_31de94_5_b",
+  "b": "q_phx01_tutorial2025_327aa1_6",
+  "cosine": 0.9401,
+  "jaccard": 0.912
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_a",
+  "b": "q_mex04_ese2024_e8dd3c_3_d",
+  "cosine": 0.94,
+  "jaccard": 0.913
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_d",
+  "b": "q_mex04_ese2024_e8dd3c_3_a",
+  "cosine": 0.94,
+  "jaccard": 0.913
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_b",
+  "b": "q_mex04_ese2024_e8dd3c_3_e",
+  "cosine": 0.9397,
+  "jaccard": 0.9
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_e",
+  "b": "q_mex04_ese2024_e8dd3c_3_b",
+  "cosine": 0.9397,
+  "jaccard": 0.9
+ },
+ {
+  "graph": "common",
+  "unit": "bezier_curves",
+  "a": "q_csx24_ese2017_c682f0_4",
+  "b": "q_csx24_ese2022_2ce2dd_3",
+  "cosine": 0.9388,
+  "jaccard": 0.889
+ },
+ {
+  "graph": "me",
+  "unit": "gas_turbine_intercooling_reheat",
+  "a": "q_mex31_assignment_7428ad_9_iii",
+  "b": "q_mex31_assignment_a15d97_9_i",
+  "cosine": 0.9379,
+  "jaccard": 0.862
+ },
+ {
+  "graph": "econ",
+  "unit": "slutsky_decomposition",
+  "a": "q_hsx41_assignment_d2484e_1_a",
+  "b": "q_hsx41_tutorial_1161ab_16_a",
+  "cosine": 0.9373,
+  "jaccard": 0.806
+ },
+ {
+  "graph": "common",
+  "unit": "equilibrium_equations",
+  "a": "q_mex04_mse2024_0e5dc6_4_c",
+  "b": "q_mex04_mse2026_b9f5c8_4_c",
+  "cosine": 0.9365,
+  "jaccard": 0.912
+ },
+ {
+  "graph": "me",
+  "unit": "gas_turbine_intercooling_reheat",
+  "a": "q_mex31_assignment_7428ad_9_ii",
+  "b": "q_mex31_assignment_a15d97_9_iii",
+  "cosine": 0.9335,
+  "jaccard": 0.862
+ },
+ {
+  "graph": "common",
+  "unit": "projection_principles",
+  "a": "n_cex01_e29502_243e76f7_d1",
+  "b": "n_cex01_e29502_595b0d98_d1",
+  "cosine": 0.9315,
+  "jaccard": 0.857
+ },
+ {
+  "graph": "common",
+  "unit": "axially_loaded_members",
+  "a": "q_mex04_ese2024_491f16_4_e",
+  "b": "q_mex04_ese2024_e8dd3c_4_f",
+  "cosine": 0.9308,
+  "jaccard": 0.82
+ },
+ {
+  "graph": "common",
+  "unit": "axially_loaded_members",
+  "a": "q_mex04_ese2024_491f16_4_f",
+  "b": "q_mex04_ese2024_e8dd3c_4_e",
+  "cosine": 0.9308,
+  "jaccard": 0.82
+ },
+ {
+  "graph": "econ",
+  "unit": "binomial_distribution",
+  "a": "q_hsx35_mse2025_2be104_1_c",
+  "b": "q_hsx35_mse2025_69bbd5_1_c",
+  "cosine": 0.9306,
+  "jaccard": 0.967
+ },
+ {
+  "graph": "me",
+  "unit": "grashof_criterion_four_bar",
+  "a": "q_mex17_mse2018_58cf85_1_ii",
+  "b": "q_mex17_quiz_f5635c_1_i",
+  "cosine": 0.9305,
+  "jaccard": 0.839
+ },
+ {
+  "graph": "cs",
+  "unit": "codes_bcd_gray_parity",
+  "a": "q_csx07_mse2015_bac444_2_d",
+  "b": "q_csx07_mse2025_457873_3_c",
+  "cosine": 0.9296,
+  "jaccard": 0.889
+ },
+ {
+  "graph": "me",
+  "unit": "lp_formulation_graphical",
+  "a": "q_mex34_assignment_9b9107_9",
+  "b": "q_mex34_ese2025_0c2231_1",
+  "cosine": 0.9296,
+  "jaccard": 0.812
+ },
+ {
+  "graph": "common",
+  "unit": "truss_method_of_joints",
+  "a": "q_mex04_tutorial_2970f1_1_c",
+  "b": "q_mex04_tutorial_cfeb2b_2",
+  "cosine": 0.9289,
+  "jaccard": 0.867
+ },
+ {
+  "graph": "me",
+  "unit": "gauss_quadrature",
+  "a": "q_mex26_lab2025_061ac2_1",
+  "b": "q_mex26_lab2025_8a36ec_1",
+  "cosine": 0.9288,
+  "jaccard": 0.866
+ },
+ {
+  "graph": "me",
+  "unit": "engine_efficiencies_sfc",
+  "a": "q_mex31_assignment_e7305f_6",
+  "b": "q_mex31_quiz2025_b98ff6_6",
+  "cosine": 0.928,
+  "jaccard": 0.93
+ },
+ {
+  "graph": "econ",
+  "unit": "binomial_distribution",
+  "a": "q_hsx35_mse2025_2be104_2_c",
+  "b": "q_hsx35_mse2025_69bbd5_2_c",
+  "cosine": 0.9265,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "cs",
+  "unit": "process_models",
+  "a": "q_csx31_mse2010_d20da1_2_c",
+  "b": "q_csx31_mse2014_2104a3_2_a",
+  "cosine": 0.926,
+  "jaccard": 0.923
+ },
+ {
+  "graph": "econ",
+  "unit": "supply_curve",
+  "a": "q_hsx41_assignment2023_66da77_4_3",
+  "b": "q_hsx41_mse2026_667663_4_c",
+  "cosine": 0.9259,
+  "jaccard": 0.831
+ },
+ {
+  "graph": "me",
+  "unit": "gas_turbine_intercooling_reheat",
+  "a": "q_mex31_assignment_7428ad_9_iii",
+  "b": "q_mex31_assignment_a15d97_9_ii",
+  "cosine": 0.9241,
+  "jaccard": 0.862
+ },
+ {
+  "graph": "common",
+  "unit": "sfd_bmd",
+  "a": "q_mex04_tutorial2026_809809_1_c",
+  "b": "q_mex04_tutorial2026_bf95ac_2_c",
+  "cosine": 0.9236,
+  "jaccard": 0.8
+ },
+ {
+  "graph": "cs",
+  "unit": "bfs",
+  "a": "n_csx06_36ffa4_604ff5d7_d1",
+  "b": "n_csx06_36ffa4_c25ccc4c_d1",
+  "cosine": 0.9208,
+  "jaccard": 0.903
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_a",
+  "b": "q_mex04_ese2024_e8dd3c_3_f",
+  "cosine": 0.9198,
+  "jaccard": 0.899
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_f",
+  "b": "q_mex04_ese2024_e8dd3c_3_a",
+  "cosine": 0.9198,
+  "jaccard": 0.899
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_mse2024_0e5dc6_1_b",
+  "b": "q_mex04_tutorial_6bf497_2_b",
+  "cosine": 0.9194,
+  "jaccard": 0.809
+ },
+ {
+  "graph": "common",
+  "unit": "force_vectors_moments",
+  "a": "q_mex04_mse2024_0e5dc6_1_b",
+  "b": "q_mex04_tutorial_7e1a53_2_b",
+  "cosine": 0.9194,
+  "jaccard": 0.809
+ },
+ {
+  "graph": "common",
+  "unit": "projection_principles",
+  "a": "n_cex01_e018cb_b530245a_d1",
+  "b": "n_cex01_e2e18e_b39566ee_d1",
+  "cosine": 0.9147,
+  "jaccard": 0.917
+ },
+ {
+  "graph": "common",
+  "unit": "axially_loaded_members",
+  "a": "q_mex04_ese2024_491f16_2_b",
+  "b": "q_mex04_ese2024_e8dd3c_2_c",
+  "cosine": 0.9146,
+  "jaccard": 0.917
+ },
+ {
+  "graph": "common",
+  "unit": "axially_loaded_members",
+  "a": "q_mex04_ese2024_491f16_2_c",
+  "b": "q_mex04_ese2024_e8dd3c_2_b",
+  "cosine": 0.9146,
+  "jaccard": 0.917
+ },
+ {
+  "graph": "common",
+  "unit": "truss_method_of_joints",
+  "a": "q_mex04_tutorial_2970f1_1_d",
+  "b": "q_mex04_tutorial_cfeb2b_3",
+  "cosine": 0.9137,
+  "jaccard": 0.825
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_e2e18e_1192b8dd_d1",
+  "b": "n_cex01_e2e18e_4a6402b7_d1",
+  "cosine": 0.912,
+  "jaccard": 0.852
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_b",
+  "b": "q_mex04_ese2024_e8dd3c_3_f",
+  "cosine": 0.9089,
+  "jaccard": 0.886
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_f",
+  "b": "q_mex04_ese2024_e8dd3c_3_b",
+  "cosine": 0.9089,
+  "jaccard": 0.886
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_c",
+  "b": "q_mex04_ese2024_e8dd3c_3_d",
+  "cosine": 0.9084,
+  "jaccard": 0.873
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_d",
+  "b": "q_mex04_ese2024_e8dd3c_3_c",
+  "cosine": 0.9084,
+  "jaccard": 0.873
+ },
+ {
+  "graph": "common",
+  "unit": "singly_linked_list",
+  "a": "q_csx03_mse2025_512892_8",
+  "b": "q_csx03_quiz2026_3fbfab_iii_2",
+  "cosine": 0.908,
+  "jaccard": 0.828
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_b",
+  "b": "q_mex04_ese2024_e8dd3c_3_d",
+  "cosine": 0.908,
+  "jaccard": 0.873
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_d",
+  "b": "q_mex04_ese2024_e8dd3c_3_b",
+  "cosine": 0.908,
+  "jaccard": 0.873
+ },
+ {
+  "graph": "common",
+  "unit": "stack_implementations",
+  "a": "n_csx03_077c14_b37fed0b_d1",
+  "b": "n_csx03_077c14_cf0d1225_d1",
+  "cosine": 0.9076,
+  "jaccard": 0.875
+ },
+ {
+  "graph": "common",
+  "unit": "axially_loaded_members",
+  "a": "q_mex04_ese2026_6f28c4_5_d_iv",
+  "b": "q_mex04_ese2026_d5568e_5_d",
+  "cosine": 0.9073,
+  "jaccard": 0.867
+ },
+ {
+  "graph": "common",
+  "unit": "stack_applications",
+  "a": "n_csx03_777739_7a8d402d_d1",
+  "b": "n_csx03_777739_ce675d81_d1",
+  "cosine": 0.9051,
+  "jaccard": 1.0
+ },
+ {
+  "graph": "cs",
+  "unit": "ford_fulkerson_edmonds_karp",
+  "a": "n_csx06_36ffa4_451bc183_d1",
+  "b": "n_csx06_36ffa4_b763da8c_d1",
+  "cosine": 0.9043,
+  "jaccard": 0.815
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_e018cb_07bee0a0_d1",
+  "b": "n_cex01_e018cb_20aaeeca_d1",
+  "cosine": 0.9034,
+  "jaccard": 0.85
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_c",
+  "b": "q_mex04_ese2024_e8dd3c_3_e",
+  "cosine": 0.903,
+  "jaccard": 0.873
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_e",
+  "b": "q_mex04_ese2024_e8dd3c_3_c",
+  "cosine": 0.903,
+  "jaccard": 0.873
+ },
+ {
+  "graph": "common",
+  "unit": "axially_loaded_members",
+  "a": "q_mex04_ese2026_6f28c4_5_d_i",
+  "b": "q_mex04_ese2026_d5568e_5_d",
+  "cosine": 0.9021,
+  "jaccard": 0.819
+ },
+ {
+  "graph": "common",
+  "unit": "truss_method_of_joints",
+  "a": "q_mex04_mse2024_0e5dc6_4_d",
+  "b": "q_mex04_mse2026_b9f5c8_4_f",
+  "cosine": 0.9012,
+  "jaccard": 0.875
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_e018cb_7a4fa5ba_d1",
+  "b": "n_cex01_e018cb_e9a2d112_d1",
+  "cosine": 0.9004,
+  "jaccard": 0.815
+ },
+ {
+  "graph": "common",
+  "unit": "potential_equilibrium",
+  "a": "q_phx01_mse_bd9222_2",
+  "b": "q_phx01_tutorial2025_9aadd1_6",
+  "cosine": 0.8996,
+  "jaccard": 0.905
+ },
+ {
+  "graph": "common",
+  "unit": "truss_method_of_joints",
+  "a": "q_mex04_mse2024_0e5dc6_4_f",
+  "b": "q_mex04_mse2026_b9f5c8_4_d",
+  "cosine": 0.8992,
+  "jaccard": 0.875
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_a",
+  "b": "q_mex04_ese2024_e8dd3c_3_e",
+  "cosine": 0.8981,
+  "jaccard": 0.886
+ },
+ {
+  "graph": "common",
+  "unit": "torsion_circular_shafts",
+  "a": "q_mex04_ese2024_491f16_3_e",
+  "b": "q_mex04_ese2024_e8dd3c_3_a",
+  "cosine": 0.8981,
+  "jaccard": 0.886
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_3524c2_5c772cb6_d1",
+  "b": "n_cex01_e018cb_e9af6eff_d1",
+  "cosine": 0.8976,
+  "jaccard": 0.828
+ },
+ {
+  "graph": "cs",
+  "unit": "least_squares_normal_equation",
+  "a": "q_csx13_mse2023_f5735f_4",
+  "b": "q_csx26_ese2024_e90d17_5_i",
+  "cosine": 0.8972,
+  "jaccard": 0.8
+ },
+ {
+  "graph": "common",
+  "unit": "stack_applications",
+  "a": "n_csx03_777739_7a8d402d_d1",
+  "b": "n_csx03_cf525a_87eb7aa7_d1",
+  "cosine": 0.8945,
+  "jaccard": 0.923
+ },
+ {
+  "graph": "cs",
+  "unit": "matrix_chain_multiplication",
+  "a": "n_csx06_36ffa4_b54b747e_d1",
+  "b": "n_csx06_36ffa4_dff19d97_d1",
+  "cosine": 0.8941,
+  "jaccard": 0.8
+ },
+ {
+  "graph": "common",
+  "unit": "stress_strain_relation",
+  "a": "q_mex04_ese2026_6f28c4_5_d_iii",
+  "b": "q_mex04_ese2026_d5568e_5_d",
+  "cosine": 0.8913,
+  "jaccard": 0.831
+ },
+ {
+  "graph": "common",
+  "unit": "projection_principles",
+  "a": "n_cex01_e018cb_31af857a_d1",
+  "b": "n_cex01_e29502_243e76f7_d1",
+  "cosine": 0.8903,
+  "jaccard": 0.8
+ },
+ {
+  "graph": "common",
+  "unit": "projection_principles",
+  "a": "n_cex01_e29502_243e76f7_d1",
+  "b": "n_cex01_e2e18e_3d0631c8_d1",
+  "cosine": 0.8903,
+  "jaccard": 0.8
+ },
+ {
+  "graph": "common",
+  "unit": "equilibrium_equations",
+  "a": "q_mex04_ese2024_491f16_1_b",
+  "b": "q_mex04_ese2025_db20cc_1_b",
+  "cosine": 0.8888,
+  "jaccard": 0.909
+ },
+ {
+  "graph": "common",
+  "unit": "equilibrium_equations",
+  "a": "q_mex04_ese2024_e8dd3c_1_b",
+  "b": "q_mex04_ese2025_db20cc_1_b",
+  "cosine": 0.8877,
+  "jaccard": 0.909
+ },
+ {
+  "graph": "common",
+  "unit": "stress_strain_relation",
+  "a": "q_mex04_ese2026_6f28c4_5_d_ii",
+  "b": "q_mex04_ese2026_d5568e_5_d",
+  "cosine": 0.8869,
+  "jaccard": 0.831
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_3524c2_ecebae60_d1",
+  "b": "n_cex01_e018cb_20aaeeca_d1",
+  "cosine": 0.8866,
+  "jaccard": 0.8
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_e29502_e7721514_d1",
+  "b": "n_cex01_e2e18e_eaf10b70_d1",
+  "cosine": 0.8861,
+  "jaccard": 0.895
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_e2e18e_072dc36a_d1",
+  "b": "n_cex01_e2e18e_eaf10b70_d1",
+  "cosine": 0.8861,
+  "jaccard": 0.895
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_e018cb_20aaeeca_d1",
+  "b": "n_cex01_e29502_e7721514_d1",
+  "cosine": 0.875,
+  "jaccard": 0.8
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_e018cb_20aaeeca_d1",
+  "b": "n_cex01_e2e18e_072dc36a_d1",
+  "cosine": 0.875,
+  "jaccard": 0.8
+ },
+ {
+  "graph": "common",
+  "unit": "coupled_oscillations_normal_modes",
+  "a": "n_phx01_e5667a_07f06994_d1",
+  "b": "n_phx01_e5667a_2bcba370_d1",
+  "cosine": 0.8674,
+  "jaccard": 0.829
+ },
+ {
+  "graph": "common",
+  "unit": "stack_applications",
+  "a": "n_csx03_777739_ce675d81_d1",
+  "b": "n_csx03_cf525a_87eb7aa7_d1",
+  "cosine": 0.8428,
+  "jaccard": 0.923
+ },
+ {
+  "graph": "common",
+  "unit": "projection_points_lines",
+  "a": "n_cex01_3524c2_1cf8abb0_d1",
+  "b": "n_cex01_e018cb_e9af6eff_d1",
+  "cosine": 0.8262,
+  "jaccard": 0.8
+ }
+]

@@ -1,0 +1,396 @@
+{
+ "course_id": "MEX19",
+ "course_name": "Mechanics of Solids",
+ "course_type": "Core",
+ "semester": 4,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "stress_as_tensor",
+   "name": "Stress as a tensor",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "stress_tensor_cauchy",
+     "name": "Cauchy stress tensor and its symmetry",
+     "source": "syllabus",
+     "requires": [
+      "continuum_hypothesis"
+     ]
+    },
+    {
+     "id": "stress_equilibrium_equations",
+     "name": "Equilibrium equations of stress",
+     "source": "syllabus",
+     "requires": [
+      "stress_tensor_cauchy"
+     ]
+    },
+    {
+     "id": "strain_tensor_components",
+     "name": "Strain components and the strain tensor",
+     "source": "syllabus"
+    },
+    {
+     "id": "strain_compatibility_relations",
+     "name": "Compatibility relations and one-to-one deformation mapping",
+     "source": "syllabus",
+     "requires": [
+      "strain_tensor_components"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "constitutive_relations_failure_theories",
+   "name": "Constitutive relations, Theory of failures for isotropic materials",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "generalised_hookes_law_isotropic",
+     "name": "Generalised Hooke's law for isotropic materials",
+     "source": "syllabus",
+     "requires": [
+      "stress_strain_relation"
+     ]
+    },
+    {
+     "id": "tresca_max_shear_theory",
+     "name": "Maximum shear stress (Tresca) failure theory",
+     "source": "syllabus",
+     "requires": [
+      "ductile_brittle_fracture_modes"
+     ]
+    },
+    {
+     "id": "von_mises_distortion_energy",
+     "name": "Distortion energy (von Mises) failure theory",
+     "source": "syllabus"
+    },
+    {
+     "id": "rankine_max_normal_stress",
+     "name": "Maximum normal stress (Rankine) failure theory",
+     "source": "syllabus",
+     "requires": [
+      "ductile_brittle_fracture_modes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stress_strain_tensor_properties",
+   "name": "Some properties of Stress and Strain Tensor",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "principal_stresses_strains",
+     "name": "Principal stresses and principal strains",
+     "source": "syllabus",
+     "requires": [
+      "eigenvalues_eigenvectors"
+     ]
+    },
+    {
+     "id": "stress_strain_invariants",
+     "name": "Stress and strain invariants",
+     "source": "syllabus",
+     "requires": [
+      "principal_stresses_strains"
+     ]
+    },
+    {
+     "id": "elasticity_solution_uniqueness",
+     "name": "Uniqueness of solution in elasticity",
+     "source": "syllabus"
+    },
+    {
+     "id": "plane_stress_plane_strain",
+     "name": "Plane stress and plane strain problems",
+     "source": "syllabus"
+    },
+    {
+     "id": "airy_stress_function",
+     "name": "Airy's stress function",
+     "source": "syllabus",
+     "requires": [
+      "plane_stress_plane_strain",
+      "stress_equilibrium_equations"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "polar_coordinates_2d_problems",
+   "name": "2-D problems in polar coordinates",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "thin_walled_cylinder_stress",
+     "name": "Hoop and axial stress in thin-walled cylinders",
+     "source": "syllabus",
+     "requires": [
+      "normal_shear_stress"
+     ]
+    },
+    {
+     "id": "thick_cylinder_lame",
+     "name": "Lamé stresses in thick-walled cylinders from polar equilibrium",
+     "source": "syllabus",
+     "requires": [
+      "airy_stress_function"
+     ]
+    },
+    {
+     "id": "rotating_disks_cylinders_stress",
+     "name": "Radial and hoop stress in rotating disks and cylinders",
+     "source": "syllabus",
+     "requires": [
+      "thick_cylinder_lame"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "torsion_circular_noncircular_bars",
+   "name": "Torsion of circular bar, Torsion of non-circular bars",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "torsion_circular_shafts"
+    },
+    {
+     "id": "saint_venant_prandtl_torsion",
+     "name": "Saint Venant's semi-inverse method, Prandtl stress function and membrane analogy",
+     "source": "syllabus",
+     "requires": [
+      "airy_stress_function"
+     ]
+    },
+    {
+     "id": "noncircular_section_torsion",
+     "name": "Torsion of elliptical, triangular and rectangular shafts",
+     "source": "syllabus",
+     "requires": [
+      "saint_venant_prandtl_torsion"
+     ]
+    },
+    {
+     "id": "shaft_cutout_torsion",
+     "name": "Torsion of a shaft with a cutout",
+     "source": "syllabus",
+     "requires": [
+      "noncircular_section_torsion"
+     ]
+    },
+    {
+     "id": "hollow_thin_tube_torsion",
+     "name": "Torsion of hollow shafts and thin-walled tubes",
+     "source": "syllabus",
+     "requires": [
+      "torsion_circular_shafts"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "beam_bending_advanced",
+   "name": "Symmetrical bending, Advanced problem in beam bending",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "flexure_composite_pure_bending",
+     "name": "Flexure formula for symmetrical and composite-section pure bending",
+     "source": "syllabus",
+     "requires": [
+      "area_moment_of_inertia"
+     ]
+    },
+    {
+     "id": "unsymmetrical_bending_stress",
+     "name": "Unsymmetrical bending: stress with an inclined neutral axis",
+     "source": "syllabus",
+     "requires": [
+      "flexure_composite_pure_bending"
+     ]
+    },
+    {
+     "id": "curved_beam_bending_stress",
+     "name": "Bending stress in curved beams",
+     "source": "syllabus",
+     "requires": [
+      "flexure_composite_pure_bending"
+     ]
+    },
+    {
+     "id": "shear_flow_shear_centre",
+     "name": "Shear flow in thin-profile sections and the shear centre",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "elastic_stability_buckling",
+   "name": "Elastic stability: Buckling of mechanisms, Buckling of straight and bent Beam columns",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "mechanism_buckling",
+     "name": "Buckling of mechanisms with rigid links and springs",
+     "source": "syllabus",
+     "requires": [
+      "linear_stability_equilibrium"
+     ]
+    },
+    {
+     "id": "euler_column_buckling",
+     "name": "Euler buckling of straight columns and effective length",
+     "source": "syllabus",
+     "requires": [
+      "linear_stability_equilibrium"
+     ]
+    },
+    {
+     "id": "beam_column_bent_buckling",
+     "name": "Beam-columns: combined axial and lateral loads and bent columns",
+     "source": "syllabus",
+     "requires": [
+      "euler_column_buckling"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "energy_methods",
+   "name": "Energy Methods",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "strain_energy_axial_torsion",
+     "name": "Strain energy due to axial load and torsion",
+     "source": "syllabus",
+     "requires": [
+      "axially_loaded_members",
+      "torsion_circular_shafts"
+     ]
+    },
+    {
+     "id": "strain_energy_bending",
+     "name": "Strain energy due to bending",
+     "source": "syllabus",
+     "requires": [
+      "flexure_composite_pure_bending"
+     ]
+    },
+    {
+     "id": "strain_energy_transverse_shear",
+     "name": "Strain energy due to transverse shear, compared with bending",
+     "source": "syllabus",
+     "requires": [
+      "strain_energy_bending"
+     ]
+    },
+    {
+     "id": "castigliano_reciprocity",
+     "name": "Castigliano's theorem and the reciprocity theorem",
+     "source": "syllabus",
+     "requires": [
+      "strain_energy_bending",
+      "static_indeterminacy"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contact_stresses",
+   "name": "Contact Stresses",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "contact_surface_geometry",
+     "name": "Geometry of contacting surfaces",
+     "source": "syllabus"
+    },
+    {
+     "id": "hertz_contact_stress",
+     "name": "Methods of computing contact stress",
+     "source": "syllabus",
+     "requires": [
+      "contact_surface_geometry"
+     ]
+    },
+    {
+     "id": "contact_deflection_point_line",
+     "name": "Deflection of bodies in point and line contact under normal load",
+     "source": "syllabus",
+     "requires": [
+      "hertz_contact_stress"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stress_concentration_plate_hole",
+   "name": "Stress Concentration: Plate with circular hole",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "hole_plate_stress_distribution",
+     "name": "Stress distribution around a circular hole in a loaded plate",
+     "source": "syllabus",
+     "requires": [
+      "airy_stress_function",
+      "thick_cylinder_lame"
+     ]
+    },
+    {
+     "id": "hole_peak_stress_kt3",
+     "name": "Peak stress at the hole edge and the stress concentration factor of 3",
+     "source": "syllabus",
+     "requires": [
+      "hole_plate_stress_distribution"
+     ]
+    },
+    {
+     "id": "finite_width_hole_correction",
+     "name": "Finite-width correction to the stress concentration at a hole",
+     "source": "inferred",
+     "requires": [
+      "hole_peak_stress_kt3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plate_theory_kirchhoff",
+   "name": "Introduction to plate theory (Kirchhoff's theory)",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "kirchhoff_plate_assumptions",
+     "name": "Thin-plate assumptions and Kirchhoff's hypothesis",
+     "source": "syllabus",
+     "requires": [
+      "plane_stress_plane_strain"
+     ]
+    },
+    {
+     "id": "plate_moments_curvature",
+     "name": "Bending and twisting moments from plate curvature",
+     "source": "inferred",
+     "requires": [
+      "kirchhoff_plate_assumptions"
+     ]
+    },
+    {
+     "id": "plate_biharmonic_equation",
+     "name": "Governing biharmonic equation of a thin plate",
+     "source": "inferred",
+     "requires": [
+      "plate_moments_curvature"
+     ]
+    }
+   ]
+  }
+ ]
+}

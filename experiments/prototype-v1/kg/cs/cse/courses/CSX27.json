@@ -1,0 +1,46 @@
+{
+  "course_id": "CSX27",
+  "course_name": "Internet of Things",
+  "course_type": "Core",
+  "semester": 6,
+  "ltpc": "3-0-3-4.5",
+  "credits": 4.5,
+  "topics": [
+    {"id": "iot_intro", "name": "Introduction to IoT", "source": "syllabus", "children": [
+      {"id": "iot_predecessors", "name": "Predecessors of IoT: M2M, WSN, CPS", "source": "syllabus"},
+      {"id": "iot_architecture_layers", "name": "Emergence of IoT and its layered architecture", "source": "syllabus", "requires": ["iot_predecessors", "osi_tcpip_layers"]}
+    ]},
+    {"id": "iot_hardware", "name": "Sensors, actuators and processors", "source": "syllabus", "children": [
+      {"id": "sensor_types", "name": "Sensor types and characteristics", "source": "syllabus"},
+      {"id": "actuator_types", "name": "Actuator types", "source": "syllabus"},
+      {"id": "iot_processing_topologies", "name": "IoT processing topologies: on-site vs. off-site", "source": "syllabus", "requires": ["iot_architecture_layers"]},
+      {"id": "iot_boards", "name": "Working with Arduino, NodeMCU and Raspberry Pi", "source": "syllabus", "requires": ["sensor_types", "actuator_types", "c_program_structure"]}
+    ]},
+    {"id": "iot_comm_tech", "name": "IoT communication technologies", "source": "syllabus", "children": [
+      {"id": "ieee_802154_zigbee", "name": "IEEE 802.15.4, ZigBee and WirelessHART", "source": "syllabus", "requires": ["mac_protocols"]},
+      {"id": "rfid_nfc", "name": "RFID and NFC", "source": "syllabus"},
+      {"id": "zwave", "name": "Z-Wave", "source": "syllabus", "requires": ["ieee_802154_zigbee"]},
+      {"id": "lpwan", "name": "LPWAN: LoRa, Sigfox and NB-IoT", "source": "syllabus", "requires": ["data_communication_basics"]},
+      {"id": "wifi_for_iot", "name": "Wi-Fi in IoT", "source": "syllabus", "requires": ["mac_protocols"]}
+    ]},
+    {"id": "iot_protocols", "name": "IoT communication protocols", "source": "syllabus", "children": [
+      {"id": "constrained_environments", "name": "Constrained devices and networks", "source": "syllabus"},
+      {"id": "infrastructure_protocols", "name": "Infrastructure protocols: 6LoWPAN and RPL", "source": "syllabus", "requires": ["ipv6", "constrained_environments"]},
+      {"id": "discovery_protocols", "name": "Discovery protocols: mDNS and DNS-SD", "source": "syllabus", "requires": ["dns"]},
+      {"id": "mqtt", "name": "MQTT publish-subscribe", "source": "syllabus", "requires": ["tcp_connection_management"]},
+      {"id": "coap", "name": "CoAP", "source": "syllabus", "requires": ["udp", "http"]}
+    ]},
+    {"id": "iot_cloud_fog", "name": "Cloud and fog computing for IoT", "source": "syllabus", "children": [
+      {"id": "virtualization_basics", "name": "Virtualisation and hypervisors", "source": "syllabus", "requires": ["os_objectives"]},
+      {"id": "cloud_service_models", "name": "Cloud models: IaaS, PaaS, SaaS and deployment models", "source": "syllabus", "requires": ["virtualization_basics"]},
+      {"id": "cloud_sla", "name": "Service-level agreements in the cloud", "source": "syllabus", "requires": ["cloud_service_models"]},
+      {"id": "fog_computing", "name": "Fog computing and fog nodes", "source": "syllabus", "requires": ["cloud_service_models", "iot_processing_topologies"]}
+    ]},
+    {"id": "iot_applications", "name": "IoT applications", "source": "syllabus", "children": [
+      {"id": "agricultural_iot", "name": "Agricultural IoT and smart irrigation", "source": "syllabus", "requires": ["iot_boards", "mqtt"]},
+      {"id": "vehicular_iot", "name": "Vehicular IoT and smart parking", "source": "syllabus", "requires": ["iot_boards", "fog_computing"]},
+      {"id": "healthcare_iot", "name": "Healthcare IoT and environmental alert systems", "source": "syllabus", "requires": ["iot_boards", "mqtt"]},
+      {"id": "iot_challenges", "name": "Challenges and the future of IoT: interoperability, security, energy", "source": "syllabus", "requires": ["iot_architecture_layers"]}
+    ]}
+  ]
+}

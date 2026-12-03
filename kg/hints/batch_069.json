@@ -1,0 +1,202 @@
+{
+  "q_csx02_assignment_8734c1_choice_1": {
+    "nudge": "Validate the size before reading into the array.",
+    "step": "Check $1\\le n\\le1000$, then read exactly $n$ integers into indices 0 through $n-1$."
+  },
+  "q_csx02_assignment_8734c1_choice_2": {
+    "nudge": "Print only the elements that were read.",
+    "step": "Check that an array has been loaded, then loop over its current length and output each element."
+  },
+  "q_csx02_assignment_8734c1_choice_3": {
+    "nudge": "A rotation moves a prefix to the end.",
+    "step": "Reduce $k$ modulo $n$. Consider reversing the prefix, the suffix, and then the whole array to perform the rotation in place."
+  },
+  "q_csx02_assignment_8734c1_choice_4": {
+    "nudge": "Right rotation can be expressed as a left rotation.",
+    "step": "For a nonempty array reduce $k$ modulo $n$ and relate a right rotation by $k$ to a left rotation by $n-k$."
+  },
+  "q_csx02_assignment_8734c1_choice_5": {
+    "nudge": "Use a sieve to mark composite numbers.",
+    "step": "Initialise candidates from 2 to $n$. For each unmarked prime up to $\\sqrt n$, mark its multiples starting at its square."
+  },
+  "q_csx02_assignment_8734c1_choice_6": {
+    "nudge": "The menu should keep running until an explicit exit.",
+    "step": "Validate each input and dispatch valid choices in a loop; terminate only on the exit selection."
+  },
+  "q_csx02_ese2018_9bc2fd_1_a": {
+    "nudge": "Compare access to the first and last nodes.",
+    "step": "If head points to the first node of a circular singly linked list, finding its predecessor may require a traversal. Check each proposed operation."
+  },
+  "q_csx02_ese2018_9bc2fd_1_b": {
+    "nudge": "Allocate space for one complete node.",
+    "step": "Use the size of the pointed-to object and check allocation success before assigning its fields."
+  },
+  "q_csx02_ese2018_9bc2fd_1_c": {
+    "nudge": "Trace two nodes per loop iteration.",
+    "step": "Follow how the data fields are swapped and how each pointer advances. Consider an odd-length list."
+  },
+  "q_csx02_ese2018_9bc2fd_1_d": {
+    "nudge": "Trace the base cases and compare symmetric nodes.",
+    "step": "The recursion advances through the list and compares values while returning. Apply it to the supplied list step by step."
+  },
+  "q_csx02_ese2018_9bc2fd_1_e": {
+    "nudge": "Evaluate postfix using a stack.",
+    "step": "Push operands; for each operator pop the right operand and then the left, apply the operation, and push the result."
+  },
+  "q_csx02_ese2018_9bc2fd_1_f": {
+    "nudge": "Convert each parenthesised subexpression first.",
+    "step": "In postfix notation each operator follows its operands. Respect multiplication and division associativity when assembling the parts."
+  },
+  "q_csx02_ese2018_9bc2fd_1_g": {
+    "nudge": "Track the queue after each iteration.",
+    "step": "Record both dequeued values and the values subsequently enqueued. Look for a recurrence in the sequence."
+  },
+  "q_csx02_ese2018_9bc2fd_1_h": {
+    "nudge": "Structure assignment copies member values.",
+    "step": "For a pointer member, the pointer value is copied, not the pointed-to string. Trace what any subsequent mutation changes."
+  },
+  "q_csx02_ese2018_9bc2fd_1_i": {
+    "nudge": "Check structure declaration syntax before tracing.",
+    "step": "In C, member declarations specify types and names; inspect whether the initializers shown are allowed there."
+  },
+  "q_csx02_ese2018_9bc2fd_1_j": {
+    "nudge": "Switch cases fall through unless control exits.",
+    "step": "Find the matching case and follow each subsequent statement until a break, return, or the end of the switch."
+  },
+  "q_csx02_ese2018_9bc2fd_1_k": {
+    "nudge": "Interpret the nested conditional as comparisons.",
+    "step": "Trace which of $x,y,z$ is selected by the expression, then check the listed input combinations."
+  },
+  "q_csx02_ese2018_9bc2fd_1_l": {
+    "nudge": "Track post-decrement and loop control.",
+    "step": "For each print use the old value of $n$, then update it. Check the loop condition at the proper point."
+  },
+  "q_csx02_ese2018_9bc2fd_1_m": {
+    "nudge": "Constant-time concatenation requires access to both join points.",
+    "step": "Consider which representation can reach the tail of the first list without scanning and update a fixed number of links."
+  },
+  "q_csx02_ese2018_9bc2fd_1_n": {
+    "nudge": "An array name is not a modifiable pointer variable.",
+    "step": "Check whether the increment operator can modify the array expression before predicting any output."
+  },
+  "q_csx02_ese2018_9bc2fd_1_o": {
+    "nudge": "Parentheses determine how the declarator binds.",
+    "step": "Read outward from $p$: it is first a pointer, and the pointed-to object is an array of five integers."
+  },
+  "q_csx02_ese2018_9bc2fd_1_p": {
+    "nudge": "BST ordering supplies information beyond a traversal alone.",
+    "step": "In preorder the root is first and splits smaller from larger keys; in postorder the root is last. Consider whether each recursively determines the subtrees."
+  },
+  "q_csx02_ese2018_9bc2fd_1_q": {
+    "nudge": "Insert the keys using BST comparisons.",
+    "step": "Start with the first key as root and place each later key left or right until an empty child is found, then perform the requested traversal."
+  },
+  "q_csx02_ese2018_9bc2fd_1_s": {
+    "nudge": "Check every parent against its children.",
+    "step": "For a one-based heap array, children of position $i$ are at $2i$ and $2i+1$. Test the max-heap inequality at each parent."
+  },
+  "q_csx02_ese2018_9bc2fd_1_t": {
+    "nudge": "Invert the child-index formulas.",
+    "step": "With a one-based array, children of position $p$ are $2p$ and $2p+1$. Use integer division to identify the parent."
+  },
+  "q_csx02_ese2018_9bc2fd_1_u": {
+    "nudge": "Insert at the next available array position.",
+    "step": "Append the key and compare it with its parent, swapping upward while max-heap order is violated."
+  },
+  "q_csx02_ese2018_9bc2fd_1_v": {
+    "nudge": "Consider the storage duration of parameters.",
+    "step": "Check the C declaration rules for storage-class specifiers on function parameters versus file-scope and local declarations."
+  },
+  "q_csx02_ese2018_9bc2fd_1_w": {
+    "nudge": "The target of continue differs between loop forms.",
+    "step": "For each snippet trace where continue transfers control and whether the loop variable is updated before the next condition."
+  },
+  "q_csx02_ese2018_9bc2fd_2_a": {
+    "nudge": "Union members share storage.",
+    "step": "Trace the order of writes to the overlapping members and consider whether the later read has a portable interpretation for the declared types."
+  },
+  "q_csx02_ese2018_9bc2fd_2_c": {
+    "nudge": "Follow how insertion changes the list head.",
+    "step": "Insert each supplied value in sequence, drawing the list after each operation, then trace the print traversal."
+  },
+  "q_csx02_ese2018_9bc2fd_2_e": {
+    "nudge": "Count pointer indirections from the declared type.",
+    "step": "If $ptr$ is $int**$, one dereference gives $int*$ and two give $int$. Check whether a further dereference is valid."
+  },
+  "q_csx02_ese2018_9bc2fd_2_f": {
+    "nudge": "Check the literal syntax and pointer types.",
+    "step": "First determine whether the displayed character and string literals have valid quotes. If OCR omitted them, trace the casts as a separate assumption."
+  },
+  "q_csx02_ese2018_9bc2fd_2_g": {
+    "nudge": "Track the file position after both reading and seeking.",
+    "step": "Each iteration consumes a character and then moves the file position by the specified offset. Mark the positions that are written."
+  },
+  "q_csx02_ese2018_9bc2fd_2_h": {
+    "nudge": "Unassigned enum values increment from the preceding value.",
+    "step": "Start at the first explicit constant and fill subsequent values until another explicit assignment resets the sequence."
+  },
+  "q_csx02_ese2018_9bc2fd_2_i": {
+    "nudge": "A format string is interpreted differently from ordinary string data.",
+    "step": "In the first call, parse percent escapes. In the second, check whether the string is an argument or itself the format."
+  },
+  "q_csx02_ese2018_9bc2fd_2_j": {
+    "nudge": "Compare storage duration and initialisation.",
+    "step": "File-scope objects without explicit initializers are zero-initialized. Check the local pointer initializer and the expressions printed."
+  },
+  "q_csx02_ese2018_9bc2fd_2_k": {
+    "nudge": "A static local persists through recursive calls.",
+    "step": "Trace the shared value of $i$ after each pre-decrement, then follow control flow as calls return."
+  },
+  "q_csx02_ese2018_9bc2fd_2_l": {
+    "nudge": "Post-decrement returns the old value.",
+    "step": "The static variable keeps its value between calls. Record the returned value and the stored value after each call."
+  },
+  "q_csx02_ese2018_9bc2fd_2_m": {
+    "nudge": "The static accumulator is shared across calls.",
+    "step": "Update it in call order and record each returned value. Check whether the surrounding expression imposes an evaluation order."
+  },
+  "q_csx02_ese2018_9bc2fd_2_n": {
+    "nudge": "Track the type before performing pointer arithmetic.",
+    "step": "An array address points to the whole array; examine the cast and the resulting pointer type before applying increments and dereferences."
+  },
+  "q_csx02_ese2018_9bc2fd_3_a": {
+    "nudge": "The new head is the last non-null node visited.",
+    "step": "When the reversal loop terminates, current is null and the previous pointer identifies the reversed-list head. Check where that pointer must be stored."
+  },
+  "q_csx02_ese2018_9bc2fd_3_b": {
+    "nudge": "Skip duplicate nodes while retaining a link to the unique prefix.",
+    "step": "Advance over equal values, connect the retained node to the first different node, and release removed nodes safely."
+  },
+  "q_csx02_ese2018_9bc2fd_3_c": {
+    "nudge": "Keep a predecessor when deleting nodes from a singly linked list.",
+    "step": "If a node is not removed, advance the predecessor; if it is removed, reconnect the predecessor to its successor before freeing it."
+  },
+  "q_csx02_ese2018_9bc2fd_3_d": {
+    "nudge": "Check the indexing convention for top.",
+    "step": "If an empty stack uses top $=-1$ and the array has $n$ slots, identify the largest valid top index."
+  },
+  "q_csx02_ese2018_9bc2fd_3_e": {
+    "nudge": "Insert the keys by BST order.",
+    "step": "Use the first key as root, then compare each subsequent key down the tree until an empty child is found."
+  },
+  "q_csx02_ese2018_9bc2fd_3_g": {
+    "nudge": "Count line-ending characters as the file is read.",
+    "step": "Compare each character with newline and increment a counter. Decide how to handle a final nonempty line without a newline."
+  },
+  "q_csx02_ese2018_9bc2fd_3_h": {
+    "nudge": "Use the invariant of the Euclidean algorithm.",
+    "step": "When one positive number is larger, subtract the smaller and recurse; stop when the two values coincide or use the zero remainder base case."
+  },
+  "q_csx02_ese2024_cb5a03_1": {
+    "nudge": "Track the start and length of the current word.",
+    "step": "Scan with a pointer, identify word boundaries, and update the saved longest-word pointer and length when a longer word ends."
+  },
+  "q_csx02_ese2024_cb5a03_2": {
+    "nudge": "Inspect each character until the null terminator.",
+    "step": "Test whether the character is a decimal digit and add its numeric value rather than its character code."
+  },
+  "q_csx02_ese2024_cb5a03_3": {
+    "nudge": "Define one structure for a product and an array of records.",
+    "step": "Implement the specified menu operations with bounded input and track the current record count."
+  }
+}

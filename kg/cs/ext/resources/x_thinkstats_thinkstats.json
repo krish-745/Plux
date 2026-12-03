@@ -1,0 +1,1316 @@
+{
+ "course": {
+  "id": "x_thinkstats_thinkstats",
+  "name": "Think Stats 3e",
+  "url": null,
+  "licence": null,
+  "item": "thinkstats:thinkstats"
+ },
+ "resources": [
+  {
+   "id": "r_e9fa60c62141",
+   "title": "binom skeet",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/examples/binom_skeet.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e9fa60c62141",
+   "covers": [
+    {
+     "skill": "binomial_distribution",
+     "w": 0.6
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f93a28dd42a1",
+   "title": "binom skeet",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/examples/binom_skeet.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f93a28dd42a1",
+   "covers": [
+    {
+     "skill": "binomial_distribution",
+     "w": 0.6
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3554152f2e24",
+   "title": "fourier",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/examples/fourier.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3554152f2e24",
+   "covers": [
+    {
+     "skill": "nonlinear_regression",
+     "w": 0.5
+    },
+    {
+     "skill": "da_ts_components",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ae08da2190f",
+   "title": "fourier",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/examples/fourier.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0ae08da2190f",
+   "covers": [
+    {
+     "skill": "nonlinear_regression",
+     "w": 0.5
+    },
+    {
+     "skill": "da_ts_components",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3a01a3cb400",
+   "title": "resampling animation",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/examples/resampling_animation.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d3a01a3cb400",
+   "covers": [
+    {
+     "skill": "bootstrap_subsampling",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_340e3862bd8f",
+   "title": "resampling animation",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/examples/resampling_animation.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_340e3862bd8f",
+   "covers": [
+    {
+     "skill": "bootstrap_subsampling",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_980d10641891",
+   "title": "temperature",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/examples/temperature.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_980d10641891",
+   "covers": [
+    {
+     "skill": "ts_components_stationarity",
+     "w": 0.5
+    },
+    {
+     "skill": "da_numpy_pandas",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cac4ab64fcfe",
+   "title": "temperature",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/examples/temperature.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cac4ab64fcfe",
+   "covers": [
+    {
+     "skill": "ts_components_stationarity",
+     "w": 0.5
+    },
+    {
+     "skill": "da_numpy_pandas",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da4edfa14b63",
+   "title": "variability",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/examples/variability.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_da4edfa14b63",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.5
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_580d50c569eb",
+   "title": "variability",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/examples/variability.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_580d50c569eb",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.5
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_18cd8ebb8892",
+   "title": "time series",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/jb/time_series.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_18cd8ebb8892",
+   "covers": [
+    {
+     "skill": "arima",
+     "w": 0.4
+    },
+    {
+     "skill": "sarima",
+     "w": 0.3
+    },
+    {
+     "skill": "ts_components_stationarity",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7024a0f3bea0",
+   "title": "chap01",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/nb/chap01.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7024a0f3bea0",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.6
+    },
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fdb9e2a739e1",
+   "title": "chap02",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/nb/chap02.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fdb9e2a739e1",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.5
+    },
+    {
+     "skill": "statistical_outliers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e575d07ab7d3",
+   "title": "chap03",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/nb/chap03.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e575d07ab7d3",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.6
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2514a5b8f8f",
+   "title": "chap04",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/nb/chap04.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a2514a5b8f8f",
+   "covers": [
+    {
+     "skill": "cdf",
+     "w": 0.6
+    },
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_273a4b0291b3",
+   "title": "chap05",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/nb/chap05.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_273a4b0291b3",
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.3
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.25
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.2
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74246240c432",
+   "title": "chap06",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/nb/chap06.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_74246240c432",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.2
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1959ae332c1",
+   "title": "chap07",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/nb/chap07.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b1959ae332c1",
+   "covers": [
+    {
+     "skill": "simple_partial_multiple_correlation",
+     "w": 0.6
+    },
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26c80549566b",
+   "title": "chap08",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/nb/chap08.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_26c80549566b",
+   "covers": [
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.5
+    },
+    {
+     "skill": "population_vs_sample",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b280af0df4db",
+   "title": "chap09",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/nb/chap09.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b280af0df4db",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.6
+    },
+    {
+     "skill": "test_normal_mean",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d72140f7c6c",
+   "title": "chap10",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/nb/chap10.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4d72140f7c6c",
+   "covers": [
+    {
+     "skill": "least_squares_normal_equation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7dcf6b506f48",
+   "title": "chap11",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/nb/chap11.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7dcf6b506f48",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.7
+    },
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37c6524b279a",
+   "title": "chap12",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/nb/chap12.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_37c6524b279a",
+   "covers": [
+    {
+     "skill": "da_ts_components",
+     "w": 0.4
+    },
+    {
+     "skill": "ts_components_stationarity",
+     "w": 0.3
+    },
+    {
+     "skill": "ar_ma_models",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf9dbab446b9",
+   "title": "chap01",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap01.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cf9dbab446b9",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.6
+    },
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7263e5ffceb2",
+   "title": "chap01",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap01.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7263e5ffceb2",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.6
+    },
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e49a03d69a4f",
+   "title": "chap02",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap02.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e49a03d69a4f",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.5
+    },
+    {
+     "skill": "statistical_outliers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51165defb611",
+   "title": "chap02",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap02.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_51165defb611",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.5
+    },
+    {
+     "skill": "statistical_outliers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f8ec0571daf",
+   "title": "chap03",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap03.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3f8ec0571daf",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.6
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e3e87b8a09ac",
+   "title": "chap03",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap03.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e3e87b8a09ac",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.6
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_563bcebba895",
+   "title": "chap04",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap04.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_563bcebba895",
+   "covers": [
+    {
+     "skill": "cdf",
+     "w": 0.6
+    },
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7eb550e2b8c7",
+   "title": "chap04",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap04.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7eb550e2b8c7",
+   "covers": [
+    {
+     "skill": "cdf",
+     "w": 0.6
+    },
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46eae8529e9f",
+   "title": "chap05",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap05.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_46eae8529e9f",
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.3
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.25
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.2
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f083f2c0a31f",
+   "title": "chap05",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap05.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f083f2c0a31f",
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 0.3
+    },
+    {
+     "skill": "binomial_distribution",
+     "w": 0.25
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.2
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fff0df1e6ef9",
+   "title": "chap06",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap06.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fff0df1e6ef9",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.2
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_70287be7eccd",
+   "title": "chap06",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap06.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_70287be7eccd",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.2
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e1de40d20bc",
+   "title": "chap07",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap07.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6e1de40d20bc",
+   "covers": [
+    {
+     "skill": "simple_partial_multiple_correlation",
+     "w": 0.6
+    },
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9312b1faa2a",
+   "title": "chap07",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap07.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c9312b1faa2a",
+   "covers": [
+    {
+     "skill": "simple_partial_multiple_correlation",
+     "w": 0.6
+    },
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7a2cfea1e12",
+   "title": "chap08",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap08.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a7a2cfea1e12",
+   "covers": [
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.5
+    },
+    {
+     "skill": "population_vs_sample",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_271dc42f2063",
+   "title": "chap08",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap08.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_271dc42f2063",
+   "covers": [
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.5
+    },
+    {
+     "skill": "population_vs_sample",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_606cfd9d7aa7",
+   "title": "chap09",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap09.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_606cfd9d7aa7",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.6
+    },
+    {
+     "skill": "test_normal_mean",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c098b0b79428",
+   "title": "chap09",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap09.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c098b0b79428",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.6
+    },
+    {
+     "skill": "test_normal_mean",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_82b74576b9ce",
+   "title": "chap10",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap10.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_82b74576b9ce",
+   "covers": [
+    {
+     "skill": "least_squares_normal_equation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93ffb25a8905",
+   "title": "chap10",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap10.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_93ffb25a8905",
+   "covers": [
+    {
+     "skill": "least_squares_normal_equation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68543ddeb886",
+   "title": "chap11",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap11.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_68543ddeb886",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.7
+    },
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32b67750d4f9",
+   "title": "chap11",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap11.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_32b67750d4f9",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.7
+    },
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3871c067232f",
+   "title": "chap12",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap12.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3871c067232f",
+   "covers": [
+    {
+     "skill": "da_ts_components",
+     "w": 0.4
+    },
+    {
+     "skill": "ts_components_stationarity",
+     "w": 0.3
+    },
+    {
+     "skill": "ar_ma_models",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7699cb7905c3",
+   "title": "chap12",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/chap12.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7699cb7905c3",
+   "covers": [
+    {
+     "skill": "da_ts_components",
+     "w": 0.4
+    },
+    {
+     "skill": "ts_components_stationarity",
+     "w": 0.3
+    },
+    {
+     "skill": "ar_ma_models",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8196fdc3ea5b",
+   "title": "clean elec",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/clean_elec.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8196fdc3ea5b",
+   "covers": [
+    {
+     "skill": "data_cleaning_integration",
+     "w": 0.5
+    },
+    {
+     "skill": "da_etl",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0ed1ee184ce",
+   "title": "dow jones",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/soln/dow_jones.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f0ed1ee184ce",
+   "covers": [
+    {
+     "skill": "da_ts_components",
+     "w": 0.5
+    },
+    {
+     "skill": "ts_components_stationarity",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_583405c0ced9",
+   "title": "time series 01",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/tutorial/time_series_01.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_583405c0ced9",
+   "covers": [
+    {
+     "skill": "da_ts_components",
+     "w": 0.5
+    },
+    {
+     "skill": "ts_components_stationarity",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_353d07bb06d7",
+   "title": "time series 02",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/tutorial/time_series_02.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_353d07bb06d7",
+   "covers": [
+    {
+     "skill": "arima",
+     "w": 0.4
+    },
+    {
+     "skill": "acf_pacf",
+     "w": 0.3
+    },
+    {
+     "skill": "ar_ma_models",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_57ad3918fabb",
+   "title": "time series 03",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/tutorial/time_series_03.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_57ad3918fabb",
+   "covers": [
+    {
+     "skill": "sarima",
+     "w": 0.5
+    },
+    {
+     "skill": "arima",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff98ba21722f",
+   "title": "time series 01",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/tutorial/ts/time_series_01.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ff98ba21722f",
+   "covers": [
+    {
+     "skill": "da_ts_components",
+     "w": 0.5
+    },
+    {
+     "skill": "ts_components_stationarity",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41ba4bf82dca",
+   "title": "time series 02",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/tutorial/ts/time_series_02.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_41ba4bf82dca",
+   "covers": [
+    {
+     "skill": "arima",
+     "w": 0.4
+    },
+    {
+     "skill": "acf_pacf",
+     "w": 0.3
+    },
+    {
+     "skill": "ar_ma_models",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2658db817165",
+   "title": "time series 03",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/AllenDowney/ThinkStats/blob/f00a67a78d394ef9ef951958686079e130315576/tutorial/ts/time_series_03.ipynb",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2658db817165",
+   "covers": [
+    {
+     "skill": "sarima",
+     "w": 0.5
+    },
+    {
+     "skill": "arima",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

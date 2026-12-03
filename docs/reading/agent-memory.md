@@ -162,6 +162,71 @@ https://cognition.com/blog/dont-build-multi-agents
 **Use when:** Deciding whether to split tutoring into several agents.
 
 
+## Added 2026-11-16 (frontier check; each URL opened)
+
+### Khan Academy — How Khan Academy Is Building a Better AI Tutor (May 2026)
+https://blog.khanacademy.org/?p=21314
+
+**Takeaway:** Company A/B tests on Khanmigo. A summary of recent performance raised next-item correctness by 3.4% (608k threads), and surfacing unmastered prerequisites raised it by 2.7% (1.36M threads). The raw conversation log alone gave no measurable gain. Giving away the answer was a guardrail on every test.
+
+**Use when:** Deciding what learner state goes into a tutor prompt. Use a digest built by code, not raw history.
+
+### Wu et al. — LongMemEval (ICLR 2025)
+https://arxiv.org/abs/2410.10813
+
+**Takeaway:** Tests five memory abilities (extraction, multi-session, temporal, knowledge update, abstention). GPT-4o falls from 0.870 with only the needed evidence to 0.606 with the full history. Fact-augmented retrieval keys add 9.4% recall and 5.4% accuracy.
+
+**Use when:** Designing episodic retrieval and the memory eval's probe types.
+
+### Hu et al. — MemoryAgentBench (ICLR 2026)
+https://arxiv.org/abs/2507.05257
+
+**Takeaway:** BM25 RAG is about level with a long-context baseline and ahead of Mem0, Zep and MemGPT overall. Selective forgetting (fact updates) is weak for every system. Results were read through a summary, so check the table before quoting.
+
+**Use when:** Arguing for plain full-text retrieval before a memory framework.
+
+### Zhang et al. — Agentic Context Engineering (ACE) (2025)
+https://arxiv.org/abs/2510.04618
+
+**Takeaway:** When an LLM rewrites the whole context, it can collapse: 18,282 to 122 tokens, and accuracy from 66.7 to 57.1. ACE grows a playbook of itemised bullets through deltas that non-LLM code merges, and removes duplicates by embedding similarity.
+
+**Use when:** Designing summaries, profile updates or a per-student playbook. Never re-summarise a summary.
+
+### JetBrains Research and TUM — The Complexity Trap (2025)
+https://arxiv.org/abs/2508.21433
+
+**Takeaway:** For SWE-bench agents, masking old tool observations solved about as many tasks as LLM summarisation and cost 41-57% less in most setups. The setting is tool output, not chat turns.
+
+**Use when:** Pruning old retrieved chunks and tool results from long sessions.
+
+### Kasneci and Kasneci — EduFrameTrap (2026); Arvin — "Check My Work?" (2025)
+https://arxiv.org/abs/2605.14604 and https://arxiv.org/abs/2506.10297
+
+**Takeaway:** Tutors back down from a correct answer about 14% of the time when a student pushes back. A student's suggested answer moves accuracy by up to 15 points in either direction, and more in smaller models.
+
+**Use when:** Building the grading call and the tutor's red-team set. Keep student claims out of correctness checks.
+
+### Letta — Memory blocks (docs, 2025)
+https://docs.letta.com/guides/agents/memory-blocks
+
+**Takeaway:** Labelled, size-capped blocks that are always in context, with a `read_only` flag.
+
+**Use when:** Designing the pinned profile block and the rule for student-locked memories.
+
+### Zep — Graphiti (README)
+https://github.com/getzep/graphiti
+
+**Takeaway:** Superseded facts are marked invalid with times rather than deleted. Backends are Neo4j, FalkorDB or Neptune, so copy the columns, not the dependency.
+
+**Use when:** Adding supersession columns to memory and evidence rows.
+
+### LiteLLM — Prompt caching, token usage, JSON mode (docs)
+https://docs.litellm.ai/docs/completion/prompt_caching
+
+**Takeaway:** Cache hits happen at the provider and only above each provider's minimum prefix length (1,024 tokens for OpenAI and Azure, 2,048 or more for Gemini). LiteLLM reports them as `prompt_tokens_details.cached_tokens` and the cost in `_hidden_params["response_cost"]`.
+
+**Use when:** Ordering prompt parts and logging tokens and cost per call.
+
 ## Tensions and open questions
 
 - **Completeness versus budget:** Personalization improves when more of the student's history is included, but context-rot results say longer inputs degrade answers. The right per-call cap for us is not settled by these sources and needs tests on tutoring sessions.

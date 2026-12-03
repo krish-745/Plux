@@ -1,0 +1,1536 @@
+{
+ "provenance": {
+  "harness": "sim-1@47df556",
+  "engine": "498e006"
+ },
+ "paths": {
+  "irt|bar_plus_elo@0.85|fixed|wheel_spin": [
+   "irt",
+   "bar_plus_elo@0.85",
+   "fixed",
+   "wheel_spin"
+  ],
+  "irt|bar_plus_elo@0.85|fixed|engine_2of3": [
+   "irt",
+   "bar_plus_elo@0.85",
+   "fixed",
+   "engine_2of3"
+  ],
+  "irt|bar_plus_elo@0.85|hlr|wheel_spin": [
+   "irt",
+   "bar_plus_elo@0.85",
+   "hlr",
+   "wheel_spin"
+  ],
+  "irt|bar_plus_elo@0.85|hlr|engine_2of3": [
+   "irt",
+   "bar_plus_elo@0.85",
+   "hlr",
+   "engine_2of3"
+  ],
+  "irt|elo@0.75|fixed|wheel_spin": [
+   "irt",
+   "elo@0.75",
+   "fixed",
+   "wheel_spin"
+  ],
+  "irt|elo@0.75|fixed|engine_2of3": [
+   "irt",
+   "elo@0.75",
+   "fixed",
+   "engine_2of3"
+  ],
+  "irt|elo@0.75|hlr|wheel_spin": [
+   "irt",
+   "elo@0.75",
+   "hlr",
+   "wheel_spin"
+  ],
+  "irt|elo@0.75|hlr|engine_2of3": [
+   "irt",
+   "elo@0.75",
+   "hlr",
+   "engine_2of3"
+  ],
+  "fixed|bar_plus_elo@0.85|fixed|wheel_spin": [
+   "fixed",
+   "bar_plus_elo@0.85",
+   "fixed",
+   "wheel_spin"
+  ],
+  "fixed|bar_plus_elo@0.85|fixed|engine_2of3": [
+   "fixed",
+   "bar_plus_elo@0.85",
+   "fixed",
+   "engine_2of3"
+  ],
+  "fixed|bar_plus_elo@0.85|hlr|wheel_spin": [
+   "fixed",
+   "bar_plus_elo@0.85",
+   "hlr",
+   "wheel_spin"
+  ],
+  "fixed|bar_plus_elo@0.85|hlr|engine_2of3": [
+   "fixed",
+   "bar_plus_elo@0.85",
+   "hlr",
+   "engine_2of3"
+  ],
+  "fixed|elo@0.75|fixed|wheel_spin": [
+   "fixed",
+   "elo@0.75",
+   "fixed",
+   "wheel_spin"
+  ],
+  "fixed|elo@0.75|fixed|engine_2of3": [
+   "fixed",
+   "elo@0.75",
+   "fixed",
+   "engine_2of3"
+  ],
+  "fixed|elo@0.75|hlr|wheel_spin": [
+   "fixed",
+   "elo@0.75",
+   "hlr",
+   "wheel_spin"
+  ],
+  "fixed|elo@0.75|hlr|engine_2of3": [
+   "fixed",
+   "elo@0.75",
+   "hlr",
+   "engine_2of3"
+  ]
+ },
+ "per_seed": {
+  "irt|bar_plus_elo@0.85|fixed|wheel_spin": [
+   {
+    "false_proven": 0.06637168141592921,
+    "proven_share": 0.4783068783068783,
+    "checks_to_proven": 6.68141592920354,
+    "diagnosis_usable": 0.5851851851851851,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.0937249792620388,
+    "belief_rmse": 0.10148925485774031,
+    "reviews_per_card": 3.77212389380531,
+    "lapsed_share": 0.3945720250521921,
+    "truth_end": 0.6506150486003582,
+    "reached_goal": 0.30264550264550266,
+    "flags_per_run": 0.6243386243386243,
+    "answers_per_run": 75.58306878306878
+   },
+   {
+    "false_proven": 0.09381663113006397,
+    "proven_share": 0.4962962962962963,
+    "checks_to_proven": 6.377398720682303,
+    "diagnosis_usable": 0.562962962962963,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.09500996223173466,
+    "belief_rmse": 0.1030955377611419,
+    "reviews_per_card": 3.840085287846482,
+    "lapsed_share": 0.40597562573712487,
+    "truth_end": 0.64577970528185,
+    "reached_goal": 0.26031746031746034,
+    "flags_per_run": 0.6169312169312169,
+    "answers_per_run": 74.91428571428571
+   },
+   {
+    "false_proven": 0.07991360691144708,
+    "proven_share": 0.48994708994708996,
+    "checks_to_proven": 6.712742980561555,
+    "diagnosis_usable": 0.5100529100529101,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.09436402267554991,
+    "belief_rmse": 0.10183381938936491,
+    "reviews_per_card": 3.7213822894168467,
+    "lapsed_share": 0.39233601527342155,
+    "truth_end": 0.6494098414538584,
+    "reached_goal": 0.28888888888888886,
+    "flags_per_run": 0.6285714285714286,
+    "answers_per_run": 75.47195767195767
+   }
+  ],
+  "irt|bar_plus_elo@0.85|fixed|engine_2of3": [
+   {
+    "false_proven": 0.07196969696969698,
+    "proven_share": 0.5587301587301587,
+    "checks_to_proven": 6.787878787878788,
+    "diagnosis_usable": 0.5851851851851851,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.10285324843853658,
+    "belief_rmse": 0.10241838118358113,
+    "reviews_per_card": 3.8143939393939394,
+    "lapsed_share": 0.4031063321385902,
+    "truth_end": 0.657152462085531,
+    "reached_goal": 0.31322751322751324,
+    "flags_per_run": 6.288888888888889,
+    "answers_per_run": 74.08359788359789
+   },
+   {
+    "false_proven": 0.09737827715355805,
+    "proven_share": 0.5650793650793651,
+    "checks_to_proven": 6.644194756554307,
+    "diagnosis_usable": 0.562962962962963,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.10465314256335054,
+    "belief_rmse": 0.10193473269507615,
+    "reviews_per_card": 3.7265917602996255,
+    "lapsed_share": 0.4053705440900563,
+    "truth_end": 0.6539694975798984,
+    "reached_goal": 0.31534391534391537,
+    "flags_per_run": 6.147089947089947,
+    "answers_per_run": 73.64126984126985
+   },
+   {
+    "false_proven": 0.08687258687258688,
+    "proven_share": 0.5481481481481482,
+    "checks_to_proven": 6.694980694980695,
+    "diagnosis_usable": 0.5100529100529101,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.10347553521268368,
+    "belief_rmse": 0.10170218796958685,
+    "reviews_per_card": 3.712355212355212,
+    "lapsed_share": 0.3939946511062485,
+    "truth_end": 0.6576334567803267,
+    "reached_goal": 0.32486772486772486,
+    "flags_per_run": 6.3619047619047615,
+    "answers_per_run": 74.29735449735449
+   }
+  ],
+  "irt|bar_plus_elo@0.85|hlr|wheel_spin": [
+   {
+    "false_proven": 0.06637168141592921,
+    "proven_share": 0.4783068783068783,
+    "checks_to_proven": 6.68141592920354,
+    "diagnosis_usable": 0.5851851851851851,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.08880835167099545,
+    "belief_rmse": 0.10004795881498613,
+    "reviews_per_card": 14.267699115044248,
+    "lapsed_share": 0.07024226725582813,
+    "truth_end": 0.695730407260273,
+    "reached_goal": 0.5248677248677248,
+    "flags_per_run": 0.6243386243386243,
+    "answers_per_run": 81.81375661375661
+   },
+   {
+    "false_proven": 0.09381663113006397,
+    "proven_share": 0.4962962962962963,
+    "checks_to_proven": 6.377398720682303,
+    "diagnosis_usable": 0.562962962962963,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.08866495599950298,
+    "belief_rmse": 0.10184707421338599,
+    "reviews_per_card": 14.545842217484008,
+    "lapsed_share": 0.0743884892086331,
+    "truth_end": 0.6933646726358735,
+    "reached_goal": 0.508994708994709,
+    "flags_per_run": 0.6190476190476191,
+    "answers_per_run": 81.5068783068783
+   },
+   {
+    "false_proven": 0.07991360691144708,
+    "proven_share": 0.48994708994708996,
+    "checks_to_proven": 6.712742980561555,
+    "diagnosis_usable": 0.5100529100529101,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.08919173226722252,
+    "belief_rmse": 0.10034332573239678,
+    "reviews_per_card": 14.086393088552915,
+    "lapsed_share": 0.06343506882106523,
+    "truth_end": 0.6947270054709297,
+    "reached_goal": 0.5238095238095238,
+    "flags_per_run": 0.6253968253968254,
+    "answers_per_run": 81.80952380952381
+   }
+  ],
+  "irt|bar_plus_elo@0.85|hlr|engine_2of3": [
+   {
+    "false_proven": 0.07196969696969698,
+    "proven_share": 0.5587301587301587,
+    "checks_to_proven": 6.787878787878788,
+    "diagnosis_usable": 0.5851851851851851,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.09630669119468054,
+    "belief_rmse": 0.10073022760268166,
+    "reviews_per_card": 14.111742424242424,
+    "lapsed_share": 0.0806345009914078,
+    "truth_end": 0.7088404975284782,
+    "reached_goal": 0.564021164021164,
+    "flags_per_run": 6.491005291005291,
+    "answers_per_run": 81.37248677248677
+   },
+   {
+    "false_proven": 0.09737827715355805,
+    "proven_share": 0.5650793650793651,
+    "checks_to_proven": 6.644194756554307,
+    "diagnosis_usable": 0.562962962962963,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.09709828594691113,
+    "belief_rmse": 0.10042081545608902,
+    "reviews_per_card": 14.189138576779026,
+    "lapsed_share": 0.0827630729502905,
+    "truth_end": 0.7074123630641604,
+    "reached_goal": 0.5650793650793651,
+    "flags_per_run": 6.360846560846561,
+    "answers_per_run": 81.1047619047619
+   },
+   {
+    "false_proven": 0.08687258687258688,
+    "proven_share": 0.5481481481481482,
+    "checks_to_proven": 6.694980694980695,
+    "diagnosis_usable": 0.5100529100529101,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.0958764096300303,
+    "belief_rmse": 0.09988849239774619,
+    "reviews_per_card": 14.295366795366796,
+    "lapsed_share": 0.07811032076231378,
+    "truth_end": 0.7090003450241327,
+    "reached_goal": 0.5724867724867725,
+    "flags_per_run": 6.555555555555555,
+    "answers_per_run": 81.55873015873016
+   }
+  ],
+  "irt|elo@0.75|fixed|wheel_spin": [
+   {
+    "false_proven": 0.480719794344473,
+    "proven_share": 0.8232804232804233,
+    "checks_to_proven": 3.269922879177378,
+    "diagnosis_usable": 0.5851851851851851,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.10254918200354246,
+    "belief_rmse": 0.11059167230196722,
+    "reviews_per_card": 5.322622107969152,
+    "lapsed_share": 0.7513060951105157,
+    "truth_end": 0.5829976169919007,
+    "reached_goal": 0.091005291005291,
+    "flags_per_run": 0.5883597883597883,
+    "answers_per_run": 60.79153439153439
+   },
+   {
+    "false_proven": 0.4688311688311688,
+    "proven_share": 0.8148148148148148,
+    "checks_to_proven": 3.2688311688311686,
+    "diagnosis_usable": 0.562962962962963,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.1021051374880972,
+    "belief_rmse": 0.11243378171713656,
+    "reviews_per_card": 5.338961038961039,
+    "lapsed_share": 0.7625750500333556,
+    "truth_end": 0.5836542236730602,
+    "reached_goal": 0.08888888888888889,
+    "flags_per_run": 0.5894179894179894,
+    "answers_per_run": 60.63492063492063
+   },
+   {
+    "false_proven": 0.4516971279373368,
+    "proven_share": 0.8105820105820106,
+    "checks_to_proven": 3.451697127937337,
+    "diagnosis_usable": 0.5100529100529101,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.10238307108099991,
+    "belief_rmse": 0.11124359189513225,
+    "reviews_per_card": 5.113577023498695,
+    "lapsed_share": 0.7499829456306706,
+    "truth_end": 0.5841748541314998,
+    "reached_goal": 0.08994708994708994,
+    "flags_per_run": 0.5947089947089947,
+    "answers_per_run": 61.1005291005291
+   }
+  ],
+  "irt|elo@0.75|fixed|engine_2of3": [
+   {
+    "false_proven": 0.46650998824911866,
+    "proven_share": 0.9005291005291005,
+    "checks_to_proven": 3.4594594594594597,
+    "diagnosis_usable": 0.5851851851851851,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.11201157939545338,
+    "belief_rmse": 0.11223812308247257,
+    "reviews_per_card": 5.196239717978848,
+    "lapsed_share": 0.7377980971209688,
+    "truth_end": 0.5813540538168886,
+    "reached_goal": 0.09841269841269841,
+    "flags_per_run": 3.7925925925925927,
+    "answers_per_run": 58.61798941798942
+   },
+   {
+    "false_proven": 0.44525547445255476,
+    "proven_share": 0.8698412698412699,
+    "checks_to_proven": 3.400243309002433,
+    "diagnosis_usable": 0.562962962962963,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.11436239985183923,
+    "belief_rmse": 0.1124777409011201,
+    "reviews_per_card": 5.2725060827250605,
+    "lapsed_share": 0.7486775741173576,
+    "truth_end": 0.5806334541206077,
+    "reached_goal": 0.08994708994708994,
+    "flags_per_run": 3.6857142857142855,
+    "answers_per_run": 58.264550264550266
+   },
+   {
+    "false_proven": 0.44563918757467147,
+    "proven_share": 0.8857142857142857,
+    "checks_to_proven": 3.4038231780167263,
+    "diagnosis_usable": 0.5100529100529101,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.11282806363112727,
+    "belief_rmse": 0.11283870838354017,
+    "reviews_per_card": 5.219832735961768,
+    "lapsed_share": 0.7470004897159648,
+    "truth_end": 0.5789840354244182,
+    "reached_goal": 0.08148148148148149,
+    "flags_per_run": 3.7576719576719575,
+    "answers_per_run": 58.11851851851852
+   }
+  ],
+  "irt|elo@0.75|hlr|wheel_spin": [
+   {
+    "false_proven": 0.480719794344473,
+    "proven_share": 0.8232804232804233,
+    "checks_to_proven": 3.269922879177378,
+    "diagnosis_usable": 0.5851851851851851,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.0907153575633199,
+    "belief_rmse": 0.10527129886470613,
+    "reviews_per_card": 17.43573264781491,
+    "lapsed_share": 0.32038318254390635,
+    "truth_end": 0.6711246255139883,
+    "reached_goal": 0.4042328042328042,
+    "flags_per_run": 0.5925925925925926,
+    "answers_per_run": 73.62645502645502
+   },
+   {
+    "false_proven": 0.4688311688311688,
+    "proven_share": 0.8148148148148148,
+    "checks_to_proven": 3.2688311688311686,
+    "diagnosis_usable": 0.562962962962963,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.09113036857876979,
+    "belief_rmse": 0.10720409782826076,
+    "reviews_per_card": 17.9012987012987,
+    "lapsed_share": 0.3271609565934478,
+    "truth_end": 0.6713535198282673,
+    "reached_goal": 0.41164021164021164,
+    "flags_per_run": 0.5989417989417989,
+    "answers_per_run": 73.42010582010582
+   },
+   {
+    "false_proven": 0.4516971279373368,
+    "proven_share": 0.8105820105820106,
+    "checks_to_proven": 3.451697127937337,
+    "diagnosis_usable": 0.5100529100529101,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.09131566638191656,
+    "belief_rmse": 0.10649556132068304,
+    "reviews_per_card": 17.553524804177545,
+    "lapsed_share": 0.3183102895118784,
+    "truth_end": 0.6706866634996678,
+    "reached_goal": 0.4158730158730159,
+    "flags_per_run": 0.5947089947089947,
+    "answers_per_run": 73.67724867724868
+   }
+  ],
+  "irt|elo@0.75|hlr|engine_2of3": [
+   {
+    "false_proven": 0.46650998824911866,
+    "proven_share": 0.9005291005291005,
+    "checks_to_proven": 3.4594594594594597,
+    "diagnosis_usable": 0.5851851851851851,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.09705453707172738,
+    "belief_rmse": 0.10692920844413428,
+    "reviews_per_card": 17.603995299647472,
+    "lapsed_share": 0.3292574019372123,
+    "truth_end": 0.6773627689466964,
+    "reached_goal": 0.42328042328042326,
+    "flags_per_run": 4.102645502645503,
+    "answers_per_run": 72.35238095238095
+   },
+   {
+    "false_proven": 0.44525547445255476,
+    "proven_share": 0.8698412698412699,
+    "checks_to_proven": 3.400243309002433,
+    "diagnosis_usable": 0.562962962962963,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.09955370655838756,
+    "belief_rmse": 0.10756964515508274,
+    "reviews_per_card": 18.362530413625304,
+    "lapsed_share": 0.33798692454372103,
+    "truth_end": 0.6784120105571212,
+    "reached_goal": 0.43915343915343913,
+    "flags_per_run": 3.984126984126984,
+    "answers_per_run": 72.22433862433863
+   },
+   {
+    "false_proven": 0.44563918757467147,
+    "proven_share": 0.8857142857142857,
+    "checks_to_proven": 3.4038231780167263,
+    "diagnosis_usable": 0.5100529100529101,
+    "diagnosis_questions": 6,
+    "calibration_ece": 0.09767715280175161,
+    "belief_rmse": 0.10701613196173602,
+    "reviews_per_card": 17.69772998805257,
+    "lapsed_share": 0.33792101805104086,
+    "truth_end": 0.6767791333064673,
+    "reached_goal": 0.43174603174603177,
+    "flags_per_run": 4.076190476190476,
+    "answers_per_run": 72.22222222222223
+   }
+  ],
+  "fixed|bar_plus_elo@0.85|fixed|wheel_spin": [
+   {
+    "false_proven": 0.05694760820045558,
+    "proven_share": 0.46455026455026455,
+    "checks_to_proven": 6.7995444191343966,
+    "diagnosis_usable": 0.35978835978835977,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.09718719436638144,
+    "belief_rmse": 0.09817848768010819,
+    "reviews_per_card": 3.644646924829157,
+    "lapsed_share": 0.385233918128655,
+    "truth_end": 0.6517438420124061,
+    "reached_goal": 0.2920634920634921,
+    "flags_per_run": 0.6328042328042328,
+    "answers_per_run": 75.1026455026455
+   },
+   {
+    "false_proven": 0.06888888888888889,
+    "proven_share": 0.47619047619047616,
+    "checks_to_proven": 6.5488888888888885,
+    "diagnosis_usable": 0.3619047619047619,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.09714781873438015,
+    "belief_rmse": 0.09953290018494845,
+    "reviews_per_card": 3.7088888888888887,
+    "lapsed_share": 0.38506793668581035,
+    "truth_end": 0.6496514856565456,
+    "reached_goal": 0.30264550264550266,
+    "flags_per_run": 0.638095238095238,
+    "answers_per_run": 74.57671957671958
+   },
+   {
+    "false_proven": 0.07399103139013453,
+    "proven_share": 0.47195767195767196,
+    "checks_to_proven": 6.647982062780269,
+    "diagnosis_usable": 0.3291005291005291,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.09753611920370367,
+    "belief_rmse": 0.09984811209511424,
+    "reviews_per_card": 3.6345291479820627,
+    "lapsed_share": 0.3960535588442565,
+    "truth_end": 0.6500738334424911,
+    "reached_goal": 0.2920634920634921,
+    "flags_per_run": 0.6603174603174603,
+    "answers_per_run": 74.5915343915344
+   }
+  ],
+  "fixed|bar_plus_elo@0.85|fixed|engine_2of3": [
+   {
+    "false_proven": 0.10285714285714286,
+    "proven_share": 0.5555555555555556,
+    "checks_to_proven": 6.923809523809524,
+    "diagnosis_usable": 0.35978835978835977,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.10483596114553118,
+    "belief_rmse": 0.09963403056129325,
+    "reviews_per_card": 3.64,
+    "lapsed_share": 0.41123974915581285,
+    "truth_end": 0.6554594031769325,
+    "reached_goal": 0.32063492063492066,
+    "flags_per_run": 6.358730158730158,
+    "answers_per_run": 72.96084656084656
+   },
+   {
+    "false_proven": 0.07543520309477757,
+    "proven_share": 0.5470899470899471,
+    "checks_to_proven": 6.781431334622824,
+    "diagnosis_usable": 0.3619047619047619,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.10543652211440367,
+    "belief_rmse": 0.09926610725003353,
+    "reviews_per_card": 3.733075435203095,
+    "lapsed_share": 0.3973815007879743,
+    "truth_end": 0.6564131759251749,
+    "reached_goal": 0.31322751322751324,
+    "flags_per_run": 6.376719576719577,
+    "answers_per_run": 73.05714285714286
+   },
+   {
+    "false_proven": 0.07184466019417475,
+    "proven_share": 0.544973544973545,
+    "checks_to_proven": 6.747572815533981,
+    "diagnosis_usable": 0.3291005291005291,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.1046339417815041,
+    "belief_rmse": 0.09822915453872039,
+    "reviews_per_card": 3.67378640776699,
+    "lapsed_share": 0.39354759266100237,
+    "truth_end": 0.6581587953738847,
+    "reached_goal": 0.32275132275132273,
+    "flags_per_run": 6.3957671957671955,
+    "answers_per_run": 73.36296296296297
+   }
+  ],
+  "fixed|bar_plus_elo@0.85|hlr|wheel_spin": [
+   {
+    "false_proven": 0.05694760820045558,
+    "proven_share": 0.46455026455026455,
+    "checks_to_proven": 6.7995444191343966,
+    "diagnosis_usable": 0.35978835978835977,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.08979108408571228,
+    "belief_rmse": 0.09681559848200877,
+    "reviews_per_card": 14,
+    "lapsed_share": 0.05291679948995856,
+    "truth_end": 0.694882293978229,
+    "reached_goal": 0.5206349206349207,
+    "flags_per_run": 0.6317460317460317,
+    "answers_per_run": 81.0042328042328
+   },
+   {
+    "false_proven": 0.06888888888888889,
+    "proven_share": 0.47619047619047616,
+    "checks_to_proven": 6.5488888888888885,
+    "diagnosis_usable": 0.3619047619047619,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.08927402166291985,
+    "belief_rmse": 0.09818754042783398,
+    "reviews_per_card": 14.177777777777777,
+    "lapsed_share": 0.06314984709480122,
+    "truth_end": 0.693955727263869,
+    "reached_goal": 0.5216931216931217,
+    "flags_per_run": 0.6402116402116402,
+    "answers_per_run": 80.73544973544973
+   },
+   {
+    "false_proven": 0.07399103139013453,
+    "proven_share": 0.47195767195767196,
+    "checks_to_proven": 6.647982062780269,
+    "diagnosis_usable": 0.3291005291005291,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.09050620845673278,
+    "belief_rmse": 0.09842365761039264,
+    "reviews_per_card": 14.376681614349776,
+    "lapsed_share": 0.06657420249653259,
+    "truth_end": 0.6952423770735091,
+    "reached_goal": 0.5216931216931217,
+    "flags_per_run": 0.6592592592592592,
+    "answers_per_run": 80.82328042328042
+   }
+  ],
+  "fixed|bar_plus_elo@0.85|hlr|engine_2of3": [
+   {
+    "false_proven": 0.10285714285714286,
+    "proven_share": 0.5555555555555556,
+    "checks_to_proven": 6.923809523809524,
+    "diagnosis_usable": 0.35978835978835977,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.09742222339054935,
+    "belief_rmse": 0.09816120142863638,
+    "reviews_per_card": 13.977142857142857,
+    "lapsed_share": 0.0840133779264214,
+    "truth_end": 0.7073894036202028,
+    "reached_goal": 0.5724867724867725,
+    "flags_per_run": 6.583068783068783,
+    "answers_per_run": 80.24550264550264
+   },
+   {
+    "false_proven": 0.07543520309477757,
+    "proven_share": 0.5470899470899471,
+    "checks_to_proven": 6.781431334622824,
+    "diagnosis_usable": 0.3619047619047619,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.09819822731248067,
+    "belief_rmse": 0.09750160837618531,
+    "reviews_per_card": 14.112185686653772,
+    "lapsed_share": 0.06102970829412555,
+    "truth_end": 0.7079880480186916,
+    "reached_goal": 0.5693121693121693,
+    "flags_per_run": 6.560846560846561,
+    "answers_per_run": 80.26772486772487
+   },
+   {
+    "false_proven": 0.07184466019417475,
+    "proven_share": 0.544973544973545,
+    "checks_to_proven": 6.747572815533981,
+    "diagnosis_usable": 0.3291005291005291,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.09743132031258744,
+    "belief_rmse": 0.09723314704291695,
+    "reviews_per_card": 14.320388349514563,
+    "lapsed_share": 0.06293241085683875,
+    "truth_end": 0.7076532051498948,
+    "reached_goal": 0.5756613756613757,
+    "flags_per_run": 6.548148148148148,
+    "answers_per_run": 80.25079365079365
+   }
+  ],
+  "fixed|elo@0.75|fixed|wheel_spin": [
+   {
+    "false_proven": 0.46357615894039733,
+    "proven_share": 0.798941798941799,
+    "checks_to_proven": 3.541721854304636,
+    "diagnosis_usable": 0.35978835978835977,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.10887849338110363,
+    "belief_rmse": 0.10626640894198745,
+    "reviews_per_card": 4.896688741721854,
+    "lapsed_share": 0.7385,
+    "truth_end": 0.5872543319307177,
+    "reached_goal": 0.09841269841269841,
+    "flags_per_run": 0.6211640211640211,
+    "answers_per_run": 61.146031746031746
+   },
+   {
+    "false_proven": 0.4739583333333333,
+    "proven_share": 0.8126984126984127,
+    "checks_to_proven": 3.4596354166666665,
+    "diagnosis_usable": 0.3619047619047619,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.10765572330320015,
+    "belief_rmse": 0.10767180738635397,
+    "reviews_per_card": 5.130208333333333,
+    "lapsed_share": 0.7357675423315448,
+    "truth_end": 0.586474463629959,
+    "reached_goal": 0.08571428571428572,
+    "flags_per_run": 0.6275132275132275,
+    "answers_per_run": 60.63809523809524
+   },
+   {
+    "false_proven": 0.47865459249676584,
+    "proven_share": 0.817989417989418,
+    "checks_to_proven": 3.503234152652005,
+    "diagnosis_usable": 0.3291005291005291,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.10706875408986413,
+    "belief_rmse": 0.10739047215671378,
+    "reviews_per_card": 5.027166882276844,
+    "lapsed_share": 0.7449395509499136,
+    "truth_end": 0.5830836285223898,
+    "reached_goal": 0.08253968253968254,
+    "flags_per_run": 0.635978835978836,
+    "answers_per_run": 60.37460317460317
+   }
+  ],
+  "fixed|elo@0.75|fixed|engine_2of3": [
+   {
+    "false_proven": 0.4492753623188406,
+    "proven_share": 0.8761904761904762,
+    "checks_to_proven": 3.464975845410628,
+    "diagnosis_usable": 0.35978835978835977,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.11716531127732231,
+    "belief_rmse": 0.10874214267105961,
+    "reviews_per_card": 5.125603864734299,
+    "lapsed_share": 0.7412552089910343,
+    "truth_end": 0.5824579940503061,
+    "reached_goal": 0.08571428571428572,
+    "flags_per_run": 3.9703703703703703,
+    "answers_per_run": 57.98835978835979
+   },
+   {
+    "false_proven": 0.43132530120481927,
+    "proven_share": 0.8783068783068783,
+    "checks_to_proven": 3.555421686746988,
+    "diagnosis_usable": 0.3619047619047619,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.11729335225375272,
+    "belief_rmse": 0.10943562785191549,
+    "reviews_per_card": 5.1168674698795185,
+    "lapsed_share": 0.7325500600088434,
+    "truth_end": 0.583622355769181,
+    "reached_goal": 0.0962962962962963,
+    "flags_per_run": 3.9365079365079363,
+    "answers_per_run": 57.91851851851852
+   },
+   {
+    "false_proven": 0.4608904933814681,
+    "proven_share": 0.8793650793650793,
+    "checks_to_proven": 3.6197352587244285,
+    "diagnosis_usable": 0.3291005291005291,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.11925376199348717,
+    "belief_rmse": 0.10863774535412689,
+    "reviews_per_card": 5.0661853188929005,
+    "lapsed_share": 0.7482211958556985,
+    "truth_end": 0.5794781373848313,
+    "reached_goal": 0.07513227513227513,
+    "flags_per_run": 3.9322751322751324,
+    "answers_per_run": 57.62539682539683
+   }
+  ],
+  "fixed|elo@0.75|hlr|wheel_spin": [
+   {
+    "false_proven": 0.46357615894039733,
+    "proven_share": 0.798941798941799,
+    "checks_to_proven": 3.541721854304636,
+    "diagnosis_usable": 0.35978835978835977,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.09162393827842817,
+    "belief_rmse": 0.10205215188404264,
+    "reviews_per_card": 16.928476821192053,
+    "lapsed_share": 0.2977735063270863,
+    "truth_end": 0.672056215280635,
+    "reached_goal": 0.4126984126984127,
+    "flags_per_run": 0.6232804232804233,
+    "answers_per_run": 73.2984126984127
+   },
+   {
+    "false_proven": 0.4739583333333333,
+    "proven_share": 0.8126984126984127,
+    "checks_to_proven": 3.4596354166666665,
+    "diagnosis_usable": 0.3619047619047619,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.09276068109170953,
+    "belief_rmse": 0.10406271163189473,
+    "reviews_per_card": 17.385416666666668,
+    "lapsed_share": 0.32295421428023624,
+    "truth_end": 0.6699066349664914,
+    "reached_goal": 0.4095238095238095,
+    "flags_per_run": 0.6328042328042328,
+    "answers_per_run": 72.62433862433862
+   },
+   {
+    "false_proven": 0.47865459249676584,
+    "proven_share": 0.817989417989418,
+    "checks_to_proven": 3.503234152652005,
+    "diagnosis_usable": 0.3291005291005291,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.09271303237044472,
+    "belief_rmse": 0.10313749251691932,
+    "reviews_per_card": 17.03880983182406,
+    "lapsed_share": 0.32040800436035194,
+    "truth_end": 0.6714799153246893,
+    "reached_goal": 0.4074074074074074,
+    "flags_per_run": 0.635978835978836,
+    "answers_per_run": 72.83492063492064
+   }
+  ],
+  "fixed|elo@0.75|hlr|engine_2of3": [
+   {
+    "false_proven": 0.4492753623188406,
+    "proven_share": 0.8761904761904762,
+    "checks_to_proven": 3.464975845410628,
+    "diagnosis_usable": 0.35978835978835977,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.098434465450862,
+    "belief_rmse": 0.10400216552760401,
+    "reviews_per_card": 17.71014492753623,
+    "lapsed_share": 0.32832678270634474,
+    "truth_end": 0.6773738614394363,
+    "reached_goal": 0.4211640211640212,
+    "flags_per_run": 4.261375661375661,
+    "answers_per_run": 71.60529100529101
+   },
+   {
+    "false_proven": 0.43132530120481927,
+    "proven_share": 0.8783068783068783,
+    "checks_to_proven": 3.555421686746988,
+    "diagnosis_usable": 0.3619047619047619,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.09975253867568638,
+    "belief_rmse": 0.10494796695986582,
+    "reviews_per_card": 17.65301204819277,
+    "lapsed_share": 0.31654324437613524,
+    "truth_end": 0.677116628865266,
+    "reached_goal": 0.44232804232804235,
+    "flags_per_run": 4.2063492063492065,
+    "answers_per_run": 71.35661375661375
+   },
+   {
+    "false_proven": 0.4608904933814681,
+    "proven_share": 0.8793650793650793,
+    "checks_to_proven": 3.6197352587244285,
+    "diagnosis_usable": 0.3291005291005291,
+    "diagnosis_questions": 5,
+    "calibration_ece": 0.10054469964348127,
+    "belief_rmse": 0.10380106326169136,
+    "reviews_per_card": 17.743682310469314,
+    "lapsed_share": 0.32441076270597236,
+    "truth_end": 0.6767365369127826,
+    "reached_goal": 0.42857142857142855,
+    "flags_per_run": 4.257142857142857,
+    "answers_per_run": 71.42010582010582
+   }
+  ]
+ },
+ "strong_vs_weak": {
+  "irt|bar_plus_elo@0.85|fixed|wheel_spin": 1,
+  "irt|bar_plus_elo@0.85|fixed|engine_2of3": 1,
+  "irt|bar_plus_elo@0.85|hlr|wheel_spin": 1,
+  "irt|bar_plus_elo@0.85|hlr|engine_2of3": 1,
+  "irt|elo@0.75|fixed|wheel_spin": 1,
+  "irt|elo@0.75|fixed|engine_2of3": 1,
+  "irt|elo@0.75|hlr|wheel_spin": 1,
+  "irt|elo@0.75|hlr|engine_2of3": 1,
+  "fixed|bar_plus_elo@0.85|fixed|wheel_spin": 1,
+  "fixed|bar_plus_elo@0.85|fixed|engine_2of3": 1,
+  "fixed|bar_plus_elo@0.85|hlr|wheel_spin": 1,
+  "fixed|bar_plus_elo@0.85|hlr|engine_2of3": 1,
+  "fixed|elo@0.75|fixed|wheel_spin": 1,
+  "fixed|elo@0.75|fixed|engine_2of3": 1,
+  "fixed|elo@0.75|hlr|wheel_spin": 1,
+  "fixed|elo@0.75|hlr|engine_2of3": 1
+ },
+ "rerun_same": {
+  "irt|bar_plus_elo@0.85|fixed|wheel_spin": 1.0,
+  "irt|bar_plus_elo@0.85|fixed|engine_2of3": 1.0,
+  "irt|bar_plus_elo@0.85|hlr|wheel_spin": 1.0,
+  "irt|bar_plus_elo@0.85|hlr|engine_2of3": 1.0,
+  "irt|elo@0.75|fixed|wheel_spin": 1.0,
+  "irt|elo@0.75|fixed|engine_2of3": 1.0,
+  "irt|elo@0.75|hlr|wheel_spin": 1.0,
+  "irt|elo@0.75|hlr|engine_2of3": 1.0,
+  "fixed|bar_plus_elo@0.85|fixed|wheel_spin": 1.0,
+  "fixed|bar_plus_elo@0.85|fixed|engine_2of3": 1.0,
+  "fixed|bar_plus_elo@0.85|hlr|wheel_spin": 1.0,
+  "fixed|bar_plus_elo@0.85|hlr|engine_2of3": 1.0,
+  "fixed|elo@0.75|fixed|wheel_spin": 1.0,
+  "fixed|elo@0.75|fixed|engine_2of3": 1.0,
+  "fixed|elo@0.75|hlr|wheel_spin": 1.0,
+  "fixed|elo@0.75|hlr|engine_2of3": 1.0
+ },
+ "personas_and_worst": {
+  "irt|bar_plus_elo@0.85|fixed|wheel_spin": {
+   "worst": [
+    {
+     "truth_at_proven": 0.608,
+     "student": "S035",
+     "card": "mock_rounds",
+     "checks": 11,
+     "truth_end": 0.532
+    },
+    {
+     "truth_at_proven": 0.627,
+     "student": "S045",
+     "card": "mock_rounds",
+     "checks": 5,
+     "truth_end": 0.666
+    },
+    {
+     "truth_at_proven": 0.629,
+     "student": "N01",
+     "card": "framing_a_problem",
+     "checks": 2,
+     "truth_end": 0.465
+    }
+   ],
+   "N01": {
+    "proven_share": 0.933,
+    "false_proven": 0.071,
+    "reached_goal": 0.4
+   },
+   "N02": {
+    "proven_share": 0.133,
+    "false_proven": 0,
+    "reached_goal": 0
+   },
+   "N03": {
+    "proven_share": 0.867,
+    "false_proven": 0,
+    "reached_goal": 0.8
+   }
+  },
+  "irt|bar_plus_elo@0.85|fixed|engine_2of3": {
+   "worst": [
+    {
+     "truth_at_proven": 0.581,
+     "student": "N02",
+     "card": "unit_economics",
+     "checks": 6,
+     "truth_end": 0.393
+    },
+    {
+     "truth_at_proven": 0.586,
+     "student": "S042",
+     "card": "unit_economics",
+     "checks": 5,
+     "truth_end": 0.325
+    },
+    {
+     "truth_at_proven": 0.618,
+     "student": "S057",
+     "card": "metrics",
+     "checks": 6,
+     "truth_end": 0.551
+    }
+   ],
+   "N01": {
+    "proven_share": 1.0,
+    "false_proven": 0.067,
+    "reached_goal": 0.467
+   },
+   "N02": {
+    "proven_share": 0.267,
+    "false_proven": 0.5,
+    "reached_goal": 0
+   },
+   "N03": {
+    "proven_share": 0.867,
+    "false_proven": 0,
+    "reached_goal": 0.867
+   }
+  },
+  "irt|bar_plus_elo@0.85|hlr|wheel_spin": {
+   "worst": [
+    {
+     "truth_at_proven": 0.608,
+     "student": "S035",
+     "card": "mock_rounds",
+     "checks": 11,
+     "truth_end": 0.589
+    },
+    {
+     "truth_at_proven": 0.627,
+     "student": "S045",
+     "card": "mock_rounds",
+     "checks": 5,
+     "truth_end": 0.666
+    },
+    {
+     "truth_at_proven": 0.629,
+     "student": "N01",
+     "card": "framing_a_problem",
+     "checks": 2,
+     "truth_end": 0.759
+    }
+   ],
+   "N01": {
+    "proven_share": 0.933,
+    "false_proven": 0.071,
+    "reached_goal": 1
+   },
+   "N02": {
+    "proven_share": 0.133,
+    "false_proven": 0,
+    "reached_goal": 0
+   },
+   "N03": {
+    "proven_share": 0.867,
+    "false_proven": 0,
+    "reached_goal": 1
+   }
+  },
+  "irt|bar_plus_elo@0.85|hlr|engine_2of3": {
+   "worst": [
+    {
+     "truth_at_proven": 0.581,
+     "student": "N02",
+     "card": "unit_economics",
+     "checks": 6,
+     "truth_end": 0.569
+    },
+    {
+     "truth_at_proven": 0.586,
+     "student": "S042",
+     "card": "unit_economics",
+     "checks": 5,
+     "truth_end": 0.489
+    },
+    {
+     "truth_at_proven": 0.618,
+     "student": "S057",
+     "card": "metrics",
+     "checks": 6,
+     "truth_end": 0.57
+    }
+   ],
+   "N01": {
+    "proven_share": 1.0,
+    "false_proven": 0.067,
+    "reached_goal": 1
+   },
+   "N02": {
+    "proven_share": 0.267,
+    "false_proven": 0.5,
+    "reached_goal": 0
+   },
+   "N03": {
+    "proven_share": 0.867,
+    "false_proven": 0,
+    "reached_goal": 1
+   }
+  },
+  "irt|elo@0.75|fixed|wheel_spin": {
+   "worst": [
+    {
+     "truth_at_proven": 0.379,
+     "student": "S041",
+     "card": "framing_a_problem",
+     "checks": 1,
+     "truth_end": 0.676
+    },
+    {
+     "truth_at_proven": 0.469,
+     "student": "S030",
+     "card": "deployed_project",
+     "checks": 1,
+     "truth_end": 0.422
+    },
+    {
+     "truth_at_proven": 0.471,
+     "student": "S030",
+     "card": "unit_economics",
+     "checks": 3,
+     "truth_end": 0.387
+    }
+   ],
+   "N01": {
+    "proven_share": 0.933,
+    "false_proven": 0.214,
+    "reached_goal": 0.2
+   },
+   "N02": {
+    "proven_share": 0.4,
+    "false_proven": 0.667,
+    "reached_goal": 0
+   },
+   "N03": {
+    "proven_share": 1.0,
+    "false_proven": 0.133,
+    "reached_goal": 0.533
+   }
+  },
+  "irt|elo@0.75|fixed|engine_2of3": {
+   "worst": [
+    {
+     "truth_at_proven": 0.379,
+     "student": "S041",
+     "card": "framing_a_problem",
+     "checks": 1,
+     "truth_end": 0.566
+    },
+    {
+     "truth_at_proven": 0.473,
+     "student": "S030",
+     "card": "deployed_project",
+     "checks": 1,
+     "truth_end": 0.449
+    },
+    {
+     "truth_at_proven": 0.479,
+     "student": "S053",
+     "card": "prototyping",
+     "checks": 0,
+     "truth_end": 0.615
+    }
+   ],
+   "N01": {
+    "proven_share": 1.0,
+    "false_proven": 0.2,
+    "reached_goal": 0.133
+   },
+   "N02": {
+    "proven_share": 0.867,
+    "false_proven": 0.846,
+    "reached_goal": 0
+   },
+   "N03": {
+    "proven_share": 1.0,
+    "false_proven": 0.133,
+    "reached_goal": 0.4
+   }
+  },
+  "irt|elo@0.75|hlr|wheel_spin": {
+   "worst": [
+    {
+     "truth_at_proven": 0.379,
+     "student": "S041",
+     "card": "framing_a_problem",
+     "checks": 1,
+     "truth_end": 0.676
+    },
+    {
+     "truth_at_proven": 0.469,
+     "student": "S030",
+     "card": "deployed_project",
+     "checks": 1,
+     "truth_end": 0.422
+    },
+    {
+     "truth_at_proven": 0.471,
+     "student": "S030",
+     "card": "unit_economics",
+     "checks": 3,
+     "truth_end": 0.394
+    }
+   ],
+   "N01": {
+    "proven_share": 0.933,
+    "false_proven": 0.214,
+    "reached_goal": 1
+   },
+   "N02": {
+    "proven_share": 0.4,
+    "false_proven": 0.667,
+    "reached_goal": 0
+   },
+   "N03": {
+    "proven_share": 1.0,
+    "false_proven": 0.133,
+    "reached_goal": 1
+   }
+  },
+  "irt|elo@0.75|hlr|engine_2of3": {
+   "worst": [
+    {
+     "truth_at_proven": 0.379,
+     "student": "S041",
+     "card": "framing_a_problem",
+     "checks": 1,
+     "truth_end": 0.632
+    },
+    {
+     "truth_at_proven": 0.473,
+     "student": "S030",
+     "card": "deployed_project",
+     "checks": 1,
+     "truth_end": 0.449
+    },
+    {
+     "truth_at_proven": 0.479,
+     "student": "S053",
+     "card": "prototyping",
+     "checks": 0,
+     "truth_end": 0.605
+    }
+   ],
+   "N01": {
+    "proven_share": 1.0,
+    "false_proven": 0.2,
+    "reached_goal": 1
+   },
+   "N02": {
+    "proven_share": 0.867,
+    "false_proven": 0.846,
+    "reached_goal": 0
+   },
+   "N03": {
+    "proven_share": 1.0,
+    "false_proven": 0.133,
+    "reached_goal": 1
+   }
+  },
+  "fixed|bar_plus_elo@0.85|fixed|wheel_spin": {
+   "worst": [
+    {
+     "truth_at_proven": 0.603,
+     "student": "S052",
+     "card": "getting_users",
+     "checks": 10,
+     "truth_end": 0.502
+    },
+    {
+     "truth_at_proven": 0.607,
+     "student": "N02",
+     "card": "customer_interviews",
+     "checks": 5,
+     "truth_end": 0.545
+    },
+    {
+     "truth_at_proven": 0.617,
+     "student": "S014",
+     "card": "metrics",
+     "checks": 6,
+     "truth_end": 0.612
+    }
+   ],
+   "N01": {
+    "proven_share": 0.733,
+    "false_proven": 0,
+    "reached_goal": 0.6
+   },
+   "N02": {
+    "proven_share": 0.2,
+    "false_proven": 0.333,
+    "reached_goal": 0
+   },
+   "N03": {
+    "proven_share": 0.733,
+    "false_proven": 0,
+    "reached_goal": 0.8
+   }
+  },
+  "fixed|bar_plus_elo@0.85|fixed|engine_2of3": {
+   "worst": [
+    {
+     "truth_at_proven": 0.547,
+     "student": "S042",
+     "card": "pitching",
+     "checks": 3,
+     "truth_end": 0.405
+    },
+    {
+     "truth_at_proven": 0.616,
+     "student": "S043",
+     "card": "unit_economics",
+     "checks": 5,
+     "truth_end": 0.583
+    },
+    {
+     "truth_at_proven": 0.622,
+     "student": "S040",
+     "card": "code_review",
+     "checks": 4,
+     "truth_end": 0.409
+    }
+   ],
+   "N01": {
+    "proven_share": 0.867,
+    "false_proven": 0,
+    "reached_goal": 0.467
+   },
+   "N02": {
+    "proven_share": 0.2,
+    "false_proven": 0.333,
+    "reached_goal": 0
+   },
+   "N03": {
+    "proven_share": 0.8,
+    "false_proven": 0,
+    "reached_goal": 0.8
+   }
+  },
+  "fixed|bar_plus_elo@0.85|hlr|wheel_spin": {
+   "worst": [
+    {
+     "truth_at_proven": 0.603,
+     "student": "S052",
+     "card": "getting_users",
+     "checks": 10,
+     "truth_end": 0.58
+    },
+    {
+     "truth_at_proven": 0.607,
+     "student": "N02",
+     "card": "customer_interviews",
+     "checks": 5,
+     "truth_end": 0.571
+    },
+    {
+     "truth_at_proven": 0.617,
+     "student": "S014",
+     "card": "metrics",
+     "checks": 6,
+     "truth_end": 0.612
+    }
+   ],
+   "N01": {
+    "proven_share": 0.733,
+    "false_proven": 0,
+    "reached_goal": 1
+   },
+   "N02": {
+    "proven_share": 0.2,
+    "false_proven": 0.333,
+    "reached_goal": 0
+   },
+   "N03": {
+    "proven_share": 0.733,
+    "false_proven": 0,
+    "reached_goal": 1
+   }
+  },
+  "fixed|bar_plus_elo@0.85|hlr|engine_2of3": {
+   "worst": [
+    {
+     "truth_at_proven": 0.547,
+     "student": "S042",
+     "card": "pitching",
+     "checks": 3,
+     "truth_end": 0.531
+    },
+    {
+     "truth_at_proven": 0.616,
+     "student": "S043",
+     "card": "unit_economics",
+     "checks": 5,
+     "truth_end": 0.589
+    },
+    {
+     "truth_at_proven": 0.622,
+     "student": "S040",
+     "card": "code_review",
+     "checks": 4,
+     "truth_end": 0.641
+    }
+   ],
+   "N01": {
+    "proven_share": 0.867,
+    "false_proven": 0,
+    "reached_goal": 1
+   },
+   "N02": {
+    "proven_share": 0.2,
+    "false_proven": 0.333,
+    "reached_goal": 0
+   },
+   "N03": {
+    "proven_share": 0.8,
+    "false_proven": 0,
+    "reached_goal": 1
+   }
+  },
+  "fixed|elo@0.75|fixed|wheel_spin": {
+   "worst": [
+    {
+     "truth_at_proven": 0.453,
+     "student": "S030",
+     "card": "prioritising",
+     "checks": 5,
+     "truth_end": 0.416
+    },
+    {
+     "truth_at_proven": 0.473,
+     "student": "S010",
+     "card": "metrics",
+     "checks": 1,
+     "truth_end": 0.419
+    },
+    {
+     "truth_at_proven": 0.483,
+     "student": "S014",
+     "card": "timed_sets",
+     "checks": 1,
+     "truth_end": 0.258
+    }
+   ],
+   "N01": {
+    "proven_share": 0.933,
+    "false_proven": 0.143,
+    "reached_goal": 0.133
+   },
+   "N02": {
+    "proven_share": 0.533,
+    "false_proven": 0.75,
+    "reached_goal": 0
+   },
+   "N03": {
+    "proven_share": 1.0,
+    "false_proven": 0.2,
+    "reached_goal": 0.333
+   }
+  },
+  "fixed|elo@0.75|fixed|engine_2of3": {
+   "worst": [
+    {
+     "truth_at_proven": 0.473,
+     "student": "S010",
+     "card": "metrics",
+     "checks": 1,
+     "truth_end": 0.593
+    },
+    {
+     "truth_at_proven": 0.492,
+     "student": "S041",
+     "card": "mock_investor_round",
+     "checks": 1,
+     "truth_end": 0.645
+    },
+    {
+     "truth_at_proven": 0.511,
+     "student": "S015",
+     "card": "first_version",
+     "checks": 2,
+     "truth_end": 0.51
+    }
+   ],
+   "N01": {
+    "proven_share": 1.0,
+    "false_proven": 0.2,
+    "reached_goal": 0
+   },
+   "N02": {
+    "proven_share": 0.867,
+    "false_proven": 0.846,
+    "reached_goal": 0
+   },
+   "N03": {
+    "proven_share": 1.0,
+    "false_proven": 0.267,
+    "reached_goal": 0.4
+   }
+  },
+  "fixed|elo@0.75|hlr|wheel_spin": {
+   "worst": [
+    {
+     "truth_at_proven": 0.453,
+     "student": "S030",
+     "card": "prioritising",
+     "checks": 5,
+     "truth_end": 0.416
+    },
+    {
+     "truth_at_proven": 0.473,
+     "student": "S010",
+     "card": "metrics",
+     "checks": 1,
+     "truth_end": 0.571
+    },
+    {
+     "truth_at_proven": 0.483,
+     "student": "S014",
+     "card": "timed_sets",
+     "checks": 1,
+     "truth_end": 0.591
+    }
+   ],
+   "N01": {
+    "proven_share": 0.933,
+    "false_proven": 0.143,
+    "reached_goal": 1
+   },
+   "N02": {
+    "proven_share": 0.533,
+    "false_proven": 0.75,
+    "reached_goal": 0
+   },
+   "N03": {
+    "proven_share": 1.0,
+    "false_proven": 0.2,
+    "reached_goal": 1
+   }
+  },
+  "fixed|elo@0.75|hlr|engine_2of3": {
+   "worst": [
+    {
+     "truth_at_proven": 0.473,
+     "student": "S010",
+     "card": "metrics",
+     "checks": 1,
+     "truth_end": 0.596
+    },
+    {
+     "truth_at_proven": 0.492,
+     "student": "S041",
+     "card": "mock_investor_round",
+     "checks": 1,
+     "truth_end": 0.605
+    },
+    {
+     "truth_at_proven": 0.511,
+     "student": "S015",
+     "card": "first_version",
+     "checks": 2,
+     "truth_end": 0.51
+    }
+   ],
+   "N01": {
+    "proven_share": 1.0,
+    "false_proven": 0.2,
+    "reached_goal": 0.933
+   },
+   "N02": {
+    "proven_share": 0.867,
+    "false_proven": 0.846,
+    "reached_goal": 0
+   },
+   "N03": {
+    "proven_share": 1.0,
+    "false_proven": 0.267,
+    "reached_goal": 1
+   }
+  }
+ }
+}

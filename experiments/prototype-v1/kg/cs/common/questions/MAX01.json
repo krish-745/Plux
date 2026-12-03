@@ -1,0 +1,2583 @@
+{
+ "stems": [
+  {
+   "id": "q_max01_mse2024_66588f_s4",
+   "from_source": "src_66588faa6cf8",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_max01_mse2024_66588f_s5",
+   "from_source": "src_66588faa6cf8",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_si",
+   "from_source": "src_cfe22bf0a114",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_sii",
+   "from_source": "src_cfe22bf0a114",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_siii",
+   "from_source": "src_cfe22bf0a114",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_siv",
+   "from_source": "src_cfe22bf0a114",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_max01_ese2022_d6a862_s1",
+   "from_source": "src_d6a8620d1909",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_max01_ese2022_d6a862_s2",
+   "from_source": "src_d6a8620d1909",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_max01_mse2024_66588f_1",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_66588faa6cf8",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "1",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "multiple_integrals",
+     "w": 0.6
+    },
+    {
+     "skill": "change_variables_integration",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2024_66588f_2",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_66588faa6cf8",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "2",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "tangent_plane_normal",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2024_66588f_3",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_66588faa6cf8",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "3",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "limit_epsilon_delta",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2024_66588f_4_a",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_66588faa6cf8",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "4(a)",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_mse2024_66588f_s4",
+   "tests": [
+    {
+     "skill": "partial_derivatives",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2024_66588f_4_b",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_66588faa6cf8",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "4(b)",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_mse2024_66588f_s4",
+   "tests": [
+    {
+     "skill": "partial_derivatives",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2024_66588f_4_c",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_66588faa6cf8",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "4(c)",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_mse2024_66588f_s4",
+   "tests": [
+    {
+     "skill": "limits_two_var",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2024_66588f_5_a",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_66588faa6cf8",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "5(a)",
+   "marks": 1,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_mse2024_66588f_s5",
+   "tests": [
+    {
+     "skill": "multivariable_chain_rule",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2024_66588f_5_b",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_66588faa6cf8",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "5(b)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_mse2024_66588f_s5",
+   "tests": [
+    {
+     "skill": "multivariable_chain_rule",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2024_66588f_6",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_66588faa6cf8",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "6",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "span_linear_independence",
+     "w": 0.5
+    },
+    {
+     "skill": "basis_dimension",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2024_66588f_7",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_66588faa6cf8",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "7",
+   "marks": 3,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "basis_dimension",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2024_66588f_8",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_66588faa6cf8",
+   "exam": "MSE",
+   "year": 2024,
+   "number": "8",
+   "marks": 4,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "span_linear_independence",
+     "w": 0.6
+    },
+    {
+     "skill": "basis_dimension",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2025_d21d57_1",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d21d57a1cd7c",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1",
+   "marks": 3,
+   "paper_marks": 24,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2025_d21d57_2",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d21d57a1cd7c",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2",
+   "marks": 3,
+   "paper_marks": 24,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "basis_dimension",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2025_d21d57_3",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d21d57a1cd7c",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3",
+   "marks": 3,
+   "paper_marks": 24,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "linear_map_definition",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2025_d21d57_4",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d21d57a1cd7c",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4",
+   "marks": 3,
+   "paper_marks": 24,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "linear_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2025_d21d57_5",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d21d57a1cd7c",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5",
+   "marks": 3,
+   "paper_marks": 24,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "matrix_inverse",
+     "w": 0.6
+    },
+    {
+     "skill": "elementary_row_operations",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2025_d21d57_6",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d21d57a1cd7c",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6",
+   "marks": 3,
+   "paper_marks": 24,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "range_null_space",
+     "w": 0.4
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.3
+    },
+    {
+     "skill": "rank_nullity",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2025_d21d57_7",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d21d57a1cd7c",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7",
+   "marks": 3,
+   "paper_marks": 24,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2025_d21d57_8",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d21d57a1cd7c",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "8",
+   "marks": 3,
+   "paper_marks": 24,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "diagonalization",
+     "w": 0.7
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_1_1",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "1.1",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_si",
+   "tests": [
+    {
+     "skill": "limits_two_var",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_1_2",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "1.2",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_si",
+   "tests": [
+    {
+     "skill": "limits_two_var",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_1_3",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "1.3",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_si",
+   "tests": [
+    {
+     "skill": "limits_two_var",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_1_4",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "1.4",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_si",
+   "tests": [
+    {
+     "skill": "multivariable_chain_rule",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_1_5",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "1.5",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_si",
+   "tests": [
+    {
+     "skill": "partial_derivatives",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_1_6",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "1.6",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_si",
+   "tests": [
+    {
+     "skill": "tangent_plane_normal",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_1_7",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "1.7",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_si",
+   "tests": [
+    {
+     "skill": "partial_derivatives",
+     "w": 0.5
+    },
+    {
+     "skill": "limits_two_var",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_1_8",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "1.8",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_si",
+   "tests": [
+    {
+     "skill": "partial_derivatives",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_2_1",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "2.1",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_sii",
+   "tests": [
+    {
+     "skill": "riemann_integral",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_2_2",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "2.2",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_sii",
+   "tests": [
+    {
+     "skill": "riemann_integral",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_2_3",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "2.3",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_sii",
+   "tests": [
+    {
+     "skill": "riemann_integral",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_2_4",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "2.4",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_sii",
+   "tests": [
+    {
+     "skill": "riemann_integral",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_2_5",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "2.5",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_sii",
+   "tests": [
+    {
+     "skill": "riemann_integral",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_2_6",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "2.6",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_sii",
+   "tests": [
+    {
+     "skill": "change_order_integration",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_2_7",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "2.7",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_sii",
+   "tests": [
+    {
+     "skill": "area_volume_applications",
+     "w": 0.5
+    },
+    {
+     "skill": "multiple_integrals",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_2_8",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "2.8",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_sii",
+   "tests": [
+    {
+     "skill": "area_volume_applications",
+     "w": 0.5
+    },
+    {
+     "skill": "multiple_integrals",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_3_1",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "3.1",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_siii",
+   "tests": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_3_2",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "3.2",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_siii",
+   "tests": [
+    {
+     "skill": "vector_space_axioms",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_3_3",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "3.3",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_siii",
+   "tests": [
+    {
+     "skill": "basis_dimension",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_3_4",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "3.4",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_siii",
+   "tests": [
+    {
+     "skill": "basis_dimension",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_3_5",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "3.5",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_siii",
+   "tests": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.5
+    },
+    {
+     "skill": "span_linear_independence",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_3_6",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "3.6",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_siii",
+   "tests": [
+    {
+     "skill": "span_linear_independence",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_3_8",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "3.8",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_siii",
+   "tests": [
+    {
+     "skill": "span_linear_independence",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_4_1",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "4.1",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_siv",
+   "tests": [
+    {
+     "skill": "basis_dimension",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_4_2",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "4.2",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_siv",
+   "tests": [
+    {
+     "skill": "basis_dimension",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_4_3",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "4.3",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_siv",
+   "tests": [
+    {
+     "skill": "basis_dimension",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_4_4",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "4.4",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_siv",
+   "tests": [
+    {
+     "skill": "linear_map_definition",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_4_5",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "4.5",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_siv",
+   "tests": [
+    {
+     "skill": "linear_map_definition",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_4_6",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "4.6",
+   "marks": 1,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_siv",
+   "tests": [
+    {
+     "skill": "linear_map_definition",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_4_7",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "4.7",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_siv",
+   "tests": [
+    {
+     "skill": "matrix_of_linear_map",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_quiz2025_cfe22b_4_8",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_cfe22bf0a114",
+   "exam": "Quiz",
+   "year": 2025,
+   "number": "4.8",
+   "marks": 2,
+   "paper_marks": 40,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_quiz2025_cfe22b_siv",
+   "tests": [
+    {
+     "skill": "linear_map_definition",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2025_7c9981_1",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_7c9981b09d30",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "1",
+   "marks": 2,
+   "paper_marks": 16,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "limit_epsilon_delta",
+     "w": 0.5
+    },
+    {
+     "skill": "limits_two_var",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2025_7c9981_2",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_7c9981b09d30",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "2",
+   "marks": 2,
+   "paper_marks": 16,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "partial_derivatives",
+     "w": 0.5
+    },
+    {
+     "skill": "limits_two_var",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2025_7c9981_3",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_7c9981b09d30",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3",
+   "marks": 2,
+   "paper_marks": 16,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "partial_derivatives",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2025_7c9981_4",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_7c9981b09d30",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4",
+   "marks": 2,
+   "paper_marks": 16,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lagrange_multipliers",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2025_7c9981_5",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_7c9981b09d30",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "5",
+   "marks": 2,
+   "paper_marks": 16,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "multiple_integrals",
+     "w": 0.5
+    },
+    {
+     "skill": "change_variables_integration",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2025_7c9981_6",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_7c9981b09d30",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "6",
+   "marks": 2,
+   "paper_marks": 16,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "area_volume_applications",
+     "w": 0.6
+    },
+    {
+     "skill": "multiple_integrals",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2025_7c9981_7",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_7c9981b09d30",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "7",
+   "marks": 2,
+   "paper_marks": 16,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "change_variables_integration",
+     "w": 0.6
+    },
+    {
+     "skill": "jacobians",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_max01_mse2025_7c9981_8",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_7c9981b09d30",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "8",
+   "marks": 2,
+   "paper_marks": 16,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "area_volume_applications",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2022_d6a862_1_a",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d6a8620d1909",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "1(a)",
+   "marks": 4,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_ese2022_d6a862_s1",
+   "tests": [
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2022_d6a862_1_b",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d6a8620d1909",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "1(b)",
+   "marks": 4,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_ese2022_d6a862_s1",
+   "tests": [
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2022_d6a862_1_c",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d6a8620d1909",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "1(c)",
+   "marks": 4,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_ese2022_d6a862_s1",
+   "tests": [
+    {
+     "skill": "range_null_space",
+     "w": 0.5
+    },
+    {
+     "skill": "rank_nullity",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2022_d6a862_1_d",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d6a8620d1909",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "1(d)",
+   "marks": 4,
+   "paper_marks": 60,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_ese2022_d6a862_s1",
+   "tests": [
+    {
+     "skill": "range_null_space",
+     "w": 0.6
+    },
+    {
+     "skill": "rank_nullity",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2022_d6a862_1_e",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d6a8620d1909",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "1(e)",
+   "marks": 4,
+   "paper_marks": 60,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_ese2022_d6a862_s1",
+   "tests": [
+    {
+     "skill": "special_matrices",
+     "w": 0.5
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2022_d6a862_1_f",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d6a8620d1909",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "1(f)",
+   "marks": 4,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_ese2022_d6a862_s1",
+   "tests": [
+    {
+     "skill": "orthogonal_subspaces_projection",
+     "w": 0.5
+    },
+    {
+     "skill": "least_squares",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2022_d6a862_1_g",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d6a8620d1909",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "1(g)",
+   "marks": 4,
+   "paper_marks": 60,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_ese2022_d6a862_s1",
+   "tests": [
+    {
+     "skill": "special_matrices",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2022_d6a862_1_h",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d6a8620d1909",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "1(h)",
+   "marks": 4,
+   "paper_marks": 60,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_ese2022_d6a862_s1",
+   "tests": [
+    {
+     "skill": "determinants",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2022_d6a862_1_i",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d6a8620d1909",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "1(i)",
+   "marks": 4,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_ese2022_d6a862_s1",
+   "tests": [
+    {
+     "skill": "matrix_inverse",
+     "w": 0.5
+    },
+    {
+     "skill": "determinants",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2022_d6a862_1_j",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d6a8620d1909",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "1(j)",
+   "marks": 4,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_ese2022_d6a862_s1",
+   "tests": [
+    {
+     "skill": "determinants",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2022_d6a862_2_a",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d6a8620d1909",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "2(a)",
+   "marks": 5,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_ese2022_d6a862_s2",
+   "tests": [
+    {
+     "skill": "least_squares",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2022_d6a862_2_b",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d6a8620d1909",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "2(b)",
+   "marks": 5,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_ese2022_d6a862_s2",
+   "tests": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2022_d6a862_2_c",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d6a8620d1909",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "2(c)",
+   "marks": 5,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_ese2022_d6a862_s2",
+   "tests": [
+    {
+     "skill": "gram_schmidt_qr",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_max01_ese2022_d6a862_2_d",
+   "course_id": "MAX01",
+   "source_kind": "pyq",
+   "from_source": "src_d6a8620d1909",
+   "exam": "ESE",
+   "year": 2022,
+   "number": "2(d)",
+   "marks": 5,
+   "paper_marks": 60,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_max01_ese2022_d6a862_s2",
+   "tests": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.5
+    },
+    {
+     "skill": "diagonalization",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "n_max01_056b15_1ed077b3_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_056b15aae648",
+   "derived_from": "n_max01_056b15_1ed077b3",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "linear_map_definition",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_056b15_14f6ddaa_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_056b15aae648",
+   "derived_from": "n_max01_056b15_14f6ddaa",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "linear_map_definition",
+     "w": 0.625
+    },
+    {
+     "skill": "matrix_of_linear_map",
+     "w": 0.375
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_056b15_72675cea_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_056b15aae648",
+   "derived_from": "n_max01_056b15_72675cea",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "matrix_of_linear_map",
+     "w": 0.75
+    },
+    {
+     "skill": "linear_map_definition",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_104620_2105f332_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_104620e9f052",
+   "derived_from": "n_max01_104620_2105f332",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "limit_epsilon_delta",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_104620_1d9fe993_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_104620e9f052",
+   "derived_from": "n_max01_104620_1d9fe993",
+   "format": "msq",
+   "tests": [
+    {
+     "skill": "limit_epsilon_delta",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_104620_a5576023_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_104620e9f052",
+   "derived_from": "n_max01_104620_a5576023",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "continuity_one_var",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_10e45b_85bc252e_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_10e45b99e885",
+   "derived_from": "n_max01_10e45b_85bc252e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "multivariable_chain_rule",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_10e45b_96cc6292_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_10e45b99e885",
+   "derived_from": "n_max01_10e45b_96cc6292",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "multivariable_chain_rule",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_10e45b_9e0fd9f6_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_10e45b99e885",
+   "derived_from": "n_max01_10e45b_9e0fd9f6",
+   "format": "msq",
+   "tests": [
+    {
+     "skill": "multivariable_chain_rule",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_10e45b_5ca659ef_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_10e45b99e885",
+   "derived_from": "n_max01_10e45b_5ca659ef",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "partial_derivatives",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_10e45b_ab28405d_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_10e45b99e885",
+   "derived_from": "n_max01_10e45b_ab28405d",
+   "format": "msq",
+   "tests": [
+    {
+     "skill": "partial_derivatives",
+     "w": 0.625
+    },
+    {
+     "skill": "limits_two_var",
+     "w": 0.375
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_3679fd_df05a897_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_3679fd9b9367",
+   "derived_from": "n_max01_3679fd_df05a897",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.667
+    },
+    {
+     "skill": "span_linear_independence",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_64e710_0932d93b_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_64e71081fea3",
+   "derived_from": "n_max01_64e710_0932d93b",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.75
+    },
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_7dc4d1_3f6d3efd_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_7dc4d1e9d691",
+   "derived_from": "n_max01_7dc4d1_3f6d3efd",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "limit_epsilon_delta",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_7dc4d1_889441fe_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_7dc4d1e9d691",
+   "derived_from": "n_max01_7dc4d1_889441fe",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "continuity_one_var",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_7dc4d1_9a03d347_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_7dc4d1e9d691",
+   "derived_from": "n_max01_7dc4d1_9a03d347",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "limit_epsilon_delta",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_7dc4d1_850a8681_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_7dc4d1e9d691",
+   "derived_from": "n_max01_7dc4d1_850a8681",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "limit_epsilon_delta",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_7dc4d1_ece0fddf_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_7dc4d1e9d691",
+   "derived_from": "n_max01_7dc4d1_ece0fddf",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "limit_epsilon_delta",
+     "w": 0.778
+    },
+    {
+     "skill": "continuity_one_var",
+     "w": 0.222
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_7dc4d1_96086cf5_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_7dc4d1e9d691",
+   "derived_from": "n_max01_7dc4d1_96086cf5",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "limit_epsilon_delta",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_dc11c0_8aab5248_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_dc11c06314ae",
+   "derived_from": "n_max01_dc11c0_8aab5248",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "area_volume_applications",
+     "w": 0.75
+    },
+    {
+     "skill": "tangent_plane_normal",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_dc11c0_95e1a4c1_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_dc11c06314ae",
+   "derived_from": "n_max01_dc11c0_95e1a4c1",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "area_volume_applications",
+     "w": 0.778
+    },
+    {
+     "skill": "change_variables_integration",
+     "w": 0.222
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_dc11c0_d92183cd_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_dc11c06314ae",
+   "derived_from": "n_max01_dc11c0_d92183cd",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "area_volume_applications",
+     "w": 0.778
+    },
+    {
+     "skill": "change_variables_integration",
+     "w": 0.222
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_dc11c0_6efe3c7b_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_dc11c06314ae",
+   "derived_from": "n_max01_dc11c0_6efe3c7b",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "limits_two_var",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_0d2421_ef47fbae_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_0d2421331fe6",
+   "derived_from": "n_max01_0d2421_ef47fbae",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "limits_two_var",
+     "w": 0.6
+    },
+    {
+     "skill": "limit_epsilon_delta",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_0d2421_80ba9054_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_0d2421331fe6",
+   "derived_from": "n_max01_0d2421_80ba9054",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "limits_two_var",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_0d2421_15fb5b14_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_0d2421331fe6",
+   "derived_from": "n_max01_0d2421_15fb5b14",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "partial_derivatives",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_116914_cd652ab7_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_116914810b31",
+   "derived_from": "n_max01_116914_cd652ab7",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "span_linear_independence",
+     "w": 0.556
+    },
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.444
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_116914_5ec6a3fa_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_116914810b31",
+   "derived_from": "n_max01_116914_5ec6a3fa",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "span_linear_independence",
+     "w": 0.667
+    },
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_b20408_20a3cf03_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_b2040855ebfc",
+   "derived_from": "n_max01_b20408_20a3cf03",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.778
+    },
+    {
+     "skill": "span_linear_independence",
+     "w": 0.222
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_b20408_377ca02f_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_b2040855ebfc",
+   "derived_from": "n_max01_b20408_377ca02f",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "basis_dimension",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_c3e82b_048001f5_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_c3e82be9efc1",
+   "derived_from": "n_max01_c3e82b_048001f5",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "linear_map_definition",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_c3e82b_9949f9e2_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_c3e82be9efc1",
+   "derived_from": "n_max01_c3e82b_9949f9e2",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "linear_map_definition",
+     "w": 0.778
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.222
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_c3e82b_73f061cc_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_c3e82be9efc1",
+   "derived_from": "n_max01_c3e82b_73f061cc",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "linear_map_definition",
+     "w": 0.667
+    },
+    {
+     "skill": "vector_space_axioms",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_d2614e_2f5ebd1e_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_d2614e0790ec",
+   "derived_from": "n_max01_d2614e_2f5ebd1e",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.75
+    },
+    {
+     "skill": "range_null_space",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_d2614e_569ef678_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_d2614e0790ec",
+   "derived_from": "n_max01_d2614e_569ef678",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.556
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.444
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_d2614e_cf85529d_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_d2614e0790ec",
+   "derived_from": "n_max01_d2614e_cf85529d",
+   "format": "numeric",
+   "tests": [
+    {
+     "skill": "special_matrices",
+     "w": 0.667
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_d2614e_93d31b9a_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_d2614e0790ec",
+   "derived_from": "n_max01_d2614e_93d31b9a",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "special_matrices",
+     "w": 0.556
+    },
+    {
+     "skill": "determinants",
+     "w": 0.222
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.222
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_d2614e_5e88ad03_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_d2614e0790ec",
+   "derived_from": "n_max01_d2614e_5e88ad03",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "matrix_operations",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_max01_d2614e_aa2c554f_d1",
+   "course_id": "MAX01",
+   "source_kind": "derived",
+   "from_source": "src_d2614e0790ec",
+   "derived_from": "n_max01_d2614e_aa2c554f",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "special_matrices",
+     "w": 0.667
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  }
+ ],
+ "unmatched": []
+}

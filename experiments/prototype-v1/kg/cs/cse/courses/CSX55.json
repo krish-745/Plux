@@ -1,0 +1,41 @@
+{
+  "course_id": "CSX55",
+  "course_name": "Edge Computing",
+  "course_type": "DE",
+  "semester": 8,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "cloud_to_edge_motivation", "name": "Cloud limits and the move to edge computing", "source": "syllabus", "children": [
+      {"id": "cloud_latency_rtt_limits", "name": "Why the cloud struggles with low latency and round-trip time", "source": "syllabus", "requires": ["delay_throughput", "cloud_service_models"]},
+      {"id": "edge_innovation_waves", "name": "From cloud to edge: waves of innovation", "source": "syllabus", "requires": ["cloud_latency_rtt_limits"]}
+    ]},
+    {"id": "edge_architectures", "name": "Edge computing architectures", "source": "syllabus", "children": [
+      {"id": "edge_architecture_models", "name": "Hierarchical, decentralised and hybrid edge architectures", "source": "syllabus", "requires": ["edge_innovation_waves", "fog_computing"]},
+      {"id": "mobile_edge_computing", "name": "Mobile edge computing and 5G network slicing", "source": "syllabus", "requires": ["edge_architecture_models"]},
+      {"id": "edge_user_applications", "name": "Edge for user applications: self-driving cars and AR", "source": "syllabus", "requires": ["mobile_edge_computing"]}
+    ]},
+    {"id": "edge_distributed_concepts", "name": "Distributed-systems concepts at the edge", "source": "syllabus", "children": [
+      {"ref": "logical_clocks"},
+      {"ref": "clock_synchronization"},
+      {"ref": "distributed_snapshots"}
+    ]},
+    {"id": "edge_infrastructure", "name": "Edge data centres and lightweight edge clouds", "source": "syllabus", "children": [
+      {"id": "edge_data_centers", "name": "Edge data centres", "source": "syllabus", "requires": ["edge_architecture_models"]},
+      {"id": "lightweight_edge_clouds", "name": "Lightweight edge clouds and provider services", "source": "syllabus", "requires": ["edge_data_centers", "virtualization_basics"]}
+    ]},
+    {"id": "edge_platforms", "name": "Containers, storage and pipelines at the edge", "source": "syllabus", "children": [
+      {"ref": "containers_docker"},
+      {"ref": "kubernetes_orchestration"},
+      {"id": "edge_storage_kv", "name": "Designing edge key-value storage", "source": "syllabus", "requires": ["hash_functions", "database_models"]},
+      {"ref": "kafka"},
+      {"id": "edge_pipelines_mqtt_kafka", "name": "End-to-end edge pipelines with MQTT and Kafka", "source": "syllabus", "requires": ["mqtt", "kafka"]},
+      {"id": "edge_analytics_topologies", "name": "Edge analytics topologies for M2M and WSN", "source": "syllabus", "requires": ["edge_pipelines_mqtt_kafka"]}
+    ]},
+    {"id": "edge_ml", "name": "Machine learning at the edge", "source": "syllabus", "children": [
+      {"id": "edge_predictive_maintenance", "name": "Predictive maintenance on edge sensor data", "source": "syllabus", "requires": ["edge_analytics_topologies", "ml_definition_tasks"]},
+      {"id": "on_device_inference", "name": "On-device deep learning inference: quantisation and pruning", "source": "syllabus", "requires": ["cnn_architectures"]},
+      {"id": "edge_security_privacy", "name": "Security, privacy and resource management at the edge", "source": "syllabus", "requires": ["edge_architecture_models", "access_control_models"]}
+    ]}
+  ]
+}

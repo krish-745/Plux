@@ -1,0 +1,49 @@
+{
+ "course": {
+  "id": "x_distill_post_feature_visualization",
+  "name": "Distill: feature visualization",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--feature-visualization"
+ },
+ "resources": [
+  {
+   "id": "r_4e35ee75d025",
+   "title": "index",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/distillpub/post--feature-visualization/blob/357e2b0b6391418996bae0d62c0d189647d7aa29/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4e35ee75d025",
+   "covers": [
+    {
+     "skill": "x_feature_visualisation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96e470b45416",
+   "title": "ExamplesOptComparison",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/distillpub/post--feature-visualization/blob/357e2b0b6391418996bae0d62c0d189647d7aa29/src/diagrams/ExamplesOptComparison.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_96e470b45416",
+   "covers": [
+    {
+     "skill": "x_feature_visualisation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

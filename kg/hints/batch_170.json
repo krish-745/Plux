@@ -1,0 +1,162 @@
+{
+ "q_mex04_ese2024_e8dd3c_4_c": {
+  "nudge": "Since all three wires share the same axial strain under rigid-plate translation, the wire with the smaller allowable strain sigma_allow / E governs.",
+  "step": "Compute epsilon_Al = 98 MPa / 70 GPa and epsilon_St = 126 MPa / 200 GPa, then identify which material hits its limit at the lower strain."
+ },
+ "q_mex04_ese2024_e8dd3c_4_d": {
+  "nudge": "Both aluminum and steel wires elongate equally because the rigid plate moves vertically without tilting.",
+  "step": "Set the axial strain in both the aluminum wires and the steel wire equal to the smaller allowable strain found in part (c)."
+ },
+ "q_mex04_ese2024_e8dd3c_4_e": {
+  "nudge": "Each wire's axial force equals sigma * A = E * epsilon * A using the common strain from part (d).",
+  "step": "Compute A_Al = pi*(3 mm)^2/4 and A_St = pi*(2 mm)^2/4, then multiply by E_a * epsilon and E_s * epsilon respectively."
+ },
+ "q_mex04_ese2024_e8dd3c_4_f": {
+  "nudge": "Vertical force equilibrium on the bottom plate equates the maximum safe load P to the sum of the three wire tensions.",
+  "step": "Add twice the force of one aluminum wire (wires at A and B) plus the force of the steel wire at C."
+ },
+ "q_mex04_ese2025_75ac63_1_a": {
+  "nudge": "To find I_x by direct integration, integrate y^2 dA over the region bounded by y = kx^2, x = a, and y = 0.",
+  "step": "Determine k = b / a^2 from point (a, b), choose a horizontal or vertical differential strip dA, and set up the integral for I_x = int y^2 dA."
+ },
+ "q_mex04_ese2025_75ac63_1_b": {
+  "nudge": "For I_y by direct integration, a vertical strip of width dx and height y = (b/a^2)*x^2 has constant x across the strip.",
+  "step": "Set up I_y = int_0^a x^2 * (b/a^2 * x^2) dx from x = 0 to x = a."
+ },
+ "q_mex04_ese2025_75ac63_1_c": {
+  "nudge": "The product of inertia I_xy integrates x_el * y_el dA over the region, where a vertical strip has centroid (x, y/2).",
+  "step": "For a vertical strip of area y dx, write dI_xy = x * (y / 2) * (y dx) and integrate from x = 0 to a with y = (b/a^2)x^2."
+ },
+ "q_mex04_ese2025_75ac63_1_d": {
+  "nudge": "On Mohr's circle of inertia, the maximum product of inertia equals the circle's radius R.",
+  "step": "Evaluate I_x, I_y, and I_xy at a = 2 m, b = 3 m, plot points X(I_x, I_xy) and Y(I_y, -I_xy), and compute the radius R = sqrt(((I_x - I_y)/2)^2 + I_xy^2)."
+ },
+ "q_mex04_ese2025_75ac63_1_e": {
+  "nudge": "Rotating from the x-y axes to the principal axes corresponds to rotating through 2*theta_m on Mohr's circle to the horizontal diameter.",
+  "step": "Find the angle 2*theta_m from tan(2*theta_m) = -2*I_xy / (I_x - I_y) on your Mohr's circle, divide by 2, and sketch Oa and Ob rotated by theta_m."
+ },
+ "q_mex04_ese2025_75ac63_1_f": {
+  "nudge": "The maximum principal moment of inertia I_max = C + R corresponds to the rightmost point on Mohr's circle.",
+  "step": "Trace the rotation direction from point X(I_x, I_xy) on Mohr's circle to (C + R, 0) to identify whether Oa or Ob gives I_max, then compute C + R."
+ },
+ "q_mex04_ese2025_75ac63_1_g": {
+  "nudge": "A 45-degree counterclockwise rotation of the coordinate axes moves point X by 2 * 45 = 90 degrees clockwise on Mohr's circle.",
+  "step": "Rotate the diameter XY on Mohr's circle by 90 degrees in the appropriate sense and read the new coordinates (I'_x, I'_xy) and (I'_y, -I'_xy)."
+ },
+ "q_mex04_ese2025_75ac63_2_a": {
+  "nudge": "Member BD is a two-force link, so its force on link ABC acts along the line BD; joint A is a pin with two reaction components.",
+  "step": "Draw link ABC with pin reactions A_x, A_y at A, force F_BD along BD at B, and P = 5 kN at C, then solve sum(M_A)=0, sum(F_x)=0, sum(F_y)=0."
+ },
+ "q_mex04_ese2025_75ac63_2_b": {
+  "nudge": "Check whether link BD is in tension (net section minus 12-mm pin holes) or compression (gross section) before computing average normal stress.",
+  "step": "Read link BD's cross-sectional dimensions from Fig. 2, subtract the 12-mm pin hole if BD is in tension, and divide F_BD by that area."
+ },
+ "q_mex04_ese2025_75ac63_2_c": {
+  "nudge": "Pin A carries the resultant pin force R_A = sqrt(A_x^2 + A_y^2); check Fig. 2's top/side views for single vs double shear.",
+  "step": "Compute R_A from A_x and A_y, find the 8-mm pin area pi*(8 mm)^2/4, and divide R_A by 1*A_pin (single) or 2*A_pin (double) per the clevis geometry."
+ },
+ "q_mex04_ese2025_75ac63_2_d": {
+  "nudge": "Pin B (12 mm diameter) transfers force F_BD between link ABC and link BD; check the side/top view for single or double shear.",
+  "step": "Compute A_pin = pi*(12 mm)^2/4, identify from Fig. 2 how many shear planes cross pin B, and evaluate tau = F_BD / (n * A_pin)."
+ },
+ "q_mex04_ese2025_75ac63_2_e": {
+  "nudge": "Bearing stress at bracket A equals the resultant pin force R_A divided by the projected contact area (total bracket thickness times 8-mm pin diameter).",
+  "step": "Read the bracket thickness at A from Fig. 2 (accounting for both ears if a clevis), multiply by 8 mm, and divide into R_A."
+ },
+ "q_mex04_ese2025_75ac63_2_f": {
+  "nudge": "At bracket D, the 12-mm pin transmits force F_BD onto the bracket ears.",
+  "step": "Find the bracket thickness at D from Fig. 2, compute the projected bearing area t * 12 mm (summing both ears if double shear), and divide into F_BD."
+ },
+ "q_mex04_ese2025_75ac63_3_a": {
+  "nudge": "Isolate rigid bar CDE by cutting steel rod AC, brass cylinder BD, and hinge pin E.",
+  "step": "Sketch bar CDE with vertical force F_AC from rod AC, vertical force F_BD from cylinder BD, and pin reactions E_x, E_y at hinge E."
+ },
+ "q_mex04_ese2025_75ac63_3_b": {
+  "nudge": "Compare the number of unknown vertical/pin forces on bar CDE against the independent 2D rigid-body equilibrium equations.",
+  "step": "Note that sum(M_E) = 0 relates F_AC and F_BD in one equation with two unknowns, meaning an extra compatibility equation is required (statically indeterminate)."
+ },
+ "q_mex04_ese2025_75ac63_3_c": {
+  "nudge": "Unconstrained thermal expansion of a bar of length L over temperature rise delta_T is delta_T_free = alpha * delta_T * L.",
+  "step": "Compute delta_T = 50 - 20 = 30 deg C, read brass length L_BD and alpha = 20.9e-6 /C from Fig. 3, and multiply alpha * delta_T * L_BD."
+ },
+ "q_mex04_ese2025_75ac63_3_d": {
+  "nudge": "Superposition releases the ground constraint at B so BD expands freely, then applies reaction R_B to restore compatibility with AC's elongation.",
+  "step": "Draw two sub-cases: (1) free thermal expansion of BD with zero load, and (2) mechanical deformation under R_B and R_A rotating rigid bar CDE about E."
+ },
+ "q_mex04_ese2025_75ac63_3_e": {
+  "nudge": "Rigid-bar rotation about hinge E relates the net vertical displacements at C and D by similar triangles: delta_C / L_EC = delta_D / L_ED.",
+  "step": "Write delta_D = delta_thermal_BD - R_B*L_BD/(E_b*A_b) and delta_C = R_A*L_AC/(E_s*A_s), then solve with sum(M_E) = 0."
+ },
+ "q_mex04_ese2025_75ac63_3_f": {
+  "nudge": "Net length change combines thermal expansion and mechanical axial deformation: delta = alpha*delta_T*L + F*L/(E*A).",
+  "step": "Substitute the reactions R_B (compression on BD) and R_A (tension on AC) into the net elongation formulas with consistent signs."
+ },
+ "q_mex04_ese2025_75ac63_4_a": {
+  "nudge": "Isolate shafts AB and CD from their fixed wall supports at A and D, showing unknown reaction torques T_A and T_D.",
+  "step": "Draw shaft AB with reaction T_A at A and flange torque at B, and shaft CD with applied torque T at C and reaction T_D at D."
+ },
+ "q_mex04_ese2025_75ac63_4_b": {
+  "nudge": "Once the two flanges lock together, a single axial torque equilibrium equation T_A + T_D = T cannot uniquely determine both T_A and T_D.",
+  "step": "Count the two unknown wall reaction torques (T_A and T_D) against the one torsional equilibrium equation to conclude indeterminacy."
+ },
+ "q_mex04_ese2025_75ac63_4_c": {
+  "nudge": "Shaft AB remains untwisted until flange C rotates through the entire 1.5-degree bolt clearance relative to flange B.",
+  "step": "Convert 1.5 deg to radians, compute J_CD = (pi/32)*d_CD^4, and solve T = phi * G * J_CD / L_CD."
+ },
+ "q_mex04_ese2025_75ac63_4_d": {
+  "nudge": "Beyond the 1.5-degree gap, both shafts resist the additional torque T_add = 200 N-m together with compatibility phi_C/D - phi_B/A = 1.5 deg.",
+  "step": "Write T_A + T_D = T_new and phi_C/D = T_D*L_CD/(G*J_CD) = phi_B/A + 1.5 deg, solve for T_D, and evaluate phi_C/D."
+ },
+ "q_mex04_ese2025_75ac63_4_e": {
+  "nudge": "Shaft AB twists only after the 1.5-degree bolt clearance closes, so phi_B/A = phi_C/D - 1.5 deg (or T_A * L_AB / (G * J_AB)).",
+  "step": "Use the twist compatibility relation phi_B/A = phi_C/D - 1.5 deg (or compute directly from T_A found in the coupled system)."
+ },
+ "q_mex04_ese2025_75ac63_4_f": {
+  "nudge": "Reaction torque T_D equals the initial torque needed to close the 1.5-deg gap plus CD's stiffness share of the extra 200 N-m.",
+  "step": "Compute T_A = phi_B/A * G * J_AB / L_AB and T_D = T_new - T_A using the twist angles from parts (d) and (e)."
+ },
+ "q_mex04_ese2025_75ac63_4_g": {
+  "nudge": "Maximum torsional shear stress in each solid shaft is tau = T * r / J = 16 * T / (pi * d^3).",
+  "step": "Plug T_A and d_AB = 30 mm into 16*T_A/(pi*d_AB^3) for tau_AB, and T_D and d_CD = 36 mm for tau_CD."
+ },
+ "q_mex04_ese2025_75ac63_4_h": {
+  "nudge": "When T_new is applied at flange B, the 1.5-degree clearance acts in the opposite sense: shaft AB twists first until 1.5 deg is reached.",
+  "step": "Check whether T_new exceeds the torque needed to twist AB by 1.5 deg; if so, enforce phi_B/A = phi_C/D + 1.5 deg with T_A + T_D = T_new."
+ },
+ "q_mex04_ese2025_75ac63_4_i": {
+  "nudge": "Compare the maximum shear stresses tau_AB and tau_CD (or safety factors against yield) under loading at C versus loading at B.",
+  "step": "Calculate tau_AB and tau_CD for the part (h) loading at B, then compare the peak stress in the two scenarios."
+ },
+ "q_mex04_ese2025_db20cc_1_a": {
+  "nudge": "Isolate beam AB from supports C and B and show the 30-kN/m UDL on AC, the 80-kN load at D, and unknown reactions at C and B.",
+  "step": "Sketch the beam with lengths 2 m (AC), 3 m (CD), and 2 m (DB), plus reaction arrows at pin/roller supports C and B."
+ },
+ "q_mex04_ese2025_db20cc_1_b": {
+  "nudge": "Overhanging beam reactions at C and B follow from sum(M_C) = 0 and sum(F_y) = 0.",
+  "step": "Replace the 30-kN/m UDL on the 2-m overhang AC with a 60-kN resultant at x = 1 m, then take moments about C to find R_B."
+ },
+ "q_mex04_ese2025_db20cc_1_c": {
+  "nudge": "On overhang AC, the 30-kN/m UDL makes shear V decrease linearly from 0 at A; reactions and point loads create vertical jumps.",
+  "step": "Evaluate V from x = 0 to 2 m (slope -30 kN/m), jump upward by R_C at C, stay flat to D, drop by 80 kN at D, and close to 0 at B."
+ },
+ "q_mex04_ese2025_db20cc_1_d": {
+  "nudge": "Integrate the SFD areas to build the BMD: linear shear on AC gives a parabola, while constant shear on CD and DB gives straight lines.",
+  "step": "Start at M(A) = 0, compute the triangular SFD area on AC for M(C), then add the rectangular areas on CD and DB."
+ },
+ "q_mex04_ese2025_db20cc_1_e": {
+  "nudge": "Maximum |V| is the largest absolute shear value on the SFD, and max |M| occurs at a support or zero-shear point on the BMD.",
+  "step": "Compare the shear magnitudes on AC, CD, and DB, and compare the bending moment magnitudes at C and D."
+ },
+ "q_mex04_ese2025_db20cc_1_f": {
+  "nudge": "Replacing the 30-kN/m UDL on AC with an equivalent 60-kN point load at x = 1 m makes shear constant on either side of x = 1 m.",
+  "step": "Keep V = 0 from A to x = 1 m, drop by 60 kN at x = 1 m, hold constant to C, and continue with the same jumps at C, D, and B."
+ },
+ "q_mex04_ese2025_db20cc_2_a": {
+  "nudge": "An FBD of the entire structure cuts away supports C and D while keeping internal pin B intact.",
+  "step": "Sketch members ABC and DB together with load P = 50x N at A, dimensions 160 mm and 120 mm, and reactions C_x, C_y, D_x, D_y."
+ },
+ "q_mex04_ese2025_db20cc_2_b": {
+  "nudge": "Disassembling the structure at internal pin B exposes equal-and-opposite pin forces B_x and B_y on ABC and DB.",
+  "step": "Draw member ABC with P at A, (B_x, B_y) at B, and (C_x, C_y) at C; draw member DB with (-B_x, -B_y) at B and (D_x, D_y) at D."
+ }
+}

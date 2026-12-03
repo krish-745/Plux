@@ -1,0 +1,1668 @@
+{
+ "stems": [
+  {
+   "id": "q_mex23_ese2025_2b0b3f_s7",
+   "from_source": "src_2b0b3f0d4bd5",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex23_tutorial_7f7713_sa",
+   "from_source": "src_7f77136c8a46",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex23_tutorial_7f7713_sb",
+   "from_source": "src_7f77136c8a46",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex23_tutorial_7f7713_sc",
+   "from_source": "src_7f77136c8a46",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex23_other_8c8ac5_s1",
+   "from_source": "src_8c8ac5115e70",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex23_other_8c8ac5_s2",
+   "from_source": "src_8c8ac5115e70",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex23_other_8c8ac5_s3",
+   "from_source": "src_8c8ac5115e70",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_mex23_tutorial_05ce9f_1",
+   "course_id": "MEX23",
+   "source_kind": "tutorial",
+   "from_source": "src_05ce9f8ccbc0",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bolt_preload_joint_stiffness",
+     "w": 0.5
+    },
+    {
+     "skill": "bolted_joint_external_load",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_tutorial_05ce9f_2",
+   "course_id": "MEX23",
+   "source_kind": "tutorial",
+   "from_source": "src_05ce9f8ccbc0",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bolted_joint_external_load",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_tutorial_05ce9f_3",
+   "course_id": "MEX23",
+   "source_kind": "tutorial",
+   "from_source": "src_05ce9f8ccbc0",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bolt_preload_joint_stiffness",
+     "w": 0.5
+    },
+    {
+     "skill": "bolted_joint_external_load",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_tutorial_05ce9f_4",
+   "course_id": "MEX23",
+   "source_kind": "tutorial",
+   "from_source": "src_05ce9f8ccbc0",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bolt_preload_joint_stiffness",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_tutorial_05ce9f_5",
+   "course_id": "MEX23",
+   "source_kind": "tutorial",
+   "from_source": "src_05ce9f8ccbc0",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fillet_weld_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_tutorial_05ce9f_6",
+   "course_id": "MEX23",
+   "source_kind": "tutorial",
+   "from_source": "src_05ce9f8ccbc0",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fillet_weld_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_tutorial_05ce9f_7",
+   "course_id": "MEX23",
+   "source_kind": "tutorial",
+   "from_source": "src_05ce9f8ccbc0",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "welded_joint_bending_torsion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_lab_295d2d_1",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_295d2d4d00df",
+   "exam": "Lab",
+   "year": null,
+   "number": "1",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_subassembly_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_ese2025_2b0b3f_1",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_2b0b3f0d4bd5",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1",
+   "marks": 6,
+   "paper_marks": 56,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lubrication_regimes_stribeck",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_ese2025_2b0b3f_2",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_2b0b3f0d4bd5",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2",
+   "marks": 6,
+   "paper_marks": 56,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "internal_expanding_shoe_brake",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_ese2025_2b0b3f_3",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_2b0b3f0d4bd5",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3",
+   "marks": 4,
+   "paper_marks": 56,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "key_shear_crushing_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_ese2025_2b0b3f_4",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_2b0b3f0d4bd5",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4",
+   "marks": 6,
+   "paper_marks": 56,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "shaft_combined_bending_torsion",
+     "w": 0.6
+    },
+    {
+     "skill": "shaft_fatigue_design",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_ese2025_2b0b3f_5",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_2b0b3f0d4bd5",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5",
+   "marks": 4,
+   "paper_marks": 56,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gear_tooth_bending_lewis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_ese2025_2b0b3f_6",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_2b0b3f0d4bd5",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6",
+   "marks": 14,
+   "paper_marks": 56,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rolling_bearing_selection",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_ese2025_2b0b3f_7_b",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_2b0b3f0d4bd5",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7(b)",
+   "marks": 4,
+   "paper_marks": 56,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_ese2025_2b0b3f_s7",
+   "tests": [
+    {
+     "skill": "internal_expanding_shoe_brake",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_ese2025_2b0b3f_7_c",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_2b0b3f0d4bd5",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7(c)",
+   "marks": 4,
+   "paper_marks": 56,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_ese2025_2b0b3f_s7",
+   "tests": [
+    {
+     "skill": "clutch_uniform_pressure_uniform_wear",
+     "w": 0.7
+    },
+    {
+     "skill": "brake_heat_generation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_ese2025_2b0b3f_7_d",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_2b0b3f0d4bd5",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7(d)",
+   "marks": 4,
+   "paper_marks": 56,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_ese2025_2b0b3f_s7",
+   "tests": [
+    {
+     "skill": "brake_heat_generation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_lab_4ef2ab_1",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_4ef2ab984496",
+   "exam": "Lab",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "friction_clutch_torque_capacity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_tutorial_7f7713_1",
+   "course_id": "MEX23",
+   "source_kind": "tutorial",
+   "from_source": "src_7f77136c8a46",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_tutorial_7f7713_sa",
+   "tests": [
+    {
+     "skill": "limits_tolerance_grades",
+     "w": 0.5
+    },
+    {
+     "skill": "fit_clearance_interference",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_tutorial_7f7713_2",
+   "course_id": "MEX23",
+   "source_kind": "tutorial",
+   "from_source": "src_7f77136c8a46",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_tutorial_7f7713_sa",
+   "tests": [
+    {
+     "skill": "fit_clearance_interference",
+     "w": 0.6
+    },
+    {
+     "skill": "limits_tolerance_grades",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_tutorial_7f7713_3",
+   "course_id": "MEX23",
+   "source_kind": "tutorial",
+   "from_source": "src_7f77136c8a46",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_tutorial_7f7713_sa",
+   "tests": [
+    {
+     "skill": "hole_shaft_basis_systems",
+     "w": 0.5
+    },
+    {
+     "skill": "limits_tolerance_grades",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_tutorial_7f7713_4",
+   "course_id": "MEX23",
+   "source_kind": "tutorial",
+   "from_source": "src_7f77136c8a46",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_tutorial_7f7713_sa",
+   "tests": [
+    {
+     "skill": "fit_clearance_interference",
+     "w": 0.5
+    },
+    {
+     "skill": "limits_tolerance_grades",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_tutorial_7f7713_5",
+   "course_id": "MEX23",
+   "source_kind": "tutorial",
+   "from_source": "src_7f77136c8a46",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_tutorial_7f7713_sa",
+   "tests": [
+    {
+     "skill": "hole_shaft_basis_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "limits_tolerance_grades",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_tutorial_7f7713_6",
+   "course_id": "MEX23",
+   "source_kind": "tutorial",
+   "from_source": "src_7f77136c8a46",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_tutorial_7f7713_sa",
+   "tests": [
+    {
+     "skill": "fit_clearance_interference",
+     "w": 0.5
+    },
+    {
+     "skill": "limits_tolerance_grades",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_tutorial_7f7713_7",
+   "course_id": "MEX23",
+   "source_kind": "tutorial",
+   "from_source": "src_7f77136c8a46",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_tutorial_7f7713_sa",
+   "tests": [
+    {
+     "skill": "hole_shaft_basis_systems",
+     "w": 0.5
+    },
+    {
+     "skill": "limits_tolerance_grades",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_tutorial_7f7713_8",
+   "course_id": "MEX23",
+   "source_kind": "tutorial",
+   "from_source": "src_7f77136c8a46",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "8",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_tutorial_7f7713_sa",
+   "tests": [
+    {
+     "skill": "limits_tolerance_grades",
+     "w": 0.5
+    },
+    {
+     "skill": "fit_clearance_interference",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_tutorial_7f7713_9",
+   "course_id": "MEX23",
+   "source_kind": "tutorial",
+   "from_source": "src_7f77136c8a46",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "9",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_tutorial_7f7713_sb",
+   "tests": [
+    {
+     "skill": "factor_of_safety_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_quiz_86d2dc_1",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_86d2dcb45ef6",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hole_shaft_basis_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "limits_tolerance_grades",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_quiz_86d2dc_2",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_86d2dcb45ef6",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "shaft_combined_bending_torsion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_quiz_86d2dc_3",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_86d2dcb45ef6",
+   "exam": "Quiz",
+   "year": null,
+   "number": "3",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fracture_wear_failure_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_quiz_86d2dc_4",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_86d2dcb45ef6",
+   "exam": "Quiz",
+   "year": null,
+   "number": "4",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "limits_tolerance_grades",
+     "w": 0.5
+    },
+    {
+     "skill": "hole_shaft_basis_systems",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_quiz_86d2dc_5",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_86d2dcb45ef6",
+   "exam": "Quiz",
+   "year": null,
+   "number": "5",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fracture_wear_failure_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_quiz_86d2dc_6",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_86d2dcb45ef6",
+   "exam": "Quiz",
+   "year": null,
+   "number": "6",
+   "marks": 10,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "endurance_limit_marin_factors",
+     "w": 0.5
+    },
+    {
+     "skill": "goodman_fluctuating_stress",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_lab2024_8a6b8a_1",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_8a6b8a0e3a56",
+   "exam": "Lab",
+   "year": 2024,
+   "number": "1",
+   "marks": 20,
+   "paper_marks": 20,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "friction_clutch_torque_capacity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_8c8ac5_1_i",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_8c8ac5115e70",
+   "exam": "Other",
+   "year": null,
+   "number": "1(i)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_other_8c8ac5_s1",
+   "tests": [
+    {
+     "skill": "limits_tolerance_grades",
+     "w": 0.5
+    },
+    {
+     "skill": "fit_clearance_interference",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_8c8ac5_1_ii",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_8c8ac5115e70",
+   "exam": "Other",
+   "year": null,
+   "number": "1(ii)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_other_8c8ac5_s1",
+   "tests": [
+    {
+     "skill": "limits_tolerance_grades",
+     "w": 0.5
+    },
+    {
+     "skill": "fit_clearance_interference",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_8c8ac5_1_iii",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_8c8ac5115e70",
+   "exam": "Other",
+   "year": null,
+   "number": "1(iii)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_other_8c8ac5_s1",
+   "tests": [
+    {
+     "skill": "limits_tolerance_grades",
+     "w": 0.5
+    },
+    {
+     "skill": "fit_clearance_interference",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_8c8ac5_3_a",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_8c8ac5115e70",
+   "exam": "Other",
+   "year": null,
+   "number": "3(a)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_other_8c8ac5_s3",
+   "tests": [
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.6
+    },
+    {
+     "skill": "factor_of_safety_design",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_8c8ac5_3_b",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_8c8ac5115e70",
+   "exam": "Other",
+   "year": null,
+   "number": "3(b)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_other_8c8ac5_s3",
+   "tests": [
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.6
+    },
+    {
+     "skill": "factor_of_safety_design",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_8c8ac5_4",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_8c8ac5115e70",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "endurance_limit_marin_factors",
+     "w": 0.4
+    },
+    {
+     "skill": "goodman_fluctuating_stress",
+     "w": 0.3
+    },
+    {
+     "skill": "fatigue_stress_concentration_kf",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_8c8ac5_5",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_8c8ac5115e70",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bolted_joint_external_load",
+     "w": 0.6
+    },
+    {
+     "skill": "bolt_preload_joint_stiffness",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_8c8ac5_6",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_8c8ac5115e70",
+   "exam": "Other",
+   "year": null,
+   "number": "6",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fracture_wear_failure_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_lab_90bd3d_1",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_90bd3db3666a",
+   "exam": "Lab",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gearbox_subassembly_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_lab_ae58cb_1",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_ae58cb5b8c53",
+   "exam": "Lab",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "screw_jack_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_lab_b69189_1",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_b691892a3a76",
+   "exam": "Lab",
+   "year": null,
+   "number": "1",
+   "marks": 10,
+   "paper_marks": 10,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "internal_expanding_shoe_brake",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_df7d6f_1",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_df7d6fd3b861",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": 7.5,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "shaft_combined_bending_torsion",
+     "w": 0.6
+    },
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_df7d6f_2",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_df7d6fd3b861",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": 7.5,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "key_shear_crushing_design",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_df7d6f_3",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_df7d6fd3b861",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "band_brake_torque",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_df7d6f_4",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_df7d6fd3b861",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lubrication_regimes_stribeck",
+     "w": 0.7
+    },
+    {
+     "skill": "fracture_wear_failure_design",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_df7d6f_5",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_df7d6fd3b861",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": 15,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "spur_gear_tooth_forces",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_df7d6f_6",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_df7d6fd3b861",
+   "exam": "Other",
+   "year": null,
+   "number": "6",
+   "marks": 2.5,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "tribology_friction_wear_test",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_df7d6f_7",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_df7d6fd3b861",
+   "exam": "Other",
+   "year": null,
+   "number": "7",
+   "marks": 2.5,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "friction_clutch_torque_capacity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_df7d6f_8",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_df7d6fd3b861",
+   "exam": "Other",
+   "year": null,
+   "number": "8",
+   "marks": 2.5,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stress_concentration_factor_kt",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_other_df7d6f_9",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_df7d6fd3b861",
+   "exam": "Other",
+   "year": null,
+   "number": "9",
+   "marks": 2.5,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "clutch_uniform_pressure_uniform_wear",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_assignment_f759df_2a",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_f759dfe5c438",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2a",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bolt_preload_joint_stiffness",
+     "w": 0.5
+    },
+    {
+     "skill": "bolted_joint_external_load",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_assignment_f759df_2b",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_f759dfe5c438",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2b",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bolted_joint_external_load",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_assignment_f759df_3",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_f759dfe5c438",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bolt_preload_joint_stiffness",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_assignment_f759df_4",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_f759dfe5c438",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bolted_joint_external_load",
+     "w": 0.5
+    },
+    {
+     "skill": "bolt_preload_joint_stiffness",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_assignment_f759df_5",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_f759dfe5c438",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fillet_weld_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_assignment_f759df_6",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_f759dfe5c438",
+   "exam": "Assignment",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fillet_weld_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_assignment_f759df_7",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_f759dfe5c438",
+   "exam": "Assignment",
+   "year": null,
+   "number": "7",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "welded_joint_bending_torsion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex23_assignment_f759df_2c",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_f759dfe5c438",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2c",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bolted_joint_external_load",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_mex23_ese2025_2b0b3f_7_a",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_2b0b3f0d4bd5",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "7(a)",
+   "marks": 4,
+   "paper_marks": 56,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_ese2025_2b0b3f_s7",
+   "missing": "brake inertia dynamometer test rig"
+  },
+  {
+   "id": "q_mex23_lab_3109e8_1",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_3109e8eef40f",
+   "exam": "Lab",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "CREO 3D modelling of an IC engine assembly"
+  },
+  {
+   "id": "q_mex23_lab_44626e_1",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_44626e587c6e",
+   "exam": "Lab",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "SOLIDWORKS 3D modelling from orthographic views"
+  },
+  {
+   "id": "q_mex23_quiz_86d2dc_7",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_86d2dcb45ef6",
+   "exam": "Quiz",
+   "year": null,
+   "number": "7",
+   "marks": 5,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "CAD steps for meshing spur gears"
+  },
+  {
+   "id": "q_mex23_other_8c8ac5_2_a",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_8c8ac5115e70",
+   "exam": "Other",
+   "year": null,
+   "number": "2(a)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_other_8c8ac5_s2",
+   "missing": "direct shear stress in pins"
+  },
+  {
+   "id": "q_mex23_other_8c8ac5_2_b",
+   "course_id": "MEX23",
+   "source_kind": "pyq",
+   "from_source": "src_8c8ac5115e70",
+   "exam": "Other",
+   "year": null,
+   "number": "2(b)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex23_other_8c8ac5_s2",
+   "missing": "direct bearing stress in pins"
+  },
+  {
+   "id": "q_mex23_lab_910b32_1",
+   "course_id": "MEX23",
+   "source_kind": "assignment",
+   "from_source": "src_910b32656286",
+   "exam": "Lab",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "3D CAD modelling from orthographic projections"
+  }
+ ]
+}

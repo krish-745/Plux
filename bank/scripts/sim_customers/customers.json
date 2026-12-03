@@ -1,0 +1,764 @@
+[
+  {
+    "id": "customer_01",
+    "level": "easy",
+    "persona": {
+      "role": "a bakery manager",
+      "context": "I work as a bakery manager at a neighborhood bakery. Part of my work involves coordinating ingredient deliveries. My routine changes when other people need something at short notice."
+    },
+    "facts": [
+      {
+        "id": "behavior",
+        "triggers": [
+          "last time",
+          "recently",
+          "what happened",
+          "walk me through"
+        ],
+        "answer": "I called two suppliers after flour arrived late.",
+        "sample_question": "What happened the last time?"
+      },
+      {
+        "id": "workaround",
+        "triggers": [
+          "how did you manage",
+          "what did you use",
+          "workaround",
+          "how did you keep track"
+        ],
+        "answer": "I keep a handwritten delivery calendar.",
+        "sample_question": "How did you manage that?"
+      },
+      {
+        "id": "cost",
+        "triggers": [
+          "how long",
+          "what did it cost",
+          "what did you spend",
+          "time did"
+        ],
+        "answer": "I spent forty minutes checking orders.",
+        "sample_question": "How long did that take?"
+      },
+      {
+        "id": "decision",
+        "triggers": [
+          "who decided",
+          "who approves",
+          "who makes",
+          "who signs off"
+        ],
+        "answer": "The bakery owner approves supplier changes.",
+        "sample_question": "Who decided about that?"
+      },
+      {
+        "id": "dropped",
+        "triggers": [
+          "what did you try",
+          "what else did you try",
+          "stopped using",
+          "dropped"
+        ],
+        "answer": "I tried a shared spreadsheet but stopped when updates lagged.",
+        "sample_question": "What else did you try?"
+      }
+    ],
+    "deflections": {
+      "pitching": "I would rather describe what I do today.",
+      "leading": "I cannot say that is how I experienced it.",
+      "hypothetical": "I can tell you what happened before instead."
+    },
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ]
+  },
+  {
+    "id": "customer_02",
+    "level": "easy",
+    "persona": {
+      "role": "a volunteer coordinator",
+      "context": "I work as a volunteer coordinator at a community garden. Part of my work involves filling weekend shifts. My routine changes when other people need something at short notice."
+    },
+    "facts": [
+      {
+        "id": "behavior",
+        "triggers": [
+          "last time",
+          "recently",
+          "what happened",
+          "walk me through"
+        ],
+        "answer": "I called three volunteers when a shift went uncovered.",
+        "sample_question": "What happened the last time?"
+      },
+      {
+        "id": "workaround",
+        "triggers": [
+          "how did you manage",
+          "what did you use",
+          "workaround",
+          "how did you keep track"
+        ],
+        "answer": "I keep a paper list of substitute helpers.",
+        "sample_question": "How did you manage that?"
+      },
+      {
+        "id": "cost",
+        "triggers": [
+          "how long",
+          "what did it cost",
+          "what did you spend",
+          "time did"
+        ],
+        "answer": "I spent an hour finding coverage.",
+        "sample_question": "How long did that take?"
+      },
+      {
+        "id": "decision",
+        "triggers": [
+          "who decided",
+          "who approves",
+          "who makes",
+          "who signs off"
+        ],
+        "answer": "The garden committee approves the schedule.",
+        "sample_question": "Who decided about that?"
+      },
+      {
+        "id": "dropped",
+        "triggers": [
+          "what did you try",
+          "what else did you try",
+          "stopped using",
+          "dropped"
+        ],
+        "answer": "I tried a group chat but dropped it after replies got buried.",
+        "sample_question": "What else did you try?"
+      }
+    ],
+    "deflections": {
+      "pitching": "I would rather describe what I do today.",
+      "leading": "I cannot say that is how I experienced it.",
+      "hypothetical": "I can tell you what happened before instead."
+    },
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ]
+  },
+  {
+    "id": "customer_03",
+    "level": "easy",
+    "persona": {
+      "role": "a bicycle mechanic",
+      "context": "I work as a bicycle mechanic at a small repair shop. Part of my work involves tracking spare parts. My routine changes when other people need something at short notice."
+    },
+    "facts": [
+      {
+        "id": "behavior",
+        "triggers": [
+          "last time",
+          "recently",
+          "what happened",
+          "walk me through"
+        ],
+        "answer": "I checked three drawers for a brake cable.",
+        "sample_question": "What happened the last time?"
+      },
+      {
+        "id": "workaround",
+        "triggers": [
+          "how did you manage",
+          "what did you use",
+          "workaround",
+          "how did you keep track"
+        ],
+        "answer": "I mark low stock on a whiteboard.",
+        "sample_question": "How did you manage that?"
+      },
+      {
+        "id": "cost",
+        "triggers": [
+          "how long",
+          "what did it cost",
+          "what did you spend",
+          "time did"
+        ],
+        "answer": "I lost twenty minutes searching for parts.",
+        "sample_question": "How long did that take?"
+      },
+      {
+        "id": "decision",
+        "triggers": [
+          "who decided",
+          "who approves",
+          "who makes",
+          "who signs off"
+        ],
+        "answer": "The shop owner decides when to reorder.",
+        "sample_question": "Who decided about that?"
+      },
+      {
+        "id": "dropped",
+        "triggers": [
+          "what did you try",
+          "what else did you try",
+          "stopped using",
+          "dropped"
+        ],
+        "answer": "I tried a stock app but stopped after duplicate entries.",
+        "sample_question": "What else did you try?"
+      }
+    ],
+    "deflections": {
+      "pitching": "I would rather describe what I do today.",
+      "leading": "I cannot say that is how I experienced it.",
+      "hypothetical": "I can tell you what happened before instead."
+    },
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ]
+  },
+  {
+    "id": "customer_04",
+    "level": "easy",
+    "persona": {
+      "role": "a library assistant",
+      "context": "I work as a library assistant at a local library. Part of my work involves handling room bookings. My routine changes when other people need something at short notice."
+    },
+    "facts": [
+      {
+        "id": "behavior",
+        "triggers": [
+          "last time",
+          "recently",
+          "what happened",
+          "walk me through"
+        ],
+        "answer": "I phoned a visitor after two bookings overlapped.",
+        "sample_question": "What happened the last time?"
+      },
+      {
+        "id": "workaround",
+        "triggers": [
+          "how did you manage",
+          "what did you use",
+          "workaround",
+          "how did you keep track"
+        ],
+        "answer": "I keep a printed schedule beside the desk.",
+        "sample_question": "How did you manage that?"
+      },
+      {
+        "id": "cost",
+        "triggers": [
+          "how long",
+          "what did it cost",
+          "what did you spend",
+          "time did"
+        ],
+        "answer": "I spent half an hour resolving a clash.",
+        "sample_question": "How long did that take?"
+      },
+      {
+        "id": "decision",
+        "triggers": [
+          "who decided",
+          "who approves",
+          "who makes",
+          "who signs off"
+        ],
+        "answer": "The library supervisor approves booking rules.",
+        "sample_question": "Who decided about that?"
+      },
+      {
+        "id": "dropped",
+        "triggers": [
+          "what did you try",
+          "what else did you try",
+          "stopped using",
+          "dropped"
+        ],
+        "answer": "I tried an online calendar but abandoned it when staff missed changes.",
+        "sample_question": "What else did you try?"
+      }
+    ],
+    "deflections": {
+      "pitching": "I would rather describe what I do today.",
+      "leading": "I cannot say that is how I experienced it.",
+      "hypothetical": "I can tell you what happened before instead."
+    },
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ]
+  },
+  {
+    "id": "customer_05",
+    "level": "medium",
+    "persona": {
+      "role": "a market stallholder",
+      "context": "I work as a market stallholder at a produce stall. Part of my work involves estimating daily demand. My routine changes when other people need something at short notice."
+    },
+    "facts": [
+      {
+        "id": "behavior",
+        "triggers": [
+          "last time",
+          "recently",
+          "what happened",
+          "walk me through"
+        ],
+        "answer": "I brought extra tomatoes home after a quiet day.",
+        "sample_question": "What happened the last time?"
+      },
+      {
+        "id": "workaround",
+        "triggers": [
+          "how did you manage",
+          "what did you use",
+          "workaround",
+          "how did you keep track"
+        ],
+        "answer": "I note unsold produce in a pocket book.",
+        "sample_question": "How did you manage that?"
+      },
+      {
+        "id": "cost",
+        "triggers": [
+          "how long",
+          "what did it cost",
+          "what did you spend",
+          "time did"
+        ],
+        "answer": "I lost the value of a crate of tomatoes.",
+        "sample_question": "How long did that take?"
+      },
+      {
+        "id": "decision",
+        "triggers": [
+          "who decided",
+          "who approves",
+          "who makes",
+          "who signs off"
+        ],
+        "answer": "The stallholder chooses the next order.",
+        "sample_question": "Who decided about that?"
+      },
+      {
+        "id": "dropped",
+        "triggers": [
+          "what did you try",
+          "what else did you try",
+          "stopped using",
+          "dropped"
+        ],
+        "answer": "I tried ordering by last week alone but stopped after weather changed demand.",
+        "sample_question": "What else did you try?"
+      }
+    ],
+    "deflections": {
+      "pitching": "I would rather describe what I do today.",
+      "leading": "I cannot say that is how I experienced it.",
+      "hypothetical": "I can tell you what happened before instead."
+    },
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ]
+  },
+  {
+    "id": "customer_06",
+    "level": "medium",
+    "persona": {
+      "role": "a music teacher",
+      "context": "I work as a music teacher at a neighborhood studio. Part of my work involves arranging lesson materials. My routine changes when other people need something at short notice."
+    },
+    "facts": [
+      {
+        "id": "behavior",
+        "triggers": [
+          "last time",
+          "recently",
+          "what happened",
+          "walk me through"
+        ],
+        "answer": "I photocopied exercises before a lesson.",
+        "sample_question": "What happened the last time?"
+      },
+      {
+        "id": "workaround",
+        "triggers": [
+          "how did you manage",
+          "what did you use",
+          "workaround",
+          "how did you keep track"
+        ],
+        "answer": "I stores spare sheets in labeled folders.",
+        "sample_question": "How did you manage that?"
+      },
+      {
+        "id": "cost",
+        "triggers": [
+          "how long",
+          "what did it cost",
+          "what did you spend",
+          "time did"
+        ],
+        "answer": "I spent fifteen minutes locating a missing exercise.",
+        "sample_question": "How long did that take?"
+      },
+      {
+        "id": "decision",
+        "triggers": [
+          "who decided",
+          "who approves",
+          "who makes",
+          "who signs off"
+        ],
+        "answer": "The teacher chooses the materials.",
+        "sample_question": "Who decided about that?"
+      },
+      {
+        "id": "dropped",
+        "triggers": [
+          "what did you try",
+          "what else did you try",
+          "stopped using",
+          "dropped"
+        ],
+        "answer": "I tried a shared drive but stopped when files were named inconsistently.",
+        "sample_question": "What else did you try?"
+      }
+    ],
+    "deflections": {
+      "pitching": "I would rather describe what I do today.",
+      "leading": "I cannot say that is how I experienced it.",
+      "hypothetical": "I can tell you what happened before instead."
+    },
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ]
+  },
+  {
+    "id": "customer_07",
+    "level": "medium",
+    "persona": {
+      "role": "a community cook",
+      "context": "I work as a community cook at a shared kitchen. Part of my work involves planning meals for events. My routine changes when other people need something at short notice."
+    },
+    "facts": [
+      {
+        "id": "behavior",
+        "triggers": [
+          "last time",
+          "recently",
+          "what happened",
+          "walk me through"
+        ],
+        "answer": "I changed a menu after counting fewer helpers.",
+        "sample_question": "What happened the last time?"
+      },
+      {
+        "id": "workaround",
+        "triggers": [
+          "how did you manage",
+          "what did you use",
+          "workaround",
+          "how did you keep track"
+        ],
+        "answer": "I keep a paper list of dietary needs.",
+        "sample_question": "How did you manage that?"
+      },
+      {
+        "id": "cost",
+        "triggers": [
+          "how long",
+          "what did it cost",
+          "what did you spend",
+          "time did"
+        ],
+        "answer": "I spent an extra hour revising the meal plan.",
+        "sample_question": "How long did that take?"
+      },
+      {
+        "id": "decision",
+        "triggers": [
+          "who decided",
+          "who approves",
+          "who makes",
+          "who signs off"
+        ],
+        "answer": "The event organizer signs off the menu.",
+        "sample_question": "Who decided about that?"
+      },
+      {
+        "id": "dropped",
+        "triggers": [
+          "what did you try",
+          "what else did you try",
+          "stopped using",
+          "dropped"
+        ],
+        "answer": "I tried a group poll but dropped it when replies arrived too late.",
+        "sample_question": "What else did you try?"
+      }
+    ],
+    "deflections": {
+      "pitching": "I would rather describe what I do today.",
+      "leading": "I cannot say that is how I experienced it.",
+      "hypothetical": "I can tell you what happened before instead."
+    },
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ]
+  },
+  {
+    "id": "customer_08",
+    "level": "hard",
+    "persona": {
+      "role": "a building caretaker",
+      "context": "I work as a building caretaker at a small apartment building. Part of my work involves scheduling repairs. My routine changes when other people need something at short notice."
+    },
+    "facts": [
+      {
+        "id": "behavior",
+        "triggers": [
+          "last time",
+          "recently",
+          "what happened",
+          "walk me through"
+        ],
+        "answer": "I called a plumber twice about a leaking tap.",
+        "sample_question": "What happened the last time?"
+      },
+      {
+        "id": "workaround",
+        "triggers": [
+          "how did you manage",
+          "what did you use",
+          "workaround",
+          "how did you keep track"
+        ],
+        "answer": "I keep maintenance requests in a notebook.",
+        "sample_question": "How did you manage that?",
+        "requires": "behavior"
+      },
+      {
+        "id": "cost",
+        "triggers": [
+          "how long",
+          "what did it cost",
+          "what did you spend",
+          "time did"
+        ],
+        "answer": "I spent thirty minutes chasing an appointment.",
+        "sample_question": "How long did that take?",
+        "requires": "workaround"
+      },
+      {
+        "id": "decision",
+        "triggers": [
+          "who decided",
+          "who approves",
+          "who makes",
+          "who signs off"
+        ],
+        "answer": "The building committee approves repair spending.",
+        "sample_question": "Who decided about that?",
+        "requires": "cost"
+      },
+      {
+        "id": "dropped",
+        "triggers": [
+          "what did you try",
+          "what else did you try",
+          "stopped using",
+          "dropped"
+        ],
+        "answer": "I tried an email thread but stopped because requests were hard to find.",
+        "sample_question": "What else did you try?",
+        "requires": "decision"
+      }
+    ],
+    "deflections": {
+      "pitching": "I would rather describe what I do today.",
+      "leading": "I cannot say that is how I experienced it.",
+      "hypothetical": "I can tell you what happened before instead."
+    },
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ]
+  },
+  {
+    "id": "customer_09",
+    "level": "hard",
+    "persona": {
+      "role": "a freelance illustrator",
+      "context": "I work as a freelance illustrator at a home studio. Part of my work involves following up on invoices. My routine changes when other people need something at short notice."
+    },
+    "facts": [
+      {
+        "id": "behavior",
+        "triggers": [
+          "last time",
+          "recently",
+          "what happened",
+          "walk me through"
+        ],
+        "answer": "I sent a second email about an overdue invoice.",
+        "sample_question": "What happened the last time?"
+      },
+      {
+        "id": "workaround",
+        "triggers": [
+          "how did you manage",
+          "what did you use",
+          "workaround",
+          "how did you keep track"
+        ],
+        "answer": "I use calendar reminders for due dates.",
+        "sample_question": "How did you manage that?",
+        "requires": "behavior"
+      },
+      {
+        "id": "cost",
+        "triggers": [
+          "how long",
+          "what did it cost",
+          "what did you spend",
+          "time did"
+        ],
+        "answer": "I waited three extra weeks for payment.",
+        "sample_question": "How long did that take?",
+        "requires": "workaround"
+      },
+      {
+        "id": "decision",
+        "triggers": [
+          "who decided",
+          "who approves",
+          "who makes",
+          "who signs off"
+        ],
+        "answer": "The client finance contact authorizes payment.",
+        "sample_question": "Who decided about that?",
+        "requires": "cost"
+      },
+      {
+        "id": "dropped",
+        "triggers": [
+          "what did you try",
+          "what else did you try",
+          "stopped using",
+          "dropped"
+        ],
+        "answer": "I tried weekly manual checks but stopped after missing a week.",
+        "sample_question": "What else did you try?",
+        "requires": "decision"
+      }
+    ],
+    "deflections": {
+      "pitching": "I would rather describe what I do today.",
+      "leading": "I cannot say that is how I experienced it.",
+      "hypothetical": "I can tell you what happened before instead."
+    },
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ]
+  },
+  {
+    "id": "customer_10",
+    "level": "hard",
+    "persona": {
+      "role": "a sports club organizer",
+      "context": "I work as a sports club organizer at an amateur club. Part of my work involves finding practice space. My routine changes when other people need something at short notice."
+    },
+    "facts": [
+      {
+        "id": "behavior",
+        "triggers": [
+          "last time",
+          "recently",
+          "what happened",
+          "walk me through"
+        ],
+        "answer": "I called two venues after a hall booking fell through.",
+        "sample_question": "What happened the last time?"
+      },
+      {
+        "id": "workaround",
+        "triggers": [
+          "how did you manage",
+          "what did you use",
+          "workaround",
+          "how did you keep track"
+        ],
+        "answer": "I keep a list of backup halls.",
+        "sample_question": "How did you manage that?",
+        "requires": "behavior"
+      },
+      {
+        "id": "cost",
+        "triggers": [
+          "how long",
+          "what did it cost",
+          "what did you spend",
+          "time did"
+        ],
+        "answer": "I spent two hours rearranging practice.",
+        "sample_question": "How long did that take?",
+        "requires": "workaround"
+      },
+      {
+        "id": "decision",
+        "triggers": [
+          "who decided",
+          "who approves",
+          "who makes",
+          "who signs off"
+        ],
+        "answer": "The club treasurer approves venue fees.",
+        "sample_question": "Who decided about that?",
+        "requires": "cost"
+      },
+      {
+        "id": "dropped",
+        "triggers": [
+          "what did you try",
+          "what else did you try",
+          "stopped using",
+          "dropped"
+        ],
+        "answer": "I tried booking a month ahead but dropped it when fixtures changed.",
+        "sample_question": "What else did you try?",
+        "requires": "decision"
+      }
+    ],
+    "deflections": {
+      "pitching": "I would rather describe what I do today.",
+      "leading": "I cannot say that is how I experienced it.",
+      "hypothetical": "I can tell you what happened before instead."
+    },
+    "skills": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ]
+  }
+]

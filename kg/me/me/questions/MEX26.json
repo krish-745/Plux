@@ -1,0 +1,1050 @@
+{
+ "stems": [
+  {
+   "id": "q_mex26_other_375eb9_s1",
+   "from_source": "src_375eb9b280d1",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex26_mse2025_45ed6b_s1",
+   "from_source": "src_45ed6bd5d7dc",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex26_mse2025_45ed6b_s4",
+   "from_source": "src_45ed6bd5d7dc",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex26_ese2025_8d02c1_s1",
+   "from_source": "src_8d02c1815476",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex26_ese2025_8d02c1_s5",
+   "from_source": "src_8d02c1815476",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_mex26_lab2025_05c83f_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_05c83fd2a3a9",
+   "exam": "Lab",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "composite_trapezoid_simpson",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_lab2025_061ac2_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_061ac2fe8ab1",
+   "exam": "Lab",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gauss_quadrature",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_lab2025_185af1_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_185af1ee6f7a",
+   "exam": "Lab",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "composite_trapezoid_simpson",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_lab2025_1c7776_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_1c777653288c",
+   "exam": "Lab",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "newton_difference_interpolation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_assignment2025_225176_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_2251765d456e",
+   "exam": "Assignment",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "cramers_rule_small_systems",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_lab2025_2b52a8_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_2b52a8f438e9",
+   "exam": "Lab",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gauss_elimination_pivoting",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_lab2025_2f9c9c_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_2f9c9c1f7b4c",
+   "exam": "Lab",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "finite_difference_bvp",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_other_375eb9_1_a",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_375eb9b280d1",
+   "exam": "Other",
+   "year": null,
+   "number": "1(a)",
+   "marks": 5,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex26_other_375eb9_s1",
+   "tests": [
+    {
+     "skill": "newton_difference_interpolation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_other_375eb9_1_b",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_375eb9b280d1",
+   "exam": "Other",
+   "year": null,
+   "number": "1(b)",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex26_other_375eb9_s1",
+   "tests": [
+    {
+     "skill": "newton_difference_interpolation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_mse2025_45ed6b_1_a",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_45ed6bd5d7dc",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex26_mse2025_45ed6b_s1",
+   "tests": [
+    {
+     "skill": "jacobi_gauss_seidel_iteration",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_mse2025_45ed6b_1_b",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_45ed6bd5d7dc",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "1(b)",
+   "marks": null,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex26_mse2025_45ed6b_s1",
+   "tests": [
+    {
+     "skill": "jacobi_gauss_seidel_iteration",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_mse2025_45ed6b_2",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_45ed6bd5d7dc",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "secant_method",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_mse2025_45ed6b_3",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_45ed6bd5d7dc",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "newton_raphson_method",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_mse2025_45ed6b_4_a",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_45ed6bd5d7dc",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4(a)",
+   "marks": null,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex26_mse2025_45ed6b_s4",
+   "tests": [
+    {
+     "skill": "finite_difference_formulae",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_mse2025_45ed6b_4_b",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_45ed6bd5d7dc",
+   "exam": "MSE",
+   "year": 2025,
+   "number": "4(b)",
+   "marks": null,
+   "paper_marks": 40,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex26_mse2025_45ed6b_s4",
+   "tests": [
+    {
+     "skill": "finite_difference_formulae",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_lab2025_48b49e_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_48b49e52b852",
+   "exam": "Lab",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "euler_forward_method",
+     "w": 0.6
+    },
+    {
+     "skill": "stiff_odes_stability",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_lab2025_48b49e_2",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_48b49e52b852",
+   "exam": "Lab",
+   "year": 2025,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stiff_odes_stability",
+     "w": 0.6
+    },
+    {
+     "skill": "euler_forward_method",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_assignment2025_596b76_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_596b76057c87",
+   "exam": "Assignment",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "newton_raphson_method",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_lab2025_5b41be_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_5b41be349fbd",
+   "exam": "Lab",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ivp_systems_multivariable",
+     "w": 0.5
+    },
+    {
+     "skill": "stiff_odes_stability",
+     "w": 0.3
+    },
+    {
+     "skill": "cramers_rule_small_systems",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_lab2025_62a928_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_62a92835aaa1",
+   "exam": "Lab",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "shooting_method",
+     "w": 0.7
+    },
+    {
+     "skill": "runge_kutta_fourth_order",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_other_7c3a3b_1",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_7c3a3b1b43e1",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "composite_trapezoid_simpson",
+     "w": 0.67
+    },
+    {
+     "skill": "gauss_quadrature",
+     "w": 0.33
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_other_7c3a3b_2",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_7c3a3b1b43e1",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "composite_trapezoid_simpson",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_assignment2025_882c5c_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_882c5c4b5b82",
+   "exam": "Assignment",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "newton_raphson_method",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_lab2025_8a36ec_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_8a36ecc1c314",
+   "exam": "Lab",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gauss_quadrature",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_assignment2025_8c6784_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_8c6784d6feb6",
+   "exam": "Assignment",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "regula_falsi_method",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_ese2025_8d02c1_1_a",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_8d02c1815476",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(a)",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex26_ese2025_8d02c1_s1",
+   "tests": [
+    {
+     "skill": "newton_difference_interpolation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_ese2025_8d02c1_1_b",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_8d02c1815476",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1(b)",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex26_ese2025_8d02c1_s1",
+   "tests": [
+    {
+     "skill": "newton_difference_interpolation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_ese2025_8d02c1_2",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_8d02c1815476",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "composite_trapezoid_simpson",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_ese2025_8d02c1_3",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_8d02c1815476",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gauss_quadrature",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_ese2025_8d02c1_4",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_8d02c1815476",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ivp_systems_multivariable",
+     "w": 0.4
+    },
+    {
+     "skill": "euler_forward_method",
+     "w": 0.3
+    },
+    {
+     "skill": "stiff_odes_stability",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_ese2025_8d02c1_5_a",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_8d02c1815476",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(a)",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex26_ese2025_8d02c1_s5",
+   "tests": [
+    {
+     "skill": "runge_kutta_fourth_order",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_ese2025_8d02c1_5_b",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_8d02c1815476",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5(b)",
+   "marks": null,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex26_ese2025_8d02c1_s5",
+   "tests": [
+    {
+     "skill": "runge_kutta_fourth_order",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_ese2025_8d02c1_6",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_8d02c1815476",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "6",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "finite_difference_bvp",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_assignment_9a8187_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_9a81873f42b1",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "jacobi_gauss_seidel_iteration",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_assignment_9a8187_2",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_9a81873f42b1",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sor_relaxation_factor",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_assignment_a24c39_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_a24c391acfba",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lu_decomposition_inversion",
+     "w": 0.5
+    },
+    {
+     "skill": "gauss_elimination_pivoting",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_other_a7964e_1",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_a7964ed06067",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "euler_forward_method",
+     "w": 0.34
+    },
+    {
+     "skill": "predictor_corrector_method",
+     "w": 0.33
+    },
+    {
+     "skill": "runge_kutta_fourth_order",
+     "w": 0.33
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_other_a7964e_2",
+   "course_id": "MEX26",
+   "source_kind": "pyq",
+   "from_source": "src_a7964ed06067",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "shooting_method",
+     "w": 0.6
+    },
+    {
+     "skill": "runge_kutta_fourth_order",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_assignment2025_b15272_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_b15272467d67",
+   "exam": "Assignment",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bisection_method",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_lab2025_ccecd6_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_ccecd62712ad",
+   "exam": "Lab",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "predictor_corrector_method",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_assignment_daa80d_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_daa80df9bff5",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "lu_decomposition_inversion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_lab2025_f524b9_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_f524b9ffa439",
+   "exam": "Lab",
+   "year": 2025,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "runge_kutta_fourth_order",
+     "w": 0.6
+    },
+    {
+     "skill": "ivp_systems_multivariable",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex26_assignment_fa291d_1",
+   "course_id": "MEX26",
+   "source_kind": "assignment",
+   "from_source": "src_fa291d96e467",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "code",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "gauss_elimination_pivoting",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": []
+}

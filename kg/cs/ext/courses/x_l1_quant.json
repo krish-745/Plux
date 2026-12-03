@@ -1,0 +1,79 @@
+{
+ "course_id": "x_l1_quant",
+ "course_name": "Quant",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_mental_arithmetic",
+   "name": "Mental Arithmetic",
+   "children": [
+    {
+     "id": "x_speed_arithmetic",
+     "name": "Speed arithmetic"
+    },
+    {
+     "id": "x_fractions_and_percentages",
+     "name": "Fractions and percentages"
+    },
+    {
+     "id": "x_number_sequence_patterns",
+     "name": "Number sequence patterns"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_estimation",
+   "name": "Estimation",
+   "children": [
+    {
+     "id": "x_fermi_estimation",
+     "name": "Fermi estimation"
+    },
+    {
+     "id": "x_estimation_sanity_checks",
+     "name": "Estimation sanity checks"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_market_making",
+   "name": "Market Making",
+   "children": [
+    {
+     "id": "x_two_sided_quotes",
+     "name": "Two-sided quotes"
+    },
+    {
+     "id": "x_inventory_skew",
+     "name": "Inventory skew"
+    },
+    {
+     "id": "x_updating_quotes_on_order_flow",
+     "name": "Updating quotes on order flow"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_options_and_betting",
+   "name": "Options and Betting",
+   "children": [
+    {
+     "id": "x_option_payoffs_and_profit",
+     "name": "Option payoffs and profit"
+    },
+    {
+     "id": "x_put_call_parity",
+     "name": "Put-call parity"
+    },
+    {
+     "id": "x_kelly_sizing",
+     "name": "Kelly sizing"
+    }
+   ]
+  }
+ ]
+}

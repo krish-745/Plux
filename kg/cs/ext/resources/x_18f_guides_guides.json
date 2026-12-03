@@ -1,0 +1,837 @@
+{
+ "course": {
+  "id": "x_18f_guides_guides",
+  "name": "18F Guides",
+  "url": null,
+  "licence": null,
+  "item": "18f_guides:guides"
+ },
+ "resources": [
+  {
+   "id": "r_1ac86ba2074d",
+   "title": "checklist",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/checklist.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_1ac86ba2074d",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55a427ef1638",
+   "title": "color",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/color.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_55a427ef1638",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d8dbced40820",
+   "title": "forms",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/forms.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d8dbced40820",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02385a6981e7",
+   "title": "headings",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/headings.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_02385a6981e7",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1df80cdd12df",
+   "title": "images",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/images.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_1df80cdd12df",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44bb135edd20",
+   "title": "keyboard",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/keyboard.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_44bb135edd20",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f71ddf706b4d",
+   "title": "landmarks",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/landmarks.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_f71ddf706b4d",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7db87ce2ba6",
+   "title": "tables",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/accessibility/tables.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_c7db87ce2ba6",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3177ef58998b",
+   "title": "18f agile based project approach",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/agile/18f-agile-based-project-approach.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_3177ef58998b",
+   "covers": [
+    {
+     "skill": "agile_manifesto",
+     "w": 0.5
+    },
+    {
+     "skill": "agile_vs_waterfall",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90bfb43fa6ee",
+   "title": "agile fundamentals",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/agile/agile-fundamentals.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_90bfb43fa6ee",
+   "covers": [
+    {
+     "skill": "scrum_events",
+     "w": 0.5
+    },
+    {
+     "skill": "continuous_improvement",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6437a1f5c6d3",
+   "title": "agile is a thing already",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/agile/agile-is-a-thing-already.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_6437a1f5c6d3",
+   "covers": [
+    {
+     "skill": "agile_manifesto",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9295c133a113",
+   "title": "agile is something you are not something you do",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/agile/agile-is-something-you-are-not-something-you-do.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_9295c133a113",
+   "covers": [
+    {
+     "skill": "agile_manifesto",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96f934092173",
+   "title": "agile lexicon",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/agile/agile-lexicon.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_96f934092173",
+   "covers": [
+    {
+     "skill": "agile_manifesto",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0d0a4e726b5c",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/agile/introduction.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_0d0a4e726b5c",
+   "covers": [
+    {
+     "skill": "agile_vs_waterfall",
+     "w": 0.5
+    },
+    {
+     "skill": "agile_manifesto",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a0aadd94b95",
+   "title": "modern software product development",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/agile/modern-software-product-development.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_4a0aadd94b95",
+   "covers": [
+    {
+     "skill": "agile_vs_waterfall",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbbfc0d66c40",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/derisking-government-tech/home/introduction.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_dbbfc0d66c40",
+   "covers": [
+    {
+     "skill": "risk_management",
+     "w": 0.4
+    },
+    {
+     "skill": "software_crisis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c693ade88ea7",
+   "title": "principles",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/derisking-government-tech/home/principles.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_c693ade88ea7",
+   "covers": [
+    {
+     "skill": "scrum_roles",
+     "w": 0.3
+    },
+    {
+     "skill": "continuous_integration_refactoring",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f8a061fb180",
+   "title": "quality indicators",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/derisking-government-tech/resources/quality-indicators.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_9f8a061fb180",
+   "covers": [
+    {
+     "skill": "sqa",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d820692d6db8",
+   "title": "code review",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/eng-hiring/interviews/code-review.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d820692d6db8",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ef70c86bce0",
+   "title": "css",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/languages-runtimes/css.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_6ef70c86bce0",
+   "covers": [
+    {
+     "skill": "x_css_flexbox_grid",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d9031475e4b8",
+   "title": "language selection",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/languages-runtimes/language-selection.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d9031475e4b8",
+   "covers": [
+    {
+     "skill": "pl_design_criteria",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ddda1702c91f",
+   "title": "nodejs",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/languages-runtimes/nodejs.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_ddda1702c91f",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0437a23733e2",
+   "title": "apis",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/our-approach/apis.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_0437a23733e2",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bfb45e0b663a",
+   "title": "code review",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/our-approach/code-review.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_bfb45e0b663a",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0561111533b2",
+   "title": "development environments",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/our-approach/development-environments.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_0561111533b2",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_70955562f1c3",
+   "title": "incident reports",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/our-approach/incident-reports.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_70955562f1c3",
+   "covers": [
+    {
+     "skill": "x_process_documentation",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f940d1525b71",
+   "title": "release strategies",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/our-approach/release-strategies.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_f940d1525b71",
+   "covers": [
+    {
+     "skill": "release_sprint_planning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36eb379c6a78",
+   "title": "workflow",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/our-approach/workflow.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_36eb379c6a78",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    },
+    {
+     "skill": "continuous_integration_refactoring",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90705108b2b8",
+   "title": "content security policy",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/security/content-security-policy.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_90705108b2b8",
+   "covers": [
+    {
+     "skill": "x_web_security_xss",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a0521adba03",
+   "title": "dependency remediation",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/security/dependency-remediation.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_4a0521adba03",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_483443318219",
+   "title": "output encoding",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/security/output-encoding.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_483443318219",
+   "covers": [
+    {
+     "skill": "x_web_security_xss",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e7a2a0e895d7",
+   "title": "secrets",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/security/secrets.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_e7a2a0e895d7",
+   "covers": [
+    {
+     "skill": "x_token_security",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a1db12c9c36e",
+   "title": "accessibility scanning",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/tools/accessibility-scanning.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_a1db12c9c36e",
+   "covers": [
+    {
+     "skill": "x_performance_and_a11y_aria",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be9e8e16ae54",
+   "title": "browser testing",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/tools/browser-testing.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_be9e8e16ae54",
+   "covers": [
+    {
+     "skill": "x_testing_e2e",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_59fdae082b1e",
+   "title": "continuous deployment",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/tools/continuous-deployment.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_59fdae082b1e",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4af48ef3eb1",
+   "title": "docker",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/tools/docker.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_a4af48ef3eb1",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ef8aa7bf097d",
+   "title": "project setup",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/tools/project-setup.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_ef8aa7bf097d",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    },
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d71f06a20c49",
+   "title": "tests",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/tools/tests.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_d71f06a20c49",
+   "covers": [
+    {
+     "skill": "testing_levels",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c30a7d85e6de",
+   "title": "web architecture",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/engineering/tools/web-architecture.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_c30a7d85e6de",
+   "covers": [
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad9ee15b0200",
+   "title": "user stories",
+   "role": "teach",
+   "ord": 174,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/decide/user-stories.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_ad9ee15b0200",
+   "covers": [
+    {
+     "skill": "user_stories",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3652442b6887",
+   "title": "stakeholder and user interviews",
+   "role": "teach",
+   "ord": 185,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/content/methods/discover/stakeholder-and-user-interviews.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_3652442b6887",
+   "covers": [
+    {
+     "skill": "requirements_elicitation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9018ff8461fc",
+   "title": "README",
+   "role": "teach",
+   "ord": 266,
+   "url": "https://github.com/18F/guides/blob/debc24b34f23686194d9fe42e391859d569bd39a/docs/adr/README.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_9018ff8461fc",
+   "covers": [
+    {
+     "skill": "x_process_documentation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

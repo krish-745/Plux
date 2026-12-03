@@ -1,0 +1,105 @@
+{
+ "course_id": "x_l1_programming_and_tools",
+ "course_name": "Programming & Tools",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_python_for_ml",
+   "name": "Python for ML",
+   "children": [
+    {
+     "id": "x_python_for_ml_numpy",
+     "name": "NumPy"
+    },
+    {
+     "id": "x_python_for_ml_pandas",
+     "name": "Pandas",
+     "requires": [
+      "da_numpy_pandas",
+      "da_ts_components",
+      "pandas_dataframes"
+     ]
+    },
+    {
+     "id": "x_python_for_ml_vectorization",
+     "name": "Vectorization"
+    },
+    {
+     "id": "x_python_for_ml_jupyter",
+     "name": "Jupyter"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_visualization",
+   "name": "Visualization",
+   "children": [
+    {
+     "id": "x_visualization_matplotlib",
+     "name": "Matplotlib"
+    },
+    {
+     "id": "x_visualization_seaborn",
+     "name": "Seaborn"
+    },
+    {
+     "id": "x_visualization_plotly",
+     "name": "Plotly",
+     "requires": [
+      "x_javascript_and_dom_events"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_ml_libraries",
+   "name": "ML Libraries",
+   "children": [
+    {
+     "id": "x_scikit_learn",
+     "name": "Scikit-learn",
+     "requires": [
+      "x_missing_values"
+     ]
+    },
+    {
+     "id": "x_ml_libraries_xgboost",
+     "name": "XGBoost"
+    },
+    {
+     "id": "x_ml_libraries_lightgbm",
+     "name": "LightGBM"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_dl_frameworks",
+   "name": "DL Frameworks",
+   "children": [
+    {
+     "id": "x_dl_frameworks_pytorch",
+     "name": "PyTorch",
+     "requires": [
+      "computational_graphs",
+      "mlp_architecture"
+     ]
+    },
+    {
+     "id": "x_tensorflow_keras",
+     "name": "TensorFlow/Keras",
+     "requires": [
+      "backpropagation"
+     ]
+    },
+    {
+     "id": "x_dl_frameworks_jax",
+     "name": "JAX"
+    }
+   ]
+  }
+ ]
+}

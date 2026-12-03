@@ -1,0 +1,170 @@
+{
+ "g_gate_numeric4_0043": {
+  "nudge": "A write-through cache forwards every CPU write directly to main memory over the bus.",
+  "step": "Multiply the number of modified blocks by the number of writes per block to get total bus write transactions."
+ },
+ "g_gate_numeric4_0044": {
+  "nudge": "A write-through cache forwards every CPU write directly to main memory over the bus.",
+  "step": "Multiply the number of modified blocks by the number of writes per block to get total bus write transactions."
+ },
+ "g_gate_numeric4_0045": {
+  "nudge": "A write-through cache forwards every CPU write directly to main memory over the bus.",
+  "step": "Multiply the number of modified blocks by the number of writes per block to get total bus write transactions."
+ },
+ "g_gate_numeric4_0046": {
+  "nudge": "A write-through cache forwards every CPU write directly to main memory over the bus.",
+  "step": "Multiply the number of modified blocks by the number of writes per block to get total bus write transactions."
+ },
+ "g_gate_numeric4_0047": {
+  "nudge": "Write-back sends a block to memory only when a dirty line is evicted, whereas write-through writes on every CPU write.",
+  "step": "Simulate the two-line LRU cache on the access sequence, counting miss fetches plus write-through writes versus write-back dirty evictions."
+ },
+ "g_gate_numeric4_0048": {
+  "nudge": "Write-back sends a block to memory only when a dirty line is evicted, whereas write-through writes on every CPU write.",
+  "step": "Simulate the two-line LRU cache on the access sequence, counting miss fetches plus write-through writes versus write-back dirty evictions."
+ },
+ "g_ai_numeric_0001": {
+  "nudge": "Multi-head attention splits the model dimension evenly across all attention heads.",
+  "step": "Divide d_model by the number of heads h to get the per-head key dimension d_k."
+ },
+ "g_ai_numeric_0002": {
+  "nudge": "Multi-head attention splits the model dimension evenly across all attention heads.",
+  "step": "Divide d_model by the number of heads h to get the per-head key dimension d_k."
+ },
+ "g_ai_numeric_0003": {
+  "nudge": "Scaled dot-product attention divides the query-key dot product by the square root of d_k.",
+  "step": "Compute the dot product of q and k first, then divide by sqrt(d_k)."
+ },
+ "g_ai_numeric_0004": {
+  "nudge": "Scaled dot-product attention divides the query-key dot product by the square root of d_k.",
+  "step": "Compute the dot product of q and k first, then divide by sqrt(d_k)."
+ },
+ "g_ai_numeric_0005": {
+  "nudge": "Attention weights are obtained by applying softmax to the raw scores before averaging the values.",
+  "step": "Exponentiate the two scores and normalize them so they sum to one, then take the weighted sum of the values."
+ },
+ "g_ai_numeric_0006": {
+  "nudge": "Attention weights are obtained by applying softmax to the raw scores before averaging the values.",
+  "step": "Exponentiate the two scores and normalize them so they sum to one, then take the weighted sum of the values."
+ },
+ "g_ai_numeric_0007": {
+  "nudge": "Precision conditions on predicted positives, while recall conditions on actual positives.",
+  "step": "Identify the denominator from the metric definition: TP + FP for precision, or TP + FN for recall."
+ },
+ "g_ai_numeric_0008": {
+  "nudge": "Precision conditions on predicted positives, while recall conditions on actual positives.",
+  "step": "Identify the denominator from the metric definition: TP + FP for precision, or TP + FN for recall."
+ },
+ "g_ai_numeric_0009": {
+  "nudge": "The F1 score is the harmonic mean of precision and recall.",
+  "step": "Compute precision TP/(TP+FP) and recall TP/(TP+FN), then evaluate 2*P*R/(P+R)."
+ },
+ "g_ai_numeric_0010": {
+  "nudge": "The F1 score is the harmonic mean of precision and recall.",
+  "step": "Compute precision TP/(TP+FP) and recall TP/(TP+FN), then evaluate 2*P*R/(P+R)."
+ },
+ "g_ai_numeric_0011": {
+  "nudge": "The F_beta score weights recall beta-squared times as heavily as precision in the harmonic mean.",
+  "step": "Compute precision P and recall R first, then substitute beta = 2 into (1 + beta^2)*P*R / (beta^2*P + R)."
+ },
+ "g_ai_numeric_0012": {
+  "nudge": "The F_beta score weights recall beta-squared times as heavily as precision in the harmonic mean.",
+  "step": "Compute precision P and recall R first, then substitute beta = 2 into (1 + beta^2)*P*R / (beta^2*P + R)."
+ },
+ "g_ai_numeric_0013": {
+  "nudge": "Gradient descent moves opposite to the gradient, scaled by the learning rate.",
+  "step": "Multiply the gradient by the learning rate eta, then subtract that product from the current weight."
+ },
+ "g_ai_numeric_0014": {
+  "nudge": "Gradient descent moves opposite to the gradient, scaled by the learning rate.",
+  "step": "Multiply the gradient by the learning rate eta, then subtract that product from the current weight."
+ },
+ "g_ai_numeric_0015": {
+  "nudge": "A mini-batch gradient averages the per-example gradients across the batch before updating.",
+  "step": "For each pair (x_i, y_i), compute (w_0*x_i - y_i)*x_i, average those values, and subtract eta times the mean from w_0."
+ },
+ "g_ai_numeric_0016": {
+  "nudge": "A mini-batch gradient averages the per-example gradients across the batch before updating.",
+  "step": "For each pair (x_i, y_i), compute (w_0*x_i - y_i)*x_i, average those values, and subtract eta times the mean from w_0."
+ },
+ "g_ai_numeric_0017": {
+  "nudge": "Momentum accumulates an exponentially weighted velocity of past gradients before each weight update.",
+  "step": "Compute v_1 and w_1 from the first gradient g_1, then update v_2 = mu*v_1 + g_2 and subtract eta*v_2 from w_1."
+ },
+ "g_ai_numeric_0018": {
+  "nudge": "Momentum accumulates an exponentially weighted velocity of past gradients before each weight update.",
+  "step": "Compute v_1 and w_1 from the first gradient g_1, then update v_2 = mu*v_1 + g_2 and subtract eta*v_2 from w_1."
+ },
+ "g_ai_numeric_0019": {
+  "nudge": "The law of total probability sums likelihood times prior over all mutually exclusive hypotheses.",
+  "step": "Multiply P(E|H) by P(H) and P(E|~H) by 1 - P(H), then add the two products."
+ },
+ "g_ai_numeric_0020": {
+  "nudge": "The law of total probability sums likelihood times prior over all mutually exclusive hypotheses.",
+  "step": "Multiply P(E|H) by P(H) and P(E|~H) by 1 - P(H), then add the two products."
+ },
+ "g_ai_numeric_0021": {
+  "nudge": "Bayes' theorem scales the joint probability P(E|H)P(H) by the marginal probability P(E).",
+  "step": "Compute the numerator P(E|H)*P(H) and the total probability P(E), then divide numerator by denominator."
+ },
+ "g_ai_numeric_0022": {
+  "nudge": "Bayes' theorem scales the joint probability P(E|H)P(H) by the marginal probability P(E).",
+  "step": "Compute the numerator P(E|H)*P(H) and the total probability P(E), then divide numerator by denominator."
+ },
+ "g_ai_numeric_0023": {
+  "nudge": "A Beta prior is conjugate to a Binomial likelihood, adding successes to alpha and failures to beta.",
+  "step": "Update alpha_post = alpha + k and beta_post = beta + (n - k), then compute the posterior mean alpha_post / (alpha_post + beta_post)."
+ },
+ "g_ai_numeric_0024": {
+  "nudge": "A Beta prior is conjugate to a Binomial likelihood, adding successes to alpha and failures to beta.",
+  "step": "Update alpha_post = alpha + k and beta_post = beta + (n - k), then compute the posterior mean alpha_post / (alpha_post + beta_post)."
+ },
+ "g_ai_numeric_0025": {
+  "nudge": "Cross-validation averages fold scores across all folds, while grid search fits once per config per fold.",
+  "step": "For mean accuracy, average the fold scores; for total fits, multiply the number of configurations by the number of folds."
+ },
+ "g_ai_numeric_0026": {
+  "nudge": "Cross-validation averages fold scores across all folds, while grid search fits once per config per fold.",
+  "step": "For mean accuracy, average the fold scores; for total fits, multiply the number of configurations by the number of folds."
+ },
+ "g_ai_numeric_0027": {
+  "nudge": "AIC penalizes model complexity by adding 2k to twice the negative maximized log-likelihood.",
+  "step": "Compute 2*k and subtract 2*ell (noting that a negative log-likelihood increases AIC)."
+ },
+ "g_ai_numeric_0028": {
+  "nudge": "AIC penalizes model complexity by adding 2k to twice the negative maximized log-likelihood.",
+  "step": "Compute 2*k and subtract 2*ell (noting that a negative log-likelihood increases AIC)."
+ },
+ "g_ai_numeric_0029": {
+  "nudge": "BIC replaces the AIC complexity factor 2 with ln(n), penalizing parameters more strongly as n grows.",
+  "step": "Evaluate k*ln(n) using the natural logarithm, then subtract 2*ell."
+ },
+ "g_ai_numeric_0030": {
+  "nudge": "BIC replaces the AIC complexity factor 2 with ln(n), penalizing parameters more strongly as n grows.",
+  "step": "Evaluate k*ln(n) using the natural logarithm, then subtract 2*ell."
+ },
+ "g_ai_numeric_0031": {
+  "nudge": "Mean Squared Error averages the squared differences between predictions and true targets.",
+  "step": "Square each difference (y_i - y_hat_i) first, then take the arithmetic mean across all examples."
+ },
+ "g_ai_numeric_0032": {
+  "nudge": "Mean Squared Error averages the squared differences between predictions and true targets.",
+  "step": "Square each difference (y_i - y_hat_i) first, then take the arithmetic mean across all examples."
+ },
+ "g_ai_numeric_0033": {
+  "nudge": "Binary cross-entropy takes -ln(p) when y=1 and -ln(1-p) when y=0, then averages over examples.",
+  "step": "Evaluate -ln(p_1) for the y=1 sample and -ln(1 - p_2) for the y=0 sample, then average the two losses."
+ },
+ "g_ai_numeric_0034": {
+  "nudge": "Binary cross-entropy takes -ln(p) when y=1 and -ln(1-p) when y=0, then averages over examples.",
+  "step": "Evaluate -ln(p_1) for the y=1 sample and -ln(1 - p_2) for the y=0 sample, then average the two losses."
+ },
+ "g_ai_numeric_0035": {
+  "nudge": "Categorical cross-entropy is the negative natural log of the softmax probability assigned to the true class.",
+  "step": "Compute the softmax denominator sum(exp(z_j)) to find the true class probability, then take -ln of that probability."
+ },
+ "g_ai_numeric_0036": {
+  "nudge": "Categorical cross-entropy is the negative natural log of the softmax probability assigned to the true class.",
+  "step": "Compute the softmax denominator sum(exp(z_j)) to find the true class probability, then take -ln of that probability."
+ }
+}

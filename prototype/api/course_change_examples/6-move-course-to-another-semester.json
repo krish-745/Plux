@@ -1,0 +1,8 @@
+{
+  "graph": "cs",
+  "title": "Move Artificial Intelligence (CSX13) from semester 4 to 5",
+  "author": "tech-lead",
+  "ops": [
+    {"op": "set_course", "id": "CSX13", "semester": 5}
+  ]
+}

@@ -1,0 +1,10 @@
+# SAMPLE DATA
+term,name,start_date,end_date
+1,Year 1 Autumn,2025-07-21,2025-11-28
+2,Year 1 Spring,2026-01-05,2026-05-01
+3,Year 2 Autumn,2026-07-20,2026-11-27
+4,Year 2 Spring,2027-01-04,2027-04-30
+5,Year 3 Autumn,2027-07-19,2027-11-26
+6,Year 3 Spring,2028-01-03,2028-04-28
+7,Year 4 Autumn,2028-07-17,2028-11-24
+8,Year 4 Spring,2029-01-01,2029-04-27

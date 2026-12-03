@@ -1,0 +1,37 @@
+{
+  "course_id": "CSX28",
+  "course_name": "Computer Vision",
+  "course_type": "Core",
+  "semester": 6,
+  "ltpc": "3-0-3-4.5",
+  "credits": 4.5,
+  "topics": [
+    {"id": "imaging_basis", "name": "Basis of imaging: formation, capture and representation", "source": "syllabus", "children": [
+      {"id": "pinhole_camera_model", "name": "Image formation and the pinhole camera model", "source": "syllabus", "requires": ["matrix_operations"]},
+      {"id": "image_capture_sampling", "name": "Image capture: sampling and quantisation", "source": "syllabus"},
+      {"id": "digital_image_representation", "name": "Digital images as arrays: pixels, channels and bit depth", "source": "syllabus", "requires": ["image_capture_sampling", "c_2d_arrays"]}
+    ]},
+    {"id": "image_filtering", "name": "Filtering, convolution and geometric transforms", "source": "syllabus", "children": [
+      {"ref": "transforms_2d"},
+      {"ref": "transforms_3d"},
+      {"ref": "homogeneous_coordinates"},
+      {"id": "image_convolution", "name": "Convolution and linear filters: smoothing and sharpening", "source": "syllabus", "requires": ["digital_image_representation"]},
+      {"id": "edge_detection", "name": "Edge detection: gradients, Sobel and Canny", "requires": ["image_convolution", "partial_derivatives"]},
+      {"id": "frequency_domain_filtering", "name": "Frequency-domain filtering with the Fourier transform", "requires": ["image_convolution", "riemann_integral"]},
+      {"id": "geometric_image_transforms", "name": "Geometric transforms: affine, homography and interpolation", "source": "syllabus", "requires": ["digital_image_representation", "matrix_inverse"]},
+      {"id": "image_reconstruction", "name": "Image reconstruction", "source": "syllabus", "requires": ["frequency_domain_filtering"]}
+    ]},
+    {"id": "image_analysis", "name": "Segmentation, enhancement, restoration and detection", "source": "syllabus", "children": [
+      {"id": "histogram_enhancement", "name": "Enhancement: histogram equalisation and contrast stretching", "source": "syllabus", "requires": ["digital_image_representation", "pmf_pdf"]},
+      {"id": "image_restoration", "name": "Restoration: noise models and Wiener filtering", "source": "syllabus", "requires": ["frequency_domain_filtering"]},
+      {"id": "thresholding_region_segmentation", "name": "Segmentation by thresholding and region growing", "source": "syllabus", "requires": ["histogram_enhancement"]},
+      {"id": "clustering_segmentation", "name": "Segmentation by clustering", "source": "syllabus", "requires": ["kmeans_intro", "thresholding_region_segmentation"]},
+      {"id": "feature_detection", "name": "Feature detection and matching: corners, SIFT", "source": "syllabus", "requires": ["edge_detection"]},
+      {"id": "object_detection_cv", "name": "Object detection: classical and CNN-based", "source": "syllabus", "requires": ["feature_detection", "cnn_intro"]}
+    ]},
+    {"id": "illumination_color", "name": "Illumination and colour models", "source": "syllabus", "children": [
+      {"id": "illumination_reflectance", "name": "Illumination and reflectance models", "source": "syllabus", "requires": ["pinhole_camera_model"]},
+      {"id": "color_spaces", "name": "Colour spaces: RGB, HSV, Lab", "source": "syllabus", "requires": ["digital_image_representation"]}
+    ]}
+  ]
+}

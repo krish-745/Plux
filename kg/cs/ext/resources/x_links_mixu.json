@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "x_links_mixu",
+  "name": "mixu (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:mixu"
+ },
+ "resources": [
+  {
+   "id": "r_1df5b2be96ab",
+   "title": "Distributed systems: for fun and profit (Mikito Takada)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://book.mixu.net/distsys/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "logical_clocks",
+     "w": 0.3
+    },
+    {
+     "skill": "consensus_paxos_raft",
+     "w": 0.3
+    },
+    {
+     "skill": "replication_consistency_models",
+     "w": 0.2
+    },
+    {
+     "skill": "distributed_system_characteristics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "course": {
+  "id": "x_distill_post_visual_exploration_gaussian_processes",
+  "name": "Distill: visual exploration gaussian processes",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--visual-exploration-gaussian-processes"
+ },
+ "resources": [
+  {
+   "id": "r_ca774d707c17",
+   "title": "README",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/distillpub/post--visual-exploration-gaussian-processes/blob/3e85406b68bc8d5cb7a6820cdc07f1b653a99c3a/public/README.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ca774d707c17",
+   "covers": [
+    {
+     "skill": "x_gp_regression_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "x_gp_priors_over_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93a1bf1d2f93",
+   "title": "index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/distillpub/post--visual-exploration-gaussian-processes/blob/3e85406b68bc8d5cb7a6820cdc07f1b653a99c3a/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_93a1bf1d2f93",
+   "covers": [
+    {
+     "skill": "x_gp_regression_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "x_gp_priors_over_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d662177fc52",
+   "title": "Posterior",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/distillpub/post--visual-exploration-gaussian-processes/blob/3e85406b68bc8d5cb7a6820cdc07f1b653a99c3a/src/components/Posterior.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9d662177fc52",
+   "covers": [
+    {
+     "skill": "x_gp_regression_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "x_gp_priors_over_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f20877222f03",
+   "title": "PosteriorFigure",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/distillpub/post--visual-exploration-gaussian-processes/blob/3e85406b68bc8d5cb7a6820cdc07f1b653a99c3a/src/components/PosteriorFigure.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f20877222f03",
+   "covers": [
+    {
+     "skill": "x_gp_regression_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "x_gp_priors_over_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e20ddb725fb0",
+   "title": "PriorFigure",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/distillpub/post--visual-exploration-gaussian-processes/blob/3e85406b68bc8d5cb7a6820cdc07f1b653a99c3a/src/components/PriorFigure.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e20ddb725fb0",
+   "covers": [
+    {
+     "skill": "x_gp_regression_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "x_gp_priors_over_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96230ec75957",
+   "title": "Teaser",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/distillpub/post--visual-exploration-gaussian-processes/blob/3e85406b68bc8d5cb7a6820cdc07f1b653a99c3a/src/components/Teaser.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_96230ec75957",
+   "covers": [
+    {
+     "skill": "x_gp_regression_posterior",
+     "w": 0.6
+    },
+    {
+     "skill": "x_gp_priors_over_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

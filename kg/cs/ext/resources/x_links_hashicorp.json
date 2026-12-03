@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_hashicorp",
+  "name": "hashicorp (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:hashicorp"
+ },
+ "resources": [
+  {
+   "id": "r_f22f834f8f95",
+   "title": "HashiCorp Terraform tutorials",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://developer.hashicorp.com/terraform/tutorials",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_iac_terraform",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

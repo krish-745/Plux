@@ -1,0 +1,720 @@
+{
+ "stems": [
+  {
+   "id": "q_hsx38_ese_f3a351_s6a",
+   "from_source": "src_f3a351dd934f",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx38_ese_f3a351_s6b",
+   "from_source": "src_f3a351dd934f",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_hsx38_other_7b2130_2",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_7b2130164cfb",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "medieval_just_price",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_other_7b2130_3",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_7b2130164cfb",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "quesnay_tableau_economique",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_other_7b2130_4",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_7b2130164cfb",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "smith_invisible_hand",
+     "w": 0.7
+    },
+    {
+     "skill": "mercantilist_state_regulation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_other_7b2130_5",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_7b2130164cfb",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "quesnay_tableau_economique",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_other_7b2130_6",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_7b2130164cfb",
+   "exam": "Other",
+   "year": null,
+   "number": "6",
+   "marks": 10,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mercantilist_bullionism_trade_balance",
+     "w": 0.7
+    },
+    {
+     "skill": "quantity_theory_money",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_other_7b2130_7",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_7b2130164cfb",
+   "exam": "Other",
+   "year": null,
+   "number": "7",
+   "marks": 10,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "marx_crises",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_quiz_b01eb8_2",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_b01eb8d1ac9f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "2",
+   "marks": 0.5,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "petty_political_arithmetic",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_quiz_b01eb8_4",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_b01eb8d1ac9f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "4",
+   "marks": 0.5,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "quantity_theory_money",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_quiz_b01eb8_5",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_b01eb8d1ac9f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "5",
+   "marks": 0.5,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "smith_diamond_water",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_quiz_b01eb8_7",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_b01eb8d1ac9f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "7",
+   "marks": 0.5,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mercantilist_bullionism_trade_balance",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_quiz_b01eb8_8",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_b01eb8d1ac9f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "8",
+   "marks": 0.5,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "quesnay_tableau_economique",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_quiz_b01eb8_10",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_b01eb8d1ac9f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "10",
+   "marks": 0.5,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mercantilist_bullionism_trade_balance",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_quiz_b01eb8_11",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_b01eb8d1ac9f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "11",
+   "marks": 5,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mercantilist_bullionism_trade_balance",
+     "w": 0.5
+    },
+    {
+     "skill": "petty_political_arithmetic",
+     "w": 0.25
+    },
+    {
+     "skill": "quesnay_tableau_economique",
+     "w": 0.25
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_ese_f3a351_1",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_f3a351dd934f",
+   "exam": "ESE",
+   "year": null,
+   "number": "1",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "smith_labour_measure_value",
+     "w": 0.5
+    },
+    {
+     "skill": "marx_surplus_value",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_ese_f3a351_2",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_f3a351dd934f",
+   "exam": "ESE",
+   "year": null,
+   "number": "2",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "marginal_utility_subjective_value",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_ese_f3a351_4",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_f3a351dd934f",
+   "exam": "ESE",
+   "year": null,
+   "number": "4",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "marx_surplus_value",
+     "w": 0.5
+    },
+    {
+     "skill": "smith_invisible_hand",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_ese_f3a351_5",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_f3a351dd934f",
+   "exam": "ESE",
+   "year": null,
+   "number": "5",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "marginal_utility_subjective_value",
+     "w": 0.6
+    },
+    {
+     "skill": "marshall_supply_demand",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_ese_f3a351_6a_a",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_f3a351dd934f",
+   "exam": "ESE",
+   "year": null,
+   "number": "6A(a)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx38_ese_f3a351_s6a",
+   "tests": [
+    {
+     "skill": "malthus_population_principle",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_ese_f3a351_6a_b",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_f3a351dd934f",
+   "exam": "ESE",
+   "year": null,
+   "number": "6A(b)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx38_ese_f3a351_s6a",
+   "tests": [
+    {
+     "skill": "malthus_population_principle",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_ese_f3a351_6a_c",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_f3a351dd934f",
+   "exam": "ESE",
+   "year": null,
+   "number": "6A(c)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx38_ese_f3a351_s6a",
+   "tests": [
+    {
+     "skill": "malthus_population_principle",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_ese_f3a351_6b_a",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_f3a351dd934f",
+   "exam": "ESE",
+   "year": null,
+   "number": "6B(a)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx38_ese_f3a351_s6b",
+   "tests": [
+    {
+     "skill": "ricardo_diminishing_returns_rent",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_ese_f3a351_6b_b",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_f3a351dd934f",
+   "exam": "ESE",
+   "year": null,
+   "number": "6B(b)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx38_ese_f3a351_s6b",
+   "tests": [
+    {
+     "skill": "ricardo_diminishing_returns_rent",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_ese_f3a351_6b_c",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_f3a351dd934f",
+   "exam": "ESE",
+   "year": null,
+   "number": "6B(c)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx38_ese_f3a351_s6b",
+   "tests": [
+    {
+     "skill": "ricardo_diminishing_returns_rent",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_ese_f3a351_iii_6a",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_f3a351dd934f",
+   "exam": "ESE",
+   "year": null,
+   "number": "III-6a",
+   "marks": 12,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "marginal_utility_subjective_value",
+     "w": 0.6
+    },
+    {
+     "skill": "marshall_supply_demand",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx38_ese_f3a351_iii_6b",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_f3a351dd934f",
+   "exam": "ESE",
+   "year": null,
+   "number": "III-6b",
+   "marks": 12,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "marx_surplus_value",
+     "w": 0.4
+    },
+    {
+     "skill": "marx_organic_composition",
+     "w": 0.3
+    },
+    {
+     "skill": "marx_crises",
+     "w": 0.3
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_hsx38_other_7b2130_1",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_7b2130164cfb",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": 5,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "Plato's division of labour and ancient economic thought"
+  },
+  {
+   "id": "q_hsx38_quiz_b01eb8_1",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_b01eb8d1ac9f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "1",
+   "marks": 0.5,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "Aristotle on natural vs unnatural money-making"
+  },
+  {
+   "id": "q_hsx38_quiz_b01eb8_3",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_b01eb8d1ac9f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "3",
+   "marks": 0.5,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "ancient and Roman economic thought"
+  },
+  {
+   "id": "q_hsx38_quiz_b01eb8_6",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_b01eb8d1ac9f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "6",
+   "marks": 0.5,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "Aristotle's household economics (oikonomia)"
+  },
+  {
+   "id": "q_hsx38_quiz_b01eb8_9",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_b01eb8d1ac9f",
+   "exam": "Quiz",
+   "year": null,
+   "number": "9",
+   "marks": 0.5,
+   "paper_marks": 10,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "Locke's labour theory of property"
+  },
+  {
+   "id": "q_hsx38_ese_f3a351_3",
+   "course_id": "HSX38",
+   "source_kind": "pyq",
+   "from_source": "src_f3a351dd934f",
+   "exam": "ESE",
+   "year": null,
+   "number": "3",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "historical school and method in 19th-century economics"
+  }
+ ]
+}

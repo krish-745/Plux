@@ -1,0 +1,162 @@
+{
+  "q_hsx35_tutorial_3531d7_11_i": {
+    "nudge": "Under the bivariate transformation X = UZ and Y = U(1 - Z), the joint density factors cleanly into a function of u alone times a function of z alone on a product domain.",
+    "step": "Compute the Jacobian |J| = u for u > 0 and 0 < z < 1, substitute into f_X(uz) f_Y(u(1-z)), and verify that f_{U,Z}(u, z) separates into g(u) h(z)."
+  },
+  "q_hsx35_tutorial_3531d7_11_ii": {
+    "nudge": "The sum of two independent Gamma(mu, 1) and Gamma(nu, 1) variables with the same rate parameter follows Gamma(mu + nu, 1).",
+    "step": "Integrate out z over (0, 1) in the joint density f_{U,Z}(u, z) (or multiply MGFs) to isolate the Gamma(mu + nu, 1) density for u > 0."
+  },
+  "q_hsx35_tutorial_3531d7_11_iii": {
+    "nudge": "Integrating the factored joint density f_{U,Z}(u, z) over u > 0 leaves the Beta(mu, nu) density on 0 < z < 1.",
+    "step": "Collect the z^{mu - 1} (1 - z)^{nu - 1} factors from f_{U,Z}(u, z) and normalize by the Beta function B(mu, nu) = Gamma(mu)Gamma(nu)/Gamma(mu + nu)."
+  },
+  "q_hsx35_tutorial_3531d7_12": {
+    "nudge": "Let Z = (X - mu)/sigma ~ N(0, 1), so U = Z^2 / 2; find F_U(u) = P(|Z| <= sqrt(2u)) and differentiate with respect to u.",
+    "step": "Write F_U(u) = 2 Phi(sqrt(2u)) - 1 for u > 0, differentiate using the chain rule to get f_U(u) = (1 / sqrt(pi u)) e^{-u}, and recognize Gamma(1/2, 1)."
+  },
+  "q_hsx35_tutorial_3531d7_1_iii": {
+    "nudge": "For any continuous random variable, the interval probability P(a < Z < b) equals the difference of CDF values Phi(b) - Phi(a).",
+    "step": "Express P(a < Z < b) as Phi(b) - Phi(a), and optionally rewrite via symmetry Phi(-x) = 1 - Phi(x) as Phi(|a|) - Phi(|b|) for a <= b < 0."
+  },
+  "q_hsx35_tutorial_3531d7_1_iv": {
+    "nudge": "Use the symmetry of the standard normal distribution Phi(-c) = 1 - Phi(c) to write P(-c < Z < c) in terms of Phi(c) alone.",
+    "step": "Start from Phi(c) - Phi(-c), substitute Phi(-c) = 1 - Phi(c), and simplify to 2 Phi(c) - 1."
+  },
+  "q_hsx35_tutorial_3531d7_2": {
+    "nudge": "Convert the two given percentile statements P(X < 45) = 0.31 and P(X > 64) = 0.08 into z-scores to form two linear equations in mu and sigma.",
+    "step": "Look up z_1 = Phi^{-1}(0.31) and z_2 = Phi^{-1}(0.92), set (45 - mu)/sigma = z_1 and (64 - mu)/sigma = z_2, and solve simultaneously for mu and sigma."
+  },
+  "q_hsx35_tutorial_3531d7_3": {
+    "nudge": "Use the complement rule P(X > c) = 1 - P(X < c) to solve directly for the cumulative probability P(X < c) first.",
+    "step": "Substitute P(X > c) = 1 - P(X < c) into P(X < c) = 2 - 9 P(X > c), find the numerical value of Phi((c - mu)/sigma), invert Phi to get z, and write c = mu + z sigma."
+  },
+  "q_hsx35_tutorial_3531d7_6": {
+    "nudge": "The exponential distribution is memoryless: P(X > s + t | X > s) = P(X > t) regardless of elapsed age s.",
+    "step": "With mean 10 years (rate lambda = 1/10), apply the memoryless property so P(X > 20 | X > 10) = P(X > 10) = e^{-10/10}."
+  },
+  "q_hsx35_tutorial_357962_11_a": {
+    "nudge": "Plot each piecewise linear or constant segment of f_X(x) over its subinterval [0, 1], [1, 1.5], [1.5, 2], [2, 3], and [3, 6] to check continuity.",
+    "step": "Evaluate f_X(x) at the breakpoints x = 0, 1, 1.5, 2, 3, and 6, join consecutive points with straight line segments, and label the triangular peak at x = 1.5."
+  },
+  "q_hsx35_tutorial_357962_11_b": {
+    "nudge": "Compute P(A), P(B), and P(A intersect B) = P(1 <= X <= 2) as areas under the piecewise PDF from part (a), then apply conditional probability and De Morgan's law.",
+    "step": "Integrate (or sum trapezoid/triangle areas) on [0, 2], [1, 3], and [1, 2] to get P(B | A) = P(A cap B)/P(A), and use P(A^c cap B^c) = 1 - P(A cup B) = P(3 <= X <= 6)."
+  },
+  "q_hsx35_tutorial_357962_13": {
+    "nudge": "Since y = x/(1 + x) is strictly increasing on (0, 1), invert it to x = y/(1 - y) and multiply f_X(x) by |dx/dy|.",
+    "step": "Find the image interval 0 < y < 1/2, differentiate x(y) = y/(1 - y) to get dx/dy = 1/(1 - y)^2, and state f_Y(y) on (0, 1/2)."
+  },
+  "q_hsx35_tutorial_357962_1_ii": {
+    "nudge": "First normalize f_X(x) = c x e^{-x/2} on [0, infinity) so its total integral equals 1, then integrate from 0 to x by parts.",
+    "step": "Find c = 1/4 from Int_0^inf x e^{-x/2} dx = 4, then evaluate F_X(x) = Int_0^x (1/4) t e^{-t/2} dt for x >= 0 (and 0 for x < 0)."
+  },
+  "q_hsx35_tutorial_357962_1_iii": {
+    "nudge": "Recognize f_X(x) = (1/4) x e^{-x/2} as a Gamma(alpha = 2, rate = 1/2) density, or integrate x f_X(x) and x^2 f_X(x) directly.",
+    "step": "Use Gamma moments E[X] = alpha / beta and Var(X) = alpha / beta^2 with alpha = 2, beta = 1/2 (or evaluate Int_0^inf x^k (1/4) x e^{-x/2} dx), then take sqrt(Var(X))."
+  },
+  "q_hsx35_tutorial_357962_1_iv": {
+    "nudge": "The median m satisfies F_X(m) = 0.5, which gives a transcendental equation involving m and e^{-m/2}.",
+    "step": "Set your CDF from part (ii) equal to 0.5, i.e., 1 - (1 + m/2) e^{-m/2} = 0.5, rearrange to (1 + m/2) e^{-m/2} = 0.5, and solve numerically (or bracket m between integer values)."
+  },
+  "q_hsx35_tutorial_357962_2": {
+    "nudge": "A valid PDF must be non-negative everywhere and integrate to 1 over its support (0, infinity), splitting the integral at x = 3.",
+    "step": "Verify f_X(x) >= 0 on both pieces, decompose each rational integrand into partial fractions (or spot the derivative of -x/(3+x) or similar), and check that Int_0^3 + Int_3^inf sums to 1."
+  },
+  "q_hsx35_tutorial_357962_3": {
+    "nudge": "Check non-negativity for theta > 0 and integrate theta^2 x e^{-theta x} from 0 to infinity by parts to confirm it equals 1.",
+    "step": "Evaluate F(x) = Int_0^x theta^2 t e^{-theta t} dt = 1 - (1 + theta x) e^{-theta x} for x > 0, and compute P(X >= 1) = 1 - F(1)."
+  },
+  "q_hsx35_tutorial_357962_4_i": {
+    "nudge": "A valid CDF is non-decreasing, right-continuous, and tends to 0 at -inf and 1 at +inf; differentiate the continuous pieces and check for jumps.",
+    "step": "Verify continuity at x = 0, 1, 2, 4 and monotonicity on each piece, then take F'(x) on (0, 1), (1, 2), and (2, 4) to write the piecewise PDF."
+  },
+  "q_hsx35_tutorial_357962_4_ii": {
+    "nudge": "Check whether F(x) is non-decreasing (which requires theta > 0), right-continuous, and bounded between 0 and 1 across x = -theta and x = theta.",
+    "step": "Confirm F(-theta) = 0 and F(theta) = 1 for theta > 0, verify monotonicity, and differentiate (1/2)(x/theta + 1) to identify the Uniform(-theta, theta) PDF."
+  },
+  "q_hsx35_tutorial_357962_4_iii": {
+    "nudge": "Check the right-hand limit as x approaches 3 from below: if F(3^-) differs from F(3) = 1, the CDF has a jump discontinuity (mixed distribution).",
+    "step": "Verify F is non-decreasing and right-continuous, note the jump of 1 - 1/2 = 1/2 at x = 3, and report the continuous density on (1, 3) together with the point mass at x = 3."
+  },
+  "q_hsx35_tutorial_357962_6": {
+    "nudge": "Let Y = max(X, 0); for y < 0, Y >= 0 makes P(Y <= y) = 0, while for y >= 0, {max(X, 0) <= y} is identical to {X <= y}.",
+    "step": "Evaluate F_Y(y) = 0 for y < 0, F_Y(y) = F_X(y) = (y + 1)/2 for 0 <= y < 1 (noting the jump of 1/2 at y = 0), and F_Y(y) = 1 for y >= 1."
+  },
+  "q_hsx35_tutorial_357962_7": {
+    "nudge": "Split the event {|X| <= y} for 0 < y < 2 into two cases because X spans [-1, 2], which is asymmetric around zero.",
+    "step": "Write F_Y(y) = P(-y <= X <= y) separately for 0 < y < 1 (integrating 1/3 over [-y, y]) and 1 <= y < 2 (integrating 1/3 over [-1, y]), then differentiate with respect to y."
+  },
+  "q_hsx35_tutorial_357962_8": {
+    "nudge": "For y > 0, {X^2 <= y} equals {-sqrt(y) <= X <= sqrt(y)}, and symmetry of f_X(x) = (1/2)e^{-|x|} lets you double the integral on [0, sqrt(y)].",
+    "step": "Set F_Y(y) = 0 for y <= 0, and for y > 0 compute F_Y(y) = 2 * Int_0^{sqrt(y)} (1/2) e^{-x} dx = 1 - e^{-sqrt(y)}."
+  },
+  "q_hsx35_tutorial_47f10d_1": {
+    "nudge": "When two estimators are both unbiased for mu, the one with smaller variance (higher efficiency) is better.",
+    "step": "Compute E[X_bar_1] = E[X_bar_2] = mu to confirm both are unbiased, then compare Var(X_bar_1) = sigma^2 / (2n) against Var(X_bar_2) = sigma^2 / n."
+  },
+  "q_hsx35_tutorial_47f10d_2_a": {
+    "nudge": "Equate the first population moment E[X] = p of a Bernoulli(p) distribution to the first sample moment X_bar.",
+    "step": "Set p_hat = (1/n) Sum_{i=1}^n X_i = X_bar since E[X] = p."
+  },
+  "q_hsx35_tutorial_47f10d_2_b": {
+    "nudge": "A Binomial(k, p) distribution has two parameters (k and p), so match both the first moment kp and the second moment (or variance kpq).",
+    "step": "Set X_bar = k_hat * p_hat and the sample variance (1/n) Sum (X_i - X_bar)^2 = k_hat * p_hat * (1 - p_hat), divide to find p_hat, and back-substitute for k_hat."
+  },
+  "q_hsx35_tutorial_47f10d_2_c": {
+    "nudge": "For a Poisson(lambda) variable, the single unknown parameter lambda equals the population mean E[X].",
+    "step": "Equate E[X] = lambda to the first sample moment m_1 = X_bar to obtain lambda_hat = X_bar."
+  },
+  "q_hsx35_tutorial_47f10d_2_d": {
+    "nudge": "Depending on rate parameterization f(x) = lambda e^{-lambda x}, the population mean is 1/lambda; equate it to X_bar.",
+    "step": "Set 1/lambda_hat = X_bar (or lambda_hat = X_bar if lambda is the scale mean) and invert to solve for lambda_hat = 1 / X_bar."
+  },
+  "q_hsx35_tutorial_47f10d_2_e": {
+    "nudge": "Match the first two population moments E[X] = mu and E[X^2] = mu^2 + sigma^2 of N(mu, sigma^2) to the sample moments.",
+    "step": "Set mu_hat = X_bar and mu_hat^2 + sigma_hat^2 = (1/n) Sum X_i^2, then simplify sigma_hat^2 to (1/n) Sum (X_i - X_bar)^2."
+  },
+  "q_hsx35_tutorial_47f10d_2_f": {
+    "nudge": "A Uniform(0, a) random variable has population mean a/2; match this to the sample mean.",
+    "step": "Equate a_hat / 2 = X_bar and multiply both sides by 2 to get a_hat = 2 X_bar."
+  },
+  "q_hsx35_tutorial_47f10d_3": {
+    "nudge": "Write the log-likelihood of the Beta-like power density (gamma + 1) x^gamma and differentiate with respect to gamma.",
+    "step": "Form l(gamma) = n log(gamma + 1) + gamma Sum log(X_i), set dl/d(gamma) = 0, and solve for gamma_hat = -1 - n / Sum log(X_i)."
+  },
+  "q_hsx35_tutorial_47f10d_4": {
+    "nudge": "For the shifted exponential density lambda exp(-lambda (x - mu)) on x > mu, maximize the log-likelihood with respect to lambda (with mu known or fixed).",
+    "step": "Differentiate l(lambda) = n log(lambda) - lambda Sum (X_i - mu) with respect to lambda and set to zero to get lambda_hat = n / Sum (X_i - mu) (and if mu is unknown, replace mu by X_{(1)})."
+  },
+  "q_hsx35_tutorial_47f10d_5_a": {
+    "nudge": "In zero-intercept normal regression Y_i = beta x_i + eps_i, maximizing the normal likelihood minimizes Sum (Y_i - beta x_i)^2.",
+    "step": "Differentiate Sum (Y_i - beta x_i)^2 with respect to beta to get beta_hat = Sum(x_i Y_i) / Sum(x_i^2), then take E[beta_hat] using E[Y_i] = beta x_i."
+  },
+  "q_hsx35_tutorial_47f10d_5_b": {
+    "nudge": "Because beta_hat is a linear combination of independent normal random variables Y_1, ..., Y_n, it is itself normally distributed.",
+    "step": "Use E[beta_hat] = beta and Var(beta_hat) = Sum (x_i / Sum x_j^2)^2 Var(Y_i) = sigma^2 / Sum x_i^2 to write the normal distribution of beta_hat."
+  },
+  "q_hsx35_tutorial_47f10d_6": {
+    "nudge": "With the parameter constraint mu >= 0, the normal log-likelihood is concave in mu and peaks at X_bar if X_bar >= 0, or at the boundary 0 otherwise.",
+    "step": "Maximize -(1/2) Sum (X_i - mu)^2 over mu >= 0 by noting the unconstrained peak is X_bar and clamping negative values to 0: mu_hat = max(X_bar, 0)."
+  },
+  "q_hsx35_tutorial_47f10d_7": {
+    "nudge": "Since the trial count k is a positive integer, maximize the likelihood ratio L(k) / L(k - 1) >= 1 rather than differentiating with respect to k.",
+    "step": "Write L(k) = prod C(k, x_i) p^{sum x_i} (1-p)^{nk - sum x_i}, check when L(k)/L(k-1) = (1-p)^n prod k/(k - x_i) >= 1, and note k_hat >= max(X_i)."
+  },
+  "q_hsx35_tutorial_d0ac9f_1": {
+    "nudge": "Expand Sum (x_i - mu)^2 around the sample mean x_bar to isolate the dependence on mu into a function of x_bar alone.",
+    "step": "Write Sum (x_i - mu)^2 = Sum (x_i - x_bar)^2 + n(x_bar - mu)^2 in the joint normal PDF, then apply the Neyman-Fisher Factorization theorem."
+  },
+  "q_hsx35_tutorial_d0ac9f_2": {
+    "nudge": "When both mu and sigma^2 are unknown, expand Sum (x_i - mu)^2 inside the joint normal PDF without absorbing Sum x_i^2 into h(x).",
+    "step": "Write Sum (x_i - mu)^2 = Sum x_i^2 - 2 mu Sum x_i + n mu^2 and factor the joint PDF via Neyman-Fisher to identify (Sum X_i, Sum X_i^2) (or (X_bar, S^2)) as sufficient."
+  },
+  "q_hsx35_tutorial_d0ac9f_3": {
+    "nudge": "Multiply the n Gamma(alpha, beta) densities together and group all terms involving the unknown shape parameter alpha.",
+    "step": "Write the product as [beta^{n alpha} / Gamma(alpha)^n] * (prod x_i)^{alpha - 1} * exp(-beta Sum x_i) and apply Factorization to identify prod X_i (or Sum log X_i) as sufficient for alpha."
+  },
+  "q_hsx35_tutorial_d0ac9f_4": {
+    "nudge": "When both alpha and beta are unknown in a Gamma(alpha, beta) sample, neither prod X_i nor Sum X_i can be dropped into the parameter-free factor h(x).",
+    "step": "Inspect the joint Gamma PDF (beta^{n alpha}/Gamma(alpha)^n) (prod x_i)^{alpha - 1} exp(-beta Sum x_i) via Factorization to read off the 2D sufficient statistic (prod X_i, Sum X_i) or (Sum log X_i, Sum X_i)."
+  }
+}

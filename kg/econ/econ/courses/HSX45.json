@@ -1,0 +1,335 @@
+{
+ "course_id": "HSX45",
+ "course_name": "Mathematical Economics",
+ "course_type": "Core",
+ "semester": 5,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "lp_modelling_duality",
+   "name": "Linear programming: formulation, geometry and duality",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "lp_problem_formulation",
+     "name": "Formulating linear programming problems",
+     "source": "syllabus"
+    },
+    {
+     "id": "lp_geometry_graphical",
+     "name": "Geometry of feasible regions and graphical solutions",
+     "source": "syllabus"
+    },
+    {
+     "id": "lp_standard_form_slack_surplus",
+     "name": "Linear programming in standard form",
+     "source": "syllabus",
+     "requires": [
+      "lp_problem_formulation"
+     ]
+    },
+    {
+     "id": "lp_degenerate_unbounded_infeasible",
+     "name": "Special cases: degeneracy, unbounded, infeasible and multiple optima",
+     "source": "syllabus",
+     "requires": [
+      "lp_geometry_graphical"
+     ]
+    },
+    {
+     "id": "lp_dual_construction",
+     "name": "Constructing the dual of a linear programme",
+     "source": "syllabus",
+     "requires": [
+      "lp_standard_form_slack_surplus"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "simplex_algorithms",
+   "name": "Simplex methods and algorithm complexity",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "simplex_method",
+     "name": "Simplex method: pivoting, optimality and tableaux",
+     "source": "syllabus",
+     "requires": [
+      "lp_standard_form_slack_surplus"
+     ]
+    },
+    {
+     "id": "simplex_big_m_two_phase",
+     "name": "Big M and two-phase methods",
+     "source": "syllabus",
+     "requires": [
+      "simplex_method"
+     ]
+    },
+    {
+     "id": "revised_simplex_method",
+     "name": "Revised simplex method",
+     "source": "syllabus",
+     "requires": [
+      "simplex_method"
+     ]
+    },
+    {
+     "id": "simplex_worst_case_complexity",
+     "name": "Computational complexity of the simplex algorithm",
+     "source": "syllabus",
+     "requires": [
+      "simplex_method",
+      "growth_rate_ordering"
+     ]
+    },
+    {
+     "id": "karmarkar_algorithm",
+     "name": "Karmarkar's algorithm for linear programming",
+     "source": "syllabus",
+     "requires": [
+      "simplex_worst_case_complexity"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "static_optimization",
+   "name": "Static optimization",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "lagrange_multipliers"
+    },
+    {
+     "id": "kuhn_tucker_conditions",
+     "name": "Kuhn-Tucker conditions for nonlinear programming",
+     "source": "inferred",
+     "requires": [
+      "lagrange_multipliers"
+     ]
+    },
+    {
+     "id": "comparative_statics_envelope",
+     "name": "Comparative statics and the envelope theorem",
+     "source": "syllabus",
+     "requires": [
+      "lagrange_multipliers"
+     ]
+    },
+    {
+     "id": "saddle_point_theorem",
+     "name": "Saddle point theorem",
+     "source": "syllabus",
+     "requires": [
+      "kuhn_tucker_conditions"
+     ]
+    },
+    {
+     "id": "concave_convex_programming",
+     "name": "Concave and convex programming problems",
+     "source": "syllabus",
+     "requires": [
+      "critical_points_hessian_test"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "point_set_topology_real_analysis",
+   "name": "Elements of point-set topology and real analysis",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "metric_spaces_continuity",
+     "name": "Metric spaces and continuity of functions",
+     "source": "syllabus",
+     "requires": [
+      "continuity_one_var"
+     ]
+    },
+    {
+     "id": "convergence_metric_spaces",
+     "name": "Convergence of sequences in metric spaces",
+     "source": "syllabus",
+     "requires": [
+      "limit_epsilon_delta"
+     ]
+    },
+    {
+     "id": "weierstrass_theorem",
+     "name": "Weierstrass extreme value theorem",
+     "source": "syllabus",
+     "requires": [
+      "metric_spaces_continuity"
+     ]
+    },
+    {
+     "id": "fixed_point_theorems",
+     "name": "Fixed-point theorems",
+     "source": "syllabus",
+     "requires": [
+      "metric_spaces_continuity",
+      "convergence_metric_spaces"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dynamic_optimization",
+   "name": "Dynamic optimization",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "optimal_control_formulation",
+     "name": "Optimal control problems: states, controls and objective",
+     "source": "syllabus"
+    },
+    {
+     "id": "hamiltonian_pontryagin",
+     "name": "The Hamiltonian and Pontryagin's maximum principle",
+     "source": "syllabus",
+     "requires": [
+      "optimal_control_formulation"
+     ]
+    },
+    {
+     "id": "dynamic_programming_bellman",
+     "name": "Dynamic programming and the Bellman equation",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "choice_under_uncertainty",
+   "name": "Choice under uncertainty: risk and portfolio analysis",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "expected_utility_lotteries"
+    },
+    {
+     "ref": "risk_aversion_concave_utility"
+    },
+    {
+     "ref": "certainty_equivalent_risk_premium"
+    },
+    {
+     "ref": "mean_variance_utility"
+    },
+    {
+     "id": "portfolio_analysis",
+     "name": "Portfolio analysis: expected return and variance of a portfolio",
+     "source": "syllabus",
+     "requires": [
+      "mean_variance_utility"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "matrix_vector_algebra",
+   "name": "Matrix algebra and vector analysis",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "matrix_operations"
+    },
+    {
+     "ref": "determinants"
+    },
+    {
+     "ref": "eigenvalues_eigenvectors"
+    },
+    {
+     "ref": "gradient_divergence_curl"
+    }
+   ]
+  },
+  {
+   "id": "differential_equations_stability",
+   "name": "Differential equations and stability",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "separable_linear_first_order"
+    },
+    {
+     "ref": "homogeneous_constant_coeff"
+    },
+    {
+     "ref": "ode_systems"
+    },
+    {
+     "id": "stability_steady_state",
+     "name": "Stability of steady states of first-order equations",
+     "source": "syllabus",
+     "requires": [
+      "separable_linear_first_order"
+     ]
+    },
+    {
+     "id": "phase_diagrams_linear_systems",
+     "name": "Phase diagrams and stability of two-variable linear systems",
+     "source": "syllabus",
+     "requires": [
+      "ode_systems",
+      "eigenvalues_eigenvectors"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "theory_of_games",
+   "name": "Theory of games",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "zero_sum_saddle_points",
+     "name": "Two-person zero-sum games with and without saddle points",
+     "source": "syllabus",
+     "requires": [
+      "normal_form_games"
+     ]
+    },
+    {
+     "id": "pure_mixed_strategies",
+     "name": "Pure and mixed strategies",
+     "source": "syllabus",
+     "requires": [
+      "zero_sum_saddle_points"
+     ]
+    },
+    {
+     "id": "matrix_game_lp_formulation",
+     "name": "Linear programming formulation of matrix games",
+     "source": "syllabus",
+     "requires": [
+      "lp_dual_construction",
+      "pure_mixed_strategies"
+     ]
+    },
+    {
+     "id": "graphical_game_solution",
+     "name": "Graphical solution of a two-person game",
+     "source": "syllabus",
+     "requires": [
+      "lp_geometry_graphical",
+      "pure_mixed_strategies"
+     ]
+    },
+    {
+     "id": "simplex_game_solution",
+     "name": "Solving a game by the simplex method",
+     "source": "syllabus",
+     "requires": [
+      "matrix_game_lp_formulation",
+      "simplex_method"
+     ]
+    }
+   ]
+  }
+ ]
+}

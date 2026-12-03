@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_oauthcom",
+  "name": "oauthcom (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:oauthcom"
+ },
+ "resources": [
+  {
+   "id": "r_028c188477a0",
+   "title": "OAuth 2.0 Simplified (oauth.com)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.oauth.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

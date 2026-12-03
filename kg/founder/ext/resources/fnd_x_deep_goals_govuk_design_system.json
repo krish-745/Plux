@@ -1,0 +1,106 @@
+{
+ "course": {
+  "id": "fnd_x_deep_goals_govuk_design_system",
+  "name": "GOV.UK Design System",
+  "url": null,
+  "licence": "OGL v3.0"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_345c3f7edff1",
+   "title": "Question pages",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://design-system.service.gov.uk/patterns/question-pages/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "ffd3c826d87ea10807ef8abf575fdfbec19a18c3d0992c760cb09b690efb743f",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_b94fdcab54d5",
+   "title": "Help users to Check answers",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "8d1637b3a59c9053bf1f1afea37c5fb6c61791e972f049cf3191209d6c07de9d",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_18bcc2d01118",
+   "title": "Step by step navigation",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://design-system.service.gov.uk/patterns/step-by-step-navigation/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "b168fd72e30de3ecac85763d6f0ed3699ea8b28c31785263301ce56cfd550fa9",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  },
+  {
+   "id": "fnd_r_6063d60f0b30",
+   "title": "Help users to Complete multiple tasks",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://design-system.service.gov.uk/patterns/complete-multiple-tasks/",
+   "from_source": null,
+   "licence": "OGL v3.0",
+   "nc": false,
+   "sha256": "17495fe3209b907999325460c7f67a000e56b4b8a6462e42f0ff2e46d153286c",
+   "as_of": "2026-11-30",
+   "source_key": "govuk_design_system",
+   "covers": [
+    {
+     "skill": "fnd_scoping_an_mvp",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_paper_prototypes",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "manual"
+   }
+  }
+ ]
+}

@@ -1,0 +1,1173 @@
+{
+ "stems": [
+  {
+   "id": "q_mex19_mse2019_0fbdce_s1",
+   "from_source": "src_0fbdce4eff91",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex19_mse2019_0fbdce_s2",
+   "from_source": "src_0fbdce4eff91",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex19_ese2023_a05042_s8",
+   "from_source": "src_a05042fbad17",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex19_ese_a27e37_s2",
+   "from_source": "src_a27e37bbf081",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_mex19_ese_a27e37_s3",
+   "from_source": "src_a27e37bbf081",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_mex19_mse2019_0fbdce_1_a",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_0fbdce4eff91",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "1(a)",
+   "marks": 8,
+   "paper_marks": 30,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex19_mse2019_0fbdce_s1",
+   "tests": [
+    {
+     "skill": "rotating_disks_cylinders_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_mse2019_0fbdce_1_b",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_0fbdce4eff91",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "1(b)",
+   "marks": 7,
+   "paper_marks": 30,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex19_mse2019_0fbdce_s1",
+   "tests": [
+    {
+     "skill": "rotating_disks_cylinders_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_mse2019_0fbdce_2_a",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_0fbdce4eff91",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "2(a)",
+   "marks": 8,
+   "paper_marks": 30,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex19_mse2019_0fbdce_s2",
+   "tests": [
+    {
+     "skill": "strain_compatibility_relations",
+     "w": 0.3
+    },
+    {
+     "skill": "stress_equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "plane_stress_plane_strain",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_mse2019_0fbdce_2_b",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_0fbdce4eff91",
+   "exam": "MSE",
+   "year": 2019,
+   "number": "2(b)",
+   "marks": 7,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex19_mse2019_0fbdce_s2",
+   "tests": [
+    {
+     "skill": "airy_stress_function",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_other_3fe1ec_1",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_3fe1ecc6822c",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": 12,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "strain_tensor_components",
+     "w": 0.5
+    },
+    {
+     "skill": "principal_stresses_strains",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_other_3fe1ec_2",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_3fe1ecc6822c",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rankine_max_normal_stress",
+     "w": 0.3
+    },
+    {
+     "skill": "tresca_max_shear_theory",
+     "w": 0.3
+    },
+    {
+     "skill": "von_mises_distortion_energy",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_other_3fe1ec_3",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_3fe1ecc6822c",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hollow_thin_tube_torsion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_other_3fe1ec_4",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_3fe1ecc6822c",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "thin_walled_cylinder_stress",
+     "w": 0.6
+    },
+    {
+     "skill": "principal_stresses_strains",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_other_3fe1ec_5",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_3fe1ecc6822c",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": 8,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "principal_stresses_strains",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_tutorial2025_563c0d_1",
+   "course_id": "MEX19",
+   "source_kind": "tutorial",
+   "from_source": "src_563c0de38b97",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1",
+   "marks": 10,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "flexure_composite_pure_bending",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_other_5e12e5_sp_3_5",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_5e12e597a1e4",
+   "exam": "Other",
+   "year": null,
+   "number": "SP 3.5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_quiz2023_7da01c_1",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_7da01caa4761",
+   "exam": "Quiz",
+   "year": 2023,
+   "number": "1",
+   "marks": 2,
+   "paper_marks": 15,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stress_tensor_cauchy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_quiz2023_7da01c_2",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_7da01caa4761",
+   "exam": "Quiz",
+   "year": 2023,
+   "number": "2",
+   "marks": 7,
+   "paper_marks": 15,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "principal_stresses_strains",
+     "w": 0.7
+    },
+    {
+     "skill": "plane_stress_plane_strain",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_quiz2023_7da01c_3",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_7da01caa4761",
+   "exam": "Quiz",
+   "year": 2023,
+   "number": "3",
+   "marks": 6,
+   "paper_marks": 15,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rankine_max_normal_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_quiz2024_924413_1",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_92441323de89",
+   "exam": "Quiz",
+   "year": 2024,
+   "number": "1",
+   "marks": 7,
+   "paper_marks": 10,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stress_tensor_cauchy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_quiz2024_924413_2",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_92441323de89",
+   "exam": "Quiz",
+   "year": 2024,
+   "number": "2",
+   "marks": 3,
+   "paper_marks": 10,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "strain_tensor_components",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese2023_a05042_1",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a05042fbad17",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "1",
+   "marks": 15,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese2023_a05042_2",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a05042fbad17",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "2",
+   "marks": 20,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "castigliano_reciprocity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese2023_a05042_3",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a05042fbad17",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "3",
+   "marks": 15,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "strain_energy_bending",
+     "w": 0.5
+    },
+    {
+     "skill": "strain_energy_axial_torsion",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese2023_a05042_4",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a05042fbad17",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "4",
+   "marks": 20,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "unsymmetrical_bending_stress",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese2023_a05042_5",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a05042fbad17",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "5",
+   "marks": 10,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "euler_column_buckling",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese2023_a05042_6",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a05042fbad17",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "6",
+   "marks": 10,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "principal_stresses_strains",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese2023_a05042_7",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a05042fbad17",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "7",
+   "marks": 5,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "thick_cylinder_lame",
+     "w": 0.5
+    },
+    {
+     "skill": "stress_strain_invariants",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese2023_a05042_8_a",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a05042fbad17",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "8(a)",
+   "marks": 2,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex19_ese2023_a05042_s8",
+   "tests": [
+    {
+     "skill": "generalised_hookes_law_isotropic",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese2023_a05042_8_b",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a05042fbad17",
+   "exam": "ESE",
+   "year": 2023,
+   "number": "8(b)",
+   "marks": 3,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex19_ese2023_a05042_s8",
+   "tests": [
+    {
+     "skill": "von_mises_distortion_energy",
+     "w": 0.5
+    },
+    {
+     "skill": "tresca_max_shear_theory",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese_a27e37_2_a",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a27e37bbf081",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(a)",
+   "marks": null,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex19_ese_a27e37_s2",
+   "tests": [
+    {
+     "skill": "generalised_hookes_law_isotropic",
+     "w": 0.5
+    },
+    {
+     "skill": "flexure_composite_pure_bending",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese_a27e37_2_b",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a27e37bbf081",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(b)",
+   "marks": null,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex19_ese_a27e37_s2",
+   "tests": [
+    {
+     "skill": "generalised_hookes_law_isotropic",
+     "w": 0.5
+    },
+    {
+     "skill": "flexure_composite_pure_bending",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese_a27e37_3_b",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a27e37bbf081",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(b)",
+   "marks": null,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex19_ese_a27e37_s3",
+   "tests": [
+    {
+     "skill": "euler_column_buckling",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese_a27e37_4",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a27e37bbf081",
+   "exam": "ESE",
+   "year": null,
+   "number": "4",
+   "marks": 25,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "castigliano_reciprocity",
+     "w": 0.6
+    },
+    {
+     "skill": "strain_energy_bending",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese_a27e37_5",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a27e37bbf081",
+   "exam": "ESE",
+   "year": null,
+   "number": "5",
+   "marks": 10,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "rankine_max_normal_stress",
+     "w": 0.3
+    },
+    {
+     "skill": "tresca_max_shear_theory",
+     "w": 0.35
+    },
+    {
+     "skill": "von_mises_distortion_energy",
+     "w": 0.35
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese_a27e37_6",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a27e37bbf081",
+   "exam": "ESE",
+   "year": null,
+   "number": "6",
+   "marks": 10,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "generalised_hookes_law_isotropic",
+     "w": 0.6
+    },
+    {
+     "skill": "von_mises_distortion_energy",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese_a27e37_7",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a27e37bbf081",
+   "exam": "ESE",
+   "year": null,
+   "number": "7",
+   "marks": 15,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "castigliano_reciprocity",
+     "w": 0.5
+    },
+    {
+     "skill": "strain_energy_bending",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese_d698a9_1",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_d698a9fa227b",
+   "exam": "ESE",
+   "year": null,
+   "number": "1",
+   "marks": 15,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stress_tensor_cauchy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese_d698a9_2",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_d698a9fa227b",
+   "exam": "ESE",
+   "year": null,
+   "number": "2",
+   "marks": 10,
+   "paper_marks": 100,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "principal_stresses_strains",
+     "w": 0.6
+    },
+    {
+     "skill": "stress_strain_invariants",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese_d698a9_3",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_d698a9fa227b",
+   "exam": "ESE",
+   "year": null,
+   "number": "3",
+   "marks": 20,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.6
+    },
+    {
+     "skill": "tresca_max_shear_theory",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese_d698a9_4",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_d698a9fa227b",
+   "exam": "ESE",
+   "year": null,
+   "number": "4",
+   "marks": 15,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "castigliano_reciprocity",
+     "w": 0.5
+    },
+    {
+     "skill": "strain_energy_bending",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese_d698a9_5",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_d698a9fa227b",
+   "exam": "ESE",
+   "year": null,
+   "number": "5",
+   "marks": 20,
+   "paper_marks": 100,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "castigliano_reciprocity",
+     "w": 0.6
+    },
+    {
+     "skill": "strain_energy_bending",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_ese_d698a9_6",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_d698a9fa227b",
+   "exam": "ESE",
+   "year": null,
+   "number": "6",
+   "marks": 20,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "flexure_composite_pure_bending",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_quiz2023_f69094_1",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_f69094e79362",
+   "exam": "Quiz",
+   "year": 2023,
+   "number": "1",
+   "marks": 3,
+   "paper_marks": 15,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "flexure_composite_pure_bending",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_quiz2023_f69094_2",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_f69094e79362",
+   "exam": "Quiz",
+   "year": 2023,
+   "number": "2",
+   "marks": 12,
+   "paper_marks": 15,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "flexure_composite_pure_bending",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_tutorial2025_fd7082_1",
+   "course_id": "MEX19",
+   "source_kind": "tutorial",
+   "from_source": "src_fd7082ece52f",
+   "exam": "Tutorial",
+   "year": 2025,
+   "number": "1",
+   "marks": 10,
+   "paper_marks": 10,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "strain_tensor_components",
+     "w": 0.5
+    },
+    {
+     "skill": "principal_stresses_strains",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_other_b3f0d7_11_83",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_b3f0d7ec5678",
+   "exam": "Other",
+   "year": null,
+   "number": "11.83",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "castigliano_reciprocity",
+     "w": 0.6
+    },
+    {
+     "skill": "strain_energy_bending",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_other_b3f0d7_11_71",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_b3f0d7ec5678",
+   "exam": "Other",
+   "year": null,
+   "number": "11.71",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "strain_energy_axial_torsion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_other_b3f0d7_11_72",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_b3f0d7ec5678",
+   "exam": "Other",
+   "year": null,
+   "number": "11.72",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "strain_energy_axial_torsion",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex19_other_b3f0d7_q4",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_b3f0d7ec5678",
+   "exam": "Other",
+   "year": null,
+   "number": "Q4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "strain_energy_bending",
+     "w": 0.5
+    },
+    {
+     "skill": "strain_energy_axial_torsion",
+     "w": 0.5
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_mex19_ese_a27e37_1",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a27e37bbf081",
+   "exam": "ESE",
+   "year": null,
+   "number": "1",
+   "marks": 10,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "axial stress on the reduced section of a milled bar"
+  },
+  {
+   "id": "q_mex19_ese_a27e37_3_a",
+   "course_id": "MEX19",
+   "source_kind": "pyq",
+   "from_source": "src_a27e37bbf081",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(a)",
+   "marks": null,
+   "paper_marks": 100,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_mex19_ese_a27e37_s3",
+   "missing": "equal-area sizing of hollow square and round rod sections"
+  }
+ ]
+}

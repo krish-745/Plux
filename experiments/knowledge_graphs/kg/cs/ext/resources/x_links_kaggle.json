@@ -1,0 +1,92 @@
+{
+ "course": {
+  "id": "x_links_kaggle",
+  "name": "kaggle (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:kaggle"
+ },
+ "resources": [
+  {
+   "id": "r_750b905764c1",
+   "title": "Kaggle Learn short courses",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.kaggle.com/learn",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_numpy_pandas",
+     "w": 0.4
+    },
+    {
+     "skill": "sql_select_where",
+     "w": 0.2
+    },
+    {
+     "skill": "ml_definition_tasks",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f428605c6923",
+   "title": "Kaggle competitions",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://www.kaggle.com/competitions",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.3
+    },
+    {
+     "skill": "ds_model_evaluation",
+     "w": 0.3
+    },
+    {
+     "skill": "data_cleaning_pandas",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb592b3f3af5",
+   "title": "Kaggle datasets",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://www.kaggle.com/datasets",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.4
+    },
+    {
+     "skill": "data_science_process",
+     "w": 0.3
+    },
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

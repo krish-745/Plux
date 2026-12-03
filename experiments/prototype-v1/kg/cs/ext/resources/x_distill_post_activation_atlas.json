@@ -1,0 +1,186 @@
+{
+ "course": {
+  "id": "x_distill_post_activation_atlas",
+  "name": "Distill: activation atlas",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--activation-atlas"
+ },
+ "resources": [
+  {
+   "id": "r_bbf0f02007a6",
+   "title": "index",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/distillpub/post--activation-atlas/blob/b54c33de82ba1be5399b165c8c011a4026b4cdaf/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bbf0f02007a6",
+   "covers": [
+    {
+     "skill": "x_activation_atlases",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a3a0706dacf",
+   "title": "ActivationGrid",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/distillpub/post--activation-atlas/blob/b54c33de82ba1be5399b165c8c011a4026b4cdaf/src/diagrams/ActivationGrid.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9a3a0706dacf",
+   "covers": [
+    {
+     "skill": "x_activation_atlases",
+     "w": 0.6
+    },
+    {
+     "skill": "x_feature_visualisation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_923d92925920",
+   "title": "ClassFilterComparison",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/distillpub/post--activation-atlas/blob/b54c33de82ba1be5399b165c8c011a4026b4cdaf/src/diagrams/ClassFilterComparison.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_923d92925920",
+   "covers": [
+    {
+     "skill": "x_activation_atlases",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ccde95d6def",
+   "title": "ClassGrids",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/distillpub/post--activation-atlas/blob/b54c33de82ba1be5399b165c8c011a4026b4cdaf/src/diagrams/ClassGrids.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4ccde95d6def",
+   "covers": [
+    {
+     "skill": "x_activation_atlases",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_99f56da5555e",
+   "title": "Cover",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/distillpub/post--activation-atlas/blob/b54c33de82ba1be5399b165c8c011a4026b4cdaf/src/diagrams/Cover.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_99f56da5555e",
+   "covers": [
+    {
+     "skill": "x_activation_atlases",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f409975d83a",
+   "title": "Focus1Static",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/distillpub/post--activation-atlas/blob/b54c33de82ba1be5399b165c8c011a4026b4cdaf/src/diagrams/Focus1Static.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4f409975d83a",
+   "covers": [
+    {
+     "skill": "x_activation_atlases",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9f891e7efaf",
+   "title": "Focus2Static",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/distillpub/post--activation-atlas/blob/b54c33de82ba1be5399b165c8c011a4026b4cdaf/src/diagrams/Focus2Static.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f9f891e7efaf",
+   "covers": [
+    {
+     "skill": "x_activation_atlases",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f0e8a4bfb9e",
+   "title": "Focus3TableStatic",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/distillpub/post--activation-atlas/blob/b54c33de82ba1be5399b165c8c011a4026b4cdaf/src/diagrams/Focus3TableStatic.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3f0e8a4bfb9e",
+   "covers": [
+    {
+     "skill": "x_activation_atlases",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7da1e95f630c",
+   "title": "PatchExamples",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/distillpub/post--activation-atlas/blob/b54c33de82ba1be5399b165c8c011a4026b4cdaf/src/diagrams/PatchExamples.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7da1e95f630c",
+   "covers": [
+    {
+     "skill": "x_adversarial_examples",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

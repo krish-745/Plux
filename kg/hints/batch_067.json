@@ -1,0 +1,202 @@
+{
+  "n_phx01_45d21e_5f2a5461_d1": {
+    "nudge": "Project the radial distance onto the Cartesian x-axis.",
+    "step": "Use $x=r\\cos\\phi$ and substitute the given radius and angle."
+  },
+  "n_phx01_45d21e_7a760b43_d1": {
+    "nudge": "Use the spherical-coordinate convention stated in the question.",
+    "step": "With polar angle from the positive z-axis, $z=r\\cos\\theta$ and the horizontal radius is $r\\sin\\theta$."
+  },
+  "n_phx01_45d21e_7ffcad95_d1": {
+    "nudge": "Identify the three quantities used to locate the point.",
+    "step": "The position uses distance from an axis, angle around it, and height along it. Compare these with the coordinate systems offered."
+  },
+  "n_phx01_45d21e_87204429_d1": {
+    "nudge": "Consider which direction is independent of angular position.",
+    "step": "The radial and azimuthal directions rotate as the angle changes. Examine the axis direction separately."
+  },
+  "n_phx01_45d21e_ab6715e2_d1": {
+    "nudge": "Express the unit vector in fixed Cartesian directions.",
+    "step": "Differentiate $\\hat e_\\theta=-\\sin\\theta\\hat e_x+\\cos\\theta\\hat e_y$ with respect to $\\theta$, then compare with $\\hat e_r$."
+  },
+  "n_phx01_45d21e_ff8d5504_d1": {
+    "nudge": "Substitute the angle into the given expression.",
+    "step": "Evaluate sine and cosine at the stated angle before combining the Cartesian unit vectors."
+  },
+  "n_phx01_4ca901_32cc22d9_d1": {
+    "nudge": "Use all three terms in the component equation.",
+    "step": "Substitute the given inertia entries and acceleration components into $\\tau_z=I_{zx}\\alpha_x+I_{zy}\\alpha_y+I_{zz}\\alpha_z$."
+  },
+  "n_phx01_4ca901_3695c410_d1": {
+    "nudge": "Each point mass contributes mass times squared perpendicular distance.",
+    "step": "Write $I=\\sum_i m_i\\rho_i^2$ and substitute the two masses and distances before adding."
+  },
+  "n_phx01_4ca901_485b8a02_d1": {
+    "nudge": "Off-diagonal inertia terms couple different directions.",
+    "step": "Inspect the terms multiplying $I_{xy}$ and $I_{xz}$ in the given expression for $L_x$."
+  },
+  "n_phx01_4ca901_5f05a4a2_d1": {
+    "nudge": "Integrate distance squared along the rod.",
+    "step": "Use linear density $M/L$ and set $I=\\int_0^L x^2(M/L)\\,dx$ for an end axis."
+  },
+  "n_phx01_4ca901_a30a64c9_d1": {
+    "nudge": "Compare the radial mass distributions.",
+    "step": "For the hoop every element lies at radius $R$; for the disk integrate contributions from rings at different radii."
+  },
+  "n_phx01_4ca901_a639e815_d1": {
+    "nudge": "Tensor rank is reflected in the number of indices.",
+    "step": "Write a component as $I_{ij}$ and count the independent directional indices used to specify it."
+  },
+  "n_phx01_4ca901_d7616f3a_d1": {
+    "nudge": "Use the principal-axis relation between angular momentum and angular velocity.",
+    "step": "Along a principal axis, the relevant components satisfy $L=I\\omega$. Substitute the stated values."
+  },
+  "n_phx01_4ca901_e8da0cce_d1": {
+    "nudge": "Use the corner as the origin when integrating.",
+    "step": "For uniform density $M/L^3$, write $I_{xx}=\\rho\\int_0^L\\int_0^L\\int_0^L(y^2+z^2)\\,dx\\,dy\\,dz$."
+  },
+  "n_phx01_4ca901_f5a57846_d1": {
+    "nudge": "Inspect the component equation for angular momentum.",
+    "step": "In $L_z=I_{zx}\\omega_x+I_{zy}\\omega_y+I_{zz}\\omega_z$, consider the effect of changing $\\omega_x$."
+  },
+  "n_phx01_6e941a_beb1a6a2_d1": {
+    "nudge": "Differentiate the position vector, including its rotating basis.",
+    "step": "Start with $\\vec r=r\\hat e_r$ and use $\\dot{\\hat e}_r=\\dot\\theta\\hat e_\\theta$. Differentiate again if acceleration is requested."
+  },
+  "n_phx01_81c621_47581e56_d1": {
+    "nudge": "Work depends on the force component along displacement.",
+    "step": "At each point the velocity is tangential to the circle. Compare its direction with tension and with gravity."
+  },
+  "n_phx01_81c621_47cc3c84_d1": {
+    "nudge": "The theorem concerns net work rather than a single force.",
+    "step": "Integrate Newton second law along displacement and relate $m\\vec a\\cdot d\\vec r$ to a change in speed."
+  },
+  "n_phx01_81c621_62c95e0f_d1": {
+    "nudge": "Resolve the tension into vertical and horizontal components.",
+    "step": "Use vertical equilibrium $T\\cos\\alpha=Mg$ and horizontal centripetal balance $T\\sin\\alpha=M\\omega^2l\\sin\\alpha$."
+  },
+  "n_phx01_81c621_693029b7_d1": {
+    "nudge": "Force is the negative spatial derivative of potential energy.",
+    "step": "Apply $F_x=-dU/dx$ to the given quadratic potential."
+  },
+  "n_phx01_81c621_9c79de5b_d1": {
+    "nudge": "Use energy between launch and the highest point.",
+    "step": "The speed at the top is zero. Compare the initial kinetic energy with the work done by gravity over the ascent."
+  },
+  "n_phx01_81c621_d76d737e_d1": {
+    "nudge": "Compare the spring equation with simple harmonic motion.",
+    "step": "Newton law gives $M\\ddot x=-kx$. Match its coefficient to $\\ddot x+\\omega^2x=0$."
+  },
+  "n_phx01_caf286_6b341842_d1": {
+    "nudge": "Compare the light paths measured in the two frames.",
+    "step": "In the moving frame the light travels a diagonal path during each half-tick. Use the constancy of light speed and Pythagoras."
+  },
+  "n_phx01_caf286_7fdad074_d1": {
+    "nudge": "Expand the relativistic factor for small speed.",
+    "step": "Use $\\sqrt{1-\\beta^2}\\approx1-\\beta^2/2$ with $\\beta=v/c$, then compute the fractional change requested."
+  },
+  "n_phx01_caf286_9688ba69_d1": {
+    "nudge": "Substitute the speed ratio into the Lorentz factor.",
+    "step": "Use $\\gamma=1/\\sqrt{1-\\beta^2}$ with $\\beta=0.6$ and evaluate in stages."
+  },
+  "n_phx01_caf286_96f94ad1_d1": {
+    "nudge": "Consider the motion of both ends while light travels.",
+    "step": "In the ground frame the two pulses have equal speed, but each end moves during the trip. Compare closing and separation speeds."
+  },
+  "n_phx01_caf286_be99ba4d_d1": {
+    "nudge": "The moving length is contracted along the direction of motion.",
+    "step": "Use $L=L_0\\sqrt{1-v^2/c^2}$ and substitute the given speed ratio."
+  },
+  "n_phx01_caf286_d4921120_d1": {
+    "nudge": "Use relativistic velocity addition for collinear motion.",
+    "step": "Substitute the two relative speeds into $u=(u\\prime+v)/(1+u\\prime v/c^2)$."
+  },
+  "n_phx01_caf286_f46099c0_d1": {
+    "nudge": "Consider symmetry under reversing relative motion.",
+    "step": "Exchanging the frames reverses the sign of $v$ but does not change the magnitude of the time-dilation factor. Inspect its dependence on $v^2$."
+  },
+  "n_phx01_d07da9_07216c1d_d1": {
+    "nudge": "Each mass interacts with its immediate neighbours.",
+    "step": "Write the spring force on an interior mass from the left and right extensions. Use fixed-wall displacements at the ends to assemble the matrix."
+  },
+  "n_phx01_d07da9_2f6593f2_d1": {
+    "nudge": "Identify what oscillates and what medium carries the disturbance.",
+    "step": "The displacement passes from mass to mass through springs. Compare the direction of particle motion with propagation in the described chain."
+  },
+  "n_phx01_d07da9_33e56c9e_d1": {
+    "nudge": "Apply Newton law to a single interior mass.",
+    "step": "The right spring contributes $k(x_{i+1}-x_i)$ and the left contributes $k(x_{i-1}-x_i)$. Combine them."
+  },
+  "n_phx01_d07da9_48177464_d1": {
+    "nudge": "The force matrix reflects nearest-neighbour coupling.",
+    "step": "Write one interior equation and one boundary equation with the wall displacement fixed at zero. Read their coefficients into matrix rows."
+  },
+  "n_phx01_d07da9_f3219c5d_d1": {
+    "nudge": "Substitute the mass and mode indices into the mode shape.",
+    "step": "Use the given sine formula with $N+1=6$ and the specified values of $p$ and $n$, then simplify the angle."
+  },
+  "n_phx01_d22f0c_061a87c6_d1": {
+    "nudge": "Only the component of angular velocity perpendicular to position produces velocity.",
+    "step": "Decompose $\\vec\\omega$ into components parallel and perpendicular to the rod and apply $\\vec v=\\vec\\omega\\times\\vec r$."
+  },
+  "n_phx01_d22f0c_3fd444f3_d1": {
+    "nudge": "Use the right-hand rule for the cross product.",
+    "step": "Substitute the given directions into $\\vec v=\\vec\\omega\\times\\vec r$ and evaluate $\\hat z\\times\\hat x$."
+  },
+  "n_phx01_d22f0c_4a69a520_d1": {
+    "nudge": "Use the magnitude formula for a cross product.",
+    "step": "For vectors separated by $\\phi$, $|\\vec a\\times\\vec b|=|a||b|\\sin\\phi$. Apply this to angular velocity and position."
+  },
+  "n_phx01_d22f0c_53a8ca81_d1": {
+    "nudge": "Sum angular momentum contributions from both masses.",
+    "step": "For each mass use $\\vec L_i=\\vec r_i\\times m(\\vec\\omega\\times\\vec r_i)$. Resolve the rod direction relative to the spin axis."
+  },
+  "n_phx01_d22f0c_84574aef_d1": {
+    "nudge": "Expand the cross product componentwise.",
+    "step": "The z component is $\\omega_xr_y-\\omega_yr_x$. Substitute the given vector components and simplify."
+  },
+  "n_phx01_d22f0c_9fa88fa5_d1": {
+    "nudge": "Net force and net torque measure different effects.",
+    "step": "Consider equal opposite forces applied at different positions and calculate both their vector sum and their moments about the origin."
+  },
+  "n_phx01_d22f0c_c400ccb2_d1": {
+    "nudge": "Use the tangential-speed relation.",
+    "step": "The perpendicular distance from the spin axis is given. Apply $v=\\omega r_\\perp$."
+  },
+  "n_phx01_d22f0c_c96a0a1a_d1": {
+    "nudge": "Torque is the time rate of change of angular momentum.",
+    "step": "Even if magnitude stays fixed, a changing direction gives $d\\vec L/dt\\ne0$. Relate that derivative to external torque."
+  },
+  "n_phx01_d22f0c_cda4ff6e_d1": {
+    "nudge": "Find the radius of the circular path.",
+    "step": "The distance perpendicular to the rotation axis is $r\\sin\\phi$. Multiply it by angular speed."
+  },
+  "n_phx01_e5667a_07f06994_d1": {
+    "nudge": "Form the ratio before evaluating individual frequencies.",
+    "step": "Substitute $N+1=6$ and the two mode indices. The common factor $2\\omega_0$ cancels."
+  },
+  "n_phx01_e5667a_082d6bd9_d1": {
+    "nudge": "A stationary mass has zero mode amplitude.",
+    "step": "Set the sine factor in the given mode shape to zero and check the allowed integer positions."
+  },
+  "n_phx01_e5667a_1c4e0259_d1": {
+    "nudge": "Compare the sine arguments across the allowed mode numbers.",
+    "step": "For $n=1,\\ldots,100$ the argument lies in a range where sine is monotonic. Identify the endpoint corresponding to the requested extreme."
+  },
+  "n_phx01_e5667a_2bcba370_d1": {
+    "nudge": "Substitute the mode number and chain length.",
+    "step": "Use $N+1=6$ in the supplied frequency expression, then evaluate the resulting sine."
+  },
+  "n_phx01_e5667a_303f19c0_d1": {
+    "nudge": "Combine the waves using a trigonometric identity.",
+    "step": "Use $\\sin(a-b)+\\sin(a+b)=2\\sin a\\cos b$. Nodes occur where the spatial factor vanishes."
+  },
+  "n_phx01_e5667a_498c8f82_d1": {
+    "nudge": "Use the supplied normal-mode formula for the first mode.",
+    "step": "Substitute $N=10$ and $n=1$ into the sine argument before evaluating."
+  },
+  "n_phx01_e5667a_4c4ebc9e_d1": {
+    "nudge": "Consider the direction of air-particle motion.",
+    "step": "Sound in air involves alternating compressions and rarefactions. Compare the displacement direction with the direction the disturbance travels."
+  }
+}

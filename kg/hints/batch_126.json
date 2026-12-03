@@ -1,0 +1,82 @@
+{
+ "g_me_numeric2_1322": {
+  "nudge": "Maximum in-plane shear is the Mohr radius, from half the normal stress difference and the shear.",
+  "step": "Compute half the difference of the normal stresses. Combine it with the shear stress in a square root, then pick the matching option."
+ },
+ "g_me_numeric2_1323": {
+  "nudge": "Use the Mohr radius for the maximum shear and round.",
+  "step": "Compute half the normal stress difference and the shear stress. Take the square root of the sum of their squares, then round to 3 decimal places."
+ },
+ "g_me_numeric2_1401": {
+  "nudge": "Multiply the rotating-beam limit by all the Marin factors.",
+  "step": "Multiply the endurance limit by each Marin factor in turn. Keep all five factors, including reliability, and round to the form asked."
+ },
+ "g_me_numeric2_1402": {
+  "nudge": "The corrected limit is the base limit times the product of all Marin factors.",
+  "step": "Multiply the rotating-beam limit by the surface, size, load, temperature and reliability factors. Pick the matching option."
+ },
+ "g_me_numeric2_1403": {
+  "nudge": "Apply every Marin factor to the base endurance limit.",
+  "step": "Multiply the base limit by each factor in sequence, including the reliability factor. Round to 3 decimal places."
+ },
+ "g_me_numeric2_1411": {
+  "nudge": "Solve the Basquin relation for the number of reversals, then halve.",
+  "step": "Divide the stress amplitude by the coefficient. Raise the ratio to the power of one over b to find 2N. Divide by two. Round to the nearest whole number."
+ },
+ "g_me_numeric2_1412": {
+  "nudge": "Invert the Basquin power law to get the cycle count.",
+  "step": "Divide the stress by the strength coefficient. Raise to the power one over b. Halve the result, then round to a whole cycle count."
+ },
+ "g_me_numeric2_1413": {
+  "nudge": "Work in reversals first, then convert to cycles.",
+  "step": "Compute the stress ratio over the coefficient. Raise it to one over b to get 2N. Divide by 2 and round to the nearest whole cycle."
+ },
+ "g_me_numeric2_1421": {
+  "nudge": "Substitute the cycle count into the Basquin relation.",
+  "step": "Compute 2N from the given cycles. Raise it to the power b, then multiply by the strength coefficient. Round to 3 decimal places."
+ },
+ "g_me_numeric2_1422": {
+  "nudge": "Use the Basquin power law directly at the given cycle count.",
+  "step": "Find 2N, raise it to the power b, and multiply by the coefficient. Pick the matching option."
+ },
+ "g_me_numeric2_1423": {
+  "nudge": "Multiply the coefficient by two times the cycles, raised to b.",
+  "step": "Compute 2N, raise to the power b, and multiply by the strength coefficient. Round to 3 decimal places."
+ },
+ "g_me_numeric2_1501": {
+  "nudge": "Froude similarity scales speed with the square root of length.",
+  "step": "Take the square root of the length ratio. Multiply by the prototype speed to get the model speed."
+ },
+ "g_me_numeric2_1502": {
+  "nudge": "The model speed is the prototype speed times the square root of the length ratio.",
+  "step": "Find the square root of the length ratio. Multiply it by the prototype speed, then pick the matching option."
+ },
+ "g_me_numeric2_1503": {
+  "nudge": "Use the same square root of the length ratio, then multiply.",
+  "step": "Compute the square root of the length ratio. Multiply by the prototype speed to get the model speed in m per s."
+ },
+ "g_me_numeric2_1511": {
+  "nudge": "Reynolds similarity scales velocity with the inverse length ratio and the viscosity ratio.",
+  "step": "Multiply the prototype speed by the inverse of the length ratio. Then multiply by the viscosity ratio."
+ },
+ "g_me_numeric2_1512": {
+  "nudge": "Velocity scales with prototype length over model length, and with the viscosity ratio.",
+  "step": "Take the prototype speed. Multiply by the inverse of the length ratio and by the viscosity ratio. Pick the matching option."
+ },
+ "g_me_numeric2_1513": {
+  "nudge": "Use the Reynolds velocity scaling with both the length and viscosity factors.",
+  "step": "Multiply the prototype speed by one over the length ratio and by the viscosity ratio to get the model speed."
+ },
+ "g_me_numeric2_1521": {
+  "nudge": "Under Froude scaling, force scales with density times length cubed.",
+  "step": "Use Froude scaling for velocity, which makes velocity squared proportional to length. Multiply the prototype force by the density ratio and the cube of the length ratio."
+ },
+ "g_me_numeric2_1522": {
+  "nudge": "Force depends on density, velocity squared and length squared under Froude scaling.",
+  "step": "Find the density ratio and the cube of the length ratio. Multiply the prototype force by both. Pick the matching option."
+ },
+ "g_me_numeric2_1523": {
+  "nudge": "Scale the prototype force by the density ratio and the cube of the length ratio.",
+  "step": "Under Froude similarity, the force ratio is the density ratio times the length ratio cubed. Multiply the prototype force by that ratio, and give an exact fraction or a rounded decimal."
+ }
+}

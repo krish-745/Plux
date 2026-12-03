@@ -1,0 +1,162 @@
+{
+ "q_csx17_ese_2f7867_q16": {
+  "nudge": "Decision trees partition feature space with axis-aligned splits without assuming any parametric distribution on the data.",
+  "step": "Eliminate options that claim decision trees require linear separability or use gradient descent, and check which property defines tree learning."
+ },
+ "q_csx17_ese_2f7867_q17": {
+  "nudge": "Python lists and tuples are ordered and allow duplicates, whereas sets and dictionaries store unique elements/keys.",
+  "step": "Compare the four built-in Python containers on ordering and duplicate support, noting which one is the standard mutable sequence."
+ },
+ "q_csx17_ese_2f7867_q18": {
+  "nudge": "In Python, tuples and floats cannot be modified in place after creation, whereas dictionaries and sets are mutable.",
+  "step": "Check each of Tuple, Float, Dictionary, and Set to see which container is famous for being an immutable sequence."
+ },
+ "q_csx17_ese_2f7867_q19": {
+  "nudge": "k-NN is a lazy, non-parametric algorithm that classifies a query point using the labels of its k closest training neighbors.",
+  "step": "Rule out parametric assumptions, linear separability, and tree construction to identify how k-NN actually makes predictions."
+ },
+ "q_csx17_ese_2f7867_q2": {
+  "nudge": "Gaussian Mixture Models generalize K-means from hard spherical centroid assignments to soft probabilistic Gaussian assignments.",
+  "step": "Compare the listed clustering methods and identify the centroid-based iterative algorithm that corresponds to the hard-assignment limit of a GMM."
+ },
+ "q_csx17_ese_2f7867_q20": {
+  "nudge": "By the inclusion-exclusion principle, P(M or C) = P(M) + P(C) - P(M and C).",
+  "step": "Count |M union C| = 18 + 13 - 8 first, then divide by the total group size 30."
+ },
+ "q_csx17_ese_2f7867_q3": {
+  "nudge": "Unlike K-means, which assumes equal-variance spherical clusters, GMMs fit full covariance matrices per component.",
+  "step": "Evaluate each option on cluster geometry, convergence speed, initialization sensitivity, and computational cost relative to K-means."
+ },
+ "q_csx17_ese_2f7867_q5": {
+  "nudge": "Dimensionality reduction does not simply drop columns; it mathematically transforms or combines features into a lower-dimensional subspace.",
+  "step": "Read both blanks in context: contrast raw column removal against projecting/transforming existing column information."
+ },
+ "q_csx17_ese_2f7867_q6": {
+  "nudge": "PCA projects data onto orthogonal principal components that capture the maximum possible variance in fewer dimensions.",
+  "step": "Recall that PCA is an unsupervised variance-maximizing projection, not a supervised margin classifier or clustering algorithm."
+ },
+ "q_csx17_ese_2f7867_q7": {
+  "nudge": "Standard K-means assigns every data point to exactly one cluster rather than allowing partial or overlapping membership.",
+  "step": "Check whether K-means produces disjoint partitions (exclusive) or overlapping/hierarchical/probabilistic assignments."
+ },
+ "q_csx17_mse2019_322334_1_a": {
+  "nudge": "In OLS regression with an intercept, setting the partial derivative with respect to the intercept to zero forces the residuals to sum to zero.",
+  "step": "Write the first-order condition d(SSE)/d(beta_0) = 0 and divide by n to see what the mean of residuals must equal."
+ },
+ "q_csx17_mse2019_322334_1_b": {
+  "nudge": "A valid discrete probability mass function must be non-negative at every support point and sum to exactly 1.",
+  "step": "Evaluate each candidate f(x) over its listed x values to check for negative values and whether the sum equals 1."
+ },
+ "q_csx17_mse2019_322334_1_c": {
+  "nudge": "The expected value of a discrete uniform random variable on {1, 2, ..., 8} is the average of its endpoints.",
+  "step": "Sum k * (1/8) for k = 1 to 8, or use (1 + 8)/2."
+ },
+ "q_csx17_mse2019_322334_1_d": {
+  "nudge": "Getting exactly one 6 in 3 independent die rolls follows Binomial(n = 3, p = 1/6).",
+  "step": "Multiply C(3, 1) by (1/6)^1 and (5/6)^2."
+ },
+ "q_csx17_mse2019_322334_1_e": {
+  "nudge": "The empirical rule for a normal distribution gives approximately 68% within 1 sigma, 95% within 2 sigma, and 99.7% within 3 sigma.",
+  "step": "Compare each statement's percentage (68%, 99%, 99.99%) against the standard 68-95-99.7 normal rule."
+ },
+ "q_csx17_mse2019_322334_1_f": {
+  "nudge": "The residual sum of squares (RSS) is the sum of the squares of all individual residuals.",
+  "step": "Square each of the four listed residuals (1.3, -0.7, 0.4, -0.8) and add the four squared values."
+ },
+ "q_csx17_mse2019_322334_1_h": {
+  "nudge": "A normal distribution is symmetric and unimodal, so its shape is bell-like and its mean, median, and mode all coincide.",
+  "step": "Check both statements (bell shape, and equality of mean, median, mode) and watch that the question asks which option is NOT true."
+ },
+ "q_csx17_mse2019_322334_1_j": {
+  "nudge": "Classification trees split nodes using impurity measures such as Gini index or entropy, whereas RSS is for regression trees.",
+  "step": "Check each metric (RSS, classification error rate, Gini index) to see which is used for classification tree splitting."
+ },
+ "q_csx17_mse2019_322334_1_k": {
+  "nudge": "When the true relationship is nearly linear, increasing model flexibility reduces training error but eventually increases test error due to overfitting.",
+  "step": "Trace the bias-variance U-curve for test error as flexibility increases and identify which statement contradicts it."
+ },
+ "q_csx17_mse2019_322334_1_l": {
+  "nudge": "An estimator theta_hat is unbiased for theta if its expected value E(theta_hat) equals the true parameter theta.",
+  "step": "Check the mathematical definition of unbiasedness among the options (noting E(theta_hat) = mu_theta or theta)."
+ },
+ "q_csx17_mse2019_322334_1_m": {
+  "nudge": "A 90% confidence interval is a statement about the long-run capture rate of the population mean mu, not the fraction of sample data points inside it.",
+  "step": "Distinguish confidence intervals for the parameter mu from tolerance/quantile intervals covering individual sample points."
+ },
+ "q_csx17_mse2019_322334_1_n": {
+  "nudge": "Standardize the SAT threshold 575 using mu = 500 and sigma = 50 to look up the cumulative normal probability.",
+  "step": "Compute z = (575 - 500) / 50 = 1.5 and find Phi(1.5) from the standard normal distribution."
+ },
+ "q_csx17_mse2019_322334_2_a": {
+  "nudge": "By the Central Limit Theorem, the sample mean of n = 64 draws has mean 20000 and standard error sigma / sqrt(n).",
+  "step": "Compute the standard error 5000 / sqrt(64) first, then find the z-score for 20500 and its upper-tail normal probability."
+ },
+ "q_csx17_mse2019_322334_2_b": {
+  "nudge": "Testing whether Bihar's mean funding differs from 6800 uses a two-sided one-sample z-test with alpha = 0.05.",
+  "step": "State H_0: mu = 6800 and H_1: mu != 6800, then compute z = (6873 - 6800) / (400 / sqrt(100)) and compare |z| with 1.96."
+ },
+ "q_csx17_mse2019_322334_2_c": {
+  "nudge": "K-means alternates between assigning points to the nearest centroid and updating each centroid to the mean of its assigned points.",
+  "step": "Write the four standard steps: initialize k centroids, assign each point to nearest centroid, recompute cluster means, and repeat until convergence."
+ },
+ "q_csx17_mse2019_322334_2_d": {
+  "nudge": "With variance 0.16 (so sigma = sqrt(0.16)) and n = 400, the 95% CI uses z_{0.025} = 1.96 from the table.",
+  "step": "Take the square root of variance 0.16 to get sigma, compute sigma / sqrt(400), and multiply by 1.96 around x_bar = 1.75."
+ },
+ "q_csx17_quiz_e251b3_10": {
+  "nudge": "A valid PMF must be non-negative everywhere and sum to exactly 1 over its support.",
+  "step": "Sum f(x) over x = 9, 10, 11, 12 for I, and over x = 1, 2, 3, 4 for II, checking if either sums to 1."
+ },
+ "q_csx17_quiz_e251b3_13": {
+  "nudge": "The expected value of a uniform distribution on [a, b] is the midpoint of the interval.",
+  "step": "Integrate x / (b - a) from a to b (or average the endpoints a and b) to match the formula."
+ },
+ "q_csx17_quiz_e251b3_14": {
+  "nudge": "The number of heads in 10 fair coin flips follows Binomial(n = 10, p = 0.5).",
+  "step": "Compute C(10, 4) * (0.5)^10 = 210 / 1024 and round to match the options."
+ },
+ "q_csx17_quiz_e251b3_20": {
+  "nudge": "Nearest-neighbor classification assigns labels based on proximity in feature space rather than fitting a tree or loss function.",
+  "step": "Identify which option describes measuring similarity/distance between points."
+ },
+ "q_csx17_quiz_e251b3_21": {
+  "nudge": "1-NN assigns every point in space to the region of its single closest training prototype, forming a Voronoi diagram.",
+  "step": "Recall the geometric name for partitioning a plane into cells closest to each seed point."
+ },
+ "q_csx17_quiz_e251b3_22": {
+  "nudge": "Decision tree splitting chooses the root attribute that maximizes information gain, which is equivalent to minimizing conditional entropy.",
+  "step": "Note how Information Gain = H(parent) - H(children), so maximizing gain and minimizing entropy are equivalent."
+ },
+ "q_csx17_quiz_e251b3_23": {
+  "nudge": "Decision tree overfitting is controlled either by stopping growth early (pre-pruning) or trimming branches afterward (post-pruning).",
+  "step": "Check which of stopping early, post-pruning, and root cutting are genuine regularization techniques for decision trees."
+ },
+ "q_csx17_quiz_e251b3_25": {
+  "nudge": "Categorical target variables require a supervised classification algorithm rather than regression or unsupervised clustering.",
+  "step": "Filter the options to identify which algorithms handle multi-class categorical targets natively."
+ },
+ "q_csx17_quiz_e251b3_26": {
+  "nudge": "MAE, MSE, and RMSE measure continuous prediction errors in regression, whereas accuracy measures exact label matches in classification.",
+  "step": "Separate the three regression error metrics from the classification metric."
+ },
+ "q_csx17_quiz_e251b3_27": {
+  "nudge": "Total positive predictions equal TP + FP.",
+  "step": "Subtract TP = 80 from the 100 instances predicted as positive to find FP."
+ },
+ "q_csx17_quiz_e251b3_28": {
+  "nudge": "Use Precision = TP/(TP+FP), Recall = TP/(TP+FN), Accuracy = (TP+TN)/Total, and F1 = 2PR/(P+R).",
+  "step": "Plug TP = 140, TN = 30, FP = 20, FN = 10 into the precision and recall formulas first to narrow down the four options."
+ },
+ "q_csx17_quiz_e251b3_6": {
+  "nudge": "By formal definition, a random variable is a real-valued function defined on the sample space Omega of an experiment.",
+  "step": "Match the formal probability definition X: Omega -> R to the standard term for Omega."
+ },
+ "q_csx17_quiz_e251b3_7": {
+  "nudge": "A discrete random variable has countable support with a PMF, whereas a continuous one has uncountable support, a PDF, and zero point-mass.",
+  "step": "Check each of statements I, II, and III, watching especially for impossible negative probabilities in II."
+ },
+ "q_csx17_quiz_e251b3_8": {
+  "nudge": "By linearity of expectation, E[heads in 3 tosses] = 3 * 0.5, and for two dice the expected sum is 7 (or check total sum of outcomes).",
+  "step": "Compute the expected number of heads x = 3 * (1/2) first, then check what y represents across the 36 outcomes of two dice."
+ }
+}

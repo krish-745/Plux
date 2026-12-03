@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_statquest",
+  "name": "statquest (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:statquest"
+ },
+ "resources": [
+  {
+   "id": "r_666ea860164a",
+   "title": "StatQuest",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://statquest.org/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.3
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.2
+    },
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

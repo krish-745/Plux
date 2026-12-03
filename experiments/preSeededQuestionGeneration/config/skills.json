@@ -1,0 +1,155 @@
+{
+  "version": "1.0",
+  "levels": [3, 5, 7, 10],
+  "level_to_band": {
+    "3": "easy",
+    "5": "medium",
+    "7": "medium",
+    "10": "hard"
+  },
+  "level_to_difficulty": {
+    "3": 0.222,
+    "5": 0.444,
+    "7": 0.667,
+    "10": 1.0
+  },
+  "types_per_level": ["mcq", "numeric", "tf"],
+  "msq_fraction": 0.25,
+  "msq_allowed_levels": [7, 10],
+  "candidates_per_slot_multiplier": 1.5,
+  "skills": [
+    {
+      "id": "x_binary_search",
+      "name": "Binary search",
+      "area": "DSA",
+      "lane": "external",
+      "kb_path": "kg/cs/ext/courses/x_l1_dsa.json",
+      "card_path": "cards/x_binary_search.md",
+      "numeric_style": "count or index (comparisons, mid index, iterations)",
+      "code_runner": "python",
+      "scope_note": "Standard binary search on sorted arrays, lower/upper bound, loop invariants, termination, off-by-one bugs."
+    },
+    {
+      "id": "x_binary_search_on_answer",
+      "name": "Binary search on answer",
+      "area": "DSA",
+      "lane": "external",
+      "kb_path": "kg/cs/ext/courses/x_l1_dsa.json",
+      "card_path": "cards/x_binary_search_on_answer.md",
+      "numeric_style": "minimum feasible capacity/speed/threshold or iteration count",
+      "code_runner": "python",
+      "scope_note": "Monotonic predicate feasibility checks, search space bounds [lo, hi], minimizing max or maximizing min."
+    },
+    {
+      "id": "x_quick_sort",
+      "name": "Quick sort",
+      "area": "DSA",
+      "lane": "external",
+      "kb_path": "kg/cs/ext/courses/x_l1_dsa.json",
+      "card_path": "cards/x_quick_sort.md",
+      "numeric_style": "partition index, comparison count, recursion depth, swap count",
+      "code_runner": "python",
+      "scope_note": "Lomuto and Hoare partition schemes, pivot selection, best/average/worst-case time and stack space, stability."
+    },
+    {
+      "id": "x_promises_async_await",
+      "name": "Promises/async-await",
+      "area": "JS",
+      "lane": "external",
+      "kb_path": "kg/cs/ext/courses/x_l1_languages.json",
+      "card_path": "cards/x_promises_async_await.md",
+      "numeric_style": "how many times X logs, resolved value, number of ticks/rejections",
+      "code_runner": "node",
+      "scope_note": "Promise states, chaining, error propagation, Promise.all/allSettled/race/any, async/await semantics, and fetch() response/error handling."
+    },
+    {
+      "id": "x_event_loop",
+      "name": "Event loop",
+      "area": "JS",
+      "lane": "external",
+      "kb_path": "kg/cs/ext/courses/x_l1_languages.json",
+      "card_path": "cards/x_event_loop.md",
+      "numeric_style": "position/index in logged output, count of microtasks before macrotask",
+      "code_runner": "node",
+      "scope_note": "Call stack, task (macrotask) queue, microtask queue (Promise callbacks, queueMicrotask), timer clamping, starvation."
+    },
+    {
+      "id": "x_dom_manipulation",
+      "name": "DOM manipulation",
+      "area": "JS",
+      "lane": "external",
+      "kb_path": "kg/cs/ext/courses/x_l1_frontend.json",
+      "card_path": "cards/x_dom_manipulation.md",
+      "numeric_style": "children.length, childNodes.length, matched node count after mutations",
+      "code_runner": "node_dom",
+      "scope_note": "Node vs Element, querySelector/All, live HTMLCollection vs static NodeList, createElement/append/insertBefore/remove/cloneNode, DocumentFragment, textContent vs innerHTML."
+    },
+    {
+      "id": "x_javascript_and_dom_events",
+      "name": "Events",
+      "area": "JS",
+      "lane": "external",
+      "kb_path": "kg/cs/ext/courses/x_l1_frontend.json",
+      "card_path": "cards/x_javascript_and_dom_events.md",
+      "numeric_style": "number of listener invocations after click/dispatch with bubbling/capture/stopPropagation",
+      "code_runner": "node_dom",
+      "scope_note": "Capture, target, and bubble phases, target vs currentTarget, stopPropagation vs stopImmediatePropagation, preventDefault, event delegation, once/passive options."
+    },
+    {
+      "id": "matrix_operations",
+      "name": "Matrix addition, multiplication and transpose",
+      "area": "Maths",
+      "lane": "internal",
+      "kb_path": "kg/common/common/courses/MAX01.json",
+      "card_path": "cards/matrix_operations.md",
+      "numeric_style": "specific entry (i,j), trace of product, scalar multiplication count, dimension",
+      "code_runner": "python",
+      "scope_note": "Focus on matrix multiplication: dimension compatibility, entry formula, non-commutativity, associativity, distributivity, transpose of product (AB)^T = B^T A^T, block multiplication, powers."
+    },
+    {
+      "id": "truss_method_of_joints",
+      "name": "2D trusses: method of joints",
+      "area": "Mech",
+      "lane": "internal",
+      "kb_path": "kg/common/common/courses/MEX04.json",
+      "card_path": "cards/truss_method_of_joints.md",
+      "numeric_style": "axial force magnitude (kN or N), number of zero-force members",
+      "code_runner": "safe_eval",
+      "scope_note": "Pin-jointed 2D trusses, two-force members, tension vs compression, equilibrium at joints (sum Fx = 0, sum Fy = 0), zero-force member rules, determinacy m + r = 2j."
+    },
+    {
+      "id": "normal_shear_stress",
+      "name": "Normal and shear stress",
+      "area": "Mech",
+      "lane": "internal",
+      "kb_path": "kg/common/common/courses/MEX04.json",
+      "card_path": "cards/normal_shear_stress.md",
+      "numeric_style": "average normal stress, average shear stress, bearing stress (MPa), required pin diameter (mm)",
+      "code_runner": "safe_eval",
+      "scope_note": "Average normal stress sigma = P/A, average shear stress tau = V/A, single vs double shear in pinned joints, bearing stress, oblique plane normal/shear components, factor of safety."
+    },
+    {
+      "id": "dry_friction",
+      "name": "Static and kinetic dry friction",
+      "area": "Mech",
+      "lane": "internal",
+      "kb_path": "kg/common/common/courses/MEX04.json",
+      "card_path": "cards/dry_friction.md",
+      "numeric_style": "friction force (N), minimum force to move/prevent slip (N), angle of repose (deg), tipping vs slipping threshold",
+      "code_runner": "safe_eval",
+      "scope_note": "Coulomb dry friction: f <= mu_s N (static), f_k = mu_k N (kinetic), impending motion, friction angle phi_s = atan(mu_s), slipping vs tipping on blocks and ladders."
+    },
+    {
+      "id": "area_moment_of_inertia",
+      "name": "Area moments of inertia, parallel-axis theorem",
+      "area": "Mech",
+      "lane": "internal",
+      "kb_path": "kg/common/common/courses/MEX04.json",
+      "card_path": "cards/area_moment_of_inertia.md",
+      "numeric_style": "I_x, I_y, J_O (mm^4 or cm^4), radius of gyration k (mm)",
+      "code_runner": "safe_eval",
+      "scope_note": "Second moments of area for rectangles, triangles, circles, semicircles; parallel-axis theorem I = I_bar + A d^2; composite areas (addition and subtraction of cutouts); radius of gyration."
+    }
+  ],
+  "spares": ["x_http_https", "stress_strain_relation", "beams_frames_loading"]
+}

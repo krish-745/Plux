@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "fnd_x_links_100xvc",
+  "name": "100xvc (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:100xvc"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_d919e679cc7b",
+   "title": "100X.VC iSAFE note",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.100x.vc/isafe",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_term_sheets_safes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

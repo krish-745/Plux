@@ -1,0 +1,202 @@
+{
+ "n_csx15_78c119_0a94a048_d1": {
+  "nudge": "A percentile can fall between two sorted values, so think about how to estimate a value between them.",
+  "step": "Check what happens when the wanted position lies between two neighbouring data points. Rule out D: percentiles are read from sorted data, not from an average."
+ },
+ "n_csx15_78c119_1f91b9ee_d1": {
+  "nudge": "The upper fence is Q3 plus a multiple of the interquartile range.",
+  "step": "Subtract Q1 from Q3, multiply that gap by 1.5, then add the result to Q3."
+ },
+ "n_csx15_78c119_507850d4_d1": {
+  "nudge": "The interquartile range is the spread between the first and third quartiles.",
+  "step": "Subtract Q1 from Q3."
+ },
+ "n_csx15_78c119_5b6d5218_d1": {
+  "nudge": "Colours are categories, not numbers.",
+  "step": "Choose a summary that counts items within each category. Rule out C: a mean of colours is undefined."
+ },
+ "n_csx15_78c119_64c9d758_d1": {
+  "nudge": "A weighted moving average multiplies each month by its weight, then adds the products.",
+  "step": "Pair each of the four months with its weight, multiply each pair, then add the four products."
+ },
+ "n_csx15_78c119_6c11b2bb_d1": {
+  "nudge": "Work out the rank position for the percentile, then interpolate between the two neighbouring values.",
+  "step": "Compute r from the percentile and n, split r into its whole and fraction parts, then interpolate between the two values."
+ },
+ "n_csx15_78c119_7ace778e_d1": {
+  "nudge": "Think about which of the two methods assumes that the predictors drive the target.",
+  "step": "Check which option matches the purpose and the assumptions of each method. Rule out A: it reverses the two assumptions."
+ },
+ "n_csx15_78c119_98fabe44_d1": {
+  "nudge": "The store keeps raw data in its original form and defers the structure until the data is read.",
+  "step": "Check which storage type accepts raw, mixed data without a fixed table. Rule out A: a relational database needs a fixed schema before loading."
+ },
+ "n_csx15_78c119_a30da736_d1": {
+  "nudge": "Pearson's r needs the means, the cross-products of deviations and the spread of each variable.",
+  "step": "Compute both means, the sum of cross-products of deviations, and the sum of squared deviations for each variable. Then apply Pearson's formula."
+ },
+ "n_csx15_78c119_ac381e87_d1": {
+  "nudge": "The records have labels and nested lists, but no fixed table layout.",
+  "step": "Check which class sits between rigid tables and unstructured content. Rule out C: unstructured data has no identifiable structure."
+ },
+ "n_csx15_78c119_b7da4795_d1": {
+  "nudge": "A trimmed mean drops the same share of values from each end before averaging.",
+  "step": "Work out how many values 20% of five is, drop that many from each end, then average what remains."
+ },
+ "n_csx15_78c119_d62af5a3_d1": {
+  "nudge": "Pearson's r measures only straight-line association.",
+  "step": "Check which statement follows from that limit. Rule out D: detecting any monotonic relationship is the job of Spearman's rank correlation."
+ },
+ "n_csx15_9282a2_0b4cd021_d1": {
+  "nudge": "The separator must not appear inside the values themselves.",
+  "step": "Pick the delimiter that rarely appears in ordinary text. Rule out A: the comma inside the address would split the value."
+ },
+ "n_csx15_9282a2_17da2d68_d1": {
+  "nudge": "Weak stationarity needs the first two moments to be constant over time.",
+  "step": "Check each property for a constant mean, a constant variance, and an autocorrelation that depends only on the lag. Rule out C: a growing variance breaks the condition."
+ },
+ "n_csx15_9282a2_17edf0bf_d1": {
+  "nudge": "Think about what a spreadsheet file holds.",
+  "step": "Check each statement for multiple worksheets and for the format names. Rule out D: spreadsheets are tabular, not nested tags."
+ },
+ "n_csx15_9282a2_2077c483_d1": {
+  "nudge": "An I(1) series becomes stationary after one difference.",
+  "step": "Check how many differences the order I(1) requires. Rule out C: two differences would over-difference the series."
+ },
+ "n_csx15_9282a2_2598697e_d1": {
+  "nudge": "Forecasts come from the fitted equation, and their uncertainty grows with the horizon.",
+  "step": "Check which statement describes where forecasts come from and how their intervals behave. Rule out D: forecasts always carry uncertainty."
+ },
+ "n_csx15_9282a2_2c23a5f8_d1": {
+  "nudge": "For AR(1), each extra lag multiplies the autocorrelation by the coefficient again.",
+  "step": "Work out the autocorrelation at lag one, then at lag two, and find the pattern. Rule out C: dividing by the lag does not give that pattern."
+ },
+ "n_csx15_9282a2_2c6f6f2f_d1": {
+  "nudge": "Use the difference equation to forecast the next first difference, then add it to the last level.",
+  "step": "Compute the first differences from the levels, apply the equation to the latest two differences, then add the forecast difference to the last observed level."
+ },
+ "n_csx15_9282a2_36f48559_d1": {
+  "nudge": "In this scheme the start stays fixed and the sample grows.",
+  "step": "Check which window scheme keeps the start date fixed. Rule out A: a rolling window moves both ends forward."
+ },
+ "n_csx15_9282a2_38bdce7b_d1": {
+  "nudge": "JSON is a text format for structured data that many languages can read.",
+  "step": "Check which option describes a text-based, language-independent format. Rule out D: rows and columns describe tables and CSV, not JSON."
+ },
+ "n_csx15_9282a2_45162462_d1": {
+  "nudge": "A gradual decay in the ACF suggests AR-type behaviour.",
+  "step": "Compare the pattern with an MA model, which drops sharply to near zero after its order. Rule out C: the values stay far from zero at lag four."
+ },
+ "n_csx15_9282a2_50369fc1_d1": {
+  "nudge": "Rows that share the same named columns form a fixed layout.",
+  "step": "Check which class that fixed layout belongs to. Rule out A: data with no identifiable layout, such as free text or images, is the other class."
+ },
+ "n_csx15_9282a2_505597ba_d1": {
+  "nudge": "Seasonal swings that grow with the level suggest the parts multiply rather than add.",
+  "step": "Match that behaviour to the model form. Rule out A: an additive model assumes swings of a fixed size."
+ },
+ "n_csx15_9282a2_58faedfc_d1": {
+  "nudge": "Think about what a flat file holds and how its values are separated.",
+  "step": "Check which option describes one record per line with delimited values. Rule out D: CSV values can be any length."
+ },
+ "n_csx15_9282a2_5b3423cc_d1": {
+  "nudge": "A slowly falling ACF over many lags suggests a trend.",
+  "step": "Check which option matches the trend and the step that removes it. Rule out C: a pure MA model cuts off after its order."
+ },
+ "n_csx15_9282a2_5fd20723_d1": {
+  "nudge": "XLSX is a spreadsheet format built from markup parts.",
+  "step": "Identify which option describes an open, XML-based spreadsheet format. Rule out C: an executable runs code."
+ },
+ "n_csx15_9282a2_6a8ff668_d1": {
+  "nudge": "Residuals should look like white noise if the model is adequate.",
+  "step": "Check what significant residual spikes at several lags say about the model. Rule out D: residual spikes are not a sign of a good fit."
+ },
+ "n_csx15_9282a2_6aaf79c1_d1": {
+  "nudge": "Public data is open to anyone, and census counts describe people.",
+  "step": "Check which pair of categories fits open data about a population. Rule out C: point-of-sale data describes transactions."
+ },
+ "n_csx15_9282a2_7388b692_d1": {
+  "nudge": "The better test uses observations the model did not see during estimation.",
+  "step": "Check which forecast uses observations held back from estimation. Rule out A: in-sample forecasts use the same data that shaped the fit."
+ },
+ "n_csx15_9282a2_7759e590_d1": {
+  "nudge": "The value d is the number of differences needed to make the series stationary.",
+  "step": "Check which value matches one first difference that removes the trend. Rule out C: d equal to 2 would over-difference the series."
+ },
+ "n_csx15_9282a2_79e07653_d1": {
+  "nudge": "Use the difference equation to forecast the next first difference, then add it to the March level.",
+  "step": "Compute the three lagged differences from the levels, apply the equation, then add the forecast difference to the March 2012 level. Check the result against the software output."
+ },
+ "n_csx15_9282a2_7f15c2f8_d1": {
+  "nudge": "The Box-Jenkins method has stages for choosing the orders, fitting, checking and forecasting.",
+  "step": "Check which stage uses the ACF and PACF to pick the orders. Rule out C: diagnostics checks the residuals after fitting."
+ },
+ "n_csx15_9282a2_9b9c2263_d1": {
+  "nudge": "A model that uses past values and past errors combines an autoregressive part and a moving-average part.",
+  "step": "Match the description to the model that has both parts. Rule out D: white noise depends on neither past values nor past errors."
+ },
+ "n_csx15_9282a2_a844636e_d1": {
+  "nudge": "The mean squared error averages the squared forecast errors.",
+  "step": "Square each forecast error, add the squares, and divide by the number of forecasts."
+ },
+ "n_csx15_9282a2_b01287ce_d1": {
+  "nudge": "The middle number in ARIMA(p, d, q) is the order of differencing.",
+  "step": "Check what one unit of d means for the series. Rule out C: one moving-average lag is q, not d."
+ },
+ "n_csx15_9282a2_b7d6c217_d1": {
+  "nudge": "Collecting data by reading the content of web pages is one method when no API exists.",
+  "step": "Identify the method that extracts data from page content. Rule out A: a relational database is an internal store of tables."
+ },
+ "n_csx15_9282a2_b9f5f165_d1": {
+  "nudge": "A PACF that cuts off after lag p points to a pure autoregressive model.",
+  "step": "Match the ACF tail and the PACF cut-off to the model. Rule out B: MA(2) is the reverse pattern."
+ },
+ "n_csx15_9282a2_d38af6e9_d1": {
+  "nudge": "A stationary series has a constant mean, and a rising series does not.",
+  "step": "Check what a steadily rising level implies about the mean. Rule out D: a variance of zero would mean a constant series."
+ },
+ "n_csx15_9282a2_da516dc4_d1": {
+  "nudge": "The letter m in SARIMA is the seasonal period of the model.",
+  "step": "Check which option refers to the number of periods in one seasonal cycle. Rule out D: that is the seasonal autoregressive count."
+ },
+ "n_csx15_9282a2_fa1f1e5f_d1": {
+  "nudge": "XML tags label each value and allow nested structure.",
+  "step": "Check which option describes tags and nested structures. Rule out D: worksheets belong to spreadsheet files."
+ },
+ "n_csx23_9f3a01_01b59b99_d1": {
+  "nudge": "Each block adds its output to a running stream, so the sizes must match from block to block.",
+  "step": "Think about what the next block needs from the previous block's output. Rule out D: positional embeddings are added once at the input."
+ },
+ "n_csx23_9f3a01_094a1074_d1": {
+  "nudge": "Most parts of a block work on one token at a time.",
+  "step": "Identify the one part that mixes information across tokens. Rule out D: the residual addition only combines a token with its own output."
+ },
+ "n_csx23_9f3a01_0f29c942_d1": {
+  "nudge": "A static embedding gives each word one fixed vector.",
+  "step": "Think about whether that vector can change with the surrounding words. Rule out D: static embeddings do not mix in neighbouring words."
+ },
+ "n_csx23_9f3a01_1106e2bf_d1": {
+  "nudge": "Softmax turns equal scores into equal weights.",
+  "step": "Work out the two scores for position 2 and the weights they give to positions 1 and 2."
+ },
+ "n_csx23_9f3a01_1ec69357_d1": {
+  "nudge": "Softmax raises e to each logit and divides by the sum of those values.",
+  "step": "Compute e raised to the first logit, and e raised to each of the other logits, then divide the first by the total."
+ },
+ "n_csx23_9f3a01_27c41a41_d1": {
+  "nudge": "The token doing the looking is the one whose vector asks the question.",
+  "step": "Identify which role asks the question and which roles are matched against it. Rule out B: keys are matched against the question, not asking it."
+ },
+ "n_csx23_9f3a01_3c73b37c_d1": {
+  "nudge": "Scale each dot product by the square root of the key dimension before the softmax.",
+  "step": "Compute the scaled scores, exponentiate them, and divide the first exponential by the total."
+ },
+ "n_csx23_9f3a01_4721f227_d1": {
+  "nudge": "Think about the shapes of the matrices and how the mask acts before the softmax.",
+  "step": "Check each claim about matrix shapes, the upper triangle, and the order of the softmax and the multiplication by V. Rule out D: the softmax comes before the multiplication by V."
+ },
+ "n_csx23_9f3a01_49d53647_d1": {
+  "nudge": "Values carry the content that attention returns.",
+  "step": "Identify which option describes the content that is retrieved and summed. Rule out A: that describes the query."
+ }
+}

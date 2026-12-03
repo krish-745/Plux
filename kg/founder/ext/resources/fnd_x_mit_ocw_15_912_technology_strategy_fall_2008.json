@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "fnd_x_mit_ocw_15_912_technology_strategy_fall_2008",
+  "name": "Technology Strategy",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:15-912-technology-strategy-fall-2008"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_8073bff41c3a",
+   "title": "Launching the Toyota Prius",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/15-912-technology-strategy-fall-2008/resources/lec_18/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8073bff41c3a",
+   "covers": [
+    {
+     "skill": "fnd_willingness_to_pay",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_gross_margin",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

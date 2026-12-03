@@ -1,0 +1,239 @@
+{
+ "course_id": "MEX47",
+ "course_name": "Mechanics, Processing and failure of Composite Materials",
+ "course_type": "DE",
+ "semester": 8,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "composite_introduction_definitions",
+   "name": "Introduction to Composites",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "composite_definition_constituents",
+     "name": "Composites as engineered combinations of matrix and reinforcement",
+     "source": "syllabus"
+    },
+    {
+     "id": "composite_classification_matrix_reinforcement",
+     "name": "Classifying composites by matrix material and by reinforcement form",
+     "source": "syllabus"
+    },
+    {
+     "id": "composite_advantages_limitations",
+     "name": "Advantages and limitations of composites over conventional materials",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "composite_constituent_materials",
+   "name": "Basic constituent materials in Composites",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fibre_reinforcement_materials",
+     "name": "Fibre reinforcement materials and their forms",
+     "source": "syllabus"
+    },
+    {
+     "ref": "polymer_thermoplastic_thermoset"
+    },
+    {
+     "id": "lamina_laminate_layup_ply_orientation",
+     "name": "Lamina and laminate lay-up with ply orientation",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "composite_micromechanics",
+   "name": "Micromechanics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "matrix_fibre_property_roles",
+     "name": "Properties of matrix and reinforcement that govern composite behaviour",
+     "source": "syllabus"
+    },
+    {
+     "ref": "composite_rule_of_mixtures"
+    },
+    {
+     "id": "micromechanics_stiffness_strength",
+     "name": "Micromechanics prediction of lamina stiffness and strength",
+     "source": "syllabus",
+     "requires": [
+      "composite_rule_of_mixtures"
+     ]
+    },
+    {
+     "id": "fibre_matrix_load_transfer_shear",
+     "name": "Load transfer from matrix to fibre through shear",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "composite_laminae_mechanics",
+   "name": "Mechanics of Laminae",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "lamina_behaviour_material_axes",
+     "name": "Behaviour of a lamina and its material axes",
+     "source": "syllabus"
+    },
+    {
+     "id": "orthotropic_stress_strain_indicial",
+     "name": "Indicial notation and stress-strain relations for orthotropic and anisotropic materials",
+     "source": "syllabus",
+     "requires": [
+      "generalised_hookes_law_isotropic"
+     ]
+    },
+    {
+     "id": "plane_stress_off_axis_transformation",
+     "name": "Plane stress in orthotropic laminae and off-axis transformation",
+     "source": "syllabus",
+     "requires": [
+      "plane_stress_plane_strain",
+      "orthotropic_stress_strain_indicial"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "composite_laminated_plates",
+   "name": "Mechanics of Laminated Composites",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "kirchhoff_plate_assumptions"
+    },
+    {
+     "id": "laminate_force_moment_abd",
+     "name": "Force and moment resultants and the ABD stiffness matrix",
+     "source": "syllabus",
+     "requires": [
+      "kirchhoff_plate_assumptions"
+     ]
+    },
+    {
+     "id": "laminate_bending_buckling_vibration",
+     "name": "Bending, buckling and vibration of laminated plates",
+     "source": "syllabus",
+     "requires": [
+      "laminate_force_moment_abd"
+     ]
+    },
+    {
+     "id": "hygrothermal_laminate_curvature",
+     "name": "Hygrothermal effects on laminate curvature",
+     "source": "syllabus",
+     "requires": [
+      "laminate_force_moment_abd"
+     ]
+    },
+    {
+     "id": "laminate_symmetry_classification",
+     "name": "Symmetric, antisymmetric and non-symmetric laminates",
+     "source": "syllabus",
+     "requires": [
+      "laminate_force_moment_abd"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "composite_strength_failure",
+   "name": "Strength and Failure theories",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "max_stress_criterion_lamina",
+     "name": "Maximum stress criterion for a lamina",
+     "source": "syllabus",
+     "requires": [
+      "rankine_max_normal_stress"
+     ]
+    },
+    {
+     "id": "max_strain_criterion_lamina",
+     "name": "Maximum strain criterion for a lamina",
+     "source": "syllabus"
+    },
+    {
+     "id": "tsai_hill_tsai_wu_interactive",
+     "name": "Interactive failure criteria: Tsai-Hill and Tsai-Wu",
+     "source": "syllabus"
+    },
+    {
+     "id": "failure_theory_comparison_survivability",
+     "name": "Comparing failure theories for multiaxial laminate survivability",
+     "source": "inferred",
+     "requires": [
+      "max_stress_criterion_lamina",
+      "tsai_hill_tsai_wu_interactive"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "composite_open_mould_curing",
+   "name": "Manufacturing Processes (open moulds and curing)",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "hand_spray_wet_layup_bagging",
+     "name": "Hand, spray-up and wet lay-up with vacuum or pressure bagging",
+     "source": "syllabus"
+    },
+    {
+     "id": "autoclave_curing_cycle",
+     "name": "Autoclave curing of composite parts",
+     "source": "syllabus"
+    },
+    {
+     "id": "dsc_cure_monitoring",
+     "name": "Measuring cure state with differential scanning calorimetry",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "composite_closed_mould_recycling_hybrids",
+   "name": "Manufacturing Processes (closed moulds, recycling and hybrids)",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "filament_winding_hollow_parts",
+     "name": "Filament winding of hollow composite parts",
+     "source": "syllabus"
+    },
+    {
+     "id": "pultrusion_continuous_profiles",
+     "name": "Pultrusion of continuous profiles",
+     "source": "syllabus"
+    },
+    {
+     "id": "rtm_compression_moulding",
+     "name": "Resin transfer and compression moulding of composite parts",
+     "source": "syllabus"
+    },
+    {
+     "id": "composite_recycling_methods",
+     "name": "Recycling of composite waste",
+     "source": "syllabus"
+    },
+    {
+     "id": "hybrid_composites_two_fibres",
+     "name": "Hybrid composites combining two fibre types",
+     "source": "syllabus"
+    }
+   ]
+  }
+ ]
+}

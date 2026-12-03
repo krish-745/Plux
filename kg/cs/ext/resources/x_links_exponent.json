@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "x_links_exponent",
+  "name": "exponent (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:exponent"
+ },
+ "resources": [
+  {
+   "id": "r_ad639ba2685e",
+   "title": "Exponent mock interviews (includes former Pramp)",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://www.tryexponent.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.4
+    },
+    {
+     "skill": "load_balancing",
+     "w": 0.2
+    },
+    {
+     "skill": "bfs",
+     "w": 0.2
+    },
+    {
+     "skill": "big_o",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

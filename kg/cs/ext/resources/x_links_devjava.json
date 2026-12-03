@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "x_links_devjava",
+  "name": "devjava (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:devjava"
+ },
+ "resources": [
+  {
+   "id": "r_eb43b398ed91",
+   "title": "dev.java: Learn Java",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://dev.java/learn/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_java_collections",
+     "w": 0.3
+    },
+    {
+     "skill": "x_java_streams",
+     "w": 0.2
+    },
+    {
+     "skill": "x_java_generics",
+     "w": 0.2
+    },
+    {
+     "skill": "x_jvm_and_gc",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

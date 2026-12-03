@@ -1,0 +1,1383 @@
+{
+  "adjacency_list": {
+    "curriculum": {
+      "path": "kg/common/common/courses/CSX03.json",
+      "topic": "Adjacency list"
+    },
+    "evidence": [
+      {
+        "id": "n_csx03_a12a25_d1023b64",
+        "kind": "note",
+        "name": "Graph representation by adjacency matrix and list",
+        "pages": [
+          14,
+          15,
+          16
+        ],
+        "path": "seed_data/kg/common/kg_notes.json",
+        "sha256": "a12a2586115c9ffc4afd728ff926082d450cb048d4e960b9adbcfa487406305b"
+      },
+      {
+        "exam": "ESE",
+        "id": "q_csx03_ese2014_024187_5d",
+        "kind": "past_question",
+        "number": "5d",
+        "path": "seed_data/kg/common/kg_questions.json",
+        "sha256": "02418786476c5778f8a9586530b33d8249dd414202353d218fa5e73cd3750b37",
+        "year": 2014
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS",
+      "GOAL_QUANT"
+    ],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "ai_history": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX08.json",
+      "topic": "History of AI: symbolic AI, AI winters, the deep learning era"
+    },
+    "evidence": [
+      {
+        "id": "n_csx08_b402bc_e3f24ad1",
+        "kind": "note",
+        "name": "Philosophical and historical foundations of AI",
+        "pages": [
+          16,
+          17,
+          18,
+          19
+        ],
+        "path": "seed_data/kg/cs/kg_notes.json",
+        "sha256": "b402bca9106d51f33c9a6274f58170ed6d4499c2ba9c64bb0db98401155d6875"
+      }
+    ],
+    "goals": [],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "area_moment_of_inertia": {
+    "curriculum": {
+      "path": "kg/common/common/courses/MEX04.json",
+      "topic": "Area moments of inertia and the parallel-axis theorem"
+    },
+    "evidence": [
+      {
+        "id": "n_mex13_56357c_99911e9e",
+        "kind": "note",
+        "name": "Centre of pressure force and torque calculations",
+        "pages": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "path": "seed_data/kg/me/kg_notes.json",
+        "sha256": "56357c0cdd0a54f9b9ea6a0eb2e36e345b82f786e3f86f82332e47c0327d1c28"
+      },
+      {
+        "exam": "ESE",
+        "id": "q_mex04_ese2025_75ac63_1_a",
+        "kind": "past_question",
+        "number": "1(a)",
+        "path": "seed_data/kg/common/kg_questions.json",
+        "sha256": "75ac63191a0c32513f0e69c2c182555d66837f03bc05553fb88f068998cd6292",
+        "year": 2025
+      }
+    ],
+    "goals": [],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "attention_intro": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX08.json",
+      "topic": "Attention mechanisms"
+    },
+    "evidence": [
+      {
+        "id": "n_csx23_9f3a01_3c73b37c",
+        "kind": "note",
+        "path": "seed_data/kg/cs/kg_notes.json",
+        "section": "Single attention head equations and example"
+      }
+    ],
+    "goals": [
+      "GOAL_AI"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "belt_friction": {
+    "curriculum": {
+      "path": "kg/common/common/courses/MEX04.json",
+      "topic": "Belt friction"
+    },
+    "evidence": [
+      {
+        "id": "n_mex04_694e15_09fa5815",
+        "kind": "note",
+        "name": "Cable over three pipes: largest weight",
+        "pages": [
+          29,
+          30,
+          31,
+          32
+        ],
+        "path": "seed_data/kg/common/kg_notes.json",
+        "sha256": "694e15661d82cf3fe93aafb78a20597ab52eda55debebbc085ddea8491ad3bf5"
+      }
+    ],
+    "goals": [],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "big_theta": {
+    "curriculum": {
+      "path": "kg/common/common/courses/CSX03.json",
+      "topic": "Big-Theta: tight bounds"
+    },
+    "evidence": [
+      {
+        "exam": "ESE",
+        "id": "q_csx02_ese2024_cf66a9_23",
+        "kind": "past_question",
+        "number": "23",
+        "path": "seed_data/kg/common/kg_questions.json",
+        "sha256": "cf66a962f5eaf06fab8a00910c8613dcc406c40a177b65ce78777086db94ce3e",
+        "year": 2024
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS",
+      "GOAL_QUANT"
+    ],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "c_error_handling": {
+    "curriculum": {
+      "path": "kg/common/common/courses/CSX02.json",
+      "topic": "Checking return values and handling errors"
+    },
+    "evidence": [
+      {
+        "kind": "reference",
+        "section": "RETURN VALUE and ERRORS",
+        "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/fopen.html"
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS"
+    ],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "c_file_open_close": {
+    "curriculum": {
+      "path": "kg/common/common/courses/CSX02.json",
+      "topic": "Opening and closing files with fopen modes"
+    },
+    "evidence": [
+      {
+        "exam": "ESE",
+        "id": "q_csx02_ese2018_9bc2fd_2_g",
+        "kind": "past_question",
+        "number": "2(g)",
+        "path": "seed_data/kg/common/kg_questions.json",
+        "sha256": "9bc2fd8d1d923ea74a784ecf651dcd2ee981c0f29dc3f702df0b508f59265039",
+        "year": 2018
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS",
+      "GOAL_QUANT"
+    ],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "c_file_text_io": {
+    "curriculum": {
+      "path": "kg/common/common/courses/CSX02.json",
+      "topic": "Text file I/O: fprintf, fscanf, fgets, fputs"
+    },
+    "evidence": [
+      {
+        "exam": "ESE",
+        "id": "q_csx02_ese2018_9bc2fd_2_g",
+        "kind": "past_question",
+        "number": "2(g)",
+        "path": "seed_data/kg/common/kg_questions.json",
+        "sha256": "9bc2fd8d1d923ea74a784ecf651dcd2ee981c0f29dc3f702df0b508f59265039",
+        "year": 2018
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS"
+    ],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "c_free_and_leaks": {
+    "curriculum": {
+      "path": "kg/common/common/courses/CSX02.json",
+      "topic": "Freeing memory, leaks and dangling pointers"
+    },
+    "evidence": [
+      {
+        "id": "n_csx02_9d3a8f_cdd7da4c",
+        "kind": "note",
+        "name": "Pointer forms and dynamic 2-D allocation",
+        "pages": [
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32
+        ],
+        "path": "seed_data/kg/common/kg_notes.json",
+        "sha256": "9d3a8f90e57c1b34db00a786b667a601fbc247bec1ff70f7071e57f2e6a4c382"
+      },
+      {
+        "exam": "MSE",
+        "id": "q_csx02_mse2011_880be0_28",
+        "kind": "past_question",
+        "number": "28",
+        "path": "seed_data/kg/common/kg_questions.json",
+        "sha256": "880be0d1d12579518015b48fe6a32dbe86a18345dec557da8f0b6545cd61cc14",
+        "year": 2011
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS",
+      "GOAL_QUANT"
+    ],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "c_string_char_arrays": {
+    "curriculum": {
+      "path": "kg/common/common/courses/CSX02.json",
+      "topic": "Strings as null-terminated char arrays"
+    },
+    "evidence": [
+      {
+        "exam": "ESE",
+        "id": "q_csx02_ese2024_cb5a03_1",
+        "kind": "past_question",
+        "number": "1",
+        "path": "seed_data/kg/common/kg_questions.json",
+        "sha256": "cb5a03af59bdf0fbd84864b02b34f988a449e70f62fd927f2fc32d63ea4f370a",
+        "year": 2024
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS"
+    ],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "centroids": {
+    "curriculum": {
+      "path": "kg/common/common/courses/MEX04.json",
+      "topic": "Centroids of areas and composite shapes"
+    },
+    "evidence": [
+      {
+        "id": "n_mex04_153d27_00d8950b",
+        "kind": "note",
+        "name": "Sample problem: composite area with cutout",
+        "pages": [
+          13,
+          14,
+          15
+        ],
+        "path": "seed_data/kg/common/kg_notes.json",
+        "sha256": "153d27b4444cdc43d3e3dd4e4e377b9832831be9de5427ab2f818bd6403599c1"
+      },
+      {
+        "exam": "MSE",
+        "id": "q_mex04_mse2024_0e5dc6_2_a",
+        "kind": "past_question",
+        "number": "2(a)",
+        "path": "seed_data/kg/common/kg_questions.json",
+        "sha256": "0e5dc65a3b0d4272903e82fde2c85b03d72f0abc6ba50f6f6b44bf6de4a4fc77",
+        "year": 2024
+      }
+    ],
+    "goals": [],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "cluster_evaluation": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX21.json",
+      "topic": "Evaluating clusters: silhouette score"
+    },
+    "evidence": [
+      {
+        "kind": "reference",
+        "section": "Silhouette Coefficient",
+        "url": "https://scikit-learn.org/stable/modules/clustering.html#silhouette-coefficient"
+      }
+    ],
+    "goals": [],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "cnn_intro": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX08.json",
+      "topic": "CNNs for image analysis"
+    },
+    "evidence": [
+      {
+        "id": "n_csx08_b402bc_6973c342",
+        "kind": "note",
+        "name": "Atari games and Starcraft II intro",
+        "pages": [
+          134
+        ],
+        "path": "seed_data/kg/cs/kg_notes.json",
+        "sha256": "b402bca9106d51f33c9a6274f58170ed6d4499c2ba9c64bb0db98401155d6875"
+      }
+    ],
+    "goals": [
+      "GOAL_AI"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "computer_registers": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX07.json",
+      "topic": "Computer registers: PC, IR, AC, MAR, MDR"
+    },
+    "evidence": [
+      {
+        "exam": "MSE",
+        "id": "q_csx07_mse2011_594b30_1",
+        "kind": "past_question",
+        "number": "1",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "594b30d5395a29007e91b44f12941a50adcd306a9f7f034ccc6025470dd39e37",
+        "year": 2011
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS",
+      "GOAL_QUANT",
+      "GOAL_SDE"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "continuity_one_var": {
+    "curriculum": {
+      "path": "kg/common/common/courses/MAX01.json",
+      "topic": "Continuity of one-variable functions"
+    },
+    "evidence": [
+      {
+        "id": "n_max01_104620_a5576023",
+        "kind": "note",
+        "name": "Limit laws, polynomials and common-factor cancellation",
+        "pages": [
+          6,
+          7,
+          8
+        ],
+        "path": "seed_data/kg/common/kg_notes.json",
+        "sha256": "104620e9f052b185a0dd6571e78229c4e73081a714b6bf9341acbd8aa5ce8658"
+      }
+    ],
+    "goals": [
+      "GOAL_AI",
+      "GOAL_GATE_CS",
+      "GOAL_QUANT"
+    ],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "countability": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX09.json",
+      "topic": "Countable and uncountable sets"
+    },
+    "evidence": [
+      {
+        "exam": "MSE",
+        "id": "q_csx09_mse2013_d80f30_5_b",
+        "kind": "past_question",
+        "number": "5(b)",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "d80f300eca3d42fa881e68e56ef3758911f236b974a6bc00e012ca979bb5829b",
+        "year": 2013
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "decision_tree_id3": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX13.json",
+      "topic": "Decision trees with ID3 and information gain"
+    },
+    "evidence": [
+      {
+        "exam": "MSE",
+        "id": "q_csx13_mse2023_f5735f_2_b",
+        "kind": "past_question",
+        "number": "2(b)",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "f5735f74b7d40795028f13b328d372b101ae9a6000c32aeffb8873b400d6af5a",
+        "year": 2023
+      }
+    ],
+    "goals": [
+      "GOAL_AI",
+      "GOAL_QUANT"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "decision_tree_intro": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX08.json",
+      "topic": "Decision trees"
+    },
+    "evidence": [
+      {
+        "id": "n_csx17_94d330_99fae7bf",
+        "kind": "note",
+        "path": "seed_data/kg/common/kg_notes.json",
+        "section": "Decision tree intro: asking questions"
+      }
+    ],
+    "goals": [
+      "GOAL_AI",
+      "GOAL_QUANT"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "dry_friction": {
+    "curriculum": {
+      "path": "kg/common/common/courses/MEX04.json",
+      "topic": "Static and kinetic dry friction"
+    },
+    "evidence": [
+      {
+        "id": "n_mex04_694e15_0d176f59",
+        "kind": "note",
+        "name": "Block on incline and angle of repose",
+        "pages": [
+          9
+        ],
+        "path": "seed_data/kg/common/kg_notes.json",
+        "sha256": "694e15661d82cf3fe93aafb78a20597ab52eda55debebbc085ddea8491ad3bf5"
+      },
+      {
+        "exam": "ESE",
+        "id": "q_mex04_ese2026_6f28c4_1_a_iii",
+        "kind": "past_question",
+        "number": "1(a)(iii)",
+        "path": "seed_data/kg/common/kg_questions.json",
+        "sha256": "6f28c40f6d1b18c9c49dbd0b2fb6b279e9c27b91946d04a91f7f0ed02bb39ab9",
+        "year": 2026
+      }
+    ],
+    "goals": [],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "equivalence_relations": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX09.json",
+      "topic": "Equivalence relations and partitions"
+    },
+    "evidence": [
+      {
+        "exam": "MSE",
+        "id": "q_csx09_mse2014_4bc33a_6_d",
+        "kind": "past_question",
+        "number": "6(d)",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "4bc33a051e88cf6dfc547aa23d60a0e62ea87bf75b4b6e74870fbd7c20b66b59",
+        "year": 2014
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "feature_selection": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX08.json",
+      "topic": "Feature selection"
+    },
+    "evidence": [
+      {
+        "id": "r_ad258b4b4f72",
+        "kind": "resource",
+        "path": "kg/cs/ext/resources/x_lib_docs_scikit_learn.json",
+        "section": "Feature selection"
+      }
+    ],
+    "goals": [
+      "GOAL_AI"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "generalised_coordinates_phase_space": {
+    "curriculum": {
+      "path": "kg/common/common/courses/PHX01.json",
+      "topic": "Generalised coordinates, generalised velocity and phase space"
+    },
+    "evidence": [
+      {
+        "id": "n_mex32_68bcc4_3837987e",
+        "kind": "note",
+        "name": "LTI course scope and Lagrange equations",
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "path": "seed_data/kg/me/kg_notes.json",
+        "sha256": "68bcc4a73717b3f7c5eeeb40210db39f3152179c5f7e13333b91a2ae7bf50e12"
+      }
+    ],
+    "goals": [],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "gyroscopic_motion": {
+    "curriculum": {
+      "path": "kg/common/common/courses/PHX01.json",
+      "topic": "Gyroscopic motion and its applications"
+    },
+    "evidence": [
+      {
+        "id": "n_mex17_605b81_f3c5d918",
+        "kind": "note",
+        "name": "Steady precession of a gyroscope",
+        "pages": [
+          28
+        ],
+        "path": "seed_data/kg/me/kg_notes.json",
+        "sha256": "605b819c95e18f9a6911b8e897cd0b43ab3da672fbae50c5f6770a446ba542df"
+      },
+      {
+        "exam": "ESE",
+        "id": "q_mex17_ese2023_8ce924_6",
+        "kind": "past_question",
+        "number": "6",
+        "path": "seed_data/kg/me/kg_questions.json",
+        "sha256": "8ce924fad417df6beeaa02c377a8824502f425fd5353f8f460ff048165a633e0",
+        "year": 2023
+      }
+    ],
+    "goals": [],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "hill_climbing": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX13.json",
+      "topic": "Local search: hill climbing and its variants"
+    },
+    "evidence": [
+      {
+        "exam": "MSE",
+        "id": "q_csx13_mse2023_f5735f_1_b",
+        "kind": "past_question",
+        "number": "1(b)",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "f5735f74b7d40795028f13b328d372b101ae9a6000c32aeffb8873b400d6af5a",
+        "year": 2023
+      }
+    ],
+    "goals": [
+      "GOAL_QUANT"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "homogeneous_constant_coeff": {
+    "curriculum": {
+      "path": "kg/common/common/courses/MAX02.json",
+      "topic": "Homogeneous equations and the characteristic equation"
+    },
+    "evidence": [
+      {
+        "id": "n_max02_7ef4bb_3b3bbfa5",
+        "kind": "note",
+        "name": "Guessing trial solutions for ODEs",
+        "pages": [
+          3
+        ],
+        "path": "seed_data/kg/common/kg_notes.json",
+        "sha256": "7ef4bb5316bc1b3e1860f02c50d476d66d7b8482037c04ce76095db9c480beef"
+      }
+    ],
+    "goals": [
+      "GOAL_QUANT"
+    ],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "interrupts": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX07.json",
+      "topic": "Interrupts and interrupt handling"
+    },
+    "evidence": [
+      {
+        "exam": "ESE",
+        "id": "q_csx07_ese2012_8c9e04_1",
+        "kind": "past_question",
+        "number": "1",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "8c9e0434c56779b1b8ca83a6464fcdcd221c9685c78ee0cd6a4b52233fc6fadd",
+        "year": 2012
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS",
+      "GOAL_SDE"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "ipc": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX19.json",
+      "topic": "Inter-process communication: pipes, shared memory, message passing"
+    },
+    "evidence": [
+      {
+        "kind": "reference",
+        "section": "Pipe create/read/write semantics",
+        "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/pipe.html"
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS",
+      "GOAL_SDE"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "isometric_scale_views": {
+    "curriculum": {
+      "path": "kg/common/common/courses/CEX01.json",
+      "topic": "Isometric scale and views of simple solids"
+    },
+    "evidence": [
+      {
+        "id": "n_cex01_e018cb_f5ea2e5f",
+        "kind": "note",
+        "path": "seed_data/kg/common/kg_notes.json",
+        "section": "Why orthographic views show true shape"
+      }
+    ],
+    "goals": [],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "jacobians": {
+    "curriculum": {
+      "path": "kg/common/common/courses/MAX01.json",
+      "topic": "Jacobians"
+    },
+    "evidence": [
+      {
+        "id": "n_mex17_85a395_4bf82547",
+        "kind": "note",
+        "name": "Newton-Raphson for n equations in MATLAB",
+        "pages": [
+          1,
+          2
+        ],
+        "path": "seed_data/kg/me/kg_notes.json",
+        "sha256": "85a395dc6fecdb9e2eebddc993a79cc27b649084743110b9ec5dd07b6b5c92f2"
+      },
+      {
+        "exam": "MSE",
+        "id": "q_max01_mse2025_7c9981_7",
+        "kind": "past_question",
+        "number": "7",
+        "path": "seed_data/kg/common/kg_questions.json",
+        "sha256": "7c9981b09d30624a5bd95f8031f9dde3c363b6f803d059fda0c88fb5ede14f90",
+        "year": 2025
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS",
+      "GOAL_QUANT"
+    ],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "lda_fisher": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX21.json",
+      "topic": "Fisher's linear discriminant analysis"
+    },
+    "evidence": [
+      {
+        "kind": "reference",
+        "section": "Dimensionality reduction using Linear Discriminant Analysis",
+        "url": "https://scikit-learn.org/stable/modules/lda_qda.html"
+      }
+    ],
+    "goals": [
+      "GOAL_AI",
+      "GOAL_QUANT"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "mips_arithmetic_memory": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX16.json",
+      "topic": "Arithmetic, load and store instructions"
+    },
+    "evidence": [
+      {
+        "exam": "MSE",
+        "id": "q_csx07_mse_bf2d6a_2",
+        "kind": "past_question",
+        "number": "2",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "bf2d6a4bb92e9862698d5da2a42a0d15a921dfa788eadd9561c7b4be5f847df4",
+        "year": null
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS",
+      "GOAL_QUANT"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "ml_definition_tasks": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX21.json",
+      "topic": "Definition and tasks: classification, regression, prediction, clustering"
+    },
+    "evidence": [
+      {
+        "id": "note_course_ml_linear_regression",
+        "kind": "note",
+        "name": "Least squares, gradient descent and model evaluation",
+        "pages": [],
+        "path": "seed_data/kg/cs/kg_notes.json",
+        "sha256": "3003f8e3444593ec17ac053442f71c0575d78d3424a277135ba92dfca16f7f40"
+      },
+      {
+        "exam": "ESE",
+        "id": "q_csx35_ese_41f10f_2_a",
+        "kind": "past_question",
+        "number": "2(a)",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "41f10fe3a925d367ea0fe0abae90b760befcf646d5f0c92d56ef0bbe8f82e466",
+        "year": null
+      }
+    ],
+    "goals": [
+      "GOAL_AI",
+      "GOAL_QUANT"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "naive_bayes_ai": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX13.json",
+      "topic": "Bayesian learning: naive Bayes"
+    },
+    "evidence": [
+      {
+        "id": "note_priority_ai_naive_bayes_ai",
+        "kind": "note",
+        "name": "Scoring and normalising naive Bayes classes",
+        "pages": [],
+        "path": "seed_data/kg/cs/kg_notes.json",
+        "sha256": "348529744186fcc0e9096b82eae120d8c66b864a2f7120a05cf31d40b1e46b76"
+      }
+    ],
+    "goals": [
+      "GOAL_AI",
+      "GOAL_QUANT"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "ode_systems": {
+    "curriculum": {
+      "path": "kg/common/common/courses/MAX02.json",
+      "topic": "Systems of ODEs"
+    },
+    "evidence": [
+      {
+        "id": "n_max02_48e420_9d067875",
+        "kind": "note",
+        "name": "Repeated eigenvalue systems and nonhomogeneous forms",
+        "pages": [
+          1,
+          2,
+          3
+        ],
+        "path": "seed_data/kg/common/kg_notes.json",
+        "sha256": "48e420aaaeb10ce132f4d8dd47f0a8a7cdb17e4daf2390387883c2da848dcfb2"
+      }
+    ],
+    "goals": [],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "os_objectives": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX19.json",
+      "topic": "Definition and objectives of an operating system"
+    },
+    "evidence": [
+      {
+        "kind": "reference",
+        "section": "Introduction to Operating Systems",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/intro.pdf"
+      }
+    ],
+    "goals": [
+      "GOAL_AI",
+      "GOAL_GATE_CS",
+      "GOAL_SDE"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "osi_tcpip_layers": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX20.json",
+      "topic": "OSI and TCP/IP layer models"
+    },
+    "evidence": [
+      {
+        "exam": "Other",
+        "id": "q_csx20_other_3eb3fa_1_b",
+        "kind": "past_question",
+        "number": "1(b)",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "3eb3fa9f8ede44fadba722315c6f61ba1fa774291f304bfa2cfaf7606e7eda91",
+        "year": 2024
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS",
+      "GOAL_SDE"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "parse_trees_ambiguity": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX11.json",
+      "topic": "Parse trees and ambiguity"
+    },
+    "evidence": [
+      {
+        "exam": "ESE",
+        "id": "q_csx11_ese_c2d396_7_a",
+        "kind": "past_question",
+        "number": "7(a)",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "c2d3964795e0f89571e991f70618df501ace890de2f959060fbdfd7f11b65868",
+        "year": null
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "partial_orders": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX09.json",
+      "topic": "Partial orders, Hasse diagrams and lattices"
+    },
+    "evidence": [
+      {
+        "exam": "MSE",
+        "id": "q_csx09_mse2013_d80f30_5_a",
+        "kind": "past_question",
+        "number": "5(a)",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "d80f300eca3d42fa881e68e56ef3758911f236b974a6bc00e012ca979bb5829b",
+        "year": 2013
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS",
+      "GOAL_SDE"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "potential_equilibrium": {
+    "curriculum": {
+      "path": "kg/common/common/courses/PHX01.json",
+      "topic": "Potential energy, equilibrium, Lennard-Jones and double-well potentials"
+    },
+    "evidence": [
+      {
+        "id": "n_phx01_81c621_62c95e0f",
+        "kind": "note",
+        "name": "Conical pendulum and its stability",
+        "pages": [
+          7,
+          8,
+          9
+        ],
+        "path": "seed_data/kg/common/kg_notes.json",
+        "sha256": "81c621094f68316db5aad8acef1df0eb9fef9e923cb72e62ba2a6b836838f596"
+      },
+      {
+        "exam": "MSE",
+        "id": "q_phx01_mse2013_5ca106_2_b",
+        "kind": "past_question",
+        "number": "2(b)",
+        "path": "seed_data/kg/common/kg_questions.json",
+        "sha256": "5ca1061908e09cc53121813b0851b9e213caa6950aa798c109c9d0159a42338d",
+        "year": 2013
+      }
+    ],
+    "goals": [],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "proof_by_contradiction": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX09.json",
+      "topic": "Proof by contradiction"
+    },
+    "evidence": [
+      {
+        "exam": "ESE",
+        "id": "q_csx09_ese2025_855cec_12",
+        "kind": "past_question",
+        "number": "12",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "855cece3a1014e6fdba5c7e4f0062933b771bcd4723c49bc5037c037cae40fea",
+        "year": 2025
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "regex_automata_equivalence": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX11.json",
+      "topic": "Converting between regular expressions and finite automata"
+    },
+    "evidence": [
+      {
+        "exam": "ESE",
+        "id": "q_csx11_ese_0f4453_4_b",
+        "kind": "past_question",
+        "number": "4(b)",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "0f445323e6d6b3f303894d8fb185f5abba44aa3bfde7c31cd09994157176c6a5",
+        "year": null
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "runtime_environment": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX22.json",
+      "topic": "Run-time environments: activation records and the stack"
+    },
+    "evidence": [
+      {
+        "kind": "reference",
+        "section": "Calling conventions and stack frames",
+        "url": "https://pdos.csail.mit.edu/6.828/2018/lec/l-x86.html"
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS"
+    ],
+    "programmes": [
+      "cse"
+    ]
+  },
+  "socket_programming": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX20.json",
+      "topic": "Socket programming with TCP and UDP"
+    },
+    "evidence": [
+      {
+        "kind": "reference",
+        "section": "accept, bind, listen, connect, send, and recv",
+        "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/accept.html"
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS",
+      "GOAL_SDE"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "softmax_multiclass": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX21.json",
+      "topic": "Multiclass logistic regression with softmax"
+    },
+    "evidence": [
+      {
+        "id": "n_csx23_9f3a01_1ec69357",
+        "kind": "note",
+        "name": "Logits and softmax over vocabulary",
+        "pages": [
+          56
+        ],
+        "path": "seed_data/kg/cs/kg_notes.json",
+        "sha256": "9f3a010c9ca70cf265dbe27700867877784dd7c3e3bab6279447f36e840ab847"
+      },
+      {
+        "exam": "ESE",
+        "id": "q_csx26_ese2024_e90d17_2_iv",
+        "kind": "past_question",
+        "number": "2(iv)",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "e90d17611d1be5ce1b9ea3addc595c5b191edb0c7a65e1de40c4ca91c5e95d08",
+        "year": 2024
+      }
+    ],
+    "goals": [
+      "GOAL_AI",
+      "GOAL_QUANT"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "system_of_particles_momentum": {
+    "curriculum": {
+      "path": "kg/common/common/courses/PHX01.json",
+      "topic": "Centre of mass, momentum and angular momentum of a system of particles"
+    },
+    "evidence": [
+      {
+        "id": "n_phx01_d22f0c_53a8ca81",
+        "kind": "note",
+        "name": "Angular momentum of a skew rod",
+        "pages": [
+          10,
+          11
+        ],
+        "path": "seed_data/kg/common/kg_notes.json",
+        "sha256": "d22f0ce29e794902ed6c58269e9e8be969da163d19dd3521e9d471fbcc64df1e"
+      },
+      {
+        "exam": "ESE",
+        "id": "q_phx01_ese_bf418d_4",
+        "kind": "past_question",
+        "number": "4",
+        "path": "seed_data/kg/common/kg_questions.json",
+        "sha256": "bf418dba2cd029a4bbf6aba5ea8af5791589df4216bcd0c351b8e01cd2f6887e",
+        "year": null
+      }
+    ],
+    "goals": [],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "thread_synchronization": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX19.json",
+      "topic": "Synchronising threads with locks and condition variables"
+    },
+    "evidence": [
+      {
+        "kind": "reference",
+        "section": "Condition waits, mutexes, and the predicate loop",
+        "url": "https://pubs.opengroup.org/onlinepubs/9799919799/functions/pthread_cond_wait.html"
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "torsion_circular_shafts": {
+    "curriculum": {
+      "path": "kg/common/common/courses/MEX04.json",
+      "topic": "Torsion of axisymmetric shafts"
+    },
+    "evidence": [
+      {
+        "id": "n_mex19_923455_65dae825",
+        "kind": "note",
+        "name": "Torsion load lever and dial gauge geometry",
+        "pages": [
+          8
+        ],
+        "path": "seed_data/kg/me/kg_notes.json",
+        "sha256": "9234552a3c843ec045625f398f8e3b57a643bda2efc9afb9ea477f3cacaaf0b3"
+      },
+      {
+        "exam": "ESE",
+        "id": "q_mex04_ese2024_491f16_3_a",
+        "kind": "past_question",
+        "number": "3(a)",
+        "path": "seed_data/kg/common/kg_questions.json",
+        "sha256": "491f1620767cc536952b8399373da5278ca85277d2bad61e5f6d69a95092c9e7",
+        "year": 2024
+      }
+    ],
+    "goals": [],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  },
+  "train_test_split_cv": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX08.json",
+      "topic": "Train/validation/test splits and cross-validation"
+    },
+    "evidence": [
+      {
+        "id": "n_csx08_b402bc_59f8db84",
+        "kind": "note",
+        "name": "Cross-validation and bias-variance trade-off",
+        "pages": [
+          126
+        ],
+        "path": "seed_data/kg/cs/kg_notes.json",
+        "sha256": "b402bca9106d51f33c9a6274f58170ed6d4499c2ba9c64bb0db98401155d6875"
+      }
+    ],
+    "goals": [
+      "GOAL_AI",
+      "GOAL_QUANT"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "virtualization_basics": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX27.json",
+      "topic": "Virtualisation and hypervisors"
+    },
+    "evidence": [
+      {
+        "kind": "reference",
+        "section": "Virtual Machine Monitors (Advanced)",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/vmm-intro.pdf"
+      }
+    ],
+    "goals": [
+      "GOAL_AI",
+      "GOAL_GATE_CS",
+      "GOAL_SDE"
+    ],
+    "programmes": [
+      "cse"
+    ]
+  },
+  "wedge_screw_friction": {
+    "curriculum": {
+      "path": "kg/common/common/courses/MEX04.json",
+      "topic": "Wedge and square-threaded screw friction"
+    },
+    "evidence": [
+      {
+        "id": "n_mex04_694e15_6db27c2c",
+        "kind": "note",
+        "name": "Wedge: force to lift a block",
+        "pages": [
+          18
+        ],
+        "path": "seed_data/kg/common/kg_notes.json",
+        "sha256": "694e15661d82cf3fe93aafb78a20597ab52eda55debebbc085ddea8491ad3bf5"
+      },
+      {
+        "exam": "ESE",
+        "id": "q_mex04_ese2026_6f28c4_1_a_iii",
+        "kind": "past_question",
+        "number": "1(a)(iii)",
+        "path": "seed_data/kg/common/kg_questions.json",
+        "sha256": "6f28c40f6d1b18c9c49dbd0b2fb6b279e9c27b91946d04a91f7f0ed02bb39ab9",
+        "year": 2026
+      }
+    ],
+    "goals": [],
+    "programmes": [
+      "aids",
+      "cse",
+      "econ",
+      "me"
+    ]
+  }
+}

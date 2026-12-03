@@ -1,0 +1,397 @@
+{
+ "course_id": "area_python",
+ "course_name": "Python",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [
+  "python"
+ ],
+ "topics": [
+  {
+   "id": "x_python_fundamentals",
+   "name": "Python fundamentals and data structures",
+   "children": [
+    {
+     "id": "x_expressions_variables",
+     "name": "Expressions, variables and name bindings",
+     "requires": []
+    },
+    {
+     "id": "x_style_pitfalls",
+     "name": "Python style and common pitfalls",
+     "requires": [
+      "x_expressions_variables"
+     ]
+    },
+    {
+     "id": "x_running_scripts",
+     "name": "Running code in the shell and as scripts",
+     "requires": [
+      "x_expressions_variables"
+     ]
+    },
+    {
+     "id": "x_lists_mutation",
+     "name": "Lists and in-place list methods",
+     "requires": [
+      "x_expressions_variables"
+     ]
+    },
+    {
+     "id": "x_list_aliasing_cloning",
+     "name": "List aliasing, cloning and shallow copies",
+     "requires": [
+      "x_lists_mutation"
+     ]
+    },
+    {
+     "id": "x_tuples_immutability",
+     "name": "Tuples and immutability",
+     "requires": [
+      "x_lists_mutation"
+     ]
+    },
+    {
+     "id": "x_dictionaries_key_value",
+     "name": "Dictionaries: keys, values and iteration",
+     "requires": [
+      "x_lists_mutation"
+     ]
+    },
+    {
+     "id": "x_hash_tables_lookup",
+     "name": "Hash tables and hashing for lookup",
+     "requires": [
+      "x_dictionaries_key_value"
+     ]
+    },
+    {
+     "id": "x_list_comprehensions",
+     "name": "List comprehensions",
+     "requires": [
+      "x_lists_mutation"
+     ]
+    },
+    {
+     "id": "x_iterators_generators",
+     "name": "Iterables, iterators and generators",
+     "requires": [
+      "x_list_comprehensions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_errors_testing",
+   "name": "Errors, testing and files",
+   "children": [
+    {
+     "id": "x_exceptions_tracebacks",
+     "name": "Reading tracebacks and handling exceptions with try and except",
+     "requires": [
+      "x_expressions_variables"
+     ]
+    },
+    {
+     "id": "x_assertions_defensive",
+     "name": "Assertions and defensive checks",
+     "requires": [
+      "x_exceptions_tracebacks"
+     ]
+    },
+    {
+     "id": "x_unit_tests",
+     "name": "Writing unit tests for functions",
+     "requires": [
+      "x_assertions_defensive"
+     ]
+    },
+    {
+     "id": "x_black_glass_box_testing",
+     "name": "Black-box and glass-box testing",
+     "requires": [
+      "x_unit_tests"
+     ]
+    },
+    {
+     "id": "x_context_managers",
+     "name": "Context managers and the with statement",
+     "requires": [
+      "x_exceptions_tracebacks"
+     ]
+    },
+    {
+     "id": "x_file_seek_tell",
+     "name": "Reading files with seek and tell",
+     "requires": [
+      "x_context_managers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_modules_libraries",
+   "name": "Modules, libraries and the command line",
+   "children": [
+    {
+     "id": "x_modules_imports",
+     "name": "Modules and import statements",
+     "requires": [
+      "x_running_scripts"
+     ]
+    },
+    {
+     "id": "x_stdlib_modules",
+     "name": "Standard library modules",
+     "requires": [
+      "x_modules_imports"
+     ]
+    },
+    {
+     "id": "x_third_party_libraries",
+     "name": "Installing and using third-party libraries",
+     "requires": [
+      "x_modules_imports"
+     ]
+    },
+    {
+     "id": "x_virtual_environments",
+     "name": "Virtual environments and dependency management",
+     "requires": [
+      "x_third_party_libraries"
+     ]
+    },
+    {
+     "id": "x_command_line_args",
+     "name": "Command-line arguments, stdin and external commands",
+     "requires": [
+      "x_modules_imports",
+      "first_shell_script"
+     ]
+    },
+    {
+     "id": "x_web_apis_json",
+     "name": "Calling a web API and reading JSON",
+     "requires": [
+      "x_third_party_libraries"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_classes",
+   "name": "Classes and special methods",
+   "children": [
+    {
+     "id": "x_classes_attributes",
+     "name": "Classes and instance attributes",
+     "requires": [
+      "programming_paradigms_overview"
+     ]
+    },
+    {
+     "id": "x_inheritance",
+     "name": "Class inheritance",
+     "requires": [
+      "x_classes_attributes"
+     ]
+    },
+    {
+     "id": "x_special_methods",
+     "name": "Special methods such as __eq__ and operator overloading",
+     "requires": [
+      "x_classes_attributes"
+     ]
+    },
+    {
+     "id": "x_introspection",
+     "name": "Introspecting objects with type and dir",
+     "requires": [
+      "x_classes_attributes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_text_numbers",
+   "name": "Strings, numbers and text patterns",
+   "children": [
+    {
+     "id": "x_string_indexing_slicing",
+     "name": "String indexing and slicing",
+     "requires": [
+      "x_expressions_variables"
+     ]
+    },
+    {
+     "id": "x_regex_patterns",
+     "name": "Regular expressions with the re module",
+     "requires": [
+      "x_string_indexing_slicing"
+     ]
+    },
+    {
+     "id": "x_nlp_basics",
+     "name": "Natural language processing basics",
+     "requires": [
+      "x_regex_patterns",
+      "da_text_mining"
+     ]
+    },
+    {
+     "id": "x_binary_integers_floats",
+     "name": "Binary representation of integers and floats",
+     "requires": [
+      "x_expressions_variables"
+     ]
+    },
+    {
+     "id": "x_float_precision",
+     "name": "Floating-point precision and rounding error",
+     "requires": [
+      "x_binary_integers_floats"
+     ]
+    },
+    {
+     "ref": "x_newton_root_finding"
+    }
+   ]
+  },
+  {
+   "id": "x_pandas",
+   "name": "Pandas for analysis",
+   "children": [
+    {
+     "id": "x_pandas_time_series",
+     "name": "Time series data and time deltas in pandas",
+     "requires": [
+      "da_numpy_pandas",
+      "da_ts_components"
+     ]
+    },
+    {
+     "id": "x_pandas_text_columns",
+     "name": "Text columns and the string dtype in pandas",
+     "requires": [
+      "da_numpy_pandas"
+     ]
+    },
+    {
+     "id": "x_pandas_categorical_nullable",
+     "name": "Categorical and nullable data types in pandas",
+     "requires": [
+      "da_numpy_pandas"
+     ]
+    },
+    {
+     "id": "x_pandas_multiindex",
+     "name": "MultiIndex and duplicate index labels",
+     "requires": [
+      "da_numpy_pandas"
+     ]
+    },
+    {
+     "id": "x_pandas_udfs_performance",
+     "name": "User-defined functions and speeding up pandas code",
+     "requires": [
+      "da_numpy_pandas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_probability_ml",
+   "name": "Probability and neural networks",
+   "children": [
+    {
+     "id": "x_probability_bayes",
+     "name": "Probability, conditional probability and Bayes rule",
+     "requires": []
+    },
+    {
+     "id": "x_markov_chains_pagerank",
+     "name": "Markov chains and PageRank",
+     "requires": [
+      "x_probability_bayes"
+     ]
+    },
+    {
+     "id": "x_survival_analysis",
+     "name": "Survival analysis and lifetimes",
+     "requires": [
+      "x_probability_bayes"
+     ]
+    },
+    {
+     "id": "x_neural_networks_backprop",
+     "name": "Neural networks and backpropagation",
+     "requires": [
+      "supervised_vs_unsupervised"
+     ]
+    },
+    {
+     "id": "x_convolutional_networks",
+     "name": "Convolutional neural networks",
+     "requires": [
+      "x_neural_networks_backprop"
+     ]
+    },
+    {
+     "id": "x_attention_transformers",
+     "name": "Attention and transformer language models",
+     "requires": [
+      "x_neural_networks_backprop"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_simulation",
+   "name": "Simulation and optimization",
+   "children": [
+    {
+     "id": "x_optimization_problems",
+     "name": "Optimization problems and computational thinking",
+     "requires": []
+    },
+    {
+     "id": "x_graph_models",
+     "name": "Graph-theoretic models and optimization",
+     "requires": [
+      "x_optimization_problems"
+     ]
+    },
+    {
+     "id": "x_stochastic_thinking",
+     "name": "Stochastic thinking and uncertainty",
+     "requires": [
+      "x_probability_bayes"
+     ]
+    },
+    {
+     "id": "x_random_walks",
+     "name": "Random walk simulation",
+     "requires": [
+      "x_stochastic_thinking"
+     ]
+    },
+    {
+     "id": "x_monte_carlo",
+     "name": "Monte Carlo simulation",
+     "requires": [
+      "x_stochastic_thinking"
+     ]
+    },
+    {
+     "id": "x_validating_model_fits",
+     "name": "Validating and fitting models to data",
+     "requires": [
+      "da_simple_multiple_regression"
+     ]
+    }
+   ]
+  }
+ ]
+}

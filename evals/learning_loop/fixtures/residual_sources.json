@@ -1,0 +1,154 @@
+{
+  "data_communication_basics": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX20.json",
+      "topic": "Signals, bandwidth, Nyquist and Shannon capacity"
+    },
+    "evidence": [
+      {
+        "exam": "MSE",
+        "id": "q_csx20_mse2016_1244c4_1",
+        "kind": "past_question",
+        "number": "1",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "1244c492ae84f80e60c11b97ba20a751753481e7d8dad0274f11c9f99c7ba479",
+        "year": 2016
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "logical_clocks": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX62.json",
+      "topic": "Time ordering: Lamport and vector clocks"
+    },
+    "evidence": [
+      {
+        "kind": "reference",
+        "section": "Logical clocks and the happens-before relation",
+        "title": "Time, Clocks, and the Ordering of Events in a Distributed System",
+        "url": "https://doi.org/10.1145/359545.359563",
+        "year": 1978
+      }
+    ],
+    "goals": [],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "mips_branches_procedures": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX16.json",
+      "topic": "Branches, loops and procedure calls with the stack"
+    },
+    "evidence": [
+      {
+        "exam": "MSE",
+        "id": "q_csx07_mse_bf2d6a_2",
+        "kind": "past_question",
+        "number": "2",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "bf2d6a4bb92e9862698d5da2a42a0d15a921dfa788eadd9561c7b4be5f847df4",
+        "year": null
+      },
+      {
+        "exam": "MSE",
+        "id": "q_csx07_mse_bf2d6a_8",
+        "kind": "past_question",
+        "number": "8",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "bf2d6a4bb92e9862698d5da2a42a0d15a921dfa788eadd9561c7b4be5f847df4",
+        "year": null
+      },
+      {
+        "exam": "MSE",
+        "id": "q_csx16_mse_2758d1_2_ii_a",
+        "kind": "past_question",
+        "number": "2(ii)(a)",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "2758d1f9d0590841f5398b3f32d253293441dfbc84d1c6a58d56e34ca5b24dfb",
+        "year": null
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "rules_of_inference": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX09.json",
+      "topic": "Rules of inference"
+    },
+    "evidence": [
+      {
+        "exam": "ESE",
+        "id": "q_csx09_ese2025_855cec_11_a",
+        "kind": "past_question",
+        "number": "11(a)",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "855cece3a1014e6fdba5c7e4f0062933b771bcd4723c49bc5037c037cae40fea",
+        "year": 2025
+      },
+      {
+        "exam": "MSE",
+        "id": "q_csx09_mse2013_d80f30_1",
+        "kind": "past_question",
+        "number": "1",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "d80f300eca3d42fa881e68e56ef3758911f236b974a6bc00e012ca979bb5829b",
+        "year": 2013
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  },
+  "structural_induction_recursion": {
+    "curriculum": {
+      "path": "kg/cs/cse/courses/CSX09.json",
+      "topic": "Recursive definitions and structural induction"
+    },
+    "evidence": [
+      {
+        "exam": "MSE",
+        "id": "q_csx11_mse2011_179c72_2_a",
+        "kind": "past_question",
+        "number": "2(a)",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "179c72e0dd8d5db9839d4be03650b8e437261982c95cd45c7ac2c60f6c4d74ff",
+        "year": 2011
+      },
+      {
+        "exam": "MSE",
+        "id": "q_csx11_mse2011_179c72_3_b",
+        "kind": "past_question",
+        "number": "3(b)",
+        "path": "seed_data/kg/cs/kg_questions.json",
+        "sha256": "179c72e0dd8d5db9839d4be03650b8e437261982c95cd45c7ac2c60f6c4d74ff",
+        "year": 2011
+      }
+    ],
+    "goals": [
+      "GOAL_GATE_CS"
+    ],
+    "programmes": [
+      "aids",
+      "cse"
+    ]
+  }
+}

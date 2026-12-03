@@ -1,0 +1,195 @@
+{
+ "course": {
+  "id": "x_wikimedia_enwikiversity_machine_learning",
+  "name": "Wikiversity: Machine learning",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikiversity/Machine_learning"
+ },
+ "resources": [
+  {
+   "id": "r_448f0b6eb9ff",
+   "title": "Machine learning",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikiversity.org/wiki/Machine_learning",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_448f0b6eb9ff",
+   "covers": [
+    {
+     "skill": "ml_definition_tasks",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_85adbe005b8d",
+   "title": "Machine learning/Unsupervised Learning",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikiversity.org/wiki/Machine_learning/Unsupervised_Learning",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_85adbe005b8d",
+   "covers": [
+    {
+     "skill": "supervised_vs_unsupervised",
+     "w": 0.5
+    },
+    {
+     "skill": "kmeans_intro",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9638b5c7351a",
+   "title": "Machine learning/Unsupervised Learning/K-means Clustering",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikiversity.org/wiki/Machine_learning/Unsupervised_Learning/K-means_Clustering",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_9638b5c7351a",
+   "covers": [
+    {
+     "skill": "kmeans_algorithm",
+     "w": 0.7
+    },
+    {
+     "skill": "gmm_em",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00eeb63d63e0",
+   "title": "Machine learning/Bird's Eye View",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikiversity.org/wiki/Machine_learning/Bird's_Eye_View",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_00eeb63d63e0",
+   "covers": [
+    {
+     "skill": "supervised_vs_unsupervised",
+     "w": 0.6
+    },
+    {
+     "skill": "semi_supervised_learning",
+     "w": 0.2
+    },
+    {
+     "skill": "ml_definition_tasks",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3774d0cb6943",
+   "title": "Machine learning/Classification algorithms",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikiversity.org/wiki/Machine_learning/Classification_algorithms",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_3774d0cb6943",
+   "covers": [
+    {
+     "skill": "knn",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a41e5311255",
+   "title": "Machine learning/Supervised Learning",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikiversity.org/wiki/Machine_learning/Supervised_Learning",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_0a41e5311255",
+   "covers": [
+    {
+     "skill": "supervised_vs_unsupervised",
+     "w": 0.5
+    },
+    {
+     "skill": "ml_definition_tasks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6c41ceb2cd0",
+   "title": "Machine learning/Supervised Learning/Decision Trees",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikiversity.org/wiki/Machine_learning/Supervised_Learning/Decision_Trees",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f6c41ceb2cd0",
+   "covers": [
+    {
+     "skill": "decision_tree_id3",
+     "w": 0.4
+    },
+    {
+     "skill": "split_criteria",
+     "w": 0.2
+    },
+    {
+     "skill": "random_forest",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1bb6074cf672",
+   "title": "Machine learning/Statistics Fundamentals",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikiversity.org/wiki/Machine_learning/Statistics_Fundamentals",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_1bb6074cf672",
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.4
+    },
+    {
+     "skill": "bayes_minimax_estimators",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

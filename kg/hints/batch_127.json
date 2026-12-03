@@ -1,0 +1,202 @@
+{
+ "g_quant_numeric2_0001": {
+  "nudge": "A product entry is a row of the first matrix dotted with a column of the second.",
+  "step": "Entry (2,2) of AB is row 2 of A dotted with column 2 of B. Multiply matching entries across the three positions and add."
+ },
+ "g_quant_numeric2_0002": {
+  "nudge": "Entry (i,j) of BA uses row i of B and column j of A.",
+  "step": "For entry (2,1), take row 2 of B and column 1 of A. Multiply matching pairs and add. Match the total to the options."
+ },
+ "g_quant_numeric2_0003": {
+  "nudge": "The trace of a product needs only its diagonal entries.",
+  "step": "Compute the (1,1) and (2,2) entries of AB as row-by-column dot products. Add those two diagonal values."
+ },
+ "g_quant_numeric2_0004": {
+  "nudge": "A bilinear form is u transpose times A times v, so apply A to v first.",
+  "step": "Compute A times v as a column vector. Take the dot product of u with that vector and compare the result to the options."
+ },
+ "g_quant_numeric2_0005": {
+  "nudge": "Compute the powers step by step rather than guessing the pattern.",
+  "step": "Compute A squared first. Multiply that result by A once more, then read entry (2,1)."
+ },
+ "g_quant_numeric2_0006": {
+  "nudge": "The sum of all entries of a matrix is the ones vector on both sides of it.",
+  "step": "Multiply A by B, then the result by C, in that order. Add the four entries of the final matrix and match the total to the options."
+ },
+ "g_quant_numeric2_0007": {
+  "nudge": "Split A into a scalar multiple of the identity plus a nilpotent part.",
+  "step": "Write A as 3 times the identity plus N, where N squared is zero. Expand the fifth power with the binomial theorem and read entry (1,2)."
+ },
+ "g_quant_numeric2_0008": {
+  "nudge": "Products of a rank-one matrix reduce to a scalar times the matrix.",
+  "step": "Compute the scalar v transpose u. Then A cubed is that scalar squared times the matrix u v transpose. Read entry (1,1)."
+ },
+ "g_quant_numeric2_0009": {
+  "nudge": "The trace is unchanged by cyclic reordering of a product.",
+  "step": "Compute A times B. Then multiply on the right by the transpose of A. Add the diagonal entries of the result."
+ },
+ "g_quant_numeric2_0010": {
+  "nudge": "A dot product multiplies matching coordinates and adds the products.",
+  "step": "Multiply the first coordinates, then the second, then the third. Add the three products."
+ },
+ "g_quant_numeric2_0011": {
+  "nudge": "The Euclidean norm is the square root of the sum of squared entries.",
+  "step": "Square each entry, add the squares, then take the square root. Match the result to the options."
+ },
+ "g_quant_numeric2_0012": {
+  "nudge": "The L1 distance adds the absolute values of the differences.",
+  "step": "Subtract the second vector from the first, coordinate by coordinate. Add the absolute values of the three differences."
+ },
+ "g_quant_numeric2_0013": {
+  "nudge": "The scalar projection divides the dot product by the length of the target vector.",
+  "step": "Compute the dot product of u and v. Compute the Euclidean length of v. Divide the first by the second and match the options."
+ },
+ "g_quant_numeric2_0014": {
+  "nudge": "The projection coefficient is the dot product over the squared norm of v.",
+  "step": "Compute u dot v and v dot v. Divide them to get the coefficient, then multiply by the first entry of v. Round to 3 decimal places."
+ },
+ "g_quant_numeric2_0015": {
+  "nudge": "Cosine similarity divides the dot product by the product of the two norms.",
+  "step": "Compute u dot v and the Euclidean norm of each vector. Divide the dot product by the product of the norms."
+ },
+ "g_quant_numeric2_0016": {
+  "nudge": "Orthogonality means the dot product is zero, so expand it into two terms.",
+  "step": "Compute u dot w and v dot w. Solve the linear equation in t that makes the sum of the two terms zero."
+ },
+ "g_quant_numeric2_0017": {
+  "nudge": "The squared residual equals the squared norm of u minus the squared projection length.",
+  "step": "Compute the squared norm of u, the dot product of u and v, and the squared norm of v. Subtract the squared projection from the squared norm of u."
+ },
+ "g_quant_numeric2_0018": {
+  "nudge": "Compare the squared length of Ax with the squared length of x.",
+  "step": "Compute Ax as a column vector. Find its squared length and the squared length of x. Subtract the second from the first."
+ },
+ "g_quant_numeric2_0019": {
+  "nudge": "Rank counts the independent rows, so test whether one row is a multiple of the other.",
+  "step": "Compute the determinant of M. If it is zero, check whether a nonzero row is a multiple of another. Count the independent rows."
+ },
+ "g_quant_numeric2_0020": {
+  "nudge": "Look for a linear dependence among the three rows.",
+  "step": "Use row operations to see whether one row is a combination of the other two. Count the pivot rows that remain."
+ },
+ "g_quant_numeric2_0021": {
+  "nudge": "Row reduce the matrix and count the nonzero rows.",
+  "step": "Use row operations to reach an echelon form. Count the leading pivots."
+ },
+ "g_quant_numeric2_0022": {
+  "nudge": "A nonzero 2 by 2 matrix has rank one exactly when its determinant is zero.",
+  "step": "Compute the determinant as a function of k. Set it to zero and solve for k."
+ },
+ "g_quant_numeric2_0023": {
+  "nudge": "A 3 by 3 matrix of rank 2 has a zero determinant.",
+  "step": "Expand the determinant along a row with k kept as a variable. Set the result to zero and solve for k."
+ },
+ "g_quant_numeric2_0024": {
+  "nudge": "The rank drops when one row is a combination of the others.",
+  "step": "Subtract row 1 from row 3. Require the result to be a multiple of row 2, and match the entries to find k."
+ },
+ "g_quant_numeric2_0025": {
+  "nudge": "Expand the determinant along the last column and factor it into linear pieces.",
+  "step": "Expand along the last column. Factor the determinant into linear terms in k. Pick the largest root."
+ },
+ "g_quant_numeric2_0026": {
+  "nudge": "The rank of a sum of outer products is the dimension of the span of the vectors.",
+  "step": "Check whether u3 is a combination of u1 and u2. Count the independent vectors among the three."
+ },
+ "g_quant_numeric2_0027": {
+  "nudge": "The rank of a product is at most the smaller rank of its factors.",
+  "step": "Multiply A by B to get a 3 by 3 matrix. Row reduce it and count the nonzero rows."
+ },
+ "g_quant_numeric2_0028": {
+  "nudge": "In QR factorization the first diagonal entry is the norm of the first column.",
+  "step": "Compute the Euclidean norm of v1. That value is R11. Give the integer."
+ },
+ "g_quant_numeric2_0029": {
+  "nudge": "R12 is the dot product of the normalized first column with the second column.",
+  "step": "Divide v1 by its length. Compute the dot product of that normalized vector with v2. Match the result to the options."
+ },
+ "g_quant_numeric2_0030": {
+  "nudge": "Normalize the vector by its length, then read the first entry.",
+  "step": "Compute the length of v1. Divide v1 by that length and read its first entry. Round to 3 decimal places."
+ },
+ "g_quant_numeric2_0031": {
+  "nudge": "R22 is the norm of v2 after removing its component along q1.",
+  "step": "Normalize v1 to get q1. Subtract the projection of v2 onto q1 from v2. Take the norm of the remainder."
+ },
+ "g_quant_numeric2_0032": {
+  "nudge": "Subtract the projection onto the first direction, then normalize the remainder.",
+  "step": "Compute the projection coefficient of v2 on q1 and subtract it. Normalize the remainder and read its third entry. Round to 3 decimal places."
+ },
+ "g_quant_numeric2_0033": {
+  "nudge": "R23 is the projection of v3 onto the second orthonormal vector.",
+  "step": "Normalize v1. Orthogonalize v2 against q1 and normalize to get q2. Take the dot product of q2 with v3."
+ },
+ "g_quant_numeric2_0034": {
+  "nudge": "R33 is the norm of v3 after removing its projections onto the earlier directions.",
+  "step": "Build q1 and q2 from v1 and v2. Subtract the projections of v3 onto both. Take the norm of the remainder."
+ },
+ "g_quant_numeric2_0035": {
+  "nudge": "Orthogonalize v3 against both earlier vectors, then normalize.",
+  "step": "Build q1 and q2 from v1 and v2. Subtract the projections of v3, then divide the remainder by its norm. Read the second entry."
+ },
+ "g_quant_numeric2_0036": {
+  "nudge": "The absolute determinant of QR equals the product of the diagonal entries of R.",
+  "step": "Compute the determinant of A and take its absolute value. That value equals the product of the diagonal entries of R."
+ },
+ "g_quant_numeric2_0037": {
+  "nudge": "Expectation is linear, so add the expected values of the individual dice.",
+  "step": "Find the expected value of one die. Multiply by the number of dice, and round to 1 decimal place."
+ },
+ "g_quant_numeric2_0038": {
+  "nudge": "Indicators of independent coins add their variances.",
+  "step": "Find the variance of one coin's indicator, p times one minus p. Multiply by the number of coins."
+ },
+ "g_quant_numeric2_0039": {
+  "nudge": "Linearity of expectation works without independence.",
+  "step": "Find the chance that a single draw is an ace. Multiply by the number of draws and round to 3 decimal places."
+ },
+ "g_quant_numeric2_0040": {
+  "nudge": "The variance of a sum of independent dice adds up.",
+  "step": "Find the variance of one fair 8-sided die with the formula (n squared minus 1) over 12. Multiply by the number of dice."
+ },
+ "g_quant_numeric2_0041": {
+  "nudge": "Adding a constant does not change variance, but scaling multiplies it by the square of the scale.",
+  "step": "Find the variance of the sum of three dice. Multiply by four squared for the scaling. The added constant does not matter."
+ },
+ "g_quant_numeric2_0042": {
+  "nudge": "Drawing without replacement adds a finite-population correction factor.",
+  "step": "Compute p as marked cards over total. Use the Bernoulli variance for two draws, then multiply by the correction factor for sampling without replacement."
+ },
+ "g_quant_numeric2_0043": {
+  "nudge": "The expected number of distinct faces follows from linearity over the faces.",
+  "step": "For each face, find the chance it shows at least once in three rolls. Multiply by the number of faces, and round to 3 decimal places."
+ },
+ "g_quant_numeric2_0044": {
+  "nudge": "The variance of a combination of independent variables uses the squared weights.",
+  "step": "Find the variance of the dice sum and of the coin count. Multiply each by the square of its weight, then add."
+ },
+ "g_quant_numeric2_0045": {
+  "nudge": "The expected value of a square equals variance plus the square of the mean.",
+  "step": "Find the mean and variance of the sum of two 4-sided dice. Add the square of the mean to the variance. Round to 2 decimal places."
+ },
+ "g_quant_numeric2_0046": {
+  "nudge": "The product rule multiplies the number of choices at each position.",
+  "step": "Count the choices for each position. Multiply the three numbers together."
+ },
+ "g_quant_numeric2_0047": {
+  "nudge": "Strings of different lengths are disjoint, so their counts add.",
+  "step": "Count the strings of length 2 and of length 4 separately, with repetition allowed. Add the two counts."
+ },
+ "g_quant_numeric2_0048": {
+  "nudge": "Split by the last digit, since the allowed choices differ between cases.",
+  "step": "Count three-digit numbers with last digit 0, then with last digit 2, 4, 6 or 8. Add the two counts."
+ },
+ "g_quant_numeric2_0049": {
+  "nudge": "Count each position's choices, respecting which letters and digits must be distinct.",
+  "step": "Multiply the choices for the first, middle and last positions, using the letter and digit sets given."
+ },
+ "g_quant_numeric2_0050": {
+  "nudge": "Count the complement: numbers that contain no zero digit.",
+  "step": "Count all 4-digit positive integers. Subtract the ones that use only the digits 1 to 9 in every position."
+ }
+}

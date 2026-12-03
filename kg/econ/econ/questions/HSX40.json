@@ -1,0 +1,2391 @@
+{
+ "stems": [
+  {
+   "id": "q_hsx40_other_188b9f_s1",
+   "from_source": "src_188b9fc767af",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_s1",
+   "from_source": "src_215ffa1248cb",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_s2",
+   "from_source": "src_215ffa1248cb",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_s3",
+   "from_source": "src_215ffa1248cb",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_s4",
+   "from_source": "src_215ffa1248cb",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_s1",
+   "from_source": "src_579e8fa84c29",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_s2",
+   "from_source": "src_579e8fa84c29",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_s3",
+   "from_source": "src_579e8fa84c29",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_s4",
+   "from_source": "src_579e8fa84c29",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_s5",
+   "from_source": "src_579e8fa84c29",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_hsx40_other_188b9f_1_a",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "1(A)",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_other_188b9f_s1",
+   "tests": [
+    {
+     "skill": "growth_vs_development",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_1_b",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "1(B)",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_other_188b9f_s1",
+   "tests": [
+    {
+     "skill": "sen_capability_freedom",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_1_c",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "1(C)",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_other_188b9f_s1",
+   "tests": [
+    {
+     "skill": "hdi_gender_indices",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_1_d",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "1(D)",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_other_188b9f_s1",
+   "tests": [
+    {
+     "skill": "big_push_theory",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_1_e",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "1(E)",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_other_188b9f_s1",
+   "tests": [
+    {
+     "skill": "balanced_unbalanced_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_1_f",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "1(F)",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_other_188b9f_s1",
+   "tests": [
+    {
+     "skill": "balanced_unbalanced_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_2",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "growth_vs_development",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_3",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "income_divergence",
+     "w": 0.5
+    },
+    {
+     "skill": "growth_vs_development",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_4",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "growth_vs_development",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_5",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sen_capability_freedom",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_6",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "6",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hdi_gender_indices",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_7",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "7",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ricardo_diminishing_returns_rent",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_8",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "8",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "ricardo_falling_profit",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_9",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "9",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "agriculture_structural_transformation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_10",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "10",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "agriculture_structural_transformation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_11",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "11",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "kuznets_curve",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_12",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "12",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "growth_vs_development",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_13",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "13",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "multidimensional_poverty_measure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_16",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "16",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "growth_vs_development",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_18",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "18",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "education_human_capital",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_19",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "19",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "education_human_capital",
+     "w": 0.5
+    },
+    {
+     "skill": "health_nutrition_productivity",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_20",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "20",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "growth_vs_development",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_21",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "21",
+   "marks": 1,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "growth_vs_development",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_other_188b9f_22",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "22",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "multidimensional_poverty_measure",
+     "w": 0.5
+    },
+    {
+     "skill": "growth_vs_development",
+     "w": 0.25
+    },
+    {
+     "skill": "ricardo_falling_profit",
+     "w": 0.25
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_1_a",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(a)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s1",
+   "tests": [
+    {
+     "skill": "gini_inequality_measure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_1_b",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(b)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s1",
+   "tests": [
+    {
+     "skill": "gini_inequality_measure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_1_c",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(c)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s1",
+   "tests": [
+    {
+     "skill": "gini_inequality_measure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_1_d",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(d)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s1",
+   "tests": [
+    {
+     "skill": "gini_inequality_measure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_1_e",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "1(e)",
+   "marks": 2,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s1",
+   "tests": [
+    {
+     "skill": "gini_inequality_measure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_2_a",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(a)",
+   "marks": 5.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s2",
+   "tests": [
+    {
+     "skill": "sen_capability_freedom",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_2_b",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(b)",
+   "marks": 5.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s2",
+   "tests": [
+    {
+     "skill": "coordination_failure_poverty_trap",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_2_c",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "2(c)",
+   "marks": 5.5,
+   "paper_marks": 30,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s2",
+   "tests": [
+    {
+     "skill": "sen_capability_freedom",
+     "w": 0.35
+    },
+    {
+     "skill": "multidimensional_poverty_measure",
+     "w": 0.35
+    },
+    {
+     "skill": "basic_needs_poverty",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_3_a",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(a)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s3",
+   "tests": [
+    {
+     "skill": "multidimensional_poverty_measure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_3_b",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(b)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s3",
+   "tests": [
+    {
+     "skill": "multidimensional_poverty_measure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_3_c",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(c)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s3",
+   "tests": [
+    {
+     "skill": "basic_needs_poverty",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_3_d",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(d)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s3",
+   "tests": [
+    {
+     "skill": "basic_needs_poverty",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_3_e",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(e)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s3",
+   "tests": [
+    {
+     "skill": "sen_capability_freedom",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_3_f",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(f)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s3",
+   "tests": [
+    {
+     "skill": "kuznets_curve",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_3_g",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(g)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s3",
+   "tests": [
+    {
+     "skill": "growth_definition_classical_to_sen",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_3_h",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(h)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s3",
+   "tests": [
+    {
+     "skill": "growth_vs_development",
+     "w": 0.5
+    },
+    {
+     "skill": "headcount_poverty_ratio",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_3_i",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(i)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s3",
+   "tests": [
+    {
+     "skill": "hdi_gender_indices",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_3_j",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "3(j)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s3",
+   "tests": [
+    {
+     "skill": "multidimensional_poverty_measure",
+     "w": 0.5
+    },
+    {
+     "skill": "growth_vs_development",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_4_a",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(a)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s4",
+   "tests": [
+    {
+     "skill": "growth_definition_classical_to_sen",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_4_b",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(b)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s4",
+   "tests": [
+    {
+     "skill": "growth_vs_development",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_4_c",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(c)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s4",
+   "tests": [
+    {
+     "skill": "multidimensional_poverty_measure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_4_d",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(d)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s4",
+   "tests": [
+    {
+     "skill": "kuznets_curve",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_4_g",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(g)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s4",
+   "tests": [
+    {
+     "skill": "sen_capability_freedom",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_4_h",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(h)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s4",
+   "tests": [
+    {
+     "skill": "headcount_poverty_ratio",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_23d09b_1",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_23d09b3d4546",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "globalisation_trade_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_23d09b_2",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_23d09b3d4546",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "globalisation_trade_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_23d09b_3",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_23d09b3d4546",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "import_substitution_export_orientation",
+     "w": 0.5
+    },
+    {
+     "skill": "globalisation_trade_growth",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_23d09b_4",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_23d09b3d4546",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "globalisation_trade_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_23d09b_5",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_23d09b3d4546",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "globalisation_trade_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_4cc18c_1",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_4cc18cb9dc83",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "sen_capability_freedom",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_4cc18c_2",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_4cc18cb9dc83",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "health_nutrition_productivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_4cc18c_3",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_4cc18cb9dc83",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hdi_gender_indices",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_4cc18c_4",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_4cc18cb9dc83",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "health_nutrition_productivity",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_1_a",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "1(a)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s1",
+   "tests": [
+    {
+     "skill": "kuznets_curve",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_1_b",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "1(b)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s1",
+   "tests": [
+    {
+     "skill": "kuznets_curve",
+     "w": 0.5
+    },
+    {
+     "skill": "piketty_capital_inequality",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_1_c",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "1(c)",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s1",
+   "tests": [
+    {
+     "skill": "kuznets_curve",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_2_a",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(a)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s2",
+   "tests": [
+    {
+     "skill": "lewis_dual_economy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_2_b",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(b)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s2",
+   "tests": [
+    {
+     "skill": "lewis_dual_economy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_2_c",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "2(c)",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s2",
+   "tests": [
+    {
+     "skill": "lewis_dual_economy",
+     "w": 0.6
+    },
+    {
+     "skill": "informal_economy_size_causes",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_3_1a",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(1A)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s3",
+   "tests": [
+    {
+     "skill": "kuznets_curve",
+     "w": 0.5
+    },
+    {
+     "skill": "piketty_capital_inequality",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_3_1b",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(1B)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s3",
+   "tests": [
+    {
+     "skill": "lewis_dual_economy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_3_1c",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(1C)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s3",
+   "tests": [
+    {
+     "skill": "kuznets_curve",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_3_2a",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(2A)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s3",
+   "tests": [
+    {
+     "skill": "role_of_institutions",
+     "w": 0.5
+    },
+    {
+     "skill": "institutional_quality_growth",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_3_2b",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(2B)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s3",
+   "tests": [
+    {
+     "skill": "property_rights_investment",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_3_2c",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "3(2C)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s3",
+   "tests": [
+    {
+     "skill": "informal_sector_barriers",
+     "w": 0.5
+    },
+    {
+     "skill": "regulation_market_failure",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_4_b",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(b)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s4",
+   "tests": [
+    {
+     "skill": "neoclassical_convergence",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_4_c",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(c)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s4",
+   "tests": [
+    {
+     "skill": "education_human_capital",
+     "w": 0.7
+    },
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_4_d",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(d)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s4",
+   "tests": [
+    {
+     "skill": "neoclassical_convergence",
+     "w": 0.35
+    },
+    {
+     "skill": "education_human_capital",
+     "w": 0.35
+    },
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_4_e",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(e)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s4",
+   "tests": [
+    {
+     "skill": "neoclassical_convergence",
+     "w": 0.35
+    },
+    {
+     "skill": "globalisation_trade_growth",
+     "w": 0.35
+    },
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_5_a",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "5(a)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s5",
+   "tests": [
+    {
+     "skill": "lewis_dual_economy",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_5_b",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "5(b)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s5",
+   "tests": [
+    {
+     "skill": "baumol_cost_disease",
+     "w": 0.5
+    },
+    {
+     "skill": "balanced_unbalanced_growth",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_5_c",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "5(c)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s5",
+   "tests": [
+    {
+     "skill": "kaldor_growth_laws",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_5_d",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "5(d)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s5",
+   "tests": [
+    {
+     "skill": "kuznets_curve",
+     "w": 0.5
+    },
+    {
+     "skill": "income_divergence",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_6fc4a1_1",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_6fc4a11b67d6",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_6fc4a1_2",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_6fc4a11b67d6",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_6fc4a1_3",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_6fc4a11b67d6",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_6fc4a1_4",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_6fc4a11b67d6",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_6fc4a1_5",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_6fc4a11b67d6",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_7c9cc2_1",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_7c9cc267ce33",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "multidimensional_poverty_measure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_7c9cc2_2",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_7c9cc267ce33",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "multidimensional_poverty_measure",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_7c9cc2_3",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_7c9cc267ce33",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hdi_gender_indices",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_7c9cc2_4",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_7c9cc267ce33",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hdi_gender_indices",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_7c9cc2_5",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_7c9cc267ce33",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hdi_gender_indices",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_901ff6_1",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_901ff62ced2a",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "globalisation_trade_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_901ff6_2",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_901ff62ced2a",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "globalisation_trade_growth",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_901ff6_3",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_901ff62ced2a",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "import_substitution_export_orientation",
+     "w": 0.5
+    },
+    {
+     "skill": "globalisation_trade_growth",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_hsx40_assignment_987ab8_5",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_987ab870e523",
+   "exam": "Assignment",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "innovation_endogenous_growth",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_hsx40_other_188b9f_14",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "14",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "dependency theory of underdevelopment"
+  },
+  {
+   "id": "q_hsx40_other_188b9f_15",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "15",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "dependency theory: core and periphery"
+  },
+  {
+   "id": "q_hsx40_other_188b9f_17",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_188b9fc767af",
+   "exam": "Other",
+   "year": null,
+   "number": "17",
+   "marks": 0.25,
+   "paper_marks": null,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "sustainable development"
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_4_e",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(e)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s4",
+   "missing": "inclusive growth"
+  },
+  {
+   "id": "q_hsx40_mse_215ffa_4_f",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_215ffa1248cb",
+   "exam": "MSE",
+   "year": null,
+   "number": "4(f)",
+   "marks": 0.5,
+   "paper_marks": 30,
+   "format": "mcq",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_mse_215ffa_s4",
+   "missing": "purchasing power parity"
+  },
+  {
+   "id": "q_hsx40_ese_579e8f_4_a",
+   "course_id": "HSX40",
+   "source_kind": "pyq",
+   "from_source": "src_579e8fa84c29",
+   "exam": "ESE",
+   "year": null,
+   "number": "4(a)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_hsx40_ese_579e8f_s4",
+   "missing": "Solow growth model"
+  },
+  {
+   "id": "q_hsx40_assignment_987ab8_1",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_987ab870e523",
+   "exam": "Assignment",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "trends in trademark, design and GI filings across countries"
+  },
+  {
+   "id": "q_hsx40_assignment_987ab8_2",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_987ab870e523",
+   "exam": "Assignment",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "industrial design filings and growth across countries"
+  },
+  {
+   "id": "q_hsx40_assignment_987ab8_3",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_987ab870e523",
+   "exam": "Assignment",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "cross-country comparison of trademark filings"
+  },
+  {
+   "id": "q_hsx40_assignment_987ab8_4",
+   "course_id": "HSX40",
+   "source_kind": "assignment",
+   "from_source": "src_987ab870e523",
+   "exam": "Assignment",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "geographical indication filings across countries"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "course": {
+  "id": "x_distill_post_weight_banding",
+  "name": "Distill: weight banding",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--weight-banding"
+ },
+ "resources": []
+}

@@ -1,0 +1,40 @@
+{
+  "course_id": "CSX53",
+  "course_name": "Quantum Computing",
+  "course_type": "DE",
+  "semester": 8,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "quantum_foundations", "name": "Quantum mechanics foundations", "source": "syllabus", "children": [
+      {"id": "complex_vector_spaces", "name": "Complex vector spaces, inner products and unitary matrices", "requires": ["special_matrices", "basis_dimension"]},
+      {"id": "quantum_states_wavefunction", "name": "Quantum states and wavefunctions", "source": "syllabus", "requires": ["complex_vector_spaces"]},
+      {"id": "orthonormal_states", "name": "Orthogonality and orthonormality of states", "source": "syllabus", "requires": ["quantum_states_wavefunction"]},
+      {"id": "superposition", "name": "Superposition", "source": "syllabus", "requires": ["orthonormal_states"]}
+    ]},
+    {"id": "qubits_measurement", "name": "Qubits, Dirac notation and measurement", "source": "syllabus", "children": [
+      {"id": "dirac_notation", "name": "Dirac bra-ket notation", "source": "syllabus", "requires": ["complex_vector_spaces"]},
+      {"id": "quantum_measurement", "name": "Measurement and the Born rule", "source": "syllabus", "requires": ["superposition", "dirac_notation", "probability_axioms"]},
+      {"id": "bloch_sphere", "name": "The Bloch sphere", "source": "syllabus", "requires": ["dirac_notation"]}
+    ]},
+    {"id": "quantum_circuits", "name": "Quantum circuits", "source": "syllabus", "children": [
+      {"id": "single_qubit_gates", "name": "Single-qubit gates: Pauli, Hadamard, phase", "source": "syllabus", "requires": ["bloch_sphere", "special_matrices"]},
+      {"id": "multi_qubit_gates", "name": "Multi-qubit gates: CNOT, Toffoli, tensor products", "source": "syllabus", "requires": ["single_qubit_gates"]},
+      {"id": "circuit_design", "name": "Designing quantum circuits and reversible logic", "source": "syllabus", "requires": ["multi_qubit_gates", "logic_gates"]}
+    ]},
+    {"id": "entanglement", "name": "Entanglement and its uses", "source": "syllabus", "children": [
+      {"id": "bell_states", "name": "Entanglement and Bell states", "source": "syllabus", "requires": ["multi_qubit_gates", "quantum_measurement"]},
+      {"id": "quantum_teleportation", "name": "Quantum teleportation", "source": "syllabus", "requires": ["bell_states"]},
+      {"id": "q_sphere_quantum_data_structures", "name": "Q-sphere and data structures for quantum computing", "source": "syllabus", "requires": ["bell_states"]},
+      {"id": "quantum_annealing", "name": "Quantum annealing", "source": "syllabus", "requires": ["superposition", "ip_formulation"]}
+    ]},
+    {"id": "quantum_algorithms", "name": "Quantum algorithms", "source": "syllabus", "children": [
+      {"id": "deutsch_jozsa", "name": "Deutsch-Jozsa and quantum parallelism", "requires": ["circuit_design"]},
+      {"id": "grover_search", "name": "Grover's search algorithm", "source": "syllabus", "requires": ["deutsch_jozsa"]},
+      {"id": "quantum_fourier_transform", "name": "Quantum Fourier transform", "source": "syllabus", "requires": ["circuit_design"]},
+      {"id": "quantum_phase_estimation", "name": "Quantum phase estimation", "source": "syllabus", "requires": ["quantum_fourier_transform", "eigenvalues_eigenvectors"]},
+      {"id": "shor_factoring", "name": "Shor's factoring algorithm", "source": "syllabus", "requires": ["quantum_phase_estimation", "modular_arithmetic_ops"]},
+      {"id": "amplitude_estimation", "name": "Quantum amplitude estimation", "source": "syllabus", "requires": ["grover_search", "quantum_phase_estimation"]}
+    ]}
+  ]
+}

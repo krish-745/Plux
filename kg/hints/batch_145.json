@@ -1,0 +1,170 @@
+{
+ "g_ai_numeric_0037": {
+  "nudge": "A regression residual is the observed value minus the model's predicted value.",
+  "step": "Plug x into the regression equation to compute y_hat, then subtract y_hat from the observed y."
+ },
+ "g_ai_numeric_0038": {
+  "nudge": "A regression residual is the observed value minus the model's predicted value.",
+  "step": "Plug x into the regression equation to compute y_hat, then subtract y_hat from the observed y."
+ },
+ "g_ai_numeric_0039": {
+  "nudge": "In simple OLS, the fitted line passes through the sample means (x_bar, y_bar) with slope S_xy / S_xx.",
+  "step": "Compute the slope b_1 = S_xy / S_xx first, then solve for the intercept y_bar - b_1 * x_bar."
+ },
+ "g_ai_numeric_0040": {
+  "nudge": "In simple OLS, the fitted line passes through the sample means (x_bar, y_bar) with slope S_xy / S_xx.",
+  "step": "Compute the slope b_1 = S_xy / S_xx first, then solve for the intercept y_bar - b_1 * x_bar."
+ },
+ "g_ai_numeric_0041": {
+  "nudge": "R-squared measures the fraction of total variance in y explained by the fitted regression line.",
+  "step": "Compute the sample means, slope, and intercept to find SSE and SST, then evaluate 1 - SSE / SST."
+ },
+ "g_ai_numeric_0042": {
+  "nudge": "R-squared measures the fraction of total variance in y explained by the fitted regression line.",
+  "step": "Compute the sample means, slope, and intercept to find SSE and SST, then evaluate 1 - SSE / SST."
+ },
+ "g_ai_numeric_0043": {
+  "nudge": "A multiple linear regression prediction sums the intercept and each feature times its coefficient.",
+  "step": "Multiply x_1 by b_1 and x_2 by b_2, keeping track of signs, and add the intercept b_0."
+ },
+ "g_ai_numeric_0044": {
+  "nudge": "A multiple linear regression prediction sums the intercept and each feature times its coefficient.",
+  "step": "Multiply x_1 by b_1 and x_2 by b_2, keeping track of signs, and add the intercept b_0."
+ },
+ "g_ai_numeric_0045": {
+  "nudge": "The Variance Inflation Factor measures how much a predictor's variance is inflated by collinearity via 1 / (1 - R_j^2).",
+  "step": "Subtract R_j^2 from 1 to get tolerance, then take its reciprocal."
+ },
+ "g_ai_numeric_0046": {
+  "nudge": "The Variance Inflation Factor measures how much a predictor's variance is inflated by collinearity via 1 / (1 - R_j^2).",
+  "step": "Subtract R_j^2 from 1 to get tolerance, then take its reciprocal."
+ },
+ "g_ai_numeric_0047": {
+  "nudge": "Adjusted R-squared penalizes R-squared for the number of predictors p relative to sample size n.",
+  "step": "Compute (1 - R^2)*(n - 1)/(n - p - 1) and subtract that value from 1."
+ },
+ "g_ai_numeric_0048": {
+  "nudge": "Adjusted R-squared penalizes R-squared for the number of predictors p relative to sample size n.",
+  "step": "Compute (1 - R^2)*(n - 1)/(n - p - 1) and subtract that value from 1."
+ },
+ "g_ai_numeric_0049": {
+  "nudge": "Odds compare the probability of an event occurring to the probability of it not occurring.",
+  "step": "Divide p by (1 - p) directly."
+ },
+ "g_ai_numeric_0050": {
+  "nudge": "Odds compare the probability of an event occurring to the probability of it not occurring.",
+  "step": "Divide p by (1 - p) directly."
+ },
+ "g_ai_numeric_0051": {
+  "nudge": "Logistic regression maps a linear predictor z to a probability using the sigmoid function 1 / (1 + exp(-z)).",
+  "step": "Evaluate the linear combination z at the given inputs first, then apply the sigmoid transformation."
+ },
+ "g_ai_numeric_0052": {
+  "nudge": "Logistic regression maps a linear predictor z to a probability using the sigmoid function 1 / (1 + exp(-z)).",
+  "step": "Evaluate the linear combination z at the given inputs first, then apply the sigmoid transformation."
+ },
+ "g_ai_numeric_0053": {
+  "nudge": "A change in a feature shifts the log-odds linearly by beta_1 * delta_x_1.",
+  "step": "Convert p_0 to log-odds ln(p_0 / (1 - p_0)), add beta_1 * delta_x_1, and apply the sigmoid function."
+ },
+ "g_ai_numeric_0054": {
+  "nudge": "A change in a feature shifts the log-odds linearly by beta_1 * delta_x_1.",
+  "step": "Convert p_0 to log-odds ln(p_0 / (1 - p_0)), add beta_1 * delta_x_1, and apply the sigmoid function."
+ },
+ "g_ai_numeric_0055": {
+  "nudge": "Accuracy is the fraction of all predictions that are correct (both true positives and true negatives).",
+  "step": "Sum TP and TN, then divide by the total count TP + TN + FP + FN."
+ },
+ "g_ai_numeric_0056": {
+  "nudge": "Accuracy is the fraction of all predictions that are correct (both true positives and true negatives).",
+  "step": "Sum TP and TN, then divide by the total count TP + TN + FP + FN."
+ },
+ "g_ai_numeric_0057": {
+  "nudge": "Specificity is the true negative rate among all actual negative cases.",
+  "step": "Divide TN by the total actual negatives TN + FP."
+ },
+ "g_ai_numeric_0058": {
+  "nudge": "Specificity is the true negative rate among all actual negative cases.",
+  "step": "Divide TN by the total actual negatives TN + FP."
+ },
+ "g_ai_numeric_0059": {
+  "nudge": "Balanced accuracy gives equal weight to sensitivity and specificity regardless of class imbalance.",
+  "step": "Compute sensitivity TP/(TP+FN) and specificity TN/(TN+FP), then take their arithmetic mean."
+ },
+ "g_ai_numeric_0060": {
+  "nudge": "Balanced accuracy gives equal weight to sensitivity and specificity regardless of class imbalance.",
+  "step": "Compute sensitivity TP/(TP+FN) and specificity TN/(TN+FP), then take their arithmetic mean."
+ },
+ "g_ai_numeric_0061": {
+  "nudge": "Gini impurity measures how often a randomly chosen element would be misclassified: 1 - sum(p_i^2).",
+  "step": "Compute the class proportions p_0 and p_1 from the counts, square each, and subtract their sum from 1."
+ },
+ "g_ai_numeric_0062": {
+  "nudge": "Gini impurity measures how often a randomly chosen element would be misclassified: 1 - sum(p_i^2).",
+  "step": "Compute the class proportions p_0 and p_1 from the counts, square each, and subtract their sum from 1."
+ },
+ "g_ai_numeric_0063": {
+  "nudge": "Binary entropy in bits uses base-2 logarithms: -sum(p_i * log2(p_i)).",
+  "step": "Compute class probabilities p_+ and p_-, evaluate -p*log2(p) for each, and add them."
+ },
+ "g_ai_numeric_0064": {
+  "nudge": "Binary entropy in bits uses base-2 logarithms: -sum(p_i * log2(p_i)).",
+  "step": "Compute class probabilities p_+ and p_-, evaluate -p*log2(p) for each, and add them."
+ },
+ "g_ai_numeric_0065": {
+  "nudge": "Information Gain is the parent's entropy minus the sample-weighted average entropy of its children.",
+  "step": "Compute the parent entropy and each child's entropy in bits, weight child entropies by n_child/n, and subtract from parent entropy."
+ },
+ "g_ai_numeric_0066": {
+  "nudge": "Information Gain is the parent's entropy minus the sample-weighted average entropy of its children.",
+  "step": "Compute the parent entropy and each child's entropy in bits, weight child entropies by n_child/n, and subtract from parent entropy."
+ },
+ "g_ai_numeric_0067": {
+  "nudge": "NumPy slice a[start:stop:step] starts at start, steps by step, and stops before stop.",
+  "step": "List the elements selected by the slice indices first, then sum them."
+ },
+ "g_ai_numeric_0068": {
+  "nudge": "NumPy slice a[start:stop:step] starts at start, steps by step, and stops before stop.",
+  "step": "List the elements selected by the slice indices first, then sum them."
+ },
+ "g_ai_numeric_0069": {
+  "nudge": "NumPy broadcasting aligns a 1D vector across each row of a 2D array before summing along axis=1.",
+  "step": "Add vector b elementwise to the selected row of A, then sum the resulting entries."
+ },
+ "g_ai_numeric_0070": {
+  "nudge": "NumPy broadcasting aligns a 1D vector across each row of a 2D array before summing along axis=1.",
+  "step": "Add vector b elementwise to the selected row of A, then sum the resulting entries."
+ },
+ "g_ai_numeric_0071": {
+  "nudge": "Boolean indexing C[C > threshold] selects all elements satisfying the condition into a 1D array.",
+  "step": "Form the 2x3 array A, multiply elementwise by b, keep only entries strictly above the threshold, and sum them."
+ },
+ "g_ai_numeric_0072": {
+  "nudge": "Boolean indexing C[C > threshold] selects all elements satisfying the condition into a 1D array.",
+  "step": "Form the 2x3 array A, multiply elementwise by b, keep only entries strictly above the threshold, and sum them."
+ },
+ "g_ai_numeric_0073": {
+  "nudge": "Leaky ReLU passes positive inputs unchanged and scales negative inputs by alpha.",
+  "step": "Check the sign of x: if non-negative return x, otherwise multiply x by alpha."
+ },
+ "g_ai_numeric_0074": {
+  "nudge": "Leaky ReLU passes positive inputs unchanged and scales negative inputs by alpha.",
+  "step": "Check the sign of x: if non-negative return x, otherwise multiply x by alpha."
+ },
+ "g_ai_numeric_0075": {
+  "nudge": "Sigmoid maps R to (0, 1) via 1/(1+exp(-x)), while tanh maps R to (-1, 1) via (exp(x)-exp(-x))/(exp(x)+exp(-x)).",
+  "step": "Substitute x into the activation formula and evaluate the exponentials carefully."
+ },
+ "g_ai_numeric_0076": {
+  "nudge": "Sigmoid maps R to (0, 1) via 1/(1+exp(-x)), while tanh maps R to (-1, 1) via (exp(x)-exp(-x))/(exp(x)+exp(-x)).",
+  "step": "Substitute x into the activation formula and evaluate the exponentials carefully."
+ },
+ "g_ai_numeric_0077": {
+  "nudge": "The derivatives of sigmoid and tanh can be written directly in terms of their own outputs.",
+  "step": "Evaluate sigma(x) or tanh(x) first, then apply sigma*(1 - sigma) or 1 - tanh^2."
+ },
+ "g_ai_numeric_0078": {
+  "nudge": "The derivatives of sigmoid and tanh can be written directly in terms of their own outputs.",
+  "step": "Evaluate sigma(x) or tanh(x) first, then apply sigma*(1 - sigma) or 1 - tanh^2."
+ }
+}

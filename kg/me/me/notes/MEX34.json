@@ -1,0 +1,3177 @@
+[
+ {
+  "id": "n_mex34_157d42_3fac58f3",
+  "course_id": "MEX34",
+  "from_source": "src_157d42a7b52d",
+  "title": "New product design as iteration",
+  "pages": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "product_design_principles_tolerance",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_157d42_1ab5af14",
+  "course_id": "MEX34",
+  "from_source": "src_157d42a7b52d",
+  "title": "Product life cycle definition",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "product_life_cycle",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_157d42_9a7017a9",
+  "course_id": "MEX34",
+  "from_source": "src_157d42a7b52d",
+  "title": "Four phases of product life cycle",
+  "pages": [
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "product_life_cycle",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_157d42_445fd0a6",
+  "course_id": "MEX34",
+  "from_source": "src_157d42a7b52d",
+  "title": "Maturity and decline phases of PLC",
+  "pages": [
+   27,
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "product_life_cycle",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_157d42_3e278f9c",
+  "course_id": "MEX34",
+  "from_source": "src_157d42a7b52d",
+  "title": "PLC strategies and product policy",
+  "pages": [
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "product_life_cycle",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_157d42_b187a1a6",
+  "course_id": "MEX34",
+  "from_source": "src_157d42a7b52d",
+  "title": "Product analysis and marketing aspect",
+  "pages": [
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "product_design_principles_tolerance",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_157d42_5957af6f",
+  "course_id": "MEX34",
+  "from_source": "src_157d42a7b52d",
+  "title": "Functional, operational and aesthetic characteristics",
+  "pages": [
+   37,
+   38,
+   39,
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "product_design_principles_tolerance",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_157d42_3f3d784f",
+  "course_id": "MEX34",
+  "from_source": "src_157d42a7b52d",
+  "title": "Economic analysis of product design",
+  "pages": [
+   43
+  ],
+  "covers": [
+   {
+    "skill": "break_even_elasticity",
+    "w": 0.4
+   },
+   {
+    "skill": "cost_elements_depreciation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_157d42_976c41e7",
+  "course_id": "MEX34",
+  "from_source": "src_157d42a7b52d",
+  "title": "Three S's and break-even tools",
+  "pages": [
+   44,
+   45,
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "standardisation_simplification",
+    "w": 0.4
+   },
+   {
+    "skill": "break_even_elasticity",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_157d42_699a6a7f",
+  "course_id": "MEX34",
+  "from_source": "src_157d42a7b52d",
+  "title": "Specialization through focused variety",
+  "pages": [
+   48
+  ],
+  "covers": [
+   {
+    "skill": "standardisation_simplification",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_157d42_04ca3257",
+  "course_id": "MEX34",
+  "from_source": "src_157d42a7b52d",
+  "title": "Break-even analysis concept and point",
+  "pages": [
+   49,
+   50,
+   51,
+   52,
+   53
+  ],
+  "covers": [
+   {
+    "skill": "break_even_elasticity",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_157d42_cb015c9a",
+  "course_id": "MEX34",
+  "from_source": "src_157d42a7b52d",
+  "title": "Break-even terminology and worked examples",
+  "pages": [
+   54,
+   55,
+   56,
+   57
+  ],
+  "covers": [
+   {
+    "skill": "break_even_elasticity",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_157d42_da0a9c4b",
+  "course_id": "MEX34",
+  "from_source": "src_157d42a7b52d",
+  "title": "Sales mix break-even calculation",
+  "pages": [
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "break_even_elasticity",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_157d42_330dbc7e",
+  "course_id": "MEX34",
+  "from_source": "src_157d42a7b52d",
+  "title": "Design for manufacture and assembly tools",
+  "pages": [
+   60
+  ],
+  "covers": [
+   {
+    "skill": "product_design_principles_tolerance",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_157d42_b1ebb7c6",
+  "course_id": "MEX34",
+  "from_source": "src_157d42a7b52d",
+  "title": "Break-even class test problem",
+  "pages": [
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "break_even_elasticity",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_8b8dc145",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "MRP overview and master production schedule",
+  "pages": [
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "mrp_mrp2_erp_cim",
+    "w": 0.6
+   },
+   {
+    "skill": "aggregate_master_scheduling",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_57ae8d32",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "Bill of materials and inventory records",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "mrp_mrp2_erp_cim",
+    "w": 0.5
+   },
+   {
+    "skill": "perpetual_periodic_control",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_25620946",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "MRP processing and pegging",
+  "pages": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "mrp_mrp2_erp_cim",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_34f476c4",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "Lot-for-lot MRP worked example, part one",
+  "pages": [
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "mrp_mrp2_erp_cim",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_a8524102",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "Lot-for-lot MRP worked example, part two",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "mrp_mrp2_erp_cim",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_573510aa",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "Lot-size MRP example for components",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "mrp_mrp2_erp_cim",
+    "w": 0.7
+   },
+   {
+    "skill": "eoq_epq_quantity_discounts",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_1622c8db",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "Wood sections lot size and pegging",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "mrp_mrp2_erp_cim",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_cdd6fff8",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "Primary and secondary MRP reports",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "mrp_mrp2_erp_cim",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_2e8811d7",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "MRP planned orders report screen",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "mrp_mrp2_erp_cim",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_b0bbe876",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "MRP benefits and MRP-II features",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "mrp_mrp2_erp_cim",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_83b94e06",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "Capacity requirement planning worked example",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "mrp_mrp2_erp_cim",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_4edfde52",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "ERP overview and software modules",
+  "pages": [
+   27,
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "mrp_mrp2_erp_cim",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_21cf66ed",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "JIT and lean production characteristics",
+  "pages": [
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "push_pull_lean_jit",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_901da840",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "Toyota approach and eight wastes",
+  "pages": [
+   34,
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "push_pull_lean_jit",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_20ecb2e9",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "JIT building blocks: product and process design",
+  "pages": [
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "push_pull_lean_jit",
+    "w": 0.5
+   },
+   {
+    "skill": "product_design_principles_tolerance",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_cb544540",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "Small lot sizes, takt time, poka-yoke",
+  "pages": [
+   41,
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "push_pull_lean_jit",
+    "w": 0.5
+   },
+   {
+    "skill": "assembly_line_balancing",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_ecfee9c3",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "Personnel and manufacturing control elements",
+  "pages": [
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "push_pull_lean_jit",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_30c0469d",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "Pull and push systems with kanban",
+  "pages": [
+   47,
+   48,
+   49,
+   50
+  ],
+  "covers": [
+   {
+    "skill": "push_pull_lean_jit",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_f1a9a66b",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "Benefits of JIT systems",
+  "pages": [
+   51
+  ],
+  "covers": [
+   {
+    "skill": "push_pull_lean_jit",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_175d9f_12030436",
+  "course_id": "MEX34",
+  "from_source": "src_175d9fd33e4f",
+  "title": "CIM, CAD and CAM overview",
+  "pages": [
+   52,
+   53,
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "mrp_mrp2_erp_cim",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_18975c_208324d3",
+  "course_id": "MEX34",
+  "from_source": "src_18975c63d521",
+  "title": "When and why to apply value engineering",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "product_life_cycle",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_18975c_8857fe30",
+  "course_id": "MEX34",
+  "from_source": "src_18975c63d521",
+  "title": "Pencil FAST diagram and cost-function table",
+  "pages": [
+   20,
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "cost_elements_depreciation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_342997_bbad9625",
+  "course_id": "MEX34",
+  "from_source": "src_3429976881ac",
+  "title": "Facility location methods and cost-volume analysis",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "facility_location_evaluation",
+    "w": 0.6
+   },
+   {
+    "skill": "break_even_elasticity",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_342997_50aeddd5",
+  "course_id": "MEX34",
+  "from_source": "src_3429976881ac",
+  "title": "Plant layout types and line balancing",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "plant_layout_process_charts",
+    "w": 0.6
+   },
+   {
+    "skill": "assembly_line_balancing",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_342997_088ee90c",
+  "course_id": "MEX34",
+  "from_source": "src_3429976881ac",
+  "title": "Line balancing example and design process",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "assembly_line_balancing",
+    "w": 0.6
+   },
+   {
+    "skill": "product_life_cycle",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_342997_595778e3",
+  "course_id": "MEX34",
+  "from_source": "src_3429976881ac",
+  "title": "Break-even and sales-mix analysis",
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "break_even_elasticity",
+    "w": 0.6
+   },
+   {
+    "skill": "product_life_cycle",
+    "w": 0.2
+   },
+   {
+    "skill": "standardisation_simplification",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_342997_6b9ca1cf",
+  "course_id": "MEX34",
+  "from_source": "src_3429976881ac",
+  "title": "Forecasting by averages, smoothing and trend",
+  "pages": [
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "forecast_smoothing_trend_seasonality",
+    "w": 0.6
+   },
+   {
+    "skill": "least_squares",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_377314_36f88c50",
+  "course_id": "MEX34",
+  "from_source": "src_3773147cb64e",
+  "title": "Quality gurus and product dimensions",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "quality_dimensions_costs_loss",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_377314_b09eded0",
+  "course_id": "MEX34",
+  "from_source": "src_3773147cb64e",
+  "title": "TQM meaning and evolution",
+  "pages": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "six_sigma_tqm_iso",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_377314_dfb6ac1f",
+  "course_id": "MEX34",
+  "from_source": "src_3773147cb64e",
+  "title": "5S workplace housekeeping method",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "six_sigma_tqm_iso",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_377314_80a22c1c",
+  "course_id": "MEX34",
+  "from_source": "src_3773147cb64e",
+  "title": "Three aspects of quality",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "quality_dimensions_costs_loss",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_377314_5412886a",
+  "course_id": "MEX34",
+  "from_source": "src_3773147cb64e",
+  "title": "Cost of quality categories and impact",
+  "pages": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "quality_dimensions_costs_loss",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_377314_a92082cd",
+  "course_id": "MEX34",
+  "from_source": "src_3773147cb64e",
+  "title": "Histogram construction and normal shape",
+  "pages": [
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_377314_6dea372e",
+  "course_id": "MEX34",
+  "from_source": "src_3773147cb64e",
+  "title": "Normal bell curve and probability intervals",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_377314_e22fe445",
+  "course_id": "MEX34",
+  "from_source": "src_3773147cb64e",
+  "title": "Scatter diagrams and trend lines",
+  "pages": [
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "least_squares",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_377314_5d6856ff",
+  "course_id": "MEX34",
+  "from_source": "src_3773147cb64e",
+  "title": "Cause and effect diagram steps",
+  "pages": [
+   51,
+   52,
+   53,
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "six_sigma_tqm_iso",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_377314_ba906c96",
+  "course_id": "MEX34",
+  "from_source": "src_3773147cb64e",
+  "title": "Control chart construction and limits",
+  "pages": [
+   56,
+   57,
+   58,
+   59,
+   60,
+   61
+  ],
+  "covers": [
+   {
+    "skill": "control_charts_capability",
+    "w": 0.8
+   },
+   {
+    "skill": "normal_distribution",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_377314_c990d930",
+  "course_id": "MEX34",
+  "from_source": "src_3773147cb64e",
+  "title": "Mean, variance and sampling distribution revision",
+  "pages": [
+   62
+  ],
+  "covers": [
+   {
+    "skill": "sampling_distributions",
+    "w": 0.5
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_377314_f20ea9eb",
+  "course_id": "MEX34",
+  "from_source": "src_3773147cb64e",
+  "title": "Statistical process control and variation causes",
+  "pages": [
+   63,
+   64,
+   65,
+   66,
+   67
+  ],
+  "covers": [
+   {
+    "skill": "control_charts_capability",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_3f68dcfe",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Definition and objectives of PPC",
+  "pages": [
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "aggregate_master_scheduling",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_6fa8d4b2",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Production plans against market demand",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "aggregate_master_scheduling",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_b1eba13a",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Pre-planning, planning and control functions",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "aggregate_master_scheduling",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_9d31181f",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Strategic, tactical and operational planning",
+  "pages": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "aggregate_master_scheduling",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_81dde600",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Forecasting basics and horizons",
+  "pages": [
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "forecast_causal_time_series",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_0ef665c2",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Qualitative and quantitative forecasting methods",
+  "pages": [
+   22,
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "forecast_causal_time_series",
+    "w": 0.5
+   },
+   {
+    "skill": "forecast_smoothing_trend_seasonality",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_bd40440b",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Trend, seasonal and cyclic demand patterns",
+  "pages": [
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "forecast_smoothing_trend_seasonality",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_a64fd835",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Moving average forecasting with examples",
+  "pages": [
+   31,
+   32,
+   33,
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "forecast_smoothing_trend_seasonality",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_a440bc18",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Exponential smoothing and worked example",
+  "pages": [
+   37,
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "forecast_smoothing_trend_seasonality",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_1465af98",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Linear regression and Holt's trend model",
+  "pages": [
+   41,
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "forecast_causal_time_series",
+    "w": 0.4
+   },
+   {
+    "skill": "forecast_smoothing_trend_seasonality",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_c40c862f",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Holt-Winters seasonal forecasting model",
+  "pages": [
+   44,
+   45,
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "forecast_smoothing_trend_seasonality",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_e6e04a6c",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Causal forecasting models",
+  "pages": [
+   48
+  ],
+  "covers": [
+   {
+    "skill": "forecast_causal_time_series",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_e16440e3",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Weighted moving average forecast example",
+  "pages": [
+   53
+  ],
+  "covers": [
+   {
+    "skill": "forecast_smoothing_trend_seasonality",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_4ef0e1b0",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Exponential smoothing forecast example",
+  "pages": [
+   54
+  ],
+  "covers": [
+   {
+    "skill": "forecast_smoothing_trend_seasonality",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_adafa99d",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Linear regression trend forecast",
+  "pages": [
+   55
+  ],
+  "covers": [
+   {
+    "skill": "forecast_causal_time_series",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_28f90643",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Holt's trend model forecast example",
+  "pages": [
+   56
+  ],
+  "covers": [
+   {
+    "skill": "forecast_smoothing_trend_seasonality",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_88fc1687",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Winter's seasonal model forecast example",
+  "pages": [
+   57
+  ],
+  "covers": [
+   {
+    "skill": "forecast_smoothing_trend_seasonality",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_1bd6653b",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Winter's model class test exercise",
+  "pages": [
+   59
+  ],
+  "covers": [
+   {
+    "skill": "forecast_smoothing_trend_seasonality",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_e539f789",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Bottleneck operation in a sequence",
+  "pages": [
+   78
+  ],
+  "covers": [
+   {
+    "skill": "assembly_line_balancing",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_cb8cd9ac",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Aggregate planning and product grouping",
+  "pages": [
+   82,
+   83
+  ],
+  "covers": [
+   {
+    "skill": "aggregate_master_scheduling",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_5a2cae54",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Aggregate planning procedure and worked plan",
+  "pages": [
+   84,
+   85
+  ],
+  "covers": [
+   {
+    "skill": "aggregate_master_scheduling",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_64f9ef21",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Approaches to aggregate planning",
+  "pages": [
+   86
+  ],
+  "covers": [
+   {
+    "skill": "aggregate_master_scheduling",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_b55203c3",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Disaggregating the aggregate plan",
+  "pages": [
+   87,
+   88,
+   89
+  ],
+  "covers": [
+   {
+    "skill": "aggregate_master_scheduling",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_5670a5_4343fd6d",
+  "course_id": "MEX34",
+  "from_source": "src_5670a5c25ad8",
+  "title": "Master production schedule example",
+  "pages": [
+   90,
+   91
+  ],
+  "covers": [
+   {
+    "skill": "aggregate_master_scheduling",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_8f7e15_7c50da6f",
+  "course_id": "MEX34",
+  "from_source": "src_8f7e155ccde4",
+  "title": "Cycle view and push-pull processes",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "push_pull_lean_jit",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_8f7e15_464c7220",
+  "course_id": "MEX34",
+  "from_source": "src_8f7e155ccde4",
+  "title": "Facility count versus response time",
+  "pages": [
+   16,
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "facility_location_evaluation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_8f7e15_80d1fe01",
+  "course_id": "MEX34",
+  "from_source": "src_8f7e155ccde4",
+  "title": "Cost trade-offs as facility count changes",
+  "pages": [
+   22,
+   23,
+   24,
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "facility_location_evaluation",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_9624db_b40f8c8a",
+  "course_id": "MEX34",
+  "from_source": "src_9624db65dd8e",
+  "title": "Hilt redesign and alloy sheath material",
+  "pages": [
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "standardisation_simplification",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_9624db_57f1c89a",
+  "course_id": "MEX34",
+  "from_source": "src_9624db65dd8e",
+  "title": "Blade thickness and yield per die",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "product_design_principles_tolerance",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_a873fb_1adb5d9e",
+  "course_id": "MEX34",
+  "from_source": "src_a873fb179305",
+  "title": "Simplex conditions and variable transformations",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "simplex_dual_simplex_sensitivity",
+    "w": 0.6
+   },
+   {
+    "skill": "lp_formulation_graphical",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_a873fb_db87e54c",
+  "course_id": "MEX34",
+  "from_source": "src_a873fb179305",
+  "title": "Simplex termination cases and degeneracy",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "simplex_dual_simplex_sensitivity",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_a873fb_42bcbc88",
+  "course_id": "MEX34",
+  "from_source": "src_a873fb179305",
+  "title": "Detecting an unbounded LP in simplex",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "simplex_dual_simplex_sensitivity",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_a873fb_70b2631f",
+  "course_id": "MEX34",
+  "from_source": "src_a873fb179305",
+  "title": "Infeasibility with artificial variables",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "simplex_dual_simplex_sensitivity",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_a873fb_a80d69de",
+  "course_id": "MEX34",
+  "from_source": "src_a873fb179305",
+  "title": "Unrestricted variables and duality bounds",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "simplex_dual_simplex_sensitivity",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_a873fb_3f02ded8",
+  "course_id": "MEX34",
+  "from_source": "src_a873fb179305",
+  "title": "Primal and dual conversion rules",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "simplex_dual_simplex_sensitivity",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_a873fb_a55fe10e",
+  "course_id": "MEX34",
+  "from_source": "src_a873fb179305",
+  "title": "Transportation table and initial solutions",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "transportation_assignment",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_a873fb_5d42e6d9",
+  "course_id": "MEX34",
+  "from_source": "src_a873fb179305",
+  "title": "Penalty cost method and basic solutions",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "transportation_assignment",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_a873fb_1e6c0d92",
+  "course_id": "MEX34",
+  "from_source": "src_a873fb179305",
+  "title": "Stepping-stone method for transportation",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "transportation_assignment",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_a873fb_4b726872",
+  "course_id": "MEX34",
+  "from_source": "src_a873fb179305",
+  "title": "UV method and alternate optima",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "transportation_assignment",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_b50118_5a8fc837",
+  "course_id": "MEX34",
+  "from_source": "src_b50118183d13",
+  "title": "EOQ model and EOQ with backordering",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "eoq_epq_quantity_discounts",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_b50118_7b96b825",
+  "course_id": "MEX34",
+  "from_source": "src_b50118183d13",
+  "title": "EOQ with all-unit and marginal discounts",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "eoq_epq_quantity_discounts",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_b50118_0d455e3e",
+  "course_id": "MEX34",
+  "from_source": "src_b50118183d13",
+  "title": "Discount examples and EBQ production model",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "eoq_epq_quantity_discounts",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_b50118_4f146187",
+  "course_id": "MEX34",
+  "from_source": "src_b50118183d13",
+  "title": "EPQ worked example and OR intro",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "eoq_epq_quantity_discounts",
+    "w": 0.7
+   },
+   {
+    "skill": "or_modelling_method",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_b50118_41c27337",
+  "course_id": "MEX34",
+  "from_source": "src_b50118183d13",
+  "title": "LP formulation for product mix and planning",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "lp_formulation_graphical",
+    "w": 0.6
+   },
+   {
+    "skill": "aggregate_master_scheduling",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_b50118_8a7161b5",
+  "course_id": "MEX34",
+  "from_source": "src_b50118183d13",
+  "title": "Single-product production planning as LP",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "lp_formulation_graphical",
+    "w": 0.6
+   },
+   {
+    "skill": "aggregate_master_scheduling",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_b50118_439626b5",
+  "course_id": "MEX34",
+  "from_source": "src_b50118183d13",
+  "title": "Graphical vertices and algebraic LP solution",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "lp_formulation_graphical",
+    "w": 0.4
+   },
+   {
+    "skill": "simplex_dual_simplex_sensitivity",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_b50118_76a16c9a",
+  "course_id": "MEX34",
+  "from_source": "src_b50118183d13",
+  "title": "Simplex method in algebraic form",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "simplex_dual_simplex_sensitivity",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_b50118_854eba3c",
+  "course_id": "MEX34",
+  "from_source": "src_b50118183d13",
+  "title": "Simplex tableau worked examples",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "simplex_dual_simplex_sensitivity",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_b50118_810e406b",
+  "course_id": "MEX34",
+  "from_source": "src_b50118183d13",
+  "title": "Big-M method for minimisation problems",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "simplex_dual_simplex_sensitivity",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_b50118_af5230fd",
+  "course_id": "MEX34",
+  "from_source": "src_b50118183d13",
+  "title": "Two-phase simplex method",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "simplex_dual_simplex_sensitivity",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_e9a202_acfd0f91",
+  "course_id": "MEX34",
+  "from_source": "src_e9a202b6c154",
+  "title": "What inventory is and its types",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "inventory_functions_costs_abc_ved",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_e9a202_7aa20890",
+  "course_id": "MEX34",
+  "from_source": "src_e9a202b6c154",
+  "title": "Inventory control system types",
+  "pages": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "perpetual_periodic_control",
+    "w": 0.6
+   },
+   {
+    "skill": "inventory_functions_costs_abc_ved",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_e9a202_8c23e3f5",
+  "course_id": "MEX34",
+  "from_source": "src_e9a202b6c154",
+  "title": "Functions of inventory",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "inventory_functions_costs_abc_ved",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_e9a202_9ca6f99d",
+  "course_id": "MEX34",
+  "from_source": "src_e9a202b6c154",
+  "title": "ABC analysis principles and classes",
+  "pages": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "inventory_functions_costs_abc_ved",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_e9a202_29480972",
+  "course_id": "MEX34",
+  "from_source": "src_e9a202b6c154",
+  "title": "ABC and VED worked example",
+  "pages": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "inventory_functions_costs_abc_ved",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_e9a202_8ee5ebb6",
+  "course_id": "MEX34",
+  "from_source": "src_e9a202b6c154",
+  "title": "Inventory cost components and total cost",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "inventory_functions_costs_abc_ved",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_e9a202_039eef56",
+  "course_id": "MEX34",
+  "from_source": "src_e9a202b6c154",
+  "title": "EOQ model derivation",
+  "pages": [
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "eoq_epq_quantity_discounts",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_e9a202_b40cb2b8",
+  "course_id": "MEX34",
+  "from_source": "src_e9a202b6c154",
+  "title": "EOQ reorder point and example",
+  "pages": [
+   27,
+   28,
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "eoq_epq_quantity_discounts",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_e9a202_deba9f4f",
+  "course_id": "MEX34",
+  "from_source": "src_e9a202b6c154",
+  "title": "EOQ with backordering model",
+  "pages": [
+   32
+  ],
+  "covers": [
+   {
+    "skill": "eoq_epq_quantity_discounts",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_e9a202_5609e61c",
+  "course_id": "MEX34",
+  "from_source": "src_e9a202b6c154",
+  "title": "EOQ backorder worked example (TV sets)",
+  "pages": [
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "eoq_epq_quantity_discounts",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_e9a202_433f37e4",
+  "course_id": "MEX34",
+  "from_source": "src_e9a202b6c154",
+  "title": "All-unit quantity discount model",
+  "pages": [
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "eoq_epq_quantity_discounts",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_e9a202_fe2f7f1f",
+  "course_id": "MEX34",
+  "from_source": "src_e9a202b6c154",
+  "title": "Marginal quantity discount example",
+  "pages": [
+   38
+  ],
+  "covers": [
+   {
+    "skill": "eoq_epq_quantity_discounts",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_e9a202_eb2f807e",
+  "course_id": "MEX34",
+  "from_source": "src_e9a202b6c154",
+  "title": "EPQ production quantity model and example",
+  "pages": [
+   39,
+   40,
+   41,
+   42
+  ],
+  "covers": [
+   {
+    "skill": "eoq_epq_quantity_discounts",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_e9a202_021ea99f",
+  "course_id": "MEX34",
+  "from_source": "src_e9a202b6c154",
+  "title": "Reorder point with safety stock",
+  "pages": [
+   43,
+   44,
+   45
+  ],
+  "covers": [
+   {
+    "skill": "perpetual_periodic_control",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_ba026698",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Industry concept and evolution overview",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "ie_history_scope",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_8e81d270",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Industry 1.0 steam and mechanisation",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "ie_history_scope",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_aeef2d15",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Industry 2.0 assembly line",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "ie_history_scope",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_8523d29f",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Industry 3.0 automation and computers",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "ie_history_scope",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_8d1e1c70",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Industry 4.0 smart manufacturing",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "ie_history_scope",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_10f5df6b",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Primary, secondary and tertiary industries",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "ie_history_scope",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_93e84c2e",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Organisation importance and structure",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "organisation_theory_structure",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_1de68019",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Steps to design an organisation",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "organisation_theory_structure",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_822563ee",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Manufacturing challenges and industry evolution recap",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "ie_history_scope",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_7682e4bc",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Production versus productivity with worked example",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "productivity_measurement",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_2a96c3d4",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Changing customers and historical events",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "ie_history_scope",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_e73638e1",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Definition of industrial engineering",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "ie_history_scope",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_d6f04756",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Taylor's four principles of scientific management",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "taylor_gilbreth_scientific_management",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_9bc3b263",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Plant location factors and site economics",
+  "pages": [
+   32,
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "facility_location_evaluation",
+    "w": 0.8
+   },
+   {
+    "skill": "break_even_elasticity",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_74cb104d",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Factor rating, transportation and centroid methods",
+  "pages": [
+   36,
+   37,
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "facility_location_evaluation",
+    "w": 0.7
+   },
+   {
+    "skill": "transportation_assignment",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_d682869f",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Centroid method and cost-volume analysis",
+  "pages": [
+   41,
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "facility_location_evaluation",
+    "w": 0.6
+   },
+   {
+    "skill": "break_even_elasticity",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_7bdb35d1",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Objectives of plant layout",
+  "pages": [
+   45
+  ],
+  "covers": [
+   {
+    "skill": "plant_layout_process_charts",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_f40d4f4e",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Four types of plant layout",
+  "pages": [
+   46,
+   47,
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "plant_layout_process_charts",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_1ec0e93f",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Product layout advantages and disadvantages",
+  "pages": [
+   50
+  ],
+  "covers": [
+   {
+    "skill": "plant_layout_process_charts",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_224bee36",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Process layout and comparison with product layout",
+  "pages": [
+   51,
+   52,
+   53,
+   54
+  ],
+  "covers": [
+   {
+    "skill": "plant_layout_process_charts",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_fe9d3e7b",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Cellular layout and machine cells",
+  "pages": [
+   55,
+   56
+  ],
+  "covers": [
+   {
+    "skill": "plant_layout_process_charts",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_078e7633",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Assembly line balancing basics",
+  "pages": [
+   57,
+   58
+  ],
+  "covers": [
+   {
+    "skill": "assembly_line_balancing",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_e540583c",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Heuristic line balancing steps and example",
+  "pages": [
+   59,
+   60,
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "assembly_line_balancing",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex34_fc9dc5_5a9384b0",
+  "course_id": "MEX34",
+  "from_source": "src_fc9dc56d187c",
+  "title": "Line balancing tie-breaks, efficiency and exercise",
+  "pages": [
+   63,
+   64,
+   65,
+   66
+  ],
+  "covers": [
+   {
+    "skill": "assembly_line_balancing",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

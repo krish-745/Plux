@@ -1,0 +1,162 @@
+{
+ "q_csx17_quiz_e251b3_9": {
+  "nudge": "Sampling without replacement from a finite lot of 20 tablets with 4 defectives follows the hypergeometric distribution.",
+  "step": "Compute the number of ways to pick 2 of the 4 defectives and 1 of the 16 good tablets, then divide by C(20, 3)."
+ },
+ "q_mex03_quiz_e8bb33_10": {
+  "nudge": "A negative pattern allowance makes the pattern slightly smaller than the nominal dimension because rapping enlarges the sand cavity.",
+  "step": "Compare shrinkage, machining, draft, and shake/rapping allowances to see which one tends to oversize the mould cavity."
+ },
+ "q_mex03_quiz_e8bb33_11": {
+  "nudge": "Clay minerals such as bentonite and kaolinite coat sand grains when mixed with water to give green sand its cohesive strength.",
+  "step": "Recall the two main components of green moulding sand (silica sand plus clay binder) and match the clay's role."
+ },
+ "q_mex03_quiz_e8bb33_12": {
+  "nudge": "Liquid-to-solid contraction creates internal voids unless a molten reservoir feeds the casting until solidification finishes.",
+  "step": "Distinguish gating elements that deliver metal during pouring (sprue, runner, gate) from the reservoir that feeds shrinkage during solidification."
+ },
+ "q_mex03_quiz_e8bb33_13": {
+  "nudge": "Misrun and cold shut occur when molten metal solidifies before completely filling the mould cavity or fusing two streams.",
+  "step": "Check which listed condition actually helps molten metal fill thin mould sections rather than causing premature freezing."
+ },
+ "q_mex03_quiz_e8bb33_15": {
+  "nudge": "Each sand-moulding hand tool has a distinct blade shape suited to scooping, levelling, smoothing, or lifting sand.",
+  "step": "Match the straight flat bar (strike-off), wide scoop (shovel), flat-bottomed finishing blade (trowel), and narrow angled hook (lifter) to the images."
+ },
+ "q_mex03_quiz_e8bb33_16": {
+  "nudge": "Molten metal flows from the top basin down the vertical channel, through the horizontal channel, and into the mould cavity.",
+  "step": "Trace the flow path in the cross-sectional diagram from inlet to cavity: basin -> vertical passage -> horizontal passage -> entry."
+ },
+ "q_mex03_quiz_e8bb33_17": {
+  "nudge": "Chaplets are small metal spacers placed inside the mould cavity to hold a sand core in position against buoyancy and gravity.",
+  "step": "Check which option describes the mechanical support function of a chaplet rather than thermal cooling control."
+ },
+ "q_mex03_quiz_e8bb33_18": {
+  "nudge": "Moulding sand must withstand high temperatures, vent gases, and collapse after solidification without chemically attacking the molten metal.",
+  "step": "Identify which listed property (refractoriness, permeability, collapsibility, reactivity) is undesirable in green sand."
+ },
+ "q_mex03_quiz_e8bb33_19": {
+  "nudge": "Loam sand is a high-clay, high-moisture paste-like moulding mixture swept into shape for very large castings.",
+  "step": "Check the moisture and clay content characteristics of loam sand compared with standard green sand and core sand."
+ },
+ "q_mex03_quiz_e8bb33_20": {
+  "nudge": "Casting patterns are commonly shaped from wood, metal, plaster, or expendable wax/foam, whereas brittle structural concrete is not used.",
+  "step": "Review standard pattern materials used in sand and investment casting to spot the material that is not used."
+ },
+ "q_mex03_quiz_e8bb33_21": {
+  "nudge": "Symmetric or double-ended cylindrical parts with flanges are moulded in two halves (cope and drag) along a parting plane.",
+  "step": "Consider how a two-ended dumbbell-like shape is withdrawn from sand without tearing the mould and which pattern type divides along the parting line."
+ },
+ "q_mex03_quiz_e8bb33_22": {
+  "nudge": "In foundry terminology, 'green' means the sand mould is damp and unbaked rather than dried or cured.",
+  "step": "Separate literal color descriptions from the traditional foundry meaning of green (moist/unfired) sand."
+ },
+ "q_mex03_quiz_e8bb33_24": {
+  "nudge": "Electronic leads and PCB pads are joined at low temperatures (below 450 C) so heat-sensitive components are not damaged.",
+  "step": "Compare the process temperatures of soldering, brazing, and fusion welding to pick the low-temperature joining method."
+ },
+ "q_mex03_quiz_e8bb33_27": {
+  "nudge": "In brazing, molten filler metal is drawn into a narrow clearance joint above 450 C without melting the base metals.",
+  "step": "Evaluate each statement (capillary distribution vs weld-pool deposition vs no filler) against the physical mechanism of brazing."
+ },
+ "q_mex03_quiz_e8bb33_28": {
+  "nudge": "Brazing melts the filler alloy (above 450 C) while keeping the parent workpieces completely solid.",
+  "step": "Compare the brazing temperature against both the filler metal's melting point and the base metals' melting points."
+ },
+ "q_mex03_quiz_e8bb33_29": {
+  "nudge": "Traditional soft solder is a low-melting binary eutectic-region alloy of lead and tin.",
+  "step": "Recall the standard alloying partner of lead in soft electrical/plumbing solder."
+ },
+ "q_mex03_quiz_e8bb33_33": {
+  "nudge": "Processes using bare electrodes or non-consumable tungsten without flux coatings rely on an external inert/active gas cylinder.",
+  "step": "Check which arc welding processes use flux-coated rods or granular flux (SMAW, SAW) versus external gas shielding (GTAW, GMAW)."
+ },
+ "q_mex03_quiz_e8bb33_36": {
+  "nudge": "Thin sheet metal joints require controlled heat input or localized pressure-resistance heating to avoid burn-through.",
+  "step": "Compare how MIG/GMAW and resistance spot/seam welding control distortion and heat input on thin sheets."
+ },
+ "q_mex03_quiz_e8bb33_39": {
+  "nudge": "Beveling thick plate edges into a V-groove allows the welding arc and filler metal to reach the root of the joint.",
+  "step": "Identify how opening a V-groove changes arc access and fusion penetration compared with a square butt joint."
+ },
+ "q_mex03_quiz_e8bb33_40": {
+  "nudge": "Match each groove geometry or edge-preparation description to its corresponding plate-thickness or weld-benefit entry.",
+  "step": "Pair the groove dimensions in List-I with the corresponding penetration/area descriptions in List-II systematically."
+ },
+ "q_mex03_quiz_e8bb33_41": {
+  "nudge": "Edge preparation names (square, V, U, bevel) describe the cross-sectional profile cut into one or both plate faces.",
+  "step": "Distinguish a flat vertical face (square), two angled faces (V), one angled face (bevel), and a curved root (U)."
+ },
+ "q_mex03_quiz_e8bb33_44": {
+  "nudge": "Sheet-metal cutting operations differ by whether they cut out a final part (blanking), a hole (punching), an edge notch, or excess flash (trimming).",
+  "step": "Identify the scrap versus useful piece in each of notching, blanking, punching, and trimming before matching."
+ },
+ "q_mex03_quiz_e8bb33_46": {
+  "nudge": "Lancing cuts and bends a tab in a single stroke without detaching a separate scrap slug from the sheet.",
+  "step": "Check whether the pictured feature creates a raised louvered tab (cut on three sides and bent) rather than a closed hole or embossed dimple."
+ },
+ "q_mex03_quiz_e8bb33_47": {
+  "nudge": "Typical radial clearance between punch and die in sheet-metal shearing is a small single-digit percentage of sheet thickness.",
+  "step": "Recall the standard 2% to 8% (roughly 5%) per-side clearance range for mild steel blanking and piercing."
+ },
+ "q_mex03_quiz_e8bb33_49": {
+  "nudge": "Soldering relies on wetting and capillary flow of a low-melting filler alloy between closely fitted base surfaces.",
+  "step": "Check which statements describe physical soldering behavior versus unrelated woodworking/layout hand tools."
+ },
+ "q_mex03_quiz_e8bb33_6": {
+  "nudge": "A riser feeds molten metal to compensate for liquid contraction and solidification shrinkage, not solid-state thermal contraction.",
+  "step": "Evaluate each statement carefully, noting the question asks which statements are NOT true about riser functions."
+ },
+ "q_mex03_quiz_e8bb33_7": {
+  "nudge": "Draft is a slight taper on vertical pattern faces so the pattern can be lifted cleanly out of the sand mould.",
+  "step": "Distinguish pattern withdrawal taper from dimensional allowances for metal contraction or finish machining."
+ },
+ "q_mex03_quiz_e8bb33_8": {
+  "nudge": "In a gating system, the sprue is the tapered vertical channel carrying molten metal from the pouring basin down to the runner.",
+  "step": "Recall the roles of pouring basin, vertical sprue, horizontal runner, ingate, and riser."
+ },
+ "q_mex03_quiz_e8bb33_9": {
+  "nudge": "Core prints are extensions on the pattern that leave matching recesses in the mould sand to support and locate the core.",
+  "step": "Match the mould-recess support feature to the four casting terms listed."
+ },
+ "q_mex03_quiz_f24281_10": {
+  "nudge": "Facing feeds the tool radially across the end face, while the axial length-of-cut depth (0.18 mm) is set along the lathe bed axis.",
+  "step": "Distinguish the cross slide (radial movement) from the longitudinal carriage or compound slide when setting a small axial facing depth."
+ },
+ "q_mex03_quiz_f24281_11": {
+  "nudge": "For a multi-start screw thread with n starts, lead equals n times pitch.",
+  "step": "Multiply pitch by the number of starts (2) to find the axial advance per full revolution."
+ },
+ "q_mex03_quiz_f24281_12": {
+  "nudge": "ISO metric screw threads have a symmetric V-profile with a standard 60-degree included angle.",
+  "step": "Contrast the 60-degree ISO metric thread angle with the 55-degree Whitworth (BSW) thread angle."
+ },
+ "q_mex03_quiz_f24281_13": {
+  "nudge": "A chasing dial synchronizes engagement of the split half-nut with the leadscrew so the tool re-enters the exact same helical groove.",
+  "step": "Identify which lathe operation requires multi-pass helical synchronization along the leadscrew."
+ },
+ "q_mex03_quiz_f24281_14": {
+  "nudge": "In cylindrical turning, each pass of radial depth of cut d reduces the workpiece diameter by 2*d.",
+  "step": "Compute the radial material to remove, (76 - 65) / 2, and divide by the maximum depth of cut 1.3 mm (rounding up)."
+ },
+ "q_mex03_quiz_f24281_15": {
+  "nudge": "Turning time equals axial cut length divided by feed velocity (feed per revolution times RPM).",
+  "step": "Multiply f = 0.1 mm/rev by N = 300 rpm to get feed rate in mm/min, convert to mm/s, and divide into 25 mm."
+ },
+ "q_mex03_quiz_f24281_16": {
+  "nudge": "Examine the tool feed direction relative to the workpiece axis and end face in the schematic.",
+  "step": "Check whether the tool cuts along the cylindrical side (turning), radially across the end (facing), or through the diameter (parting)."
+ },
+ "q_mex03_quiz_f24281_17": {
+  "nudge": "Longitudinal feed moves the cutting tool parallel to the spindle/workpiece axis, reducing the outer diameter along the turned length.",
+  "step": "Evaluate each of statements 1-4 for whether longitudinal feed moves parallel or perpendicular to the axis and which dimension changes."
+ },
+ "q_mex03_quiz_f24281_18": {
+  "nudge": "The half-nut (split nut) engages the rotating leadscrew to drive the carriage at an exact pitch ratio.",
+  "step": "Match the leadscrew-driven carriage mechanism to the lathe operation that cuts helical grooves."
+ },
+ "q_mex03_quiz_f24281_19": {
+  "nudge": "Material removal rate in turning is MRR = V * f * d = pi * D * N * f * d.",
+  "step": "Check which of the listed parameters (depth of cut, length, revolution/RPM, feed) appear in the MRR product."
+ }
+}

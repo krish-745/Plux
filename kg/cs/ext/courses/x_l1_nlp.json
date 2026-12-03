@@ -1,0 +1,112 @@
+{
+ "course_id": "x_l1_nlp",
+ "course_name": "NLP",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_text_processing",
+   "name": "Text Processing",
+   "children": [
+    {
+     "id": "x_tokenization_bpe_wordpiece",
+     "name": "Tokenization (BPE, WordPiece)"
+    },
+    {
+     "id": "x_stemming_lemmatization",
+     "name": "Stemming/lemmatization",
+     "requires": [
+      "da_text_mining"
+     ]
+    },
+    {
+     "id": "x_tf_idf",
+     "name": "TF-IDF",
+     "requires": [
+      "text_mining_intro"
+     ]
+    },
+    {
+     "id": "x_n_grams",
+     "name": "N-grams"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_embeddings",
+   "name": "Embeddings",
+   "children": [
+    {
+     "id": "x_embeddings_word2vec",
+     "name": "Word2Vec"
+    },
+    {
+     "ref": "glove"
+    },
+    {
+     "id": "x_embeddings_fasttext",
+     "name": "FastText"
+    },
+    {
+     "id": "x_sentence_embeddings",
+     "name": "Sentence embeddings"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_pretrained_models",
+   "name": "Pretrained Models",
+   "children": [
+    {
+     "id": "x_pretrained_models_bert",
+     "name": "BERT",
+     "requires": [
+      "transformer_blocks"
+     ]
+    },
+    {
+     "id": "x_pretrained_models_gpt",
+     "name": "GPT"
+    },
+    {
+     "id": "x_pretrained_models_t5",
+     "name": "T5"
+    },
+    {
+     "id": "x_hugging_face_transformers",
+     "name": "Hugging Face Transformers",
+     "requires": [
+      "transformer_blocks"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_nlp_tasks",
+   "name": "NLP Tasks",
+   "children": [
+    {
+     "id": "x_nlp_tasks_classification",
+     "name": "Classification"
+    },
+    {
+     "ref": "nlp_named_entity_recognition"
+    },
+    {
+     "id": "x_nlp_tasks_summarization",
+     "name": "Summarization"
+    },
+    {
+     "id": "x_nlp_tasks_translation",
+     "name": "Translation"
+    },
+    {
+     "ref": "question_answering"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_xargs",
+  "name": "xargs (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:xargs"
+ },
+ "resources": [
+  {
+   "id": "r_22cb1873b455",
+   "title": "The Illustrated TLS 1.3 Connection",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://tls13.xargs.org/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_cryptography_tls",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

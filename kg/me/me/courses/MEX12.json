@@ -1,0 +1,348 @@
+{
+ "course_id": "MEX12",
+ "course_name": "Thermodynamics",
+ "course_type": "Core",
+ "semester": 3,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "thermo_systems_zeroth_law",
+   "name": "Thermodynamic systems and the zeroth law",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "thermo_macro_micro_view",
+     "name": "Macroscopic and microscopic views of a system",
+     "source": "syllabus"
+    },
+    {
+     "id": "thermo_control_volume",
+     "name": "Closed systems versus control volumes",
+     "source": "syllabus"
+    },
+    {
+     "id": "thermo_states_properties",
+     "name": "States, properties and intensive versus extensive properties",
+     "source": "syllabus"
+    },
+    {
+     "id": "thermo_processes_cycles",
+     "name": "Thermodynamic processes and cycles",
+     "source": "syllabus"
+    },
+    {
+     "id": "zeroth_law_thermal_equilibrium",
+     "name": "Thermal equilibrium and the zeroth law",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "pure_substance_steam",
+   "name": "Properties of pure substances and steam",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "saturation_phase_change",
+     "name": "Phase change of a pure substance: saturated liquid, vapour and wet mixture",
+     "source": "syllabus"
+    },
+    {
+     "id": "steam_tables_use",
+     "name": "Reading steam tables for saturated and superheated states",
+     "source": "syllabus",
+     "requires": [
+      "saturation_phase_change"
+     ]
+    },
+    {
+     "id": "mollier_diagram_reading",
+     "name": "Reading the Mollier (h-s) diagram",
+     "source": "syllabus",
+     "requires": [
+      "steam_tables_use"
+     ]
+    },
+    {
+     "id": "steam_quality_wetness",
+     "name": "Dryness fraction (quality) of wet steam",
+     "source": "inferred",
+     "requires": [
+      "saturation_phase_change"
+     ]
+    },
+    {
+     "id": "heat_boundary_work",
+     "name": "Heat and boundary work as energy in transit",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "first_law",
+   "name": "First law of thermodynamics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "first_law_closed_energy_balance",
+     "name": "Energy balance for a closed system",
+     "source": "syllabus"
+    },
+    {
+     "id": "enthalpy_definition",
+     "name": "Enthalpy and its use at constant pressure",
+     "source": "syllabus",
+     "requires": [
+      "first_law_closed_energy_balance"
+     ]
+    },
+    {
+     "id": "first_law_closed_applications",
+     "name": "Applying the first law to closed-system processes",
+     "source": "syllabus",
+     "requires": [
+      "first_law_closed_energy_balance"
+     ]
+    },
+    {
+     "id": "first_law_control_volume",
+     "name": "Energy and mass balance for a control volume",
+     "source": "syllabus",
+     "requires": [
+      "first_law_closed_energy_balance"
+     ]
+    },
+    {
+     "id": "sssf_energy_equation",
+     "name": "Steady-state, steady-flow (SSSF) energy equation",
+     "source": "syllabus",
+     "requires": [
+      "first_law_control_volume"
+     ]
+    },
+    {
+     "id": "usuf_energy_equation",
+     "name": "Uniform-state, uniform-flow (USUF) energy equation",
+     "source": "syllabus",
+     "requires": [
+      "first_law_control_volume"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "carnot_entropy_second_law",
+   "name": "Second law of thermodynamics: Carnot cycle and entropy",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "kelvin_planck_clausius_statements",
+     "name": "Kelvin-Planck and Clausius statements of the second law",
+     "source": "syllabus"
+    },
+    {
+     "id": "carnot_cycle_efficiency",
+     "name": "Carnot cycle and Carnot efficiency",
+     "source": "syllabus",
+     "requires": [
+      "kelvin_planck_clausius_statements"
+     ]
+    },
+    {
+     "id": "carnot_corollaries",
+     "name": "Corollaries of the second law on efficiency of reversible engines",
+     "source": "syllabus",
+     "requires": [
+      "carnot_cycle_efficiency"
+     ]
+    },
+    {
+     "id": "clausius_inequality",
+     "name": "Clausius inequality",
+     "source": "inferred",
+     "requires": [
+      "kelvin_planck_clausius_statements"
+     ]
+    },
+    {
+     "id": "entropy_property_reversible",
+     "name": "Entropy as a property, defined from reversible processes",
+     "source": "syllabus",
+     "requires": [
+      "clausius_inequality"
+     ]
+    },
+    {
+     "id": "entropy_generation_increase",
+     "name": "Entropy generation and the increase-of-entropy principle",
+     "source": "syllabus",
+     "requires": [
+      "entropy_property_reversible"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "second_law_applications",
+   "name": "Applications of the second law",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "second_law_closed_open_systems",
+     "name": "Second-law analysis of closed and open systems",
+     "source": "syllabus",
+     "requires": [
+      "entropy_generation_increase"
+     ]
+    },
+    {
+     "id": "rankine_cycle_efficiency",
+     "name": "Rankine cycle: work, heat and efficiency",
+     "source": "syllabus",
+     "requires": [
+      "steam_tables_use"
+     ]
+    },
+    {
+     "id": "vapour_compression_cop",
+     "name": "Vapour compression refrigeration cycle and its COP",
+     "source": "syllabus",
+     "requires": [
+      "enthalpy_definition"
+     ]
+    },
+    {
+     "id": "irreversibility_lost_work",
+     "name": "Irreversibility and lost work",
+     "source": "syllabus",
+     "requires": [
+      "entropy_generation_increase"
+     ]
+    },
+    {
+     "id": "availability_reversible_work",
+     "name": "Availability and reversible work",
+     "source": "syllabus",
+     "requires": [
+      "entropy_property_reversible"
+     ]
+    },
+    {
+     "id": "exergy_destruction",
+     "name": "Exergy and exergy destruction",
+     "source": "syllabus",
+     "requires": [
+      "availability_reversible_work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "thermo_relations_third_law",
+   "name": "Thermodynamic relations and the third law",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "maxwell_relations",
+     "name": "Maxwell relations from exact differentials",
+     "source": "syllabus"
+    },
+    {
+     "id": "tds_property_relations",
+     "name": "T ds relations for internal energy, enthalpy and entropy",
+     "source": "inferred",
+     "requires": [
+      "maxwell_relations"
+     ]
+    },
+    {
+     "id": "third_law_absolute_zero",
+     "name": "Third law: entropy at absolute zero",
+     "source": "syllabus"
+    },
+    {
+     "id": "absolute_entropy_reference",
+     "name": "Absolute entropy and the reference state for property tables",
+     "source": "inferred",
+     "requires": [
+      "third_law_absolute_zero"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ideal_gas_mixtures",
+   "name": "Properties of mixtures of ideal gases",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "dalton_partial_pressure",
+     "name": "Dalton's law and partial pressures",
+     "source": "syllabus"
+    },
+    {
+     "id": "mixture_composition_fractions",
+     "name": "Mole fraction and mass fraction of a gas mixture",
+     "source": "syllabus"
+    },
+    {
+     "id": "mixture_u_h_s",
+     "name": "Internal energy, enthalpy and entropy of an ideal-gas mixture",
+     "source": "syllabus",
+     "requires": [
+      "dalton_partial_pressure",
+      "mixture_composition_fractions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "psychrometry",
+   "name": "Introduction to psychrometry",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "humidity_ratio_relative",
+     "name": "Humidity ratio, relative humidity and dew point",
+     "source": "syllabus",
+     "requires": [
+      "dalton_partial_pressure"
+     ]
+    },
+    {
+     "id": "wet_bulb_adiabatic_saturation",
+     "name": "Wet-bulb temperature from adiabatic saturation",
+     "source": "inferred",
+     "requires": [
+      "first_law_control_volume"
+     ]
+    },
+    {
+     "id": "psychrometric_chart_reading",
+     "name": "Reading the psychrometric chart",
+     "source": "syllabus",
+     "requires": [
+      "humidity_ratio_relative"
+     ]
+    },
+    {
+     "id": "moist_air_enthalpy",
+     "name": "Enthalpy of moist air",
+     "source": "inferred",
+     "requires": [
+      "humidity_ratio_relative"
+     ]
+    },
+    {
+     "id": "psychrometric_processes",
+     "name": "Heating, cooling and humidification on the psychrometric chart",
+     "source": "inferred",
+     "requires": [
+      "psychrometric_chart_reading"
+     ]
+    }
+   ]
+  }
+ ]
+}

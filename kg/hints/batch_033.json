@@ -1,0 +1,202 @@
+{
+ "n_csx09_eb4f8f_5b99ee25_d1": {
+  "nudge": "A block is a maximal piece of the graph with no cut vertex. Check each edge of the path as a candidate piece.",
+  "step": "Look at which pieces of the path have no cut vertex, edge by edge. Rule out A: the whole path has cut vertices, so it is not one block."
+ },
+ "n_csx09_eb4f8f_646716a1_d1": {
+  "nudge": "A graph is bipartite when its vertices can be coloured with two colours and no two neighbours share a colour.",
+  "step": "Check which cycle has an odd length, since colours must alternate all the way round a cycle. Rule out D: K2,3 is bipartite by construction."
+ },
+ "n_csx09_eb4f8f_6796eb25_d1": {
+  "nudge": "The matrix tree theorem counts spanning trees using the Laplacian matrix of the graph.",
+  "step": "Work out the Laplacian for the 4-cycle, delete one row and one column, then take the determinant of what remains."
+ },
+ "n_csx09_eb4f8f_754f6726_d1": {
+  "nudge": "Use the threshold given in the statement: half the number of vertices.",
+  "step": "Divide the number of vertices by two, then read the smallest whole number that meets the threshold."
+ },
+ "n_csx09_eb4f8f_7d2900dd_d1": {
+  "nudge": "A Hamiltonian cycle must visit every vertex once and return to the start.",
+  "step": "Check which graph contains a cycle at all. Rule out A: a path has no cycle."
+ },
+ "n_csx09_eb4f8f_8d905681_d1": {
+  "nudge": "Vertex connectivity is the fewest vertices whose removal disconnects the graph.",
+  "step": "Find which set of vertices, when removed, separates the two sides of the bipartite graph. Rule out D: eight is the total number of vertices, not a cut."
+ },
+ "n_csx09_eb4f8f_8e9ff113_d1": {
+  "nudge": "Euler's tour theorem is a condition on the degree of every vertex.",
+  "step": "Check which degree condition on every vertex gives a closed tour. Rule out D: Hamiltonian cycles are a different property."
+ },
+ "n_csx09_eb4f8f_9c9ae19c_d1": {
+  "nudge": "The incidence matrix has one row for each vertex and one column for each edge.",
+  "step": "Write the dimensions in that order, rows first. Rule out A: that is the size of the adjacency matrix."
+ },
+ "n_csx09_eb4f8f_b5751050_d1": {
+  "nudge": "By the handshaking lemma, the degrees sum to twice the number of edges.",
+  "step": "Add the four degrees and halve the total."
+ },
+ "n_csx09_eb4f8f_bf4cdf95_d1": {
+  "nudge": "Each edge can reduce the number of components by at most one.",
+  "step": "Start from ten isolated vertices, subtract the number of edges, and check that a path can reach that bound."
+ },
+ "n_csx09_eb4f8f_c8652c5f_d1": {
+  "nudge": "Think about what happens to the connections when one edge of a tree is removed.",
+  "step": "Check whether removing each edge splits the tree into two parts. Rule out B: a tree has no cycle."
+ },
+ "n_csx09_eb4f8f_d288e279_d1": {
+  "nudge": "An invariant does not change when the graph is renamed or redrawn.",
+  "step": "Check which property is kept under relabelling of the vertices. Rule out B: an isomorphism may rename the vertices."
+ },
+ "n_csx09_eb4f8f_d99cd5ca_d1": {
+  "nudge": "Try to draw each graph in the plane with no crossing edges.",
+  "step": "Check which graph has a planar drawing. Rule out C: K3,3 is not planar."
+ },
+ "n_csx09_eb4f8f_dd2978c7_d1": {
+  "nudge": "A cycle is a path with no repeated vertices whose first and last vertices are joined by an edge.",
+  "step": "Check each sequence for distinct vertices and for a closing edge. Rule out B: v2 is not joined to v1."
+ },
+ "n_csx09_eb4f8f_e299d00c_d1": {
+  "nudge": "In a cycle the vertices alternate between the two parts, so the part sizes matter.",
+  "step": "Check whether a Hamiltonian cycle can exist when the two parts differ in size. Rule out C: the number of edges does not decide the question."
+ },
+ "n_csx09_eb4f8f_e40e48b1_d1": {
+  "nudge": "This is the Cauchy-Binet formula for a product of rectangular matrices.",
+  "step": "Sum over subsets of indices of the right size, multiplying the matching square submatrices. Rule out A: the matrices are not square, so their determinants do not exist."
+ },
+ "n_csx09_eb4f8f_ef0effab_d1": {
+  "nudge": "Cayley's formula gives the number of labelled spanning trees of a complete graph on n vertices.",
+  "step": "Apply n to the power n minus two, with n equal to the number of vertices in K5."
+ },
+ "n_csx09_eb4f8f_f034ee6f_d1": {
+  "nudge": "Think about the degree sum of a 3-regular graph.",
+  "step": "The degree sum is three times the vertex count, which must be even. Check each vertex count against that. Rule out A: five vertices give an odd degree sum."
+ },
+ "n_csx12_1212f8_094874a3_d1": {
+  "nudge": "The expression should require a matching enrollment row for each student.",
+  "step": "Check whether the existence quantifier is attached to the right condition. Rule out A: a universal quantifier asks for every enrollment, which is stronger than needed."
+ },
+ "n_csx12_1212f8_70142241_d1": {
+  "nudge": "A selection with two conditions joined by AND can be split into two selections in sequence.",
+  "step": "Check which option applies the two selections one after the other. Rule out C: OR returns rows that meet either condition."
+ },
+ "n_csx12_1212f8_7fda3c02_d1": {
+  "nudge": "Think about whether the set of answers for this expression can be infinite.",
+  "step": "Check which expression does not restrict the tuples to a finite relation. Rule out D: t ranges over the finite Course relation."
+ },
+ "n_csx12_1212f8_dc899313_d1": {
+  "nudge": "Check each statement against what relational calculus can do without extensions.",
+  "step": "Test each claim about aggregates, division, Codd's theorem and existence. Rule out D: NOT EXISTS is a negated existence, not a direct translation of an existential quantifier."
+ },
+ "n_csx13_6003f9_194d6ea6_d1": {
+  "nudge": "Think about whether following rules that only handle symbols amounts to understanding them.",
+  "step": "Check which conclusion the argument draws about symbol manipulation. Rule out C: the argument rejects the step from passing the test to understanding."
+ },
+ "n_csx13_6003f9_47287a2c_d1": {
+  "nudge": "The judge is kept unaware of the participants to keep the test fair.",
+  "step": "Think about what evidence the judge is allowed to use. Rule out D: typing speed is not part of the test."
+ },
+ "n_csx13_6003f9_7bafebfc_d1": {
+  "nudge": "The test measures convincing conversation, not the accuracy of the answers.",
+  "step": "Decide whether correct answers are a requirement of the test. Rule out A: correctness is not required to pass."
+ },
+ "n_csx13_6003f9_8c2806bb_d1": {
+  "nudge": "Think about what the test covers, and how the judge can affect the result.",
+  "step": "Check each option for a limitation rather than a strength. Rule out D: a clear benchmark is a strength of the test."
+ },
+ "n_csx15_04a469_0c126f8a_d1": {
+  "nudge": "Structured data has fixed fields for every record.",
+  "step": "Check which example has the same fields in every row. Rule out D: free text has no fixed fields."
+ },
+ "n_csx15_04a469_1384edde_d1": {
+  "nudge": "The trader needs prices that arrive continuously during the day.",
+  "step": "Check which source delivers data as it happens. Rule out A: scraping a page once a day is not live."
+ },
+ "n_csx15_04a469_37571738_d1": {
+  "nudge": "Think about what data the test uses that the model did not see during estimation.",
+  "step": "Check which option refers to observations held out of estimation. Rule out A: out-of-sample errors are usually larger, not smaller."
+ },
+ "n_csx15_04a469_3b64988f_d1": {
+  "nudge": "Look for the bend in the curve, where extra clusters stop helping much.",
+  "step": "Check which value of K sits at that bend. Rule out C: the sum of squared distances always falls as K grows, so the largest K is not the best choice."
+ },
+ "n_csx15_04a469_4cecffcc_d1": {
+  "nudge": "The training data has labels, and the output is a category.",
+  "step": "Name the kind of learning and the kind of output. Rule out C: regression predicts a number, not a category."
+ },
+ "n_csx15_04a469_8303d104_d1": {
+  "nudge": "A silhouette value near one half is a moderate score.",
+  "step": "Think about what that says about how well points sit inside their own clusters. Rule out D: the silhouette score uses no true labels."
+ },
+ "n_csx15_04a469_8f3ea164_d1": {
+  "nudge": "Centroids are means, and means are sensitive to extreme values.",
+  "step": "Check which statement says that outliers move the centroids. Rule out D: the starting centroids affect the result."
+ },
+ "n_csx15_04a469_93748cbd_d1": {
+  "nudge": "Nested groups come from repeatedly merging or splitting clusters.",
+  "step": "Check which family of methods builds a tree of groups. Rule out A: exclusive clustering gives each point one group, as in K-means."
+ },
+ "n_csx15_04a469_acf8c68c_d1": {
+  "nudge": "K-means alternates between assigning points and updating centroids.",
+  "step": "Check which option describes that loop and its stopping rule. Rule out C: centroids are means, not medians."
+ },
+ "n_csx15_04a469_aee06ed2_d1": {
+  "nudge": "Find the distance from each point to both starting centroids.",
+  "step": "Assign each point to its closer centroid, then list the points in the cluster that starts at (10,8,3). Rule out D: it leaves out a point that is nearer to (10,8,3)."
+ },
+ "n_csx15_04a469_c790fe21_d1": {
+  "nudge": "Without labels, look for points that differ from the normal pattern.",
+  "step": "Check which technique is designed to flag unusual points. Rule out C: it needs fraud labels, which the team does not have."
+ },
+ "n_csx15_04a469_cb0a70f4_d1": {
+  "nudge": "Work out the first differences of the observed levels, then apply the model to the last three differences.",
+  "step": "Compute the three most recent first differences, use them in the equation to predict the next difference, then add that difference to the March level."
+ },
+ "n_csx15_04a469_efbd76b6_d1": {
+  "nudge": "Find which points are nearer to the first centroid after one assignment step.",
+  "step": "Compute each distance to both starting centroids, then average the points in the first cluster. Rule out D: it averages four points, including one that belongs to the other cluster."
+ },
+ "n_csx15_04a469_f7b6dfed_d1": {
+  "nudge": "The format is plain text, with one record per line and commas between values.",
+  "step": "Check which format is delimited plain text. Rule out A: a workbook has sheets and formatting."
+ },
+ "n_csx15_04a469_f87318ea_d1": {
+  "nudge": "A rolling window moves forward through the series.",
+  "step": "Check what happens to both ends of the window at each step. Rule out D: that describes the forecast horizon, not the window."
+ },
+ "n_csx15_16ebf5_1eed830c_d1": {
+  "nudge": "Parts of one total that add up to a whole.",
+  "step": "Check which chart shows the share of each part of a total. Rule out D: a histogram shows the spread of one variable."
+ },
+ "n_csx15_16ebf5_38f06512_d1": {
+  "nudge": "Structured data has fixed columns in every row.",
+  "step": "Check which example has a fixed set of fields. Rule out D: photos have no fixed field layout."
+ },
+ "n_csx15_16ebf5_81404e9c_d1": {
+  "nudge": "The data is accurate, but the axis can still distort how big a gap looks.",
+  "step": "Check which label describes a chart that misleads through its axis choice. Rule out A: the problem is not clutter."
+ },
+ "n_csx15_16ebf5_8ba0b798_d1": {
+  "nudge": "Two variables that rise together show correlation, which is not the same as cause.",
+  "step": "Check which option states the correlation without claiming causation. Rule out D: a rising pattern shows positive correlation."
+ },
+ "n_csx15_16ebf5_8fd524b6_d1": {
+  "nudge": "A histogram splits one continuous range into neighbouring bins.",
+  "step": "Think about why the bins touch. Rule out D: histogram bins are numeric ranges, not category names."
+ },
+ "n_csx15_16ebf5_953d49cc_d1": {
+  "nudge": "Long labels need room, and a ranking reads well from top to bottom.",
+  "step": "Check which chart gives the most room for long names. Rule out C: a pie chart shows parts of a whole, not a ranking."
+ },
+ "n_csx15_16ebf5_a8785add_d1": {
+  "nudge": "Two quantities joined in time order, with arrows, show a path through time.",
+  "step": "Check which chart plots two quantities and connects the points in time order. Rule out D: a box plot shows the spread of one variable."
+ },
+ "n_csx15_16ebf5_b5350c86_d1": {
+  "nudge": "Think about how data is growing and where it comes from.",
+  "step": "Check which option describes data that generates more data. Rule out D: enterprises use many tools together."
+ },
+ "n_csx15_16ebf5_e63e23a4_d1": {
+  "nudge": "This step prepares raw data so it can be used and meets standards.",
+  "step": "Identify which part of the environment does that work. Rule out C: users consume data rather than prepare it."
+ }
+}

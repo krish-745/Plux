@@ -1,0 +1,49 @@
+{
+ "course": {
+  "id": "x_links_google_sre",
+  "name": "google_sre (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:google_sre"
+ },
+ "resources": [
+  {
+   "id": "r_f817b98af94b",
+   "title": "Google SRE book",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://sre.google/sre-book/table-of-contents/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_error_budgets",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fba48e5cfeab",
+   "title": "Google SRE Workbook",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://sre.google/workbook/table-of-contents/",
+   "licence": "CC-BY-NC-ND-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_slos_and_slis",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

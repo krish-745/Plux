@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Funda Question Item",
+  "type": "object",
+  "required": [
+    "type",
+    "skill",
+    "stem",
+    "options",
+    "key",
+    "solution_steps",
+    "source_spans",
+    "bloom",
+    "target_band",
+    "check_expr",
+    "level"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": ["mcq_single", "mcq_multi", "numeric"]
+    },
+    "tf": {
+      "type": "boolean",
+      "description": "True only for True/False items (type=mcq_single with exactly 2 options: True, False)."
+    },
+    "skill": {
+      "type": "string",
+      "minLength": 1
+    },
+    "level": {
+      "type": "integer",
+      "enum": [3, 5, 7, 10]
+    },
+    "stem": {
+      "type": "string",
+      "minLength": 1
+    },
+    "code": {
+      "type": ["string", "null"],
+      "description": "Optional executable snippet (Python for DSA, JS for JS/DOM)."
+    },
+    "code_lang": {
+      "type": ["string", "null"],
+      "enum": ["python", "js", "js_dom", null]
+    },
+    "expected_output": {
+      "type": ["string", "null"],
+      "description": "Optional exact stdout expected when running code snippet."
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["text", "is_key", "misconception"],
+        "additionalProperties": false,
+        "properties": {
+          "text": { "type": "string" },
+          "is_key": { "type": "boolean" },
+          "misconception": { "type": "string" }
+        }
+      }
+    },
+    "key": {
+      "type": "object",
+      "required": ["value", "tolerance", "unit", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "value": { "type": ["number", "null"] },
+        "tolerance": { "type": ["number", "null"] },
+        "unit": { "type": ["string", "null"] },
+        "text": { "type": ["string", "null"] }
+      }
+    },
+    "solution_steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "source_spans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["chunk_id", "quote"],
+        "additionalProperties": false,
+        "properties": {
+          "chunk_id": { "type": "string", "minLength": 1 },
+          "quote": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "bloom": {
+      "type": "string",
+      "enum": ["remember", "understand", "apply", "analyse", "evaluate", "create"]
+    },
+    "target_band": {
+      "type": "string",
+      "enum": ["easy", "medium", "hard"]
+    },
+    "check_expr": {
+      "type": ["string", "null"],
+      "description": "Mandatory arithmetic expression for numeric items so code recomputes key.value."
+    },
+    "key_source": {
+      "type": ["string", "null"],
+      "description": "Track B: where the key comes from (check_expr, code_stdout, official_key, open_source_quote)."
+    }
+  }
+}

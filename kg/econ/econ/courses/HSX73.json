@@ -1,0 +1,275 @@
+{
+ "course_id": "HSX73",
+ "course_name": "Wealth Management",
+ "course_type": "DE",
+ "semester": 8,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "wm_intro_financial_planning",
+   "name": "Introduction to Financial Planning, Investment Planning & Asset Management",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "wm_client_segments",
+     "name": "Client segments in the wealth management universe",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_career_paths",
+     "name": "Career paths in financial planning and wealth management",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_planning_process",
+     "name": "The financial planning process",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_investment_planning",
+     "name": "Investment planning for client goals",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_asset_management",
+     "name": "Asset management and the role of the asset manager",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "wm_regulation_risk_insurance",
+   "name": "Regulatory Environment & Legal Compliances, Risk Management & Insurance",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "wm_regulatory_environment",
+     "name": "Regulatory environment for financial advisers",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_legal_compliance",
+     "name": "Legal compliance obligations for advisers",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_risk_management",
+     "name": "Risk management for personal finances",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_insurance_products",
+     "name": "Insurance products for individuals",
+     "source": "syllabus"
+    },
+    {
+     "ref": "insurance_risk_transfer"
+    }
+   ]
+  },
+  {
+   "id": "wm_estate_tax_planning",
+   "name": "Estate and Tax Planning",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "wm_estate_planning_objectives",
+     "name": "Estate planning objectives and tools",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_tax_planning",
+     "name": "Tax planning for individual investors",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_tax_deductions",
+     "name": "Tax deductions and exemptions on savings and investments",
+     "source": "inferred",
+     "requires": [
+      "wm_tax_planning"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wm_cash_management",
+   "name": "Cash Management",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "wm_cash_management_objectives",
+     "name": "Liquidity needs and cash management objectives",
+     "source": "syllabus"
+    },
+    {
+     "ref": "cost_of_holding_money"
+    },
+    {
+     "ref": "mutual_funds_money_market_funds"
+    }
+   ]
+  },
+  {
+   "id": "wm_behavioural_finance",
+   "name": "Behavior Finance",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "wm_investor_risk_perception",
+     "name": "Risk perception and how investors judge risk",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_optimism_bias",
+     "name": "Optimism and overconfidence in investment decisions",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_herding",
+     "name": "Herding behaviour among investors",
+     "source": "syllabus"
+    },
+    {
+     "ref": "behavioural_mean_variance_allocation"
+    }
+   ]
+  },
+  {
+   "id": "wm_net_worth_investible_assets",
+   "name": "Net Worth and Investible Assets",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "wm_net_worth",
+     "name": "Calculating net worth",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_investible_assets",
+     "name": "Investible versus personal-use assets",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_asset_classes",
+     "name": "Traditional and alternative asset classes",
+     "source": "syllabus"
+    },
+    {
+     "ref": "money_bond_equity_property_markets"
+    }
+   ]
+  },
+  {
+   "id": "wm_wealth_estate_services",
+   "name": "Wealth and Estate Planning Services",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "wm_planning_services",
+     "name": "Planning services offered by wealth managers",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_estate_services",
+     "name": "Wills, succession and nominations",
+     "source": "inferred"
+    },
+    {
+     "id": "wm_trust_structures",
+     "name": "Trusts in estate planning",
+     "source": "inferred",
+     "requires": [
+      "wm_estate_planning_objectives"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wm_commodities_investment",
+   "name": "Commodities – G, M, E, O investment",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "wm_gold_investment",
+     "name": "Gold as an investment asset",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_metals_investment",
+     "name": "Base and precious metals as investments",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_energy_investment",
+     "name": "Energy commodities as investments",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_other_commodities",
+     "name": "Other commodities as investments",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "wm_life_stages_diversified_investment",
+   "name": "Financial Planning for Life Stages, Diversified Investment Management and Analysis",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "wm_life_stage_planning",
+     "name": "Financial planning across life stages",
+     "source": "syllabus"
+    },
+    {
+     "id": "wm_retirement_corpus",
+     "name": "Retirement corpus projection in a spreadsheet",
+     "source": "syllabus",
+     "requires": [
+      "future_value_compounding"
+     ]
+    },
+    {
+     "ref": "future_value_compounding"
+    },
+    {
+     "ref": "present_value_discounting"
+    },
+    {
+     "id": "wm_diversification",
+     "name": "Diversification across asset classes",
+     "source": "syllabus",
+     "requires": [
+      "wm_risk_return_principles"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wm_investment_management",
+   "name": "Investment Management",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "wm_risk_return_principles",
+     "name": "Risk and return principles for investment decisions",
+     "source": "syllabus",
+     "requires": [
+      "risk_aversion_concave_utility"
+     ]
+    },
+    {
+     "ref": "risk_aversion_concave_utility"
+    },
+    {
+     "ref": "bond_basics"
+    },
+    {
+     "ref": "stock_returns_capital_gains"
+    }
+   ]
+  }
+ ]
+}

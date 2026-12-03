@@ -1,0 +1,334 @@
+{
+ "course": {
+  "id": "x_wikimedia_enwikibooks_git",
+  "name": "Wikibooks: Git",
+  "url": null,
+  "licence": null,
+  "item": "wikimedia:enwikibooks/Git"
+ },
+ "resources": [
+  {
+   "id": "r_21f807b332d8",
+   "title": "Git",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikibooks.org/wiki/Git",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_21f807b332d8",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3b58828324a",
+   "title": "Git/Obtaining Git",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikibooks.org/wiki/Git/Obtaining_Git",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f3b58828324a",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cea328181dba",
+   "title": "Git/Hosting",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikibooks.org/wiki/Git/Hosting",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_cea328181dba",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f0c8dee1c4a",
+   "title": "Git/Overview/Creating",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikibooks.org/wiki/Git/Overview/Creating",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_7f0c8dee1c4a",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71a403951807",
+   "title": "Git/Overview/Deleting",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikibooks.org/wiki/Git/Overview/Deleting",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_71a403951807",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e9234b302f0",
+   "title": "Git/Branching & merging",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikibooks.org/wiki/Git/Branching_&_merging",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8e9234b302f0",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e6f549685fb4",
+   "title": "Git/Introduction",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikibooks.org/wiki/Git/Introduction",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e6f549685fb4",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95312399da44",
+   "title": "Git/Internal structure",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikibooks.org/wiki/Git/Internal_structure",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_95312399da44",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44c1dec80283",
+   "title": "Git/Interoperation",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikibooks.org/wiki/Git/Interoperation",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_44c1dec80283",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3516eecd1e2b",
+   "title": "Git/git-svn",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://en.wikibooks.org/wiki/Git/git-svn",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_3516eecd1e2b",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3c663141c1c",
+   "title": "Git/Giving Back/Code guidelines",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://en.wikibooks.org/wiki/Git/Giving_Back/Code_guidelines",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d3c663141c1c",
+   "covers": [
+    {
+     "skill": "first_shell_script",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_07b14ac3ce1e",
+   "title": "Git/Advanced",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://en.wikibooks.org/wiki/Git/Advanced",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_07b14ac3ce1e",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f0c3c98be4f",
+   "title": "Git/Gerrit Code Review",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://en.wikibooks.org/wiki/Git/Gerrit_Code_Review",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_6f0c3c98be4f",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d76f3e10b330",
+   "title": "Git/Rebasing",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://en.wikibooks.org/wiki/Git/Rebasing",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d76f3e10b330",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_24aea95bd86f",
+   "title": "Git/Repository on a USB stick",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://en.wikibooks.org/wiki/Git/Repository_on_a_USB_stick",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_24aea95bd86f",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae6d84ab9790",
+   "title": "Git/GitHub",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://en.wikibooks.org/wiki/Git/GitHub",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ae6d84ab9790",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d20ecd1b808",
+   "title": "Git/Setting up a Server",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://en.wikibooks.org/wiki/Git/Setting_up_a_Server",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8d20ecd1b808",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "n_csx07_5f082b_96cbbdc7_d1": {
+  "nudge": "In sign-magnitude form, the sign bit is separate from the magnitude bits.",
+  "step": "Write 18 in binary with enough digits, then put a 1 in front for the negative sign. Rule out C: 101101 has a different magnitude."
+ },
+ "n_csx07_5f082b_9782510d_d1": {
+  "nudge": "Count the bit patterns that never occur as valid inputs.",
+  "step": "Subtract the number of valid codes from the total number of 4-bit patterns."
+ },
+ "n_csx07_5f082b_9ad289c3_d1": {
+  "nudge": "An essential prime implicant is the only cover for some 1-cell.",
+  "step": "Check which 1-cell is covered by just one prime implicant. Rule out C: having the fewest literals does not make an implicant essential."
+ },
+ "n_csx07_5f082b_ae733551_d1": {
+  "nudge": "Even parity means the total number of 1s, including the parity bit, is even.",
+  "step": "Count the 1s in the seven data bits, then choose the parity bit that makes the count even. Rule out A: that code has five 1s, which is odd."
+ },
+ "n_csx07_5f082b_b0d41172_d1": {
+  "nudge": "In one's complement, a negative number is the complement of its magnitude.",
+  "step": "Complement the six bits after the sign bit, read the magnitude, and apply the sign."
+ },
+ "n_csx07_5f082b_b74bdbfd_d1": {
+  "nudge": "Multiply each hex digit by its power of sixteen. Digits after the point use negative powers.",
+  "step": "Work out the value of the integer hex digits first, then add the fraction digit divided by sixteen."
+ },
+ "n_csx07_5f082b_ba70579b_d1": {
+  "nudge": "Check which term has each variable it needs set to the matching value in minterm 21.",
+  "step": "Compare the values of minterm 21 with what each term requires. Rule out A: V'A'D' needs V equal to 0."
+ },
+ "n_csx07_5f082b_c2235788_d1": {
+  "nudge": "POS groups are formed from the cells where the function is 0.",
+  "step": "Think about which cells give the sum terms of a product-of-sums form. Rule out A: grouping 1s gives the SOP form."
+ },
+ "n_csx07_5f082b_c64c5d2d_d1": {
+  "nudge": "Work out F1 for each input row, then match the rows where F1 is 1 to a known function.",
+  "step": "Check the value of each option on the row 011. Rule out B: the majority function is 1 on 011, but F1 is 0 there."
+ },
+ "n_csx07_5f082b_f9cca886_d1": {
+  "nudge": "Convert the binary code of nine to Gray code, where each Gray bit is the XOR of neighbouring binary bits.",
+  "step": "Work out each Gray bit from the binary bits, starting with the top bit. Rule out A: 1001 is the BCD code, not a Gray code."
+ },
+ "n_csx07_6d1b3e_055be61c_d1": {
+  "nudge": "Sign extension copies the top bit of A into the upper bits of the result.",
+  "step": "Copy A's sign bit into the four upper positions, then read the eight bits as a decimal number."
+ },
+ "n_csx07_6d1b3e_098585e3_d1": {
+  "nudge": "A primitive gate output must connect to a particular kind of signal.",
+  "step": "Check the type of the output connection. Rule out A: gates accept any number of inputs, but the output type is restricted."
+ },
+ "n_csx07_6d1b3e_09fc9073_d1": {
+  "nudge": "Only one kind of declaration can be driven by a continuous assignment.",
+  "step": "Check which declaration type is a net. Rule out D: real values cannot be driven by assign."
+ },
+ "n_csx07_6d1b3e_19bbcd63_d1": {
+  "nudge": "A generate loop runs while the design is built, not while it simulates.",
+  "step": "Consider when the number of instances is fixed. Rule out D: input changes do not affect a generate loop."
+ },
+ "n_csx07_6d1b3e_23ab8970_d1": {
+  "nudge": "The conditional operator chooses B when S is 1 and A when S is 0.",
+  "step": "Write this as an OR of two AND terms, one for each value of S. Rule out A: it swaps the roles of A and B."
+ },
+ "n_csx07_6d1b3e_372dac08_d1": {
+  "nudge": "The memory has a fixed number of words, and each word has a fixed number of bits.",
+  "step": "Multiply the number of words by the number of bits in each word."
+ },
+ "n_csx07_6d1b3e_478e933f_d1": {
+  "nudge": "Trace each gate's inputs, then the final OR.",
+  "step": "Work out the two AND terms and what the NOT gate feeds into. Rule out D: a product of sums is not the OR of two AND terms."
+ },
+ "n_csx07_6d1b3e_750a9397_d1": {
+  "nudge": "A declaration with an assignment is shorthand for a wire followed by a continuous assign.",
+  "step": "Compare each option with that form. Rule out C: reg is not the right type for this statement."
+ },
+ "n_csx07_6d1b3e_ac21dfd5_d1": {
+  "nudge": "Think about what a module may contain inside it.",
+  "step": "Modules can be placed inside other modules but not defined inside them. Rule out A: a module cannot be defined inside another module."
+ },
+ "n_csx07_6d1b3e_b5ee81d5_d1": {
+  "nudge": "Convert each hex digit to decimal using its place value, a power of sixteen.",
+  "step": "Multiply each digit by its place value, then add the results."
+ },
+ "n_csx07_6d1b3e_bdf5abb7_d1": {
+  "nudge": "Think about what an HDL gives a designer compared with a drawn schematic.",
+  "step": "Check which benefits HDL is known for. Rule out A: an HDL description is not faster in hardware than a drawn schematic."
+ },
+ "n_csx07_6d1b3e_be70151d_d1": {
+  "nudge": "With SEL low, the else branch runs.",
+  "step": "Read the value that the else branch assigns to out."
+ },
+ "n_csx07_6d1b3e_c892bacb_d1": {
+  "nudge": "The testbench creates the stimulus with procedural code. What declaration does that need?",
+  "step": "Think about which declaration a value written by procedural code requires. Rule out B: a wire is for values driven by the module under test."
+ },
+ "n_csx07_6d1b3e_ca6e50f0_d1": {
+  "nudge": "Named connections do not depend on the order of the ports.",
+  "step": "Check which instance connects each port by its name. Rule out C: positional connections break when the port order changes."
+ },
+ "n_csx07_6d1b3e_d2c4e92e_d1": {
+  "nudge": "In a declaration written as [0:7], the lower index is the leftmost bit.",
+  "step": "Check which index is the leftmost bit. Rule out C: w2[4] is not the leftmost index."
+ },
+ "n_csx07_6d1b3e_d6ee962e_d1": {
+  "nudge": "Continuous assign statements are not executed one after another.",
+  "step": "Think about what happens to each wire when the order of the lines changes. Rule out D: each wire is evaluated the same way regardless of reuse."
+ },
+ "n_csx07_6d1b3e_da169cc3_d1": {
+  "nudge": "Nonblocking assignments take their right-hand sides from before the clock edge.",
+  "step": "Work out the old value of aout plus one."
+ },
+ "n_csx07_6d1b3e_e84df14d_d1": {
+  "nudge": "Work out the NOT of S and each AND term with the given values.",
+  "step": "Evaluate each AND term with the values given, then OR the two results."
+ },
+ "n_csx07_6d1b3e_ef7b19b1_d1": {
+  "nudge": "Some names are reserved or special in synthesis tools.",
+  "step": "Check which name is on the list of names to avoid. Rule out A: data_in is an ordinary name."
+ },
+ "n_csx07_de11ed_0737a699_d1": {
+  "nudge": "An XOR is 1 when an odd number of its inputs are 1.",
+  "step": "Work out the XOR of the three values in order, one pair at a time."
+ },
+ "n_csx07_de11ed_09fc32b8_d1": {
+  "nudge": "With load low, each flip-flop input comes from its own output.",
+  "step": "Think about what a clock edge does to a bit whose input equals its own output. Rule out A: loading external inputs happens only when load is 1."
+ },
+ "n_csx07_de11ed_0c4f13d6_d1": {
+  "nudge": "Track the state and output for each input in turn.",
+  "step": "Follow the input sequence step by step, noting the output and the next state after each step."
+ },
+ "n_csx07_de11ed_0d7990d6_d1": {
+  "nudge": "Find the number of flip-flops that gives at least five states.",
+  "step": "Check how many states two flip-flops can hold, then check three."
+ },
+ "n_csx07_de11ed_2a16e6c2_d1": {
+  "nudge": "A clear wired to the reset input of every flip-flop acts without a clock edge.",
+  "step": "Consider whether a reset waits for the clock. Rule out D: a reset forces each bit to 0 and does not invert it."
+ },
+ "n_csx07_de11ed_2d190980_d1": {
+  "nudge": "Two states can be merged when they behave the same for every input.",
+  "step": "Check what must match for each input, including the next states. Rule out C: matching only the current input can hide different behaviour later."
+ },
+ "n_csx07_de11ed_31344a50_d1": {
+  "nudge": "Work out the state after each pulse, then check which state gives output 1.",
+  "step": "List the four states in order with their outputs, then count the readings where the output is 1."
+ },
+ "n_csx07_de11ed_49bbbe33_d1": {
+  "nudge": "The machine whose output depends on the input can change in the middle of a cycle.",
+  "step": "Check which model's output depends on the input as well as the state. Rule out A: a Moore output depends only on the state."
+ },
+ "n_csx07_de11ed_5937adc8_d1": {
+  "nudge": "Count the distinct situations the machine must remember.",
+  "step": "List how many consecutive 1s the machine has seen so far, capped at three. Rule out C: five states is more than needed, since the three-or-more case can be one state."
+ },
+ "n_csx07_de11ed_647eb1d4_d1": {
+  "nudge": "Check each combination of state and input for the output.",
+  "step": "Find the rows where x is 0 and A or B is 1, then count them."
+ },
+ "n_csx07_de11ed_88f23f84_d1": {
+  "nudge": "JK inputs decide whether a flip-flop holds, sets, resets or toggles.",
+  "step": "Work out J and K for each flip-flop, then apply the rule. Rule out A: flip-flop A holds its 1 here, so it cannot become 0."
+ },
+ "n_csx07_de11ed_9b4a7fca_d1": {
+  "nudge": "Track the register after each input bit enters at the first stage.",
+  "step": "Shift the register once per pulse, placing the new bit in the first stage and moving the others along. Rule out C: the first bit in is not in the first stage at the end."
+ },
+ "n_csx07_de11ed_aa23250a_d1": {
+  "nudge": "Find terms that cover exactly the rows where A becomes 1.",
+  "step": "Write those rows as values of A, B and x, then check each term against them. Rule out A: Bx alone misses the row 101."
+ },
+ "n_csx07_de11ed_cbd0aa79_d1": {
+  "nudge": "Think about what the gates do between the clock and the stored bits.",
+  "step": "The gates decide what value goes into each flip-flop. Rule out C: the clock comes from a separate clock generator."
+ },
+ "n_csx07_de11ed_e5531ed3_d1": {
+  "nudge": "A circuit that runs through a fixed sequence of binary states is a particular kind of register.",
+  "step": "Check which option matches a fixed sequence of states that repeats. Rule out C: a multiplexer selects inputs and has no sequence of states."
+ },
+ "n_csx07_de11ed_f97c10db_d1": {
+  "nudge": "Group states that have the same outputs, then split any group whose members go to different groups.",
+  "step": "Repeat the splitting until no group changes, then count the groups that remain."
+ },
+ "n_csx07_fbd9fc_030415c3_d1": {
+  "nudge": "A positive-edge flip-flop samples its input only at the rising edge.",
+  "step": "Check when D is read, and whether a change while the clock is high can affect Q. Rule out A: the change after the sampling edge is ignored."
+ },
+ "n_csx07_fbd9fc_1dc33e62_d1": {
+  "nudge": "Check what the latch's internal gates produce when both inputs are 1 and the enable is high.",
+  "step": "Work out whether Q and Q-bar can be complements of each other. Rule out C: with the enable high, the inputs take effect."
+ },
+ "n_csx07_fbd9fc_72b5e165_d1": {
+  "nudge": "A feedback loop keeps its last value when its input is blocked.",
+  "step": "Think about what Y uses as its input when S is 0. Rule out D: nothing in the circuit forces a reset."
+ },
+ "n_csx07_fbd9fc_796a3026_d1": {
+  "nudge": "An asynchronous reset acts without waiting for the clock.",
+  "step": "Check what Q is while reset is active. Rule out C: reset clears to 0, not 1."
+ },
+ "n_csx07_fbd9fc_a50d1142_d1": {
+  "nudge": "Check what both inputs at 1 do to the two NOR outputs.",
+  "step": "Work out whether the two outputs can both be 0, and what that does to the stored state. Rule out A: both inputs at 0 is the hold condition."
+ }
+}

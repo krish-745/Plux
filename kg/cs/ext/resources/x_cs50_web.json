@@ -1,0 +1,446 @@
+{
+ "course": {
+  "id": "x_cs50_web",
+  "name": "CS50 Web: Web Programming with Python and JavaScript",
+  "url": null,
+  "licence": null,
+  "item": "cs50:web"
+ },
+ "resources": [
+  {
+   "id": "r_61e845ddeeef",
+   "title": "Week 0 HTML and CSS - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://cs50.harvard.edu/web/weeks/0/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_61e845ddeeef",
+   "covers": [
+    {
+     "skill": "x_responsive_design",
+     "w": 0.5
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ee3ba824ecb",
+   "title": "Week 2 Python - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://cs50.harvard.edu/web/weeks/2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2ee3ba824ecb",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cbae00d46b90",
+   "title": "Week 3 Django - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://cs50.harvard.edu/web/weeks/3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cbae00d46b90",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_99cbb530653c",
+   "title": "Week 4 SQL, Models, and Migrations - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://cs50.harvard.edu/web/weeks/4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_99cbb530653c",
+   "covers": [
+    {
+     "skill": "sql_ddl",
+     "w": 0.3
+    },
+    {
+     "skill": "relations_keys",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d634c80c66e5",
+   "title": "Week 5 JavaScript - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://cs50.harvard.edu/web/weeks/5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d634c80c66e5",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.4
+    },
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a3caa27b43a",
+   "title": "Week 6 User Interfaces - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://cs50.harvard.edu/web/weeks/6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8a3caa27b43a",
+   "covers": [
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dad78c87b72e",
+   "title": "Week 7 Testing, CI/CD - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://cs50.harvard.edu/web/weeks/7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dad78c87b72e",
+   "covers": [
+    {
+     "skill": "testing_levels",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d2236911aef",
+   "title": "Week 8 Scalability and Security - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://cs50.harvard.edu/web/weeks/8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7d2236911aef",
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.4
+    },
+    {
+     "skill": "load_balancing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d6891465e27",
+   "title": "Lecture 0 - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://cs50.harvard.edu/web/notes/0/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4d6891465e27",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.4
+    },
+    {
+     "skill": "x_css_flexbox_grid",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c7868be99b7",
+   "title": "Lecture 1 - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://cs50.harvard.edu/web/notes/1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0c7868be99b7",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d7981cda83f3",
+   "title": "Lecture 2 - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://cs50.harvard.edu/web/notes/2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d7981cda83f3",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_296136a8d1d3",
+   "title": "Lecture 3 - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://cs50.harvard.edu/web/notes/3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_296136a8d1d3",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4abe4b74e9d",
+   "title": "Lecture 4 - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://cs50.harvard.edu/web/notes/4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b4abe4b74e9d",
+   "covers": [
+    {
+     "skill": "sql_ddl",
+     "w": 0.4
+    },
+    {
+     "skill": "sql_select_where",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d6bd5d7d29f",
+   "title": "Lecture 5 - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://cs50.harvard.edu/web/notes/5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4d6bd5d7d29f",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.4
+    },
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b20778ecc36a",
+   "title": "Lecture 7 - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://cs50.harvard.edu/web/notes/7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b20778ecc36a",
+   "covers": [
+    {
+     "skill": "x_component_lifecycle",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e5d456d4e74",
+   "title": "Lecture 8 - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://cs50.harvard.edu/web/notes/8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0e5d456d4e74",
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.4
+    },
+    {
+     "skill": "distributed_caching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e146f3c2d6fa",
+   "title": "Search - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://cs50.harvard.edu/web/projects/0/search/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e146f3c2d6fa",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe1fd99000e0",
+   "title": "Wiki - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://cs50.harvard.edu/web/projects/1/wiki/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fe1fd99000e0",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69f3f0c8fa20",
+   "title": "Commerce - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://cs50.harvard.edu/web/projects/2/commerce/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_69f3f0c8fa20",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fcaded1ba900",
+   "title": "Mail - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://cs50.harvard.edu/web/projects/3/mail/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fcaded1ba900",
+   "covers": [
+    {
+     "skill": "x_promises_async_await",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1dcc923e00b4",
+   "title": "Network - CS50's Web Programming with Python and JavaScript",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://cs50.harvard.edu/web/projects/4/network/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1dcc923e00b4",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    },
+    {
+     "skill": "x_promises_async_await",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

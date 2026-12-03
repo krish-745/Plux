@@ -1,0 +1,202 @@
+{
+ "q_hsx41_assignment2023_5d5418_3_4": {
+  "nudge": "Work out what the utility function implies for the trade-off between the two goods.",
+  "step": "Find the marginal utility of each good and take the ratio. Check whether that ratio depends on the bundle, then compare it with the price ratio."
+ },
+ "q_hsx41_assignment2023_5d5418_3_5": {
+  "nudge": "Write the budget constraint after the tax, and see which price changes.",
+  "step": "Only the price of wine changes, so multiply its term by the tax factor. Write the constraint with income on the right, and then draw the old and new lines on the same axes."
+ },
+ "q_hsx41_assignment2023_5d5418_3_6": {
+  "nudge": "Solve the consumer's optimum again with the higher effective price of wine.",
+  "step": "Use the tangency condition between the indifference curve and the budget line. Substitute into the budget constraint to get the demand for wine, then compare the curve with the one before the tax."
+ },
+ "q_hsx41_assignment2023_5d5418_3_7": {
+  "nudge": "The budget line now has a kink where the subsidy or tax applies.",
+  "step": "Describe the budget as two pieces, split at the quantity where the rule changes. Write the spending for each piece, then check that the two pieces meet at the kink."
+ },
+ "q_hsx41_assignment2023_5d5418_3_8": {
+  "nudge": "Compare the relative price of wine on each side of the kink.",
+  "step": "Above the kink the price of an extra bottle is the new price, below it the old one. Write the two slopes and decide which side the optimum falls on."
+ },
+ "q_hsx41_assignment2023_5d5418_4_1": {
+  "nudge": "Think about whether the two goods are substitutes or complements for the consumer.",
+  "step": "Consider what happens to car use when the subway gets cheaper. Relate that to the sign of the demand response for gas, and say whether the sign is positive or negative."
+ },
+ "q_hsx41_assignment2023_5d5418_4_2": {
+  "nudge": "Set demand equal to supply and solve for the price.",
+  "step": "Write both equations with the given intercepts, set them equal, and solve the linear equation for the price. Substitute back to get the quantity."
+ },
+ "q_hsx41_assignment2023_5d5418_4_3": {
+  "nudge": "Substitute the new subway price into the demand equation, then set it equal to supply.",
+  "step": "Write the demand with the given intercept and gas-price slope, then solve for the equilibrium price. Get the quantity from the supply equation, and explain the change."
+ },
+ "q_hsx41_assignment2023_5d5418_4_4": {
+  "nudge": "Change the demand equation for the new subway price, and solve with the supply curve given.",
+  "step": "Write the new demand intercept from the subway price, set it equal to supply, and solve for the price. Compare the two equilibria in your explanation."
+ },
+ "q_hsx41_assignment2023_5d5418_4_5": {
+  "nudge": "Compare the price cap with the new equilibrium price, and see which side of the market is short.",
+  "step": "At a price below equilibrium, compare the quantity demanded with the quantity supplied. Decide which is larger, and explain what that means for the market."
+ },
+ "q_hsx41_assignment2023_5d5418_5_1": {
+  "nudge": "Set the marginal rate of substitution equal to the price ratio, then use the budget constraint.",
+  "step": "Differentiate the utility to get the MRS, equate it to the price ratio, and solve for y in terms of x. Substitute into the budget to get the demand for apples."
+ },
+ "q_hsx41_assignment2023_5d5418_5_2": {
+  "nudge": "Use the elasticity formula: the derivative of demand times price over demand.",
+  "step": "Differentiate the demand for apples with respect to its own price, multiply by price over demand, and simplify. Then differentiate with respect to the t-shirt price for the cross elasticity."
+ },
+ "q_hsx41_assignment2023_5d5418_5_3": {
+  "nudge": "Read the Engel curve from the demand for t-shirts as income changes.",
+  "step": "Write the demand for t-shirts as a function of income, plot income against quantity, and check the sign of the income effect. Use the sign to classify the good."
+ },
+ "q_hsx41_assignment2023_5d5418_5_4": {
+  "nudge": "Separate the substitution effect from the income effect of a price change.",
+  "step": "Work out the sign of each effect from the demand for t-shirts, then check whether they offset each other for these preferences."
+ },
+ "q_hsx41_assignment2023_5d5418_6_1": {
+  "nudge": "Use the budget constraint: if income is fixed, what must happen to spending when one price rises.",
+  "step": "Consider two goods both inferior, so that demand falls when income rises. Check the total spending implied by the budget, and decide whether both goods can be inferior."
+ },
+ "q_hsx41_assignment2023_5d5418_6_2": {
+  "nudge": "Compare the substitution effect with the income effect for a good that is inferior.",
+  "step": "Write the income effect and substitution effect of a price change for an inferior good. Then decide which of the two dominates, and whether the good is normal."
+ },
+ "q_hsx41_assignment2023_5d5418_6_3": {
+  "nudge": "Compare the prices, since perfect substitutes are bought only from the cheaper good.",
+  "step": "With utility x plus y and a budget, compare the two prices. The consumer buys only the cheaper good, and spends the whole income on it."
+ },
+ "q_hsx41_assignment2023_5d5418_6_4": {
+  "nudge": "Compare the new price with the other good's price again.",
+  "step": "Use the same logic: the cheaper good absorbs the whole budget. Divide the income by the price of that good."
+ },
+ "q_hsx41_assignment2023_5d5418_6_5": {
+  "nudge": "Redo the comparison of prices after the decrease in good x's price.",
+  "step": "Check which good is cheaper at the new price, then divide the income by that price to get the quantity."
+ },
+ "q_hsx41_assignment2023_5d5418_6_6": {
+  "nudge": "Decompose the price changes into a substitution effect and an income effect.",
+  "step": "For each change, decide whether the consumer switches goods, and whether purchasing power changes. Judge the statement with that breakdown."
+ },
+ "q_hsx41_assignment2023_66da77_1_1": {
+  "nudge": "Equate the marginal rate of technical substitution with the input price ratio.",
+  "step": "Write the marginal products of labour and capital from the production function, take their ratio, and set it equal to the wage-rental ratio. Solve for capital in terms of labour."
+ },
+ "q_hsx41_assignment2023_66da77_1_2": {
+  "nudge": "Compare the wage and rental rates to see which input the firm uses.",
+  "step": "Write the cases for the sign of the ratio of the wage to the rental rate. In each case, decide which input the cost-minimising firm uses."
+ },
+ "q_hsx41_assignment2023_66da77_1_3": {
+  "nudge": "Check whether the long-run supply curve depends on the wage in each case.",
+  "step": "Consider the case where the rental rate is below the wage, and see whether the wage appears in the supply expression. Judge the statement from that."
+ },
+ "q_hsx41_assignment2023_66da77_1_5": {
+  "nudge": "Compare the labour demand response over the short run and the long run.",
+  "step": "In the short run capital is fixed, so consider how labour can change output. Then consider how the extra input freedom in the long run changes the response."
+ },
+ "q_hsx41_assignment2023_66da77_2_1": {
+  "nudge": "Equate the marginal rate of technical substitution with the wage-rental ratio.",
+  "step": "Write the marginal products for the square-root production function, take their ratio, and set it equal to w over r. Solve for the input mix."
+ },
+ "q_hsx41_assignment2023_66da77_2_2": {
+  "nudge": "Use the long-run supply from part one, then the wage that depends on output.",
+  "step": "Substitute the given wage function into the cost minimisation. Set price equal to marginal cost to get the equilibrium with the demand curve."
+ },
+ "q_hsx41_assignment2023_66da77_2_3": {
+  "nudge": "Think about how workers are paid when the firm produces more.",
+  "step": "Consider the effort and hours that a larger output requires, and how a firm might pay more to attract and keep workers."
+ },
+ "q_hsx41_assignment2023_66da77_2_4": {
+  "nudge": "Set the individual marginal cost equal to the price, then express the price as a function of the firm's output.",
+  "step": "Write the individual marginal cost with the wage that depends on aggregate output, then invert to get the supply curve for one firm."
+ },
+ "q_hsx41_assignment2023_66da77_2_5": {
+  "nudge": "Solve the new equilibrium with the upward-sloping supply and the demand curve.",
+  "step": "Set the new supply equal to demand, and solve for price and quantity. Compare them with the old constant-supply equilibrium."
+ },
+ "q_hsx41_assignment2023_66da77_3_1": {
+  "nudge": "Find each firm's marginal cost, then set price equal to it to get the firm's supply.",
+  "step": "Differentiate each cost function to get marginal cost, invert it to express quantity in terms of price, and check whether each firm produces at any price."
+ },
+ "q_hsx41_assignment2023_66da77_3_2": {
+  "nudge": "Add the individual supply curves to get the aggregate supply.",
+  "step": "Sum the three individual supply expressions, then write aggregate supply as a function of price."
+ },
+ "q_hsx41_assignment2023_66da77_3_3": {
+  "nudge": "Set aggregate supply equal to demand and solve for the price.",
+  "step": "Write the supply and demand equations, set them equal, and solve for p. Substitute back to get the quantity and each firm's output."
+ },
+ "q_hsx41_assignment2023_66da77_3_4": {
+  "nudge": "Compute each firm's profit at the equilibrium price, then compare it with zero.",
+  "step": "Find each firm's revenue and cost at its equilibrium output, subtract to get profit, and decide whether profits lead firms to enter or exit in the long run."
+ },
+ "q_hsx41_assignment2023_66da77_4_1": {
+  "nudge": "Multiply the individual demand by the number of inhabitants.",
+  "step": "Write the aggregate demand as the population times the individual demand at price p."
+ },
+ "q_hsx41_assignment2023_66da77_4_2": {
+  "nudge": "Find the price where a supplier's output is positive, using marginal cost.",
+  "step": "Set price equal to marginal cost to get the individual supply, then check the range of prices where the firm covers its variable cost."
+ },
+ "q_hsx41_assignment2023_66da77_4_3": {
+  "nudge": "Add the individual supply of each supplier.",
+  "step": "Multiply the individual supply by the number of suppliers to get aggregate supply."
+ },
+ "q_hsx41_assignment2023_66da77_4_4": {
+  "nudge": "Set aggregate demand equal to aggregate supply and solve for the price.",
+  "step": "Write both aggregate curves with N and J, set them equal, and solve for p. Substitute back to get the quantity."
+ },
+ "q_hsx41_assignment2023_66da77_4_5": {
+  "nudge": "Divide the equilibrium quantity by the number of firms, then write profit as price times output minus cost.",
+  "step": "Compute each firm's output from the aggregate quantity, substitute into revenue minus the cost function, and simplify the profit in terms of J and N."
+ },
+ "q_hsx41_assignment2023_66da77_4_6": {
+  "nudge": "Under free entry, long-run profit is zero, so set the profit expression to zero.",
+  "step": "Set the profit from the previous part equal to zero and solve for the number of suppliers. Then find the aggregate quantity and price, and see how they change with N."
+ },
+ "q_hsx41_assignment2023_a2c194_1_1": {
+  "nudge": "Think about how labour supply responds when leisure falls as wages rise.",
+  "step": "Consider what an income effect and a substitution effect do to leisure when wages rise. Decide whether leisure is inferior, and what that implies for labour supply."
+ },
+ "q_hsx41_assignment2023_a2c194_1_2": {
+  "nudge": "Think about whether a price control can move a market closer to competitive outcomes.",
+  "step": "Consider a monopoly and what a price ceiling does to its output and the deadweight loss. Judge the statement from that."
+ },
+ "q_hsx41_assignment2023_a2c194_1_3": {
+  "nudge": "Separate the substitution and income effects of a change in the interest rate.",
+  "step": "Decide the direction of each effect on period one consumption, then compare their sizes. Judge whether the net effect is determined."
+ },
+ "q_hsx41_assignment2023_a2c194_1_4": {
+  "nudge": "Think about how a monopsonist's hiring affects the wage it pays all workers.",
+  "step": "Consider the wage response to extra hiring, and how that raises the cost of the last worker above the wage. Compare the marginal cost with the labour supply curve."
+ },
+ "q_hsx41_assignment2023_a2c194_2_1": {
+  "nudge": "Equate the marginal product of labour with the labour supply wage for a competitive firm.",
+  "step": "Write the marginal product of labour, set it equal to the wage from the labour supply function, and solve for labour and the wage."
+ },
+ "q_hsx41_assignment2023_a2c194_2_2": {
+  "nudge": "Use the rule that the marginal cost of labour includes the wage change caused by extra hiring.",
+  "step": "Write total labour cost, differentiate with respect to labour, and express the result in terms of the wage and the elasticity of labour supply."
+ },
+ "q_hsx41_assignment2023_a2c194_2_3": {
+  "nudge": "Set marginal product of labour equal to marginal cost of labour, then rearrange.",
+  "step": "Write the first-order condition, then express the markdown as a function of the elasticity. Explain how the markdown changes with that elasticity."
+ },
+ "q_hsx41_assignment2023_a2c194_2_4": {
+  "nudge": "Use the markdown condition to solve for labour, then for the wage.",
+  "step": "Write the condition with the markdown factor, solve for labour, then substitute into the labour supply function to get the wage."
+ },
+ "q_hsx41_assignment2023_a2c194_2_5": {
+  "nudge": "Draw the marginal product, the marginal cost of labour and the supply curve on one graph.",
+  "step": "Mark the competitive and monopsony points where the relevant curves meet. Shade the area between the supply curve and marginal cost curve over the gap in employment."
+ },
+ "q_hsx41_assignment2023_a2c194_2_6": {
+  "nudge": "Think about what minimum wage would make the employer's choice match the efficient outcome.",
+  "step": "Consider which wage level removes the gap between the employer's marginal cost and the labour supply curve."
+ },
+ "q_hsx41_assignment2023_a2c194_2_7": {
+  "nudge": "Consider what happens to employment when a wage floor is set above the monopsony wage.",
+  "step": "Look at the labour supply and the employer's marginal cost on the graph, and see whether employment goes up or down under a wage floor."
+ }
+}

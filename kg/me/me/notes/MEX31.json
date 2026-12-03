@@ -1,0 +1,3894 @@
+[
+ {
+  "id": "n_mex31_2ce14d_4121dacb",
+  "course_id": "MEX31",
+  "from_source": "src_2ce14d87695c",
+  "title": "SI combustion pressure and flame stages",
+  "pages": [
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_2ce14d_865f4f3b",
+  "course_id": "MEX31",
+  "from_source": "src_2ce14d87695c",
+  "title": "Flame propagation and afterburning in SI",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_2ce14d_5f6e0ef0",
+  "course_id": "MEX31",
+  "from_source": "src_2ce14d87695c",
+  "title": "CI combustion stages and ignition delay",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_2ce14d_ff42e2a7",
+  "course_id": "MEX31",
+  "from_source": "src_2ce14d87695c",
+  "title": "Soot formation and oxidation in diesel",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "engine_emissions",
+    "w": 0.6
+   },
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_396881_b837897d",
+  "course_id": "MEX31",
+  "from_source": "src_396881a3ce59",
+  "title": "Engine performance parameters and power definitions",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "mep_torque_power",
+    "w": 0.6
+   },
+   {
+    "skill": "engine_efficiencies_sfc",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_396881_99943db0",
+  "course_id": "MEX31",
+  "from_source": "src_396881a3ce59",
+  "title": "Measuring indicated power with indicator diagrams",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "mep_torque_power",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_396881_22edcecc",
+  "course_id": "MEX31",
+  "from_source": "src_396881a3ce59",
+  "title": "Dynamometers and rope brake measurement",
+  "pages": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "mep_torque_power",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_396881_f87c41c8",
+  "course_id": "MEX31",
+  "from_source": "src_396881a3ce59",
+  "title": "Friction power: Willans and Morse tests",
+  "pages": [
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "mep_torque_power",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_396881_4f570edf",
+  "course_id": "MEX31",
+  "from_source": "src_396881a3ce59",
+  "title": "Motoring and retardation friction tests",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "mep_torque_power",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_396881_7ad89736",
+  "course_id": "MEX31",
+  "from_source": "src_396881a3ce59",
+  "title": "Fuel-air ratio and specific fuel consumption",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "engine_efficiencies_sfc",
+    "w": 0.5
+   },
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_396881_062295dd",
+  "course_id": "MEX31",
+  "from_source": "src_396881a3ce59",
+  "title": "Thermal, mechanical, volumetric and relative efficiencies",
+  "pages": [
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "engine_efficiencies_sfc",
+    "w": 0.6
+   },
+   {
+    "skill": "air_standard_cycles",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_396881_92206839",
+  "course_id": "MEX31",
+  "from_source": "src_396881a3ce59",
+  "title": "Engine performance numerical problems",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "mep_torque_power",
+    "w": 0.4
+   },
+   {
+    "skill": "engine_efficiencies_sfc",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_396881_70e09f5c",
+  "course_id": "MEX31",
+  "from_source": "src_396881a3ce59",
+  "title": "Parameters affecting engine performance",
+  "pages": [
+   24,
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.4
+   },
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5fb16c_17ccc82b",
+  "course_id": "MEX31",
+  "from_source": "src_5fb16cf3c215",
+  "title": "Psychrometry introduction and moist air basics",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "dalton_partial_pressure",
+    "w": 0.5
+   },
+   {
+    "skill": "mixture_composition_fractions",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5fb16c_8da42de8",
+  "course_id": "MEX31",
+  "from_source": "src_5fb16cf3c215",
+  "title": "Dry, dew and wet bulb temperatures",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "humidity_ratio_relative",
+    "w": 0.5
+   },
+   {
+    "skill": "wet_bulb_adiabatic_saturation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5fb16c_a1e30b0e",
+  "course_id": "MEX31",
+  "from_source": "src_5fb16cf3c215",
+  "title": "Adiabatic saturation on T-s diagram",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "wet_bulb_adiabatic_saturation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5fb16c_bc5a04a3",
+  "course_id": "MEX31",
+  "from_source": "src_5fb16cf3c215",
+  "title": "Psychrometric chart lines and saturation",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "psychrometric_chart_reading",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5fb16c_3e98e75b",
+  "course_id": "MEX31",
+  "from_source": "src_5fb16cf3c215",
+  "title": "Saturation pressure, humidity and saturation degree",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "humidity_ratio_relative",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5fb16c_c7b37b73",
+  "course_id": "MEX31",
+  "from_source": "src_5fb16cf3c215",
+  "title": "Enthalpy of moist air",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "moist_air_enthalpy",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_091f27_a67d543c",
+  "course_id": "MEX31",
+  "from_source": "src_091f27d0a77b",
+  "title": "Reciprocating pump aim and theory",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_pump_slip_power",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_091f27_91b02e4f",
+  "course_id": "MEX31",
+  "from_source": "src_091f27d0a77b",
+  "title": "Reciprocating pump test equations and setup",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_pump_slip_power",
+    "w": 0.5
+   },
+   {
+    "skill": "pump_performance_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_091f27_b1122184",
+  "course_id": "MEX31",
+  "from_source": "src_091f27d0a77b",
+  "title": "Reciprocating pump test procedure and readings",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_091f27_d60b0ef2",
+  "course_id": "MEX31",
+  "from_source": "src_091f27d0a77b",
+  "title": "Reciprocating pump worked calculations and errors",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_pump_slip_power",
+    "w": 0.7
+   },
+   {
+    "skill": "pump_performance_test",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_0f9864_52c3a429",
+  "course_id": "MEX31",
+  "from_source": "src_0f9864b8c64e",
+  "title": "Four-stroke diesel cycle and disassembly steps",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "ic_engine_classification",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_0f9864_a59e1767",
+  "course_id": "MEX31",
+  "from_source": "src_0f9864b8c64e",
+  "title": "Engine dimensions and valve timing diagram",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_0f9864_59045af4",
+  "course_id": "MEX31",
+  "from_source": "src_0f9864b8c64e",
+  "title": "Engine component function questions",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.2
+   },
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_216e23_e9364669",
+  "course_id": "MEX31",
+  "from_source": "src_216e233c45c1",
+  "title": "Pelton turbine characteristic curve readings",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_37d802_d241481a",
+  "course_id": "MEX31",
+  "from_source": "src_37d802f4772a",
+  "title": "Centrifugal pump calculations and error sources",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "centrifugal_pump_head_power",
+    "w": 0.5
+   },
+   {
+    "skill": "pump_characteristic_curves",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_42844f_80e0106c",
+  "course_id": "MEX31",
+  "from_source": "src_42844fa6cf51",
+  "title": "Jet force derivation and test procedure",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "impact_of_jet_force",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_42844f_3c6f9ff4",
+  "course_id": "MEX31",
+  "from_source": "src_42844fa6cf51",
+  "title": "Vane force formulas and observation tables",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "impact_of_jet_force",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_42844f_7a2c0270",
+  "course_id": "MEX31",
+  "from_source": "src_42844fa6cf51",
+  "title": "Hemispherical vane worked force calculation",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "impact_of_jet_force",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_4ed797_e907e9ab",
+  "course_id": "MEX31",
+  "from_source": "src_4ed797526ee3",
+  "title": "Pelton turbine objective, equipment and theory",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "pelton_wheel_work",
+    "w": 0.6
+   },
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_4ed797_b2a92a97",
+  "course_id": "MEX31",
+  "from_source": "src_4ed797526ee3",
+  "title": "Pelton turbine procedure and constant head readings",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_4ed797_92671913",
+  "course_id": "MEX31",
+  "from_source": "src_4ed797526ee3",
+  "title": "Constant speed set and second reading calculations",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.4
+   },
+   {
+    "skill": "pelton_wheel_work",
+    "w": 0.3
+   },
+   {
+    "skill": "turbine_specific_speed",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_4ed797_14b8f80c",
+  "course_id": "MEX31",
+  "from_source": "src_4ed797526ee3",
+  "title": "Third and fourth reading worked calculations",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.5
+   },
+   {
+    "skill": "pelton_wheel_work",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_4ed797_f2b52485",
+  "course_id": "MEX31",
+  "from_source": "src_4ed797526ee3",
+  "title": "Pelton turbine characteristic curve readings",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5a3460_6f29f69a",
+  "course_id": "MEX31",
+  "from_source": "src_5a34606b3138",
+  "title": "Centrifugal pump theory and head formulas",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "centrifugal_pump_head_power",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5a3460_29159a43",
+  "course_id": "MEX31",
+  "from_source": "src_5a34606b3138",
+  "title": "Centrifugal pump manual setup and procedure",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.7
+   },
+   {
+    "skill": "pump_characteristic_curves",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_6bedf0_a4fda0bc",
+  "course_id": "MEX31",
+  "from_source": "src_6bedf099f33e",
+  "title": "Pelton turbine theory and power formulas",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "pelton_wheel_work",
+    "w": 0.5
+   },
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_6bedf0_17d8313c",
+  "course_id": "MEX31",
+  "from_source": "src_6bedf099f33e",
+  "title": "Pelton turbine setup and procedure",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_6bedf0_94e791db",
+  "course_id": "MEX31",
+  "from_source": "src_6bedf099f33e",
+  "title": "Pelton turbine results and characteristics",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.5
+   },
+   {
+    "skill": "turbine_specific_speed",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_837d02_7b49acdd",
+  "course_id": "MEX31",
+  "from_source": "src_837d02351880",
+  "title": "Jet vane aim, theory and layout",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "impact_of_jet_force",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_837d02_0692ab48",
+  "course_id": "MEX31",
+  "from_source": "src_837d02351880",
+  "title": "Vane formulas, nomenclature and readings",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "impact_of_jet_force",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_837d02_819ce0d3",
+  "course_id": "MEX31",
+  "from_source": "src_837d02351880",
+  "title": "Hemispherical vane worked calculation",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "impact_of_jet_force",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_86e7ce_60cbdba6",
+  "course_id": "MEX31",
+  "from_source": "src_86e7ce475162",
+  "title": "IC engine strokes theory and aim",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "ic_engine_classification",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_86e7ce_c5157b71",
+  "course_id": "MEX31",
+  "from_source": "src_86e7ce475162",
+  "title": "Engine disassembly procedure and parts",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "ic_engine_classification",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_86e7ce_7fbe7cb6",
+  "course_id": "MEX31",
+  "from_source": "src_86e7ce475162",
+  "title": "Valve timing diagram and crank angles",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_86e7ce_974a5d0b",
+  "course_id": "MEX31",
+  "from_source": "src_86e7ce475162",
+  "title": "Diesel engine questions and answers",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.4
+   },
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.1
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_8afa80_12fa925f",
+  "course_id": "MEX31",
+  "from_source": "src_8afa8095f235",
+  "title": "Reciprocating pump aim, theory and description",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_pump_slip_power",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_8afa80_ca530089",
+  "course_id": "MEX31",
+  "from_source": "src_8afa8095f235",
+  "title": "Reciprocating pump procedure and calculation formulas",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.5
+   },
+   {
+    "skill": "reciprocating_pump_slip_power",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_8afa80_45c68157",
+  "course_id": "MEX31",
+  "from_source": "src_8afa8095f235",
+  "title": "Reciprocating pump efficiencies and nomenclature",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_pump_slip_power",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_8afa80_41c047c7",
+  "course_id": "MEX31",
+  "from_source": "src_8afa8095f235",
+  "title": "Reciprocating pump rig layout and valves",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_9fd079_dd2fbc2f",
+  "course_id": "MEX31",
+  "from_source": "src_9fd079b92a9c",
+  "title": "Centrifugal pump performance graphs",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "pump_characteristic_curves",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bd4d6f_d9ee1ebf",
+  "course_id": "MEX31",
+  "from_source": "src_bd4d6ffb241e",
+  "title": "Centrifugal pump objective, theory and formulas",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "centrifugal_pump_head_power",
+    "w": 0.7
+   },
+   {
+    "skill": "pump_performance_test",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bd4d6f_f5c877b1",
+  "course_id": "MEX31",
+  "from_source": "src_bd4d6ffb241e",
+  "title": "Centrifugal pump setup, procedure and readings",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "pump_performance_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bd4d6f_95f5cf9d",
+  "course_id": "MEX31",
+  "from_source": "src_bd4d6ffb241e",
+  "title": "Centrifugal pump worked calculations and results",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "centrifugal_pump_head_power",
+    "w": 0.5
+   },
+   {
+    "skill": "pump_characteristic_curves",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_fdb696_b8744162",
+  "course_id": "MEX31",
+  "from_source": "src_fdb696735c0d",
+  "title": "Engine dimensions and valve timing diagram",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5fb16c_03195f6a",
+  "course_id": "MEX31",
+  "from_source": "src_5fb16cf3c215",
+  "title": "Psychrometric properties and the chart",
+  "pages": [
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "moist_air_enthalpy",
+    "w": 0.3
+   },
+   {
+    "skill": "wet_bulb_adiabatic_saturation",
+    "w": 0.4
+   },
+   {
+    "skill": "psychrometric_chart_reading",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5fb16c_ed2c7a49",
+  "course_id": "MEX31",
+  "from_source": "src_5fb16cf3c215",
+  "title": "Sensible cooling, heating and dehumidifying air",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "psychrometric_processes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5fb16c_d3cc3053",
+  "course_id": "MEX31",
+  "from_source": "src_5fb16cf3c215",
+  "title": "Latent and sensible heat, sensible heat factor",
+  "pages": [
+   21,
+   22,
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "psychrometric_processes",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5fb16c_5adab5bb",
+  "course_id": "MEX31",
+  "from_source": "src_5fb16cf3c215",
+  "title": "Hygroscopic dehumidification and stream mixing",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "psychrometric_processes",
+    "w": 0.6
+   },
+   {
+    "skill": "first_law_control_volume",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5fb16c_bdb849d4",
+  "course_id": "MEX31",
+  "from_source": "src_5fb16cf3c215",
+  "title": "Psychrometric worked problems 1 and 2",
+  "pages": [
+   28,
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "humidity_ratio_relative",
+    "w": 0.4
+   },
+   {
+    "skill": "moist_air_enthalpy",
+    "w": 0.3
+   },
+   {
+    "skill": "wet_bulb_adiabatic_saturation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_5fb16c_871288e1",
+  "course_id": "MEX31",
+  "from_source": "src_5fb16cf3c215",
+  "title": "Mixing and heating air: worked problem 3",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "psychrometric_processes",
+    "w": 0.5
+   },
+   {
+    "skill": "first_law_control_volume",
+    "w": 0.3
+   },
+   {
+    "skill": "psychrometric_chart_reading",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_359446af",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Ideal Rankine cycle energy balances and efficiency",
+  "pages": [
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.6
+   },
+   {
+    "skill": "sssf_energy_equation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_eea3c7a4",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Zero boiler work in steady flow",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "sssf_energy_equation",
+    "w": 0.7
+   },
+   {
+    "skill": "first_law_control_volume",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_544d6b0f",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Carnot versus Rankine efficiency and mean temperature",
+  "pages": [
+   10,
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "carnot_cycle_efficiency",
+    "w": 0.5
+   },
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_1dc09fe0",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Actual cycle deviations and Rankine state diagrams",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "steam_turbine_efficiency",
+    "w": 0.4
+   },
+   {
+    "skill": "mollier_diagram_reading",
+    "w": 0.3
+   },
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_10b18a90",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Problem statement: ocean-cooled power plant",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.5
+   },
+   {
+    "skill": "steam_tables_use",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_a77c6282",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Solving pump, turbine and condenser states",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.4
+   },
+   {
+    "skill": "steam_quality_wetness",
+    "w": 0.3
+   },
+   {
+    "skill": "steam_tables_use",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_823266c4",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Computing thermal efficiency of the plant",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.7
+   },
+   {
+    "skill": "sssf_energy_equation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_6bfe1610",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Effects of superheat and pressure on Rankine",
+  "pages": [
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.6
+   },
+   {
+    "skill": "steam_quality_wetness",
+    "w": 0.2
+   },
+   {
+    "skill": "reheat_rankine_cycle",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_55d528af",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Ideal reheat Rankine cycle",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "reheat_rankine_cycle",
+    "w": 0.8
+   },
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_72de1a12",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Regeneration with open and closed feedwater heaters",
+  "pages": [
+   26,
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "regenerative_feedwater_heating",
+    "w": 0.8
+   },
+   {
+    "skill": "first_law_control_volume",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_6581449a",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Plant with one open and three closed heaters",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "regenerative_feedwater_heating",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_a0745cda",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Ideal cogeneration plant and Example 9-8",
+  "pages": [
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "cogeneration_fuel_utilisation",
+    "w": 0.7
+   },
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_53f598ba",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Mercury-water, combined cycles and cogeneration summary",
+  "pages": [
+   33,
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "combined_gas_steam_cycle",
+    "w": 0.6
+   },
+   {
+    "skill": "cogeneration_fuel_utilisation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_c23ff34f",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Exergy analysis of a vapour power cycle",
+  "pages": [
+   37
+  ],
+  "covers": [
+   {
+    "skill": "exergy_destruction",
+    "w": 0.7
+   },
+   {
+    "skill": "availability_reversible_work",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_dc433404",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Exergy of steam generator flow",
+  "pages": [
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "availability_reversible_work",
+    "w": 0.4
+   },
+   {
+    "skill": "exergy_destruction",
+    "w": 0.4
+   },
+   {
+    "skill": "irreversibility_lost_work",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_6a906634",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Reheat cycle tutorial problem",
+  "pages": [
+   40,
+   41,
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "reheat_rankine_cycle",
+    "w": 0.7
+   },
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_2811d19c",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Ammonia Rankine cycle with feedwater heater",
+  "pages": [
+   44,
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "regenerative_feedwater_heating",
+    "w": 0.7
+   },
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_2cf65a62",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Efficiency with zero, one and two heaters",
+  "pages": [
+   47,
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "regenerative_feedwater_heating",
+    "w": 0.5
+   },
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_fbcf38e6",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Case B and C with feedwater heaters",
+  "pages": [
+   50,
+   51,
+   52
+  ],
+  "covers": [
+   {
+    "skill": "regenerative_feedwater_heating",
+    "w": 0.7
+   },
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_61b9b8_6562b7ba",
+  "course_id": "MEX31",
+  "from_source": "src_61b9b8180023",
+  "title": "Case C pump work and efficiency",
+  "pages": [
+   53
+  ],
+  "covers": [
+   {
+    "skill": "regenerative_feedwater_heating",
+    "w": 0.5
+   },
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_a562dbdf",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Ideal Rankine cycle processes",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_a6576828",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Steady flow energy equation derivation",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "sssf_energy_equation",
+    "w": 0.7
+   },
+   {
+    "skill": "enthalpy_definition",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_71b361f6",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Rankine cycle processes on T-s diagram",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_2876b414",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Carnot comparison and Mollier chart",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.5
+   },
+   {
+    "skill": "carnot_corollaries",
+    "w": 0.3
+   },
+   {
+    "skill": "mollier_diagram_reading",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_0034b653",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Steam quality, reheat and superheat",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "rankine_cycle_efficiency",
+    "w": 0.4
+   },
+   {
+    "skill": "reheat_rankine_cycle",
+    "w": 0.3
+   },
+   {
+    "skill": "steam_quality_wetness",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_e19ef930",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Regenerative cycle with open heater",
+  "pages": [
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "regenerative_feedwater_heating",
+    "w": 0.7
+   },
+   {
+    "skill": "steam_turbine_efficiency",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_6c92d383",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Combined and binary cycle efficiency",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "combined_gas_steam_cycle",
+    "w": 0.6
+   },
+   {
+    "skill": "availability_reversible_work",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_23aa827f",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Exergy analysis and start of IC engines",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "exergy_destruction",
+    "w": 0.5
+   },
+   {
+    "skill": "irreversibility_lost_work",
+    "w": 0.3
+   },
+   {
+    "skill": "ic_engine_classification",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_dded1221",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Four-stroke SI and CI engine strokes",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "ic_engine_classification",
+    "w": 0.6
+   },
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_2eda89a4",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Two-stroke SI engine working",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "ic_engine_classification",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_2478eb99",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Valve timing, indicated and brake power",
+  "pages": [
+   20,
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.3
+   },
+   {
+    "skill": "mep_torque_power",
+    "w": 0.4
+   },
+   {
+    "skill": "engine_efficiencies_sfc",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_b462a9aa",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Fuel ratings and engine numericals",
+  "pages": [
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "mep_torque_power",
+    "w": 0.3
+   },
+   {
+    "skill": "engine_efficiencies_sfc",
+    "w": 0.4
+   },
+   {
+    "skill": "air_standard_cycles",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_9b07299a",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Otto cycle processes",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "air_standard_cycles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_522a6196",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Diesel cycle derivation",
+  "pages": [
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "air_standard_cycles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_bd8ecd5c",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Diesel cycle mean effective pressure",
+  "pages": [
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "air_standard_cycles",
+    "w": 0.6
+   },
+   {
+    "skill": "mep_torque_power",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_b0d0e1ba",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Diesel cut-off delay numerical",
+  "pages": [
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "air_standard_cycles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_d7a471ab",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Dual cycle process derivations",
+  "pages": [
+   35
+  ],
+  "covers": [
+   {
+    "skill": "air_standard_cycles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_c1bebf2a",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Dual cycle numerical and cycle comparison",
+  "pages": [
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "air_standard_cycles",
+    "w": 0.8
+   },
+   {
+    "skill": "mep_torque_power",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_aa0134f3",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Fuel quality and real cycle losses",
+  "pages": [
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.5
+   },
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_631c63_fc994c9f",
+  "course_id": "MEX31",
+  "from_source": "src_631c63967434",
+  "title": "Stoichiometric air-fuel ratio of fuels",
+  "pages": [
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_6b6005_4de32b91",
+  "course_id": "MEX31",
+  "from_source": "src_6b60051de98d",
+  "title": "Main components of jet engines",
+  "pages": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "turbojet_turbofan_thrust",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_6b6005_75cbf1ad",
+  "course_id": "MEX31",
+  "from_source": "src_6b60051de98d",
+  "title": "Types of turbine engines",
+  "pages": [
+   15,
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "turbojet_turbofan_thrust",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_6b6005_9ec314a6",
+  "course_id": "MEX31",
+  "from_source": "src_6b60051de98d",
+  "title": "Fixed-shaft turboprop engine operation",
+  "pages": [
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "brayton_cycle_efficiency",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_6b6005_076cd71a",
+  "course_id": "MEX31",
+  "from_source": "src_6b60051de98d",
+  "title": "Split-shaft free power-turbine engine",
+  "pages": [
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "brayton_cycle_efficiency",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_6b6005_a28221c7",
+  "course_id": "MEX31",
+  "from_source": "src_6b60051de98d",
+  "title": "Turbojet thrust and afterburner operation",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "turbojet_turbofan_thrust",
+    "w": 0.7
+   },
+   {
+    "skill": "brayton_cycle_efficiency",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_6b6005_0709d85b",
+  "course_id": "MEX31",
+  "from_source": "src_6b60051de98d",
+  "title": "Turbojet components and advantages",
+  "pages": [
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "turbojet_turbofan_thrust",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_6b6005_b4fa4511",
+  "course_id": "MEX31",
+  "from_source": "src_6b60051de98d",
+  "title": "Turbofan bypass air and thrust",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "turbojet_turbofan_thrust",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a2a66b_5b0547d6",
+  "course_id": "MEX31",
+  "from_source": "src_a2a66bd6de7d",
+  "title": "Turbine classification by energy and head",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "impulse_reaction_stages",
+    "w": 0.4
+   },
+   {
+    "skill": "turbine_specific_speed",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a2a66b_14bc4c05",
+  "course_id": "MEX31",
+  "from_source": "src_a2a66bd6de7d",
+  "title": "Pelton wheel construction and buckets",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "pelton_wheel_work",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a2a66b_265f0599",
+  "course_id": "MEX31",
+  "from_source": "src_a2a66bd6de7d",
+  "title": "Pelton jet force and optimum speed",
+  "pages": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "pelton_wheel_work",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a2a66b_b7f342fb",
+  "course_id": "MEX31",
+  "from_source": "src_a2a66bd6de7d",
+  "title": "Pelton torque and power versus speed",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.6
+   },
+   {
+    "skill": "pelton_wheel_work",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a2a66b_ae4f6e75",
+  "course_id": "MEX31",
+  "from_source": "src_a2a66bd6de7d",
+  "title": "Pelton power variation and nozzle settings",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "pelton_wheel_work",
+    "w": 0.4
+   },
+   {
+    "skill": "turbine_performance_test",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a2a66b_6736fcb0",
+  "course_id": "MEX31",
+  "from_source": "src_a2a66bd6de7d",
+  "title": "Pelton design ratios and bucket count",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "pelton_wheel_work",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a2a66b_40c61491",
+  "course_id": "MEX31",
+  "from_source": "src_a2a66bd6de7d",
+  "title": "Reaction turbines use pressure and velocity",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "impulse_reaction_stages",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a2a66b_434917c5",
+  "course_id": "MEX31",
+  "from_source": "src_a2a66bd6de7d",
+  "title": "Francis turbine parts and plant layout",
+  "pages": [
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "francis_turbine_design",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a2a66b_26ce4b81",
+  "course_id": "MEX31",
+  "from_source": "src_a2a66bd6de7d",
+  "title": "Inward versus outward flow reaction turbines",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "francis_turbine_design",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a2a66b_7db34a96",
+  "course_id": "MEX31",
+  "from_source": "src_a2a66bd6de7d",
+  "title": "Francis work done and efficiencies",
+  "pages": [
+   26,
+   27,
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "francis_turbine_design",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a2a66b_ad5c8950",
+  "course_id": "MEX31",
+  "from_source": "src_a2a66bd6de7d",
+  "title": "Francis working proportions and ratios",
+  "pages": [
+   31
+  ],
+  "covers": [
+   {
+    "skill": "francis_turbine_design",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a2a66b_13636aa3",
+  "course_id": "MEX31",
+  "from_source": "src_a2a66bd6de7d",
+  "title": "Francis versus Pelton trade-offs",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "turbine_specific_speed",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a2a66b_3ce8c706",
+  "course_id": "MEX31",
+  "from_source": "src_a2a66bd6de7d",
+  "title": "Axial-flow reaction turbines and blade design",
+  "pages": [
+   34,
+   35,
+   36
+  ],
+  "covers": [
+   {
+    "skill": "axial_turbine_blade_work",
+    "w": 0.4
+   },
+   {
+    "skill": "turbine_specific_speed",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a2a66b_9b8d31c1",
+  "course_id": "MEX31",
+  "from_source": "src_a2a66bd6de7d",
+  "title": "Propeller and Kaplan turbine operation",
+  "pages": [
+   37,
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "kaplan_turbine_design",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a2a66b_b20b066c",
+  "course_id": "MEX31",
+  "from_source": "src_a2a66bd6de7d",
+  "title": "Kaplan runner working proportions and efficiency",
+  "pages": [
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "kaplan_turbine_design",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a2a66b_9ffb9ae9",
+  "course_id": "MEX31",
+  "from_source": "src_a2a66bd6de7d",
+  "title": "Tubular and bulb turbine layout and use",
+  "pages": [
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "kaplan_turbine_design",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a8e335_28453ba8",
+  "course_id": "MEX31",
+  "from_source": "src_a8e3359dba6f",
+  "title": "Heat engines: external versus internal combustion",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "ic_engine_classification",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a8e335_60b500a1",
+  "course_id": "MEX31",
+  "from_source": "src_a8e3359dba6f",
+  "title": "Classification of IC engines",
+  "pages": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "ic_engine_classification",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a8e335_31e048e0",
+  "course_id": "MEX31",
+  "from_source": "src_a8e3359dba6f",
+  "title": "Four-stroke cycle strokes",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a8e335_9b0121e0",
+  "course_id": "MEX31",
+  "from_source": "src_a8e3359dba6f",
+  "title": "Valve timing diagrams for petrol and diesel",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a8e335_c1605979",
+  "course_id": "MEX31",
+  "from_source": "src_a8e3359dba6f",
+  "title": "Two-stroke cycle operation",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a8e335_52900b19",
+  "course_id": "MEX31",
+  "from_source": "src_a8e3359dba6f",
+  "title": "Carburettor fuel metering in SI engines",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a8e335_a2889df3",
+  "course_id": "MEX31",
+  "from_source": "src_a8e3359dba6f",
+  "title": "Fuel injection systems and crank-angle ignition sequence",
+  "pages": [
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.6
+   },
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a8e335_0b6bf705",
+  "course_id": "MEX31",
+  "from_source": "src_a8e3359dba6f",
+  "title": "Spark timing and flame in SI engines",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.7
+   },
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a8e335_f93006f5",
+  "course_id": "MEX31",
+  "from_source": "src_a8e3359dba6f",
+  "title": "Introduction to CI engines and boosting",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_a8e335_0e21bccd",
+  "course_id": "MEX31",
+  "from_source": "src_a8e3359dba6f",
+  "title": "CI combustion, injection and engine examples",
+  "pages": [
+   31,
+   32,
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_af7bb2_7956691d",
+  "course_id": "MEX31",
+  "from_source": "src_af7bb2dfa604",
+  "title": "Speed of sound in fluids and ideal gases",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "speed_of_sound_compressibility",
+    "w": 0.6
+   },
+   {
+    "skill": "mach_number_regimes",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_af7bb2_8a427cae",
+  "course_id": "MEX31",
+  "from_source": "src_af7bb2dfa604",
+  "title": "Stagnation properties and nozzle types",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "mach_number_regimes",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_af7bb2_78f558a7",
+  "course_id": "MEX31",
+  "from_source": "src_af7bb2dfa604",
+  "title": "Stagnation relations and nozzle shapes",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "mach_number_regimes",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_af7bb2_822b7c6d",
+  "course_id": "MEX31",
+  "from_source": "src_af7bb2dfa604",
+  "title": "Nozzle velocity versus pressure and area",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "mach_number_regimes",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_af7bb2_2837645d",
+  "course_id": "MEX31",
+  "from_source": "src_af7bb2dfa604",
+  "title": "Subsonic and supersonic nozzle and diffuser cases",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "mach_number_regimes",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_af7bb2_74bb98d4",
+  "course_id": "MEX31",
+  "from_source": "src_af7bb2dfa604",
+  "title": "Choked flow and critical pressure ratio",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "mach_number_regimes",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_af7bb2_6ee8057d",
+  "course_id": "MEX31",
+  "from_source": "src_af7bb2dfa604",
+  "title": "Steam nozzle flow and supersaturation",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "steam_nozzle_exit_velocity",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bd8da3_c95b8639",
+  "course_id": "MEX31",
+  "from_source": "src_bd8da3d9dbfc",
+  "title": "Work of compression by process type",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_compressor_work",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bd8da3_367a3be9",
+  "course_id": "MEX31",
+  "from_source": "src_bd8da3d9dbfc",
+  "title": "Work of compression for adiabatic and isothermal processes",
+  "pages": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "sssf_energy_equation",
+    "w": 0.3
+   },
+   {
+    "skill": "reciprocating_compressor_work",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bd8da3_a3483550",
+  "course_id": "MEX31",
+  "from_source": "src_bd8da3d9dbfc",
+  "title": "Slope of polytropic P-v curve",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "thermo_processes_cycles",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bd8da3_88d54909",
+  "course_id": "MEX31",
+  "from_source": "src_bd8da3d9dbfc",
+  "title": "Single-stage reciprocating compressor work on PV cycle",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_compressor_work",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bd8da3_0644e297",
+  "course_id": "MEX31",
+  "from_source": "src_bd8da3d9dbfc",
+  "title": "Volumetric efficiency, clearance and pressure ratio limits",
+  "pages": [
+   17,
+   18,
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_compressor_work",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bd8da3_5ea35ca8",
+  "course_id": "MEX31",
+  "from_source": "src_bd8da3d9dbfc",
+  "title": "Two-stage compression with perfect intercooling",
+  "pages": [
+   22,
+   23,
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_compressor_work",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bd8da3_f93deda7",
+  "course_id": "MEX31",
+  "from_source": "src_bd8da3d9dbfc",
+  "title": "Two-stage compression with imperfect intercooling",
+  "pages": [
+   26,
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_compressor_work",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bd8da3_6c34ee32",
+  "course_id": "MEX31",
+  "from_source": "src_bd8da3d9dbfc",
+  "title": "Three-stage compression and multistage advantages",
+  "pages": [
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_compressor_work",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bd8da3_98d61a77",
+  "course_id": "MEX31",
+  "from_source": "src_bd8da3d9dbfc",
+  "title": "Centrifugal compressor principle and components",
+  "pages": [
+   35
+  ],
+  "covers": [
+   {
+    "skill": "centrifugal_compressor_work_slip",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_bd8da3_dbae7b23",
+  "course_id": "MEX31",
+  "from_source": "src_bd8da3d9dbfc",
+  "title": "Worked tutorial on reciprocating compressor",
+  "pages": [
+   36,
+   37,
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "reciprocating_compressor_work",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_da64a4_e6f4c263",
+  "course_id": "MEX31",
+  "from_source": "src_da64a4af1021",
+  "title": "Impulse turbine force and momentum",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "impulse_reaction_stages",
+    "w": 0.5
+   },
+   {
+    "skill": "steam_velocity_triangles",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_da64a4_cb7b4685",
+  "course_id": "MEX31",
+  "from_source": "src_da64a4af1021",
+  "title": "Velocity triangles and blade work",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "steam_velocity_triangles",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_da64a4_f05ff43d",
+  "course_id": "MEX31",
+  "from_source": "src_da64a4af1021",
+  "title": "Diagram efficiency of impulse blading",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "steam_turbine_efficiency",
+    "w": 0.6
+   },
+   {
+    "skill": "steam_velocity_triangles",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_da64a4_a124b8df",
+  "course_id": "MEX31",
+  "from_source": "src_da64a4af1021",
+  "title": "Compounding and optimum blade speed ratio",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "velocity_pressure_compounding",
+    "w": 0.4
+   },
+   {
+    "skill": "steam_turbine_efficiency",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_da64a4_69329551",
+  "course_id": "MEX31",
+  "from_source": "src_da64a4af1021",
+  "title": "Worked impulse turbine blade problem",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "steam_velocity_triangles",
+    "w": 0.5
+   },
+   {
+    "skill": "steam_turbine_efficiency",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_fc1aef_c2bfb598",
+  "course_id": "MEX31",
+  "from_source": "src_fc1aefd5f161",
+  "title": "Air standard cycles versus real engines",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "air_standard_cycles",
+    "w": 0.6
+   },
+   {
+    "skill": "real_engine_cycles",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_fc1aef_28070002",
+  "course_id": "MEX31",
+  "from_source": "src_fc1aefd5f161",
+  "title": "Otto cycle schematic and ideal SI engine",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "air_standard_cycles",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_fc1aef_1c30fb1b",
+  "course_id": "MEX31",
+  "from_source": "src_fc1aefd5f161",
+  "title": "Otto cycle processes and efficiency",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "air_standard_cycles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_fc1aef_36be9776",
+  "course_id": "MEX31",
+  "from_source": "src_fc1aefd5f161",
+  "title": "Diesel cycle schematic and fuel injection",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "air_standard_cycles",
+    "w": 0.6
+   },
+   {
+    "skill": "engine_combustion_injection",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_fc1aef_293a2c75",
+  "course_id": "MEX31",
+  "from_source": "src_fc1aefd5f161",
+  "title": "Diesel cycle processes and efficiency",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "air_standard_cycles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_fc1aef_154723e5",
+  "course_id": "MEX31",
+  "from_source": "src_fc1aefd5f161",
+  "title": "Dual cycle processes and efficiency",
+  "pages": [
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "air_standard_cycles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_fc1aef_4608c386",
+  "course_id": "MEX31",
+  "from_source": "src_fc1aefd5f161",
+  "title": "Comparing Otto, Diesel and dual cycles",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "air_standard_cycles",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_fc1aef_7b0ff751",
+  "course_id": "MEX31",
+  "from_source": "src_fc1aefd5f161",
+  "title": "Heat transfer and finite combustion deviations",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "real_engine_cycles",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex31_fc1aef_69912b58",
+  "course_id": "MEX31",
+  "from_source": "src_fc1aefd5f161",
+  "title": "Crevice, blow-down and incomplete combustion losses",
+  "pages": [
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "real_engine_cycles",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

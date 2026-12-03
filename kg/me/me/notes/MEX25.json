@@ -1,0 +1,796 @@
+[
+ {
+  "id": "n_mex25_33514d_3098f78a",
+  "course_id": "MEX25",
+  "from_source": "src_33514da81cb3",
+  "title": "Axial bar, truss and conduction exercises",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "fem_static_structural",
+    "w": 0.7
+   },
+   {
+    "skill": "fem_thermal_analysis",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_33514d_fef850c4",
+  "course_id": "MEX25",
+  "from_source": "src_33514da81cb3",
+  "title": "Cantilever and continuous beam exercises",
+  "pages": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "fem_static_structural",
+    "w": 0.8
+   },
+   {
+    "skill": "fem_element_types",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_33514d_3e61503a",
+  "course_id": "MEX25",
+  "from_source": "src_33514da81cb3",
+  "title": "Plate with hole and symmetry exercises",
+  "pages": [
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "fem_static_structural",
+    "w": 0.6
+   },
+   {
+    "skill": "fem_element_types",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_33514d_c298d76a",
+  "course_id": "MEX25",
+  "from_source": "src_33514da81cb3",
+  "title": "Axisymmetric cylinder and thermal plate exercises",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "fem_thermal_analysis",
+    "w": 0.6
+   },
+   {
+    "skill": "fem_static_structural",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_33514d_ef5b0f65",
+  "course_id": "MEX25",
+  "from_source": "src_33514da81cb3",
+  "title": "Thermal stress, heat generation and modal exercises",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "fem_thermal_analysis",
+    "w": 0.4
+   },
+   {
+    "skill": "fem_dynamic_transient_response",
+    "w": 0.3
+   },
+   {
+    "skill": "fem_static_structural",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_33514d_bd893265",
+  "course_id": "MEX25",
+  "from_source": "src_33514da81cb3",
+  "title": "Harmonic, impulse and elasto-plastic exercises",
+  "pages": [
+   20,
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "fem_dynamic_transient_response",
+    "w": 0.6
+   },
+   {
+    "skill": "fem_static_structural",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_33514d_7959616a",
+  "course_id": "MEX25",
+  "from_source": "src_33514da81cb3",
+  "title": "Elasto-plastic plate with hole exercise",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "fem_static_structural",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_a73e22_4b9beeb8",
+  "course_id": "MEX25",
+  "from_source": "src_a73e220bc11a",
+  "title": "Why CFD: applications and motivation",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "cfd_governing_equations_boundary_conditions",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_a73e22_34aaad42",
+  "course_id": "MEX25",
+  "from_source": "src_a73e220bc11a",
+  "title": "CFD pre-processing workflow",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "cfd_governing_equations_boundary_conditions",
+    "w": 0.4
+   },
+   {
+    "skill": "cfd_grid_generation",
+    "w": 0.3
+   },
+   {
+    "skill": "cfd_discretisation_methods",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_a73e22_5660a4e0",
+  "course_id": "MEX25",
+  "from_source": "src_a73e220bc11a",
+  "title": "Finite volume discretisation of transport equation",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "cfd_discretisation_methods",
+    "w": 0.5
+   },
+   {
+    "skill": "cfd_solution_schemes_solvers",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_a73e22_6fbfaeec",
+  "course_id": "MEX25",
+  "from_source": "src_a73e220bc11a",
+  "title": "Post-processing tools and grid types",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "cfd_postprocessing_validation_grid_independence",
+    "w": 0.5
+   },
+   {
+    "skill": "cfd_grid_generation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_a73e22_f92f43bc",
+  "course_id": "MEX25",
+  "from_source": "src_a73e220bc11a",
+  "title": "Mesh quality: skewness, smoothness, aspect ratio",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "cfd_grid_generation",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_a73e22_920e7fe2",
+  "course_id": "MEX25",
+  "from_source": "src_a73e220bc11a",
+  "title": "Mesh errors, cell counts and initial conditions",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "cfd_grid_generation",
+    "w": 0.6
+   },
+   {
+    "skill": "cfd_solution_schemes_solvers",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_a73e22_f6ea77bf",
+  "course_id": "MEX25",
+  "from_source": "src_a73e220bc11a",
+  "title": "Boundary condition types, inlets and outlets",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "cfd_governing_equations_boundary_conditions",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_bfb4bf_0e9a642b",
+  "course_id": "MEX25",
+  "from_source": "src_bfb4bf947a26",
+  "title": "FEM overview and discretisation into elements",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "fem_error_convergence",
+    "w": 0.5
+   },
+   {
+    "skill": "fem_static_structural",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_bfb4bf_a7ceb3f5",
+  "course_id": "MEX25",
+  "from_source": "src_bfb4bf947a26",
+  "title": "Boundary, initial and eigenvalue problem types",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "fem_static_structural",
+    "w": 0.3
+   },
+   {
+    "skill": "fem_dynamic_transient_response",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_bfb4bf_6f52de01",
+  "course_id": "MEX25",
+  "from_source": "src_bfb4bf947a26",
+  "title": "Choosing 1D, 2D and 3D element types",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "fem_element_types",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_bfb4bf_bb27efbd",
+  "course_id": "MEX25",
+  "from_source": "src_bfb4bf947a26",
+  "title": "Special elements: mass, rigid and spring",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "fem_element_types",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_bfb4bf_e6adb805",
+  "course_id": "MEX25",
+  "from_source": "src_bfb4bf947a26",
+  "title": "Plane stress, plane strain, membrane and shell",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "fem_element_types",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_bfb4bf_94e94df3",
+  "course_id": "MEX25",
+  "from_source": "src_bfb4bf947a26",
+  "title": "Axisymmetric problems and boundary conditions",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "fem_thermal_analysis",
+    "w": 0.3
+   },
+   {
+    "skill": "fem_static_structural",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_bfb4bf_ee508df0",
+  "course_id": "MEX25",
+  "from_source": "src_bfb4bf947a26",
+  "title": "Meshing and polynomial shape functions",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "fem_element_types",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_bfb4bf_f002ad8e",
+  "course_id": "MEX25",
+  "from_source": "src_bfb4bf947a26",
+  "title": "3D elements and transient heat equation",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "fem_element_types",
+    "w": 0.3
+   },
+   {
+    "skill": "fem_thermal_analysis",
+    "w": 0.3
+   },
+   {
+    "skill": "fem_dynamic_transient_response",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_bfb4bf_a99d4fa4",
+  "course_id": "MEX25",
+  "from_source": "src_bfb4bf947a26",
+  "title": "Free and forced vibration, natural frequency",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "fem_dynamic_transient_response",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_bfb4bf_7cb21ea3",
+  "course_id": "MEX25",
+  "from_source": "src_bfb4bf947a26",
+  "title": "Forced vibration domains and design check",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "fem_dynamic_transient_response",
+    "w": 0.5
+   },
+   {
+    "skill": "fem_static_structural",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_509d17_23ca97d6",
+  "course_id": "MEX25",
+  "from_source": "src_509d17424f91",
+  "title": "Nodal temperature listing and heat maps",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fem_thermal_analysis",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_509d17_b6df6747",
+  "course_id": "MEX25",
+  "from_source": "src_509d17424f91",
+  "title": "Modal frequency table and displacement results",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "fem_dynamic_transient_response",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_509d17_8b954df5",
+  "course_id": "MEX25",
+  "from_source": "src_509d17424f91",
+  "title": "Displacement plots across modal steps",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "fem_dynamic_transient_response",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_509d17_e4078f2f",
+  "course_id": "MEX25",
+  "from_source": "src_509d17424f91",
+  "title": "POST26 amplitude and time-history plots",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "fem_dynamic_transient_response",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_6d83a5_2dca8c67",
+  "course_id": "MEX25",
+  "from_source": "src_6d83a55a769d",
+  "title": "Deformation and line stress results",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fem_static_structural",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_6d83a5_3106f5c1",
+  "course_id": "MEX25",
+  "from_source": "src_6d83a55a769d",
+  "title": "Shear force and bending moment path plots",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.6
+   },
+   {
+    "skill": "fem_static_structural",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_6d83a5_f9376c8b",
+  "course_id": "MEX25",
+  "from_source": "src_6d83a55a769d",
+  "title": "Deformed shape and stress listing",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "fem_static_structural",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_6d83a5_738a58f1",
+  "course_id": "MEX25",
+  "from_source": "src_6d83a55a769d",
+  "title": "Support reactions and beam force plots",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "fem_static_structural",
+    "w": 0.5
+   },
+   {
+    "skill": "sfd_bmd",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_6d83a5_79e8490c",
+  "course_id": "MEX25",
+  "from_source": "src_6d83a55a769d",
+  "title": "Analytical beam solution and boundary conditions",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "sfd_bmd",
+    "w": 0.5
+   },
+   {
+    "skill": "fem_static_structural",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex25_98e17b_ccfb49c9",
+  "course_id": "MEX25",
+  "from_source": "src_98e17b155713",
+  "title": "Stress contour reading in POST1",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fem_static_structural",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

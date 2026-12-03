@@ -1,0 +1,119 @@
+{
+ "course_id": "x_l1_core_cs",
+ "course_name": "Core CS",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_operating_systems",
+   "name": "Operating Systems",
+   "children": [
+    {
+     "id": "x_processes_and_threads",
+     "name": "Processes & threads",
+     "requires": [
+      "computer_registers",
+      "interrupts",
+      "x_concurrency_semaphores"
+     ]
+    },
+    {
+     "id": "x_operating_systems_scheduling",
+     "name": "Scheduling",
+     "requires": [
+      "x_processes_and_threads"
+     ]
+    },
+    {
+     "id": "x_memory_management",
+     "name": "Memory management",
+     "requires": [
+      "cache_basics",
+      "cache_replacement",
+      "memory_hierarchy"
+     ]
+    },
+    {
+     "id": "x_operating_systems_deadlocks",
+     "name": "Deadlocks",
+     "requires": [
+      "x_concurrency_semaphores"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_l2_computer_networks",
+   "name": "Computer Networks",
+   "children": [
+    {
+     "id": "x_tcp_ip",
+     "name": "TCP/IP"
+    },
+    {
+     "id": "x_http_https",
+     "name": "HTTP/HTTPS"
+    },
+    {
+     "id": "x_computer_networks_dns",
+     "name": "DNS"
+    },
+    {
+     "id": "x_osi_model",
+     "name": "OSI model"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_concurrency",
+   "name": "Concurrency",
+   "children": [
+    {
+     "id": "x_concurrency_multithreading",
+     "name": "Multithreading",
+     "requires": [
+      "pipeline_basics"
+     ]
+    },
+    {
+     "id": "x_locks_and_mutexes",
+     "name": "Locks & mutexes",
+     "requires": [
+      "x_race_conditions"
+     ]
+    },
+    {
+     "id": "x_concurrency_semaphores",
+     "name": "Semaphores",
+     "requires": [
+      "x_race_conditions"
+     ]
+    },
+    {
+     "id": "x_race_conditions",
+     "name": "Race conditions"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_computer_architecture",
+   "name": "Computer Architecture",
+   "children": [
+    {
+     "ref": "cache_memory"
+    },
+    {
+     "id": "x_memory_hierarchy",
+     "name": "Memory hierarchy"
+    },
+    {
+     "id": "x_computer_architecture_pipelining",
+     "name": "Pipelining"
+    }
+   ]
+  }
+ ]
+}

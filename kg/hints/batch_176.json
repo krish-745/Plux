@@ -1,0 +1,162 @@
+{
+  "q_mex04_other_29e6b8_3_a": {
+    "nudge": "A complete 3D free-body diagram of the bent rod lists vertex coordinates and shows all six ball-and-socket reactions plus cable tension.",
+    "step": "Assign (x, y, z) coordinates in cm to O, A, B, C, D, E, and F, then sketch the rod with A_x, A_y, A_z, E_x, E_y, E_z, T_DF, and the 300 N downward force at C."
+  },
+  "q_mex04_other_29e6b8_3_b": {
+    "nudge": "The unit vector from D to F is the displacement vector r_F - r_D divided by its Euclidean magnitude.",
+    "step": "Subtract D(16, 0, 24) from F(0, 11, 16), compute the magnitude sqrt(16^2 + 11^2 + 8^2), and divide each component by that length."
+  },
+  "q_mex04_other_29e6b8_3_c": {
+    "nudge": "The moment about A is r_C/A x F, and its scalar component along axis AE comes from dotting with unit vector lambda_AE.",
+    "step": "Convert r_C/A to meters, take the cross product with -300 j N for M_300,A, then dot that vector with lambda_AE = (-7i + 24k)/25."
+  },
+  "q_mex04_other_29e6b8_3_d": {
+    "nudge": "Writing a cable tension vector requires multiplying its unknown scalar magnitude |T_DF| by the unit direction vector along DF.",
+    "step": "Multiply |T_DF| by lambda_DF found in part (b) to express T_DF in i, j, k components with only |T_DF| unknown."
+  },
+  "q_mex04_other_29e6b8_3_e": {
+    "nudge": "Taking moments about the axis AE connecting both ball-and-socket supports eliminates all six unknown reactions at A and E.",
+    "step": "Compute lambda_AE . (r_D/A x T_DF) in terms of |T_DF|, add M_300,AE from part (c), set the sum to zero, and solve for |T_DF|."
+  },
+  "q_mex04_other_29e6b8_3_f": {
+    "nudge": "Counting support reactions against the six 3D rigid-body equilibrium equations reveals whether the constraints are determinate or redundant.",
+    "step": "Add the three reactions at A, three at E, and one cable tension (7 unknowns vs. 6 equations), and note that the axial redundancy along AE makes the system statically indeterminate and improperly constrained."
+  },
+  "q_mex04_other_2b738b_1_1": {
+    "nudge": "Average normal stress equals axial internal force divided by cross-sectional area, and each rod carries the cumulative load below it.",
+    "step": "Draw a section through AB (carrying 40 + 30 kN) and through BC (carrying 30 kN), then solve sigma = 4P / (pi d^2) for the minimum diameter of each rod."
+  },
+  "q_mex04_other_2b738b_1_10": {
+    "nudge": "Isolating the individual bars of the mechanism first yields the axial force in rod BE, which then sets the required area for +100 MPa stress.",
+    "step": "Take moments about D on bar CD to find pin force C, then take moments about A on bar AC to find F_BE, and divide F_BE by 100 MPa."
+  },
+  "q_mex04_other_2b738b_1_11": {
+    "nudge": "Tension members must be checked at the net section reduced by the pin hole, whereas compression members carry load across the gross area.",
+    "step": "Use overall equilibrium and FBD of DEF (with BE and CF as two-force members) to find F_BE and F_CF, then divide F_BE by gross area (2 x 4 in^2) and F_CF by net area 2(4 - 0.5) in^2."
+  },
+  "q_mex04_other_2b738b_1_12": {
+    "nudge": "A vertical method-of-sections cut through BD, BE, and CE isolates the diagonal force F_BE directly via vertical force equilibrium.",
+    "step": "Solve overall Sum(M_H) = 0 for support reaction A_y, cut through BD, BE, and CE, and apply Sum(F_y) = 0 on the left portion before dividing F_BE by 5.87 in^2."
+  },
+  "q_mex04_other_2b738b_1_13": {
+    "nudge": "Find the axle reaction on the tow bar from global equilibrium first, then isolate the arm-and-wheel units to solve for the hydraulic rod force.",
+    "step": "Compute W = 200g, take Sum(M_A) = 0 on the whole tow bar for wheel reaction R, take Sum(M_E) = 0 on DEF for F_CD, and divide by the 25 mm rod area."
+  },
+  "q_mex04_other_2b738b_1_14": {
+    "nudge": "Global moment equilibrium about the crank bearing gives the cylinder wall reaction H, and piston equilibrium relates P and rod force F_BC to H.",
+    "step": "Apply Sum(M_A) = 0 on the whole crank-rod-piston assembly to find H, use the two-force direction of BC in the piston force triangle for P and F_BC, then divide -F_BC by 450 mm^2."
+  },
+  "q_mex04_other_2b738b_1_15": {
+    "nudge": "Average direct shear stress equals the applied shear force divided by the area of the sheared plane.",
+    "step": "Multiply the 90 mm width by the 15 mm thickness of the dashed failure surface, convert to m^2, and divide the 8 kN failure force by that area."
+  },
+  "q_mex04_other_2b738b_1_16": {
+    "nudge": "Two plywood splice plates glued on both sides create four equal shear areas, so each glued patch resists one-half of the axial load.",
+    "step": "Set F = P/2 on each 4 in. wide patch, solve l = F / (tau * w) using tau = 120 psi, and add 2l plus the 1/4 in. gap for total length L."
+  },
+  "q_mex04_other_2b738b_1_17": {
+    "nudge": "Punching shear occurs along the cylindrical surface of thickness t and circumference pi*d; the smaller allowable load governs.",
+    "step": "Compute the cylindrical shear area pi*d*t for the steel rod head (d = 0.6 in, t = 0.4 in) and for the aluminum plate (d = 1.6 in, t = 0.25 in), multiply each by its allowable shear stress, and take the smaller P."
+  },
+  "q_mex04_other_2b738b_1_18": {
+    "nudge": "Count every glued finger surface parallel to the load; the total shear area is the number of surfaces times cut length d times plank thickness.",
+    "step": "Identify the 7 glued contact surfaces each of area d * 22 mm, set tau = P / (7 d t) equal to 820 kPa with P = 7.6 kN, and solve for d."
+  },
+  "q_mex04_other_2b738b_1_19": {
+    "nudge": "The axial load carried by the steel rod equals the bearing force transmitted through the annular contact area of the washer.",
+    "step": "Multiply the 35 MPa rod stress by the 22 mm rod area to get P, divide P by 5 MPa for the required annular area (pi/4)(d^2 - 0.025^2), and solve for outer diameter d."
+  },
+  "q_mex04_other_2b738b_1_2": {
+    "nudge": "Make imaginary cuts through the midsection of each welded rod to find its internal axial force before dividing by its circular area.",
+    "step": "Sum forces below the cut in BC (30 kN) and below the cut in AB (40 + 30 kN), then divide each internal force by (pi/4) d^2 using d_1 = 50 mm and d_2 = 30 mm."
+  },
+  "q_mex04_other_2b738b_1_20": {
+    "nudge": "Average bearing stress distributes the axial column force evenly over the rectangular contact footprint L x w.",
+    "step": "Divide the 20 kip column load by the 400 psi allowable bearing stress to get required area A_b, then divide by the 6 in. beam width to find L."
+  },
+  "q_mex04_other_2b738b_1_21": {
+    "nudge": "The maximum safe column load comes from the column's allowable normal stress and sets the minimum concrete bearing area.",
+    "step": "Multiply 30 ksi by the 11.7 in^2 column area to get P, divide P by the 3.0 ksi concrete bearing limit for the plate area a^2, and take the square root."
+  },
+  "q_mex04_other_2b738b_1_22": {
+    "nudge": "Bearing stress at the post-footing interface uses the post's 100 x 120 mm cross section, while soil bearing uses the square footing area b^2.",
+    "step": "Divide 40 kN by (0.100 x 0.120) m^2 for the concrete bearing stress, then divide 40 kN by 145 kPa and take the square root for footing side b."
+  },
+  "q_mex04_other_2b738b_1_23": {
+    "nudge": "Three different failure modes act on the pinned wood end: net-section tension across the hole, double-plane shear-out, and pin bearing on d*t.",
+    "step": "Use A_net = t(w - d) for normal stress, A_shear = 2bt for shear-out distance b, and A_b = dt for bearing stress with P = 1500 lb, t = 1 in, and d = 5/8 in."
+  },
+  "q_mex04_other_2b738b_1_24": {
+    "nudge": "Solve the two-force triangle at pin A first to find member force F_AB, then size the double-shear pin at B and check bearing.",
+    "step": "Use the isosceles triangle angles at theta = 40 deg and the law of sines at A for F_AB, solve F_AB / (2 * pi/4 d^2) = 120 MPa for d, and compute bearing in AB (t=16 mm) and each bracket (t=12 mm, F_AB/2)."
+  },
+  "q_mex04_other_2b738b_1_25": {
+    "nudge": "Express P in terms of F_AB from the force triangle at A, then find the smallest F_AB allowed by pin shear and both bearing limits.",
+    "step": "Apply the law of sines at theta = 60 deg to relate P to F_AB, compute the three limiting F_AB values (double shear in 10 mm pin, bearing on 16 mm AB, bearing on two 12 mm brackets), and scale the smallest to P."
+  },
+  "q_mex04_other_2b738b_1_26": {
+    "nudge": "The compressive stress in link AB determines the axial force P it carries, which then passes in single shear and bearing to the pins.",
+    "step": "Multiply 140 MPa by link area 50 x 6 mm^2 to find P, divide P by 80 MPa to get pin area (pi/4)d^2 for d, then compute bearing stress P / (d * t)."
+  },
+  "q_mex04_other_2b738b_1_27": {
+    "nudge": "Take moments about pin C on bar ABC to find the force carried by the double link BD, then evaluate double shear and bearing at B.",
+    "step": "Solve Sum(M_C) = 0 for F_BD, divide F_BD by 2 * (pi/4) d^2 for pin shear, divide (F_BD/2) by (d * 8 mm) for link BD bearing, and divide F_BD by (d * 10 mm) for bar ABC bearing."
+  },
+  "q_mex04_other_2b738b_1_28": {
+    "nudge": "Isolate member BCD with two-force member AB and pin reactions C_x, C_y, then find the resultant pin force C before computing bolt shear and bearing.",
+    "step": "Take Sum(M_C) = 0 on BCD for F_AB, solve Sum(F_x)=0 and Sum(F_y)=0 for C_x and C_y, take sqrt(C_x^2 + C_y^2), and divide by bolt area (d = 3/8 in) and bearing area d * (5/8 in)."
+  },
+  "q_mex04_other_2b738b_1_29": {
+    "nudge": "On an inclined plane whose normal makes angle theta with the axial load, normal stress scales with cos^2(theta) and shear stress with sin(2*theta)/2.",
+    "step": "Set theta = 90 - 60 = 30 deg, compute cross-sectional area A_0 = 5.0 x 3.0 in^2, and evaluate sigma = (P cos^2 theta)/A_0 and tau = (P sin 2*theta)/(2 A_0)."
+  },
+  "q_mex04_other_2b738b_1_3": {
+    "nudge": "Find the internal axial force in each rod in terms of P by making section cuts, then equate sigma_AB to 2 * sigma_BC.",
+    "step": "Note AB carries P in tension while BC carries (60 - P) kips in compression, divide each by its circular area (d = 2 in and 3 in), and solve sigma_AB = 2 * sigma_BC for P."
+  },
+  "q_mex04_other_2b738b_1_30": {
+    "nudge": "Invert the inclined-plane normal stress formula to find the load P limited by 75 psi tension, then evaluate the shear stress at that load.",
+    "step": "With theta = 30 deg and A_0 = 15 in^2, solve P = sigma * A_0 / cos^2(30 deg), and substitute that P into tau = P sin(60 deg) / (2 A_0)."
+  },
+  "q_mex04_other_2b738b_1_31": {
+    "nudge": "For a 45-degree scarf splice, cos^2(45 deg) and sin(90 deg)/2 are both equal to 1/2, making normal and shear stresses identical.",
+    "step": "Compute A_0 = 150 x 75 mm^2 in m^2, set theta = 45 deg, and evaluate (P cos^2 theta)/A_0 and (P sin 2*theta)/(2 A_0) with P = 11 kN."
+  },
+  "q_mex04_other_2b738b_1_32": {
+    "nudge": "Use the allowable shear stress on the 45-degree plane to back out the maximum safe load P, then compute the matching normal stress.",
+    "step": "With A_0 = 150 x 75 mm^2 and theta = 45 deg, solve P = 2 A_0 tau / sin(90 deg) for tau = 620 kPa, then evaluate P cos^2(45 deg) / A_0."
+  },
+  "q_mex04_other_2b738b_1_33": {
+    "nudge": "A helical weld at 25 degrees behaves like an oblique plane in an axially loaded hollow cylinder, where the tighter of normal or shear stress governs P.",
+    "step": "Compute the pipe annular area A_0 = pi(r_o^2 - r_i^2) with r_o = 6 in and r_i = 5.75 in, solve for P separately from sigma = 12 ksi and tau = 7.2 ksi at theta = 25 deg, and pick the smaller P."
+  },
+  "q_mex04_other_2b738b_1_34": {
+    "nudge": "Once the pipe's annular cross-sectional area A_0 is found, the oblique-plane formulas directly yield the normal and shear stresses along the 25-degree weld.",
+    "step": "Calculate A_0 = pi(6^2 - 5.75^2) in^2, then plug P = 66 kips and theta = 25 deg into sigma = P cos^2(theta) / A_0 and tau = P sin(2*theta) / (2 A_0)."
+  },
+  "q_mex04_other_2b738b_1_35": {
+    "nudge": "Under uniaxial compression, maximum normal stress occurs on the transverse plane (theta = 0) while maximum shear stress equals half that value on 45-degree planes.",
+    "step": "Compute A_0 = 140 x 140 mm^2, divide P = 1060 kN by A_0 for |sigma|_max at theta = 0 deg, and divide by 2 for tau_max at theta = 45 deg."
+  },
+  "q_mex04_other_2b738b_1_36": {
+    "nudge": "Maximum shear stress in a uniaxially loaded block equals P / (2 A_0) on 45-degree planes, where the normal stress also equals tau_max.",
+    "step": "Set 18 MPa = P / (2 * 0.140^2) to solve for P, note theta = 45 deg, evaluate sigma at 45 deg, and compute |sigma|_max = P / A_0 at theta = 0 deg."
+  },
+  "q_mex04_other_2b738b_1_37": {
+    "nudge": "Factor of safety equals the ultimate tensile load of link BC divided by the actual axial force in BC under the 16 kN load.",
+    "step": "Take Sum(M_A) = 0 on bar ACD to find F_BC, multiply 480 MPa by area 6 x 25 mm^2 for ultimate load F_U, and compute F_U / F_BC."
+  },
+  "q_mex04_other_2b738b_1_38": {
+    "nudge": "Multiply the working force in two-force link BC by the factor of safety 3 to find the required ultimate capacity and cross-sectional width.",
+    "step": "Solve Sum(M_A) = 0 on bar ACD for F_BC under P = 20 kN, multiply by 3 for F_U, divide by 450 MPa for required area A, and divide by 6 mm thickness."
+  },
+  "q_mex04_other_2b738b_1_39": {
+    "nudge": "Divide the test rod's ultimate load by its area and the factor of safety to get allowable stress, then size AC and AD from joint equilibrium.",
+    "step": "Use Sum(F_y) = 0 at joint C for F_AC and at joint D for F_AD, compute sigma_all = 29 kips / (3 * pi/4 * (3/4)^2), and solve d = sqrt(4F / (pi * sigma_all)) for each rod."
+  },
+  "q_mex04_other_2b738b_1_4": {
+    "nudge": "Section cuts through AB and BC give their internal axial forces for P = 40 kips, keeping careful track of tension versus compression.",
+    "step": "Compute F_AB = 40 kips (tension) and F_BC = 40 - 60 = -20 kips (compression), then divide each by (pi/4) d^2 with d_AB = 2 in and d_BC = 3 in."
+  }
+}

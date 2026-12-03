@@ -1,0 +1,831 @@
+{
+ "stems": [
+  {
+   "id": "q_csx38_ese2014_d78467_s1",
+   "from_source": "src_d78467c548d6",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_s3_c",
+   "from_source": "src_d78467c548d6",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_s4",
+   "from_source": "src_d78467c548d6",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_s5",
+   "from_source": "src_d78467c548d6",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx38_mse2014_9bc627_s3",
+   "from_source": "src_9bc62723e368",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx38_mse2014_9bc627_s4",
+   "from_source": "src_9bc62723e368",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_csx38_ese2014_d78467_1_a",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "1(a)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_ese2014_d78467_s1",
+   "tests": [
+    {
+     "skill": "audio_representation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_1_b",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "1(b)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_ese2014_d78467_s1",
+   "tests": [
+    {
+     "skill": "jpeg",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_1_c",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "1(c)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_ese2014_d78467_s1",
+   "tests": [
+    {
+     "skill": "video_compression_mpeg",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_1_e",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "1(e)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_ese2014_d78467_s1",
+   "tests": [
+    {
+     "skill": "p2p_applications",
+     "w": 0.6
+    },
+    {
+     "skill": "mm_qos",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_2_a",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "2(a)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "p2p_applications",
+     "w": 0.6
+    },
+    {
+     "skill": "streaming_protocols",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_2_b",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "2(b)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "p2p_applications",
+     "w": 0.6
+    },
+    {
+     "skill": "streaming_protocols",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_2_c",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "2(c)",
+   "marks": 10,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "p2p_applications",
+     "w": 0.5
+    },
+    {
+     "skill": "mm_qos",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_3_a",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "3(a)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "preferential_attachment",
+     "w": 0.5
+    },
+    {
+     "skill": "degree_distributions",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_3_b",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "3(b)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "small_world",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_3_c_i",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "3(c)(i)",
+   "marks": 2,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_ese2014_d78467_s3_c",
+   "tests": [
+    {
+     "skill": "preferential_attachment",
+     "w": 0.6
+    },
+    {
+     "skill": "degree_distributions",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_3_c_ii",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "3(c)(ii)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_ese2014_d78467_s3_c",
+   "tests": [
+    {
+     "skill": "preferential_attachment",
+     "w": 0.6
+    },
+    {
+     "skill": "degree_distributions",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_3_c_iii",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "3(c)(iii)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_ese2014_d78467_s3_c",
+   "tests": [
+    {
+     "skill": "preferential_attachment",
+     "w": 0.5
+    },
+    {
+     "skill": "degree_distributions",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_4_a",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "4(a)",
+   "marks": 8,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_ese2014_d78467_s4",
+   "tests": [
+    {
+     "skill": "centrality_measures",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_5_a",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "5(a)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_ese2014_d78467_s5",
+   "tests": [
+    {
+     "skill": "content_based_retrieval",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_5_b",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "5(b)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_ese2014_d78467_s5",
+   "tests": [
+    {
+     "skill": "content_based_retrieval",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_5_c",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "5(c)",
+   "marks": 6,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_ese2014_d78467_s5",
+   "tests": [
+    {
+     "skill": "content_based_retrieval",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_mse2014_9bc627_1_b",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_9bc62723e368",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "1(b)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mm_qos",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_mse2014_9bc627_1_c",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_9bc62723e368",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "1(c)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "udp",
+     "w": 0.5
+    },
+    {
+     "skill": "mm_qos",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_mse2014_9bc627_1_d",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_9bc62723e368",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "1(d)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "entropy_information",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_mse2014_9bc627_1_e",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_9bc62723e368",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "1(e)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "image_representation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_mse2014_9bc627_2_a",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_9bc62723e368",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "2(a)",
+   "marks": 8,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "image_representation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_mse2014_9bc627_2_b",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_9bc62723e368",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "2(b)",
+   "marks": 7,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "mm_storage_media",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_mse2014_9bc627_3_a",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_9bc62723e368",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "3(a)",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_mse2014_9bc627_s3",
+   "tests": [
+    {
+     "skill": "huffman_encoding",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_mse2014_9bc627_3_b",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_9bc62723e368",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "3(b)",
+   "marks": 7,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_mse2014_9bc627_s3",
+   "tests": [
+    {
+     "skill": "huffman_encoding",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_mse2014_9bc627_3_c",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_9bc62723e368",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "3(c)",
+   "marks": 8,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_mse2014_9bc627_s3",
+   "tests": [
+    {
+     "skill": "run_length_lzw",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_mse2014_9bc627_4_a",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_9bc62723e368",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "4(a)",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_mse2014_9bc627_s4",
+   "tests": [
+    {
+     "skill": "cdma_ofdm",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_mse2014_9bc627_4_b",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_9bc62723e368",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "4(b)",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_mse2014_9bc627_s4",
+   "tests": [
+    {
+     "skill": "cdma_ofdm",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_mse2014_9bc627_4_c",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_9bc62723e368",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "4(c)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_mse2014_9bc627_s4",
+   "tests": [
+    {
+     "skill": "cdma_ofdm",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx38_mse2014_9bc627_4_d",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_9bc62723e368",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "4(d)",
+   "marks": 4,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_mse2014_9bc627_s4",
+   "tests": [
+    {
+     "skill": "cdma_ofdm",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_csx38_ese2014_d78467_1_d",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "1(d)",
+   "marks": 3,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_ese2014_d78467_s1",
+   "missing": "tie strength, neighbourhood overlap"
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_4_b",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "4(b)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_ese2014_d78467_s4",
+   "missing": "tie strength, neighbourhood overlap"
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_4_c",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "4(c)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_ese2014_d78467_s4",
+   "missing": "clique percolation communities"
+  },
+  {
+   "id": "q_csx38_ese2014_d78467_4_d",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_d78467c548d6",
+   "exam": "ESE",
+   "year": 2014,
+   "number": "4(d)",
+   "marks": 4,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx38_ese2014_d78467_s4",
+   "missing": "n-cliques and n-clubs"
+  },
+  {
+   "id": "q_csx38_mse2014_9bc627_1_a",
+   "course_id": "CSX38",
+   "source_kind": "pyq",
+   "from_source": "src_9bc62723e368",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "1(a)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "cellular networks, frequency reuse"
+  }
+ ]
+}

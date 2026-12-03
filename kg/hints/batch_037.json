@@ -1,0 +1,202 @@
+{
+ "q_csx06_ese2014_f3a064_1_b": {
+  "nudge": "Write each problem as a yes or no question about its input.",
+  "step": "For each problem, state the input and the yes/no question. Then decide whether a short certificate exists and whether a known NP-complete problem reduces to it."
+ },
+ "q_csx06_ese2014_f3a064_2": {
+  "nudge": "Start with membership in NP, then reduce 3-SAT to the first problem.",
+  "step": "Show each problem has a short certificate that is checked in polynomial time. Map each clause to vertices and join compatible literals in different clauses. Use complements for independent set and vertex cover."
+ },
+ "q_csx06_ese2014_f3a064_3_a": {
+  "nudge": "Describe the input and the goal of the problem in your own words.",
+  "step": "Explain that a subsequence keeps the order of the original but may skip elements. Then state the goal over two sequences: find the longest sequence that is a subsequence of both."
+ },
+ "q_csx06_ese2014_f3a064_3_b": {
+  "nudge": "Think about the prefixes of each sequence, and a table indexed by them.",
+  "step": "Define the table over prefixes, write the match case and the mismatch case, fill the table in a set order, then trace back from the corner to recover one answer."
+ },
+ "q_csx06_ese2014_f3a064_4_a": {
+  "nudge": "Recall the three standard methods and what each one averages over.",
+  "step": "Name the aggregate, accounting and potential methods. For each, state the cost charged per insert, and check that the amortized cost is constant."
+ },
+ "q_csx06_ese2014_f3a064_4_b": {
+  "nudge": "Think about how many times each vertex and each edge is touched in BFS.",
+  "step": "Count the queue operations and the adjacency scans, then total them over all vertices and edges. Ask whether any special amortized method is needed."
+ },
+ "q_csx06_ese2014_f3a064_5_a": {
+  "nudge": "Name the three operations and what each one returns.",
+  "step": "Describe MAKE-SET, FIND-SET and UNION. Then state how union by rank and path compression change the cost of a sequence of operations."
+ },
+ "q_csx06_ese2014_f3a064_5_b": {
+  "nudge": "Count the sorting cost and the disjoint-set cost separately.",
+  "step": "Write the cost of sorting the edges, then the cost of the FIND and UNION calls over all edges. For a connected graph, compare which term grows faster."
+ },
+ "q_csx06_ese2014_f3a064_6_a": {
+  "nudge": "Compare the key that each algorithm uses when it updates a neighbour.",
+  "step": "Describe the shared loop: extract the vertex with the minimum key, then relax its neighbours. Write the update rule of each algorithm and say what its key measures."
+ },
+ "q_csx06_ese2014_f3a064_6_b": {
+  "nudge": "Think about the edge weights each algorithm allows and the queue each one uses.",
+  "step": "Compare the queue type, the weight assumption and the running time of each. Ask what BFS becomes when every edge weight is one."
+ },
+ "q_csx06_ese2014_f3a064_7_a": {
+  "nudge": "Describe each variant by how many sources and how many destinations it has.",
+  "step": "For each variant, state the source and destination sets. Name one algorithm or reduction that solves it."
+ },
+ "q_csx06_ese2014_f3a064_7_b": {
+  "nudge": "Name the data structures that hold the tentative distances, and the design technique used.",
+  "step": "Describe the distance array and the priority queue. Then identify the design technique from how the algorithm picks each vertex to finalise."
+ },
+ "q_csx06_ese2014_f3a064_7_c": {
+  "nudge": "Ask whether a shortest simple path ever needs to revisit a vertex, by the sign of the cycle.",
+  "step": "For each sign of cycle, decide what removing it from a path does to the weight. Ask whether a shortest path ever needs that cycle."
+ },
+ "q_csx06_ese2014_f3a064_7_d": {
+  "nudge": "Compare the two algorithms on negative edges and on their running times.",
+  "step": "State which algorithm allows negative edges, how each one handles them, and the running time of each with a binary heap or with plain relaxation."
+ },
+ "q_csx06_ese2014_f3a064_8": {
+  "nudge": "Recall how Johnson's algorithm changes the weights to remove negative values.",
+  "step": "Add a new source, run Bellman-Ford to get potentials, reweight every edge so none is negative, run Dijkstra from each vertex, then undo the reweighting. Give the total running time."
+ },
+ "q_csx06_ese2014_f3a064_9": {
+  "nudge": "Think about augmenting paths and residual capacities.",
+  "step": "Describe residual edges, augmenting by the bottleneck value, and the stopping rule. Explain why the final flow is maximum using a cut, and give the running time for integer capacities."
+ },
+ "q_csx06_ese2016_838e13_1_a": {
+  "nudge": "Compare how fast each recurrence grows: polynomial or exponential.",
+  "step": "Apply the master theorem to the first recurrence and check its regularity condition. Unroll the second to count how many doublings occur, then compare the two growth classes."
+ },
+ "q_csx06_ese2016_838e13_1_b": {
+  "nudge": "Think about what one depth-first search reveals about connectivity and cycles.",
+  "step": "Run DFS once from any vertex. Ask whether it reaches every vertex and whether it finds a back edge, then count the work done."
+ },
+ "q_csx06_ese2016_838e13_1_c": {
+  "nudge": "Think about what Bellman-Ford does after its usual number of passes.",
+  "step": "Check whether one more round of relaxation can still change any distance, and what that would signal. Then judge the claim in the question against that behaviour."
+ },
+ "q_csx06_ese2016_838e13_1_d": {
+  "nudge": "Recall the lower bound for comparison sorting, and how a BST gives sorted output.",
+  "step": "Consider the number of comparisons any comparison sort needs in the worst case. Then ask what an inorder walk of a BST would imply if the tree took linear comparisons."
+ },
+ "q_csx06_ese2016_838e13_1_e": {
+  "nudge": "Try the smallest directed graphs you can, such as one vertex with a self-loop.",
+  "step": "Run DFS on tiny directed graphs and check whether each edge becomes a tree edge when it is first examined."
+ },
+ "q_csx06_ese2016_838e13_1_f": {
+  "nudge": "Compare the order in which top-down and bottom-up methods meet subproblems.",
+  "step": "Consider when a memoised recursion reaches the small subproblems, and whether a large subproblem must wait for the smaller ones it depends on."
+ },
+ "q_csx06_ese2016_838e13_1_g": {
+  "nudge": "Think about what a non-tree edge in an undirected DFS can connect.",
+  "step": "Check whether a cross edge can occur in an undirected DFS, by asking what the search would have done when it met the other endpoint."
+ },
+ "q_csx06_ese2016_838e13_1_h": {
+  "nudge": "Test the claim with an easy NP problem, such as checking whether a number is even.",
+  "step": "Ask whether one NP problem solved fast forces every NP problem to be fast. Use what P equal to NP would imply, and what is currently known."
+ },
+ "q_csx06_ese2016_838e13_1_i": {
+  "nudge": "Think about what a polynomial reduction can do to the size of an instance.",
+  "step": "Consider the cost of reducing one NP-complete problem to another, and whether a linear bound for one problem carries over to all of them."
+ },
+ "q_csx06_ese2016_838e13_1_j": {
+  "nudge": "Try a small network in which every cut has capacity two.",
+  "step": "Look for an edge whose capacity increase could raise the maximum flow, by checking which cuts it touches. Test a tiny example with two parallel paths."
+ },
+ "q_csx06_ese2016_838e13_2_a": {
+  "nudge": "Divide both sides by n factorial and look at the ratio that results.",
+  "step": "Substitute T(n) equal to n factorial times S(n) to turn the recurrence into a simple linear one in S. Solve it using the starting value at n equal to zero."
+ },
+ "q_csx06_ese2016_838e13_2_c": {
+  "nudge": "Think about how one call to the given algorithm can answer a subset-sum question.",
+  "step": "Add one extra number chosen so that a partition splits the list at the right total. Handle a target above half the sum by using the complement set."
+ },
+ "q_csx06_ese2016_838e13_2_d": {
+  "nudge": "Process the vertices in topological order and carry a count forward.",
+  "step": "Sort the DAG topologically and set the count at s to one. Add counts along incoming edges in order, and explain why each path is counted exactly once."
+ },
+ "q_csx06_ese2016_838e13_3_a": {
+  "nudge": "Define a subproblem for each starting position, and combine answers from later positions.",
+  "step": "Let best(i) hold the length and the next index of the longest increasing subsequence starting at i. Use a memo table so each entry is computed once, then take the best start."
+ },
+ "q_csx06_ese2016_838e13_3_b": {
+  "nudge": "Run your recursion by hand on the example list.",
+  "step": "Compute the best values from the end of the list backwards, then follow the stored next pointers from the start with the largest length."
+ },
+ "q_csx06_ese2016_838e13_3_c": {
+  "nudge": "Count the number of subproblems and the work done for each one.",
+  "step": "Multiply the number of memoised subproblems by the scan cost per subproblem. Add the walk back along the pointers, then state the space used."
+ },
+ "q_csx06_ese2016_838e13_4": {
+  "nudge": "Recall how Kruskal chooses edges, then sort the example's weights.",
+  "step": "Describe the sort, then the union-find steps, and the cost of each. On the figure, read the weights carefully, list the edges in order, and skip any that close a cycle."
+ },
+ "q_csx06_ese2016_838e13_5": {
+  "nudge": "Show membership in NP first, then reduce a known NP-complete problem to 3-SAT.",
+  "step": "Explain the certificate and how it is checked. For hardness, turn each clause into three-literal clauses with new variables, and argue that both directions keep satisfiability."
+ },
+ "q_csx06_ese2016_838e13_6": {
+  "nudge": "Recall the prefix table that lets the search skip back after a mismatch.",
+  "step": "Build the prefix function of the pattern, then scan the text while tracking the longest matched prefix. Argue that the total number of steps is linear."
+ },
+ "q_csx06_ese2016_838e13_7": {
+  "nudge": "Think about the distances from both the source and the target.",
+  "step": "Compute shortest distances from s and from t. For each candidate road, combine them with its length to get the best route. Pick the best candidate and state the total running time."
+ },
+ "q_csx06_ese2016_838e13_8": {
+  "nudge": "Write each number in base n, using two digits.",
+  "step": "Split each value into a high digit and a low digit in base n, then run two stable counting sorts, the low digit first. Argue the total time is linear."
+ },
+ "q_csx06_ese2016_838e13_9": {
+  "nudge": "Think about which pairs of keys get compared during insertion.",
+  "step": "For sorted keys, find when a given pair is compared and what the probability is. Sum over all pairs, then use a harmonic sum to bound the total."
+ },
+ "q_csx06_ese2025_7618c3_1": {
+  "nudge": "Relate the two edges to a cycle with the current forest, and to a cut.",
+  "step": "Explain which edge closes a cycle with the forest so it is rejected, and why the other edge is the lightest across a cut. Cite both properties."
+ },
+ "q_csx06_ese2025_7618c3_10": {
+  "nudge": "Count each character, including spaces, before you merge anything.",
+  "step": "Merge the two lightest nodes repeatedly and label branches consistently. Then compute the cost as frequency times depth for each leaf. Tie-breaks can change the codes but not the total."
+ },
+ "q_csx06_ese2025_7618c3_11_i": {
+  "nudge": "Compare what each problem takes as input and what it returns.",
+  "step": "Contrast the goal of a spanning tree with the goal of shortest paths from one source. Use a small triangle to show that the two resulting trees can differ in total weight."
+ },
+ "q_csx06_ese2025_7618c3_11_ii": {
+  "nudge": "Think about when a finished distance could still be improved later.",
+  "step": "Describe the loop that extracts the minimum and relaxes edges. Explain why non-negative weights are needed, then build a small directed example where a negative edge breaks it."
+ },
+ "q_csx06_ese2025_7618c3_11_iii": {
+  "nudge": "Compare the algorithms by graph type, weight type and running time.",
+  "step": "Compare applicability to negative edges, the sparse versus dense cases, and the effort of implementation. Cite each algorithm's running time."
+ },
+ "q_csx06_ese2025_7618c3_12": {
+  "nudge": "List the five paradigms, and one classic problem for each.",
+  "step": "For each paradigm, state its core idea and a representative algorithm. Then compare their efficiency and the kinds of problems each one suits."
+ },
+ "q_csx06_ese2025_7618c3_13": {
+  "nudge": "Define the table over items and capacities.",
+  "step": "Give the recurrence for taking or skipping each item, and fill a small table by hand for a few items. Explain why the table gives the optimum, then test the greedy ratio rule on a small case."
+ },
+ "q_csx06_ese2025_7618c3_2": {
+  "nudge": "Think about the one cycle that a new edge creates with a tree.",
+  "step": "Explain why the new edge makes exactly one cycle with the tree. Then say when the heaviest edge on that cycle should be swapped out, using the cycle property."
+ },
+ "q_csx06_ese2025_7618c3_3": {
+  "nudge": "Compare what each representation stores as its size.",
+  "step": "Explain that a matrix always uses n squared cells, while a list's size grows with the number of edges. Use the stored list size to compare density without counting edges."
+ },
+ "q_csx06_ese2025_7618c3_4": {
+  "nudge": "Recall how a polynomial reduction transfers difficulty between problems.",
+  "step": "Define reduction and give a simple example between two problems. Then discuss whether efficient checking implies efficient solving, citing the P versus NP question."
+ },
+ "q_csx06_ese2025_7618c3_5": {
+  "nudge": "Look for a cut that bounds the flow, then build augmenting paths.",
+  "step": "Find a cut for an upper bound. Repeatedly augment along residual paths using the bottleneck value until none remain, and confirm with the set of vertices still reachable from the source."
+ },
+ "q_csx06_ese2025_7618c3_6": {
+  "nudge": "Compare the cost of each split point using the dimension formula.",
+  "step": "For the sub-chain of three matrices, compute the cost of each split from the outer dimensions. Add the sub-costs, then compare the totals for the two splits."
+ }
+}

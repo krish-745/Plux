@@ -1,0 +1,8223 @@
+{
+ "course": {
+  "id": "x_project_euler_problems",
+  "name": "Project Euler problems",
+  "url": null,
+  "licence": null,
+  "item": "project_euler:problems"
+ },
+ "resources": [
+  {
+   "id": "r_f9774d3ddd96",
+   "title": "Project Euler Problem 1",
+   "role": "practice",
+   "ord": 1,
+   "url": "https://projecteuler.net/problem=1",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f9774d3ddd96",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.6
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0daef9ca217",
+   "title": "Project Euler Problem 2",
+   "role": "practice",
+   "ord": 2,
+   "url": "https://projecteuler.net/problem=2",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f0daef9ca217",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.6
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9418f0cfffe",
+   "title": "Project Euler Problem 4",
+   "role": "practice",
+   "ord": 4,
+   "url": "https://projecteuler.net/problem=4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a9418f0cfffe",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb88b70bea87",
+   "title": "Project Euler Problem 5",
+   "role": "practice",
+   "ord": 5,
+   "url": "https://projecteuler.net/problem=5",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bb88b70bea87",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d6ace9e6c95",
+   "title": "Project Euler Problem 6",
+   "role": "practice",
+   "ord": 6,
+   "url": "https://projecteuler.net/problem=6",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6d6ace9e6c95",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.6
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb79d9f4a1d2",
+   "title": "Project Euler Problem 8",
+   "role": "practice",
+   "ord": 8,
+   "url": "https://projecteuler.net/problem=8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bb79d9f4a1d2",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9dad108b176",
+   "title": "Project Euler Problem 9",
+   "role": "practice",
+   "ord": 9,
+   "url": "https://projecteuler.net/problem=9",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b9dad108b176",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.6
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_becee1c26af1",
+   "title": "Project Euler Problem 11",
+   "role": "practice",
+   "ord": 11,
+   "url": "https://projecteuler.net/problem=11",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_becee1c26af1",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e34d62883d9",
+   "title": "Project Euler Problem 12",
+   "role": "practice",
+   "ord": 12,
+   "url": "https://projecteuler.net/problem=12",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3e34d62883d9",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39cd9551cede",
+   "title": "Project Euler Problem 13",
+   "role": "practice",
+   "ord": 13,
+   "url": "https://projecteuler.net/problem=13",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_39cd9551cede",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a35274a99d91",
+   "title": "Project Euler Problem 14",
+   "role": "practice",
+   "ord": 14,
+   "url": "https://projecteuler.net/problem=14",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a35274a99d91",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.5
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_842d89b8f8ea",
+   "title": "Project Euler Problem 15",
+   "role": "practice",
+   "ord": 15,
+   "url": "https://projecteuler.net/problem=15",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_842d89b8f8ea",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2178daa272fe",
+   "title": "Project Euler Problem 17",
+   "role": "practice",
+   "ord": 17,
+   "url": "https://projecteuler.net/problem=17",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2178daa272fe",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06544220d179",
+   "title": "Project Euler Problem 18",
+   "role": "practice",
+   "ord": 18,
+   "url": "https://projecteuler.net/problem=18",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_06544220d179",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_892914391046",
+   "title": "Project Euler Problem 19",
+   "role": "practice",
+   "ord": 19,
+   "url": "https://projecteuler.net/problem=19",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_892914391046",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5462226460eb",
+   "title": "Project Euler Problem 20",
+   "role": "practice",
+   "ord": 20,
+   "url": "https://projecteuler.net/problem=20",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5462226460eb",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e45c09756145",
+   "title": "Project Euler Problem 21",
+   "role": "practice",
+   "ord": 21,
+   "url": "https://projecteuler.net/problem=21",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e45c09756145",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.6
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49683a699990",
+   "title": "Project Euler Problem 22",
+   "role": "practice",
+   "ord": 22,
+   "url": "https://projecteuler.net/problem=22",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_49683a699990",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dfd816093b89",
+   "title": "Project Euler Problem 23",
+   "role": "practice",
+   "ord": 23,
+   "url": "https://projecteuler.net/problem=23",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dfd816093b89",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e60671fbd77",
+   "title": "Project Euler Problem 24",
+   "role": "practice",
+   "ord": 24,
+   "url": "https://projecteuler.net/problem=24",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3e60671fbd77",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d874fe6fa793",
+   "title": "Project Euler Problem 25",
+   "role": "practice",
+   "ord": 25,
+   "url": "https://projecteuler.net/problem=25",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d874fe6fa793",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ccde27c05084",
+   "title": "Project Euler Problem 26",
+   "role": "practice",
+   "ord": 26,
+   "url": "https://projecteuler.net/problem=26",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ccde27c05084",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48b6c7e2f6f0",
+   "title": "Project Euler Problem 27",
+   "role": "practice",
+   "ord": 27,
+   "url": "https://projecteuler.net/problem=27",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_48b6c7e2f6f0",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_57e0a148f0da",
+   "title": "Project Euler Problem 28",
+   "role": "practice",
+   "ord": 28,
+   "url": "https://projecteuler.net/problem=28",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_57e0a148f0da",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.6
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d79ca4d06a73",
+   "title": "Project Euler Problem 30",
+   "role": "practice",
+   "ord": 30,
+   "url": "https://projecteuler.net/problem=30",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d79ca4d06a73",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca1085f780f6",
+   "title": "Project Euler Problem 31",
+   "role": "practice",
+   "ord": 31,
+   "url": "https://projecteuler.net/problem=31",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ca1085f780f6",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d2887ab1f7f",
+   "title": "Project Euler Problem 32",
+   "role": "practice",
+   "ord": 32,
+   "url": "https://projecteuler.net/problem=32",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7d2887ab1f7f",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7fb4c3d9e5a0",
+   "title": "Project Euler Problem 33",
+   "role": "practice",
+   "ord": 33,
+   "url": "https://projecteuler.net/problem=33",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7fb4c3d9e5a0",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91557035e9bb",
+   "title": "Project Euler Problem 34",
+   "role": "practice",
+   "ord": 34,
+   "url": "https://projecteuler.net/problem=34",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_91557035e9bb",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_071e6b80568a",
+   "title": "Project Euler Problem 35",
+   "role": "practice",
+   "ord": 35,
+   "url": "https://projecteuler.net/problem=35",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_071e6b80568a",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_97e45b703bf6",
+   "title": "Project Euler Problem 36",
+   "role": "practice",
+   "ord": 36,
+   "url": "https://projecteuler.net/problem=36",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_97e45b703bf6",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cb75c81b4770",
+   "title": "Project Euler Problem 37",
+   "role": "practice",
+   "ord": 37,
+   "url": "https://projecteuler.net/problem=37",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cb75c81b4770",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_613ecc3320a0",
+   "title": "Project Euler Problem 38",
+   "role": "practice",
+   "ord": 38,
+   "url": "https://projecteuler.net/problem=38",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_613ecc3320a0",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e824bf3b787",
+   "title": "Project Euler Problem 39",
+   "role": "practice",
+   "ord": 39,
+   "url": "https://projecteuler.net/problem=39",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7e824bf3b787",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_20f904ae4c0d",
+   "title": "Project Euler Problem 40",
+   "role": "practice",
+   "ord": 40,
+   "url": "https://projecteuler.net/problem=40",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_20f904ae4c0d",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0bddce935150",
+   "title": "Project Euler Problem 41",
+   "role": "practice",
+   "ord": 41,
+   "url": "https://projecteuler.net/problem=41",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0bddce935150",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f034b37f0e1e",
+   "title": "Project Euler Problem 42",
+   "role": "practice",
+   "ord": 42,
+   "url": "https://projecteuler.net/problem=42",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f034b37f0e1e",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_file_text_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4a103b427fd",
+   "title": "Project Euler Problem 43",
+   "role": "practice",
+   "ord": 43,
+   "url": "https://projecteuler.net/problem=43",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f4a103b427fd",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_595ac9e4cf0e",
+   "title": "Project Euler Problem 44",
+   "role": "practice",
+   "ord": 44,
+   "url": "https://projecteuler.net/problem=44",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_595ac9e4cf0e",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.6
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6076c7a2f353",
+   "title": "Project Euler Problem 45",
+   "role": "practice",
+   "ord": 45,
+   "url": "https://projecteuler.net/problem=45",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6076c7a2f353",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4bef77dfb79d",
+   "title": "Project Euler Problem 46",
+   "role": "practice",
+   "ord": 46,
+   "url": "https://projecteuler.net/problem=46",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4bef77dfb79d",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c54f7935c46",
+   "title": "Project Euler Problem 47",
+   "role": "practice",
+   "ord": 47,
+   "url": "https://projecteuler.net/problem=47",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3c54f7935c46",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a54feec9ca65",
+   "title": "Project Euler Problem 49",
+   "role": "practice",
+   "ord": 49,
+   "url": "https://projecteuler.net/problem=49",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a54feec9ca65",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e0b10d6a97b",
+   "title": "Project Euler Problem 50",
+   "role": "practice",
+   "ord": 50,
+   "url": "https://projecteuler.net/problem=50",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1e0b10d6a97b",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2fa7e8887e63",
+   "title": "Project Euler Problem 51",
+   "role": "practice",
+   "ord": 51,
+   "url": "https://projecteuler.net/problem=51",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2fa7e8887e63",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2863e34d620f",
+   "title": "Project Euler Problem 52",
+   "role": "practice",
+   "ord": 52,
+   "url": "https://projecteuler.net/problem=52",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2863e34d620f",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da301fcfc430",
+   "title": "Project Euler Problem 53",
+   "role": "practice",
+   "ord": 53,
+   "url": "https://projecteuler.net/problem=53",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_da301fcfc430",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.6
+    },
+    {
+     "skill": "binomial_theorem",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27807bd86655",
+   "title": "Project Euler Problem 55",
+   "role": "practice",
+   "ord": 55,
+   "url": "https://projecteuler.net/problem=55",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_27807bd86655",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_83ea794bc58b",
+   "title": "Project Euler Problem 57",
+   "role": "practice",
+   "ord": 57,
+   "url": "https://projecteuler.net/problem=57",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_83ea794bc58b",
+   "covers": [
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8819b20baacf",
+   "title": "Project Euler Problem 59",
+   "role": "practice",
+   "ord": 59,
+   "url": "https://projecteuler.net/problem=59",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8819b20baacf",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.6
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1d859b22998",
+   "title": "Project Euler Problem 61",
+   "role": "practice",
+   "ord": 61,
+   "url": "https://projecteuler.net/problem=61",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d1d859b22998",
+   "covers": [
+    {
+     "skill": "dfs",
+     "w": 0.4
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4fa0ea110afe",
+   "title": "Project Euler Problem 65",
+   "role": "practice",
+   "ord": 65,
+   "url": "https://projecteuler.net/problem=65",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4fa0ea110afe",
+   "covers": [
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_892b1d821f5f",
+   "title": "Project Euler Problem 67",
+   "role": "practice",
+   "ord": 67,
+   "url": "https://projecteuler.net/problem=67",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_892b1d821f5f",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_file_text_io",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8775697658c0",
+   "title": "Project Euler Problem 68",
+   "role": "practice",
+   "ord": 68,
+   "url": "https://projecteuler.net/problem=68",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8775697658c0",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.3
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6ac9e578460",
+   "title": "Project Euler Problem 69",
+   "role": "practice",
+   "ord": 69,
+   "url": "https://projecteuler.net/problem=69",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b6ac9e578460",
+   "covers": [
+    {
+     "skill": "fermat_euler",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e3f7967d40d",
+   "title": "Project Euler Problem 70",
+   "role": "practice",
+   "ord": 70,
+   "url": "https://projecteuler.net/problem=70",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0e3f7967d40d",
+   "covers": [
+    {
+     "skill": "fermat_euler",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_730b9c786077",
+   "title": "Project Euler Problem 71",
+   "role": "practice",
+   "ord": 71,
+   "url": "https://projecteuler.net/problem=71",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_730b9c786077",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3481c4ddf76",
+   "title": "Project Euler Problem 72",
+   "role": "practice",
+   "ord": 72,
+   "url": "https://projecteuler.net/problem=72",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f3481c4ddf76",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    },
+    {
+     "skill": "fermat_euler",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9897fe11d8c9",
+   "title": "Project Euler Problem 73",
+   "role": "practice",
+   "ord": 73,
+   "url": "https://projecteuler.net/problem=73",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9897fe11d8c9",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6afefca9156e",
+   "title": "Project Euler Problem 74",
+   "role": "practice",
+   "ord": 74,
+   "url": "https://projecteuler.net/problem=74",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6afefca9156e",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf60a4447e8e",
+   "title": "Project Euler Problem 75",
+   "role": "practice",
+   "ord": 75,
+   "url": "https://projecteuler.net/problem=75",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cf60a4447e8e",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.4
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c31cd4589fe",
+   "title": "Project Euler Problem 76",
+   "role": "practice",
+   "ord": 76,
+   "url": "https://projecteuler.net/problem=76",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5c31cd4589fe",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e582439b788",
+   "title": "Project Euler Problem 77",
+   "role": "practice",
+   "ord": 77,
+   "url": "https://projecteuler.net/problem=77",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1e582439b788",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_470c37fa727c",
+   "title": "Project Euler Problem 78",
+   "role": "practice",
+   "ord": 78,
+   "url": "https://projecteuler.net/problem=78",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_470c37fa727c",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf68e1e39229",
+   "title": "Project Euler Problem 79",
+   "role": "practice",
+   "ord": 79,
+   "url": "https://projecteuler.net/problem=79",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bf68e1e39229",
+   "covers": [
+    {
+     "skill": "topological_sort",
+     "w": 0.6
+    },
+    {
+     "skill": "c_file_text_io",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_58881daf82f8",
+   "title": "Project Euler Problem 81",
+   "role": "practice",
+   "ord": 81,
+   "url": "https://projecteuler.net/problem=81",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_58881daf82f8",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_042607745bb2",
+   "title": "Project Euler Problem 82",
+   "role": "practice",
+   "ord": 82,
+   "url": "https://projecteuler.net/problem=82",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_042607745bb2",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4979bb73157",
+   "title": "Project Euler Problem 83",
+   "role": "practice",
+   "ord": 83,
+   "url": "https://projecteuler.net/problem=83",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a4979bb73157",
+   "covers": [
+    {
+     "skill": "dijkstra",
+     "w": 0.6
+    },
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1258fa887c45",
+   "title": "Project Euler Problem 85",
+   "role": "practice",
+   "ord": 85,
+   "url": "https://projecteuler.net/problem=85",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1258fa887c45",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.4
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3be875b1eb0",
+   "title": "Project Euler Problem 87",
+   "role": "practice",
+   "ord": 87,
+   "url": "https://projecteuler.net/problem=87",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b3be875b1eb0",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8fd88e1bd6bc",
+   "title": "Project Euler Problem 89",
+   "role": "practice",
+   "ord": 89,
+   "url": "https://projecteuler.net/problem=89",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8fd88e1bd6bc",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_file_text_io",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90473c58bc26",
+   "title": "Project Euler Problem 90",
+   "role": "practice",
+   "ord": 90,
+   "url": "https://projecteuler.net/problem=90",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_90473c58bc26",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91045d0dbc25",
+   "title": "Project Euler Problem 91",
+   "role": "practice",
+   "ord": 91,
+   "url": "https://projecteuler.net/problem=91",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_91045d0dbc25",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.5
+    },
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bfe12a3dbdf7",
+   "title": "Project Euler Problem 92",
+   "role": "practice",
+   "ord": 92,
+   "url": "https://projecteuler.net/problem=92",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bfe12a3dbdf7",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_984106579c7a",
+   "title": "Project Euler Problem 93",
+   "role": "practice",
+   "ord": 93,
+   "url": "https://projecteuler.net/problem=93",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_984106579c7a",
+   "covers": [
+    {
+     "skill": "c_operator_precedence",
+     "w": 0.4
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_315484b90439",
+   "title": "Project Euler Problem 95",
+   "role": "practice",
+   "ord": 95,
+   "url": "https://projecteuler.net/problem=95",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_315484b90439",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87ca3bdd78e5",
+   "title": "Project Euler Problem 96",
+   "role": "practice",
+   "ord": 96,
+   "url": "https://projecteuler.net/problem=96",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_87ca3bdd78e5",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.5
+    },
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b264bffe11c",
+   "title": "Project Euler Problem 97",
+   "role": "practice",
+   "ord": 97,
+   "url": "https://projecteuler.net/problem=97",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9b264bffe11c",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41f2013087e9",
+   "title": "Project Euler Problem 98",
+   "role": "practice",
+   "ord": 98,
+   "url": "https://projecteuler.net/problem=98",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_41f2013087e9",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_file_text_io",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_111ed6ed0b67",
+   "title": "Project Euler Problem 100",
+   "role": "practice",
+   "ord": 100,
+   "url": "https://projecteuler.net/problem=100",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_111ed6ed0b67",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b049b968daf0",
+   "title": "Project Euler Problem 101",
+   "role": "practice",
+   "ord": 101,
+   "url": "https://projecteuler.net/problem=101",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b049b968daf0",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06b0de0cab8e",
+   "title": "Project Euler Problem 102",
+   "role": "practice",
+   "ord": 102,
+   "url": "https://projecteuler.net/problem=102",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_06b0de0cab8e",
+   "covers": [
+    {
+     "skill": "c_file_text_io",
+     "w": 0.3
+    },
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36bc3677975c",
+   "title": "Project Euler Problem 103",
+   "role": "practice",
+   "ord": 103,
+   "url": "https://projecteuler.net/problem=103",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_36bc3677975c",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 0.6
+    },
+    {
+     "skill": "x_recursion_and_backtracking_subsets",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ace4cbcd72d5",
+   "title": "Project Euler Problem 104",
+   "role": "practice",
+   "ord": 104,
+   "url": "https://projecteuler.net/problem=104",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ace4cbcd72d5",
+   "covers": [
+    {
+     "skill": "recursion_vs_iteration",
+     "w": 0.4
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_98d2cea6b8d1",
+   "title": "Project Euler Problem 105",
+   "role": "practice",
+   "ord": 105,
+   "url": "https://projecteuler.net/problem=105",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_98d2cea6b8d1",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arrays_in_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5cf78eb97e58",
+   "title": "Project Euler Problem 106",
+   "role": "practice",
+   "ord": 106,
+   "url": "https://projecteuler.net/problem=106",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5cf78eb97e58",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ea6805367d6",
+   "title": "Project Euler Problem 107",
+   "role": "practice",
+   "ord": 107,
+   "url": "https://projecteuler.net/problem=107",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0ea6805367d6",
+   "covers": [
+    {
+     "skill": "kruskal_mst",
+     "w": 0.5
+    },
+    {
+     "skill": "prim_mst",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0afe02980af",
+   "title": "Project Euler Problem 108",
+   "role": "practice",
+   "ord": 108,
+   "url": "https://projecteuler.net/problem=108",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c0afe02980af",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec023149e34a",
+   "title": "Project Euler Problem 109",
+   "role": "practice",
+   "ord": 109,
+   "url": "https://projecteuler.net/problem=109",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ec023149e34a",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.5
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33d34a09cf44",
+   "title": "Project Euler Problem 110",
+   "role": "practice",
+   "ord": 110,
+   "url": "https://projecteuler.net/problem=110",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_33d34a09cf44",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15fbcaa696f2",
+   "title": "Project Euler Problem 111",
+   "role": "practice",
+   "ord": 111,
+   "url": "https://projecteuler.net/problem=111",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_15fbcaa696f2",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.5
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d6ffbc7d27d",
+   "title": "Project Euler Problem 112",
+   "role": "practice",
+   "ord": 112,
+   "url": "https://projecteuler.net/problem=112",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9d6ffbc7d27d",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.5
+    },
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_305bd693169a",
+   "title": "Project Euler Problem 113",
+   "role": "practice",
+   "ord": 113,
+   "url": "https://projecteuler.net/problem=113",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_305bd693169a",
+   "covers": [
+    {
+     "skill": "binomial_theorem",
+     "w": 0.5
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_829e4a4776de",
+   "title": "Project Euler Problem 114",
+   "role": "practice",
+   "ord": 114,
+   "url": "https://projecteuler.net/problem=114",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_829e4a4776de",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76b88abfb844",
+   "title": "Project Euler Problem 115",
+   "role": "practice",
+   "ord": 115,
+   "url": "https://projecteuler.net/problem=115",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_76b88abfb844",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06eafc03160a",
+   "title": "Project Euler Problem 116",
+   "role": "practice",
+   "ord": 116,
+   "url": "https://projecteuler.net/problem=116",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_06eafc03160a",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b7d68b16ba9a",
+   "title": "Project Euler Problem 117",
+   "role": "practice",
+   "ord": 117,
+   "url": "https://projecteuler.net/problem=117",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b7d68b16ba9a",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d00821724ed6",
+   "title": "Project Euler Problem 118",
+   "role": "practice",
+   "ord": 118,
+   "url": "https://projecteuler.net/problem=118",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d00821724ed6",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d0b99068150",
+   "title": "Project Euler Problem 119",
+   "role": "practice",
+   "ord": 119,
+   "url": "https://projecteuler.net/problem=119",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8d0b99068150",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2dba393b0fb5",
+   "title": "Project Euler Problem 120",
+   "role": "practice",
+   "ord": 120,
+   "url": "https://projecteuler.net/problem=120",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2dba393b0fb5",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "binomial_theorem",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_654746c6886f",
+   "title": "Project Euler Problem 121",
+   "role": "practice",
+   "ord": 121,
+   "url": "https://projecteuler.net/problem=121",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_654746c6886f",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0699f9717e2d",
+   "title": "Project Euler Problem 122",
+   "role": "practice",
+   "ord": 122,
+   "url": "https://projecteuler.net/problem=122",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0699f9717e2d",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.4
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eebcac1eb9ef",
+   "title": "Project Euler Problem 123",
+   "role": "practice",
+   "ord": 123,
+   "url": "https://projecteuler.net/problem=123",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eebcac1eb9ef",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "binomial_theorem",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_08421e760ceb",
+   "title": "Project Euler Problem 124",
+   "role": "practice",
+   "ord": 124,
+   "url": "https://projecteuler.net/problem=124",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_08421e760ceb",
+   "covers": [
+    {
+     "skill": "sort_properties",
+     "w": 0.4
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_719f7bcedd83",
+   "title": "Project Euler Problem 125",
+   "role": "practice",
+   "ord": 125,
+   "url": "https://projecteuler.net/problem=125",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_719f7bcedd83",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d519edf091b",
+   "title": "Project Euler Problem 127",
+   "role": "practice",
+   "ord": 127,
+   "url": "https://projecteuler.net/problem=127",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6d519edf091b",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e4205d4a6db",
+   "title": "Project Euler Problem 129",
+   "role": "practice",
+   "ord": 129,
+   "url": "https://projecteuler.net/problem=129",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3e4205d4a6db",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.6
+    },
+    {
+     "skill": "fermat_euler",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d57403dd66fb",
+   "title": "Project Euler Problem 130",
+   "role": "practice",
+   "ord": 130,
+   "url": "https://projecteuler.net/problem=130",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d57403dd66fb",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "fermat_euler",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e6294a04547",
+   "title": "Project Euler Problem 132",
+   "role": "practice",
+   "ord": 132,
+   "url": "https://projecteuler.net/problem=132",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5e6294a04547",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "fermat_euler",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f32363489878",
+   "title": "Project Euler Problem 133",
+   "role": "practice",
+   "ord": 133,
+   "url": "https://projecteuler.net/problem=133",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f32363489878",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.6
+    },
+    {
+     "skill": "fermat_euler",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad9091c1a250",
+   "title": "Project Euler Problem 134",
+   "role": "practice",
+   "ord": 134,
+   "url": "https://projecteuler.net/problem=134",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ad9091c1a250",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.6
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f7972f146f5d",
+   "title": "Project Euler Problem 137",
+   "role": "practice",
+   "ord": 137,
+   "url": "https://projecteuler.net/problem=137",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f7972f146f5d",
+   "covers": [
+    {
+     "skill": "generating_functions",
+     "w": 0.7
+    },
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_70c5f5713a0b",
+   "title": "Project Euler Problem 140",
+   "role": "practice",
+   "ord": 140,
+   "url": "https://projecteuler.net/problem=140",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_70c5f5713a0b",
+   "covers": [
+    {
+     "skill": "generating_functions",
+     "w": 0.6
+    },
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c08d00b36b9b",
+   "title": "Project Euler Problem 141",
+   "role": "practice",
+   "ord": 141,
+   "url": "https://projecteuler.net/problem=141",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c08d00b36b9b",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.7
+    },
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0bf4976d24a",
+   "title": "Project Euler Problem 145",
+   "role": "practice",
+   "ord": 145,
+   "url": "https://projecteuler.net/problem=145",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f0bf4976d24a",
+   "covers": [
+    {
+     "skill": "x_1d_2d_dp",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b4335b2c662",
+   "title": "Project Euler Problem 146",
+   "role": "practice",
+   "ord": 146,
+   "url": "https://projecteuler.net/problem=146",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7b4335b2c662",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb64ff64bff6",
+   "title": "Project Euler Problem 148",
+   "role": "practice",
+   "ord": 148,
+   "url": "https://projecteuler.net/problem=148",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bb64ff64bff6",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "binomial_theorem",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8c2075ea1da",
+   "title": "Project Euler Problem 149",
+   "role": "practice",
+   "ord": 149,
+   "url": "https://projecteuler.net/problem=149",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e8c2075ea1da",
+   "covers": [
+    {
+     "skill": "x_kadane_s_algorithm",
+     "w": 0.7
+    },
+    {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ece3f615516",
+   "title": "Project Euler Problem 150",
+   "role": "practice",
+   "ord": 150,
+   "url": "https://projecteuler.net/problem=150",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7ece3f615516",
+   "covers": [
+    {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a90d6520b4f4",
+   "title": "Project Euler Problem 151",
+   "role": "practice",
+   "ord": 151,
+   "url": "https://projecteuler.net/problem=151",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a90d6520b4f4",
+   "covers": [
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d103487e4dd",
+   "title": "Project Euler Problem 152",
+   "role": "practice",
+   "ord": 152,
+   "url": "https://projecteuler.net/problem=152",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1d103487e4dd",
+   "covers": [
+    {
+     "skill": "x_recursion_and_backtracking_subsets",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52a6e8c88673",
+   "title": "Project Euler Problem 153",
+   "role": "practice",
+   "ord": 153,
+   "url": "https://projecteuler.net/problem=153",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_52a6e8c88673",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6a106a9b6d9",
+   "title": "Project Euler Problem 154",
+   "role": "practice",
+   "ord": 154,
+   "url": "https://projecteuler.net/problem=154",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f6a106a9b6d9",
+   "covers": [
+    {
+     "skill": "binomial_theorem",
+     "w": 0.6
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d6d3ade91f5",
+   "title": "Project Euler Problem 155",
+   "role": "practice",
+   "ord": 155,
+   "url": "https://projecteuler.net/problem=155",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4d6d3ade91f5",
+   "covers": [
+    {
+     "skill": "x_recursion_and_backtracking_subsets",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b38e0512c22",
+   "title": "Project Euler Problem 156",
+   "role": "practice",
+   "ord": 156,
+   "url": "https://projecteuler.net/problem=156",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4b38e0512c22",
+   "covers": [
+    {
+     "skill": "x_1d_2d_dp",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2449ff92db91",
+   "title": "Project Euler Problem 157",
+   "role": "practice",
+   "ord": 157,
+   "url": "https://projecteuler.net/problem=157",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2449ff92db91",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4e4d47c648e2",
+   "title": "Project Euler Problem 158",
+   "role": "practice",
+   "ord": 158,
+   "url": "https://projecteuler.net/problem=158",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4e4d47c648e2",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.6
+    },
+    {
+     "skill": "inclusion_exclusion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb7825951060",
+   "title": "Project Euler Problem 160",
+   "role": "practice",
+   "ord": 160,
+   "url": "https://projecteuler.net/problem=160",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fb7825951060",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37f81328d933",
+   "title": "Project Euler Problem 161",
+   "role": "practice",
+   "ord": 161,
+   "url": "https://projecteuler.net/problem=161",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_37f81328d933",
+   "covers": [
+    {
+     "skill": "x_bitmask_dp",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fdb76915f08e",
+   "title": "Project Euler Problem 162",
+   "role": "practice",
+   "ord": 162,
+   "url": "https://projecteuler.net/problem=162",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fdb76915f08e",
+   "covers": [
+    {
+     "skill": "inclusion_exclusion",
+     "w": 0.7
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd1182cba4b9",
+   "title": "Project Euler Problem 166",
+   "role": "practice",
+   "ord": 166,
+   "url": "https://projecteuler.net/problem=166",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bd1182cba4b9",
+   "covers": [
+    {
+     "skill": "x_recursion_and_backtracking_sudoku",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_007d09eac997",
+   "title": "Project Euler Problem 168",
+   "role": "practice",
+   "ord": 168,
+   "url": "https://projecteuler.net/problem=168",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_007d09eac997",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e32d9f3e5d3",
+   "title": "Project Euler Problem 169",
+   "role": "practice",
+   "ord": 169,
+   "url": "https://projecteuler.net/problem=169",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5e32d9f3e5d3",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17ea1d5a1c16",
+   "title": "Project Euler Problem 171",
+   "role": "practice",
+   "ord": 171,
+   "url": "https://projecteuler.net/problem=171",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_17ea1d5a1c16",
+   "covers": [
+    {
+     "skill": "x_1d_2d_dp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61775aeaec1e",
+   "title": "Project Euler Problem 175",
+   "role": "practice",
+   "ord": 175,
+   "url": "https://projecteuler.net/problem=175",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_61775aeaec1e",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_07dd478bcc91",
+   "title": "Project Euler Problem 178",
+   "role": "practice",
+   "ord": 178,
+   "url": "https://projecteuler.net/problem=178",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_07dd478bcc91",
+   "covers": [
+    {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5679cd0b3769",
+   "title": "Project Euler Problem 179",
+   "role": "practice",
+   "ord": 179,
+   "url": "https://projecteuler.net/problem=179",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5679cd0b3769",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d33d28a5c04c",
+   "title": "Project Euler Problem 181",
+   "role": "practice",
+   "ord": 181,
+   "url": "https://projecteuler.net/problem=181",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d33d28a5c04c",
+   "covers": [
+    {
+     "skill": "generating_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e01398ecc1a4",
+   "title": "Project Euler Problem 182",
+   "role": "practice",
+   "ord": 182,
+   "url": "https://projecteuler.net/problem=182",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e01398ecc1a4",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "fermat_euler",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3bcc0806127",
+   "title": "Project Euler Problem 185",
+   "role": "practice",
+   "ord": 185,
+   "url": "https://projecteuler.net/problem=185",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d3bcc0806127",
+   "covers": [
+    {
+     "skill": "x_recursion_and_backtracking_sudoku",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9bd911281a23",
+   "title": "Project Euler Problem 186",
+   "role": "practice",
+   "ord": 186,
+   "url": "https://projecteuler.net/problem=186",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9bd911281a23",
+   "covers": [
+    {
+     "skill": "disjoint_set_union",
+     "w": 0.6
+    },
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5e072972625",
+   "title": "Project Euler Problem 187",
+   "role": "practice",
+   "ord": 187,
+   "url": "https://projecteuler.net/problem=187",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f5e072972625",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a0a68b71eed9",
+   "title": "Project Euler Problem 188",
+   "role": "practice",
+   "ord": 188,
+   "url": "https://projecteuler.net/problem=188",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a0a68b71eed9",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "fermat_euler",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e3482ddc234",
+   "title": "Project Euler Problem 189",
+   "role": "practice",
+   "ord": 189,
+   "url": "https://projecteuler.net/problem=189",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6e3482ddc234",
+   "covers": [
+    {
+     "skill": "vertex_colouring",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16ca345de830",
+   "title": "Project Euler Problem 190",
+   "role": "practice",
+   "ord": 190,
+   "url": "https://projecteuler.net/problem=190",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_16ca345de830",
+   "covers": [
+    {
+     "skill": "lagrange_multipliers",
+     "w": 0.6
+    },
+    {
+     "skill": "constrained_optimization_kkt",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_959d62d5ff7d",
+   "title": "Project Euler Problem 191",
+   "role": "practice",
+   "ord": 191,
+   "url": "https://projecteuler.net/problem=191",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_959d62d5ff7d",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e286375919b1",
+   "title": "Project Euler Problem 193",
+   "role": "practice",
+   "ord": 193,
+   "url": "https://projecteuler.net/problem=193",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e286375919b1",
+   "covers": [
+    {
+     "skill": "inclusion_exclusion",
+     "w": 0.6
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4cb99a524e28",
+   "title": "Project Euler Problem 194",
+   "role": "practice",
+   "ord": 194,
+   "url": "https://projecteuler.net/problem=194",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4cb99a524e28",
+   "covers": [
+    {
+     "skill": "vertex_colouring",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_75e606c50eab",
+   "title": "Project Euler Problem 200",
+   "role": "practice",
+   "ord": 200,
+   "url": "https://projecteuler.net/problem=200",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_75e606c50eab",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2af35ace89f",
+   "title": "Project Euler Problem 201",
+   "role": "practice",
+   "ord": 201,
+   "url": "https://projecteuler.net/problem=201",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a2af35ace89f",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ebdfc51d611",
+   "title": "Project Euler Problem 202",
+   "role": "practice",
+   "ord": 202,
+   "url": "https://projecteuler.net/problem=202",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2ebdfc51d611",
+   "covers": [
+    {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d2c65c6f348",
+   "title": "Project Euler Problem 203",
+   "role": "practice",
+   "ord": 203,
+   "url": "https://projecteuler.net/problem=203",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8d2c65c6f348",
+   "covers": [
+    {
+     "skill": "binomial_theorem",
+     "w": 0.5
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c68f2a8c5f01",
+   "title": "Project Euler Problem 205",
+   "role": "practice",
+   "ord": 205,
+   "url": "https://projecteuler.net/problem=205",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c68f2a8c5f01",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d13eca9fe66b",
+   "title": "Project Euler Problem 209",
+   "role": "practice",
+   "ord": 209,
+   "url": "https://projecteuler.net/problem=209",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d13eca9fe66b",
+   "covers": [
+    {
+     "skill": "connectives_truth_tables",
+     "w": 0.5
+    },
+    {
+     "skill": "logical_equivalence",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b36a462d12c",
+   "title": "Project Euler Problem 211",
+   "role": "practice",
+   "ord": 211,
+   "url": "https://projecteuler.net/problem=211",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4b36a462d12c",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b5be55aac96",
+   "title": "Project Euler Problem 213",
+   "role": "practice",
+   "ord": 213,
+   "url": "https://projecteuler.net/problem=213",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8b5be55aac96",
+   "covers": [
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.7
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f63aa7d28876",
+   "title": "Project Euler Problem 214",
+   "role": "practice",
+   "ord": 214,
+   "url": "https://projecteuler.net/problem=214",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f63aa7d28876",
+   "covers": [
+    {
+     "skill": "fermat_euler",
+     "w": 0.6
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2584cc07a18a",
+   "title": "Project Euler Problem 215",
+   "role": "practice",
+   "ord": 215,
+   "url": "https://projecteuler.net/problem=215",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2584cc07a18a",
+   "covers": [
+    {
+     "skill": "x_bitmask_dp",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca2bef908092",
+   "title": "Project Euler Problem 216",
+   "role": "practice",
+   "ord": 216,
+   "url": "https://projecteuler.net/problem=216",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ca2bef908092",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.4
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d01d48fb7ee8",
+   "title": "Project Euler Problem 217",
+   "role": "practice",
+   "ord": 217,
+   "url": "https://projecteuler.net/problem=217",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d01d48fb7ee8",
+   "covers": [
+    {
+     "skill": "x_1d_2d_dp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff8e7a8191e1",
+   "title": "Project Euler Problem 218",
+   "role": "practice",
+   "ord": 218,
+   "url": "https://projecteuler.net/problem=218",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ff8e7a8191e1",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c1c01b6d105",
+   "title": "Project Euler Problem 220",
+   "role": "practice",
+   "ord": 220,
+   "url": "https://projecteuler.net/problem=220",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1c1c01b6d105",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77ed91deb080",
+   "title": "Project Euler Problem 225",
+   "role": "practice",
+   "ord": 225,
+   "url": "https://projecteuler.net/problem=225",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_77ed91deb080",
+   "covers": [
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.6
+    },
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee692492d38e",
+   "title": "Project Euler Problem 227",
+   "role": "practice",
+   "ord": 227,
+   "url": "https://projecteuler.net/problem=227",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ee692492d38e",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e1429ef890de",
+   "title": "Project Euler Problem 230",
+   "role": "practice",
+   "ord": 230,
+   "url": "https://projecteuler.net/problem=230",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e1429ef890de",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.4
+    },
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1832e2922383",
+   "title": "Project Euler Problem 231",
+   "role": "practice",
+   "ord": 231,
+   "url": "https://projecteuler.net/problem=231",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1832e2922383",
+   "covers": [
+    {
+     "skill": "binomial_theorem",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_480e2db87274",
+   "title": "Project Euler Problem 232",
+   "role": "practice",
+   "ord": 232,
+   "url": "https://projecteuler.net/problem=232",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_480e2db87274",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_24cd2340fbb1",
+   "title": "Project Euler Problem 234",
+   "role": "practice",
+   "ord": 234,
+   "url": "https://projecteuler.net/problem=234",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_24cd2340fbb1",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49b1e7cde119",
+   "title": "Project Euler Problem 236",
+   "role": "practice",
+   "ord": 236,
+   "url": "https://projecteuler.net/problem=236",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_49b1e7cde119",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.5
+    },
+    {
+     "skill": "lp_formulation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_efa8ae666044",
+   "title": "Project Euler Problem 237",
+   "role": "practice",
+   "ord": 237,
+   "url": "https://projecteuler.net/problem=237",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_efa8ae666044",
+   "covers": [
+    {
+     "skill": "euler_hamilton_paths",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6ca1aca26da",
+   "title": "Project Euler Problem 238",
+   "role": "practice",
+   "ord": 238,
+   "url": "https://projecteuler.net/problem=238",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f6ca1aca26da",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c4c213a612de",
+   "title": "Project Euler Problem 239",
+   "role": "practice",
+   "ord": 239,
+   "url": "https://projecteuler.net/problem=239",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c4c213a612de",
+   "covers": [
+    {
+     "skill": "inclusion_exclusion",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31d058ef8af4",
+   "title": "Project Euler Problem 240",
+   "role": "practice",
+   "ord": 240,
+   "url": "https://projecteuler.net/problem=240",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_31d058ef8af4",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a62eb83166c7",
+   "title": "Project Euler Problem 242",
+   "role": "practice",
+   "ord": 242,
+   "url": "https://projecteuler.net/problem=242",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a62eb83166c7",
+   "covers": [
+    {
+     "skill": "binomial_theorem",
+     "w": 0.5
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15e86767cc86",
+   "title": "Project Euler Problem 243",
+   "role": "practice",
+   "ord": 243,
+   "url": "https://projecteuler.net/problem=243",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_15e86767cc86",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_619ad39be28f",
+   "title": "Project Euler Problem 244",
+   "role": "practice",
+   "ord": 244,
+   "url": "https://projecteuler.net/problem=244",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_619ad39be28f",
+   "covers": [
+    {
+     "skill": "bfs",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6a26b318c11",
+   "title": "Project Euler Problem 245",
+   "role": "practice",
+   "ord": 245,
+   "url": "https://projecteuler.net/problem=245",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c6a26b318c11",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e108ee9b990f",
+   "title": "Project Euler Problem 249",
+   "role": "practice",
+   "ord": 249,
+   "url": "https://projecteuler.net/problem=249",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e108ee9b990f",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff173e031bc5",
+   "title": "Project Euler Problem 253",
+   "role": "practice",
+   "ord": 253,
+   "url": "https://projecteuler.net/problem=253",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ff173e031bc5",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.4
+    },
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a70d3741564",
+   "title": "Project Euler Problem 254",
+   "role": "practice",
+   "ord": 254,
+   "url": "https://projecteuler.net/problem=254",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6a70d3741564",
+   "covers": [
+    {
+     "skill": "x_1d_2d_dp",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6b970e143e0",
+   "title": "Project Euler Problem 256",
+   "role": "practice",
+   "ord": 256,
+   "url": "https://projecteuler.net/problem=256",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b6b970e143e0",
+   "covers": [
+    {
+     "skill": "x_bitmask_dp",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2ed9d3b7616",
+   "title": "Project Euler Problem 259",
+   "role": "practice",
+   "ord": 259,
+   "url": "https://projecteuler.net/problem=259",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a2ed9d3b7616",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67c9925ffd45",
+   "title": "Project Euler Problem 262",
+   "role": "practice",
+   "ord": 262,
+   "url": "https://projecteuler.net/problem=262",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_67c9925ffd45",
+   "covers": [
+    {
+     "skill": "bfs",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0331b8aadb09",
+   "title": "Project Euler Problem 265",
+   "role": "practice",
+   "ord": 265,
+   "url": "https://projecteuler.net/problem=265",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0331b8aadb09",
+   "covers": [
+    {
+     "skill": "dfs",
+     "w": 0.4
+    },
+    {
+     "skill": "euler_hamilton_paths",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ce58f5bf7f1",
+   "title": "Project Euler Problem 267",
+   "role": "practice",
+   "ord": 267,
+   "url": "https://projecteuler.net/problem=267",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9ce58f5bf7f1",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1af5a9ac5f83",
+   "title": "Project Euler Problem 268",
+   "role": "practice",
+   "ord": 268,
+   "url": "https://projecteuler.net/problem=268",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1af5a9ac5f83",
+   "covers": [
+    {
+     "skill": "inclusion_exclusion",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e06aad19f138",
+   "title": "Project Euler Problem 271",
+   "role": "practice",
+   "ord": 271,
+   "url": "https://projecteuler.net/problem=271",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e06aad19f138",
+   "covers": [
+    {
+     "skill": "modular_inverse_crt",
+     "w": 0.5
+    },
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_856c52eda0e8",
+   "title": "Project Euler Problem 272",
+   "role": "practice",
+   "ord": 272,
+   "url": "https://projecteuler.net/problem=272",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_856c52eda0e8",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "modular_inverse_crt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4b56597ea0c",
+   "title": "Project Euler Problem 274",
+   "role": "practice",
+   "ord": 274,
+   "url": "https://projecteuler.net/problem=274",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b4b56597ea0c",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e69bef47cd45",
+   "title": "Project Euler Problem 276",
+   "role": "practice",
+   "ord": 276,
+   "url": "https://projecteuler.net/problem=276",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e69bef47cd45",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ae5fde3fa13",
+   "title": "Project Euler Problem 278",
+   "role": "practice",
+   "ord": 278,
+   "url": "https://projecteuler.net/problem=278",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6ae5fde3fa13",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b21744a0dc07",
+   "title": "Project Euler Problem 280",
+   "role": "practice",
+   "ord": 280,
+   "url": "https://projecteuler.net/problem=280",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b21744a0dc07",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d8a9ea65054c",
+   "title": "Project Euler Problem 282",
+   "role": "practice",
+   "ord": 282,
+   "url": "https://projecteuler.net/problem=282",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d8a9ea65054c",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4bbcea9b98c7",
+   "title": "Project Euler Problem 284",
+   "role": "practice",
+   "ord": 284,
+   "url": "https://projecteuler.net/problem=284",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4bbcea9b98c7",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aca304dcfe6a",
+   "title": "Project Euler Problem 285",
+   "role": "practice",
+   "ord": 285,
+   "url": "https://projecteuler.net/problem=285",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aca304dcfe6a",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_067a624f2188",
+   "title": "Project Euler Problem 286",
+   "role": "practice",
+   "ord": 286,
+   "url": "https://projecteuler.net/problem=286",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_067a624f2188",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "binomial_theorem",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b342d5c15689",
+   "title": "Project Euler Problem 287",
+   "role": "practice",
+   "ord": 287,
+   "url": "https://projecteuler.net/problem=287",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b342d5c15689",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_905101fa164f",
+   "title": "Project Euler Problem 289",
+   "role": "practice",
+   "ord": 289,
+   "url": "https://projecteuler.net/problem=289",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_905101fa164f",
+   "covers": [
+    {
+     "skill": "euler_hamilton_paths",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a55848d08a0",
+   "title": "Project Euler Problem 293",
+   "role": "practice",
+   "ord": 293,
+   "url": "https://projecteuler.net/problem=293",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9a55848d08a0",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_028c923c3b7e",
+   "title": "Project Euler Problem 294",
+   "role": "practice",
+   "ord": 294,
+   "url": "https://projecteuler.net/problem=294",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_028c923c3b7e",
+   "covers": [
+    {
+     "skill": "x_1d_2d_dp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_588500ecde8b",
+   "title": "Project Euler Problem 297",
+   "role": "practice",
+   "ord": 297,
+   "url": "https://projecteuler.net/problem=297",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_588500ecde8b",
+   "covers": [
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ebf18185948",
+   "title": "Project Euler Problem 302",
+   "role": "practice",
+   "ord": 302,
+   "url": "https://projecteuler.net/problem=302",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0ebf18185948",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    },
+    {
+     "skill": "fermat_euler",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90aa05363975",
+   "title": "Project Euler Problem 303",
+   "role": "practice",
+   "ord": 303,
+   "url": "https://projecteuler.net/problem=303",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_90aa05363975",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.6
+    },
+    {
+     "skill": "bfs",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d30fa43010b8",
+   "title": "Project Euler Problem 304",
+   "role": "practice",
+   "ord": 304,
+   "url": "https://projecteuler.net/problem=304",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d30fa43010b8",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.6
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61dd790a9ca4",
+   "title": "Project Euler Problem 307",
+   "role": "practice",
+   "ord": 307,
+   "url": "https://projecteuler.net/problem=307",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_61dd790a9ca4",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5757a035d67b",
+   "title": "Project Euler Problem 312",
+   "role": "practice",
+   "ord": 312,
+   "url": "https://projecteuler.net/problem=312",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5757a035d67b",
+   "covers": [
+    {
+     "skill": "euler_hamilton_paths",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_82929aefe202",
+   "title": "Project Euler Problem 313",
+   "role": "practice",
+   "ord": 313,
+   "url": "https://projecteuler.net/problem=313",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_82929aefe202",
+   "covers": [
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.6
+    },
+    {
+     "skill": "bfs",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e578b37e2aa",
+   "title": "Project Euler Problem 315",
+   "role": "practice",
+   "ord": 315,
+   "url": "https://projecteuler.net/problem=315",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9e578b37e2aa",
+   "covers": [
+    {
+     "skill": "x_1d_2d_dp",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a1f973a4718",
+   "title": "Project Euler Problem 316",
+   "role": "practice",
+   "ord": 316,
+   "url": "https://projecteuler.net/problem=316",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0a1f973a4718",
+   "covers": [
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.5
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1b311f30164",
+   "title": "Project Euler Problem 317",
+   "role": "practice",
+   "ord": 317,
+   "url": "https://projecteuler.net/problem=317",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d1b311f30164",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_21a45d6dcb73",
+   "title": "Project Euler Problem 318",
+   "role": "practice",
+   "ord": 318,
+   "url": "https://projecteuler.net/problem=318",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_21a45d6dcb73",
+   "covers": [
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.5
+    },
+    {
+     "skill": "binomial_theorem",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b692214a9d9",
+   "title": "Project Euler Problem 321",
+   "role": "practice",
+   "ord": 321,
+   "url": "https://projecteuler.net/problem=321",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7b692214a9d9",
+   "covers": [
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.6
+    },
+    {
+     "skill": "bfs",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_254232c02ae2",
+   "title": "Project Euler Problem 322",
+   "role": "practice",
+   "ord": 322,
+   "url": "https://projecteuler.net/problem=322",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_254232c02ae2",
+   "covers": [
+    {
+     "skill": "binomial_theorem",
+     "w": 0.5
+    },
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d3f4ced5c1e",
+   "title": "Project Euler Problem 323",
+   "role": "practice",
+   "ord": 323,
+   "url": "https://projecteuler.net/problem=323",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9d3f4ced5c1e",
+   "covers": [
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.6
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a45e7d21cad",
+   "title": "Project Euler Problem 324",
+   "role": "practice",
+   "ord": 324,
+   "url": "https://projecteuler.net/problem=324",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6a45e7d21cad",
+   "covers": [
+    {
+     "skill": "x_bitmask_dp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a9c14cc039e",
+   "title": "Project Euler Problem 325",
+   "role": "practice",
+   "ord": 325,
+   "url": "https://projecteuler.net/problem=325",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6a9c14cc039e",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_28741eeda06f",
+   "title": "Project Euler Problem 326",
+   "role": "practice",
+   "ord": 326,
+   "url": "https://projecteuler.net/problem=326",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_28741eeda06f",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11a9dd78aee1",
+   "title": "Project Euler Problem 328",
+   "role": "practice",
+   "ord": 328,
+   "url": "https://projecteuler.net/problem=328",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_11a9dd78aee1",
+   "covers": [
+    {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_373b2f925c5a",
+   "title": "Project Euler Problem 329",
+   "role": "practice",
+   "ord": 329,
+   "url": "https://projecteuler.net/problem=329",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_373b2f925c5a",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d43e22e5b7b",
+   "title": "Project Euler Problem 330",
+   "role": "practice",
+   "ord": 330,
+   "url": "https://projecteuler.net/problem=330",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5d43e22e5b7b",
+   "covers": [
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.4
+    },
+    {
+     "skill": "generating_functions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95e828ad08b2",
+   "title": "Project Euler Problem 331",
+   "role": "practice",
+   "ord": 331,
+   "url": "https://projecteuler.net/problem=331",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_95e828ad08b2",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_866d6f35a442",
+   "title": "Project Euler Problem 333",
+   "role": "practice",
+   "ord": 333,
+   "url": "https://projecteuler.net/problem=333",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_866d6f35a442",
+   "covers": [
+    {
+     "skill": "partial_orders",
+     "w": 0.5
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bfe447a04130",
+   "title": "Project Euler Problem 335",
+   "role": "practice",
+   "ord": 335,
+   "url": "https://projecteuler.net/problem=335",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bfe447a04130",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e63255486f99",
+   "title": "Project Euler Problem 336",
+   "role": "practice",
+   "ord": 336,
+   "url": "https://projecteuler.net/problem=336",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e63255486f99",
+   "covers": [
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.5
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13a9686615ef",
+   "title": "Project Euler Problem 337",
+   "role": "practice",
+   "ord": 337,
+   "url": "https://projecteuler.net/problem=337",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_13a9686615ef",
+   "covers": [
+    {
+     "skill": "fermat_euler",
+     "w": 0.5
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11130d78ff6e",
+   "title": "Project Euler Problem 338",
+   "role": "practice",
+   "ord": 338,
+   "url": "https://projecteuler.net/problem=338",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_11130d78ff6e",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_204e14c02a9a",
+   "title": "Project Euler Problem 339",
+   "role": "practice",
+   "ord": 339,
+   "url": "https://projecteuler.net/problem=339",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_204e14c02a9a",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.4
+    },
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3606602531d1",
+   "title": "Project Euler Problem 340",
+   "role": "practice",
+   "ord": 340,
+   "url": "https://projecteuler.net/problem=340",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3606602531d1",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.5
+    },
+    {
+     "skill": "recursion_call_stack",
+     "w": 0.3
+    },
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bdf6b68b53ea",
+   "title": "Project Euler Problem 341",
+   "role": "practice",
+   "ord": 341,
+   "url": "https://projecteuler.net/problem=341",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bdf6b68b53ea",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b28de8b6ccf",
+   "title": "Project Euler Problem 342",
+   "role": "practice",
+   "ord": 342,
+   "url": "https://projecteuler.net/problem=342",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2b28de8b6ccf",
+   "covers": [
+    {
+     "skill": "fermat_euler",
+     "w": 0.5
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_467e34b7fbc4",
+   "title": "Project Euler Problem 343",
+   "role": "practice",
+   "ord": 343,
+   "url": "https://projecteuler.net/problem=343",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_467e34b7fbc4",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd2a90590583",
+   "title": "Project Euler Problem 345",
+   "role": "practice",
+   "ord": 345,
+   "url": "https://projecteuler.net/problem=345",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cd2a90590583",
+   "covers": [
+    {
+     "skill": "assignment_problem",
+     "w": 0.7
+    },
+    {
+     "skill": "hungarian_algorithm",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac93f19efb7c",
+   "title": "Project Euler Problem 347",
+   "role": "practice",
+   "ord": 347,
+   "url": "https://projecteuler.net/problem=347",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ac93f19efb7c",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffa0ecc8c1e6",
+   "title": "Project Euler Problem 350",
+   "role": "practice",
+   "ord": 350,
+   "url": "https://projecteuler.net/problem=350",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ffa0ecc8c1e6",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    },
+    {
+     "skill": "inclusion_exclusion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2635af1ddb8",
+   "title": "Project Euler Problem 351",
+   "role": "practice",
+   "ord": 351,
+   "url": "https://projecteuler.net/problem=351",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a2635af1ddb8",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eef46f4e0556",
+   "title": "Project Euler Problem 352",
+   "role": "practice",
+   "ord": 352,
+   "url": "https://projecteuler.net/problem=352",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eef46f4e0556",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ed04cbfe152",
+   "title": "Project Euler Problem 353",
+   "role": "practice",
+   "ord": 353,
+   "url": "https://projecteuler.net/problem=353",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0ed04cbfe152",
+   "covers": [
+    {
+     "skill": "dijkstra",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e242dcd7021d",
+   "title": "Project Euler Problem 354",
+   "role": "practice",
+   "ord": 354,
+   "url": "https://projecteuler.net/problem=354",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e242dcd7021d",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b10c264bcb7b",
+   "title": "Project Euler Problem 355",
+   "role": "practice",
+   "ord": 355,
+   "url": "https://projecteuler.net/problem=355",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b10c264bcb7b",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d06f6dae87e5",
+   "title": "Project Euler Problem 356",
+   "role": "practice",
+   "ord": 356,
+   "url": "https://projecteuler.net/problem=356",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d06f6dae87e5",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "fermat_euler",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d2e93eeb6183",
+   "title": "Project Euler Problem 357",
+   "role": "practice",
+   "ord": 357,
+   "url": "https://projecteuler.net/problem=357",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d2e93eeb6183",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d169fba9fc0",
+   "title": "Project Euler Problem 358",
+   "role": "practice",
+   "ord": 358,
+   "url": "https://projecteuler.net/problem=358",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3d169fba9fc0",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "cyclic_groups",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7799ec29ef66",
+   "title": "Project Euler Problem 362",
+   "role": "practice",
+   "ord": 362,
+   "url": "https://projecteuler.net/problem=362",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7799ec29ef66",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    },
+    {
+     "skill": "generating_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c95d241180f6",
+   "title": "Project Euler Problem 363",
+   "role": "practice",
+   "ord": 363,
+   "url": "https://projecteuler.net/problem=363",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c95d241180f6",
+   "covers": [
+    {
+     "skill": "riemann_integral",
+     "w": 0.5
+    },
+    {
+     "skill": "multiple_integrals",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_94e1e43fd246",
+   "title": "Project Euler Problem 365",
+   "role": "practice",
+   "ord": 365,
+   "url": "https://projecteuler.net/problem=365",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_94e1e43fd246",
+   "covers": [
+    {
+     "skill": "modular_inverse_crt",
+     "w": 0.5
+    },
+    {
+     "skill": "binomial_theorem",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_38f71743bcaf",
+   "title": "Project Euler Problem 367",
+   "role": "practice",
+   "ord": 367,
+   "url": "https://projecteuler.net/problem=367",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_38f71743bcaf",
+   "covers": [
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.5
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2149e8347f58",
+   "title": "Project Euler Problem 369",
+   "role": "practice",
+   "ord": 369,
+   "url": "https://projecteuler.net/problem=369",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2149e8347f58",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.5
+    },
+    {
+     "skill": "inclusion_exclusion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_24b2d9efff04",
+   "title": "Project Euler Problem 370",
+   "role": "practice",
+   "ord": 370,
+   "url": "https://projecteuler.net/problem=370",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_24b2d9efff04",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd6e9262d130",
+   "title": "Project Euler Problem 371",
+   "role": "practice",
+   "ord": 371,
+   "url": "https://projecteuler.net/problem=371",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bd6e9262d130",
+   "covers": [
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.5
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84839ac45c44",
+   "title": "Project Euler Problem 373",
+   "role": "practice",
+   "ord": 373,
+   "url": "https://projecteuler.net/problem=373",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_84839ac45c44",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ba5c47f10c6",
+   "title": "Project Euler Problem 374",
+   "role": "practice",
+   "ord": 374,
+   "url": "https://projecteuler.net/problem=374",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9ba5c47f10c6",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_59879ace703d",
+   "title": "Project Euler Problem 376",
+   "role": "practice",
+   "ord": 376,
+   "url": "https://projecteuler.net/problem=376",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_59879ace703d",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_70e0722cd4ed",
+   "title": "Project Euler Problem 377",
+   "role": "practice",
+   "ord": 377,
+   "url": "https://projecteuler.net/problem=377",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_70e0722cd4ed",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.5
+    },
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ebe84263bce4",
+   "title": "Project Euler Problem 378",
+   "role": "practice",
+   "ord": 378,
+   "url": "https://projecteuler.net/problem=378",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ebe84263bce4",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26f05d2b7323",
+   "title": "Project Euler Problem 379",
+   "role": "practice",
+   "ord": 379,
+   "url": "https://projecteuler.net/problem=379",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_26f05d2b7323",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46451df26879",
+   "title": "Project Euler Problem 380",
+   "role": "practice",
+   "ord": 380,
+   "url": "https://projecteuler.net/problem=380",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_46451df26879",
+   "covers": [
+    {
+     "skill": "trees_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de68178856cf",
+   "title": "Project Euler Problem 381",
+   "role": "practice",
+   "ord": 381,
+   "url": "https://projecteuler.net/problem=381",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_de68178856cf",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "fermat_euler",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4dc4328ba907",
+   "title": "Project Euler Problem 386",
+   "role": "practice",
+   "ord": 386,
+   "url": "https://projecteuler.net/problem=386",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4dc4328ba907",
+   "covers": [
+    {
+     "skill": "partial_orders",
+     "w": 0.5
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d82f09175889",
+   "title": "Project Euler Problem 387",
+   "role": "practice",
+   "ord": 387,
+   "url": "https://projecteuler.net/problem=387",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d82f09175889",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c1bef29aa05",
+   "title": "Project Euler Problem 388",
+   "role": "practice",
+   "ord": 388,
+   "url": "https://projecteuler.net/problem=388",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5c1bef29aa05",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.4
+    },
+    {
+     "skill": "inclusion_exclusion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec56fe6c548d",
+   "title": "Project Euler Problem 389",
+   "role": "practice",
+   "ord": 389,
+   "url": "https://projecteuler.net/problem=389",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ec56fe6c548d",
+   "covers": [
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.5
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_05e6da1bceb6",
+   "title": "Project Euler Problem 393",
+   "role": "practice",
+   "ord": 393,
+   "url": "https://projecteuler.net/problem=393",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_05e6da1bceb6",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.5
+    },
+    {
+     "skill": "inclusion_exclusion",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b48a054e109",
+   "title": "Project Euler Problem 394",
+   "role": "practice",
+   "ord": 394,
+   "url": "https://projecteuler.net/problem=394",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1b48a054e109",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3652e93d726",
+   "title": "Project Euler Problem 395",
+   "role": "practice",
+   "ord": 395,
+   "url": "https://projecteuler.net/problem=395",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f3652e93d726",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4283b165700",
+   "title": "Project Euler Problem 398",
+   "role": "practice",
+   "ord": 398,
+   "url": "https://projecteuler.net/problem=398",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a4283b165700",
+   "covers": [
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.5
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5ec715d7959",
+   "title": "Project Euler Problem 399",
+   "role": "practice",
+   "ord": 399,
+   "url": "https://projecteuler.net/problem=399",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f5ec715d7959",
+   "covers": [
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.5
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b6b04c555d8",
+   "title": "Project Euler Problem 400",
+   "role": "practice",
+   "ord": 400,
+   "url": "https://projecteuler.net/problem=400",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0b6b04c555d8",
+   "covers": [
+    {
+     "skill": "structural_induction_recursion",
+     "w": 0.4
+    },
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e8c79c731b4",
+   "title": "Project Euler Problem 402",
+   "role": "practice",
+   "ord": 402,
+   "url": "https://projecteuler.net/problem=402",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6e8c79c731b4",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0fcfaa55df7",
+   "title": "Project Euler Problem 405",
+   "role": "practice",
+   "ord": 405,
+   "url": "https://projecteuler.net/problem=405",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f0fcfaa55df7",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_136cc271137d",
+   "title": "Project Euler Problem 406",
+   "role": "practice",
+   "ord": 406,
+   "url": "https://projecteuler.net/problem=406",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_136cc271137d",
+   "covers": [
+    {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8412be3d463c",
+   "title": "Project Euler Problem 407",
+   "role": "practice",
+   "ord": 407,
+   "url": "https://projecteuler.net/problem=407",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8412be3d463c",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.6
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c6427d35f1c",
+   "title": "Project Euler Problem 408",
+   "role": "practice",
+   "ord": 408,
+   "url": "https://projecteuler.net/problem=408",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8c6427d35f1c",
+   "covers": [
+    {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ed7fcff790f",
+   "title": "Project Euler Problem 411",
+   "role": "practice",
+   "ord": 411,
+   "url": "https://projecteuler.net/problem=411",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2ed7fcff790f",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e1e115b3a70",
+   "title": "Project Euler Problem 412",
+   "role": "practice",
+   "ord": 412,
+   "url": "https://projecteuler.net/problem=412",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7e1e115b3a70",
+   "covers": [
+    {
+     "skill": "partial_orders",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_649c155ebb80",
+   "title": "Project Euler Problem 413",
+   "role": "practice",
+   "ord": 413,
+   "url": "https://projecteuler.net/problem=413",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_649c155ebb80",
+   "covers": [
+    {
+     "skill": "x_1d_2d_dp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e50a9e0c3fb",
+   "title": "Project Euler Problem 416",
+   "role": "practice",
+   "ord": 416,
+   "url": "https://projecteuler.net/problem=416",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8e50a9e0c3fb",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5056d06a966b",
+   "title": "Project Euler Problem 417",
+   "role": "practice",
+   "ord": 417,
+   "url": "https://projecteuler.net/problem=417",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5056d06a966b",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "fermat_euler",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b57d091db5d7",
+   "title": "Project Euler Problem 418",
+   "role": "practice",
+   "ord": 418,
+   "url": "https://projecteuler.net/problem=418",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b57d091db5d7",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63aa44b127f7",
+   "title": "Project Euler Problem 420",
+   "role": "practice",
+   "ord": 420,
+   "url": "https://projecteuler.net/problem=420",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_63aa44b127f7",
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_728eb417d565",
+   "title": "Project Euler Problem 421",
+   "role": "practice",
+   "ord": 421,
+   "url": "https://projecteuler.net/problem=421",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_728eb417d565",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a342ab8b94fe",
+   "title": "Project Euler Problem 423",
+   "role": "practice",
+   "ord": 423,
+   "url": "https://projecteuler.net/problem=423",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a342ab8b94fe",
+   "covers": [
+    {
+     "skill": "sum_product_rules",
+     "w": 0.4
+    },
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d659b10739e",
+   "title": "Project Euler Problem 424",
+   "role": "practice",
+   "ord": 424,
+   "url": "https://projecteuler.net/problem=424",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5d659b10739e",
+   "covers": [
+    {
+     "skill": "x_recursion_and_backtracking_sudoku",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_83937302f93e",
+   "title": "Project Euler Problem 425",
+   "role": "practice",
+   "ord": 425,
+   "url": "https://projecteuler.net/problem=425",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_83937302f93e",
+   "covers": [
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.4
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7af7176d8778",
+   "title": "Project Euler Problem 427",
+   "role": "practice",
+   "ord": 427,
+   "url": "https://projecteuler.net/problem=427",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7af7176d8778",
+   "covers": [
+    {
+     "skill": "sum_product_rules",
+     "w": 0.4
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f26117f0be5",
+   "title": "Project Euler Problem 430",
+   "role": "practice",
+   "ord": 430,
+   "url": "https://projecteuler.net/problem=430",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7f26117f0be5",
+   "covers": [
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.5
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6bec7f8a4bc",
+   "title": "Project Euler Problem 431",
+   "role": "practice",
+   "ord": 431,
+   "url": "https://projecteuler.net/problem=431",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b6bec7f8a4bc",
+   "covers": [
+    {
+     "skill": "area_volume_applications",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ed84a8da1b3",
+   "title": "Project Euler Problem 433",
+   "role": "practice",
+   "ord": 433,
+   "url": "https://projecteuler.net/problem=433",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7ed84a8da1b3",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b00c23504a07",
+   "title": "Project Euler Problem 435",
+   "role": "practice",
+   "ord": 435,
+   "url": "https://projecteuler.net/problem=435",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b00c23504a07",
+   "covers": [
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.5
+    },
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3a75438bfde",
+   "title": "Project Euler Problem 436",
+   "role": "practice",
+   "ord": 436,
+   "url": "https://projecteuler.net/problem=436",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d3a75438bfde",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.4
+    },
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_58d6e53badfb",
+   "title": "Project Euler Problem 437",
+   "role": "practice",
+   "ord": 437,
+   "url": "https://projecteuler.net/problem=437",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_58d6e53badfb",
+   "covers": [
+    {
+     "skill": "cyclic_groups",
+     "w": 0.4
+    },
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9401a68b5e72",
+   "title": "Project Euler Problem 439",
+   "role": "practice",
+   "ord": 439,
+   "url": "https://projecteuler.net/problem=439",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9401a68b5e72",
+   "covers": [
+    {
+     "skill": "sum_product_rules",
+     "w": 0.4
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cfbb445bc011",
+   "title": "Project Euler Problem 440",
+   "role": "practice",
+   "ord": 440,
+   "url": "https://projecteuler.net/problem=440",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cfbb445bc011",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.5
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52407ad823f3",
+   "title": "Project Euler Problem 441",
+   "role": "practice",
+   "ord": 441,
+   "url": "https://projecteuler.net/problem=441",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_52407ad823f3",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc89711da14c",
+   "title": "Project Euler Problem 442",
+   "role": "practice",
+   "ord": 442,
+   "url": "https://projecteuler.net/problem=442",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dc89711da14c",
+   "covers": [
+    {
+     "skill": "x_string_matching_kmp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_501b9efbe01f",
+   "title": "Project Euler Problem 443",
+   "role": "practice",
+   "ord": 443,
+   "url": "https://projecteuler.net/problem=443",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_501b9efbe01f",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d4bec656120",
+   "title": "Project Euler Problem 445",
+   "role": "practice",
+   "ord": 445,
+   "url": "https://projecteuler.net/problem=445",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1d4bec656120",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "binomial_theorem",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_704d19d6f912",
+   "title": "Project Euler Problem 446",
+   "role": "practice",
+   "ord": 446,
+   "url": "https://projecteuler.net/problem=446",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_704d19d6f912",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4dae40879670",
+   "title": "Project Euler Problem 447",
+   "role": "practice",
+   "ord": 447,
+   "url": "https://projecteuler.net/problem=447",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4dae40879670",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "sum_product_rules",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_deba1390a989",
+   "title": "Project Euler Problem 448",
+   "role": "practice",
+   "ord": 448,
+   "url": "https://projecteuler.net/problem=448",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_deba1390a989",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ddf488f8f958",
+   "title": "Project Euler Problem 449",
+   "role": "practice",
+   "ord": 449,
+   "url": "https://projecteuler.net/problem=449",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ddf488f8f958",
+   "covers": [
+    {
+     "skill": "area_volume_applications",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cac0b3177d06",
+   "title": "Project Euler Problem 451",
+   "role": "practice",
+   "ord": 451,
+   "url": "https://projecteuler.net/problem=451",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cac0b3177d06",
+   "covers": [
+    {
+     "skill": "modular_inverse_crt",
+     "w": 0.6
+    },
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9586b25602f",
+   "title": "Project Euler Problem 454",
+   "role": "practice",
+   "ord": 454,
+   "url": "https://projecteuler.net/problem=454",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b9586b25602f",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0bd0f5e325c",
+   "title": "Project Euler Problem 455",
+   "role": "practice",
+   "ord": 455,
+   "url": "https://projecteuler.net/problem=455",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c0bd0f5e325c",
+   "covers": [
+    {
+     "skill": "fermat_euler",
+     "w": 0.5
+    },
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3a0b2afe533",
+   "title": "Project Euler Problem 457",
+   "role": "practice",
+   "ord": 457,
+   "url": "https://projecteuler.net/problem=457",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b3a0b2afe533",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "fermat_euler",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_495853230316",
+   "title": "Project Euler Problem 458",
+   "role": "practice",
+   "ord": 458,
+   "url": "https://projecteuler.net/problem=458",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_495853230316",
+   "covers": [
+    {
+     "skill": "x_string_matching_kmp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cbd0081d7943",
+   "title": "Project Euler Problem 462",
+   "role": "practice",
+   "ord": 462,
+   "url": "https://projecteuler.net/problem=462",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cbd0081d7943",
+   "covers": [
+    {
+     "skill": "topological_sort",
+     "w": 0.5
+    },
+    {
+     "skill": "partial_orders",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42340b35c7c6",
+   "title": "Project Euler Problem 463",
+   "role": "practice",
+   "ord": 463,
+   "url": "https://projecteuler.net/problem=463",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_42340b35c7c6",
+   "covers": [
+    {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4c3147ab77d",
+   "title": "Project Euler Problem 464",
+   "role": "practice",
+   "ord": 464,
+   "url": "https://projecteuler.net/problem=464",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e4c3147ab77d",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e18aac534c79",
+   "title": "Project Euler Problem 467",
+   "role": "practice",
+   "ord": 467,
+   "url": "https://projecteuler.net/problem=467",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e18aac534c79",
+   "covers": [
+    {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec25cd93392b",
+   "title": "Project Euler Problem 468",
+   "role": "practice",
+   "ord": 468,
+   "url": "https://projecteuler.net/problem=468",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ec25cd93392b",
+   "covers": [
+    {
+     "skill": "binomial_theorem",
+     "w": 0.5
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ded1925f692",
+   "title": "Project Euler Problem 469",
+   "role": "practice",
+   "ord": 469,
+   "url": "https://projecteuler.net/problem=469",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5ded1925f692",
+   "covers": [
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.5
+    },
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a79e7ec915b",
+   "title": "Project Euler Problem 470",
+   "role": "practice",
+   "ord": 470,
+   "url": "https://projecteuler.net/problem=470",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6a79e7ec915b",
+   "covers": [
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b812ce2c14ef",
+   "title": "Project Euler Problem 474",
+   "role": "practice",
+   "ord": 474,
+   "url": "https://projecteuler.net/problem=474",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b812ce2c14ef",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    },
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4973013b5148",
+   "title": "Project Euler Problem 475",
+   "role": "practice",
+   "ord": 475,
+   "url": "https://projecteuler.net/problem=475",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4973013b5148",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.5
+    },
+    {
+     "skill": "inclusion_exclusion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_610a2f83f21b",
+   "title": "Project Euler Problem 478",
+   "role": "practice",
+   "ord": 478,
+   "url": "https://projecteuler.net/problem=478",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_610a2f83f21b",
+   "covers": [
+    {
+     "skill": "span_linear_independence",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_df50192ada4c",
+   "title": "Project Euler Problem 480",
+   "role": "practice",
+   "ord": 480,
+   "url": "https://projecteuler.net/problem=480",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_df50192ada4c",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c911ea106b05",
+   "title": "Project Euler Problem 481",
+   "role": "practice",
+   "ord": 481,
+   "url": "https://projecteuler.net/problem=481",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c911ea106b05",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_72d156e02215",
+   "title": "Project Euler Problem 483",
+   "role": "practice",
+   "ord": 483,
+   "url": "https://projecteuler.net/problem=483",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_72d156e02215",
+   "covers": [
+    {
+     "skill": "cyclic_groups",
+     "w": 0.4
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab12a8e9bfb4",
+   "title": "Project Euler Problem 484",
+   "role": "practice",
+   "ord": 484,
+   "url": "https://projecteuler.net/problem=484",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ab12a8e9bfb4",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c69dd4718bf",
+   "title": "Project Euler Problem 485",
+   "role": "practice",
+   "ord": 485,
+   "url": "https://projecteuler.net/problem=485",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9c69dd4718bf",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b6049018b83",
+   "title": "Project Euler Problem 486",
+   "role": "practice",
+   "ord": 486,
+   "url": "https://projecteuler.net/problem=486",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5b6049018b83",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.5
+    },
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cfeaf100d519",
+   "title": "Project Euler Problem 487",
+   "role": "practice",
+   "ord": 487,
+   "url": "https://projecteuler.net/problem=487",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cfeaf100d519",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91c5f63fd2c8",
+   "title": "Project Euler Problem 489",
+   "role": "practice",
+   "ord": 489,
+   "url": "https://projecteuler.net/problem=489",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_91c5f63fd2c8",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c59b2e54e6ac",
+   "title": "Project Euler Problem 490",
+   "role": "practice",
+   "ord": 490,
+   "url": "https://projecteuler.net/problem=490",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c59b2e54e6ac",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_555da817cd75",
+   "title": "Project Euler Problem 491",
+   "role": "practice",
+   "ord": 491,
+   "url": "https://projecteuler.net/problem=491",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_555da817cd75",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.4
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fa53d8387a8",
+   "title": "Project Euler Problem 492",
+   "role": "practice",
+   "ord": 492,
+   "url": "https://projecteuler.net/problem=492",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6fa53d8387a8",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d1dcaac6d53",
+   "title": "Project Euler Problem 493",
+   "role": "practice",
+   "ord": 493,
+   "url": "https://projecteuler.net/problem=493",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9d1dcaac6d53",
+   "covers": [
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.5
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_130228d2e4f7",
+   "title": "Project Euler Problem 495",
+   "role": "practice",
+   "ord": 495,
+   "url": "https://projecteuler.net/problem=495",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_130228d2e4f7",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fd4df38838c7",
+   "title": "Project Euler Problem 497",
+   "role": "practice",
+   "ord": 497,
+   "url": "https://projecteuler.net/problem=497",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fd4df38838c7",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.5
+    },
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5734af16753b",
+   "title": "Project Euler Problem 498",
+   "role": "practice",
+   "ord": 498,
+   "url": "https://projecteuler.net/problem=498",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5734af16753b",
+   "covers": [
+    {
+     "skill": "binomial_theorem",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5bbb067f095e",
+   "title": "Project Euler Problem 499",
+   "role": "practice",
+   "ord": 499,
+   "url": "https://projecteuler.net/problem=499",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5bbb067f095e",
+   "covers": [
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.4
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9a789195d84",
+   "title": "Project Euler Problem 501",
+   "role": "practice",
+   "ord": 501,
+   "url": "https://projecteuler.net/problem=501",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e9a789195d84",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2c92b4ca8408",
+   "title": "Project Euler Problem 502",
+   "role": "practice",
+   "ord": 502,
+   "url": "https://projecteuler.net/problem=502",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2c92b4ca8408",
+   "covers": [
+    {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aac61f45f82a",
+   "title": "Project Euler Problem 503",
+   "role": "practice",
+   "ord": 503,
+   "url": "https://projecteuler.net/problem=503",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aac61f45f82a",
+   "covers": [
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_830dd8826b25",
+   "title": "Project Euler Problem 505",
+   "role": "practice",
+   "ord": 505,
+   "url": "https://projecteuler.net/problem=505",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_830dd8826b25",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c2e9b9d7c59f",
+   "title": "Project Euler Problem 506",
+   "role": "practice",
+   "ord": 506,
+   "url": "https://projecteuler.net/problem=506",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c2e9b9d7c59f",
+   "covers": [
+    {
+     "skill": "x_1d_2d_dp",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b58d37f380f",
+   "title": "Project Euler Problem 507",
+   "role": "practice",
+   "ord": 507,
+   "url": "https://projecteuler.net/problem=507",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4b58d37f380f",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f28d92b18230",
+   "title": "Project Euler Problem 511",
+   "role": "practice",
+   "ord": 511,
+   "url": "https://projecteuler.net/problem=511",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f28d92b18230",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.4
+    },
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06c561dce648",
+   "title": "Project Euler Problem 515",
+   "role": "practice",
+   "ord": 515,
+   "url": "https://projecteuler.net/problem=515",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_06c561dce648",
+   "covers": [
+    {
+     "skill": "modular_inverse_crt",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_60bdd40d41f1",
+   "title": "Project Euler Problem 516",
+   "role": "practice",
+   "ord": 516,
+   "url": "https://projecteuler.net/problem=516",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_60bdd40d41f1",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f353f9efa34f",
+   "title": "Project Euler Problem 517",
+   "role": "practice",
+   "ord": 517,
+   "url": "https://projecteuler.net/problem=517",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f353f9efa34f",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.5
+    },
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_10b9c817888d",
+   "title": "Project Euler Problem 518",
+   "role": "practice",
+   "ord": 518,
+   "url": "https://projecteuler.net/problem=518",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_10b9c817888d",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3aca03bc2288",
+   "title": "Project Euler Problem 519",
+   "role": "practice",
+   "ord": 519,
+   "url": "https://projecteuler.net/problem=519",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3aca03bc2288",
+   "covers": [
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.5
+    },
+    {
+     "skill": "vertex_colouring",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b01b2fa546c9",
+   "title": "Project Euler Problem 520",
+   "role": "practice",
+   "ord": 520,
+   "url": "https://projecteuler.net/problem=520",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b01b2fa546c9",
+   "covers": [
+    {
+     "skill": "x_1d_2d_dp",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_639e272fc70b",
+   "title": "Project Euler Problem 521",
+   "role": "practice",
+   "ord": 521,
+   "url": "https://projecteuler.net/problem=521",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_639e272fc70b",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_539ae4801351",
+   "title": "Project Euler Problem 523",
+   "role": "practice",
+   "ord": 523,
+   "url": "https://projecteuler.net/problem=523",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_539ae4801351",
+   "covers": [
+    {
+     "skill": "sort_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "step_counting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17f6b8df854a",
+   "title": "Project Euler Problem 524",
+   "role": "practice",
+   "ord": 524,
+   "url": "https://projecteuler.net/problem=524",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_17f6b8df854a",
+   "covers": [
+    {
+     "skill": "sort_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "step_counting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8bfb556f3592",
+   "title": "Project Euler Problem 526",
+   "role": "practice",
+   "ord": 526,
+   "url": "https://projecteuler.net/problem=526",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8bfb556f3592",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cb97871bec6e",
+   "title": "Project Euler Problem 527",
+   "role": "practice",
+   "ord": 527,
+   "url": "https://projecteuler.net/problem=527",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cb97871bec6e",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.5
+    },
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd44872b1d14",
+   "title": "Project Euler Problem 528",
+   "role": "practice",
+   "ord": 528,
+   "url": "https://projecteuler.net/problem=528",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dd44872b1d14",
+   "covers": [
+    {
+     "skill": "inclusion_exclusion",
+     "w": 0.5
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_888ae4a1904b",
+   "title": "Project Euler Problem 529",
+   "role": "practice",
+   "ord": 529,
+   "url": "https://projecteuler.net/problem=529",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_888ae4a1904b",
+   "covers": [
+    {
+     "skill": "x_1d_2d_dp",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc8045e7dbc7",
+   "title": "Project Euler Problem 530",
+   "role": "practice",
+   "ord": 530,
+   "url": "https://projecteuler.net/problem=530",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bc8045e7dbc7",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a26564a2fd17",
+   "title": "Project Euler Problem 531",
+   "role": "practice",
+   "ord": 531,
+   "url": "https://projecteuler.net/problem=531",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a26564a2fd17",
+   "covers": [
+    {
+     "skill": "modular_inverse_crt",
+     "w": 0.5
+    },
+    {
+     "skill": "fermat_euler",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e7beb6ef8b4",
+   "title": "Project Euler Problem 533",
+   "role": "practice",
+   "ord": 533,
+   "url": "https://projecteuler.net/problem=533",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2e7beb6ef8b4",
+   "covers": [
+    {
+     "skill": "fermat_euler",
+     "w": 0.4
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_747f5b5a8263",
+   "title": "Project Euler Problem 534",
+   "role": "practice",
+   "ord": 534,
+   "url": "https://projecteuler.net/problem=534",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_747f5b5a8263",
+   "covers": [
+    {
+     "skill": "x_recursion_and_backtracking_subsets",
+     "w": 0.5
+    },
+    {
+     "skill": "x_recursion_and_backtracking_sudoku",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_afe1e0adec8c",
+   "title": "Project Euler Problem 536",
+   "role": "practice",
+   "ord": 536,
+   "url": "https://projecteuler.net/problem=536",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_afe1e0adec8c",
+   "covers": [
+    {
+     "skill": "fermat_euler",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b674a6f908b6",
+   "title": "Project Euler Problem 537",
+   "role": "practice",
+   "ord": 537,
+   "url": "https://projecteuler.net/problem=537",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b674a6f908b6",
+   "covers": [
+    {
+     "skill": "generating_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ec66f7d09685",
+   "title": "Project Euler Problem 539",
+   "role": "practice",
+   "ord": 539,
+   "url": "https://projecteuler.net/problem=539",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ec66f7d09685",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ec29737a3b1",
+   "title": "Project Euler Problem 540",
+   "role": "practice",
+   "ord": 540,
+   "url": "https://projecteuler.net/problem=540",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2ec29737a3b1",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e0e74bd8e1b",
+   "title": "Project Euler Problem 541",
+   "role": "practice",
+   "ord": 541,
+   "url": "https://projecteuler.net/problem=541",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1e0e74bd8e1b",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e10a9514d428",
+   "title": "Project Euler Problem 543",
+   "role": "practice",
+   "ord": 543,
+   "url": "https://projecteuler.net/problem=543",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e10a9514d428",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ae6c478d688",
+   "title": "Project Euler Problem 544",
+   "role": "practice",
+   "ord": 544,
+   "url": "https://projecteuler.net/problem=544",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9ae6c478d688",
+   "covers": [
+    {
+     "skill": "vertex_colouring",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63ca30bff11e",
+   "title": "Project Euler Problem 546",
+   "role": "practice",
+   "ord": 546,
+   "url": "https://projecteuler.net/problem=546",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_63ca30bff11e",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.5
+    },
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b49ef42d1aaf",
+   "title": "Project Euler Problem 547",
+   "role": "practice",
+   "ord": 547,
+   "url": "https://projecteuler.net/problem=547",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b49ef42d1aaf",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5ee9a4907bf",
+   "title": "Project Euler Problem 548",
+   "role": "practice",
+   "ord": 548,
+   "url": "https://projecteuler.net/problem=548",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e5ee9a4907bf",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_378442ba44cf",
+   "title": "Project Euler Problem 549",
+   "role": "practice",
+   "ord": 549,
+   "url": "https://projecteuler.net/problem=549",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_378442ba44cf",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_19b526c1df8b",
+   "title": "Project Euler Problem 551",
+   "role": "practice",
+   "ord": 551,
+   "url": "https://projecteuler.net/problem=551",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_19b526c1df8b",
+   "covers": [
+    {
+     "skill": "x_1d_2d_dp",
+     "w": 0.4
+    },
+    {
+     "skill": "x_memoization_vs_tabulation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4dcbb315c67",
+   "title": "Project Euler Problem 552",
+   "role": "practice",
+   "ord": 552,
+   "url": "https://projecteuler.net/problem=552",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f4dcbb315c67",
+   "covers": [
+    {
+     "skill": "modular_inverse_crt",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36261ed7057e",
+   "title": "Project Euler Problem 554",
+   "role": "practice",
+   "ord": 554,
+   "url": "https://projecteuler.net/problem=554",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_36261ed7057e",
+   "covers": [
+    {
+     "skill": "x_recursion_and_backtracking_sudoku",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cbe6d01917f0",
+   "title": "Project Euler Problem 555",
+   "role": "practice",
+   "ord": 555,
+   "url": "https://projecteuler.net/problem=555",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cbe6d01917f0",
+   "covers": [
+    {
+     "skill": "recursion_tracing",
+     "w": 0.5
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74830125f498",
+   "title": "Project Euler Problem 559",
+   "role": "practice",
+   "ord": 559,
+   "url": "https://projecteuler.net/problem=559",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_74830125f498",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.6
+    },
+    {
+     "skill": "sum_product_rules",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a6019c6a3bb",
+   "title": "Project Euler Problem 561",
+   "role": "practice",
+   "ord": 561,
+   "url": "https://projecteuler.net/problem=561",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6a6019c6a3bb",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d6450eaf1e8e",
+   "title": "Project Euler Problem 567",
+   "role": "practice",
+   "ord": 567,
+   "url": "https://projecteuler.net/problem=567",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d6450eaf1e8e",
+   "covers": [
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.5
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7687500b2ce2",
+   "title": "Project Euler Problem 568",
+   "role": "practice",
+   "ord": 568,
+   "url": "https://projecteuler.net/problem=568",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7687500b2ce2",
+   "covers": [
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.5
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fdbde8ad4130",
+   "title": "Project Euler Problem 570",
+   "role": "practice",
+   "ord": 570,
+   "url": "https://projecteuler.net/problem=570",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fdbde8ad4130",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.4
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c79120f0dee9",
+   "title": "Project Euler Problem 572",
+   "role": "practice",
+   "ord": 572,
+   "url": "https://projecteuler.net/problem=572",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c79120f0dee9",
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.5
+    },
+    {
+     "skill": "matrix_rank",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8826f7521c7b",
+   "title": "Project Euler Problem 573",
+   "role": "practice",
+   "ord": 573,
+   "url": "https://projecteuler.net/problem=573",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8826f7521c7b",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de90d694ca01",
+   "title": "Project Euler Problem 574",
+   "role": "practice",
+   "ord": 574,
+   "url": "https://projecteuler.net/problem=574",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_de90d694ca01",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c95946d93dc",
+   "title": "Project Euler Problem 575",
+   "role": "practice",
+   "ord": 575,
+   "url": "https://projecteuler.net/problem=575",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9c95946d93dc",
+   "covers": [
+    {
+     "skill": "euler_hamilton_paths",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2bc91bbc760",
+   "title": "Project Euler Problem 578",
+   "role": "practice",
+   "ord": 578,
+   "url": "https://projecteuler.net/problem=578",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e2bc91bbc760",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_912dba197c38",
+   "title": "Project Euler Problem 579",
+   "role": "practice",
+   "ord": 579,
+   "url": "https://projecteuler.net/problem=579",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_912dba197c38",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.4
+    },
+    {
+     "skill": "sum_product_rules",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fda5917f8a9c",
+   "title": "Project Euler Problem 581",
+   "role": "practice",
+   "ord": 581,
+   "url": "https://projecteuler.net/problem=581",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fda5917f8a9c",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a226c6250b27",
+   "title": "Project Euler Problem 584",
+   "role": "practice",
+   "ord": 584,
+   "url": "https://projecteuler.net/problem=584",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a226c6250b27",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84ec22d719e5",
+   "title": "Project Euler Problem 588",
+   "role": "practice",
+   "ord": 588,
+   "url": "https://projecteuler.net/problem=588",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_84ec22d719e5",
+   "covers": [
+    {
+     "skill": "binomial_theorem",
+     "w": 0.6
+    },
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62b05208ace1",
+   "title": "Project Euler Problem 589",
+   "role": "practice",
+   "ord": 589,
+   "url": "https://projecteuler.net/problem=589",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_62b05208ace1",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_905da9e09a9f",
+   "title": "Project Euler Problem 590",
+   "role": "practice",
+   "ord": 590,
+   "url": "https://projecteuler.net/problem=590",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_905da9e09a9f",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.6
+    },
+    {
+     "skill": "inclusion_exclusion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8c8cd6a0700",
+   "title": "Project Euler Problem 598",
+   "role": "practice",
+   "ord": 598,
+   "url": "https://projecteuler.net/problem=598",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c8c8cd6a0700",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_776e5ef0918d",
+   "title": "Project Euler Problem 599",
+   "role": "practice",
+   "ord": 599,
+   "url": "https://projecteuler.net/problem=599",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_776e5ef0918d",
+   "covers": [
+    {
+     "skill": "groups",
+     "w": 0.4
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

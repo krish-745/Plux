@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_distill_post_circuits_curve_detectors",
+  "name": "Distill: circuits curve detectors",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--circuits-curve-detectors"
+ },
+ "resources": [
+  {
+   "id": "r_fe7e91668ad1",
+   "title": "exponential",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/distillpub/post--circuits-curve-detectors/blob/fa89dbf594a9dd09e9d4dfd65293ba8c199cb63f/public/dataset/exponential.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_fe7e91668ad1",
+   "covers": [
+    {
+     "skill": "activation_functions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

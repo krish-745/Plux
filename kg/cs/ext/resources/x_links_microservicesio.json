@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_microservicesio",
+  "name": "microservicesio (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:microservicesio"
+ },
+ "resources": [
+  {
+   "id": "r_465258e86394",
+   "title": "microservices.io patterns",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://microservices.io/patterns/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_saga_pattern",
+     "w": 0.3
+    },
+    {
+     "skill": "x_api_gateway",
+     "w": 0.3
+    },
+    {
+     "skill": "x_service_discovery",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

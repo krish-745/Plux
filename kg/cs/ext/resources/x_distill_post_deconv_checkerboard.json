@@ -1,0 +1,49 @@
+{
+ "course": {
+  "id": "x_distill_post_deconv_checkerboard",
+  "name": "Distill: deconv checkerboard",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--deconv-checkerboard"
+ },
+ "resources": [
+  {
+   "id": "r_dec762ff2f90",
+   "title": " index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/distillpub/post--deconv-checkerboard/blob/9e00fef4eaa87c3fd604808e673b107861145c53/public/_index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dec762ff2f90",
+   "covers": [
+    {
+     "skill": "convolution_operation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3dfa44517d4d",
+   "title": "index",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/distillpub/post--deconv-checkerboard/blob/9e00fef4eaa87c3fd604808e673b107861145c53/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3dfa44517d4d",
+   "covers": [
+    {
+     "skill": "convolution_operation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_jenkins",
+  "name": "jenkins (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:jenkins"
+ },
+ "resources": [
+  {
+   "id": "r_8dc6356e7c6e",
+   "title": "Jenkins documentation",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.jenkins.io/doc/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_ci_cd_jenkins",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

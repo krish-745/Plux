@@ -1,0 +1,633 @@
+{
+ "course": {
+  "id": "x_openintro_ims_ims",
+  "name": "Introduction to Modern Statistics (OpenIntro)",
+  "url": null,
+  "licence": null,
+  "item": "openintro_ims:ims"
+ },
+ "resources": [
+  {
+   "id": "r_67b19dfcb6a0",
+   "title": "data design",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/data-design.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_67b19dfcb6a0",
+   "covers": [
+    {
+     "skill": "population_vs_sample",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc897fadfbd8",
+   "title": "data hello",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/data-hello.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_bc897fadfbd8",
+   "covers": [
+    {
+     "skill": "x_data_cleaning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_caaeb12c38cb",
+   "title": "exploratory data analysis",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/exploratory-data-analysis.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_caaeb12c38cb",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f710ade951ea",
+   "title": "explore numerical",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/explore-numerical.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_f710ade951ea",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67930a3f4fb4",
+   "title": "foundations applications",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/foundations-applications.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_67930a3f4fb4",
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.3
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.3
+    },
+    {
+     "skill": "sampling_distributions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d86635bc1a3f",
+   "title": "foundations bootstrapping",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/foundations-bootstrapping.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d86635bc1a3f",
+   "covers": [
+    {
+     "skill": "bootstrap_subsampling",
+     "w": 0.6
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be59782ae4ac",
+   "title": "foundations errors",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/foundations-errors.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_be59782ae4ac",
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_def1df2e8845",
+   "title": "foundations mathematical",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/foundations-mathematical.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_def1df2e8845",
+   "covers": [
+    {
+     "skill": "normal_distribution",
+     "w": 0.4
+    },
+    {
+     "skill": "sampling_distributions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e3bc0d2902e8",
+   "title": "foundations of inference",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/foundations-of-inference.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_e3bc0d2902e8",
+   "covers": [
+    {
+     "skill": "sampling_distributions",
+     "w": 0.4
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16a18351c9a1",
+   "title": "foundations randomization",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/foundations-randomization.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_16a18351c9a1",
+   "covers": [
+    {
+     "skill": "x_hypothesis_testing",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0702094d3788",
+   "title": "inf model applications",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/inf-model-applications.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_0702094d3788",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_59f7a6c7be0a",
+   "title": "inf model logistic",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/inf-model-logistic.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_59f7a6c7be0a",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cross_validation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b099f79ddde5",
+   "title": "inf model mlr",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/inf-model-mlr.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_b099f79ddde5",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_412aeec3b73e",
+   "title": "inf model slr",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/inf-model-slr.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_412aeec3b73e",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc2852e2d068",
+   "title": "inference applications",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/inference-applications.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_cc2852e2d068",
+   "covers": [
+    {
+     "skill": "bootstrap_subsampling",
+     "w": 0.3
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_05f7eeb402ee",
+   "title": "inference many means",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/inference-many-means.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_05f7eeb402ee",
+   "covers": [
+    {
+     "skill": "anova",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90b68c487afd",
+   "title": "inference one mean",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/inference-one-mean.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_90b68c487afd",
+   "covers": [
+    {
+     "skill": "test_normal_mean",
+     "w": 0.6
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1ee77377280",
+   "title": "inference one prop",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/inference-one-prop.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_d1ee77377280",
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.5
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4833f3026262",
+   "title": "inference paired means",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/inference-paired-means.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_4833f3026262",
+   "covers": [
+    {
+     "skill": "test_normal_mean",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63a74f726dd2",
+   "title": "inference tables",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/inference-tables.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_63a74f726dd2",
+   "covers": [
+    {
+     "skill": "chi_square_tests",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_73cd3740999d",
+   "title": "inference two means",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/inference-two-means.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_73cd3740999d",
+   "covers": [
+    {
+     "skill": "test_normal_mean",
+     "w": 0.4
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76290b16780e",
+   "title": "inference two props",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/inference-two-props.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_76290b16780e",
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_079f9b3cb469",
+   "title": "inferential modeling",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/inferential-modeling.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_079f9b3cb469",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.4
+    },
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e375cd46bb1",
+   "title": "introduction to data",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/introduction-to-data.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_8e375cd46bb1",
+   "covers": [
+    {
+     "skill": "x_data_collection",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d8e61965d43",
+   "title": "model applications",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/model-applications.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_9d8e61965d43",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c5ba781f628",
+   "title": "model logistic",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/model-logistic.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_9c5ba781f628",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_54a3593e7807",
+   "title": "model mlr",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/model-mlr.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_54a3593e7807",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44548fb0f8a8",
+   "title": "model slr",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/model-slr.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_44548fb0f8a8",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_59c9d4e8a3ac",
+   "title": "regression modeling",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/regression-modeling.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_59c9d4e8a3ac",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.4
+    },
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6545e0ff84b",
+   "title": "statistical inference",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/OpenIntroStat/ims/blob/b88f367ac03a7b2998812d0dd49d57a8493c3b84/statistical-inference.qmd",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": "xsrc_a6545e0ff84b",
+   "covers": [
+    {
+     "skill": "confidence_intervals",
+     "w": 0.3
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

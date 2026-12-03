@@ -1,0 +1,482 @@
+{
+ "stems": [],
+ "questions": [
+  {
+   "id": "q_mex18_ese2025_85e5d4_1",
+   "course_id": "MEX18",
+   "source_kind": "pyq",
+   "from_source": "src_85e5d488b75e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "1",
+   "marks": 8,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "radiation_network_analysis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_ese2025_85e5d4_2",
+   "course_id": "MEX18",
+   "source_kind": "pyq",
+   "from_source": "src_85e5d488b75e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "2",
+   "marks": 8,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "radiation_network_analysis",
+     "w": 0.6
+    },
+    {
+     "skill": "view_factor",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_ese2025_85e5d4_3",
+   "course_id": "MEX18",
+   "source_kind": "pyq",
+   "from_source": "src_85e5d488b75e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "3",
+   "marks": 8,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "free_convection_grashof",
+     "w": 0.7
+    },
+    {
+     "skill": "stefan_boltzmann_law",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_ese2025_85e5d4_4",
+   "course_id": "MEX18",
+   "source_kind": "pyq",
+   "from_source": "src_85e5d488b75e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "4",
+   "marks": 8,
+   "paper_marks": 40,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "forced_convection_internal",
+     "w": 0.6
+    },
+    {
+     "skill": "convection_newton_cooling",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_ese2025_85e5d4_5",
+   "course_id": "MEX18",
+   "source_kind": "pyq",
+   "from_source": "src_85e5d488b75e",
+   "exam": "ESE",
+   "year": 2025,
+   "number": "5",
+   "marks": 8,
+   "paper_marks": 40,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hx_effectiveness_ntu",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_tutorial_d3d1e6_1",
+   "course_id": "MEX18",
+   "source_kind": "tutorial",
+   "from_source": "src_d3d1e68559e7",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "forced_convection_internal",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_tutorial_d3d1e6_2",
+   "course_id": "MEX18",
+   "source_kind": "tutorial",
+   "from_source": "src_d3d1e68559e7",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "forced_convection_internal",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_tutorial_d3d1e6_3",
+   "course_id": "MEX18",
+   "source_kind": "tutorial",
+   "from_source": "src_d3d1e68559e7",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "forced_convection_internal",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_tutorial_df2a08_1",
+   "course_id": "MEX18",
+   "source_kind": "tutorial",
+   "from_source": "src_df2a08f8e7a0",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "view_factor",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_tutorial_df2a08_2",
+   "course_id": "MEX18",
+   "source_kind": "tutorial",
+   "from_source": "src_df2a08f8e7a0",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "stefan_boltzmann_law",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_tutorial_df2a08_3",
+   "course_id": "MEX18",
+   "source_kind": "tutorial",
+   "from_source": "src_df2a08f8e7a0",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "view_factor",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_tutorial_df2a08_4",
+   "course_id": "MEX18",
+   "source_kind": "tutorial",
+   "from_source": "src_df2a08f8e7a0",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "radiation_network_analysis",
+     "w": 0.6
+    },
+    {
+     "skill": "radiant_exchange_black_surfaces",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_tutorial_f02db0_2",
+   "course_id": "MEX18",
+   "source_kind": "tutorial",
+   "from_source": "src_f02db0928f86",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "conduction_fourier_law_1d",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_tutorial_f02db0_3",
+   "course_id": "MEX18",
+   "source_kind": "tutorial",
+   "from_source": "src_f02db0928f86",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "convection_newton_cooling",
+     "w": 0.5
+    },
+    {
+     "skill": "stefan_boltzmann_law",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_tutorial_fe6c7e_1",
+   "course_id": "MEX18",
+   "source_kind": "tutorial",
+   "from_source": "src_fe6c7e731991",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "conduction_resistance_network",
+     "w": 0.7
+    },
+    {
+     "skill": "convection_newton_cooling",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_tutorial_fe6c7e_2",
+   "course_id": "MEX18",
+   "source_kind": "tutorial",
+   "from_source": "src_fe6c7e731991",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "conduction_resistance_network",
+     "w": 0.6
+    },
+    {
+     "skill": "convection_newton_cooling",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_tutorial_fe6c7e_3",
+   "course_id": "MEX18",
+   "source_kind": "tutorial",
+   "from_source": "src_fe6c7e731991",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fin_temperature_heat_loss",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_mex18_tutorial_fe6c7e_4",
+   "course_id": "MEX18",
+   "source_kind": "tutorial",
+   "from_source": "src_fe6c7e731991",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "fin_temperature_heat_loss",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_mex18_tutorial_f02db0_1",
+   "course_id": "MEX18",
+   "source_kind": "tutorial",
+   "from_source": "src_f02db0928f86",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "3D heat conduction equation in spherical coordinates"
+  },
+  {
+   "id": "q_mex18_tutorial_f02db0_4",
+   "course_id": "MEX18",
+   "source_kind": "tutorial",
+   "from_source": "src_f02db0928f86",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "1D steady conduction with internal heat generation"
+  },
+  {
+   "id": "q_mex18_tutorial_f02db0_6",
+   "course_id": "MEX18",
+   "source_kind": "tutorial",
+   "from_source": "src_f02db0928f86",
+   "exam": "Tutorial",
+   "year": null,
+   "number": "6",
+   "marks": null,
+   "paper_marks": null,
+   "format": "long",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "radial steady conduction in a sphere with internal heat generation"
+  }
+ ]
+}

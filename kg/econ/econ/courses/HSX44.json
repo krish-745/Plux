@@ -1,0 +1,307 @@
+{
+ "course_id": "HSX44",
+ "course_name": "Econometrics - II",
+ "course_type": "Core",
+ "semester": 5,
+ "ltpc": "3-1-2-5",
+ "credits": 5,
+ "topics": [
+  {
+   "id": "difference_differential_realizations",
+   "name": "Notion of difference and differential equations; realizations and ensembles",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "difference_operator_lag",
+     "name": "Difference and lag operators",
+     "source": "syllabus"
+    },
+    {
+     "id": "difference_equation_solution",
+     "name": "Solving first-order linear difference equations",
+     "source": "syllabus",
+     "requires": [
+      "homogeneous_constant_coeff"
+     ]
+    },
+    {
+     "id": "differential_equation_dynamics",
+     "name": "Differential equations describing continuous-time dynamics",
+     "source": "syllabus",
+     "requires": [
+      "separable_linear_first_order"
+     ]
+    },
+    {
+     "id": "stochastic_realization",
+     "name": "Realizations of a stochastic process",
+     "source": "syllabus",
+     "requires": [
+      "random_process_classification"
+     ]
+    },
+    {
+     "id": "ensemble_of_realizations",
+     "name": "Ensembles of realizations and ensemble averages",
+     "source": "syllabus",
+     "requires": [
+      "stochastic_realization"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stationarity_unit_root_tests",
+   "name": "Stationarity and unit root tests; structural break and PP test",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "stationary_processes"
+    },
+    {
+     "id": "unit_root_process",
+     "name": "Unit root processes and random walks",
+     "source": "syllabus",
+     "requires": [
+      "ar1_error_model"
+     ]
+    },
+    {
+     "id": "df_test",
+     "name": "Dickey-Fuller test for a unit root",
+     "source": "syllabus",
+     "requires": [
+      "unit_root_process",
+      "test_statistic_critical_region"
+     ]
+    },
+    {
+     "id": "adf_test",
+     "name": "Augmented Dickey-Fuller test with lagged differences",
+     "source": "syllabus",
+     "requires": [
+      "df_test"
+     ]
+    },
+    {
+     "id": "structural_break_unit_root",
+     "name": "Structural breaks and their effect on unit root tests",
+     "source": "syllabus",
+     "requires": [
+      "adf_test"
+     ]
+    },
+    {
+     "id": "pp_test",
+     "name": "Phillips-Perron test of a unit root",
+     "source": "syllabus",
+     "requires": [
+      "adf_test"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arma_box_jenkins_model_selection",
+   "name": "AR and MA models, Box-Jenkins ARIMA model, AIC and SBI criteria of model selection",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "acf_pacf_identification",
+     "name": "ACF and PACF as tools to identify AR and MA orders",
+     "source": "inferred",
+     "requires": [
+      "ac_definition"
+     ]
+    },
+    {
+     "id": "ar_process",
+     "name": "AR(p) processes and their stationarity condition",
+     "source": "syllabus",
+     "requires": [
+      "ar1_error_model"
+     ]
+    },
+    {
+     "id": "ma_process",
+     "name": "MA(q) processes and their autocorrelation cutoff",
+     "source": "syllabus",
+     "requires": [
+      "acf_pacf_identification"
+     ]
+    },
+    {
+     "id": "box_jenkins_method",
+     "name": "Box-Jenkins method: identification, estimation and diagnostic checking",
+     "source": "syllabus",
+     "requires": [
+      "ar_process",
+      "ma_process"
+     ]
+    },
+    {
+     "id": "arima_model",
+     "name": "ARIMA(p,d,q) model for integrated series",
+     "source": "syllabus",
+     "requires": [
+      "box_jenkins_method",
+      "difference_operator_lag"
+     ]
+    },
+    {
+     "id": "aic_criterion",
+     "name": "Akaike information criterion for model selection",
+     "source": "syllabus",
+     "requires": [
+      "maximum_likelihood"
+     ]
+    },
+    {
+     "id": "sbi_criterion",
+     "name": "Schwarz Bayesian (SBI) criterion for model selection",
+     "source": "syllabus",
+     "requires": [
+      "aic_criterion"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "var_impulse_response",
+   "name": "VAR model and impulse response function",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "var_model_specification",
+     "name": "VAR(p) model: several series modelled jointly",
+     "source": "syllabus",
+     "requires": [
+      "multivariate_regression_coefficients"
+     ]
+    },
+    {
+     "id": "var_stability_condition",
+     "name": "Stability of a VAR: roots of the characteristic polynomial",
+     "source": "inferred",
+     "requires": [
+      "var_model_specification",
+      "homogeneous_constant_coeff"
+     ]
+    },
+    {
+     "id": "impulse_response_function",
+     "name": "Impulse response function: effect of a shock over time",
+     "source": "syllabus",
+     "requires": [
+      "var_stability_condition"
+     ]
+    },
+    {
+     "id": "forecast_error_variance_decomposition",
+     "name": "Forecast error variance decomposition",
+     "source": "inferred",
+     "requires": [
+      "impulse_response_function"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "granger_cointegration_ecm",
+   "name": "Granger causality, cointegration and ECM",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "granger_causality",
+     "name": "Granger causality: lagged values of one series predict another",
+     "source": "syllabus",
+     "requires": [
+      "var_model_specification",
+      "multiple_regression_partial_f"
+     ]
+    },
+    {
+     "id": "cointegration",
+     "name": "Cointegration: a long-run equilibrium among unit-root series",
+     "source": "syllabus",
+     "requires": [
+      "unit_root_process"
+     ]
+    },
+    {
+     "id": "engle_granger_test",
+     "name": "Engle-Granger two-step test for cointegration",
+     "source": "inferred",
+     "requires": [
+      "cointegration",
+      "adf_test"
+     ]
+    },
+    {
+     "id": "error_correction_model",
+     "name": "Error correction model: long-run and short-run dynamics",
+     "source": "syllabus",
+     "requires": [
+      "engle_granger_test"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "volatility_arch_garch",
+   "name": "Volatility models: ARCH, GARCH and their variants",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "volatility_clustering",
+     "name": "Volatility clustering in financial returns",
+     "source": "inferred",
+     "requires": [
+      "ac_definition"
+     ]
+    },
+    {
+     "id": "arch_lm_test",
+     "name": "ARCH-LM test for conditional heteroscedasticity",
+     "source": "inferred",
+     "requires": [
+      "volatility_clustering"
+     ]
+    },
+    {
+     "id": "arch_model",
+     "name": "ARCH(q) model: variance as a function of past squared shocks",
+     "source": "syllabus",
+     "requires": [
+      "arch_lm_test",
+      "maximum_likelihood"
+     ]
+    },
+    {
+     "id": "garch_model",
+     "name": "GARCH(p,q) model: lagged variance added",
+     "source": "syllabus",
+     "requires": [
+      "arch_model"
+     ]
+    },
+    {
+     "id": "egarch_model",
+     "name": "EGARCH: asymmetric response to positive and negative shocks",
+     "source": "syllabus",
+     "requires": [
+      "garch_model"
+     ]
+    },
+    {
+     "id": "gjr_garch_model",
+     "name": "GJR-GARCH: leverage effect of negative shocks",
+     "source": "syllabus",
+     "requires": [
+      "garch_model"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+  "q_csx13_other_cbac0b_1": {
+    "nudge": "BFS explores in first-in-first-out order.",
+    "step": "Enqueue the start and mark it visited. Remove it, enqueue its unvisited neighbours in the stated order, and record the queue after each operation."
+  },
+  "q_csx13_other_cbac0b_2": {
+    "nudge": "DFS explores the most recently added node next.",
+    "step": "Push the start node, then pop and record it. Push eligible neighbours in the specified order and track the stack until the goal is reached."
+  },
+  "q_csx13_other_cbac0b_3": {
+    "nudge": "A depth-limited search tests nodes at the limit but does not expand beyond it.",
+    "step": "Start R at depth zero and follow the stated child order. Record the stack and depth for each move, stopping expansion at depth five."
+  },
+  "q_csx13_other_cbac0b_4": {
+    "nudge": "Restart depth-limited DFS with a larger limit each time.",
+    "step": "At limit zero visit only the start. Increase the limit to one, restart from A, and continue until N is found."
+  },
+  "q_csx13_other_cbac0b_5": {
+    "nudge": "Use the figure to identify branching factor, goal depth and maximum depth.",
+    "step": "Count the nodes generated and the largest frontier for BFS. Repeat the accounting for DFS, limited DFS and each iterative-deepening pass."
+  },
+  "q_csx16_mse_2758d1_1_i": {
+    "nudge": "Consider the largest possible difference between opposite-signed operands.",
+    "step": "Determine the greatest magnitude each b-bit sign-magnitude operand can represent under the question's convention. Add those magnitudes and count the bits required."
+  },
+  "q_csx16_mse_2758d1_1_ii": {
+    "nudge": "A full-adder carry occurs when at least two inputs are one.",
+    "step": "Write a truth table for X, Y and Z and mark the rows with two or three ones. Compare those rows with each expression."
+  },
+  "q_csx16_mse_2758d1_1_iv": {
+    "nudge": "Calculate total instruction words before converting to bytes.",
+    "step": "Multiply each category's instruction count by its words per instruction and add. Convert the resulting word count using the processor word size."
+  },
+  "q_csx16_mse_2758d1_1_ix": {
+    "nudge": "A conditional branch includes register fields and an immediate displacement.",
+    "step": "Identify the operands in beq and compare them with the fields of each instruction format."
+  },
+  "q_csx16_mse_2758d1_1_vi": {
+    "nudge": "Draw the array multiplier and count the adder cells by type.",
+    "step": "Start with a small two-bit multiplication array and identify where partial-product columns require half adders. Generalise the count to n bits."
+  },
+  "q_csx16_mse_2758d1_1_viii": {
+    "nudge": "Allocate bits for the memory address and register identifier first.",
+    "step": "Convert the memory size to an address-bit count under the stated addressing convention. Use ceiling log2 of the register count, then subtract both fields from the word size."
+  },
+  "q_csx16_mse_2758d1_1_x": {
+    "nudge": "Combine terms with complementary literals before using absorption.",
+    "step": "The terms YZ and YZ-prime combine to Y. Substitute this into the expression and simplify the remaining terms with absorption."
+  },
+  "q_csx16_mse_2758d1_2_i_a": {
+    "nudge": "Booth's algorithm examines the current low multiplier bit and the extra bit.",
+    "step": "Write both operands in the required two's-complement width and initialise the accumulator and extra bit. Apply the first add/subtract rule and arithmetic shift."
+  },
+  "q_csx16_mse_2758d1_2_i_b": {
+    "nudge": "Each restoring-division iteration shifts, subtracts and possibly restores.",
+    "step": "Represent the dividend and divisor at the specified widths. Shift the combined accumulator and quotient, subtract the divisor, then set the quotient bit based on the sign."
+  },
+  "q_csx16_mse_2758d1_2_ii_a": {
+    "nudge": "Map function arguments and the return value to the calling convention.",
+    "step": "Evaluate the two sums in C, then assign the arguments to the appropriate registers. Translate the additions, subtraction and return into MIPS instructions."
+  },
+  "q_csx16_mse_2758d1_2_ii_b": {
+    "nudge": "List the values of i before translating the loop.",
+    "step": "Start i at one and double it after each pass while the comparison holds. Record the running sum and map the test and update to branch instructions."
+  },
+  "q_csx16_mse_2758d1_2_iii_a": {
+    "nudge": "All three formats occupy a fixed word but divide its bits differently.",
+    "step": "Start with the common opcode field. For each format list the register, function, immediate or target fields and their widths."
+  },
+  "q_csx16_mse_2758d1_2_iii_b": {
+    "nudge": "Interpret the sign bit before calculating sums.",
+    "step": "Convert each 5-bit pattern using two's-complement place values. Add the integers, then form the fixed-width binary sum and check overflow."
+  },
+  "q_csx19_ese_fc7618_1": {
+    "nudge": "Compare fixed-size physical divisions with logical variable-size units.",
+    "step": "Describe the address translation and fragmentation associated with each scheme. Then distinguish free gaps between allocations from unused space inside an allocation."
+  },
+  "q_csx19_ese_fc7618_10": {
+    "nudge": "Separate compilation of a source file from resolution of external names.",
+    "step": "The compiler sees a reference in M1 but its definition is in M2. Consider what the linker must combine and resolve after compilation."
+  },
+  "q_csx19_ese_fc7618_11": {
+    "nudge": "Map each array element to its address and page before tracing access order.",
+    "step": "Use base + row times row length + column for each element. Divide by page size to identify its page, then simulate the available frames for each loop order."
+  },
+  "q_csx19_ese_fc7618_12": {
+    "nudge": "An interrupt changes control flow; DMA transfers data with limited CPU involvement.",
+    "step": "Trace interrupt request, state save and handler execution through return. For DMA start with the CPU configuring address, direction and transfer count."
+  },
+  "q_csx19_ese_fc7618_13": {
+    "nudge": "Model permissions as relationships between subjects and objects.",
+    "step": "Place protection domains on rows and resources on columns, with rights in each cell. Consider storing the matrix by row or by column."
+  },
+  "q_csx19_ese_fc7618_14": {
+    "nudge": "Trace the reference sequence separately for each replacement policy.",
+    "step": "The first twenty distinct references cannot be hits in initially empty frames. Record the remaining frames, then simulate the subsequent references under each rule."
+  },
+  "q_csx19_ese_fc7618_15": {
+    "nudge": "Relate disk capacity, block size and FAT entries.",
+    "step": "Divide the disk size by the block size to find the number of entries. Multiply by four bytes per entry, checking the intended powers of ten."
+  },
+  "q_csx19_ese_fc7618_2_a": {
+    "nudge": "Compare how file blocks are located on disk.",
+    "step": "Describe contiguous, linked and indexed allocation, then contrast sequential access, random access and fragmentation."
+  },
+  "q_csx19_ese_fc7618_2_b": {
+    "nudge": "Compare ways to group names and navigate between directories.",
+    "step": "Start with one global directory, then add per-user or hierarchical structures. Discuss naming conflicts, sharing and search."
+  },
+  "q_csx19_ese_fc7618_2_c": {
+    "nudge": "The anomaly concerns how fault counts change as frame count increases.",
+    "step": "Use FIFO replacement on the same reference string with two different frame counts. Consider whether more frames always reduce faults."
+  },
+  "q_csx19_ese_fc7618_2_d": {
+    "nudge": "Device registers can be assigned addresses in the processor's memory space.",
+    "step": "Explain how the CPU accesses a device through normal load and store instructions, and distinguish those addresses from ordinary RAM."
+  },
+  "q_csx19_ese_fc7618_2_e": {
+    "nudge": "Replacement policies differ in which frames a faulting process may select.",
+    "step": "Compare choosing a victim from its own allocation with choosing from the entire system. Consider the effect on other processes."
+  },
+  "q_csx19_ese_fc7618_2_f": {
+    "nudge": "Thrashing occurs when paging consumes most of the system's effort.",
+    "step": "Relate the working set to available frames, then explain how repeated faults and disk I/O reduce useful CPU work."
+  },
+  "q_csx19_ese_fc7618_3": {
+    "nudge": "Use a weighted average of hit and fault access times.",
+    "step": "Let p be the fault probability. Write average access time as (1-p)M plus p times the stated fault cost, then solve the requested inequality."
+  },
+  "q_csx19_ese_fc7618_4": {
+    "nudge": "Page size determines the offset bits; the rest select a page-table entry.",
+    "step": "Convert 16 KB to a power of two. Subtract the offset bits from 40, count the virtual pages and multiply by entry size."
+  },
+  "q_csx19_ese_fc7618_5": {
+    "nudge": "Average access time weights hit and miss times by their probabilities.",
+    "step": "Use 0.8 times the hit time plus 0.2 times the miss time. Evaluate the sum in nanoseconds."
+  },
+  "q_csx19_ese_fc7618_6": {
+    "nudge": "Shortest-seek-time-first chooses the pending request closest to the current head.",
+    "step": "Begin at cylinder 100 and compare distances to all pending requests. Move to the closest, remove it and repeat while counting the requested quantity."
+  },
+  "q_csx19_ese_fc7618_7": {
+    "nudge": "Simulate each policy using the same initially empty frames.",
+    "step": "Process the references in order, marking hits and faults. At a replacement use oldest insertion for FIFO, least recent use for LRU and farthest next use for optimal."
+  },
+  "q_csx19_ese_fc7618_8": {
+    "nudge": "Count the number of pointers that fit in one block.",
+    "step": "Divide block size by pointer size, then count reachable data blocks through direct, single-indirect and double-indirect entries. Multiply by block size."
+  },
+  "q_csx19_ese_fc7618_9": {
+    "nudge": "One concept stores evicted pages; the other records whether a page changed.",
+    "step": "Describe when the OS uses disk backing space. Then explain how a dirty flag affects whether a victim page must be written back."
+  },
+  "q_csx19_ese_fe54b6_1": {
+    "nudge": "Compare how each method locates the next block and supports random access.",
+    "step": "For each allocation policy sketch a file of several blocks and its metadata. Discuss growth, fragmentation and lookup cost."
+  },
+  "q_csx19_ese_fe54b6_2": {
+    "nudge": "Each indirect level multiplies the number of reachable pointers.",
+    "step": "Find pointers per block by dividing block size by pointer size. Count direct blocks and the first indirect level, then extend to the next levels."
+  },
+  "q_csx19_ese_fe54b6_3": {
+    "nudge": "Consider whether a sequential scan will reuse recently accessed blocks.",
+    "step": "LRU assumes recent blocks may be reused. Compare that assumption with a single pass and consider which already-consumed block can be replaced."
+  },
+  "q_csx19_ese_fe54b6_4_a": {
+    "nudge": "The anomaly compares fault counts for different numbers of frames.",
+    "step": "Run the same reference string under FIFO with two capacities. Observe whether adding a frame can unexpectedly increase faults."
+  },
+  "q_csx19_ese_fe54b6_4_b": {
+    "nudge": "A device can expose registers at addresses in the memory address space.",
+    "step": "Explain how a load or store to those addresses communicates with the controller rather than ordinary RAM."
+  },
+  "q_csx19_ese_fe54b6_4_c": {
+    "nudge": "A replacement policy defines the pool from which a victim frame is chosen.",
+    "step": "Compare a victim chosen from the faulting process's frames with one chosen across processes. Discuss isolation and flexibility."
+  },
+  "q_csx19_ese_fe54b6_4_d": {
+    "nudge": "A controller can transfer a block without the CPU copying every byte.",
+    "step": "The CPU configures the controller with address, count and direction. Describe how the controller transfers data and signals completion."
+  },
+  "q_csx19_ese_fe54b6_4_e": {
+    "nudge": "An interrupt temporarily transfers control to a handler.",
+    "step": "Identify an event that raises one, then trace state saving, handler execution and restoration of the interrupted task."
+  },
+  "q_csx19_ese_fe54b6_4_f": {
+    "nudge": "Frequent page faults can prevent useful work.",
+    "step": "Relate too few frames to a process's working set, then trace the resulting cycle of evictions and disk reads."
+  },
+  "q_csx19_ese_fe54b6_5": {
+    "nudge": "Optimal replacement evicts the page whose next use is farthest in the future.",
+    "step": "Fill the empty frames with the first distinct references. At the next fault inspect future references to choose a victim, then continue."
+  },
+  "q_csx19_ese_fe54b6_6": {
+    "nudge": "LOOK travels in the current direction until the last request in that direction, then reverses.",
+    "step": "Infer the current direction from the previous and current cylinders. Sort requests on each side and sum the distances along the LOOK path."
+  },
+  "q_csx19_ese_fe54b6_7": {
+    "nudge": "A missing or invalid page triggers a controlled transfer to the operating system.",
+    "step": "Check whether the access is legal, locate the page on disk and select a frame. Then load the page, update mappings and restart the instruction."
+  }
+}

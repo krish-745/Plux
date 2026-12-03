@@ -1,0 +1,6823 @@
+{
+ "course": {
+  "id": "x_stackexchange_ai",
+  "name": "ai.stackexchange.com",
+  "url": "https://ai.stackexchange.com",
+  "licence": "CC-BY-SA",
+  "item": "stackexchange:ai"
+ },
+ "resources": [
+  {
+   "id": "r_se_ai_q_2008",
+   "title": "How can neural networks deal with varying input sizes?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2008",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 100,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "nlp_scope",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1479",
+   "title": "Do scientists know what is happening inside artificial neural networks?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1479",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 98,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "x_feature_importance",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_92",
+   "title": "How is it possible that deep neural networks are so easily fooled?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/92",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 87,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.25
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.25
+    },
+    {
+     "skill": "x_model_security",
+     "w": 0.25
+    },
+    {
+     "skill": "x_image_classification",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_14224",
+   "title": "Why do we need explainable AI?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/14224",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 72,
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_20075",
+   "title": "Why does the transformer do better than RNN and LSTM in long-range context dependencies?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/20075",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 71,
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.25
+    },
+    {
+     "skill": "nlp_scope",
+     "w": 0.25
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.25
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3156",
+   "title": "How to select number of hidden layers and number of memory cells in an LSTM?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3156",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 67,
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.33
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.33
+    },
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_5769",
+   "title": "In a CNN, does each new filter have different weights for each input channel, or are the same weights of each filter used across input channels?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/5769",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 66,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.5
+    },
+    {
+     "skill": "image_convolution",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_13289",
+   "title": "Are neural networks prone to catastrophic forgetting?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/13289",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 65,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "online_learning",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_18576",
+   "title": "What are some well-known problems where neural networks don't do very well?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/18576",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 56,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_38150",
+   "title": "How does ChatGPT retain the context of previous questions?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/38150",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 54,
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_10",
+   "title": "What is fuzzy logic?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/10",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 51,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "neuro_fuzzy",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_38660",
+   "title": "Was ChatGPT trained on Stack Overflow data?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/38660",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 50,
+   "covers": [
+    {
+     "skill": "ngram_language_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_6196",
+   "title": "What is the relation between Q-learning and policy gradients methods?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/6196",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 45,
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.5
+    },
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1294",
+   "title": "How do capsule neural networks work?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1294",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 43,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3389",
+   "title": "Could a neural network detect primes?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3389",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 43,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_5546",
+   "title": "What is the difference between a convolutional neural network and a regular neural network?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/5546",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 43,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_5493",
+   "title": "What is the purpose of an activation function in neural networks?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/5493",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 41,
+   "covers": [
+    {
+     "skill": "activation_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_5728",
+   "title": "What is the time complexity for training a neural network using back-propagation?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/5728",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 41,
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2980",
+   "title": "How should I handle invalid actions (when using REINFORCE)?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2980",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 41,
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_15",
+   "title": "Is the Turing Test, or any of its variants, a reliable test of artificial intelligence?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/15",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 40,
+   "covers": [
+    {
+     "skill": "agent_types",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_11285",
+   "title": "What is the difference between latent and embedding spaces?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/11285",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 38,
+   "covers": [
+    {
+     "skill": "glove",
+     "w": 0.5
+    },
+    {
+     "skill": "word2vec",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_17721",
+   "title": "Why do CNN's sometimes make highly confident mistakes, and how can one combat this problem?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/17721",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 37,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_22957",
+   "title": "How can Transformers handle arbitrary length input?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/22957",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 36,
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.25
+    },
+    {
+     "skill": "nlp_scope",
+     "w": 0.25
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.25
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_32477",
+   "title": "What is the \"temperature\" in the GPT models?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/32477",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 36,
+   "covers": [
+    {
+     "skill": "ngram_language_models",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_38270",
+   "title": "How does an AI like ChatGPT answer a question in a subject which it may not know?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/38270",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 34,
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.33
+    },
+    {
+     "skill": "question_answering",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_4",
+   "title": "How to find the optimal number of neurons per layer?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/4",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 33,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_6274",
+   "title": "How can I deal with images of variable dimensions when doing image segmentation?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/6274",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 33,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3981",
+   "title": "Is it possible to train a neural network as new classes are given?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3981",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 31,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "online_learning",
+     "w": 0.33
+    },
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_9141",
+   "title": "Can BERT be used for sentence generating tasks?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/9141",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 31,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "nlp_scope",
+     "w": 0.33
+    },
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_13317",
+   "title": "Where can I find the proof of the universal approximation theorem?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/13317",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 31,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "universal_approximation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_6800",
+   "title": "Is artificial intelligence vulnerable to hacking?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/6800",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 31,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "x_model_security",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_11057",
+   "title": "What is the Bellman operator in reinforcement learning?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/11057",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 30,
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_15820",
+   "title": "Is there any research on the development of attacks against artificial intelligence systems?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/15820",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 29,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.5
+    },
+    {
+     "skill": "x_model_security",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_38220",
+   "title": "Why is ChatGPT bad at math?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/38220",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 29,
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_22673",
+   "title": "What exactly are the \"parameters\" in GPT-3's 175 billion parameters and how are they chosen/generated?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/22673",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 27,
+   "covers": [
+    {
+     "skill": "rnn_bptt",
+     "w": 0.33
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.33
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_23221",
+   "title": "How is BERT different from the original transformer architecture?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/23221",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 27,
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.33
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.33
+    },
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_70",
+   "title": "Is the pattern recognition capability of CNNs limited to image processing?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/70",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 27,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_12490",
+   "title": "Can the decoder in a transformer model be parallelized like the encoder?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/12490",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 25,
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.5
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_8560",
+   "title": "How do I choose the optimal batch size?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/8560",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 25,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_9491",
+   "title": "Are there other approaches to deal with variable action spaces?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/9491",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 25,
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 0.33
+    },
+    {
+     "skill": "rl_foundations_sml",
+     "w": 0.33
+    },
+    {
+     "skill": "universal_approximation",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3938",
+   "title": "How do I handle large images when training a CNN?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3938",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 25,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7088",
+   "title": "How to choose an activation function for the hidden layers?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7088",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 24,
+   "covers": [
+    {
+     "skill": "activation_functions",
+     "w": 0.33
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_38217",
+   "title": "How does ChatGPT know math?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/38217",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 24,
+   "covers": [
+    {
+     "skill": "ngram_language_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7274",
+   "title": "What are the advantages of ReLU vs Leaky ReLU and Parametric ReLU (if any)?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7274",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 23,
+   "covers": [
+    {
+     "skill": "activation_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_11679",
+   "title": "Why doesn't Q-learning converge when using function approximation?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/11679",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 22,
+   "covers": [
+    {
+     "skill": "q_learning",
+     "w": 0.33
+    },
+    {
+     "skill": "rl_foundations_sml",
+     "w": 0.33
+    },
+    {
+     "skill": "universal_approximation",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_15524",
+   "title": "Why would you implement the position-wise feed-forward network of the transformer with convolution layers?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/15524",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 22,
+   "covers": [
+    {
+     "skill": "convolution_operation",
+     "w": 0.25
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.25
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.25
+    },
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_40179",
+   "title": "How does the (decoder-only) transformer architecture work?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/40179",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 22,
+   "covers": [
+    {
+     "skill": "self_attention",
+     "w": 0.5
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7763",
+   "title": "How to define states in reinforcement learning?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7763",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 22,
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_27260",
+   "title": "Why does Batch Normalization work?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/27260",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 21,
+   "covers": [
+    {
+     "skill": "batch_normalization",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1561",
+   "title": "Would Google's self-driving-car stop when it sees somebody with a T-shirt with a stop sign printed on it?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1561",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 20,
+   "covers": [
+    {
+     "skill": "object_detection_cv",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_8293",
+   "title": "Why do you not see dropout layers on reinforcement learning examples?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/8293",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 20,
+   "covers": [
+    {
+     "skill": "dropout",
+     "w": 0.5
+    },
+    {
+     "skill": "overfitting_underfitting",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3488",
+   "title": "How can we process the data from both the true distribution and the generator?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3488",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 20,
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 0.25
+    },
+    {
+     "skill": "generative_vs_discriminative",
+     "w": 0.25
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.25
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_20176",
+   "title": "What is the intuition behind the dot product attention?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/20176",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 20,
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.25
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.25
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.25
+    },
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_27038",
+   "title": "Why does GPT-2 Exclude the Transformer Encoder?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/27038",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 20,
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.25
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.25
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.25
+    },
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_21810",
+   "title": "What is a fully convolution network?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/21810",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 20,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "x_image_classification",
+     "w": 0.33
+    },
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_4048",
+   "title": "How can I design and train a neural network to play a card game (similar to Magic: The Gathering)?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/4048",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 19,
+   "covers": [
+    {
+     "skill": "minimax",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7159",
+   "title": "How do I choose the best algorithm for a board game like checkers?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7159",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 19,
+   "covers": [
+    {
+     "skill": "alpha_beta_pruning",
+     "w": 0.5
+    },
+    {
+     "skill": "minimax",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_25527",
+   "title": "What is the number of neurons required to approximate a polynomial of degree n?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/25527",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 19,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "pac_learning",
+     "w": 0.33
+    },
+    {
+     "skill": "universal_approximation",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_6099",
+   "title": "What activation function does the human brain use?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/6099",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 19,
+   "covers": [
+    {
+     "skill": "activation_functions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_12255",
+   "title": "Can Q-learning be used for continuous (state or action) spaces?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/12255",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 19,
+   "covers": [
+    {
+     "skill": "dqn",
+     "w": 0.5
+    },
+    {
+     "skill": "q_learning",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3065",
+   "title": "Why has the cross-entropy become the classification standard loss function and not Kullback-Leibler divergence?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3065",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 19,
+   "covers": [
+    {
+     "skill": "kl_divergence",
+     "w": 0.5
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1296",
+   "title": "How does novelty search work?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1296",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 18,
+   "covers": [
+    {
+     "skill": "genetic_algorithm_basics",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_240",
+   "title": "What exactly are genetic algorithms and what sort of problems are they good for?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/240",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 18,
+   "covers": [
+    {
+     "skill": "genetic_algorithm_basics",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_11055",
+   "title": "How to deal with a huge action space, where, at every step, there is a variable number of legal actions?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/11055",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 18,
+   "covers": [
+    {
+     "skill": "dqn",
+     "w": 0.33
+    },
+    {
+     "skill": "mdp_basics",
+     "w": 0.33
+    },
+    {
+     "skill": "minimax",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_26235",
+   "title": "What kind of word embedding is used in the original transformer?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/26235",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 18,
+   "covers": [
+    {
+     "skill": "glove",
+     "w": 0.25
+    },
+    {
+     "skill": "nlp_scope",
+     "w": 0.25
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.25
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_182",
+   "title": "How do I decide the optimal number of layers for a neural network?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/182",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 18,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.33
+    },
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7721",
+   "title": "How does LSTM in deep reinforcement learning differ from experience replay?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7721",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 18,
+   "covers": [
+    {
+     "skill": "dqn",
+     "w": 0.33
+    },
+    {
+     "skill": "lstm",
+     "w": 0.33
+    },
+    {
+     "skill": "rl_foundations_sml",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_12870",
+   "title": "Which explainable artificial intelligence techniques are there?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/12870",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 18,
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1358",
+   "title": "How does \"Monte-Carlo search\" work?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1358",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 17,
+   "covers": [
+    {
+     "skill": "minimax",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1288",
+   "title": "Did Minsky and Papert know that multi-layer perceptrons could solve XOR?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1288",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 17,
+   "covers": [
+    {
+     "skill": "linear_discriminants_perceptron",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_6982",
+   "title": "Why does DQN require two different networks?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/6982",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 17,
+   "covers": [
+    {
+     "skill": "dqn",
+     "w": 0.33
+    },
+    {
+     "skill": "q_learning",
+     "w": 0.33
+    },
+    {
+     "skill": "rl_foundations_sml",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_4085",
+   "title": "How can policy gradients be applied in the case of multiple continuous actions?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/4085",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 17,
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7680",
+   "title": "Why does the discount rate in the REINFORCE algorithm appear twice?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7680",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 17,
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_4320",
+   "title": "Why are the initial weights of neural networks randomly initialised?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/4320",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 16,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "vanishing_exploding_gradients",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_25913",
+   "title": "What is the difference between Q-learning, Deep Q-learning and Deep Q-network?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/25913",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 16,
+   "covers": [
+    {
+     "skill": "dqn",
+     "w": 0.33
+    },
+    {
+     "skill": "q_learning",
+     "w": 0.33
+    },
+    {
+     "skill": "rl_foundations_sml",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_38923",
+   "title": "Why does ChatGPT not give the answer text all at once?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/38923",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 16,
+   "covers": [
+    {
+     "skill": "ngram_language_models",
+     "w": 0.5
+    },
+    {
+     "skill": "nlp_scope",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_14003",
+   "title": "What is the difference between graph convolution in the spatial vs spectral domain?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/14003",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 16,
+   "covers": [
+    {
+     "skill": "convolution_operation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_10591",
+   "title": "Is the optimal policy always stochastic if the environment is also stochastic?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/10591",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 16,
+   "covers": [
+    {
+     "skill": "environment_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "mdp_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_13418",
+   "title": "How to stay a up-to-date researcher in ML/RL community?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/13418",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 16,
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7755",
+   "title": "How to implement a variable action space in Proximal Policy Optimization?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7755",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 16,
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2922",
+   "title": "What roles knowledge bases play now and will play in the future?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2922",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 16,
+   "covers": [
+    {
+     "skill": "fol_representation",
+     "w": 0.5
+    },
+    {
+     "skill": "nlp_scope",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7589",
+   "title": "Does Monte Carlo tree search qualify as machine learning?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7589",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 15,
+   "covers": [
+    {
+     "skill": "minimax",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_12499",
+   "title": "Why is it called Latent Vector?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/12499",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 15,
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_6678",
+   "title": "Can some one help me understand this paragraph from Nvidia's progressive GAN paper?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/6678",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 15,
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_10839",
+   "title": "Why exactly do neural networks require i.i.d. data?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/10839",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 15,
+   "covers": [
+    {
+     "skill": "dqn",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7640",
+   "title": "What does \"stationary\" mean in the context of reinforcement learning?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7640",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 15,
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1618",
+   "title": "How should I encode the structure of a neural network into a genome?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1618",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 14,
+   "covers": [
+    {
+     "skill": "genetic_algorithm_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3345",
+   "title": "How to train a neural network for a round based board game?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3345",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 14,
+   "covers": [
+    {
+     "skill": "minimax",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_4482",
+   "title": "How could I use reinforcement learning to solve a chess-like board game?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/4482",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 14,
+   "covers": [
+    {
+     "skill": "minimax",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3862",
+   "title": "Is the mean-squared error always convex in the context of neural networks?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3862",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 14,
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.33
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_27309",
+   "title": "What are the consequences of layer norm vs batch norm?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/27309",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 14,
+   "covers": [
+    {
+     "skill": "batch_normalization",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_11172",
+   "title": "How can the convolution operation be implemented as a matrix multiplication?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/11172",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 14,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.5
+    },
+    {
+     "skill": "convolution_operation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_11640",
+   "title": "How large should the replay buffer be?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/11640",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 14,
+   "covers": [
+    {
+     "skill": "dqn",
+     "w": 0.5
+    },
+    {
+     "skill": "rl_foundations_sml",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_10196",
+   "title": "Why does is make sense to normalize rewards per episode in reinforcement learning?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/10196",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 14,
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3903",
+   "title": "What would motivate a machine?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3903",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 14,
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_15977",
+   "title": "Is there a way to understand neural networks without using the concept of brain?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/15977",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 14,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "universal_approximation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_35990",
+   "title": "Why are embeddings added, not concatenated?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/35990",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 14,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.33
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2475",
+   "title": "Which approaches could I use to create a simple chatbot using a neural network?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2475",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 14,
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.25
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.25
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_8902",
+   "title": "What are the differences between A* and greedy best-first search?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/8902",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 14,
+   "covers": [
+    {
+     "skill": "a_star_search",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_4375",
+   "title": "Are the dialogs at Sophia's (the robot) appearings scripted?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/4375",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 14,
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 0.5
+    },
+    {
+     "skill": "nlp_scope",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3469",
+   "title": "Input/output encoding for a neural network to learn a grid-based game",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3469",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 13,
+   "covers": [
+    {
+     "skill": "minimax",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_6026",
+   "title": "Why is A* optimal if the heuristic function is admissible?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/6026",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 13,
+   "covers": [
+    {
+     "skill": "a_star_search",
+     "w": 0.5
+    },
+    {
+     "skill": "heuristic_design",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2211",
+   "title": "How are generative adversarial networks trained?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2211",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 13,
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_22900",
+   "title": "Why is the reward in reinforcement learning always a scalar?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/22900",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 13,
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_33885",
+   "title": "Is there a fundamental difference between an environment being stochastic and being partially observable?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/33885",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 13,
+   "covers": [
+    {
+     "skill": "environment_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "mdp_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1423",
+   "title": "Is there any artificial intelligence that possesses \"concentration\"?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1423",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 13,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2632",
+   "title": "Are the shortcomings of neural networks diminishing?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2632",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 13,
+   "covers": [
+    {
+     "skill": "max_margin_classifier",
+     "w": 0.25
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.25
+    },
+    {
+     "skill": "overfitting_underfitting",
+     "w": 0.25
+    },
+    {
+     "skill": "soft_margin_svm",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1285",
+   "title": "Are there any decentralized examples of AI systems with blockchain technology?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1285",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 13,
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_4389",
+   "title": "Strategic planning and multi dimensional knapsack problem",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/4389",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 12,
+   "covers": [
+    {
+     "skill": "heuristic_design",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_11405",
+   "title": "What are the purposes of autoencoders?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/11405",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 12,
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_22776",
+   "title": "What exactly is the advantage of double DQN over DQN?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/22776",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 12,
+   "covers": [
+    {
+     "skill": "dqn",
+     "w": 0.33
+    },
+    {
+     "skill": "q_learning",
+     "w": 0.33
+    },
+    {
+     "skill": "rl_foundations_sml",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_21719",
+   "title": "What is the difference between one-shot learning, transfer learning and fine tuning?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/21719",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 12,
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_11480",
+   "title": "Is REINFORCE the same as 'vanilla policy gradient'?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/11480",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 12,
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_13261",
+   "title": "Why do we need common sense in AI?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/13261",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 12,
+   "covers": [
+    {
+     "skill": "fol_representation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1859",
+   "title": "Is anybody still using Conceptual Dependency Theory?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1859",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 12,
+   "covers": [
+    {
+     "skill": "fol_representation",
+     "w": 0.5
+    },
+    {
+     "skill": "nlp_scope",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_30341",
+   "title": "Why does a transformer not use an activation function following the multi-head attention layer?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/30341",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 12,
+   "covers": [
+    {
+     "skill": "self_attention",
+     "w": 0.5
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_25601",
+   "title": "What are the fundamental differences between VAE and GAN for image generation?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/25601",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 12,
+   "covers": [
+    {
+     "skill": "elbo",
+     "w": 0.33
+    },
+    {
+     "skill": "gan_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "reparameterization_trick",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_84",
+   "title": "Are methods of exhaustive search considered to be AI?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/84",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 11,
+   "covers": [
+    {
+     "skill": "heuristic_design",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_9934",
+   "title": "Is it difficult to learn the rotated bounding box for a (rotated) object?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/9934",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 11,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "object_detection_cv",
+     "w": 0.33
+    },
+    {
+     "skill": "x_image_classification",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_11793",
+   "title": "What is the meaning of $V(D,G)$ in the GAN objective function?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/11793",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 11,
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "generative_vs_discriminative",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_4831",
+   "title": "Do off-policy policy gradient methods exist?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/4831",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 11,
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_10133",
+   "title": "What are the segment embeddings and position embeddings in BERT?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/10133",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 11,
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.5
+    },
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_12065",
+   "title": "What algorithms are considered reinforcement learning algorithms?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/12065",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 11,
+   "covers": [
+    {
+     "skill": "classical_planning",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_11866",
+   "title": "Why is dot product attention faster than additive attention?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/11866",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 11,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_21389",
+   "title": "What is the intuition behind the attention mechanism?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/21389",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 11,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "nlp_scope",
+     "w": 0.33
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_11953",
+   "title": "What are the domains where SVMs are still state-of-the-art?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/11953",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 11,
+   "covers": [
+    {
+     "skill": "max_margin_classifier",
+     "w": 0.5
+    },
+    {
+     "skill": "soft_margin_svm",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_6892",
+   "title": "What tools are used to deal with adversarial examples problem?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/6892",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 11,
+   "covers": [
+    {
+     "skill": "x_model_security",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_27716",
+   "title": "When should you not use the bias in a layer?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/27716",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 11,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_16672",
+   "title": "Is there any existing attempt to create a deep learning model which extracts vector paths from bitmaps?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/16672",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 11,
+   "covers": [
+    {
+     "skill": "digital_image_representation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_20808",
+   "title": "When should Monte Carlo Tree search be chosen over MiniMax?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/20808",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "alpha_beta_pruning",
+     "w": 0.5
+    },
+    {
+     "skill": "minimax",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2219",
+   "title": "How can you represent the state and action spaces for a card game in the case of a variable number of cards and actions?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2219",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 0.33
+    },
+    {
+     "skill": "minimax",
+     "w": 0.33
+    },
+    {
+     "skill": "rl_foundations_sml",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_25989",
+   "title": "Why is my GAN more unstable with bigger networks?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/25989",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "heuristic_design",
+     "w": 0.33
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_43314",
+   "title": "Why are LLMs able to reproduce bodies of known text exactly?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/43314",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "generative_vs_discriminative",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2405",
+   "title": "How do I handle negative rewards in policy gradients with the cross-entropy loss function?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2405",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "loss_functions",
+     "w": 0.25
+    },
+    {
+     "skill": "mdp_basics",
+     "w": 0.25
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.25
+    },
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2168",
+   "title": "How can an AI system develop its domain knowledge? Is there more than just Machine Learning?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2168",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "fol_representation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2449",
+   "title": "What do the different actions of the OpenAI gym's environment of 'Pong-v0' represent?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2449",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "environment_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "mdp_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_5835",
+   "title": "How does Q-learning work in stochastic environments?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/5835",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "environment_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "q_learning",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_10603",
+   "title": "How is it that AI can become biased, and what are the proposals to mitigate this?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/10603",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "bias_fairness_accountability",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_14167",
+   "title": "Can supervised learning be recast as reinforcement learning problem?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/14167",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "universal_approximation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2349",
+   "title": "Are ReLUs incapable of solving certain problems?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2349",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "activation_functions",
+     "w": 0.33
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "universal_approximation",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_247",
+   "title": "What are the learning limitations of neural networks trained with backpropagation?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/247",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.25
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.25
+    },
+    {
+     "skill": "pac_learning",
+     "w": 0.25
+    },
+    {
+     "skill": "universal_approximation",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7202",
+   "title": "Why does training an SVM take so long? How can I speed it up?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7202",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "max_margin_classifier",
+     "w": 0.5
+    },
+    {
+     "skill": "soft_margin_svm",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7701",
+   "title": "Can non-differentiable layer be used in a neural network, if it's not learned?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7701",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.25
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.25
+    },
+    {
+     "skill": "pooling",
+     "w": 0.25
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_26289",
+   "title": "What are the differences between an agent and a model?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/26289",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "agent_types",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_8986",
+   "title": "What are the limitations of the hill climbing algorithm and how to overcome them?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/8986",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "hill_climbing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2623",
+   "title": "Can Bayesian inference be combined with knowledge-based systems?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2623",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 10,
+   "covers": [
+    {
+     "skill": "question_answering",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_36118",
+   "title": "Is plain autoencoder a generative model?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/36118",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.5
+    },
+    {
+     "skill": "generative_vs_discriminative",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_8885",
+   "title": "Why is the variational auto-encoder's output blurred, while GANs output is crisp and has sharp edges?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/8885",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.25
+    },
+    {
+     "skill": "elbo",
+     "w": 0.25
+    },
+    {
+     "skill": "gan_architecture",
+     "w": 0.25
+    },
+    {
+     "skill": "generative_vs_discriminative",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7896",
+   "title": "Why is baseline conditional on state at some timestep unbiased?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7896",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_9614",
+   "title": "Why does the \"reward to go\" trick in policy gradient methods work?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/9614",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_5322",
+   "title": "Can prior knowledge be encoded in deep neural networks?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/5322",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "bias_fairness_accountability",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7394",
+   "title": "What is a support vector machine?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7394",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "max_margin_classifier",
+     "w": 0.33
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "soft_margin_svm",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_38361",
+   "title": "What causes ChatGPT to generate responses that refer to itself as a bot or LM?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/38361",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "ngram_language_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2911",
+   "title": "How would one debug, understand or fix the outcome of a neural network?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2911",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "x_feature_importance",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_4647",
+   "title": "How is the \"right to explanation\" reasonable?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/4647",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_6176",
+   "title": "Why does nobody use decision trees for visual question answering?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/6176",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.25
+    },
+    {
+     "skill": "question_answering",
+     "w": 0.25
+    },
+    {
+     "skill": "x_image_classification",
+     "w": 0.25
+    },
+    {
+     "skill": "x_feature_importance",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_15903",
+   "title": "What are sim2sim, sim2real and real2real?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/15903",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 0.5
+    },
+    {
+     "skill": "x_image_classification",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1694",
+   "title": "What are the necessary components to make an AI agent capable of self-programming?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1694",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "agent_types",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_8651",
+   "title": "What is the difference between goal-based and utility-based agents?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/8651",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "agent_types",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_4725",
+   "title": "Should I use neural networks or genetic algorithms to solve Gomoku?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/4725",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "alpha_beta_pruning",
+     "w": 0.25
+    },
+    {
+     "skill": "genetic_algorithm_basics",
+     "w": 0.25
+    },
+    {
+     "skill": "minimax",
+     "w": 0.25
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_9808",
+   "title": "Can someone help me to understand the alpha-beta pruning algorithm?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/9808",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "alpha_beta_pruning",
+     "w": 0.5
+    },
+    {
+     "skill": "minimax",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_4000",
+   "title": "When to choose Stochastic Hill Climbing over Steepest Hill Climbing?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/4000",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 9,
+   "covers": [
+    {
+     "skill": "hill_climbing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2762",
+   "title": "How do we decide which membership function to use?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2762",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "neuro_fuzzy",
+     "w": 0.33
+    },
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_25254",
+   "title": "Why is there a Uniform and Normal version of He / Xavier initialization in DL libraries?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/25254",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "vanishing_exploding_gradients",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_18232",
+   "title": "What are the differences between transfer learning and meta learning?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/18232",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7255",
+   "title": "Does it make sense to use batch normalization in deep (stacked) or sparse auto-encoders?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7255",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.33
+    },
+    {
+     "skill": "batch_normalization",
+     "w": 0.33
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_23611",
+   "title": "Are there transformer-based architectures that can produce fixed-length vector encodings given arbitrary-length text documents?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/23611",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.25
+    },
+    {
+     "skill": "nlp_scope",
+     "w": 0.25
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.25
+    },
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_10180",
+   "title": "What is the difference between search and planning?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/10180",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "classical_planning",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_16905",
+   "title": "MCTS: How to choose the final action from the root",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/16905",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "classical_planning",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3226",
+   "title": "What is meant by \"known\" in \"A knowledge-base exhibits complete knowledge if and only if, for every $P$, $P$ or $\\neg P$ is known\"?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3226",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "fol_representation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3786",
+   "title": "What is the difference between logic-based and rule-based AI?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3786",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "fol_representation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3175",
+   "title": "What are examples of techniques to prevent bias in artificial intelligence systems?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3175",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "bias_fairness_accountability",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_12239",
+   "title": "Which machine learning models are universal function approximators?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/12239",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "universal_approximation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_26327",
+   "title": "What is the relation between the context in contextual bandits and the state in reinforcement learning?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/26327",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "universal_approximation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3419",
+   "title": "Why is the perplexity a good evaluation metric for chatbots?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3419",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_20706",
+   "title": "What is the point of using 1D and 2D convolutions with a kernel size of 1 and 1x1 respectively?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/20706",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "convolution_operation",
+     "w": 0.33
+    },
+    {
+     "skill": "image_convolution",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_15693",
+   "title": "How would one implement a multi-agent environment with asynchronous action and rewards per agent?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/15693",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3243",
+   "title": "What are some examples of intelligent agents for each intelligent agent class?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3243",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "agent_types",
+     "w": 0.5
+    },
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1462",
+   "title": "What is the difference between artificial intelligence and robots?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1462",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_15619",
+   "title": "How does Atlas from Boston Dynamics have human-like movement?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/15619",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7021",
+   "title": "Is the smartest robot more clever than the stupidest human?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7021",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_8768",
+   "title": "Which algorithm is used in the robot Sophia to understand and answers the questions?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/8768",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 0.5
+    },
+    {
+     "skill": "question_answering",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_17025",
+   "title": "How can an AI freely make decisions?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/17025",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "agent_types",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_25205",
+   "title": "Why is KL divergence used so often in Machine Learning?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/25205",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "kl_divergence",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_25406",
+   "title": "Validation accuracy higher than training accurarcy",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/25406",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "x_tensorflow_keras",
+     "w": 0.5
+    },
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_33824",
+   "title": "How does backprop work through the random sampling layer in a variational autoencoder?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/33824",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.33
+    },
+    {
+     "skill": "elbo",
+     "w": 0.33
+    },
+    {
+     "skill": "reparameterization_trick",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_21970",
+   "title": "What are the main algorithms used in computer vision?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/21970",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "digital_image_representation",
+     "w": 0.5
+    },
+    {
+     "skill": "x_image_classification",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_31798",
+   "title": "Is it okay to use publicly available Instagram videos to train an AI?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/31798",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "digital_image_representation",
+     "w": 0.5
+    },
+    {
+     "skill": "x_image_classification",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_18594",
+   "title": "How can I solve the zero subset sum problem with hill climbing?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/18594",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "hill_climbing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1870",
+   "title": "Are there local search algorithms that make use of memory to give better solutions?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1870",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "hill_climbing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_22676",
+   "title": "How is the F1 score calculated in a question-answering system?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/22676",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.5
+    },
+    {
+     "skill": "question_answering",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2777",
+   "title": "How can I translate a natural language question to an MDX query?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2777",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 8,
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.5
+    },
+    {
+     "skill": "question_answering",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_118",
+   "title": "How can fuzzy logic be used in creating AI?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/118",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "neuro_fuzzy",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_12508",
+   "title": "A* is similar to Dijkstra with reduced cost",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/12508",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "a_star_search",
+     "w": 0.5
+    },
+    {
+     "skill": "heuristic_design",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7611",
+   "title": "More effective way to improve the heuristics of an AI... evolution or testing between thousands of pre-determined sets of heuristics?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7611",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "alpha_beta_pruning",
+     "w": 0.25
+    },
+    {
+     "skill": "genetic_algorithm_basics",
+     "w": 0.25
+    },
+    {
+     "skill": "heuristic_design",
+     "w": 0.25
+    },
+    {
+     "skill": "minimax",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_17764",
+   "title": "Why do ResNets avoid the vanishing gradient problem?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/17764",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "activation_functions",
+     "w": 0.33
+    },
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "vanishing_exploding_gradients",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_30491",
+   "title": "Is there a proper initialization technique for the weight matrices in multi-head attention?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/30491",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "self_attention",
+     "w": 0.33
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.33
+    },
+    {
+     "skill": "vanishing_exploding_gradients",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_5928",
+   "title": "How to solve the problem of too big activations when using genetic algorithms to train neural networks?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/5928",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "data_cleaning_integration",
+     "w": 0.25
+    },
+    {
+     "skill": "genetic_algorithm_basics",
+     "w": 0.25
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.25
+    },
+    {
+     "skill": "vanishing_exploding_gradients",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_35626",
+   "title": "Is there an argument against using the (reviewed) predictions of a model as ground truth to further train exactly this model?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/35626",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "overfitting_underfitting",
+     "w": 0.5
+    },
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_20308",
+   "title": "Why do we update all layers simultaneously while training a neural network?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/20308",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.25
+    },
+    {
+     "skill": "batch_normalization",
+     "w": 0.25
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.25
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_17102",
+   "title": "How to use BERT as a multi-purpose conversational AI?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/17102",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "ngram_language_models",
+     "w": 0.33
+    },
+    {
+     "skill": "nlp_scope",
+     "w": 0.33
+    },
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_13725",
+   "title": "Is randomness anti-logical?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/13725",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "fol_representation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2056",
+   "title": "How would \"wisdom\" be defined in AI?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2056",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "fol_representation",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_5782",
+   "title": "Did Turing foresee the required capabilities to pass the Turing test?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/5782",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "fol_representation",
+     "w": 0.5
+    },
+    {
+     "skill": "nlp_scope",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_5625",
+   "title": "Are all fully observable environments episodic?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/5625",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "environment_properties",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_24767",
+   "title": "How should we interpret this figure that relates the perceptron criterion and the hinge loss?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/24767",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "linear_discriminants_perceptron",
+     "w": 0.25
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.25
+    },
+    {
+     "skill": "max_margin_classifier",
+     "w": 0.25
+    },
+    {
+     "skill": "soft_margin_svm",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_15441",
+   "title": "How do we determine whether a heuristic function is better than another?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/15441",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "a_star_search",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_18663",
+   "title": "How to calculate the number of parameters of a convolutional layer?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/18663",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "convolution_operation",
+     "w": 0.33
+    },
+    {
+     "skill": "image_convolution",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3321",
+   "title": "How do we choose the kernel size depending on the problem?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3321",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "image_convolution",
+     "w": 0.33
+    },
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1658",
+   "title": "What would the Valkyrie AI robot do on Mars?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1658",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_6",
+   "title": "Are humans intelligent according to the definition of an intelligent agent?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/6",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "agent_types",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_8476",
+   "title": "What does the agent in reinforcement learning exactly do?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/8476",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "agent_types",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_26366",
+   "title": "How is this Pytorch expression equivalent to the KL divergence?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/26366",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "elbo",
+     "w": 0.25
+    },
+    {
+     "skill": "kl_divergence",
+     "w": 0.25
+    },
+    {
+     "skill": "reparameterization_trick",
+     "w": 0.25
+    },
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3407",
+   "title": "What algorithms are used for image segmentation of images where objects are not composed of pixels that are similar in value?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3407",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "x_image_classification",
+     "w": 0.33
+    },
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_8879",
+   "title": "Why doesn't VAE suffer mode collapse?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/8879",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.25
+    },
+    {
+     "skill": "elbo",
+     "w": 0.25
+    },
+    {
+     "skill": "gan_architecture",
+     "w": 0.25
+    },
+    {
+     "skill": "reparameterization_trick",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_17004",
+   "title": "Does each filter in each convolution layer create a new image?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/17004",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.25
+    },
+    {
+     "skill": "convolution_operation",
+     "w": 0.25
+    },
+    {
+     "skill": "digital_image_representation",
+     "w": 0.25
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_9005",
+   "title": "What is an objective function?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/9005",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "hill_climbing",
+     "w": 0.5
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2787",
+   "title": "Which parsing algorithm can I use for NLP question answering system?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2787",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 7,
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.5
+    },
+    {
+     "skill": "question_answering",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2712",
+   "title": "Has any schema-agnostic database engine been implemented?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2712",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "fol_representation",
+     "w": 0.5
+    },
+    {
+     "skill": "nlp_scope",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_14246",
+   "title": "Benchmarks for reinforcement learning in discrete MDPs",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/14246",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "environment_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "mdp_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_17227",
+   "title": "Interesting examples of discrete stochastic games",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/17227",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "environment_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "mdp_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_27913",
+   "title": "What exactly are partially observable environments?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/27913",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "environment_properties",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3433",
+   "title": "Is algorithmic bias due to the training dataset used?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3433",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "bias_fairness_accountability",
+     "w": 0.5
+    },
+    {
+     "skill": "cnn_architectures",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2342",
+   "title": "How does A* search work given there are multiple goal states?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2342",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "a_star_search",
+     "w": 0.5
+    },
+    {
+     "skill": "heuristic_design",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_8821",
+   "title": "How is iterative deepening A* better than A*?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/8821",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "a_star_search",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_18785",
+   "title": "Can neurons in MLP and filters in CNN be compared?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/18785",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "image_convolution",
+     "w": 0.33
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_5092",
+   "title": "How are the kernels initialized in a convolutional neural network?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/5092",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "image_convolution",
+     "w": 0.33
+    },
+    {
+     "skill": "vanishing_exploding_gradients",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_27336",
+   "title": "How does the Alpha Zero's move encoding work?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/27336",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2957",
+   "title": "Would a general-purpose AI need to collaborate?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2957",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1613",
+   "title": "How do autonomous robotic vacuum cleaners perceive the environment for navigation?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1613",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1635",
+   "title": "Is it possible to implement Asimov's Three Laws of Robotics?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1635",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7774",
+   "title": "What is the definition of rationality?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7774",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "agent_types",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_15367",
+   "title": "What are the advantages of the Kullback-Leibler over the MSE/RMSE?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/15367",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "kl_divergence",
+     "w": 0.5
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_17892",
+   "title": "Why is the evidence equal to the KL divergence plus the loss?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/17892",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "elbo",
+     "w": 0.25
+    },
+    {
+     "skill": "kl_divergence",
+     "w": 0.25
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.25
+    },
+    {
+     "skill": "reparameterization_trick",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_16756",
+   "title": "What is the relationship between robustness and adversarial machine learning?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/16756",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "x_model_security",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_3402",
+   "title": "Is there ever a need to combine deep learning frameworks? (Eg. TensorFlow & Torch)?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/3402",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_35548",
+   "title": "When exactly does the split into different heads in Multi-Head-Attention occur?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/35548",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "self_attention",
+     "w": 0.33
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.33
+    },
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_9708",
+   "title": "How should we choose the dimensions of the encoding layer in auto-encoders?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/9708",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.25
+    },
+    {
+     "skill": "elbo",
+     "w": 0.25
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.25
+    },
+    {
+     "skill": "reparameterization_trick",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_16957",
+   "title": "To deal with infinite loops, should I do a deeper search of the best moves with the same value, in alpha-beta pruning?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/16957",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "alpha_beta_pruning",
+     "w": 0.5
+    },
+    {
+     "skill": "minimax",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_5174",
+   "title": "What else can boost iterative deepening with alpha-beta pruning?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/5174",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "alpha_beta_pruning",
+     "w": 0.33
+    },
+    {
+     "skill": "heuristic_design",
+     "w": 0.33
+    },
+    {
+     "skill": "minimax",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7231",
+   "title": "Are iterative deepening, principal variation search or quiescence search extensions of alpha-beta pruning?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7231",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "alpha_beta_pruning",
+     "w": 0.5
+    },
+    {
+     "skill": "minimax",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_24823",
+   "title": "What is the difference between Stochastic Hill Climbing and Simulated Annealing?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/24823",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "hill_climbing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_4094",
+   "title": "What is the difference between local search and global search algorithms?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/4094",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "hill_climbing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_4298",
+   "title": "Why is the larger value, as opposed to the smaller one, chosen, in the hill climbing algorithm?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/4298",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "hill_climbing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_5377",
+   "title": "How can I formulate the map colouring problem as a hill climbing search problem?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/5377",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 6,
+   "covers": [
+    {
+     "skill": "hill_climbing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_25013",
+   "title": "Transformers: how does the decoder final layer output the desired token?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/25013",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.25
+    },
+    {
+     "skill": "self_attention",
+     "w": 0.25
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.25
+    },
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_32184",
+   "title": "What is the Intermediate (dense) layer in between attention-output and encoder-output dense layers within transformer block in PyTorch implementation?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/32184",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.25
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.25
+    },
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.25
+    },
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_7684",
+   "title": "Where can I find pre-trained language models in English and German?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/7684",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.25
+    },
+    {
+     "skill": "ngram_language_models",
+     "w": 0.25
+    },
+    {
+     "skill": "nlp_scope",
+     "w": 0.25
+    },
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_10615",
+   "title": "What is \"planning\" in the context of reinforcement learning, and how is it different from RL and SL?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/10615",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "classical_planning",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_20118",
+   "title": "Isn't a simulation a great model for model-based reinforcement learning?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/20118",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "classical_planning",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_12577",
+   "title": "How to create a custom environment for reinforcement learning",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/12577",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "environment_properties",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_38232",
+   "title": "Why is it recommended to use a \"separate test environment\" when evaluating a model?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/38232",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "agent_types",
+     "w": 0.33
+    },
+    {
+     "skill": "environment_properties",
+     "w": 0.33
+    },
+    {
+     "skill": "rl_foundations_sml",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_13866",
+   "title": "Preventing bias by not providing irrelevant data",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/13866",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "bias_fairness_accountability",
+     "w": 0.5
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_4035",
+   "title": "Machine learning with graph as input and output",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/4035",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_16487",
+   "title": "How do I combine models trained on different data to increase classification accuracy?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/16487",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.25
+    },
+    {
+     "skill": "max_margin_classifier",
+     "w": 0.25
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.25
+    },
+    {
+     "skill": "soft_margin_svm",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_2891",
+   "title": "How do I use a taxonomy and the support vector machine for question classification?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/2891",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "max_margin_classifier",
+     "w": 0.33
+    },
+    {
+     "skill": "nlp_scope",
+     "w": 0.33
+    },
+    {
+     "skill": "soft_margin_svm",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_37568",
+   "title": "Do Support Vector Machines have the ability to learn while in use?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/37568",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "max_margin_classifier",
+     "w": 0.5
+    },
+    {
+     "skill": "soft_margin_svm",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_9182",
+   "title": "How do I show that uniform-cost search is a special case of A*?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/9182",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "a_star_search",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_12510",
+   "title": "Are filters fixed or learned?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/12510",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.25
+    },
+    {
+     "skill": "cnn_architectures",
+     "w": 0.25
+    },
+    {
+     "skill": "image_convolution",
+     "w": 0.25
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_16106",
+   "title": "How many weights does the max-pooling layer have?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/16106",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "image_convolution",
+     "w": 0.33
+    },
+    {
+     "skill": "pooling",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1426",
+   "title": "How can thousand-robot swarm coordinate their moves without bumping into each other?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1426",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 0.5
+    },
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_6776",
+   "title": "What do the neural network's weights represent conceptually?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/6776",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "x_feature_importance",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_13580",
+   "title": "What are the benefits of using max-pooling in convolutional neural networks?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/13580",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "convolution_operation",
+     "w": 0.33
+    },
+    {
+     "skill": "pooling",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_14116",
+   "title": "Is it effective to concatenate the results of mean-pooling and max-pooling?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/14116",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.5
+    },
+    {
+     "skill": "pooling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_16850",
+   "title": "Can CNNs be applied to non-image data, given that the convolution and pooling operations are mainly applied to imagery?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/16850",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "convolution_operation",
+     "w": 0.33
+    },
+    {
+     "skill": "pooling",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_9563",
+   "title": "Is pooling a kind of dropout?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/9563",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.25
+    },
+    {
+     "skill": "dropout",
+     "w": 0.25
+    },
+    {
+     "skill": "overfitting_underfitting",
+     "w": 0.25
+    },
+    {
+     "skill": "pooling",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_1515",
+   "title": "What is the difference between abstract, autonomous and virtual intelligent agents?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/1515",
+   "licence": "CC-BY-SA-3.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "agent_types",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_16440",
+   "title": "Why is the Jensen-Shannon divergence preferred over the KL divergence in measuring the performance of a generative network?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/16440",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 0.33
+    },
+    {
+     "skill": "kl_divergence",
+     "w": 0.33
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_16490",
+   "title": "Isn't deep fake detection bound to fail?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/16490",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "gan_architecture",
+     "w": 0.5
+    },
+    {
+     "skill": "x_model_security",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_26448",
+   "title": "Can CNNs be made robust to tricks where small changes cause misclassification?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/26448",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.5
+    },
+    {
+     "skill": "x_model_security",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_8595",
+   "title": "Can artificial intelligence applications be hacked?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/8595",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "x_model_security",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_16136",
+   "title": "Should the policy parameters be updated at each time step or at the end of the episode in REINFORCE?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/16136",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "x_policy_gradients",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_17977",
+   "title": "Is there a reason to use TensorFlow over PyTorch for research purposes?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/17977",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_35862",
+   "title": "How to generate new data given a trained VAE - sample from the learned latent space or from multivariate Gaussian?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/35862",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "elbo",
+     "w": 0.25
+    },
+    {
+     "skill": "generative_vs_discriminative",
+     "w": 0.25
+    },
+    {
+     "skill": "reparameterization_trick",
+     "w": 0.25
+    },
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_16264",
+   "title": "Do models train better if the labelling information is more specific (or dense)?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/16264",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "object_detection_cv",
+     "w": 0.33
+    },
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_16631",
+   "title": "Does MMD-VAE solve the problem of blurred images of vanilla VAEs?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/16631",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "elbo",
+     "w": 0.25
+    },
+    {
+     "skill": "generative_vs_discriminative",
+     "w": 0.25
+    },
+    {
+     "skill": "mlp_architecture",
+     "w": 0.25
+    },
+    {
+     "skill": "reparameterization_trick",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_16687",
+   "title": "Concrete example of latent variables and observables plugged into the Bayes' rule",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/16687",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.25
+    },
+    {
+     "skill": "cnn_architectures",
+     "w": 0.25
+    },
+    {
+     "skill": "elbo",
+     "w": 0.25
+    },
+    {
+     "skill": "reparameterization_trick",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_23212",
+   "title": "What does the notation $\\mathcal{N}(z; \\mu, \\sigma)$ stand for in statistics?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/23212",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "elbo",
+     "w": 0.5
+    },
+    {
+     "skill": "reparameterization_trick",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_24719",
+   "title": "Why would a VAE train much better with batch sizes closer to 1 over batch size of 100+?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/24719",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "elbo",
+     "w": 0.33
+    },
+    {
+     "skill": "reparameterization_trick",
+     "w": 0.33
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_17421",
+   "title": "Autoencoder produces repeated artifacts after convergence",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/17421",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "autoencoders",
+     "w": 0.33
+    },
+    {
+     "skill": "cnn_architectures",
+     "w": 0.33
+    },
+    {
+     "skill": "digital_image_representation",
+     "w": 0.33
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  },
+  {
+   "id": "r_se_ai_q_8983",
+   "title": "How is simulated annealing better than hill climbing methods?",
+   "role": "discussion",
+   "ord": 0,
+   "url": "https://ai.stackexchange.com/q/8983",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "score": 5,
+   "covers": [
+    {
+     "skill": "hill_climbing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "tag-map"
+   }
+  }
+ ]
+}

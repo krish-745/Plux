@@ -1,0 +1,36 @@
+{
+  "course_id": "CSX38",
+  "course_name": "Multimedia System",
+  "course_type": "DE",
+  "semester": 7,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "mm_representation", "name": "Multimedia data representation", "source": "syllabus", "children": [
+      {"id": "mm_data_types", "name": "Multimedia data types: text, image, audio, video", "source": "syllabus"},
+      {"id": "mm_system_components", "name": "Components of a multimedia system", "source": "syllabus", "requires": ["mm_data_types"]},
+      {"id": "image_representation", "name": "Pixel-based images: resolution, bit depth, colour models", "source": "syllabus", "requires": ["mm_data_types", "base_conversion"]},
+      {"id": "audio_representation", "name": "Waveform audio: sampling, quantisation and the Nyquist rate", "source": "syllabus", "requires": ["data_communication_basics"]},
+      {"id": "video_representation", "name": "Frame-based video: frame rate, chroma subsampling", "source": "syllabus", "requires": ["image_representation"]}
+    ]},
+    {"id": "mm_compression", "name": "Compression", "source": "syllabus", "children": [
+      {"id": "entropy_information", "name": "Entropy and information content", "requires": ["pmf_pdf"]},
+      {"id": "run_length_lzw", "name": "Run-length and LZW coding", "requires": ["entropy_information", "hash_functions"]},
+      {"id": "arithmetic_coding", "name": "Arithmetic coding", "requires": ["entropy_information", "huffman_encoding"]},
+      {"id": "dct_transform_coding", "name": "Transform coding with the DCT", "requires": ["image_representation", "matrix_operations"]},
+      {"id": "jpeg", "name": "JPEG", "requires": ["dct_transform_coding", "huffman_encoding"]},
+      {"id": "audio_compression_mp3", "name": "Perceptual audio coding and MP3", "requires": ["audio_representation", "dct_transform_coding"]},
+      {"id": "video_compression_mpeg", "name": "Motion compensation and MPEG/H.264", "requires": ["video_representation", "jpeg"]}
+    ]},
+    {"id": "mm_delivery", "name": "Multimedia storage, networking and interactivity", "children": [
+      {"id": "mm_storage_media", "name": "Storage media and file formats", "source": "syllabus", "requires": ["mm_data_types"]},
+      {"id": "content_based_retrieval", "name": "Content-based image and video retrieval", "source": "syllabus", "requires": ["image_representation"]},
+      {"id": "streaming_protocols", "name": "Streaming protocols: RTP, RTSP, HTTP adaptive streaming", "source": "syllabus", "requires": ["udp", "http"]},
+      {"id": "mm_qos", "name": "Quality of service: jitter, buffering and loss", "source": "syllabus", "requires": ["delay_throughput"]},
+      {"id": "timecodes_sync", "name": "Timecodes, timestamps and synchronisation protocols", "source": "syllabus", "requires": ["streaming_protocols"]},
+      {"id": "hypermedia_interactive", "name": "Hypermedia and interactive applications", "source": "syllabus", "requires": ["mm_system_components"]},
+      {"id": "vr_ar_basics", "name": "Virtual and augmented reality systems", "source": "syllabus", "requires": ["video_representation"]},
+      {"id": "mm_security", "name": "Multimedia security: watermarking and DRM", "source": "syllabus", "requires": ["image_representation"]}
+    ]}
+  ]
+}

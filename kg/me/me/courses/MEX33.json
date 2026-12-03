@@ -1,0 +1,310 @@
+{
+ "course_id": "MEX33",
+ "course_name": "Manufacturing Technology - II",
+ "course_type": "Core",
+ "semester": 6,
+ "ltpc": "3-0-3-4.5",
+ "credits": 4.5,
+ "topics": [
+  {
+   "id": "metal_cutting_fundamentals",
+   "name": "Fundamentals of metal cutting",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "tool_geometry_ors_asa",
+     "name": "Single-point cutting tool geometry in ORS and ASA systems",
+     "source": "syllabus"
+    },
+    {
+     "id": "orthogonal_cutting_chip_formation",
+     "name": "Orthogonal cutting and the mechanism of chip formation",
+     "source": "syllabus"
+    },
+    {
+     "id": "merchant_circle_cutting_forces",
+     "name": "Merchant's circle diagram and cutting forces",
+     "source": "syllabus",
+     "requires": [
+      "orthogonal_cutting_chip_formation",
+      "force_vectors_moments"
+     ]
+    },
+    {
+     "id": "cutting_temperature_causes_control",
+     "name": "Cutting temperature: causes, effects, assessment and control",
+     "source": "syllabus"
+    },
+    {
+     "id": "machinability_measures",
+     "name": "Machinability and its measures",
+     "source": "syllabus"
+    },
+    {
+     "id": "cutting_tool_materials",
+     "name": "Cutting tool materials and their properties",
+     "source": "syllabus"
+    },
+    {
+     "id": "tool_failure_wear_modes",
+     "name": "Tool failure and wear modes",
+     "source": "syllabus",
+     "requires": [
+      "cutting_temperature_causes_control"
+     ]
+    },
+    {
+     "id": "taylor_tool_life_economics",
+     "name": "Taylor's tool life equation and the economics of metal cutting",
+     "source": "syllabus",
+     "requires": [
+      "tool_failure_wear_modes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "machine_tool_classification_surface_generation",
+   "name": "Machine tools: generatrix, directrix and classification",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "generatrix_directrix_surface_generation",
+     "name": "Generatrix and directrix in surface generation",
+     "source": "syllabus"
+    },
+    {
+     "id": "classification_machine_tools",
+     "name": "Classification of machine tools",
+     "source": "syllabus"
+    },
+    {
+     "id": "primary_secondary_motions",
+     "name": "Primary cutting and feed motions of machine tools",
+     "source": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "machine_tool_operations",
+   "name": "Setting and operations on machines",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "lathe_setting_operations",
+     "name": "Lathe setting and operations: turning, facing and boring",
+     "source": "syllabus"
+    },
+    {
+     "id": "reciprocating_shaper_planer_broaching",
+     "name": "Shaper, planer, slotter and broaching machines",
+     "source": "syllabus"
+    },
+    {
+     "id": "milling_setting_operations",
+     "name": "Milling machine setting and operations",
+     "source": "syllabus"
+    },
+    {
+     "id": "drilling_setting_operations",
+     "name": "Drilling machine setting and operations",
+     "source": "syllabus"
+    },
+    {
+     "id": "grinding_setting_operations",
+     "name": "Grinding machine setting and operations",
+     "source": "syllabus"
+    },
+    {
+     "id": "gear_cutting_machines",
+     "name": "Gear cutting machines: forming and generating",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "machine_tool_mechanisms",
+   "name": "Machine tool mechanisms",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "thread_cutting_mechanism",
+     "name": "Thread cutting with a lead screw and change-gear train",
+     "source": "syllabus",
+     "requires": [
+      "simple_compound_gear_train_ratio"
+     ]
+    },
+    {
+     "id": "pawl_ratchet_indexing_mechanism",
+     "name": "Pawl and ratchet wheel and indexing mechanisms",
+     "source": "syllabus"
+    },
+    {
+     "id": "quick_return_mechanism",
+     "name": "Quick-return mechanisms in shapers and planers",
+     "source": "syllabus",
+     "requires": [
+      "grashof_criterion_four_bar"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "finishing_cnc_machine_tools",
+   "name": "Finishing and CNC machine tools",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "honing_lapping_finish",
+     "name": "Honing and lapping for fine surface finish",
+     "source": "syllabus"
+    },
+    {
+     "id": "cnc_machine_principle",
+     "name": "CNC machine tools: numerical control and axis systems",
+     "source": "syllabus"
+    },
+    {
+     "id": "cnc_drives_feedback",
+     "name": "CNC drives, feedback and controller structure",
+     "source": "inferred",
+     "requires": [
+      "cnc_machine_principle"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tooling",
+   "name": "Tooling",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "workpiece_location_321",
+     "name": "The 3-2-1 location principle and degrees of freedom",
+     "source": "syllabus"
+    },
+    {
+     "id": "clamping_principles",
+     "name": "Clamping principles: force direction, magnitude and location",
+     "source": "syllabus",
+     "requires": [
+      "equilibrium_equations"
+     ]
+    },
+    {
+     "id": "drill_jig_design",
+     "name": "Designing a drill jig: bushes and locating template",
+     "source": "syllabus",
+     "requires": [
+      "workpiece_location_321"
+     ]
+    },
+    {
+     "id": "fixture_design",
+     "name": "Fixture design: locators, clamps and tool setting",
+     "source": "syllabus",
+     "requires": [
+      "workpiece_location_321",
+      "clamping_principles"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unconventional_machining",
+   "name": "Unconventional machining",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "usm_principle_parameters_mrr",
+     "name": "Ultrasonic machining: principle, parameters and material removal rate",
+     "source": "syllabus"
+    },
+    {
+     "id": "abrasive_jet_awj_machining",
+     "name": "Abrasive jet and abrasive water-jet machining",
+     "source": "syllabus"
+    },
+    {
+     "id": "ecm_principle_parameters_mrr",
+     "name": "Electrochemical machining: principle, parameters and material removal rate",
+     "source": "syllabus"
+    },
+    {
+     "id": "edm_principle_parameters_mrr",
+     "name": "Electric discharge machining: principle, parameters and material removal rate",
+     "source": "syllabus"
+    },
+    {
+     "id": "laser_electron_beam_machining",
+     "name": "Laser and electron beam machining: principle, parameters and material removal rate",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "plastics_manufacturing",
+   "name": "Manufacturing with plastic materials",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "plastic_properties_processing",
+     "name": "Properties of plastic materials and how they shape processing",
+     "source": "syllabus"
+    },
+    {
+     "id": "polymer_extrusion",
+     "name": "Extrusion of plastics: screw, die and profile",
+     "source": "syllabus"
+    },
+    {
+     "id": "injection_moulding",
+     "name": "Injection moulding: cycle, machine and mould",
+     "source": "syllabus"
+    },
+    {
+     "id": "blow_moulding_thermoforming",
+     "name": "Blow moulding and thermoforming of plastic parts",
+     "source": "syllabus"
+    },
+    {
+     "ref": "fff_printing"
+    }
+   ]
+  },
+  {
+   "id": "machining_laboratory_work",
+   "name": "Machining laboratory work",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "single_point_tool_grinding_lab",
+     "name": "Grinding a single-point cutting tool to a given geometry",
+     "source": "syllabus"
+    },
+    {
+     "id": "drill_bit_resharpening",
+     "name": "Resharpening a twist drill bit",
+     "source": "syllabus"
+    },
+    {
+     "id": "turning_forces_temperature_measurement",
+     "name": "Measuring turning forces and cutting temperature, dry and with fluid",
+     "source": "syllabus"
+    },
+    {
+     "id": "usm_edm_parameter_experiments",
+     "name": "Effect of USM and EDM parameters on material removal rate, roughness and overcut",
+     "source": "syllabus"
+    },
+    {
+     "id": "wedm_surface_grinding_experiment",
+     "name": "Machining on a wire EDM or a surface grinder",
+     "source": "syllabus"
+    }
+   ]
+  }
+ ]
+}

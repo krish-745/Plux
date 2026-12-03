@@ -1,0 +1,39 @@
+{
+ "q_csx06_quiz2025_dff399_25": {
+  "stored": "A",
+  "both_solvers": "B",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "why": "both blind solves agree against the stored key; not yet read by a person",
+  "action": "not machine-checked; a person rewrites the stem, fixes the key or retires the item (QB-05)"
+ },
+ "q_csx20_other_3eb3fa_8": {
+  "stored": "B",
+  "both_solvers": "D",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "why": "both blind solves agree against the stored key; not yet read by a person",
+  "action": "not machine-checked; a person rewrites the stem, fixes the key or retires the item (QB-05)"
+ },
+ "q_csx59_mse2024_d296ed_2_b": {
+  "stored": "5",
+  "both_solvers": "15",
+  "why": "ambiguous: 5 blocks of a 514 MB file at 128 MB, or 15 stored blocks with replication 3",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "action": "not machine-checked; a person rewrites the stem or retires the item (QB-05)"
+ },
+ "q_csx10_mse_08ea04_a2": {
+  "stored": "C",
+  "both_solvers": "A",
+  "gate": "G3",
+  "found": "2026-12-01",
+  "prompt_sha256": "9bb512e8eb845658dfd21a24045965a442616259ac03bc3d03ae7b5b64d29017",
+  "solvers": [
+   "Luna",
+   "Terra"
+  ],
+  "why": "Under the usual Cj-Zj maximization tableau, the entering variable has the largest positive row-0 coefficient.; Under the usual Cj-Zj maximization tableau, choose the maximum positive row-zero coefficient.",
+  "action": "Human resolution required (QB-05)."
+ }
+}

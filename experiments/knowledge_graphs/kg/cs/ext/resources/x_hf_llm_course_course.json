@@ -1,0 +1,1333 @@
+{
+ "course": {
+  "id": "x_hf_llm_course_course",
+  "name": "Hugging Face LLM Course",
+  "url": null,
+  "licence": null,
+  "item": "hf_llm_course:course"
+ },
+ "resources": [
+  {
+   "id": "r_7d3aec4963f8",
+   "title": "1",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter1/1.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7d3aec4963f8",
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.5
+    },
+    {
+     "skill": "genai_history_scope",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d4a9b222860",
+   "title": "11",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter1/11.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8d4a9b222860",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d62e68fb7a8",
+   "title": "2",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter1/2.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8d62e68fb7a8",
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_169a95c39c36",
+   "title": "3",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter1/3.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_169a95c39c36",
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95141044df4d",
+   "title": "4",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter1/4.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_95141044df4d",
+   "covers": [
+    {
+     "skill": "self_attention",
+     "w": 0.5
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1361ea57036",
+   "title": "5",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter1/5.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d1361ea57036",
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b543756a16e",
+   "title": "6",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter1/6.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8b543756a16e",
+   "covers": [
+    {
+     "skill": "transformer_blocks",
+     "w": 0.5
+    },
+    {
+     "skill": "decoder_only_transformer",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49bde4ff72ba",
+   "title": "7",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter1/7.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_49bde4ff72ba",
+   "covers": [
+    {
+     "skill": "nlp_scope",
+     "w": 0.4
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25695853f9a5",
+   "title": "8",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter1/8.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_25695853f9a5",
+   "covers": [
+    {
+     "skill": "autoregressive_pretraining",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a3219b95350d",
+   "title": "9",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter1/9.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a3219b95350d",
+   "covers": [
+    {
+     "skill": "bias_fairness_accountability",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f20e19fe31c",
+   "title": "1",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter10/1.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9f20e19fe31c",
+   "covers": [
+    {
+     "skill": "x_dataset_annotation_curation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4a998aba1f3",
+   "title": "2",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter10/2.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d4a998aba1f3",
+   "covers": [
+    {
+     "skill": "x_dataset_annotation_curation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d46bc272c870",
+   "title": "3",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter10/3.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d46bc272c870",
+   "covers": [
+    {
+     "skill": "x_dataset_annotation_curation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3b6d62678a7",
+   "title": "4",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter10/4.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d3b6d62678a7",
+   "covers": [
+    {
+     "skill": "x_dataset_annotation_curation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_10e7ca6036ba",
+   "title": "5",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter10/5.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_10e7ca6036ba",
+   "covers": [
+    {
+     "skill": "x_dataset_annotation_curation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ae9d25dbf65",
+   "title": "7",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter10/7.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8ae9d25dbf65",
+   "covers": [
+    {
+     "skill": "x_dataset_annotation_curation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3d9922db02c",
+   "title": "1",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter11/1.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d3d9922db02c",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3559db4bbd56",
+   "title": "2",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter11/2.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3559db4bbd56",
+   "covers": [
+    {
+     "skill": "x_chat_template_formatting",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27b433816251",
+   "title": "3",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter11/3.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_27b433816251",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc67e3a65745",
+   "title": "4",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter11/4.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dc67e3a65745",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_35a8f1489348",
+   "title": "5",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter11/5.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_35a8f1489348",
+   "covers": [
+    {
+     "skill": "x_llm_benchmark_evaluation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95c9beb3df00",
+   "title": "7",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter11/7.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_95c9beb3df00",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77350625e49d",
+   "title": "1",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter12/1.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_77350625e49d",
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5ed4c2ef480",
+   "title": "2",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter12/2.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f5ed4c2ef480",
+   "covers": [
+    {
+     "skill": "mdp_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c62c68a4461",
+   "title": "3",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter12/3.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8c62c68a4461",
+   "covers": [
+    {
+     "skill": "x_grpo_policy_optimisation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e731d6d5f611",
+   "title": "3b",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter12/3b.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e731d6d5f611",
+   "covers": [
+    {
+     "skill": "x_grpo_policy_optimisation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f6063994d27",
+   "title": "4",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter12/4.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9f6063994d27",
+   "covers": [
+    {
+     "skill": "x_grpo_policy_optimisation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6fbeb14e966",
+   "title": "5",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter12/5.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f6fbeb14e966",
+   "covers": [
+    {
+     "skill": "x_grpo_policy_optimisation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ca163945a65",
+   "title": "6",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter12/6.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4ca163945a65",
+   "covers": [
+    {
+     "skill": "x_grpo_policy_optimisation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b931713f94cf",
+   "title": "2",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter2/2.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b931713f94cf",
+   "covers": [
+    {
+     "skill": "nlp_text_processing",
+     "w": 0.4
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8cd746a4e6d",
+   "title": "4",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter2/4.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f8cd746a4e6d",
+   "covers": [
+    {
+     "skill": "nlp_text_processing",
+     "w": 0.6
+    },
+    {
+     "skill": "tokenization_bpe",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1760241b7718",
+   "title": "5",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter2/5.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1760241b7718",
+   "covers": [
+    {
+     "skill": "x_padding_attention_masks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1aab30fe50c8",
+   "title": "6",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter2/6.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1aab30fe50c8",
+   "covers": [
+    {
+     "skill": "nlp_text_processing",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6f7ed02f382",
+   "title": "8",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter2/8.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b6f7ed02f382",
+   "covers": [
+    {
+     "skill": "x_llm_inference_serving",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6759f6e2c84f",
+   "title": "9",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter2/9.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6759f6e2c84f",
+   "covers": [
+    {
+     "skill": "nlp_text_processing",
+     "w": 0.5
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b0f7bab02db",
+   "title": "1",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter3/1.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1b0f7bab02db",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1fe2326dbb5a",
+   "title": "2",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter3/2.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1fe2326dbb5a",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.5
+    },
+    {
+     "skill": "nlp_text_processing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3650e24ef82",
+   "title": "3",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter3/3.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b3650e24ef82",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e312671461dd",
+   "title": "4",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter3/4.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e312671461dd",
+   "covers": [
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.5
+    },
+    {
+     "skill": "llm_finetuning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_406a2d5c298d",
+   "title": "5",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter3/5.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_406a2d5c298d",
+   "covers": [
+    {
+     "skill": "overfitting_underfitting",
+     "w": 0.6
+    },
+    {
+     "skill": "early_stopping",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0122d2a164bf",
+   "title": "7",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter3/7.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0122d2a164bf",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_357027a04860",
+   "title": "1",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter4/1.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_357027a04860",
+   "covers": [
+    {
+     "skill": "x_model_hub_sharing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ff81376da42",
+   "title": "3",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter4/3.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3ff81376da42",
+   "covers": [
+    {
+     "skill": "x_model_hub_sharing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dde17f135b3b",
+   "title": "4",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter4/4.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dde17f135b3b",
+   "covers": [
+    {
+     "skill": "x_model_hub_sharing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c49b07550183",
+   "title": "6",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter4/6.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c49b07550183",
+   "covers": [
+    {
+     "skill": "x_model_hub_sharing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c01e0c1ead61",
+   "title": "3",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter5/3.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c01e0c1ead61",
+   "covers": [
+    {
+     "skill": "data_cleaning_integration",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa7c57212a4d",
+   "title": "5",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter5/5.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fa7c57212a4d",
+   "covers": [
+    {
+     "skill": "x_text_dataset_building",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed7420192a89",
+   "title": "6",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter5/6.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ed7420192a89",
+   "covers": [
+    {
+     "skill": "contextual_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ebbc637bc72",
+   "title": "1",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter6/1.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3ebbc637bc72",
+   "covers": [
+    {
+     "skill": "tokenization_bpe",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c65f7a30b15",
+   "title": "10",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter6/10.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7c65f7a30b15",
+   "covers": [
+    {
+     "skill": "tokenization_bpe",
+     "w": 0.4
+    },
+    {
+     "skill": "nlp_text_processing",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0414abe7ae8f",
+   "title": "2",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter6/2.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0414abe7ae8f",
+   "covers": [
+    {
+     "skill": "tokenization_bpe",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_07d069fd0d2e",
+   "title": "3",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter6/3.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_07d069fd0d2e",
+   "covers": [
+    {
+     "skill": "nlp_text_processing",
+     "w": 0.5
+    },
+    {
+     "skill": "tokenization_bpe",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce87edba5018",
+   "title": "3b",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter6/3b.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ce87edba5018",
+   "covers": [
+    {
+     "skill": "question_answering",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f05b1ddcb89",
+   "title": "4",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter6/4.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4f05b1ddcb89",
+   "covers": [
+    {
+     "skill": "nlp_text_processing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b602b7ee272c",
+   "title": "5",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter6/5.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b602b7ee272c",
+   "covers": [
+    {
+     "skill": "tokenization_bpe",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d7521e367d8",
+   "title": "6",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter6/6.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8d7521e367d8",
+   "covers": [
+    {
+     "skill": "tokenization_bpe",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f21fd8666ae",
+   "title": "8",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter6/8.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6f21fd8666ae",
+   "covers": [
+    {
+     "skill": "nlp_text_processing",
+     "w": 0.5
+    },
+    {
+     "skill": "tokenization_bpe",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62ddd19ae625",
+   "title": "2",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter7/2.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_62ddd19ae625",
+   "covers": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.6
+    },
+    {
+     "skill": "pos_tagging",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d1d5fa7306e",
+   "title": "3",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter7/3.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3d1d5fa7306e",
+   "covers": [
+    {
+     "skill": "x_masked_lm_pretraining",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6dc457d47356",
+   "title": "4",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter7/4.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6dc457d47356",
+   "covers": [
+    {
+     "skill": "machine_translation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_101945669b2e",
+   "title": "5",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter7/5.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_101945669b2e",
+   "covers": [
+    {
+     "skill": "text_summarization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0629c74f9afc",
+   "title": "6",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter7/6.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0629c74f9afc",
+   "covers": [
+    {
+     "skill": "autoregressive_pretraining",
+     "w": 0.5
+    },
+    {
+     "skill": "decoder_only_transformer",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_049ac377c61e",
+   "title": "7",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter7/7.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_049ac377c61e",
+   "covers": [
+    {
+     "skill": "question_answering",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c53f05f9dae0",
+   "title": "9",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter7/9.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c53f05f9dae0",
+   "covers": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.3
+    },
+    {
+     "skill": "pos_tagging",
+     "w": 0.3
+    },
+    {
+     "skill": "nlp_text_classification",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f298aedeeedd",
+   "title": "7",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter8/7.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f298aedeeedd",
+   "covers": [
+    {
+     "skill": "x_exceptions_tracebacks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_daa36eaf01e7",
+   "title": "5",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/huggingface/course/blob/8b893f0ede6c781045692a7f892f25a0c92b4805/chapters/en/chapter9/5.mdx",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_daa36eaf01e7",
+   "covers": [
+    {
+     "skill": "x_model_hub_sharing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

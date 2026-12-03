@@ -1,0 +1,4175 @@
+[
+ {
+  "id": "n_cex01_138d46_b0cccb59",
+  "course_id": "CEX01",
+  "from_source": "src_138d46fa36be",
+  "title": "Parallel lines: definitions and constructions",
+  "pages": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_138d46_26d87621",
+  "course_id": "CEX01",
+  "from_source": "src_138d46fa36be",
+  "title": "Perpendicular line at a point",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_138d46_d98e79c2",
+  "course_id": "CEX01",
+  "from_source": "src_138d46fa36be",
+  "title": "Dividing a line into equal parts",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 0.8
+   },
+   {
+    "skill": "drafting_tools_sheets",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_138d46_0c4aa3a9",
+  "course_id": "CEX01",
+  "from_source": "src_138d46fa36be",
+  "title": "Bisecting an angle with compass",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_138d46_eb633d1b",
+  "course_id": "CEX01",
+  "from_source": "src_138d46fa36be",
+  "title": "Arc through three given points",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_138d46_abd881da",
+  "course_id": "CEX01",
+  "from_source": "src_138d46fa36be",
+  "title": "Triangle from three side lengths",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_138d46_9cbe69ec",
+  "course_id": "CEX01",
+  "from_source": "src_138d46fa36be",
+  "title": "Square from centre and side length",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_138d46_f71b365f",
+  "course_id": "CEX01",
+  "from_source": "src_138d46fa36be",
+  "title": "Regular hexagon inside a circle",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_138d46_52ea725d",
+  "course_id": "CEX01",
+  "from_source": "src_138d46fa36be",
+  "title": "Regular polygon with any number of sides",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_138d46_42100eb1",
+  "course_id": "CEX01",
+  "from_source": "src_138d46fa36be",
+  "title": "Heptagon by alternative constructions",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_138d46_071ab7e1",
+  "course_id": "CEX01",
+  "from_source": "src_138d46fa36be",
+  "title": "Regular pentagon from circle diameter",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_138d46_4bfbf996",
+  "course_id": "CEX01",
+  "from_source": "src_138d46fa36be",
+  "title": "Regular pentagon from side length",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_3524c2_fb229dfd",
+  "course_id": "CEX01",
+  "from_source": "src_3524c294c734",
+  "title": "Lines parallel or perpendicular to planes",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_3524c2_95243370",
+  "course_id": "CEX01",
+  "from_source": "src_3524c294c734",
+  "title": "Line inclined to HP, parallel to VP",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_3524c2_71ac792a",
+  "course_id": "CEX01",
+  "from_source": "src_3524c294c734",
+  "title": "True length of line inclined to one plane",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_3524c2_ecebae60",
+  "course_id": "CEX01",
+  "from_source": "src_3524c294c734",
+  "title": "Line inclined to both HP and VP",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_3524c2_1359f3a4",
+  "course_id": "CEX01",
+  "from_source": "src_3524c294c734",
+  "title": "True and apparent inclination definitions",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_3524c2_f7a48cea",
+  "course_id": "CEX01",
+  "from_source": "src_3524c294c734",
+  "title": "Rotation method for true length",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_3524c2_425cad89",
+  "course_id": "CEX01",
+  "from_source": "src_3524c294c734",
+  "title": "Case 1: true length from FV and TV",
+  "pages": [
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_3524c2_34f7446e",
+  "course_id": "CEX01",
+  "from_source": "src_3524c294c734",
+  "title": "Case 1 problem with given FV and TV",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_3524c2_5c772cb6",
+  "course_id": "CEX01",
+  "from_source": "src_3524c294c734",
+  "title": "Case 2 and Case 3 line problems",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_3524c2_cb47d352",
+  "course_id": "CEX01",
+  "from_source": "src_3524c294c734",
+  "title": "Case 4 and Case 5 line problems",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_3524c2_243f44b0",
+  "course_id": "CEX01",
+  "from_source": "src_3524c294c734",
+  "title": "Line problem: TL, FV and TV given",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_3524c2_1cf8abb0",
+  "course_id": "CEX01",
+  "from_source": "src_3524c294c734",
+  "title": "Practice problems on line projections",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_3524c2_5bfe4978",
+  "course_id": "CEX01",
+  "from_source": "src_3524c294c734",
+  "title": "Tutorial intro: inclined lines and applications",
+  "pages": [
+   24,
+   25
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_3524c2_a50a22d6",
+  "course_id": "CEX01",
+  "from_source": "src_3524c294c734",
+  "title": "True length table and four quadrants",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.5
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_9a663a_da763b6e",
+  "course_id": "CEX01",
+  "from_source": "src_9a663af4d4b1",
+  "title": "Naming convention for views and points",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.6
+   },
+   {
+    "skill": "projection_points_lines",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_9a663a_e8c8dd80",
+  "course_id": "CEX01",
+  "from_source": "src_9a663af4d4b1",
+  "title": "Pictorial: line perpendicular or parallel to planes",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.8
+   },
+   {
+    "skill": "projection_planes",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_9a663a_9c000f6d",
+  "course_id": "CEX01",
+  "from_source": "src_9a663af4d4b1",
+  "title": "Example: line perpendicular to VP",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_9a663a_198e2882",
+  "course_id": "CEX01",
+  "from_source": "src_9a663af4d4b1",
+  "title": "Pictorial: line inclined to one plane",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_9a663a_bbdcbc8f",
+  "course_id": "CEX01",
+  "from_source": "src_9a663af4d4b1",
+  "title": "True length for line inclined to one plane",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_9a663a_d2c0afac",
+  "course_id": "CEX01",
+  "from_source": "src_9a663af4d4b1",
+  "title": "Pictorial: line inclined to both planes",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_9a663a_6d55693e",
+  "course_id": "CEX01",
+  "from_source": "src_9a663af4d4b1",
+  "title": "True length and inclination definitions",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_9a663a_5353f9e3",
+  "course_id": "CEX01",
+  "from_source": "src_9a663af4d4b1",
+  "title": "Rotation method for true length",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.8
+   },
+   {
+    "skill": "projection_planes",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_628c6e_8eb35b31",
+  "course_id": "CEX01",
+  "from_source": "src_628c6e048739",
+  "title": "Development of surfaces: definition",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "surface_development",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_628c6e_95243d83",
+  "course_id": "CEX01",
+  "from_source": "src_628c6e048739",
+  "title": "Cylinder development and true edge lengths",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "surface_development",
+    "w": 0.7
+   },
+   {
+    "skill": "projection_solids",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_628c6e_655523d0",
+  "course_id": "CEX01",
+  "from_source": "src_628c6e048739",
+  "title": "Hexagon views and radial development lines",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "projection_solids",
+    "w": 0.5
+   },
+   {
+    "skill": "surface_development",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_628c6e_0d5e4fcd",
+  "course_id": "CEX01",
+  "from_source": "src_628c6e048739",
+  "title": "Triangle projected onto circular sector",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "surface_development",
+    "w": 0.7
+   },
+   {
+    "skill": "true_shape_of_section",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_628c6e_bdb03d36",
+  "course_id": "CEX01",
+  "from_source": "src_628c6e048739",
+  "title": "Pyramid cut by plane and its development",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "sectional_views",
+    "w": 0.3
+   },
+   {
+    "skill": "surface_development",
+    "w": 0.4
+   },
+   {
+    "skill": "projection_solids",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_891bed29",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Traces of a line on reference planes",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.8
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_b1f414c9",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Line traces: worked examples",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_23ff352c",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Plane types and traces of planes",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_c14e9e10",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Plane parallel to a reference plane",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_00004607",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Plane perpendicular to both planes",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_16143ef2",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Hexagonal plane problem statement",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_a9a8ca98",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Hexagonal plane solution, cases a to c",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_1116553f",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Plane perpendicular to one, inclined other",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_db799adb",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Hexagonal plane inclined 45 degrees",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_ccc7688c",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Plane traces and projection rules",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_6a3bdb24",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Plane parallel to HP or VP, two-stage method",
+  "pages": [
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_da510ce5",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Circle inclined 30 degrees: first stage",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_1407c39f",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Circle inclined 30 degrees: second stage",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_a82e211d",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Hexagon inclined to VP: placement and views",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_2983a222",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Hexagon inclined to VP: projection stages",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_8be1b345",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Circle in plane inclined to VP",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_3cd8c402",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Oblique plane method and square pyramid",
+  "pages": [
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_6ce59078",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Rectangular plane inclined 60 and 30",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_c43db4_ec58aeda",
+  "course_id": "CEX01",
+  "from_source": "src_c43db4e5e63d",
+  "title": "Set square and pentagon oblique problems",
+  "pages": [
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_d4eb0b33",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Practical uses of orthographic projection",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_07bee0a0",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Inclined beam and railway applications",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_e9a2d112",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Industrial piping and point location",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.4
+   },
+   {
+    "skill": "projection_points_lines",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_8fbd78b1",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Equipment views in industrial drawings",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "projection_solids",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_cabd1932",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Section A-A of a stirred tank",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "sectional_views",
+    "w": 0.3
+   },
+   {
+    "skill": "projection_solids",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_9c21be61",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Projection and orthographic projection defined",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_f5ea2e5f",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Why orthographic views show true shape",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_b322a5f7",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Front, side and top views of a block",
+  "pages": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "projection_solids",
+    "w": 0.6
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_c34834a3",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Right side, front and top views",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "projection_solids",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_812fa008",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Exercise: views of a stepped block",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "projection_solids",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_961d6784",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Projection planes, quadrants and views",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_849a7b7d",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Rule: unfolding planes into one view",
+  "pages": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_9ae3146c",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "First and third angle methods introduced",
+  "pages": [
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_07fa6582",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "First angle method: views of a cube",
+  "pages": [
+   27,
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_42fd3df3",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "First angle: right side and all views",
+  "pages": [
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_31af857a",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "First angle views of a block",
+  "pages": [
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.7
+   },
+   {
+    "skill": "projection_solids",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_b530245a",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Third angle method: placement and views",
+  "pages": [
+   36,
+   37,
+   38
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_4d76127e",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "First vs third angle comparison table",
+  "pages": [
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_705e3b84",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Six principal orthographic views",
+  "pages": [
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "projection_solids",
+    "w": 0.5
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_ec7e1064",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Six views unfolded in third angle",
+  "pages": [
+   44
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.7
+   },
+   {
+    "skill": "projection_solids",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_822bd75d",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Naming convention for projected views",
+  "pages": [
+   45
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_6d1def52",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Projection of points in four quadrants",
+  "pages": [
+   46,
+   47,
+   48
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_71922da2",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Problem: six points on ground line",
+  "pages": [
+   49,
+   50
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_7a4fa5ba",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Point Q in profile plane, side view",
+  "pages": [
+   51,
+   52
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.7
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_640bcf7d",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Side view construction: first steps",
+  "pages": [
+   53,
+   54,
+   55
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.5
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_13968fd0",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Side view construction: steps 4 and 5",
+  "pages": [
+   56,
+   57
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.5
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_d24ac5ad",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Side view construction: final steps",
+  "pages": [
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.5
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_9941a263",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Line perpendicular to HP, parallel VP",
+  "pages": [
+   60,
+   61
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_20aaeeca",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Line parallel to both planes, examples",
+  "pages": [
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_54e54398",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Lines inclined to HP or VP",
+  "pages": [
+   63
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_e9af6eff",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Homework: line projection questions",
+  "pages": [
+   64
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_3d544f3e",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Projection planes and angle symbols",
+  "pages": [
+   65,
+   66
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.6
+   },
+   {
+    "skill": "projection_planes",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_11ad22b5",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Point above HP, in front of VP",
+  "pages": [
+   66
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e018cb_fd29de4b",
+  "course_id": "CEX01",
+  "from_source": "src_e018cba190d6",
+  "title": "Projection of lines in few positions",
+  "pages": [
+   66
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_81e84b9f",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Why first and third angle",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_60dd095f",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Six principal orthographic views",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_243e76f7",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "First angle projection layout",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_595b0d98",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Third angle projection layout",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_1336cb0c",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Projecting points in first and second quadrants",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_45b36410",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Points in third and fourth quadrants",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_24eed02f",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Solution to point projection problem one",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_05954bae",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Point Q in the profile plane",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.6
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_ce1b383e",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Side view of point A, first angle",
+  "pages": [
+   12,
+   13,
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.6
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_1ce52409",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Side view of point A, middle steps",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.6
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_26f635cf",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Side view of point A, final steps",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.6
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_d1d29ca6",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Naming convention for line views",
+  "pages": [
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_4ef56d86",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Line perpendicular to HP, parallel to VP",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_0fdc305a",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Example: line perpendicular to VP",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_97c79f27",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Lines inclined to HP or VP",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_e6f27ccb",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Line inclined to VP, top view",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_0155b85a",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "True length of lines inclined to a plane",
+  "pages": [
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_e7721514",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Line inclined to both planes",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_68fb3fc7",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Rotated plane in horizontal and vertical planes",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 0.5
+   },
+   {
+    "skill": "projection_points_lines",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e29502_d447e8c4",
+  "course_id": "CEX01",
+  "from_source": "src_e295023712d0",
+  "title": "Finding true length from views",
+  "pages": [
+   31
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_a45790bf",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Projection and orthographic projection basics",
+  "pages": [
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_a996c663",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Why orthographic projections are used",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_3ce5cedf",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Making an orthographic projection of a block",
+  "pages": [
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "projection_solids",
+    "w": 0.6
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_4635f88e",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Right, front and top views of L block",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "projection_solids",
+    "w": 0.7
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_bbb43c54",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Exercise: views of a stepped block",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "projection_solids",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_cf64a040",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Projection planes, quadrants and projected views",
+  "pages": [
+   16,
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_51b9e352",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Rotating planes into one view",
+  "pages": [
+   19,
+   20,
+   21
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_2d627cb7",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "First angle method views",
+  "pages": [
+   22,
+   23,
+   24,
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_3d0631c8",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "First angle right side view",
+  "pages": [
+   27,
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_f60b181e",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "First angle method folding examples",
+  "pages": [
+   30,
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_beeaf81c",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Third angle method introduction",
+  "pages": [
+   33,
+   34,
+   35
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_b39566ee",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "First versus third angle comparison",
+  "pages": [
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_50da2ad0",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Why not 2nd or 4th angle",
+  "pages": [
+   38
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_21f31496",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Six principal views, first angle",
+  "pages": [
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_ae95ab43",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Six views, planes and view names",
+  "pages": [
+   41
+  ],
+  "covers": [
+   {
+    "skill": "projection_principles",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_9584c772",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Points in first and second quadrants",
+  "pages": [
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_8549722e",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Points in third and fourth quadrants",
+  "pages": [
+   45,
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_d30761fc",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Point Q in the profile plane",
+  "pages": [
+   48,
+   49
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.6
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_b4cda156",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Side view of point A, first steps",
+  "pages": [
+   50,
+   51,
+   52
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.6
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_10001043",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Side view of point A, projectors",
+  "pages": [
+   53,
+   54
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.6
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_739d277a",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Side view of point A, rotating projectors",
+  "pages": [
+   55,
+   56
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.6
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_a5c8c9a1",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Side view of point A, trimming projectors",
+  "pages": [
+   57
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.6
+   },
+   {
+    "skill": "projection_principles",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_7f1fae3d",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Lines perpendicular to HP, pictorial and views",
+  "pages": [
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_eaf10b70",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Lines parallel to planes, examples",
+  "pages": [
+   59,
+   60
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_1841d863",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Line inclined to HP, parallel to VP",
+  "pages": [
+   61
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_e6300f3f",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Line inclined to VP, parallel to HP",
+  "pages": [
+   61
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_1d1544be",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Determining true length of lines",
+  "pages": [
+   62,
+   63
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_072dc36a",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Line inclined to both planes",
+  "pages": [
+   64
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_c4d89c86",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Rotating inclined plane views",
+  "pages": [
+   67
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.5
+   },
+   {
+    "skill": "projection_planes",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_4fcfb495",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Finding true length from front and top views",
+  "pages": [
+   68
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_64aa9dea",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Cases 1 to 3 and case I problem",
+  "pages": [
+   69,
+   70,
+   71
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_535c1fcc",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Case 1 problem by rotation",
+  "pages": [
+   72
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_ec8dec37",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Case 2 problem statement",
+  "pages": [
+   73
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_1192b8dd",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Case 2 solution, 70 mm line",
+  "pages": [
+   74
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_4a6402b7",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Cases 3 to 5 problems",
+  "pages": [
+   75,
+   76,
+   77
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_e2e18e_48b1ede4",
+  "course_id": "CEX01",
+  "from_source": "src_e2e18ecb09fa",
+  "title": "Problem: true length, top and front views given",
+  "pages": [
+   78
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_b260c12d",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Lines: definitions, parallel and perpendicular",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_c4e99665",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Line parallel at a given distance",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_e7ab3203",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Perpendicular to a line at a point",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_edf70084",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Perpendicular at a point: second method",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_d3dcba4b",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Dividing a line into equal parts",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_80759bbf",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Bisecting an angle into equal parts",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_297439f5",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Arc or circle through three points",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_10134c75",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Triangle from three side lengths",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_4bca03b6",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Drawing a square two ways",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_a2704cf8",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Regular pentagon inscribed in a circle",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_4a40be3c",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Regular pentagon from side length",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_471ec533",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Regular hexagon from side length",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_4c0b8afe",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Regular polygons of any number of sides",
+  "pages": [
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_b7c260bc",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Heptagon by alternative semicircle method",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_7c75b02a",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Regular polygon by semicircle division",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_11ceb2cb",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Four equal circles inside a circle",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_7f3cce8d",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "n equal circles touching one side",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_1eb6eeab",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "n equal circles touching two sides",
+  "pages": [
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_f27422_1ec2f54b",
+  "course_id": "CEX01",
+  "from_source": "src_f27422a2cebf",
+  "title": "Engineering parts drawn with arcs and dimensions",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "geometric_constructions",
+    "w": 0.6
+   },
+   {
+    "skill": "line_types_dimensioning",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_9a663a_ea69bb9b",
+  "course_id": "CEX01",
+  "from_source": "src_9a663af4d4b1",
+  "title": "Line from FV and TV: true length",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_9a663a_d0895eec",
+  "course_id": "CEX01",
+  "from_source": "src_9a663af4d4b1",
+  "title": "Line to both planes, FV and TV known",
+  "pages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_9a663a_c1a9f60f",
+  "course_id": "CEX01",
+  "from_source": "src_9a663af4d4b1",
+  "title": "Case 1 worked example: FV and TV angles",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_9a663a_197d1f4b",
+  "course_id": "CEX01",
+  "from_source": "src_9a663af4d4b1",
+  "title": "Line with true length and inclinations known",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_9a663a_1ef66f02",
+  "course_id": "CEX01",
+  "from_source": "src_9a663af4d4b1",
+  "title": "Case 2 and Case 3 line problems",
+  "pages": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_9a663a_c9198b4d",
+  "course_id": "CEX01",
+  "from_source": "src_9a663af4d4b1",
+  "title": "Case 2 worked examples: finding FV and TV",
+  "pages": [
+   25,
+   26
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_b80f60ac",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Definition of a line's traces",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_6f72754c",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Traces of plane figures: no trace cases",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_0b510ab5",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Line traces: H.T. and V.T. worked diagrams",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "projection_points_lines",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_54da952c",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Plane shapes, plane traces and plane types",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_ddf809c9",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Planes parallel to reference planes",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_03c601cd",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Perpendicular planes: traces and projections",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_eae1f93a",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Hexagonal plane problem, three side cases",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_bc1a1333",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Hexagonal plane cases (a) to (c) worked",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_fc97126e",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Perpendicular to one plane, inclined to other",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_7cf38493",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Hexagonal plane with edge on HP, inclined 45\u00b0",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_27cef1ed",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Traces: exercises and summary points",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_8568a295",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Planes parallel to one reference plane",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_f0be7b54",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Pentagon and circle inclined to HP",
+  "pages": [
+   23,
+   24
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_1fb989d2",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Circle inclined to HP: second stage",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_2748dab4",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Hexagon with corner on VP, inclined",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_0f63e256",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Hexagon inclined to VP: two-stage construction",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_ef30c098",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Circle inclined to VP, perpendicular to HP",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_f3e41672",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Oblique planes: edge parallel to a plane",
+  "pages": [
+   29,
+   30,
+   31
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_aed4c6bb",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Rectangle inclined to both planes: steps",
+  "pages": [
+   32
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_27c2074d",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Rectangle and set square: read-the-problem method",
+  "pages": [
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_cex01_b7b3b1_62b4f399",
+  "course_id": "CEX01",
+  "from_source": "src_b7b3b186b712",
+  "title": "Regular pentagon resting on HP, read method",
+  "pages": [
+   35
+  ],
+  "covers": [
+   {
+    "skill": "projection_planes",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

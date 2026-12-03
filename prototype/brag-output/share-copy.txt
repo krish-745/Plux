@@ -1,0 +1,7 @@
+Most study apps take your word for it. Funda checks.
+
+It plans your semester and your week from the answers you've shown. The server grades them, the engine re-plans once per block, and every change comes with a card that names what moved and why. The model writes the words; code checks every number. A topic counts as proven only after enough checks, two different questions right and an ability estimate past 0.85.
+
+Prototype 1. All students shown are synthetic.
+
+Music: Sascha Ende, ende.app (CC BY 4.0)

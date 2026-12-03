@@ -1,0 +1,354 @@
+{
+ "course": {
+  "id": "x_hf_eval_guidebook_evaluation_guidebook",
+  "name": "Hugging Face LLM Evaluation Guidebook",
+  "url": null,
+  "licence": null,
+  "item": "hf_eval_guidebook:evaluation-guidebook"
+ },
+ "resources": [
+  {
+   "id": "r_51e2819991f1",
+   "title": "basics",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/automated-benchmarks/basics.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_51e2819991f1",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de5cfc95f51e",
+   "title": "designing your automatic evaluation",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/automated-benchmarks/designing-your-automatic-evaluation.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_de5cfc95f51e",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ceffad986f6",
+   "title": "some evaluation datasets",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/automated-benchmarks/some-evaluation-datasets.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1ceffad986f6",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_58a8237f6afd",
+   "title": "tips and tricks",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/automated-benchmarks/tips-and-tricks.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_58a8237f6afd",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d36c9fcf2578",
+   "title": "model inference and evaluation",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/general-knowledge/model-inference-and-evaluation.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d36c9fcf2578",
+   "covers": [
+    {
+     "skill": "x_decoding_greedy_top_k_top_p_temperature",
+     "w": 0.5
+    },
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2fabc9edc641",
+   "title": "tokenization",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/general-knowledge/tokenization.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2fabc9edc641",
+   "covers": [
+    {
+     "skill": "x_tokenization_bpe_wordpiece",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4d122bde280",
+   "title": "basics",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/human-evaluation/basics.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f4d122bde280",
+   "covers": [
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.4
+    },
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_874d272b90ea",
+   "title": "tips and tricks",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/human-evaluation/tips-and-tricks.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_874d272b90ea",
+   "covers": [
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.4
+    },
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16d96907fff1",
+   "title": "using human annotators",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/human-evaluation/using-human-annotators.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_16d96907fff1",
+   "covers": [
+    {
+     "skill": "x_annotation_tools",
+     "w": 0.4
+    },
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90b7f60d429e",
+   "title": "basics",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/model-as-a-judge/basics.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_90b7f60d429e",
+   "covers": [
+    {
+     "skill": "x_llm_as_judge",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a55eb9160785",
+   "title": "designing your evaluation prompt",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/model-as-a-judge/designing-your-evaluation-prompt.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a55eb9160785",
+   "covers": [
+    {
+     "skill": "x_llm_as_judge",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_673de81903a6",
+   "title": "evaluating your evaluator",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/model-as-a-judge/evaluating-your-evaluator.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_673de81903a6",
+   "covers": [
+    {
+     "skill": "x_llm_as_judge",
+     "w": 0.6
+    },
+    {
+     "skill": "x_precision_recall",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a1d0a44b688",
+   "title": "getting a judge llm",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/model-as-a-judge/getting-a-judge-llm.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7a1d0a44b688",
+   "covers": [
+    {
+     "skill": "x_llm_as_judge",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e99106c51391",
+   "title": "tips and tricks",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/model-as-a-judge/tips-and-tricks.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e99106c51391",
+   "covers": [
+    {
+     "skill": "x_llm_as_judge",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a38af89b55c",
+   "title": "what about reward models",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/model-as-a-judge/what-about-reward-models.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2a38af89b55c",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_rlhf",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d2e6d215ef0",
+   "title": "troubleshooting inference",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/troubleshooting/troubleshooting-inference.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6d2e6d215ef0",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_batching",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_83c61d52f3c9",
+   "title": "troubleshooting reproducibility",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/huggingface/evaluation-guidebook/blob/e09b159dddd03498e44929fc45bd581c94c13c7f/contents/troubleshooting/troubleshooting-reproducibility.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_83c61d52f3c9",
+   "covers": [
+    {
+     "skill": "x_reproducing_results",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

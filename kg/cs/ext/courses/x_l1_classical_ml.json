@@ -1,0 +1,183 @@
+{
+ "course_id": "x_l1_classical_ml",
+ "course_name": "Classical ML",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_supervised_learning",
+   "name": "Supervised Learning",
+   "children": [
+    {
+     "ref": "da_simple_multiple_regression"
+    },
+    {
+     "ref": "da_logistic_classification"
+    },
+    {
+     "ref": "ds_decision_trees"
+    },
+    {
+     "id": "x_supervised_learning_svm",
+     "name": "SVM"
+    },
+    {
+     "ref": "knn"
+    },
+    {
+     "ref": "naive_bayes_ai"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_ensemble_methods",
+   "name": "Ensemble Methods",
+   "children": [
+    {
+     "id": "x_ensemble_methods_bagging",
+     "name": "Bagging"
+    },
+    {
+     "id": "x_random_forest",
+     "name": "Random forest"
+    },
+    {
+     "ref": "boosting"
+    },
+    {
+     "id": "x_ensemble_methods_stacking",
+     "name": "Stacking"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_unsupervised_learning",
+   "name": "Unsupervised Learning",
+   "children": [
+    {
+     "ref": "kmeans_intro"
+    },
+    {
+     "ref": "dav_hierarchical"
+    },
+    {
+     "ref": "dbscan"
+    },
+    {
+     "ref": "gmm_em"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_dimensionality_reduction",
+   "name": "Dimensionality Reduction",
+   "children": [
+    {
+     "ref": "pca"
+    },
+    {
+     "id": "x_t_sne",
+     "name": "t-SNE"
+    },
+    {
+     "id": "x_dimensionality_reduction_umap",
+     "name": "UMAP"
+    },
+    {
+     "ref": "lda_fisher"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_model_evaluation",
+   "name": "Model Evaluation",
+   "children": [
+    {
+     "id": "x_train_val_test_split",
+     "name": "Train/val/test split"
+    },
+    {
+     "id": "x_cross_validation",
+     "name": "Cross-validation",
+     "requires": [
+      "da_simple_multiple_regression"
+     ]
+    },
+    {
+     "id": "x_bias_variance_trade_off",
+     "name": "Bias-variance trade-off"
+    },
+    {
+     "id": "x_model_evaluation_overfitting",
+     "name": "Overfitting"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_metrics",
+   "name": "Metrics",
+   "children": [
+    {
+     "id": "x_metrics_accuracy",
+     "name": "Accuracy"
+    },
+    {
+     "id": "x_precision_recall",
+     "name": "Precision/Recall",
+     "requires": [
+      "dav_evaluation",
+      "risk_loss_decision"
+     ]
+    },
+    {
+     "id": "x_metrics_f1",
+     "name": "F1"
+    },
+    {
+     "id": "x_roc_auc",
+     "name": "ROC-AUC"
+    },
+    {
+     "id": "x_pr_auc",
+     "name": "PR-AUC"
+    },
+    {
+     "id": "x_rmse_mae",
+     "name": "RMSE/MAE"
+    },
+    {
+     "ref": "loss_functions"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_regularization",
+   "name": "Regularization",
+   "children": [
+    {
+     "id": "x_l1_l2",
+     "name": "L1/L2"
+    },
+    {
+     "id": "x_elastic_net",
+     "name": "Elastic net"
+    },
+    {
+     "ref": "early_stopping"
+    },
+    {
+     "id": "x_hyperparameter_tuning_grid_random_bayesian",
+     "name": "Hyperparameter tuning (Grid/Random/Bayesian)",
+     "requires": [
+      "early_stopping",
+      "lr_schedules",
+      "model_selection_criteria"
+     ]
+    }
+   ]
+  }
+ ]
+}

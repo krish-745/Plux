@@ -1,0 +1,121 @@
+{
+  "common": {
+    "questions": {
+      "total": 2362,
+      "recorded": 2362,
+      "share": 1.0,
+      "not_recorded_sample": [],
+      "not_recorded": 0
+    },
+    "notes": {
+      "total": 981,
+      "recorded": 981,
+      "share": 1.0,
+      "not_recorded_sample": [],
+      "not_recorded": 0
+    },
+    "resources": {
+      "total": 0,
+      "recorded": 0,
+      "share": null,
+      "not_recorded_sample": [],
+      "not_recorded": 0
+    }
+  },
+  "cs": {
+    "questions": {
+      "total": 1746,
+      "recorded": 1746,
+      "share": 1.0,
+      "not_recorded_sample": [],
+      "not_recorded": 0
+    },
+    "notes": {
+      "total": 926,
+      "recorded": 926,
+      "share": 1.0,
+      "not_recorded_sample": [],
+      "not_recorded": 0
+    },
+    "resources": {
+      "total": 8183,
+      "recorded": 8183,
+      "share": 1.0,
+      "not_recorded_sample": [],
+      "not_recorded": 0
+    }
+  },
+  "me": {
+    "questions": {
+      "total": 801,
+      "recorded": 801,
+      "share": 1.0,
+      "not_recorded_sample": [],
+      "not_recorded": 0
+    },
+    "notes": {
+      "total": 1475,
+      "recorded": 1475,
+      "share": 1.0,
+      "not_recorded_sample": [],
+      "not_recorded": 0
+    },
+    "resources": {
+      "total": 0,
+      "recorded": 0,
+      "share": null,
+      "not_recorded_sample": [],
+      "not_recorded": 0
+    }
+  },
+  "founder": {
+    "questions": {
+      "total": 0,
+      "recorded": 0,
+      "share": null,
+      "not_recorded_sample": [],
+      "not_recorded": 0
+    },
+    "notes": {
+      "total": 0,
+      "recorded": 0,
+      "share": null,
+      "not_recorded_sample": [],
+      "not_recorded": 0
+    },
+    "resources": {
+      "total": 179,
+      "recorded": 179,
+      "share": 1.0,
+      "not_recorded_sample": [],
+      "not_recorded": 0
+    }
+  },
+  "design": {
+    "questions": {
+      "total": 0,
+      "recorded": 0,
+      "share": null,
+      "not_recorded_sample": [],
+      "not_recorded": 0
+    },
+    "notes": {
+      "total": 0,
+      "recorded": 0,
+      "share": null,
+      "not_recorded_sample": [],
+      "not_recorded": 0
+    },
+    "resources": {
+      "total": 98,
+      "recorded": 98,
+      "share": 1.0,
+      "not_recorded_sample": [],
+      "not_recorded": 0
+    }
+  },
+  "_checks": {
+    "distinct_labels": 6470,
+    "labels_containing_a_title_or_dev_path": 0
+  }
+}

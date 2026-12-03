@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_links_simonwillison",
+  "name": "simonwillison (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:simonwillison"
+ },
+ "resources": [
+  {
+   "id": "r_b82d014f0490",
+   "title": "Simon Willison on prompt injection",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://simonwillison.net/tags/prompt-injection/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_prompt_injection",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

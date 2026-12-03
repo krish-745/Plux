@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_jest",
+  "name": "jest (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:jest"
+ },
+ "resources": [
+  {
+   "id": "r_9cafb2ec03cc",
+   "title": "Jest documentation",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://jestjs.io/docs/getting-started",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_testing_unit",
+     "w": 0.5
+    },
+    {
+     "skill": "x_testing_mocking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

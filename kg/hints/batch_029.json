@@ -1,0 +1,202 @@
+{
+ "n_csx07_46eb6c_a932658d_d1": {
+  "nudge": "Track both registers after each pulse, one step at a time.",
+  "step": "Shift B once per pulse, bringing in the bit that A sends out. At the end, count the 1s in B."
+ },
+ "n_csx07_46eb6c_a9db76d6_d1": {
+  "nudge": "Simulate the LRU cache access by access, noting each hit and miss.",
+  "step": "After each access, list which blocks sit in the four slots, and which block LRU replaces when a slot is needed. Count the misses at the end."
+ },
+ "n_csx07_46eb6c_a9eeee82_d1": {
+  "nudge": "A load computes an address with the ALU before it reads memory.",
+  "step": "Check which two values the ALU adds to form the data address. Rule out A: the PC holds the instruction address, not the data address."
+ },
+ "n_csx07_46eb6c_aa00d8af_d1": {
+  "nudge": "Think about what happens to the value when the position moves to the next one.",
+  "step": "Adjacent codes differ in one bit, so no wrong value appears in the middle of a change. Rule out C: the code does not change arithmetic."
+ },
+ "n_csx07_46eb6c_aa15b812_d1": {
+  "nudge": "Which tool turns text instructions into binary machine code?",
+  "step": "Find the tool whose job is that translation step. Rule out D: the processor runs binary code and does not translate it."
+ },
+ "n_csx07_46eb6c_aa263522_d1": {
+  "nudge": "A serial adder handles one bit pair at a time over several clock cycles.",
+  "step": "Think about the cost in time and the saving in hardware compared with a parallel adder. Rule out D: serial addition is not faster."
+ },
+ "n_csx07_46eb6c_aa466776_d1": {
+  "nudge": "Find how many flip-flops give at least as many distinct states as the reduced table needs.",
+  "step": "Try two flip-flops, then three, and compare each count of states with the number needed."
+ },
+ "n_csx07_46eb6c_ab117279_d1": {
+  "nudge": "Each free variable doubles the number of covered vertices.",
+  "step": "Count the free variables, then work out two raised to that count."
+ },
+ "n_csx07_46eb6c_abd98668_d1": {
+  "nudge": "A countdown counter takes one step down for each pulse.",
+  "step": "Start from fifteen and subtract one for each of the five pulses."
+ },
+ "n_csx07_46eb6c_ad86824f_d1": {
+  "nudge": "Think about what happens when an analog signal is converted to digital form.",
+  "step": "Check which option describes an error that the conversion adds. Rule out D: cheap circuits are an advantage of digital systems."
+ },
+ "n_csx07_46eb6c_adac9407_d1": {
+  "nudge": "The number of machine instructions per operation depends on several layers of translation.",
+  "step": "Check which factors set how many instructions one high-level operation turns into. Rule out A: the algorithm sets the number of operations, not instructions per operation."
+ },
+ "n_csx07_46eb6c_ae04d27b_d1": {
+  "nudge": "Each parity bit covers the positions whose binary address has a particular bit set.",
+  "step": "Work out which data bits each parity bit covers, then set each parity bit so the group has even parity. Rule out D: its P4 value does not match the coverage of P4."
+ },
+ "n_csx07_46eb6c_ae29ea42_d1": {
+  "nudge": "MIPS rating is the clock rate divided by CPI times one million.",
+  "step": "Use the clock rate of 2 GHz and the CPI of program Q in that formula."
+ },
+ "n_csx07_46eb6c_ae7e908f_d1": {
+  "nudge": "Read the three inputs as a binary number. The output with that number goes high.",
+  "step": "Work out the binary value of x, y and z together. Rule out D: output 6 is selected only by input 110."
+ },
+ "n_csx07_46eb6c_af848d26_d1": {
+  "nudge": "Name each shared subexpression, then rewrite f in terms of those names.",
+  "step": "Check that the rewritten form equals the original by expanding it. Rule out D: it multiplies the wrong pair of intermediate expressions."
+ },
+ "n_csx07_46eb6c_aff9fd28_d1": {
+  "nudge": "Work through the recursion until the base case returns its value.",
+  "step": "At each level multiply n by the value returned for n minus one, going down to the base case."
+ },
+ "n_csx07_46eb6c_b4c544ea_d1": {
+  "nudge": "The PC is set at the end of each instruction, choosing between two values.",
+  "step": "Think about the next address when a branch or jump is taken, and when it is not. Rule out A: MIPS instructions are four bytes long."
+ },
+ "n_csx07_46eb6c_b4dde821_d1": {
+  "nudge": "A prime implicant is important if it is the only one that covers some 1-cell.",
+  "step": "Find which implicant is the only cover for a 1-cell. Rule out A: a redundant implicant has all its 1-cells covered elsewhere."
+ },
+ "n_csx07_46eb6c_b5142f3d_d1": {
+  "nudge": "The branch target is the address after the instruction plus the offset in bytes.",
+  "step": "Add four to the instruction address, then add the offset in words multiplied by four."
+ },
+ "n_csx07_46eb6c_b7384132_d1": {
+  "nudge": "Compare the drop in miss rate at each doubling of associativity.",
+  "step": "Subtract each pair of consecutive miss rates to find the drop for each step. Rule out D: the three drops are not equal."
+ },
+ "n_csx07_46eb6c_ba5f68d5_d1": {
+  "nudge": "A wand net combines its drivers with a wired-AND.",
+  "step": "Work out what f is when both drivers are combined in that way. Rule out D: a wand net allows several drivers on one net."
+ },
+ "n_csx07_46eb6c_bb435562_d1": {
+  "nudge": "On a clock edge the register loads the value its inputs have just before the edge.",
+  "step": "Check the input value just before the edge, and whether clear is active. Rule out C: clearing needs clear to be low."
+ },
+ "n_csx07_46eb6c_bbbbc0b9_d1": {
+  "nudge": "POS groups are formed from the cells where the function is 0.",
+  "step": "Think about which cells give the sum terms of the product-of-sums form. Rule out A: grouping 1-cells gives the SOP form."
+ },
+ "n_csx07_46eb6c_bbc8c6ab_d1": {
+  "nudge": "Each bit of the word needs its own copy of the 1-bit module.",
+  "step": "Count the bits in the word. Rule out C: eight counts each input twice."
+ },
+ "n_csx07_46eb6c_bce32291_d1": {
+  "nudge": "Non-blocking assignments take their values from before the clock edge.",
+  "step": "Work out the value of bin from aout just before the edge. Rule out C: it adds two, not one."
+ },
+ "n_csx07_46eb6c_bcfdfbd9_d1": {
+  "nudge": "Lookahead writes each carry directly from the inputs, instead of from the previous carry.",
+  "step": "Think about which signals each carry depends on, and whether any carry waits for another. Rule out C: lookahead adds logic rather than removing adders."
+ },
+ "n_csx07_46eb6c_be2d4ee1_d1": {
+  "nudge": "The course names the limits on the speed of a single processor.",
+  "step": "Check which list names power, parallelism within one instruction stream, and memory delay. Rule out D: clock rate stopped rising because of power, which is one of the limits."
+ },
+ "n_csx07_46eb6c_be3a6c72_d1": {
+  "nudge": "A minterm is a product term that names every variable.",
+  "step": "Check which option is a product of all three variables, each complemented or not. Rule out A: it is a sum term."
+ },
+ "n_csx07_46eb6c_be9eb276_d1": {
+  "nudge": "A flipped bit changes each check whose coverage includes its position.",
+  "step": "Check which checks include the flipped position, then read the check bits as a binary number."
+ },
+ "n_csx07_46eb6c_c137ddfc_d1": {
+  "nudge": "A conditional branch reaches only nearby targets, so a far label needs a jump.",
+  "step": "Invert the test so the branch skips over a jump, then use the jump to reach the far label. Rule out D: it drops the condition."
+ },
+ "n_csx07_46eb6c_c14f2efa_d1": {
+  "nudge": "Each Gray bit is the XOR of a binary bit and the binary bit above it.",
+  "step": "Work out each Gray bit from the binary bits, starting with the leading bit. Rule out A: that copies the binary code."
+ },
+ "n_csx07_46eb6c_c1711ca4_d1": {
+  "nudge": "Combinational logic in an always block uses a particular assignment style.",
+  "step": "Think about which style updates each target before the next statement runs. Rule out B: non-blocking is recommended for sequential logic."
+ },
+ "n_csx07_46eb6c_c42f6e5d_d1": {
+  "nudge": "The algebraic model keeps ordinary algebra laws and drops the laws that belong only to Boolean algebra.",
+  "step": "Check which law is an ordinary algebra law. Rule out C: complement rules do not apply in this model."
+ },
+ "n_csx07_46eb6c_c892b002_d1": {
+  "nudge": "Cover the 1-cells with a small number of terms, then check that no term covers a 0-cell.",
+  "step": "Start with the terms that cover the 0-cells in the first column, then check the remaining 1-cells. Rule out D: A covers minterm 7, which is 0 in f."
+ },
+ "n_csx07_46eb6c_c9ee09be_d1": {
+  "nudge": "A borrow is needed only when the subtrahend is bigger than the minuend.",
+  "step": "Find the one input pattern in which x is less than y. Rule out C: x XOR y is the difference output, not the borrow."
+ },
+ "n_csx07_46eb6c_cb08e7e3_d1": {
+  "nudge": "Cover the 1-cells with a few terms, and check each term against the function.",
+  "step": "Find the terms that cover 0, 2, 4 and 6, then the terms for 9, 13, 25 and 29, then the rest. Rule out C: ACD covers minterm 11, which is 0 in f."
+ },
+ "n_csx07_46eb6c_cb797666_d1": {
+  "nudge": "Check where the next clock pulse sends the unused state.",
+  "step": "Find the state reached after one pulse from 111, and whether that state is in the counting sequence."
+ },
+ "n_csx07_46eb6c_cd173468_d1": {
+  "nudge": "A D latch copies its input only while its enable is high.",
+  "step": "Check what the enable is doing in this case. Rule out D: a D latch has no indeterminate state."
+ },
+ "n_csx07_46eb6c_cd3b52db_d1": {
+  "nudge": "Signed and unsigned comparisons give different results for the same bit pattern.",
+  "step": "Read the all-ones value as minus one for the signed compare, and as a large positive number for the unsigned one. Rule out D: slt treats the value as minus one, which is less than one."
+ },
+ "n_csx07_46eb6c_cf03aaa2_d1": {
+  "nudge": "With balanced stages, the throughput gain equals the number of stages.",
+  "step": "Count the stages that take the same time in the pipeline."
+ },
+ "n_csx07_46eb6c_d011b061_d1": {
+  "nudge": "Gate-level modelling describes connections between gates, not behaviour.",
+  "step": "Check which style lists the gates and how they connect. Rule out C: sequential is not a modelling style."
+ },
+ "n_csx07_46eb6c_d025ea4d_d1": {
+  "nudge": "Excess-3 adds three to each decimal digit.",
+  "step": "Add three to the digit six, then write the result in four bits. Rule out D: 1100 is the excess-3 code of nine, which input six cannot produce."
+ },
+ "n_csx07_46eb6c_d1e19c28_d1": {
+  "nudge": "An R-format instruction reads two registers, uses the ALU, then writes a register.",
+  "step": "Trace the steps in order from reading the registers to writing the result. Rule out B: an R-format add does not access data memory."
+ },
+ "n_csx07_46eb6c_d2b91c0f_d1": {
+  "nudge": "Work out the cycles computer A needs, then the clock rate B needs for its shorter time.",
+  "step": "Find B's cycle count from 1.2 times A's cycle count, then divide by the 6 seconds B has."
+ },
+ "n_csx07_46eb6c_d51f3c6c_d1": {
+  "nudge": "The number of flip-flops depends on how many states they can name in binary.",
+  "step": "Work out how many flip-flops seven states and five states each need. Rule out A: states are coded in binary, not one flip-flop per state."
+ },
+ "n_csx07_46eb6c_d6fd66c7_d1": {
+  "nudge": "The geometric mean takes the log of each ratio, averages the logs, then exponentiates.",
+  "step": "Sum the logs of the ten ratios, divide by ten, then take the exponential. Round to two decimal places."
+ },
+ "n_csx07_46eb6c_d8023082_d1": {
+  "nudge": "A basic block has one entry at its top and one exit at its bottom.",
+  "step": "Check which option describes that structure. Rule out D: a branch in the middle of a run breaks the block."
+ },
+ "n_csx07_46eb6c_d886d936_d1": {
+  "nudge": "Add bit by bit, passing each stage's carry to the next stage.",
+  "step": "At each position add the two bits and the incoming carry, record the sum bit, and pass on the carry. Then read the four sum bits as a number."
+ },
+ "n_csx07_46eb6c_d92030ff_d1": {
+  "nudge": "Think about what happens within one cycle: an instruction fetch and a data access.",
+  "step": "Consider whether one memory could serve both in the same cycle. Rule out B: memory speed is not the reason for two memories."
+ },
+ "n_csx07_46eb6c_d92776df_d1": {
+  "nudge": "A conditional operator picks one of two values according to a condition.",
+  "step": "Check which of the circuits chooses between A and B based on SEL. Rule out D: a continuous assignment has no memory."
+ }
+}

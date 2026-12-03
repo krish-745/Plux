@@ -1,0 +1,236 @@
+{
+ "course_id": "MEX46",
+ "course_name": "Refrigeration and Cryogenics",
+ "course_type": "DE",
+ "semester": 8,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "refrigerants_overview",
+   "name": "Refrigerants",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "refrigerant_classification_nomenclature",
+     "name": "Refrigerant classification and nomenclature",
+     "source": "syllabus"
+    },
+    {
+     "ref": "refrigerant_properties"
+    },
+    {
+     "id": "common_refrigerant_families",
+     "name": "Common refrigerants and their families",
+     "source": "syllabus",
+     "requires": [
+      "refrigerant_classification_nomenclature"
+     ]
+    },
+    {
+     "id": "refrigerant_environmental_impact",
+     "name": "Ozone depletion and global warming from refrigerants",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "refrigeration_systems",
+   "name": "Refrigeration systems",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "vapour_compression_cop"
+    },
+    {
+     "id": "vapour_absorption_refrigeration",
+     "name": "Vapour absorption refrigeration cycle",
+     "source": "syllabus"
+    },
+    {
+     "id": "air_refrigeration_reversed_brayton",
+     "name": "Air refrigeration cycle as a reversed Brayton cycle",
+     "source": "syllabus",
+     "requires": [
+      "brayton_cycle_efficiency"
+     ]
+    },
+    {
+     "id": "thermoelectric_refrigeration_peltier",
+     "name": "Thermoelectric refrigeration and the Peltier effect",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "capacity_control_techniques",
+   "name": "Capacity control techniques",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "capacity_hot_gas_bypass",
+     "name": "Hot gas bypass capacity control",
+     "source": "syllabus"
+    },
+    {
+     "id": "capacity_cylinder_loading",
+     "name": "Cylinder loading capacity control",
+     "source": "syllabus"
+    },
+    {
+     "id": "capacity_suction_gas_throttling",
+     "name": "Suction gas throttling capacity control",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "cryogenics_introduction_properties",
+   "name": "Introduction to cryogenics and properties of cryogens",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "cryogenic_temperature_applications",
+     "name": "Cryogenic temperature range and its applications",
+     "source": "syllabus"
+    },
+    {
+     "id": "cryogen_ts_diagram",
+     "name": "T-s diagram of a cryogenic fluid",
+     "source": "syllabus"
+    },
+    {
+     "id": "cryogen_properties_common_fluids",
+     "name": "Properties of argon, nitrogen, oxygen, neon and ortho/para hydrogen",
+     "source": "syllabus"
+    },
+    {
+     "id": "helium_isotopes_superfluid",
+     "name": "Helium-3, helium-4 and superfluid liquid helium",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "gas_liquefaction_systems",
+   "name": "Gas liquefaction systems",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "liquefaction_low_temperature_production",
+     "name": "Basics of liquefaction and production of low temperatures",
+     "source": "syllabus"
+    },
+    {
+     "id": "ideal_liquefaction_cycle",
+     "name": "Ideal thermodynamic temperature cycle for liquefaction",
+     "source": "syllabus"
+    },
+    {
+     "id": "jt_adiabatic_expansion_real_gas",
+     "name": "Joule-Thomson and adiabatic expansion of real gases",
+     "source": "syllabus",
+     "requires": [
+      "enthalpy_definition"
+     ]
+    },
+    {
+     "id": "linde_hampson_liquefier",
+     "name": "Linde-Hampson liquefaction system and other liquefaction cycles",
+     "source": "syllabus",
+     "requires": [
+      "jt_adiabatic_expansion_real_gas"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gas_separation_storage_transport",
+   "name": "Gas separation, storage and transportation",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "gas_separation_basics",
+     "name": "Basics and principles of gas separation",
+     "source": "syllabus"
+    },
+    {
+     "id": "ideal_gas_separation_system",
+     "name": "Ideal gas separation system",
+     "source": "syllabus",
+     "requires": [
+      "gas_separation_basics"
+     ]
+    },
+    {
+     "id": "cryogen_storage_transport",
+     "name": "Storing and transporting cryogenic liquids",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "cryocoolers",
+   "name": "Introduction to cryocoolers",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "cryocooler_classification_applications",
+     "name": "Cryocooler classification, basics and applications",
+     "source": "syllabus"
+    },
+    {
+     "id": "stirling_cryocooler",
+     "name": "Stirling cryocooler cycle",
+     "source": "syllabus"
+    },
+    {
+     "id": "gm_cryocooler",
+     "name": "Gifford-McMahon (GM) cryocooler cycle",
+     "source": "syllabus"
+    },
+    {
+     "id": "pulse_tube_cryocooler",
+     "name": "Pulse tube cryocooler",
+     "source": "syllabus"
+    },
+    {
+     "id": "cryocooler_comparison",
+     "name": "Comparing GM, Stirling and pulse tube cryocoolers",
+     "source": "syllabus",
+     "requires": [
+      "gm_cryocooler",
+      "stirling_cryocooler",
+      "pulse_tube_cryocooler"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cryogenic_insulation_vacuum",
+   "name": "Cryogenic insulations and vacuum technology",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "cryogenic_insulation_types",
+     "name": "Insulation types for cryogenic systems",
+     "source": "syllabus"
+    },
+    {
+     "id": "vacuum_technology_basics",
+     "name": "Vacuum technology: pressure ranges and pumping",
+     "source": "syllabus"
+    },
+    {
+     "id": "heat_leak_cryogenic_vessel",
+     "name": "Heat leak into a cryogenic vessel by conduction and radiation",
+     "source": "inferred",
+     "requires": [
+      "conduction_fourier_law_1d",
+      "stefan_boltzmann_law"
+     ]
+    }
+   ]
+  }
+ ]
+}

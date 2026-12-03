@@ -1,0 +1,150 @@
+{
+  "program_id": "econ",
+  "program_name": "BS in Economics",
+  "department": "Humanities and Social Sciences",
+  "semesters": {
+    "1": [
+      "MAX01",
+      "CSX02",
+      "PHX01",
+      "CEX01",
+      "EEX02",
+      "HSX01"
+    ],
+    "2": [
+      "MAX02",
+      "CSX03",
+      "CHX02",
+      "MEX03",
+      "MEX04",
+      "IKX01"
+    ],
+    "3": [
+      "HSX35",
+      "HSX36",
+      "HSX37",
+      "HSX38",
+      "HSX39"
+    ],
+    "4": [
+      "HSX40",
+      "HSX41",
+      "HSX42",
+      "HSX43"
+    ],
+    "5": [
+      "HSX44",
+      "HSX45",
+      "HSX46",
+      "HSX47"
+    ],
+    "6": [
+      "HSX48",
+      "HSX49",
+      "HSX50",
+      "HSX51",
+      "HSX52"
+    ],
+    "7": [
+      "HSX65",
+      "HSX66"
+    ],
+    "8": [
+      "HSX78"
+    ]
+  },
+  "electives": {
+    "HSS-I": [
+      "HSX03",
+      "HSX04",
+      "HSX05",
+      "HSX06",
+      "HSX07",
+      "HSX08",
+      "HSX09",
+      "HSX10",
+      "HSX11",
+      "HSX12",
+      "HSX13"
+    ],
+    "HSS-II": [
+      "HSX25",
+      "HSX26",
+      "HSX27",
+      "HSX28",
+      "HSX29",
+      "HSX30",
+      "HSX31"
+    ],
+    "IDE-I": [
+      "CEX04",
+      "EEX04",
+      "MEX57",
+      "MMX01",
+      "MAX04",
+      "MAX05",
+      "PHX03",
+      "PHX04",
+      "PHX05",
+      "CBX01",
+      "CHX03",
+      "CSX17"
+    ],
+    "IDE-II": [
+      "CEX05",
+      "ECX01",
+      "MEX58",
+      "MMX02",
+      "MAX06",
+      "MAX07",
+      "PHX06",
+      "PHX07",
+      "CBX02",
+      "CHX04",
+      "CSX24"
+    ],
+    "IDE-III": [
+      "CEX06",
+      "CEX07",
+      "ECX02",
+      "MEX41",
+      "MMX03",
+      "MAX08",
+      "MAX09",
+      "PHX08",
+      "CBX03",
+      "CHX05",
+      "CSX47"
+    ],
+    "Spec-Economic-Theories": [
+      "HSX53",
+      "HSX54",
+      "HSX55",
+      "HSX56",
+      "HSX57",
+      "HSX67",
+      "HSX68",
+      "HSX69",
+      "HSX70",
+      "HSX71"
+    ],
+    "Spec-Finance-Risk": [
+      "HSX58",
+      "HSX59",
+      "HSX60",
+      "HSX61",
+      "HSX72",
+      "HSX73"
+    ],
+    "Spec-Data-Analytics": [
+      "HSX58",
+      "HSX62",
+      "HSX63",
+      "HSX64",
+      "HSX74",
+      "HSX75",
+      "HSX76",
+      "HSX77"
+    ]
+  }
+}

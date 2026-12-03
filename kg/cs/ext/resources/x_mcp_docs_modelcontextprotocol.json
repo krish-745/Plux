@@ -1,0 +1,1037 @@
+{
+ "course": {
+  "id": "x_mcp_docs_modelcontextprotocol",
+  "name": "Model Context Protocol docs and specification (2026-07-28)",
+  "url": null,
+  "licence": null,
+  "item": "mcp_docs:modelcontextprotocol"
+ },
+ "resources": [
+  {
+   "id": "r_46908c3ef6aa",
+   "title": "build client",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/develop/build-client.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_46908c3ef6aa",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e475164a9bf9",
+   "title": "build server",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/develop/build-server.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e475164a9bf9",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a04b24bd6114",
+   "title": "build with agent skills",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/develop/build-with-agent-skills.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a04b24bd6114",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_23583eecb59d",
+   "title": "client best practices",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/develop/clients/client-best-practices.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_23583eecb59d",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2160564eec01",
+   "title": "connect local servers",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/develop/connect-local-servers.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2160564eec01",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ff17b53440c",
+   "title": "connect remote servers",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/develop/connect-remote-servers.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4ff17b53440c",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7739ec9fd093",
+   "title": "intro",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/getting-started/intro.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7739ec9fd093",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a79af6c1e7e",
+   "title": "architecture",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/learn/architecture.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4a79af6c1e7e",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_358fd56e5687",
+   "title": "client concepts",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/learn/client-concepts.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_358fd56e5687",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3d215c0859f",
+   "title": "server concepts",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/learn/server-concepts.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c3d215c0859f",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dea50f418535",
+   "title": "versioning",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/learn/versioning.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dea50f418535",
+   "covers": [
+    {
+     "skill": "x_api_versioning",
+     "w": 0.6
+    },
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b36141bc473",
+   "title": "sdk",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/sdk.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5b36141bc473",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed22d24d0163",
+   "title": "debugging",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/tools/debugging.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ed22d24d0163",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_85b811bb25fc",
+   "title": "inspector",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/tools/inspector.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_85b811bb25fc",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e56a4712a63b",
+   "title": "authorization",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/tools/inspector/authorization.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e56a4712a63b",
+   "covers": [
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.6
+    },
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ef20bb7af4d1",
+   "title": "cli",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/tools/inspector/cli.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ef20bb7af4d1",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ecb93a703f78",
+   "title": "configuration",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/tools/inspector/configuration.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ecb93a703f78",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee3c57015a7d",
+   "title": "mcpdo",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/tools/inspector/mcpdo.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ee3c57015a7d",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_992d774f509d",
+   "title": "protocol eras",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/tools/inspector/protocol-eras.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_992d774f509d",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b4e4c7c6564",
+   "title": "recipes",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/tools/inspector/recipes.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1b4e4c7c6564",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc1149c2d3d3",
+   "title": "tui",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/tools/inspector/tui.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_fc1149c2d3d3",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c1d51261551",
+   "title": "web",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/tools/inspector/web.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7c1d51261551",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_490cc1b488cc",
+   "title": "authorization",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/tutorials/security/authorization.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_490cc1b488cc",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc32d31ea13d",
+   "title": "local server security",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/docs/2026-07-28/tutorials/security/local-server-security.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_fc32d31ea13d",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9037b342a1f2",
+   "title": "index",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/architecture/index.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9037b342a1f2",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d80118a0187",
+   "title": "authorization server discovery",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/basic/authorization/authorization-server-discovery.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2d80118a0187",
+   "covers": [
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_912365f0c2b8",
+   "title": "client registration",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/basic/authorization/client-registration.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_912365f0c2b8",
+   "covers": [
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.7
+    },
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_99e7eeaecad5",
+   "title": "index",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/basic/authorization/index.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_99e7eeaecad5",
+   "covers": [
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.6
+    },
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03586b10e321",
+   "title": "index",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/basic/index.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_03586b10e321",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_396030784a4a",
+   "title": "cancellation",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/basic/patterns/cancellation.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_396030784a4a",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e08dd8b295c",
+   "title": "index",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/basic/patterns/index.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9e08dd8b295c",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8671eb2a0d2",
+   "title": "mrtr",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/basic/patterns/mrtr.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a8671eb2a0d2",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f55aca08920",
+   "title": "progress",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/basic/patterns/progress.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9f55aca08920",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8333cbc3280c",
+   "title": "subscriptions",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/basic/patterns/subscriptions.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8333cbc3280c",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_pub_sub",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_59cc01897f5e",
+   "title": "index",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/basic/transports/index.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_59cc01897f5e",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_http_https",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fd49766c40d",
+   "title": "stdio",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/basic/transports/stdio.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6fd49766c40d",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    },
+    {
+     "skill": "x_linux_and_shell_processes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22574bf11e00",
+   "title": "streamable http",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/basic/transports/streamable-http.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_22574bf11e00",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_http_https",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc02f271700b",
+   "title": "versioning",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/basic/versioning.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bc02f271700b",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74351d108168",
+   "title": "elicitation",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/client/elicitation.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_74351d108168",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_016aea34d76c",
+   "title": "roots",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/client/roots.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_016aea34d76c",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32fe2bb69f5a",
+   "title": "sampling",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/client/sampling.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_32fe2bb69f5a",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3fe1f5b5f152",
+   "title": "discover",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/server/discover.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3fe1f5b5f152",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c34c7296081",
+   "title": "index",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/server/index.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9c34c7296081",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_85e550635bbb",
+   "title": "prompts",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/server/prompts.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_85e550635bbb",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_10538119019a",
+   "title": "resources",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/server/resources.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_10538119019a",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_65ae4ba35373",
+   "title": "tools",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/server/tools.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_65ae4ba35373",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca416e94b40c",
+   "title": "caching",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/server/utilities/caching.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ca416e94b40c",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.6
+    },
+    {
+     "skill": "x_cache_aside",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1965c563aadb",
+   "title": "completion",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/server/utilities/completion.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1965c563aadb",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4e77ec3257e0",
+   "title": "logging",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/server/utilities/logging.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4e77ec3257e0",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c4c7b674ae9c",
+   "title": "pagination",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/0175d20f8b2c49e0402c37c37ed39ae2be47277e/docs/specification/2026-07-28/server/utilities/pagination.mdx",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c4c7b674ae9c",
+   "covers": [
+    {
+     "skill": "x_apis_pagination",
+     "w": 0.7
+    },
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

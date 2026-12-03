@@ -1,0 +1,1873 @@
+{
+ "course": {
+  "id": "x_cs50_x",
+  "name": "CS50x: Introduction to Computer Science",
+  "url": null,
+  "licence": null,
+  "item": "cs50:x"
+ },
+ "resources": [
+  {
+   "id": "r_ea698a6dce66",
+   "title": "Week 1 C - CS50x 2026",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://cs50.harvard.edu/x/weeks/1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ea698a6dce66",
+   "covers": [
+    {
+     "skill": "c_program_structure",
+     "w": 0.3
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.3
+    },
+    {
+     "skill": "c_compile_errors",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43e30c1f4071",
+   "title": "Week 2 Arrays - CS50x 2026",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://cs50.harvard.edu/x/weeks/2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_43e30c1f4071",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.2
+    },
+    {
+     "skill": "c_program_structure",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b185b36213e",
+   "title": "Week 3 Algorithms - CS50x 2026",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://cs50.harvard.edu/x/weeks/3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3b185b36213e",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.3
+    },
+    {
+     "skill": "merge_sort",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_search",
+     "w": 0.2
+    },
+    {
+     "skill": "big_o",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b1c9f81772a",
+   "title": "Week 4 Memory - CS50x 2026",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://cs50.harvard.edu/x/weeks/4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3b1c9f81772a",
+   "covers": [
+    {
+     "skill": "c_pointer_basics",
+     "w": 0.3
+    },
+    {
+     "skill": "c_malloc_calloc",
+     "w": 0.3
+    },
+    {
+     "skill": "c_free_and_leaks",
+     "w": 0.2
+    },
+    {
+     "skill": "c_file_binary_io",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b23813b14ea1",
+   "title": "Week 5 Data Structures - CS50x 2026",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://cs50.harvard.edu/x/weeks/5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b23813b14ea1",
+   "covers": [
+    {
+     "skill": "singly_linked_list",
+     "w": 0.3
+    },
+    {
+     "skill": "stack_operations",
+     "w": 0.25
+    },
+    {
+     "skill": "queue_operations",
+     "w": 0.2
+    },
+    {
+     "skill": "bst_search_insert",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b8bf6b44d27",
+   "title": "Week 6 Python - CS50x 2026",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://cs50.harvard.edu/x/weeks/6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2b8bf6b44d27",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_354a6378add1",
+   "title": "Week 7 SQL - CS50x 2026",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://cs50.harvard.edu/x/weeks/7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_354a6378add1",
+   "covers": [
+    {
+     "skill": "acid_properties",
+     "w": 0.6
+    },
+    {
+     "skill": "x_sql_joins",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7a5e151cfe0f",
+   "title": "Week 9 Flask - CS50x 2026",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://cs50.harvard.edu/x/weeks/9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7a5e151cfe0f",
+   "covers": [
+    {
+     "skill": "x_sessions_and_cookies",
+     "w": 0.5
+    },
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_900f9630f3b0",
+   "title": "Lecture 1 - CS50x 2026",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://cs50.harvard.edu/x/notes/1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_900f9630f3b0",
+   "covers": [
+    {
+     "skill": "c_program_structure",
+     "w": 0.4
+    },
+    {
+     "skill": "c_compile_errors",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_40eb41c4ec9d",
+   "title": "Problem Set 1 - CS50x 2026",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://cs50.harvard.edu/x/psets/1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_40eb41c4ec9d",
+   "covers": [
+    {
+     "skill": "c_program_structure",
+     "w": 0.3
+    },
+    {
+     "skill": "c_nested_loops",
+     "w": 0.3
+    },
+    {
+     "skill": "c_string_io",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb0285a18f51",
+   "title": "Lecture 2 - CS50x 2026",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://cs50.harvard.edu/x/notes/2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fb0285a18f51",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d57017b1659e",
+   "title": "Problem Set 2 - CS50x 2026",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://cs50.harvard.edu/x/psets/2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d57017b1659e",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.2
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48534afcddfc",
+   "title": "Lecture 3 - CS50x 2026",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://cs50.harvard.edu/x/notes/3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_48534afcddfc",
+   "covers": [
+    {
+     "skill": "big_o",
+     "w": 0.4
+    },
+    {
+     "skill": "algorithm_specification",
+     "w": 0.3
+    },
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb9741fe174d",
+   "title": "Problem Set 3 - CS50x 2026",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://cs50.harvard.edu/x/psets/3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eb9741fe174d",
+   "covers": [
+    {
+     "skill": "c_struct_arrays_nesting",
+     "w": 0.2
+    },
+    {
+     "skill": "dfs",
+     "w": 0.2
+    },
+    {
+     "skill": "c_arrays_in_functions",
+     "w": 0.2
+    },
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_723cec89de56",
+   "title": "Lecture 4 - CS50x 2026",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://cs50.harvard.edu/x/notes/4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_723cec89de56",
+   "covers": [
+    {
+     "skill": "c_file_binary_io",
+     "w": 0.3
+    },
+    {
+     "skill": "c_pointer_basics",
+     "w": 0.3
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_05f6aa3a446c",
+   "title": "Problem Set 4 - CS50x 2026",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://cs50.harvard.edu/x/psets/4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_05f6aa3a446c",
+   "covers": [
+    {
+     "skill": "c_file_binary_io",
+     "w": 0.4
+    },
+    {
+     "skill": "c_struct_basics",
+     "w": 0.2
+    },
+    {
+     "skill": "c_malloc_calloc",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71a81089cc54",
+   "title": "Lecture 5 - CS50x 2026",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://cs50.harvard.edu/x/notes/5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_71a81089cc54",
+   "covers": [
+    {
+     "skill": "singly_linked_list",
+     "w": 0.3
+    },
+    {
+     "skill": "adt_interface_vs_implementation",
+     "w": 0.2
+    },
+    {
+     "skill": "array_vs_linked_list",
+     "w": 0.2
+    },
+    {
+     "skill": "hash_functions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a6262ba43c2",
+   "title": "Problem Set 5 - CS50x 2026",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://cs50.harvard.edu/x/psets/5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2a6262ba43c2",
+   "covers": [
+    {
+     "skill": "hash_functions",
+     "w": 0.4
+    },
+    {
+     "skill": "separate_chaining",
+     "w": 0.3
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4cd270ad221d",
+   "title": "Lecture 6 - CS50x 2026",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://cs50.harvard.edu/x/notes/6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4cd270ad221d",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6b7b076ea95",
+   "title": "Problem Set 6 - CS50x 2026",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://cs50.harvard.edu/x/psets/6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a6b7b076ea95",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49afa70aa274",
+   "title": "Lecture 7 - CS50x 2026",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://cs50.harvard.edu/x/notes/7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_49afa70aa274",
+   "covers": [
+    {
+     "skill": "x_sql_joins",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f4f3831d65a",
+   "title": "Problem Set 7 - CS50x 2026",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://cs50.harvard.edu/x/psets/7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0f4f3831d65a",
+   "covers": [
+    {
+     "skill": "acid_properties",
+     "w": 0.4
+    },
+    {
+     "skill": "x_normalization_1nf_bcnf",
+     "w": 0.3
+    },
+    {
+     "skill": "x_sql_joins",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ff61ec07971",
+   "title": "Lecture 8 - CS50x 2026",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://cs50.harvard.edu/x/notes/8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3ff61ec07971",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.6
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fbe4ad211552",
+   "title": "Problem Set 8 - CS50x 2026",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://cs50.harvard.edu/x/psets/8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fbe4ad211552",
+   "covers": [
+    {
+     "skill": "x_css_flexbox_grid",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_05ead7f23e5f",
+   "title": "Lecture 9 - CS50x 2026",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://cs50.harvard.edu/x/notes/9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_05ead7f23e5f",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b768dcf02c4a",
+   "title": "Problem Set 9 - CS50x 2026",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://cs50.harvard.edu/x/psets/9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b768dcf02c4a",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1a5afcd8684",
+   "title": "Debug - CS50x 2026",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://cs50.harvard.edu/x/practice/debug/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c1a5afcd8684",
+   "covers": [
+    {
+     "skill": "c_compile_errors",
+     "w": 0.5
+    },
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3da47fd9c53",
+   "title": "Half - CS50x 2026",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://cs50.harvard.edu/x/practice/half/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f3da47fd9c53",
+   "covers": [
+    {
+     "skill": "c_type_conversion",
+     "w": 0.4
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.3
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f2e8a62d95f",
+   "title": "Prime - CS50x 2026",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://cs50.harvard.edu/x/practice/prime/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0f2e8a62d95f",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.2
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30a29eea78ae",
+   "title": "Hours - CS50x 2026",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://cs50.harvard.edu/x/practice/hours/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_30a29eea78ae",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "c_arrays_in_functions",
+     "w": 0.3
+    },
+    {
+     "skill": "c_type_conversion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5729c4a252cd",
+   "title": "N0 V0w3ls - CS50x 2026",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://cs50.harvard.edu/x/practice/no-vowels/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5729c4a252cd",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.6
+    },
+    {
+     "skill": "c_string_library",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74e669d89eda",
+   "title": "Password - CS50x 2026",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://cs50.harvard.edu/x/practice/password/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_74e669d89eda",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c175cefe668f",
+   "title": "Recursive atoi - CS50x 2026",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://cs50.harvard.edu/x/practice/atoi/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c175cefe668f",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d72dcea7599",
+   "title": "Average High Temperatures - CS50x 2026",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://cs50.harvard.edu/x/practice/temps/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8d72dcea7599",
+   "covers": [
+    {
+     "skill": "c_struct_arrays_nesting",
+     "w": 0.6
+    },
+    {
+     "skill": "c_struct_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a981de5fb993",
+   "title": "Max - CS50x 2026",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://cs50.harvard.edu/x/practice/max/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a981de5fb993",
+   "covers": [
+    {
+     "skill": "c_arrays_in_functions",
+     "w": 0.6
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_01407c0beaf6",
+   "title": "Snackbar - CS50x 2026",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://cs50.harvard.edu/x/practice/snackbar/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_01407c0beaf6",
+   "covers": [
+    {
+     "skill": "c_struct_arrays_nesting",
+     "w": 0.4
+    },
+    {
+     "skill": "linear_search",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2257c994c9c2",
+   "title": "Bottom Up - CS50x 2026",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://cs50.harvard.edu/x/practice/bottomup/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2257c994c9c2",
+   "covers": [
+    {
+     "skill": "c_struct_basics",
+     "w": 0.4
+    },
+    {
+     "skill": "c_file_binary_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_105e79a4b97b",
+   "title": "Trie - CS50x 2026",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://cs50.harvard.edu/x/practice/trie/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_105e79a4b97b",
+   "covers": [
+    {
+     "skill": "x_advanced_trie",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b478edb635c",
+   "title": "Cookie Jar - CS50x 2026",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://cs50.harvard.edu/x/practice/jar/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4b478edb635c",
+   "covers": [
+    {
+     "skill": "defining_classes",
+     "w": 0.5
+    },
+    {
+     "skill": "exceptions",
+     "w": 0.3
+    },
+    {
+     "skill": "getters_setters_invariants",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b2b54142a771",
+   "title": "Seven Day Averages - CS50x 2026",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://cs50.harvard.edu/x/practice/seven-day-average/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b2b54142a771",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2086d53922f6",
+   "title": "Felipeâs Taqueria - CS50x 2026",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://cs50.harvard.edu/x/practice/taqueria/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2086d53922f6",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43afe64681cc",
+   "title": "Favorites - CS50x 2026",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://cs50.harvard.edu/x/practice/favorites/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_43afe64681cc",
+   "covers": [
+    {
+     "skill": "acid_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "x_sql_joins",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62b5ab0fd3a1",
+   "title": "Hall of Prophecy - CS50x 2026",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://cs50.harvard.edu/x/practice/prophecy/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_62b5ab0fd3a1",
+   "covers": [
+    {
+     "skill": "x_normalization_1nf_bcnf",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91f419f29109",
+   "title": "Radio Shack Redo - CS50x 2026",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://cs50.harvard.edu/x/practice/redo/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_91f419f29109",
+   "covers": [
+    {
+     "skill": "x_css_flexbox_grid",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_671d617e27c6",
+   "title": "Hello, Flask - CS50x 2026",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://cs50.harvard.edu/x/practice/helloflask/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_671d617e27c6",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac29d6f18d36",
+   "title": "Hello, World - CS50x 2026",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://cs50.harvard.edu/x/psets/1/world/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ac29d6f18d36",
+   "covers": [
+    {
+     "skill": "c_program_structure",
+     "w": 0.6
+    },
+    {
+     "skill": "c_formatted_io",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed9e57094623",
+   "title": "Hello, Itâs Me - CS50x 2026",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://cs50.harvard.edu/x/psets/1/me/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ed9e57094623",
+   "covers": [
+    {
+     "skill": "c_string_io",
+     "w": 0.5
+    },
+    {
+     "skill": "c_formatted_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_183728b6d4e4",
+   "title": "Mario - CS50x 2026",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://cs50.harvard.edu/x/psets/1/mario/less/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_183728b6d4e4",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.5
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.2
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8450db6235be",
+   "title": "Mario - CS50x 2026",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://cs50.harvard.edu/x/psets/1/mario/more/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8450db6235be",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.5
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.2
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8dac11e3978",
+   "title": "Cash - CS50x 2026",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://cs50.harvard.edu/x/psets/1/cash/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c8dac11e3978",
+   "covers": [
+    {
+     "skill": "greedy_choice_property",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.2
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e140ef580112",
+   "title": "Credit - CS50x 2026",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://cs50.harvard.edu/x/psets/1/credit/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e140ef580112",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.4
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.2
+    },
+    {
+     "skill": "c_type_conversion",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f01fb471cc5",
+   "title": "Scrabble - CS50x 2026",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://cs50.harvard.edu/x/psets/2/scrabble/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8f01fb471cc5",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed1fdb381397",
+   "title": "Readability - CS50x 2026",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://cs50.harvard.edu/x/psets/2/readability/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ed1fdb381397",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_type_conversion",
+     "w": 0.3
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1368bae9a518",
+   "title": "Caesar - CS50x 2026",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://cs50.harvard.edu/x/psets/2/caesar/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1368bae9a518",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f67a26d9dbdf",
+   "title": "Substitution - CS50x 2026",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://cs50.harvard.edu/x/psets/2/substitution/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f67a26d9dbdf",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c4f9791e700d",
+   "title": "Sort - CS50x 2026",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://cs50.harvard.edu/x/psets/3/sort/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c4f9791e700d",
+   "covers": [
+    {
+     "skill": "selection_sort",
+     "w": 0.3
+    },
+    {
+     "skill": "bubble_sort",
+     "w": 0.3
+    },
+    {
+     "skill": "merge_sort",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_83e16b396ba9",
+   "title": "Plurality - CS50x 2026",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://cs50.harvard.edu/x/psets/3/plurality/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_83e16b396ba9",
+   "covers": [
+    {
+     "skill": "c_struct_arrays_nesting",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arrays_in_functions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa85faada5e8",
+   "title": "Runoff - CS50x 2026",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://cs50.harvard.edu/x/psets/3/runoff/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fa85faada5e8",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_struct_arrays_nesting",
+     "w": 0.2
+    },
+    {
+     "skill": "c_arrays_in_functions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_20020d678656",
+   "title": "Tideman - CS50x 2026",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://cs50.harvard.edu/x/psets/3/tideman/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_20020d678656",
+   "covers": [
+    {
+     "skill": "dfs",
+     "w": 0.3
+    },
+    {
+     "skill": "adjacency_matrix",
+     "w": 0.3
+    },
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d2d1d3c90512",
+   "title": "Volume - CS50x 2026",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://cs50.harvard.edu/x/psets/4/volume/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d2d1d3c90512",
+   "covers": [
+    {
+     "skill": "c_file_binary_io",
+     "w": 0.5
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.2
+    },
+    {
+     "skill": "c_type_conversion",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b9cdac78b39",
+   "title": "Filter - CS50x 2026",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://cs50.harvard.edu/x/psets/4/filter/less/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2b9cdac78b39",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "c_struct_arrays_nesting",
+     "w": 0.3
+    },
+    {
+     "skill": "c_type_conversion",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3aab54b4afd4",
+   "title": "Filter - CS50x 2026",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://cs50.harvard.edu/x/psets/4/filter/more/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3aab54b4afd4",
+   "covers": [
+    {
+     "skill": "c_2d_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "c_struct_arrays_nesting",
+     "w": 0.3
+    },
+    {
+     "skill": "c_type_conversion",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9d7b790bd02",
+   "title": "Recover - CS50x 2026",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://cs50.harvard.edu/x/psets/4/recover/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f9d7b790bd02",
+   "covers": [
+    {
+     "skill": "c_file_binary_io",
+     "w": 0.5
+    },
+    {
+     "skill": "c_pointer_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36c7ebb2c6c2",
+   "title": "Inheritance - CS50x 2026",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://cs50.harvard.edu/x/psets/5/inheritance/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_36c7ebb2c6c2",
+   "covers": [
+    {
+     "skill": "c_struct_pointers",
+     "w": 0.3
+    },
+    {
+     "skill": "c_malloc_calloc",
+     "w": 0.3
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2fac7a7f3ae",
+   "title": "Speller - CS50x 2026",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://cs50.harvard.edu/x/psets/5/speller/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a2fac7a7f3ae",
+   "covers": [
+    {
+     "skill": "hash_functions",
+     "w": 0.4
+    },
+    {
+     "skill": "separate_chaining",
+     "w": 0.3
+    },
+    {
+     "skill": "singly_linked_list",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d884bc947de",
+   "title": "Mario - CS50x 2026",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://cs50.harvard.edu/x/psets/6/mario/less/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3d884bc947de",
+   "covers": [
+    {
+     "skill": "x_data_structures",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4e141fe04c8d",
+   "title": "Mario - CS50x 2026",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://cs50.harvard.edu/x/psets/6/mario/more/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4e141fe04c8d",
+   "covers": [
+    {
+     "skill": "c_nested_loops",
+     "w": 0.6
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e8ea14f1b3f",
+   "title": "Cash - CS50x 2026",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://cs50.harvard.edu/x/psets/6/cash/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7e8ea14f1b3f",
+   "covers": [
+    {
+     "skill": "greedy_choice_property",
+     "w": 0.6
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_82f8d6f03bfa",
+   "title": "Credit - CS50x 2026",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://cs50.harvard.edu/x/psets/6/credit/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_82f8d6f03bfa",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9eb4ff5a8376",
+   "title": "Readability - CS50x 2026",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://cs50.harvard.edu/x/psets/6/readability/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9eb4ff5a8376",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffe9d244b858",
+   "title": "DNA - CS50x 2026",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://cs50.harvard.edu/x/psets/6/dna/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ffe9d244b858",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_library",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f8ee292c215",
+   "title": "Songs - CS50x 2026",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://cs50.harvard.edu/x/psets/7/songs/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5f8ee292c215",
+   "covers": [
+    {
+     "skill": "x_sql_joins",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2baeec89ac7b",
+   "title": "Movies - CS50x 2026",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://cs50.harvard.edu/x/psets/7/movies/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2baeec89ac7b",
+   "covers": [
+    {
+     "skill": "x_sql_joins",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_119fa8074e3e",
+   "title": "Fiftyville - CS50x 2026",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://cs50.harvard.edu/x/psets/7/fiftyville/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_119fa8074e3e",
+   "covers": [
+    {
+     "skill": "x_sql_joins",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b2029aa96418",
+   "title": "Trivia - CS50x 2026",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://cs50.harvard.edu/x/psets/8/trivia/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b2029aa96418",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.4
+    },
+    {
+     "skill": "x_css_flexbox_grid",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f64a468b0de",
+   "title": "Homepage - CS50x 2026",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://cs50.harvard.edu/x/psets/8/homepage/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6f64a468b0de",
+   "covers": [
+    {
+     "skill": "x_css_flexbox_grid",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5246bbf6a2af",
+   "title": "Birthdays - CS50x 2026",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://cs50.harvard.edu/x/psets/9/birthdays/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5246bbf6a2af",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c882a22c1aa",
+   "title": "C$50 Finance - CS50x 2026",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://cs50.harvard.edu/x/psets/9/finance/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6c882a22c1aa",
+   "covers": [
+    {
+     "skill": "x_sessions_and_cookies",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

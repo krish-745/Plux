@@ -1,0 +1,6431 @@
+{
+ "course": {
+  "id": "x_github_docs_docs",
+  "name": "GitHub Docs (Actions, Get started, Pull requests)",
+  "url": null,
+  "licence": null,
+  "item": "github_docs:docs"
+ },
+ "resources": [
+  {
+   "id": "r_3ff7e61a1774",
+   "title": "about actions policies",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/about-actions-policies.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3ff7e61a1774",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_135a3e6ac11c",
+   "title": "billing and usage",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/billing-and-usage.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_135a3e6ac11c",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de1c85591593",
+   "title": "metrics",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/metrics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_de1c85591593",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e63656a38fa",
+   "title": "actions runner controller",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/runners/actions-runner-controller.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1e63656a38fa",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_949147c38fc1",
+   "title": "github hosted runners",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/runners/github-hosted-runners.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_949147c38fc1",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_411f38ea4528",
+   "title": "larger runners",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/runners/larger-runners.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_411f38ea4528",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0aebf212934e",
+   "title": "private networking",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/runners/private-networking.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0aebf212934e",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab48f14c7fab",
+   "title": "runner groups",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/runners/runner-groups.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ab48f14c7fab",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_539d108d5c58",
+   "title": "runner scale sets",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/runners/runner-scale-sets.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_539d108d5c58",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2536ff5bd1cb",
+   "title": "self hosted runners",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/runners/self-hosted-runners.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2536ff5bd1cb",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_664b528c604f",
+   "title": "artifact attestations",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/security/artifact-attestations.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_664b528c604f",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e50495e5d11",
+   "title": "compromised runners",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/security/compromised-runners.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7e50495e5d11",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9bad7ea7f8c",
+   "title": "github token",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/security/github_token.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e9bad7ea7f8c",
+   "covers": [
+    {
+     "skill": "x_token_security",
+     "w": 0.5
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff1a5a37f642",
+   "title": "kubernetes admissions controller",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/security/kubernetes-admissions-controller.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ff1a5a37f642",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42c389ef0e30",
+   "title": "openid connect",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/security/openid-connect.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_42c389ef0e30",
+   "covers": [
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.4
+    },
+    {
+     "skill": "x_cloud_iam",
+     "w": 0.3
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0baf3d03886f",
+   "title": "script injections",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/security/script-injections.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0baf3d03886f",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.5
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1724a7ba81b2",
+   "title": "secrets",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/security/secrets.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1724a7ba81b2",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c8db5ebdb08",
+   "title": "workflow dependency lockfiles",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/security/workflow-dependency-lockfiles.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9c8db5ebdb08",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c2833a12417e",
+   "title": "concurrency",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/workflows-and-actions/concurrency.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c2833a12417e",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8927a652d8aa",
+   "title": "contexts",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/workflows-and-actions/contexts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8927a652d8aa",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_df0a9c13fad5",
+   "title": "custom actions",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/workflows-and-actions/custom-actions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_df0a9c13fad5",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50d76dc8e58e",
+   "title": "dependency caching",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/workflows-and-actions/dependency-caching.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_50d76dc8e58e",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_59d3f65d594b",
+   "title": "deployment environments",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/workflows-and-actions/deployment-environments.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_59d3f65d594b",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a9e25837d99",
+   "title": "expressions",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/workflows-and-actions/expressions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0a9e25837d99",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_09a72e5ba846",
+   "title": "notifications for workflow runs",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/workflows-and-actions/notifications-for-workflow-runs.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_09a72e5ba846",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_daad390e88b4",
+   "title": "reusing workflow configurations",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/workflows-and-actions/reusing-workflow-configurations.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_daad390e88b4",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d675e3b6740",
+   "title": "variables",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/workflows-and-actions/variables.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4d675e3b6740",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e410caa86529",
+   "title": "workflow artifacts",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/workflows-and-actions/workflow-artifacts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e410caa86529",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e25db9ce5df5",
+   "title": "workflows",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/concepts/workflows-and-actions/workflows.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e25db9ce5df5",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b1cf5026379",
+   "title": "actions vs apps",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/get-started/actions-vs-apps.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5b1cf5026379",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0211696c80f0",
+   "title": "continuous deployment",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/get-started/continuous-deployment.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0211696c80f0",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0afe92ae063e",
+   "title": "continuous integration",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/get-started/continuous-integration.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0afe92ae063e",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_ci_cd_jenkins",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_668802ee3323",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/get-started/quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_668802ee3323",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_776bbb7fc72f",
+   "title": "understand github actions",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/get-started/understand-github-actions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_776bbb7fc72f",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9f0dacc7094",
+   "title": "control workflow execution",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/administer/control-workflow-execution.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e9f0dacc7094",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_09e4c24392f4",
+   "title": "enforce workflow lockfiles",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/administer/enforce-workflow-lockfiles.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_09e4c24392f4",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0e702a037ea",
+   "title": "view metrics",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/administer/view-metrics.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e0e702a037ea",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8be8c9b80092",
+   "title": "create a cli action",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/create-and-publish-actions/create-a-cli-action.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8be8c9b80092",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e3fbd66fbf42",
+   "title": "manage custom actions",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/create-and-publish-actions/manage-custom-actions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e3fbd66fbf42",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3574571fc033",
+   "title": "publish in github marketplace",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/create-and-publish-actions/publish-in-github-marketplace.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3574571fc033",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8689c112d9a",
+   "title": "release and maintain actions",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/create-and-publish-actions/release-and-maintain-actions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c8689c112d9a",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4e150ed895a5",
+   "title": "set exit codes",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/create-and-publish-actions/set-exit-codes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4e150ed895a5",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "shell_debugging_errors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8de52ac6fb92",
+   "title": "using immutable releases and tags to manage your actions releases",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/create-and-publish-actions/using-immutable-releases-and-tags-to-manage-your-actions-releases.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8de52ac6fb92",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_98b13506d0cb",
+   "title": "configure custom protection rules",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/configure-and-manage-deployments/configure-custom-protection-rules.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_98b13506d0cb",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be3b487be15e",
+   "title": "control deployments",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/configure-and-manage-deployments/control-deployments.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_be3b487be15e",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61c840817717",
+   "title": "create custom protection rules",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/configure-and-manage-deployments/create-custom-protection-rules.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_61c840817717",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_38b511dcfe94",
+   "title": "manage environments",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_38b511dcfe94",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_858811a0e9cb",
+   "title": "review deployments",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/configure-and-manage-deployments/review-deployments.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_858811a0e9cb",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5aae8d42802f",
+   "title": "view deployment history",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/configure-and-manage-deployments/view-deployment-history.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5aae8d42802f",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8b46405c242",
+   "title": "amazon elastic container service",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/deploy-to-third-party-platforms/amazon-elastic-container-service.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c8b46405c242",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e1e1ffa30d28",
+   "title": "azure kubernetes service",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/deploy-to-third-party-platforms/azure-kubernetes-service.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e1e1ffa30d28",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_833accd8c73e",
+   "title": "azure static web app",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/deploy-to-third-party-platforms/azure-static-web-app.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_833accd8c73e",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c05b7805cd2",
+   "title": "docker to azure app service",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/deploy-to-third-party-platforms/docker-to-azure-app-service.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6c05b7805cd2",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.5
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4f4d399c59f",
+   "title": "google kubernetes engine",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/deploy-to-third-party-platforms/google-kubernetes-engine.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f4f4d399c59f",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dfed4c4d64e3",
+   "title": "java to azure app service",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/deploy-to-third-party-platforms/java-to-azure-app-service.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dfed4c4d64e3",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_171527409f19",
+   "title": "net to azure app service",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/deploy-to-third-party-platforms/net-to-azure-app-service.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_171527409f19",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f70423db0cb",
+   "title": "nodejs to azure app service",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/deploy-to-third-party-platforms/nodejs-to-azure-app-service.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1f70423db0cb",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd425877337e",
+   "title": "php to azure app service",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/deploy-to-third-party-platforms/php-to-azure-app-service.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cd425877337e",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6b6d1f88325d",
+   "title": "python to azure app service",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/deploy-to-third-party-platforms/python-to-azure-app-service.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6b6d1f88325d",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4fe7cd2a2098",
+   "title": "sign xcode applications",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/deploy/deploy-to-third-party-platforms/sign-xcode-applications.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4fe7cd2a2098",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_ios_swift",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a192f2986f4",
+   "title": "connect with oidc",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/github-hosted-runners/connect-to-a-private-network/connect-with-oidc.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4a192f2986f4",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.3
+    },
+    {
+     "skill": "x_cloud_iam",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a26b04ecc30a",
+   "title": "connect with wireguard",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/github-hosted-runners/connect-to-a-private-network/connect-with-wireguard.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a26b04ecc30a",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_78362575b823",
+   "title": "customize runners",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/github-hosted-runners/customize-runners.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_78362575b823",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5cdaad96ed6c",
+   "title": "use github hosted runners",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/github-hosted-runners/use-github-hosted-runners.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5cdaad96ed6c",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b7bcbdce2de2",
+   "title": "view current jobs",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/github-hosted-runners/view-current-jobs.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b7bcbdce2de2",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3e9d466d99e",
+   "title": "control access",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/larger-runners/control-access.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c3e9d466d99e",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a36ffa00d4c9",
+   "title": "manage larger runners",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/larger-runners/manage-larger-runners.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a36ffa00d4c9",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fdb8d3dccc45",
+   "title": "use custom images",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/larger-runners/use-custom-images.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_fdb8d3dccc45",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_faac0997552c",
+   "title": "use larger runners",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/larger-runners/use-larger-runners.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_faac0997552c",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a64df46e7bc4",
+   "title": "add runners",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/self-hosted-runners/add-runners.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a64df46e7bc4",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a31ed25ff674",
+   "title": "apply labels",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/self-hosted-runners/apply-labels.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a31ed25ff674",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bcb03d6d72b6",
+   "title": "configure the application",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/self-hosted-runners/configure-the-application.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bcb03d6d72b6",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5758468ae882",
+   "title": "customize containers",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/self-hosted-runners/customize-containers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5758468ae882",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.5
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed75f13ccd85",
+   "title": "manage access",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/self-hosted-runners/manage-access.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ed75f13ccd85",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27c2dc7d459f",
+   "title": "monitor and troubleshoot",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_27c2dc7d459f",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "x_log_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7fd089485fe5",
+   "title": "remove runners",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/self-hosted-runners/remove-runners.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7fd089485fe5",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a808c8725a8",
+   "title": "run scripts",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/self-hosted-runners/run-scripts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4a808c8725a8",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    },
+    {
+     "skill": "x_bash_scripting",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_155eeca0fd3c",
+   "title": "use in a workflow",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/self-hosted-runners/use-in-a-workflow.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_155eeca0fd3c",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee21c9fbfc08",
+   "title": "authenticate to the api",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/use-actions-runner-controller/authenticate-to-the-api.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ee21c9fbfc08",
+   "covers": [
+    {
+     "skill": "x_token_security",
+     "w": 0.4
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_caa19b19a9d6",
+   "title": "deploy runner scale sets",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/use-actions-runner-controller/deploy-runner-scale-sets.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_caa19b19a9d6",
+   "covers": [
+    {
+     "skill": "x_orchestration_helm",
+     "w": 0.4
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.4
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0a96210429a",
+   "title": "use arc in a workflow",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/use-actions-runner-controller/use-arc-in-a-workflow.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e0a96210429a",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42e46374cddb",
+   "title": "use proxy servers",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-runners/use-proxy-servers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_42e46374cddb",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c349faa7835",
+   "title": "approve runs from forks",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-workflow-runs/approve-runs-from-forks.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5c349faa7835",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49fbaed1b73a",
+   "title": "cancel a workflow run",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-workflow-runs/cancel-a-workflow-run.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_49fbaed1b73a",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_59ebad1b642e",
+   "title": "delete a workflow run",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-workflow-runs/delete-a-workflow-run.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_59ebad1b642e",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f7390530d659",
+   "title": "disable and enable workflows",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f7390530d659",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a711cbf33f7",
+   "title": "download workflow artifacts",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-workflow-runs/download-workflow-artifacts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3a711cbf33f7",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62bf6d44c579",
+   "title": "manage caches",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-workflow-runs/manage-caches.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_62bf6d44c579",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d65f9d416925",
+   "title": "manually run a workflow",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-workflow-runs/manually-run-a-workflow.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d65f9d416925",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_57d0bb3b9480",
+   "title": "re run workflows and jobs",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_57d0bb3b9480",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68d931a9b9b7",
+   "title": "remove workflow artifacts",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-workflow-runs/remove-workflow-artifacts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_68d931a9b9b7",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e56799fe26f",
+   "title": "skip workflow runs",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/manage-workflow-runs/skip-workflow-runs.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2e56799fe26f",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f01a54c583d6",
+   "title": "add a status badge",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/monitor-workflows/add-a-status-badge.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f01a54c583d6",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f36f04faa57c",
+   "title": "enable debug logging",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/monitor-workflows/enable-debug-logging.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f36f04faa57c",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a54c9238ea23",
+   "title": "use the visualization graph",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/monitor-workflows/use-the-visualization-graph.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a54c9238ea23",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17519b1b90ef",
+   "title": "use workflow run logs",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/monitor-workflows/use-workflow-run-logs.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_17519b1b90ef",
+   "covers": [
+    {
+     "skill": "x_log_analysis",
+     "w": 0.5
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3cd341b9e349",
+   "title": "view job condition logs",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/monitor-workflows/view-job-condition-logs.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3cd341b9e349",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "x_log_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5083130be952",
+   "title": "view job execution time",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/monitor-workflows/view-job-execution-time.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5083130be952",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d7530ec4b94",
+   "title": "view workflow run history",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/monitor-workflows/view-workflow-run-history.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6d7530ec4b94",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    },
+    {
+     "skill": "x_log_analysis",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a408eb998e0",
+   "title": "create workflow templates",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/reuse-automations/create-workflow-templates.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6a408eb998e0",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f045bf83790a",
+   "title": "reuse workflows",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/reuse-automations/reuse-workflows.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f045bf83790a",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bab00960ca48",
+   "title": "share across private repositories",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/reuse-automations/share-across-private-repositories.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bab00960ca48",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a77c3ba5c835",
+   "title": "share with your enterprise",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/reuse-automations/share-with-your-enterprise.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a77c3ba5c835",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_920059e58017",
+   "title": "share with your organization",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/reuse-automations/share-with-your-organization.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_920059e58017",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5534680f0ed1",
+   "title": "lock workflow dependencies",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/secure-your-work/lock-workflow-dependencies.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5534680f0ed1",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8c4c25d55c5",
+   "title": "oidc in aws",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c8c4c25d55c5",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "x_cloud_iam",
+     "w": 0.4
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb9cb7597606",
+   "title": "oidc in azure",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-azure.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bb9cb7597606",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "x_cloud_iam",
+     "w": 0.4
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fe388197202",
+   "title": "oidc in cloud providers",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-cloud-providers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6fe388197202",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "x_cloud_iam",
+     "w": 0.3
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e77ecc3f5f58",
+   "title": "oidc in docker",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-docker.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e77ecc3f5f58",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.3
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b98763220851",
+   "title": "oidc in google cloud platform",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-google-cloud-platform.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b98763220851",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "x_cloud_iam",
+     "w": 0.4
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5baaf968f5ec",
+   "title": "oidc in hashicorp vault",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-hashicorp-vault.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5baaf968f5ec",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.3
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c49b7cc349d8",
+   "title": "oidc in jfrog",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-jfrog.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c49b7cc349d8",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc525765e7fa",
+   "title": "oidc in octopus deploy",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-octopus-deploy.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dc525765e7fa",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36003942dfaa",
+   "title": "oidc in pypi",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-pypi.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_36003942dfaa",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03048b021e20",
+   "title": "oidc with reusable workflows",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/secure-your-work/security-harden-deployments/oidc-with-reusable-workflows.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_03048b021e20",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a848ab6b4e5",
+   "title": "enforce artifact attestations",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/secure-your-work/use-artifact-attestations/enforce-artifact-attestations.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0a848ab6b4e5",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.5
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e6abaaf3432a",
+   "title": "increase security rating",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/secure-your-work/use-artifact-attestations/increase-security-rating.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e6abaaf3432a",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_377451073433",
+   "title": "manage attestations",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/secure-your-work/use-artifact-attestations/manage-attestations.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_377451073433",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b172eaaf2a6",
+   "title": "use artifact attestations",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/secure-your-work/use-artifact-attestations/use-artifact-attestations.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0b172eaaf2a6",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e1ecb6f24c8f",
+   "title": "verify attestations offline",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/secure-your-work/use-artifact-attestations/verify-attestations-offline.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e1ecb6f24c8f",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6978003b2aab",
+   "title": "troubleshoot workflows",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/troubleshoot-workflows.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6978003b2aab",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_373e63961f3f",
+   "title": "add scripts",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/write-workflows/choose-what-workflows-do/add-scripts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_373e63961f3f",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_bash_scripting",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a858233ced76",
+   "title": "deploy to environment",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/write-workflows/choose-what-workflows-do/deploy-to-environment.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a858233ced76",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc3103bfbab0",
+   "title": "find and customize actions",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_fc3103bfbab0",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f549ab5de0ab",
+   "title": "pass job outputs",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/write-workflows/choose-what-workflows-do/pass-job-outputs.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f549ab5de0ab",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34605d53a5ed",
+   "title": "run job variations",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_34605d53a5ed",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c43091fce81",
+   "title": "set default values for jobs",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/write-workflows/choose-what-workflows-do/set-default-values-for-jobs.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5c43091fce81",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_bash_scripting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4963d953a46f",
+   "title": "use github cli",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/write-workflows/choose-what-workflows-do/use-github-cli.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4963d953a46f",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "x_bash_scripting",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab4a60280784",
+   "title": "use jobs",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/write-workflows/choose-what-workflows-do/use-jobs.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ab4a60280784",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74718be5bae7",
+   "title": "use secrets",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_74718be5bae7",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92ae6c4a1ad9",
+   "title": "use variables",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_92ae6c4a1ad9",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49a7219f3285",
+   "title": "control jobs with conditions",
+   "role": "teach",
+   "ord": 159,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/write-workflows/choose-when-workflows-run/control-jobs-with-conditions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_49a7219f3285",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6a68e030bc6",
+   "title": "control workflow concurrency",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f6a68e030bc6",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb6bb36fbda7",
+   "title": "trigger a workflow",
+   "role": "teach",
+   "ord": 162,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_eb6bb36fbda7",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b24a88d5b711",
+   "title": "choose the runner for a job",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b24a88d5b711",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8fd68735051a",
+   "title": "run jobs in a container",
+   "role": "teach",
+   "ord": 165,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/write-workflows/choose-where-workflows-run/run-jobs-in-a-container.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8fd68735051a",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.4
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e9ea345ace9",
+   "title": "use workflow templates",
+   "role": "teach",
+   "ord": 167,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/how-tos/write-workflows/use-workflow-templates.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3e9ea345ace9",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb4970962be4",
+   "title": "custom transformers",
+   "role": "teach",
+   "ord": 169,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/github-actions-importer/custom-transformers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_fb4970962be4",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e25e1422574",
+   "title": "supplemental arguments and settings",
+   "role": "teach",
+   "ord": 171,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/github-actions-importer/supplemental-arguments-and-settings.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6e25e1422574",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46084b06ba60",
+   "title": "limits",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/limits.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_46084b06ba60",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_28e3c61aaab6",
+   "title": "github hosted runners",
+   "role": "teach",
+   "ord": 174,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/runners/github-hosted-runners.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_28e3c61aaab6",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_890ca099ff63",
+   "title": "larger runners",
+   "role": "teach",
+   "ord": 176,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/runners/larger-runners.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_890ca099ff63",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aeb4760a4d0b",
+   "title": "self hosted runners",
+   "role": "teach",
+   "ord": 177,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/runners/self-hosted-runners.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_aeb4760a4d0b",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c119ceb2893e",
+   "title": "oidc",
+   "role": "teach",
+   "ord": 179,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/security/oidc.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c119ceb2893e",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a830b105b5c3",
+   "title": "secrets",
+   "role": "teach",
+   "ord": 180,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/security/secrets.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a830b105b5c3",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b2d692984fa",
+   "title": "secure use",
+   "role": "teach",
+   "ord": 181,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/security/secure-use.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0b2d692984fa",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b3bb87d9587",
+   "title": "securely using pull request target",
+   "role": "teach",
+   "ord": 182,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/security/securely-using-pull_request_target.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1b3bb87d9587",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cdcfe7575683",
+   "title": "contexts",
+   "role": "teach",
+   "ord": 183,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/workflows-and-actions/contexts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cdcfe7575683",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8d4fbdd6d1d",
+   "title": "dependency caching",
+   "role": "teach",
+   "ord": 184,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/workflows-and-actions/dependency-caching.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a8d4fbdd6d1d",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c1af21ae152",
+   "title": "deployments and environments",
+   "role": "teach",
+   "ord": 185,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/workflows-and-actions/deployments-and-environments.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8c1af21ae152",
+   "covers": [
+    {
+     "skill": "x_orchestration_deployments",
+     "w": 0.5
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c43a078a4a2f",
+   "title": "dockerfile support",
+   "role": "teach",
+   "ord": 186,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/workflows-and-actions/dockerfile-support.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c43a078a4a2f",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.6
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69e251c1510f",
+   "title": "events that trigger workflows",
+   "role": "teach",
+   "ord": 187,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/workflows-and-actions/events-that-trigger-workflows.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_69e251c1510f",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61fcae832a7b",
+   "title": "expressions",
+   "role": "teach",
+   "ord": 188,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/workflows-and-actions/expressions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_61fcae832a7b",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90b420b0b374",
+   "title": "metadata syntax",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/workflows-and-actions/metadata-syntax.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_90b420b0b374",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2cac2c100402",
+   "title": "reusing workflow configurations",
+   "role": "teach",
+   "ord": 191,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/workflows-and-actions/reusing-workflow-configurations.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2cac2c100402",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_38a4ba0d8cbd",
+   "title": "variables",
+   "role": "teach",
+   "ord": 192,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/workflows-and-actions/variables.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_38a4ba0d8cbd",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_821759d6748a",
+   "title": "workflow cancellation",
+   "role": "teach",
+   "ord": 193,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/workflows-and-actions/workflow-cancellation.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_821759d6748a",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c7d9a7c6a21",
+   "title": "workflow commands",
+   "role": "teach",
+   "ord": 194,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/workflows-and-actions/workflow-commands.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4c7d9a7c6a21",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50c73cf50995",
+   "title": "workflow syntax",
+   "role": "teach",
+   "ord": 195,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/reference/workflows-and-actions/workflow-syntax.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_50c73cf50995",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f44e5f81e6c3",
+   "title": "authenticate with github token",
+   "role": "teach",
+   "ord": 196,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/authenticate-with-github_token.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f44e5f81e6c3",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    },
+    {
+     "skill": "x_token_security",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68c4dd0f6cf7",
+   "title": "go",
+   "role": "teach",
+   "ord": 197,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/build-and-test-code/go.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_68c4dd0f6cf7",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4785060c120",
+   "title": "java with ant",
+   "role": "teach",
+   "ord": 199,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/build-and-test-code/java-with-ant.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a4785060c120",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42b0bc46bdbd",
+   "title": "java with gradle",
+   "role": "teach",
+   "ord": 200,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/build-and-test-code/java-with-gradle.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_42b0bc46bdbd",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d0c4b65eba8",
+   "title": "java with maven",
+   "role": "teach",
+   "ord": 201,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/build-and-test-code/java-with-maven.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7d0c4b65eba8",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f855fb17729",
+   "title": "net",
+   "role": "teach",
+   "ord": 202,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/build-and-test-code/net.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5f855fb17729",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_83b898fb9abc",
+   "title": "nodejs",
+   "role": "teach",
+   "ord": 203,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/build-and-test-code/nodejs.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_83b898fb9abc",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87483031d15b",
+   "title": "powershell",
+   "role": "teach",
+   "ord": 204,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/build-and-test-code/powershell.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_87483031d15b",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0051592f9847",
+   "title": "python",
+   "role": "teach",
+   "ord": 205,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/build-and-test-code/python.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0051592f9847",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_777b6c5946df",
+   "title": "ruby",
+   "role": "teach",
+   "ord": 206,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/build-and-test-code/ruby.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_777b6c5946df",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_56c676737c35",
+   "title": "rust",
+   "role": "teach",
+   "ord": 207,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/build-and-test-code/rust.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_56c676737c35",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76bd6bc8c9d6",
+   "title": "swift",
+   "role": "teach",
+   "ord": 208,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/build-and-test-code/swift.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_76bd6bc8c9d6",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8717f4430a7",
+   "title": "xamarin apps",
+   "role": "teach",
+   "ord": 209,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/build-and-test-code/xamarin-apps.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a8717f4430a7",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a8622f75680",
+   "title": "create a composite action",
+   "role": "teach",
+   "ord": 210,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/create-actions/create-a-composite-action.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8a8622f75680",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff952f90269a",
+   "title": "create a javascript action",
+   "role": "teach",
+   "ord": 211,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/create-actions/create-a-javascript-action.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ff952f90269a",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_82b3993499e8",
+   "title": "create an example workflow",
+   "role": "teach",
+   "ord": 213,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/create-an-example-workflow.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_82b3993499e8",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_333c759a8012",
+   "title": "develop agentic workflows in github actions",
+   "role": "teach",
+   "ord": 214,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/develop-agentic-workflows-in-github-actions.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_333c759a8012",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd6c12d674db",
+   "title": "add comments with labels",
+   "role": "teach",
+   "ord": 216,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/manage-your-work/add-comments-with-labels.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dd6c12d674db",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5bce9f6192b8",
+   "title": "add labels to issues",
+   "role": "teach",
+   "ord": 217,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/manage-your-work/add-labels-to-issues.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5bce9f6192b8",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_08b6ba83abc8",
+   "title": "close inactive issues",
+   "role": "teach",
+   "ord": 218,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/manage-your-work/close-inactive-issues.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_08b6ba83abc8",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_89173d700ee8",
+   "title": "schedule issue creation",
+   "role": "teach",
+   "ord": 220,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/manage-your-work/schedule-issue-creation.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_89173d700ee8",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92a788c834e5",
+   "title": "azure devops migration",
+   "role": "teach",
+   "ord": 221,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/migrate-to-github-actions/automated-migrations/azure-devops-migration.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_92a788c834e5",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9351dc390ded",
+   "title": "bamboo migration",
+   "role": "teach",
+   "ord": 222,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/migrate-to-github-actions/automated-migrations/bamboo-migration.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9351dc390ded",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9a06ff71baf",
+   "title": "bitbucket pipelines migration",
+   "role": "teach",
+   "ord": 223,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/migrate-to-github-actions/automated-migrations/bitbucket-pipelines-migration.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b9a06ff71baf",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b05de0d4407",
+   "title": "circleci migration",
+   "role": "teach",
+   "ord": 224,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/migrate-to-github-actions/automated-migrations/circleci-migration.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5b05de0d4407",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_512ed3a7555e",
+   "title": "gitlab migration",
+   "role": "teach",
+   "ord": 225,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/migrate-to-github-actions/automated-migrations/gitlab-migration.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_512ed3a7555e",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc13c53a181d",
+   "title": "jenkins migration",
+   "role": "teach",
+   "ord": 227,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/migrate-to-github-actions/automated-migrations/jenkins-migration.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bc13c53a181d",
+   "covers": [
+    {
+     "skill": "x_ci_cd_jenkins",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9cf008f93ccd",
+   "title": "travis ci migration",
+   "role": "teach",
+   "ord": 228,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/migrate-to-github-actions/automated-migrations/travis-ci-migration.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9cf008f93ccd",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8de4ed6eab7",
+   "title": "use github actions importer",
+   "role": "teach",
+   "ord": 229,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/migrate-to-github-actions/automated-migrations/use-github-actions-importer.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f8de4ed6eab7",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_711d25b7e39f",
+   "title": "migrate from azure pipelines",
+   "role": "teach",
+   "ord": 232,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-azure-pipelines.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_711d25b7e39f",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d65004db350",
+   "title": "migrate from circleci",
+   "role": "teach",
+   "ord": 233,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-circleci.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1d65004db350",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1dbe4660f31",
+   "title": "migrate from gitlab cicd",
+   "role": "teach",
+   "ord": 234,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-gitlab-cicd.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c1dbe4660f31",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a11d17ac0a7f",
+   "title": "migrate from jenkins",
+   "role": "teach",
+   "ord": 235,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-jenkins.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a11d17ac0a7f",
+   "covers": [
+    {
+     "skill": "x_ci_cd_jenkins",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d2d825ea4b3",
+   "title": "migrate from travis ci",
+   "role": "teach",
+   "ord": 236,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/migrate-to-github-actions/manual-migrations/migrate-from-travis-ci.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5d2d825ea4b3",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f1870a125b77",
+   "title": "migrate to github runners",
+   "role": "teach",
+   "ord": 237,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/migrate-to-github-runners.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f1870a125b77",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0114e5e4dc68",
+   "title": "publish docker images",
+   "role": "teach",
+   "ord": 239,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/publish-packages/publish-docker-images.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0114e5e4dc68",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74fc00049785",
+   "title": "publish java packages with gradle",
+   "role": "teach",
+   "ord": 240,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/publish-packages/publish-java-packages-with-gradle.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_74fc00049785",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c848da2e469",
+   "title": "publish java packages with maven",
+   "role": "teach",
+   "ord": 241,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/publish-packages/publish-java-packages-with-maven.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4c848da2e469",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12d1aa39908b",
+   "title": "publish nodejs packages",
+   "role": "teach",
+   "ord": 242,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/publish-packages/publish-nodejs-packages.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_12d1aa39908b",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93aa0138f068",
+   "title": "store and share data",
+   "role": "teach",
+   "ord": 243,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/store-and-share-data.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_93aa0138f068",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c75a9939cbaf",
+   "title": "get started",
+   "role": "teach",
+   "ord": 244,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/use-actions-runner-controller/get-started.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c75a9939cbaf",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.6
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cda48c1a348e",
+   "title": "troubleshoot",
+   "role": "teach",
+   "ord": 246,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/use-actions-runner-controller/troubleshoot.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cda48c1a348e",
+   "covers": [
+    {
+     "skill": "x_orchestration_kubernetes",
+     "w": 0.3
+    },
+    {
+     "skill": "x_log_analysis",
+     "w": 0.3
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_160d0432763c",
+   "title": "create a docker container action",
+   "role": "teach",
+   "ord": 247,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/use-containerized-services/create-a-docker-container-action.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_160d0432763c",
+   "covers": [
+    {
+     "skill": "x_containers_dockerfiles",
+     "w": 0.5
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_135eebd5ad25",
+   "title": "create postgresql service containers",
+   "role": "teach",
+   "ord": 248,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/use-containerized-services/create-postgresql-service-containers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_135eebd5ad25",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    },
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d695ea1b27b3",
+   "title": "create redis service containers",
+   "role": "teach",
+   "ord": 249,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/use-containerized-services/create-redis-service-containers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d695ea1b27b3",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "containers_docker",
+     "w": 0.3
+    },
+    {
+     "skill": "x_nosql_redis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b04b5c288e62",
+   "title": "use docker service containers",
+   "role": "teach",
+   "ord": 251,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/actions/tutorials/use-containerized-services/use-docker-service-containers.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b04b5c288e62",
+   "covers": [
+    {
+     "skill": "containers_docker",
+     "w": 0.6
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_94e3199cc829",
+   "title": "about remote repositories",
+   "role": "teach",
+   "ord": 268,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/git-basics/about-remote-repositories.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_94e3199cc829",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d45845c8d533",
+   "title": "associating text editors with git",
+   "role": "teach",
+   "ord": 269,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/git-basics/associating-text-editors-with-git.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d45845c8d533",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5a4575474b3",
+   "title": "caching your github credentials in git",
+   "role": "teach",
+   "ord": 270,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/git-basics/caching-your-github-credentials-in-git.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f5a4575474b3",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_111a817f2ce1",
+   "title": "configuring git to handle line endings",
+   "role": "teach",
+   "ord": 271,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/git-basics/configuring-git-to-handle-line-endings.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_111a817f2ce1",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_946bfe65d2b5",
+   "title": "git cheatsheet",
+   "role": "teach",
+   "ord": 272,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/git-basics/git-cheatsheet.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_946bfe65d2b5",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_128406fb8898",
+   "title": "git workflows",
+   "role": "teach",
+   "ord": 273,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/git-basics/git-workflows.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_128406fb8898",
+   "covers": [
+    {
+     "skill": "x_git_branching",
+     "w": 0.5
+    },
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27cd93acfe70",
+   "title": "ignoring files",
+   "role": "teach",
+   "ord": 274,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/git-basics/ignoring-files.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_27cd93acfe70",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25f415639d16",
+   "title": "managing remote repositories",
+   "role": "teach",
+   "ord": 276,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/git-basics/managing-remote-repositories.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_25f415639d16",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa4cc56c4ce6",
+   "title": "set up git",
+   "role": "teach",
+   "ord": 277,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/git-basics/set-up-git.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_aa4cc56c4ce6",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad7579ea2b36",
+   "title": "setting your username in git",
+   "role": "teach",
+   "ord": 278,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/git-basics/setting-your-username-in-git.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ad7579ea2b36",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ea4c0eab91c",
+   "title": "updating credentials from the macos keychain",
+   "role": "teach",
+   "ord": 279,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/git-basics/updating-credentials-from-the-macos-keychain.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7ea4c0eab91c",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb9d45b039ac",
+   "title": "why is git always asking for my credentials",
+   "role": "teach",
+   "ord": 280,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/git-basics/why-is-git-always-asking-for-my-credentials.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_eb9d45b039ac",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_307e6a4fd0fd",
+   "title": "access permissions on github",
+   "role": "teach",
+   "ord": 284,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/learning-about-github/access-permissions-on-github.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_307e6a4fd0fd",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0f2a9c30506",
+   "title": "finding and fixing your first code vulnerability",
+   "role": "teach",
+   "ord": 292,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/learning-to-code/finding-and-fixing-your-first-code-vulnerability.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c0f2a9c30506",
+   "covers": [
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d71ff0d151fd",
+   "title": "getting feedback on your code from github copilot",
+   "role": "teach",
+   "ord": 295,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/learning-to-code/getting-feedback-on-your-code-from-github-copilot.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d71ff0d151fd",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67778b6c94f2",
+   "title": "getting started with git",
+   "role": "teach",
+   "ord": 296,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/learning-to-code/getting-started-with-git.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_67778b6c94f2",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7271721ec434",
+   "title": "learning to debug with github copilot",
+   "role": "teach",
+   "ord": 298,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/learning-to-code/learning-to-debug-with-github-copilot.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7271721ec434",
+   "covers": [
+    {
+     "skill": "x_debugging_debuggers",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce4eb3545625",
+   "title": "storing your secrets safely",
+   "role": "teach",
+   "ord": 301,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/learning-to-code/storing-your-secrets-safely.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ce4eb3545625",
+   "covers": [
+    {
+     "skill": "x_token_security",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62d5c3371096",
+   "title": "connecting to your code locally",
+   "role": "teach",
+   "ord": 311,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/start-your-journey/connecting-to-your-code-locally.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_62d5c3371096",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e4c191b0c01",
+   "title": "creating a repository for your project on github",
+   "role": "teach",
+   "ord": 312,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/start-your-journey/creating-a-repository-for-your-project-on-github.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5e4c191b0c01",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c84f85b86f3",
+   "title": "deploying your website automatically",
+   "role": "teach",
+   "ord": 313,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/start-your-journey/deploying-your-website-automatically.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0c84f85b86f3",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8840cb64f5a8",
+   "title": "planning your work",
+   "role": "teach",
+   "ord": 316,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/start-your-journey/planning-your-work.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8840cb64f5a8",
+   "covers": [
+    {
+     "skill": "x_agile_scrum",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d47d9e94c3c4",
+   "title": "reviewing your proposed changes",
+   "role": "teach",
+   "ord": 317,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/start-your-journey/reviewing-your-proposed-changes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d47d9e94c3c4",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_126ebec03d7c",
+   "title": "what is github",
+   "role": "teach",
+   "ord": 318,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/start-your-journey/what-is-github.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_126ebec03d7c",
+   "covers": [
+    {
+     "skill": "sdlc_phases",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbcf12bbd1cb",
+   "title": "writing and storing your code",
+   "role": "teach",
+   "ord": 319,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/start-your-journey/writing-and-storing-your-code.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dbcf12bbd1cb",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee6e309a72b7",
+   "title": "about git rebase",
+   "role": "teach",
+   "ord": 320,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/using-git/about-git-rebase.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ee6e309a72b7",
+   "covers": [
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e601296c3774",
+   "title": "about git subtree merges",
+   "role": "teach",
+   "ord": 321,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/using-git/about-git-subtree-merges.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e601296c3774",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_307bdd7063ba",
+   "title": "about git",
+   "role": "teach",
+   "ord": 322,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/using-git/about-git.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_307bdd7063ba",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_734db037d14e",
+   "title": "dealing with non fast forward errors",
+   "role": "teach",
+   "ord": 323,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/using-git/dealing-with-non-fast-forward-errors.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_734db037d14e",
+   "covers": [
+    {
+     "skill": "x_git_branching",
+     "w": 0.5
+    },
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7945eacb6150",
+   "title": "dealing with special characters in branch and tag names",
+   "role": "teach",
+   "ord": 324,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/using-git/dealing-with-special-characters-in-branch-and-tag-names.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7945eacb6150",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab1b33623ace",
+   "title": "getting changes from a remote repository",
+   "role": "teach",
+   "ord": 325,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/using-git/getting-changes-from-a-remote-repository.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ab1b33623ace",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f7cf451f1e8",
+   "title": "pushing commits to a remote repository",
+   "role": "teach",
+   "ord": 327,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/using-git/pushing-commits-to-a-remote-repository.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6f7cf451f1e8",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d0f5dedb7e21",
+   "title": "resolving merge conflicts after a git rebase",
+   "role": "teach",
+   "ord": 328,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/using-git/resolving-merge-conflicts-after-a-git-rebase.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d0f5dedb7e21",
+   "covers": [
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.6
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84db66b8a712",
+   "title": "splitting a subfolder out into a new repository",
+   "role": "teach",
+   "ord": 329,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/using-git/splitting-a-subfolder-out-into-a-new-repository.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_84db66b8a712",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_98e6034eac65",
+   "title": "troubleshooting the 2 gb push limit",
+   "role": "teach",
+   "ord": 330,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/using-git/troubleshooting-the-2-gb-push-limit.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_98e6034eac65",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_18fd6c5eb1c5",
+   "title": "using git rebase on the command line",
+   "role": "teach",
+   "ord": 331,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/using-git/using-git-rebase-on-the-command-line.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_18fd6c5eb1c5",
+   "covers": [
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.8
+    },
+    {
+     "skill": "version_control_git",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c805427deb7a",
+   "title": "communicating on github",
+   "role": "teach",
+   "ord": 337,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/using-github/communicating-on-github.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c805427deb7a",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8b29b60fc0b",
+   "title": "connecting to github",
+   "role": "teach",
+   "ord": 338,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/using-github/connecting-to-github.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c8b29b60fc0b",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a57d0794751",
+   "title": "github flow",
+   "role": "teach",
+   "ord": 340,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/using-github/github-flow.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9a57d0794751",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3917779a323f",
+   "title": "hello world",
+   "role": "teach",
+   "ord": 342,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/using-github/hello-world.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3917779a323f",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    },
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f52cc15e7b4d",
+   "title": "using keywords in issues and pull requests",
+   "role": "teach",
+   "ord": 365,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/get-started/writing-on-github/working-with-advanced-formatting/using-keywords-in-issues-and-pull-requests.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f52cc15e7b4d",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c356122c72d3",
+   "title": "deploying code",
+   "role": "teach",
+   "ord": 373,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/concepts/deploying-code.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c356122c72d3",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.5
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_29201c725cb9",
+   "title": "giving reviews",
+   "role": "teach",
+   "ord": 374,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/concepts/giving-reviews.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_29201c725cb9",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.7
+    },
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b143201e380b",
+   "title": "helping others review your changes",
+   "role": "teach",
+   "ord": 375,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/concepts/helping-others-review-your-changes.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b143201e380b",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    },
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8641a31a5547",
+   "title": "resolving reviews",
+   "role": "teach",
+   "ord": 377,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/concepts/resolving-reviews.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8641a31a5547",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4393956f8e59",
+   "title": "writing code for a project",
+   "role": "teach",
+   "ord": 378,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/concepts/writing-code-for-a-project.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4393956f8e59",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e40a07c3c219",
+   "title": "about forks",
+   "role": "teach",
+   "ord": 379,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/get-started/about-forks.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e40a07c3c219",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.5
+    },
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f1542343791",
+   "title": "about pull requests",
+   "role": "teach",
+   "ord": 380,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/get-started/about-pull-requests.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3f1542343791",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3141f26f59bd",
+   "title": "about stacked prs",
+   "role": "teach",
+   "ord": 381,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/get-started/about-stacked-prs.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3141f26f59bd",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33c792f2a117",
+   "title": "pull request quickstart",
+   "role": "teach",
+   "ord": 383,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/get-started/pull-request-quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_33c792f2a117",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.7
+    },
+    {
+     "skill": "version_control_git",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aee4ff42f33e",
+   "title": "reviewing pull requests quickstart",
+   "role": "teach",
+   "ord": 384,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/get-started/reviewing-pull-requests-quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_aee4ff42f33e",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    },
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e7c20353b6b",
+   "title": "stacked prs quickstart",
+   "role": "teach",
+   "ord": 385,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/get-started/stacked-prs-quickstart.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6e7c20353b6b",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.5
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b82c9fba22b7",
+   "title": "changing a commit message",
+   "role": "teach",
+   "ord": 386,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/commit-changes/changing-a-commit-message.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b82c9fba22b7",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    },
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b816c1a0cdd0",
+   "title": "committing changes to a pull request branch created from a fork",
+   "role": "teach",
+   "ord": 387,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/commit-changes/committing-changes-to-a-pull-request-branch-created-from-a-fork.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b816c1a0cdd0",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.5
+    },
+    {
+     "skill": "version_control_git",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_562344c1c3d4",
+   "title": "comparing commits",
+   "role": "teach",
+   "ord": 388,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/commit-changes/comparing-commits.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_562344c1c3d4",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_70f92566401b",
+   "title": "creating a commit with multiple authors",
+   "role": "teach",
+   "ord": 389,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_70f92566401b",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f0af9ea4bd7",
+   "title": "managing branches within your repository",
+   "role": "teach",
+   "ord": 391,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/commit-changes/managing-branches-within-your-repository.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1f0af9ea4bd7",
+   "covers": [
+    {
+     "skill": "x_git_branching",
+     "w": 0.7
+    },
+    {
+     "skill": "version_control_git",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_70b243a92efd",
+   "title": "troubleshooting commits",
+   "role": "teach",
+   "ord": 392,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/commit-changes/troubleshooting-commits.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_70b243a92efd",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.6
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_209dc0c56a20",
+   "title": "changing the base branch of a pull request",
+   "role": "teach",
+   "ord": 393,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/create-pull-requests/changing-the-base-branch-of-a-pull-request.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_209dc0c56a20",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_efd9fb703ce1",
+   "title": "changing the stage of a pull request",
+   "role": "teach",
+   "ord": 394,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/create-pull-requests/changing-the-stage-of-a-pull-request.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_efd9fb703ce1",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c890e3673df",
+   "title": "creating a pull request from a fork",
+   "role": "teach",
+   "ord": 395,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/create-pull-requests/creating-a-pull-request-from-a-fork.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5c890e3673df",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    },
+    {
+     "skill": "version_control_git",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5bb81df69016",
+   "title": "creating a pull request",
+   "role": "teach",
+   "ord": 396,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/create-pull-requests/creating-a-pull-request.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5bb81df69016",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d959ab198337",
+   "title": "creating stacked pull requests",
+   "role": "teach",
+   "ord": 397,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/create-pull-requests/creating-stacked-pull-requests.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d959ab198337",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.5
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_23f5a1bba117",
+   "title": "keeping your pull request in sync with the base branch",
+   "role": "teach",
+   "ord": 399,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/create-pull-requests/keeping-your-pull-request-in-sync-with-the-base-branch.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_23f5a1bba117",
+   "covers": [
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.5
+    },
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_046e03f7d835",
+   "title": "managing stacked pull requests",
+   "role": "teach",
+   "ord": 400,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/create-pull-requests/managing-stacked-pull-requests.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_046e03f7d835",
+   "covers": [
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.6
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d0a15a8943ad",
+   "title": "requesting a pull request review",
+   "role": "teach",
+   "ord": 401,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/create-pull-requests/requesting-a-pull-request-review.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d0a15a8943ad",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.5
+    },
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9158fcf53bfb",
+   "title": "automatically merging a pull request",
+   "role": "teach",
+   "ord": 403,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/merge-and-close-pull-requests/automatically-merging-a-pull-request.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9158fcf53bfb",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5490fbd9d3d",
+   "title": "closing a pull request",
+   "role": "teach",
+   "ord": 404,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/merge-and-close-pull-requests/closing-a-pull-request.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e5490fbd9d3d",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee25ab20d8ec",
+   "title": "merging a pull request with a merge queue",
+   "role": "teach",
+   "ord": 406,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request-with-a-merge-queue.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ee25ab20d8ec",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_149aeb12a23b",
+   "title": "merging a pull request",
+   "role": "teach",
+   "ord": 407,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_149aeb12a23b",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    },
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_013f2aa36cae",
+   "title": "merging stacked pull requests",
+   "role": "teach",
+   "ord": 408,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/merge-and-close-pull-requests/merging-stacked-pull-requests.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_013f2aa36cae",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.5
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bfb56c3053b1",
+   "title": "optimizing ci for stacked pull requests",
+   "role": "teach",
+   "ord": 409,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/merge-and-close-pull-requests/optimizing-ci-for-stacked-pull-requests.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bfb56c3053b1",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_05f4c28768f1",
+   "title": "resolving a merge conflict on github",
+   "role": "teach",
+   "ord": 410,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-on-github.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_05f4c28768f1",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.5
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f35c42c2ce4f",
+   "title": "resolving a merge conflict using the command line",
+   "role": "teach",
+   "ord": 411,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-using-the-command-line.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f35c42c2ce4f",
+   "covers": [
+    {
+     "skill": "x_git_branching",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45cf33402fa8",
+   "title": "reverting a pull request",
+   "role": "teach",
+   "ord": 412,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/merge-and-close-pull-requests/reverting-a-pull-request.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_45cf33402fa8",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.5
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b5561c1111a",
+   "title": "troubleshooting required status checks",
+   "role": "teach",
+   "ord": 413,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9b5561c1111a",
+   "covers": [
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    },
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34f10c8e7686",
+   "title": "troubleshooting stacked pull requests",
+   "role": "teach",
+   "ord": 414,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-stacked-pull-requests.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_34f10c8e7686",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b055fea2d51",
+   "title": "approving a pull request with required reviews",
+   "role": "teach",
+   "ord": 415,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/review-pull-requests/approving-a-pull-request-with-required-reviews.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7b055fea2d51",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9eaba4e4a957",
+   "title": "checking out pull requests locally",
+   "role": "teach",
+   "ord": 416,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/review-pull-requests/checking-out-pull-requests-locally.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9eaba4e4a957",
+   "covers": [
+    {
+     "skill": "x_git_branching",
+     "w": 0.5
+    },
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d0e1e9f27770",
+   "title": "commenting on a pull request",
+   "role": "teach",
+   "ord": 417,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/review-pull-requests/commenting-on-a-pull-request.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d0e1e9f27770",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17b1c323c22f",
+   "title": "dismissing a pull request review",
+   "role": "teach",
+   "ord": 418,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/review-pull-requests/dismissing-a-pull-request-review.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_17b1c323c22f",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8bc22fa6e03d",
+   "title": "incorporating feedback in your pull request",
+   "role": "teach",
+   "ord": 419,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/review-pull-requests/incorporating-feedback-in-your-pull-request.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8bc22fa6e03d",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f9208bb09e2",
+   "title": "reviewing dependency changes in a pull request",
+   "role": "teach",
+   "ord": 421,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/review-pull-requests/reviewing-dependency-changes-in-a-pull-request.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4f9208bb09e2",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd64d3325725",
+   "title": "reviewing proposed changes in a pull request",
+   "role": "teach",
+   "ord": 422,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/review-pull-requests/reviewing-proposed-changes-in-a-pull-request.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dd64d3325725",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_01ce3a58ac42",
+   "title": "reviewing stacked pull requests",
+   "role": "teach",
+   "ord": 423,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/review-pull-requests/reviewing-stacked-pull-requests.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_01ce3a58ac42",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    },
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2be98cb6e209",
+   "title": "viewing a pull request review",
+   "role": "teach",
+   "ord": 424,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/review-pull-requests/viewing-a-pull-request-review.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2be98cb6e209",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c130a9acefe",
+   "title": "allowing changes to a pull request branch created from a fork",
+   "role": "teach",
+   "ord": 426,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/work-with-forks/allowing-changes-to-a-pull-request-branch-created-from-a-fork.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7c130a9acefe",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3395da1b78cd",
+   "title": "configuring a remote repository for a fork",
+   "role": "teach",
+   "ord": 427,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/work-with-forks/configuring-a-remote-repository-for-a-fork.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_3395da1b78cd",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_abdf063eb925",
+   "title": "detaching a fork",
+   "role": "teach",
+   "ord": 428,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/work-with-forks/detaching-a-fork.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_abdf063eb925",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_85f09b669b65",
+   "title": "fork a repo",
+   "role": "teach",
+   "ord": 429,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/work-with-forks/fork-a-repo.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_85f09b669b65",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cb33deb1a1b3",
+   "title": "syncing a fork",
+   "role": "teach",
+   "ord": 431,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/how-tos/work-with-forks/syncing-a-fork.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cb33deb1a1b3",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17be89dee127",
+   "title": "branches",
+   "role": "teach",
+   "ord": 433,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/reference/branches.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_17be89dee127",
+   "covers": [
+    {
+     "skill": "x_git_branching",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_28d8597e015f",
+   "title": "commits",
+   "role": "teach",
+   "ord": 434,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/reference/commits.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_28d8597e015f",
+   "covers": [
+    {
+     "skill": "x_git_branching",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_57536696a444",
+   "title": "forks",
+   "role": "teach",
+   "ord": 435,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/reference/forks.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_57536696a444",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5417d7e504c7",
+   "title": "managing and standardizing pull requests",
+   "role": "teach",
+   "ord": 437,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/reference/managing-and-standardizing-pull-requests.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5417d7e504c7",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    },
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c3d398ea720",
+   "title": "merge conflicts",
+   "role": "teach",
+   "ord": 438,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/reference/merge-conflicts.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1c3d398ea720",
+   "covers": [
+    {
+     "skill": "x_git_branching",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_731e80f54124",
+   "title": "pull request merges",
+   "role": "teach",
+   "ord": 439,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/reference/pull-request-merges.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_731e80f54124",
+   "covers": [
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_182225d7af64",
+   "title": "pull request reviews",
+   "role": "teach",
+   "ord": 440,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/reference/pull-request-reviews.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_182225d7af64",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bde02c87c39c",
+   "title": "pull requests",
+   "role": "teach",
+   "ord": 441,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/reference/pull-requests.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bde02c87c39c",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f706694f38a8",
+   "title": "stacked prs cli commands",
+   "role": "teach",
+   "ord": 442,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/reference/stacked-prs-cli-commands.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f706694f38a8",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    },
+    {
+     "skill": "x_git_branching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_df39c79ae1e7",
+   "title": "stacked pull requests apis and webhooks",
+   "role": "teach",
+   "ord": 443,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/reference/stacked-pull-requests-apis-and-webhooks.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_df39c79ae1e7",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.5
+    },
+    {
+     "skill": "x_apis_graphql",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd17b8dd605f",
+   "title": "stacked pull requests",
+   "role": "teach",
+   "ord": 444,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/reference/stacked-pull-requests.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dd17b8dd605f",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ad2a776c18ac",
+   "title": "status checks",
+   "role": "teach",
+   "ord": 445,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/reference/status-checks.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ad2a776c18ac",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.5
+    },
+    {
+     "skill": "x_github_actions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a12555722603",
+   "title": "use other tools with stacked pull requests",
+   "role": "teach",
+   "ord": 446,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/reference/use-other-tools-with-stacked-pull-requests.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a12555722603",
+   "covers": [
+    {
+     "skill": "x_git_branching",
+     "w": 0.6
+    },
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1df427b35ce8",
+   "title": "using query parameters to create a pull request",
+   "role": "teach",
+   "ord": 447,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/reference/using-query-parameters-to-create-a-pull-request.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1df427b35ce8",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    },
+    {
+     "skill": "x_http_https",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6b1e277cbf16",
+   "title": "roll out stacked prs",
+   "role": "teach",
+   "ord": 450,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/tutorials/roll-out-stacked-prs.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_6b1e277cbf16",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f32b91007903",
+   "title": "stack code changes in pull requests",
+   "role": "teach",
+   "ord": 451,
+   "url": "https://github.com/github/docs/blob/d59b2631959db46d71ca5f7748ec04311c6d0870/content/pull-requests/tutorials/stack-code-changes-in-pull-requests.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f32b91007903",
+   "covers": [
+    {
+     "skill": "x_pr_workflow",
+     "w": 0.7
+    },
+    {
+     "skill": "x_rebase_vs_merge",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

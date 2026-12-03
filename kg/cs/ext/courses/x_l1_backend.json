@@ -1,0 +1,114 @@
+{
+ "course_id": "x_l1_backend",
+ "course_name": "Backend",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "x_l2_frameworks",
+   "name": "Frameworks",
+   "children": [
+    {
+     "id": "x_node_js_express",
+     "name": "Node.js/Express",
+     "requires": [
+      "x_html_semantics",
+      "x_http_https"
+     ]
+    },
+    {
+     "id": "x_django_fastapi",
+     "name": "Django/FastAPI",
+     "requires": [
+      "x_css_flexbox_grid",
+      "x_http_https"
+     ]
+    },
+    {
+     "id": "x_spring_boot",
+     "name": "Spring Boot"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_apis",
+   "name": "APIs",
+   "children": [
+    {
+     "id": "x_apis_rest",
+     "name": "REST",
+     "requires": [
+      "x_django_fastapi",
+      "x_locks_and_mutexes"
+     ]
+    },
+    {
+     "id": "x_apis_graphql",
+     "name": "GraphQL"
+    },
+    {
+     "id": "x_apis_grpc",
+     "name": "gRPC"
+    },
+    {
+     "id": "x_api_versioning",
+     "name": "API versioning"
+    },
+    {
+     "id": "x_apis_pagination",
+     "name": "Pagination"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_auth",
+   "name": "Auth",
+   "children": [
+    {
+     "id": "x_auth_jwt",
+     "name": "JWT",
+     "requires": [
+      "x_sessions_and_cookies"
+     ]
+    },
+    {
+     "id": "x_oauth_2_0",
+     "name": "OAuth 2.0"
+    },
+    {
+     "id": "x_sessions_and_cookies",
+     "name": "Sessions & cookies",
+     "requires": [
+      "x_django_fastapi",
+      "x_http_https"
+     ]
+    },
+    {
+     "id": "x_auth_sso",
+     "name": "SSO"
+    }
+   ]
+  },
+  {
+   "id": "x_l2_caching",
+   "name": "Caching",
+   "children": [
+    {
+     "id": "x_cache_aside",
+     "name": "Cache-aside"
+    },
+    {
+     "id": "x_write_through",
+     "name": "Write-through"
+    },
+    {
+     "id": "x_ttl_and_eviction_lru",
+     "name": "TTL & eviction (LRU)"
+    }
+   ]
+  }
+ ]
+}

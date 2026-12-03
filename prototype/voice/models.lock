@@ -1,0 +1,13 @@
+# Indus Pocket TTS (Indus-Labs/indus-pocket-tts), fetched at image build, checked by SHA-256 (Part 5 v3 §5.3).
+# Weights CC-BY-4.0 (derived from Kyutai Pocket TTS, Kyutai's prohibited-use terms apply); code MIT. See LICENSE.md.
+# repo revision path sha256
+Indus-Labs/indus-pocket-tts 39899d3c1dcda47a7ef167cd222419feb86abeb9 model.safetensors b9230a58d35149d88cc7af251374859fbd030fbc47022a1045d0321e8ed01cb5
+Indus-Labs/indus-pocket-tts 39899d3c1dcda47a7ef167cd222419feb86abeb9 tokenizer.model 021f2219302c000196c5ede00061fcb47ce5f45104e8bc713775c279de5b3357
+Indus-Labs/indus-pocket-tts 39899d3c1dcda47a7ef167cd222419feb86abeb9 voices/inaya.safetensors 85e5964df263fb6cf93de881d79dd9a9b05b6e8c2a8350723e7cfee27604530f
+Indus-Labs/indus-pocket-tts 39899d3c1dcda47a7ef167cd222419feb86abeb9 config.yaml 8ea0961c227805c6a7f131a695e592cccb5466ede6f7865068692348a525f243
+Indus-Labs/indus-pocket-tts 39899d3c1dcda47a7ef167cd222419feb86abeb9 speak.py 7b6b124158607cc917fb8e0c84e574cf76f95afded0f4f428be839684fde3840
+Indus-Labs/indus-pocket-tts 39899d3c1dcda47a7ef167cd222419feb86abeb9 normalizer/__init__.py e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Indus-Labs/indus-pocket-tts 39899d3c1dcda47a7ef167cd222419feb86abeb9 normalizer/base_normalizer.py 4e82dff495eaa3c197f08d58972a156a82d561bf6637b3713fcfdf1edc39e644
+Indus-Labs/indus-pocket-tts 39899d3c1dcda47a7ef167cd222419feb86abeb9 normalizer/en_normalizer.py a4bdfcb8ceb5a4e5d3dc05628428c5d4a5d75b9a87600abfa96a8a31cd34ce00
+Indus-Labs/indus-pocket-tts 39899d3c1dcda47a7ef167cd222419feb86abeb9 normalizer/hi_normalizer.py 1deca04e081ba796ed6f4bee415f0d9fc354fdc14a7af1612ed6bd84e617c270
+Indus-Labs/indus-pocket-tts 39899d3c1dcda47a7ef167cd222419feb86abeb9 LICENSE.md 5a896e1ac377f5a5e21de9baffca38b3f05f9446042d4d81500ad7f2d2c3e1f8

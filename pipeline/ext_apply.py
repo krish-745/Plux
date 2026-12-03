@@ -1,0 +1,119 @@
+"""T019: turn checked tagging outputs into kg/<graph>/ext/ (resources files, sources.json) and the work-side text.
+
+Usage: FUNDA_GRAPH=cs|founder|design uv run pipeline/ext_apply.py
+Reads work/ext/ledger.jsonl and every work/<graph>/ext/out/*.jsonl with its in/*.keys.json (only outputs that pass
+pipeline/ext_check.py are used). Rewrites, from scratch:
+- kg/<graph>/ext/resources/<course>.json: one external course and its tagged files (kg/ext.py)
+- kg/<graph>/ext/sources.json: the files we hold, by sha256
+- work/<graph>/ext/06_text/resources.json: video summaries (from the tagger, else our own catalogue summary)
+- work/<graph>/ext/missing.jsonl: files that teach something no skill covers yet (input for new skills)
+Titles that look like an institute course code (CS229) are written with a space (CS 229), so kg/ never holds one.
+"""
+import hashlib, json, re, sys
+from collections import defaultdict
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "pipeline"))
+from paths import GRAPH, KG, WORK  # noqa: E402
+from ext_check import check  # noqa: E402
+from ext_prep import course_id, resource_id  # noqa: E402
+
+_dp = Path(__file__).resolve().parent.parent / "work" / "ext" / "video_durations.json"
+DURATIONS = json.loads(_dp.read_text()) if _dp.exists() else {}
+
+LEDGER = REPO / "work" / "ext" / "ledger.jsonl"
+DIR = WORK / "ext"
+CODE = re.compile(r"(?<![0-9A-Za-z])(CE|CH|CS|EE|HS|IK|MA|ME|PH)(\d{3,4})(?![0-9A-Za-z])")
+
+
+def scrub(s):
+    return CODE.sub(r"\1 \2", s) if s else s
+
+
+def scrub_url(u):
+    return CODE.sub(lambda m: m.group(1) + "%3" + m.group(2)[0] + m.group(2)[1:], u) if u else u
+
+
+def answers():
+    """{ledger key: answer} from outputs that pass the checker; prints the ones that do not."""
+    res, bad = {}, []
+    for keys in sorted((DIR / "in").glob("*.keys.json"), key=lambda p: int(p.name.split("_")[1].split(".")[0])):  # match_9 before match_10
+        name = keys.name[:-len(".keys.json")]
+        out = DIR / "out" / f"{name}.jsonl"
+        if not out.exists():
+            continue
+        errs = check((DIR / "in" / f"{name}.md").read_text(encoding="utf-8"), out.read_text(encoding="utf-8"))
+        if errs:
+            bad.append(name)
+            continue
+        kmap = json.loads(keys.read_text(encoding="utf-8"))
+        for line in out.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                o = json.loads(line)
+                res[kmap[str(o["k"])]] = o
+    if bad:
+        print("skipped, checker fails:", bad)
+    return res
+
+
+def main():
+    ans = answers()
+    ledger = [json.loads(l) for l in LEDGER.read_text(encoding="utf-8").splitlines()]
+    courses, sources, summaries, missing = defaultdict(list), {}, {}, []
+    names = {}
+    for r in ledger:
+        if not r["keep"] or GRAPH not in r["graphs"] or r["key"] not in ans:
+            continue
+        a = ans[r["key"]]
+        if "missing" in a:
+            missing.append({"key": r["key"], "areas": r["areas"], "course": r["course_name"], "title": r["title"],
+                            "missing": a["missing"]})
+            continue
+        if "covers" not in a:
+            continue
+        cid = course_id(GRAPH, r["item"])
+        names[cid] = (r["course_name"], r["item"])
+        if r["sha256"]:
+            rid = resource_id(GRAPH, r["sha256"][:12])
+            src = f"xsrc_{r['sha256'][:12]}"
+            sources[src] = {"id": src, "sha256": r["sha256"], "kind": r["doc_type"], "course_id": None,
+                            "label": scrub(r["title"])[:200], "pages": None}
+        else:
+            rid = resource_id(GRAPH, hashlib.sha1(r["url"].encode()).hexdigest()[:12])
+            src = None
+        res = {"id": rid, "title": scrub(r["title"])[:300], "role": r["role"], "ord": r["ord"],
+               "url": scrub_url(r.get("url")), "licence": r.get("licence"), "from_source": src,
+               "covers": a["covers"], "review": {"status": "proposed", "tagged_by": "claude-haiku"}}
+        if r.get("solution_sha256"):
+            res["solution_sha256"] = r["solution_sha256"]
+        m = re.search(r"youtube\.com/watch\?v=([\w-]{11})", res["url"] or "")
+        if m and DURATIONS.get(m.group(1)):  # pipeline/video_durations.py fills the cache
+            res["duration_s"] = DURATIONS[m.group(1)]
+        courses[cid].append(res)
+        summary = a.get("summary") or r.get("summary_ours")
+        if summary and r["role"] in ("video", "platform", "teach") and not r["sha256"]:
+            summaries[rid] = scrub(summary)
+    out = KG / "ext" / "resources"
+    out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob("*.json"):
+        if "stackexchange" not in old.name:  # those are pipeline/ext_se.py's
+            old.unlink()
+    for cid, rs in sorted(courses.items()):
+        rs.sort(key=lambda x: (x["ord"], x["id"]))
+        name, item = names[cid]
+        f = {"course": {"id": cid, "name": scrub(name), "url": None, "licence": None, "item": item}, "resources": rs}
+        (out / f"{cid}.json").write_text(json.dumps(f, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    (KG / "ext" / "sources.json").write_text(json.dumps(sorted(sources.values(), key=lambda s: s["id"]), indent=1) + "\n",
+                                             encoding="utf-8")
+    (DIR / "06_text").mkdir(parents=True, exist_ok=True)
+    (DIR / "06_text" / "resources.json").write_text(json.dumps(summaries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    with open(DIR / "missing.jsonl", "w", encoding="utf-8") as f:
+        for m in missing:
+            f.write(json.dumps(m, ensure_ascii=False) + "\n")
+    print(f"{GRAPH}: {sum(map(len, courses.values()))} resources in {len(courses)} courses, {len(sources)} sources, "
+          f"{len(summaries)} summaries, {len(missing)} missing a skill")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

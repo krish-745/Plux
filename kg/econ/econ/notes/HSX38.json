@@ -1,0 +1,2225 @@
+[
+ {
+  "id": "n_hsx38_02366b_62a17972",
+  "course_id": "HSX38",
+  "from_source": "src_02366bbdb817",
+  "title": "Scholastic just price and usury ban",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "medieval_just_price",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_02366b_243b94a6",
+  "course_id": "HSX38",
+  "from_source": "src_02366bbdb817",
+  "title": "Bodin and the quantity theory of money",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "quantity_theory_money",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_02366b_238c8dd1",
+  "course_id": "HSX38",
+  "from_source": "src_02366bbdb817",
+  "title": "John Hales on harnessing self-interest",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_state_regulation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_02366b_53fceede",
+  "course_id": "HSX38",
+  "from_source": "src_02366bbdb817",
+  "title": "Mercantilism: wealth, bullion and trade surplus",
+  "pages": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_bullionism_trade_balance",
+    "w": 0.6
+   },
+   {
+    "skill": "mercantilist_state_regulation",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_02366b_322330c8",
+  "course_id": "HSX38",
+  "from_source": "src_02366bbdb817",
+  "title": "State enforcement: monopolies, tariffs, colonies",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_state_regulation",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_02366b_7c08a559",
+  "course_id": "HSX38",
+  "from_source": "src_02366bbdb817",
+  "title": "Gold debate: bullionists, Misselden and Mun",
+  "pages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_bullionism_trade_balance",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_02366b_645e0005",
+  "course_id": "HSX38",
+  "from_source": "src_02366bbdb817",
+  "title": "Employment argument and colonial model",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_state_regulation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_02366b_57c369ae",
+  "course_id": "HSX38",
+  "from_source": "src_02366bbdb817",
+  "title": "Key takeaways and modern echoes",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_state_regulation",
+    "w": 0.5
+   },
+   {
+    "skill": "mercantilist_bullionism_trade_balance",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_0db106_6c80a81f",
+  "course_id": "HSX38",
+  "from_source": "src_0db106d8612b",
+  "title": "Labour value, surplus value and exploitation",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "marx_surplus_value",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_0db106_c5c9f76e",
+  "course_id": "HSX38",
+  "from_source": "src_0db106d8612b",
+  "title": "Capital accumulation and reproduction",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "marx_reproduction_schemes",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_0db106_aec7626f",
+  "course_id": "HSX38",
+  "from_source": "src_0db106d8612b",
+  "title": "Competition, concentration and reserve army",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "marx_organic_composition",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_0db106_3a5168da",
+  "course_id": "HSX38",
+  "from_source": "src_0db106d8612b",
+  "title": "Theory of economic crises",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "marx_crises",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_1b0ecd_c6821542",
+  "course_id": "HSX38",
+  "from_source": "src_1b0ecd62a033",
+  "title": "German Historical School and Richard Jones",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "institutionalism_habits_institutions",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_1b0ecd_eb3009bc",
+  "course_id": "HSX38",
+  "from_source": "src_1b0ecd62a033",
+  "title": "Breakdown of labour theory of value",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_1b0ecd_44a5ff84",
+  "course_id": "HSX38",
+  "from_source": "src_1b0ecd62a033",
+  "title": "Early proto-marginalists and British value critics",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_1b0ecd_dd9ea337",
+  "course_id": "HSX38",
+  "from_source": "src_1b0ecd62a033",
+  "title": "Longfield and Senior: marginal price, abstinence",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_2ef84d_748775c3",
+  "course_id": "HSX38",
+  "from_source": "src_2ef84d3b22e4",
+  "title": "Introduction to the marginalist revolution",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_2ef84d_20b54cc4",
+  "course_id": "HSX38",
+  "from_source": "src_2ef84d3b22e4",
+  "title": "Gossen's laws and Jevons's pioneering theory",
+  "pages": [
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_2ef84d_19740014",
+  "course_id": "HSX38",
+  "from_source": "src_2ef84d3b22e4",
+  "title": "Menger's ordinal utility and money theory",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_2ef84d_da9702f5",
+  "course_id": "HSX38",
+  "from_source": "src_2ef84d3b22e4",
+  "title": "Menger's subjective theory of value",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_2ef84d_4d8a817b",
+  "course_id": "HSX38",
+  "from_source": "src_2ef84d3b22e4",
+  "title": "Walras's general equilibrium and its legacy",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "walras_general_equilibrium",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_2ef84d_6fd0cba1",
+  "course_id": "HSX38",
+  "from_source": "src_2ef84d3b22e4",
+  "title": "Second generation: schools after the founders",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_2ef84d_76097e14",
+  "course_id": "HSX38",
+  "from_source": "src_2ef84d3b22e4",
+  "title": "Marshall's synthesis and key concepts",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "marshall_supply_demand",
+    "w": 0.5
+   },
+   {
+    "skill": "marshall_time_periods",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_2ef84d_c02e974b",
+  "course_id": "HSX38",
+  "from_source": "src_2ef84d3b22e4",
+  "title": "Austrian school: Wieser and Bohm-Bawerk",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.5
+   },
+   {
+    "skill": "time_preference_interest",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_2ef84d_f1b4ff40",
+  "course_id": "HSX38",
+  "from_source": "src_2ef84d3b22e4",
+  "title": "Pareto: ordinal utility and efficiency",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "pareto_efficiency",
+    "w": 0.7
+   },
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_2ef84d_75f0273f",
+  "course_id": "HSX38",
+  "from_source": "src_2ef84d3b22e4",
+  "title": "Chapter legacy: paradigm shift and formalism",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.3
+   },
+   {
+    "skill": "walras_general_equilibrium",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_4593ec_3d3c5a44",
+  "course_id": "HSX38",
+  "from_source": "src_4593ecdddedd",
+  "title": "Classical heritage and its breakdown",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "smith_labour_measure_value",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_4593ec_106ddf50",
+  "course_id": "HSX38",
+  "from_source": "src_4593ecdddedd",
+  "title": "Historical school and Richard Jones",
+  "pages": [
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "ricardo_diminishing_returns_rent",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_4593ec_34611770",
+  "course_id": "HSX38",
+  "from_source": "src_4593ecdddedd",
+  "title": "Breakdown of labour theory; proto-marginalists",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "smith_labour_measure_value",
+    "w": 0.5
+   },
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_4593ec_3781e7f3",
+  "course_id": "HSX38",
+  "from_source": "src_4593ecdddedd",
+  "title": "British precursors: Bailey, Whately, Longfield",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_4593ec_efbf7fbc",
+  "course_id": "HSX38",
+  "from_source": "src_4593ecdddedd",
+  "title": "Senior: abstinence and generalised rent",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "ricardo_falling_profit",
+    "w": 0.3
+   },
+   {
+    "skill": "ricardo_diminishing_returns_rent",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_4593ec_b8f06169",
+  "course_id": "HSX38",
+  "from_source": "src_4593ecdddedd",
+  "title": "Mill's stationary state and reforms",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "ricardo_falling_profit",
+    "w": 0.4
+   },
+   {
+    "skill": "ricardo_diminishing_returns_rent",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_4fa332_3cce536d",
+  "course_id": "HSX38",
+  "from_source": "src_4fa332f73002",
+  "title": "Decline of regulation and labour markets",
+  "pages": [
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_state_regulation",
+    "w": 0.5
+   },
+   {
+    "skill": "smith_natural_incomes",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_4fa332_cabf892f",
+  "course_id": "HSX38",
+  "from_source": "src_4fa332f73002",
+  "title": "Petty and his successors",
+  "pages": [
+   8,
+   9,
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "petty_political_arithmetic",
+    "w": 0.5
+   },
+   {
+    "skill": "quantity_theory_money",
+    "w": 0.3
+   },
+   {
+    "skill": "smith_labour_measure_value",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_4fa332_e7d0970b",
+  "course_id": "HSX38",
+  "from_source": "src_4fa332f73002",
+  "title": "Cantillon and Steuart: money and value",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "quantity_theory_money",
+    "w": 0.5
+   },
+   {
+    "skill": "smith_labour_measure_value",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_4fa332_15db971a",
+  "course_id": "HSX38",
+  "from_source": "src_4fa332f73002",
+  "title": "Physiocrats and the produit net",
+  "pages": [
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "quesnay_tableau_economique",
+    "w": 0.7
+   },
+   {
+    "skill": "mercantilist_bullionism_trade_balance",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_5d5892_0643713c",
+  "course_id": "HSX38",
+  "from_source": "src_5d5892582c22",
+  "title": "Classicism: context and first framework",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_bullionism_trade_balance",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_5d5892_647f40ad",
+  "course_id": "HSX38",
+  "from_source": "src_5d5892582c22",
+  "title": "Core tenets of the classical method",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "smith_labour_measure_value",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_5d5892_dbbf1317",
+  "course_id": "HSX38",
+  "from_source": "src_5d5892582c22",
+  "title": "Adam Smith: wealth and the invisible hand",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "smith_invisible_hand",
+    "w": 0.6
+   },
+   {
+    "skill": "mercantilist_bullionism_trade_balance",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_5d5892_8ebe23f6",
+  "course_id": "HSX38",
+  "from_source": "src_5d5892582c22",
+  "title": "Smith: value, division of labour, state",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "smith_diamond_water",
+    "w": 0.4
+   },
+   {
+    "skill": "smith_division_of_labour",
+    "w": 0.4
+   },
+   {
+    "skill": "smith_role_of_state",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_5d5892_eaed4862",
+  "course_id": "HSX38",
+  "from_source": "src_5d5892582c22",
+  "title": "Ricardo's labour theory of value",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "smith_labour_measure_value",
+    "w": 0.8
+   },
+   {
+    "skill": "ricardo_falling_profit",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_5d5892_5ccf8bf9",
+  "course_id": "HSX38",
+  "from_source": "src_5d5892582c22",
+  "title": "Ricardo: distribution and differential rent",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "ricardo_diminishing_returns_rent",
+    "w": 0.7
+   },
+   {
+    "skill": "ricardo_falling_profit",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_5d5892_6a06b9f9",
+  "course_id": "HSX38",
+  "from_source": "src_5d5892582c22",
+  "title": "Ricardo: wages and free trade",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "ricardo_falling_profit",
+    "w": 0.5
+   },
+   {
+    "skill": "ricardo_comparative_advantage",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_5d5892_90d686f0",
+  "course_id": "HSX38",
+  "from_source": "src_5d5892582c22",
+  "title": "Malthus: population and its checks",
+  "pages": [
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "malthus_population_principle",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_5d64a9_d66c731a",
+  "course_id": "HSX38",
+  "from_source": "src_5d64a97a3b81",
+  "title": "Malthus on underconsumption and gluts",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "say_law_gluts",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_5d64a9_d3d3df9e",
+  "course_id": "HSX38",
+  "from_source": "src_5d64a97a3b81",
+  "title": "List's national system and protectionism",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_state_regulation",
+    "w": 0.4
+   },
+   {
+    "skill": "list_infant_industry",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_5d64a9_85fa0506",
+  "course_id": "HSX38",
+  "from_source": "src_5d64a97a3b81",
+  "title": "Ricardian socialists against capitalist exploitation",
+  "pages": [
+   10,
+   11,
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "smith_labour_measure_value",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_5d64a9_7f58071b",
+  "course_id": "HSX38",
+  "from_source": "src_5d64a97a3b81",
+  "title": "Sismondi on underconsumption and remedies",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "say_law_gluts",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_63cf0a_9ca94edb",
+  "course_id": "HSX38",
+  "from_source": "src_63cf0a1d7901",
+  "title": "Decline of state economic regulation",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_state_regulation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_63cf0a_af6cf80f",
+  "course_id": "HSX38",
+  "from_source": "src_63cf0a1d7901",
+  "title": "Industrial revolution and wage labour origins",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_state_regulation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_63cf0a_7fdc6d2c",
+  "course_id": "HSX38",
+  "from_source": "src_63cf0a1d7901",
+  "title": "Petty's political arithmetic and rent",
+  "pages": [
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "petty_political_arithmetic",
+    "w": 0.6
+   },
+   {
+    "skill": "quantity_theory_money",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_63cf0a_1455a9ea",
+  "course_id": "HSX38",
+  "from_source": "src_63cf0a1d7901",
+  "title": "Locke, North, Hume, Cantillon on money",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "quantity_theory_money",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_63cf0a_9452f599",
+  "course_id": "HSX38",
+  "from_source": "src_63cf0a1d7901",
+  "title": "Cantillon and Steuart on value",
+  "pages": [
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "quantity_theory_money",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_63cf0a_ba67693a",
+  "course_id": "HSX38",
+  "from_source": "src_63cf0a1d7901",
+  "title": "Physiocrats: produit net and natural order",
+  "pages": [
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "quesnay_tableau_economique",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_671e25_3ae878bc",
+  "course_id": "HSX38",
+  "from_source": "src_671e25ab0759",
+  "title": "Smith on wealth and invisible hand",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "smith_invisible_hand",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_671e25_ee2ea19e",
+  "course_id": "HSX38",
+  "from_source": "src_671e25ab0759",
+  "title": "Smith's diamond-water and division of labour",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "smith_diamond_water",
+    "w": 0.5
+   },
+   {
+    "skill": "smith_division_of_labour",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_671e25_bc3190b4",
+  "course_id": "HSX38",
+  "from_source": "src_671e25ab0759",
+  "title": "Smith's role of the state",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "smith_role_of_state",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_671e25_0bcf621e",
+  "course_id": "HSX38",
+  "from_source": "src_671e25ab0759",
+  "title": "Ricardo's labour theory of value",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "smith_labour_measure_value",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_671e25_9ade18bd",
+  "course_id": "HSX38",
+  "from_source": "src_671e25ab0759",
+  "title": "Ricardo on landlords, capitalists, workers",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "ricardo_falling_profit",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_671e25_31d4ac8c",
+  "course_id": "HSX38",
+  "from_source": "src_671e25ab0759",
+  "title": "Ricardo's differential theory of rent",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "ricardo_diminishing_returns_rent",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_671e25_eeaab6fd",
+  "course_id": "HSX38",
+  "from_source": "src_671e25ab0759",
+  "title": "Ricardo's iron law of wages",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "ricardo_falling_profit",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_671e25_d8b0cd99",
+  "course_id": "HSX38",
+  "from_source": "src_671e25ab0759",
+  "title": "Comparative advantage and free trade",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "ricardo_comparative_advantage",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_671e25_964a2c8a",
+  "course_id": "HSX38",
+  "from_source": "src_671e25ab0759",
+  "title": "Malthus's population theory and checks",
+  "pages": [
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "malthus_population_principle",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_6cafe2_fc638cb7",
+  "course_id": "HSX38",
+  "from_source": "src_6cafe25e3c11",
+  "title": "The scholastic just price doctrine",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "medieval_just_price",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_70d4a1_a66298a9",
+  "course_id": "HSX38",
+  "from_source": "src_70d4a1fd15af",
+  "title": "Church doctrine versus commercial reality",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "medieval_just_price",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_70d4a1_4f32f377",
+  "course_id": "HSX38",
+  "from_source": "src_70d4a1fd15af",
+  "title": "Bodin's quantity theory and Hales",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "quantity_theory_money",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_70d4a1_5ea79ad2",
+  "course_id": "HSX38",
+  "from_source": "src_70d4a1fd15af",
+  "title": "Mercantilism defined and its goals",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_bullionism_trade_balance",
+    "w": 0.5
+   },
+   {
+    "skill": "mercantilist_state_regulation",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_70d4a1_70c4008e",
+  "course_id": "HSX38",
+  "from_source": "src_70d4a1fd15af",
+  "title": "Mercantilist playbook: bullion and trade balance",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_bullionism_trade_balance",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_70d4a1_14c12411",
+  "course_id": "HSX38",
+  "from_source": "src_70d4a1fd15af",
+  "title": "State enforcement and colonial tools",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_state_regulation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_70d4a1_e3c95d51",
+  "course_id": "HSX38",
+  "from_source": "src_70d4a1fd15af",
+  "title": "Bullionists and balance-of-trade debate",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_bullionism_trade_balance",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_70d4a1_2b6d62cf",
+  "course_id": "HSX38",
+  "from_source": "src_70d4a1fd15af",
+  "title": "Mun's treasure and stock concept",
+  "pages": [
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_bullionism_trade_balance",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_70d4a1_bc0e16a0",
+  "course_id": "HSX38",
+  "from_source": "src_70d4a1fd15af",
+  "title": "Employment argument for protection",
+  "pages": [
+   18
+  ],
+  "covers": [
+   {
+    "skill": "mercantilist_state_regulation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_745017_3d0c62a4",
+  "course_id": "HSX38",
+  "from_source": "src_745017173f3b",
+  "title": "Competition and concentration of capital",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "marx_organic_composition",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_745017_52d82178",
+  "course_id": "HSX38",
+  "from_source": "src_745017173f3b",
+  "title": "The falling rate of profit",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "marx_organic_composition",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_745017_f95bfe70",
+  "course_id": "HSX38",
+  "from_source": "src_745017173f3b",
+  "title": "Marx's theory of economic crises",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "marx_crises",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_7ff53c_42760697",
+  "course_id": "HSX38",
+  "from_source": "src_7ff53ce0d138",
+  "title": "Shift to utility and demand",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_7ff53c_c95e9f6e",
+  "course_id": "HSX38",
+  "from_source": "src_7ff53ce0d138",
+  "title": "Marginal utility and Gossen's laws",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_7ff53c_5e3dc2bf",
+  "course_id": "HSX38",
+  "from_source": "src_7ff53ce0d138",
+  "title": "Jevons on utility and exchange",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_7ff53c_1057bf81",
+  "course_id": "HSX38",
+  "from_source": "src_7ff53ce0d138",
+  "title": "Menger's subjective value theory",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_7ff53c_1d2cacdd",
+  "course_id": "HSX38",
+  "from_source": "src_7ff53ce0d138",
+  "title": "Walras and general equilibrium",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "walras_general_equilibrium",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_7ff53c_1f7c1dc1",
+  "course_id": "HSX38",
+  "from_source": "src_7ff53ce0d138",
+  "title": "Marshall's partial equilibrium and time periods",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "marshall_supply_demand",
+    "w": 0.5
+   },
+   {
+    "skill": "marshall_time_periods",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_7ff53c_7b1949af",
+  "course_id": "HSX38",
+  "from_source": "src_7ff53ce0d138",
+  "title": "Austrian school and Wieser on cost",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_7ff53c_812dee83",
+  "course_id": "HSX38",
+  "from_source": "src_7ff53ce0d138",
+  "title": "B\u00f6hm-Bawerk on capital and interest",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "time_preference_interest",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_a7e210_4809c6ae",
+  "course_id": "HSX38",
+  "from_source": "src_a7e2102757ff",
+  "title": "Aristotle on exchange, value and money",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "smith_diamond_water",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_a7e210_f3e3c032",
+  "course_id": "HSX38",
+  "from_source": "src_a7e2102757ff",
+  "title": "Canon law: the just price",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "medieval_just_price",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_cdb2cd_b0ab4df2",
+  "course_id": "HSX38",
+  "from_source": "src_cdb2cdb913f9",
+  "title": "American background: pragmatism and institutionalism",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "institutionalism_habits_institutions",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_cdb2cd_04e68385",
+  "course_id": "HSX38",
+  "from_source": "src_cdb2cdb913f9",
+  "title": "Carey's protectionism and rent",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "ricardo_diminishing_returns_rent",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_cdb2cd_999fae39",
+  "course_id": "HSX38",
+  "from_source": "src_cdb2cdb913f9",
+  "title": "Old and new schools of American economics",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "quantity_theory_money",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_cdb2cd_446cf595",
+  "course_id": "HSX38",
+  "from_source": "src_cdb2cdb913f9",
+  "title": "Marginalist school in America",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_cdb2cd_1588f45b",
+  "course_id": "HSX38",
+  "from_source": "src_cdb2cdb913f9",
+  "title": "J. B. Clark: marginal productivity and capital",
+  "pages": [
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "marginal_utility_subjective_value",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_cdb2cd_8cc7f833",
+  "course_id": "HSX38",
+  "from_source": "src_cdb2cdb913f9",
+  "title": "Irving Fisher: time preference and money",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "quantity_theory_money",
+    "w": 0.5
+   },
+   {
+    "skill": "time_preference_interest",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_cdb2cd_09871986",
+  "course_id": "HSX38",
+  "from_source": "src_cdb2cdb913f9",
+  "title": "Veblen's institutional economics and critique",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "institutionalism_habits_institutions",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_e5b55b_e1d526b9",
+  "course_id": "HSX38",
+  "from_source": "src_e5b55b098d86",
+  "title": "Chapter overview and Keynes's influence",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "keynes_effective_demand",
+    "w": 0.4
+   },
+   {
+    "skill": "post_keynes_neoclassical_synthesis",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_e5b55b_21e6158e",
+  "course_id": "HSX38",
+  "from_source": "src_e5b55b098d86",
+  "title": "Keynesian policy and the New Deal",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "keynes_effective_demand",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_e5b55b_df26c3f9",
+  "course_id": "HSX38",
+  "from_source": "src_e5b55b098d86",
+  "title": "Secular stagnation theory and critics",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "keynes_effective_demand",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_e5b55b_b25ddea4",
+  "course_id": "HSX38",
+  "from_source": "src_e5b55b098d86",
+  "title": "WWII inflation and deferred pay",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "keynes_effective_demand",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_e5b55b_436cc644",
+  "course_id": "HSX38",
+  "from_source": "src_e5b55b098d86",
+  "title": "Towards a synthesis: theory and policy",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "post_keynes_neoclassical_synthesis",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_e5b55b_3e428a8b",
+  "course_id": "HSX38",
+  "from_source": "src_e5b55b098d86",
+  "title": "Post-war policy and the stagnation debate's end",
+  "pages": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "post_keynes_neoclassical_synthesis",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_fda9be_8c7c7de5",
+  "course_id": "HSX38",
+  "from_source": "src_fda9be8ae589",
+  "title": "Road to the General Theory",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "keynes_effective_demand",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_fda9be_c4249a3c",
+  "course_id": "HSX38",
+  "from_source": "src_fda9be8ae589",
+  "title": "Keynes breaks with full-employment theory",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "keynes_effective_demand",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx38_fda9be_5bb14b52",
+  "course_id": "HSX38",
+  "from_source": "src_fda9be8ae589",
+  "title": "Keynes on interest, wages and thrift",
+  "pages": [
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "keynes_liquidity_preference",
+    "w": 0.5
+   },
+   {
+    "skill": "keynes_effective_demand",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

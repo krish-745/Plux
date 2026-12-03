@@ -1,0 +1,360 @@
+{
+ "course_id": "HSX42",
+ "course_name": "Macroeconomic Theory",
+ "course_type": "Core",
+ "semester": 4,
+ "ltpc": "3-1-0-4",
+ "credits": 4,
+ "topics": [
+  {
+   "id": "growth_neoclassical_model",
+   "name": "Economic growth and the neoclassical model",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "solow_model_steady_state",
+     "name": "Solow model: capital accumulation and the steady state",
+     "source": "syllabus",
+     "requires": [
+      "production_function",
+      "diminishing_marginal_product"
+     ]
+    },
+    {
+     "id": "growth_accounting_empirics",
+     "name": "Growth accounting and growth empirics",
+     "source": "syllabus",
+     "requires": [
+      "solow_model_steady_state"
+     ]
+    },
+    {
+     "id": "ak_model_endogenous_growth",
+     "name": "The AK model and growth without diminishing returns",
+     "source": "syllabus",
+     "requires": [
+      "solow_model_steady_state"
+     ]
+    },
+    {
+     "id": "neoclassical_growth_continuous_time",
+     "name": "Neoclassical growth model in continuous time",
+     "source": "syllabus",
+     "requires": [
+      "solow_model_steady_state",
+      "separable_linear_first_order"
+     ]
+    },
+    {
+     "id": "neoclassical_growth_discrete_time",
+     "name": "Neoclassical growth model in discrete time",
+     "source": "syllabus",
+     "requires": [
+      "solow_model_steady_state"
+     ]
+    },
+    {
+     "id": "golden_rule_capital",
+     "name": "The golden rule of capital accumulation",
+     "source": "inferred",
+     "requires": [
+      "solow_model_steady_state"
+     ]
+    },
+    {
+     "id": "neutral_technical_progress",
+     "name": "Hicks-, Harrod- and Solow-neutral technical progress",
+     "source": "inferred",
+     "requires": [
+      "solow_model_steady_state"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "is_lm_open_economy",
+   "name": "IS-LM model and open economy macroeconomics",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "is_curve_goods_market",
+     "name": "IS curve: equilibrium in the goods market",
+     "source": "inferred",
+     "requires": [
+      "aggregate_demand_curve"
+     ]
+    },
+    {
+     "id": "lm_curve_money_market",
+     "name": "LM curve: equilibrium in the money market",
+     "source": "inferred",
+     "requires": [
+      "keynes_liquidity_preference"
+     ]
+    },
+    {
+     "id": "is_lm_equilibrium_policy",
+     "name": "IS-LM equilibrium and the effects of monetary and fiscal policy",
+     "source": "syllabus",
+     "requires": [
+      "is_curve_goods_market",
+      "lm_curve_money_market"
+     ]
+    },
+    {
+     "id": "open_economy_is_curve",
+     "name": "Open-economy IS curve with net exports and the exchange rate",
+     "source": "syllabus",
+     "requires": [
+      "is_lm_equilibrium_policy"
+     ]
+    },
+    {
+     "id": "open_economy_is_lm_policy",
+     "name": "Monetary and fiscal policy in an open economy",
+     "source": "syllabus",
+     "requires": [
+      "open_economy_is_curve"
+     ]
+    },
+    {
+     "id": "investment_present_value",
+     "name": "The investment decision: present value of returns against cost",
+     "source": "inferred",
+     "requires": [
+      "is_curve_goods_market"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unemployment_dynamics",
+   "name": "Unemployment",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "unemployment_stylised_facts",
+     "name": "Stylised facts about unemployment across economies and over time",
+     "source": "syllabus",
+     "requires": [
+      "unemployment_definition"
+     ]
+    },
+    {
+     "id": "efficiency_wage_theory",
+     "name": "Efficiency wages and wage-driven unemployment",
+     "source": "syllabus",
+     "requires": [
+      "unemployment_definition"
+     ]
+    },
+    {
+     "id": "unemployment_flows_dynamics",
+     "name": "Unemployment dynamics: job finding and separation rates",
+     "source": "syllabus",
+     "requires": [
+      "unemployment_definition"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "expectations_policy_evaluation",
+   "name": "Expectations, policy evaluation and the new classical and new Keynesian approaches",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "adaptive_expectations",
+     "name": "Adaptive expectations and forecast errors",
+     "source": "syllabus"
+    },
+    {
+     "id": "rational_expectations",
+     "name": "Rational expectations and the forecast error",
+     "source": "syllabus",
+     "requires": [
+      "adaptive_expectations"
+     ]
+    },
+    {
+     "id": "lucas_critique",
+     "name": "The Lucas critique and policy evaluation",
+     "source": "syllabus",
+     "requires": [
+      "rational_expectations"
+     ]
+    },
+    {
+     "id": "new_classical_analysis",
+     "name": "New classical analysis: market clearing and anticipated policy",
+     "source": "syllabus",
+     "requires": [
+      "lucas_critique"
+     ]
+    },
+    {
+     "id": "new_keynesian_approach",
+     "name": "New Keynesian approach: sticky prices and nominal rigidity",
+     "source": "syllabus",
+     "requires": [
+      "new_classical_analysis",
+      "price_adjustment_mechanism"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "business_cycles_fiscal_policy",
+   "name": "Business cycles and fiscal policy",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "consumption_business_cycles",
+     "name": "Consumption smoothing over the business cycle",
+     "source": "syllabus",
+     "requires": [
+      "utility_maximisation_choice"
+     ]
+    },
+    {
+     "id": "real_business_cycle_models",
+     "name": "Real business cycle models and productivity shocks",
+     "source": "syllabus",
+     "requires": [
+      "consumption_business_cycles"
+     ]
+    },
+    {
+     "id": "government_spending_multipliers",
+     "name": "Government expenditure and fiscal multipliers",
+     "source": "syllabus",
+     "requires": [
+      "fiscal_policy_tools",
+      "is_lm_equilibrium_policy"
+     ]
+    },
+    {
+     "id": "government_budget_constraint",
+     "name": "The government budget constraint and debt dynamics",
+     "source": "inferred",
+     "requires": [
+      "fiscal_policy_tools"
+     ]
+    },
+    {
+     "id": "debt_sustainability",
+     "name": "Budget deficits and debt sustainability",
+     "source": "syllabus",
+     "requires": [
+      "government_budget_constraint",
+      "government_spending_multipliers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open_economy_income_determination",
+   "name": "Accounting and income determination in an open economy",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "balance_of_payments_accounts",
+     "name": "Balance of payments accounts: current and capital accounts",
+     "source": "syllabus",
+     "requires": [
+      "gdp_three_approaches"
+     ]
+    },
+    {
+     "id": "monetary_account",
+     "name": "Monetary account: changes in official reserves and foreign assets",
+     "source": "syllabus",
+     "requires": [
+      "balance_of_payments_accounts"
+     ]
+    },
+    {
+     "id": "open_economy_income_equilibrium",
+     "name": "National income determination in an open economy",
+     "source": "syllabus",
+     "requires": [
+      "aggregate_demand_curve",
+      "gdp_three_approaches"
+     ]
+    },
+    {
+     "id": "multiplier_analysis_open_economy",
+     "name": "Multiplier analysis with imports in an open economy",
+     "source": "syllabus",
+     "requires": [
+      "open_economy_income_equilibrium"
+     ]
+    },
+    {
+     "id": "transfer_problem",
+     "name": "The transfer problem: unilateral transfers between countries",
+     "source": "syllabus",
+     "requires": [
+      "multiplier_analysis_open_economy"
+     ]
+    },
+    {
+     "id": "foreign_country_introduction",
+     "name": "Introducing a foreign country into the income model",
+     "source": "syllabus",
+     "requires": [
+      "multiplier_analysis_open_economy"
+     ]
+    },
+    {
+     "id": "repercussion_effect",
+     "name": "Repercussion effects between two countries",
+     "source": "syllabus",
+     "requires": [
+      "foreign_country_introduction"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exchange_rates_fixed_flexible",
+   "name": "Exchange rates: fixed and flexible",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "foreign_exchange_demand_supply",
+     "name": "Demand and supply of foreign exchange",
+     "source": "syllabus",
+     "requires": [
+      "market_equilibrium"
+     ]
+    },
+    {
+     "id": "fixed_exchange_rate_adjustment",
+     "name": "Adjustment under a fixed exchange rate",
+     "source": "syllabus",
+     "requires": [
+      "foreign_exchange_demand_supply",
+      "multiplier_analysis_open_economy"
+     ]
+    },
+    {
+     "id": "flexible_exchange_rate_adjustment",
+     "name": "Adjustment under a flexible exchange rate",
+     "source": "syllabus",
+     "requires": [
+      "foreign_exchange_demand_supply"
+     ]
+    },
+    {
+     "id": "uncovered_interest_parity",
+     "name": "Uncovered interest parity and expected depreciation",
+     "source": "inferred",
+     "requires": [
+      "foreign_exchange_demand_supply"
+     ]
+    }
+   ]
+  }
+ ]
+}

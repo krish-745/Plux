@@ -1,0 +1,6948 @@
+{
+ "course": {
+  "id": "x_langchain_docs_docs",
+  "name": "LangChain and LangGraph documentation",
+  "url": null,
+  "licence": null,
+  "item": "langchain_docs:docs"
+ },
+ "resources": [
+  {
+   "id": "r_2b80a9e53b74",
+   "title": "component architecture",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/component-architecture.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2b80a9e53b74",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.6
+    },
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_651e41ac476f",
+   "title": "context engineering",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/context-engineering.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_651e41ac476f",
+   "covers": [
+    {
+     "skill": "x_context_windows",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agents_memory",
+     "w": 0.2
+    },
+    {
+     "skill": "x_system_prompts",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b219db54b5e2",
+   "title": "deep agent from scratch",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/deep-agent-from-scratch.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b219db54b5e2",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b875fc74b1d",
+   "title": "INVALID PROMPT INPUT",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/errors/INVALID_PROMPT_INPUT.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_0b875fc74b1d",
+   "covers": [
+    {
+     "skill": "x_system_prompts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d37fa9ac4751",
+   "title": "INVALID TOOL RESULTS",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/errors/INVALID_TOOL_RESULTS.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d37fa9ac4751",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b9a3b8d8a58",
+   "title": "MODEL AUTHENTICATION",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/errors/MODEL_AUTHENTICATION.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_4b9a3b8d8a58",
+   "covers": [
+    {
+     "skill": "x_token_security",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0d75e3e2584",
+   "title": "MODEL RATE LIMIT",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/errors/MODEL_RATE_LIMIT.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b0d75e3e2584",
+   "covers": [
+    {
+     "skill": "x_rate_limiter",
+     "w": 0.4
+    },
+    {
+     "skill": "x_cache_aside",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_062f9453a09d",
+   "title": "OUTPUT PARSING FAILURE",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/errors/OUTPUT_PARSING_FAILURE.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_062f9453a09d",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d50b0205eddc",
+   "title": "declarative generative ui",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/frontend/declarative-generative-ui.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d50b0205eddc",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ca0e1faefc3",
+   "title": "headless tools",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/frontend/headless-tools.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_8ca0e1faefc3",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d52cca5884a5",
+   "title": "reasoning tokens",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/frontend/reasoning-tokens.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d52cca5884a5",
+   "covers": [
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8cc5aabe8d8f",
+   "title": "structured output",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/frontend/structured-output.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_8cc5aabe8d8f",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_26a6a967d842",
+   "title": "tool calling",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/frontend/tool-calling.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_26a6a967d842",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3eeb0bc30031",
+   "title": "guardrails",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/guardrails.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_3eeb0bc30031",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_guardrails",
+     "w": 0.6
+    },
+    {
+     "skill": "x_prompt_injection",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac3f1c0f61ab",
+   "title": "human in the loop",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/human-in-the-loop.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ac3f1c0f61ab",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e6a49fa2a47",
+   "title": "knowledge base",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/knowledge-base.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_3e6a49fa2a47",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.4
+    },
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.3
+    },
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab3f1549699c",
+   "title": "long term memory",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/long-term-memory.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ab3f1549699c",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5569266b26f6",
+   "title": "auth",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/mcp/auth.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_5569266b26f6",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f628fb4e5170",
+   "title": "connections",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/mcp/connections.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f628fb4e5170",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c80eb0f3c11",
+   "title": "index",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/mcp/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_6c80eb0f3c11",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b608fbee18be",
+   "title": "tools",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/mcp/tools.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b608fbee18be",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8470bb72f9ee",
+   "title": "built in",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/middleware/built-in.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_8470bb72f9ee",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    },
+    {
+     "skill": "x_llm_evaluation_guardrails",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f107d19bd792",
+   "title": "custom",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/middleware/custom.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f107d19bd792",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab6315c089d4",
+   "title": "overview",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/middleware/overview.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ab6315c089d4",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_780bf940edb0",
+   "title": "models",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/models.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_780bf940edb0",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    },
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f048360c29aa",
+   "title": "custom workflow",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/multi-agent/custom-workflow.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f048360c29aa",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.4
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9ce9b33fe54",
+   "title": "handoffs customer support",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/multi-agent/handoffs-customer-support.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_a9ce9b33fe54",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a0eb38378e55",
+   "title": "handoffs",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/multi-agent/handoffs.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_a0eb38378e55",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bbcf5596cc78",
+   "title": "index",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/multi-agent/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_bbcf5596cc78",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_455940234099",
+   "title": "router knowledge base",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/multi-agent/router-knowledge-base.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_455940234099",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.5
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c38c6161f174",
+   "title": "router",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/multi-agent/router.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_c38c6161f174",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b903293d1d28",
+   "title": "skills sql assistant",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/multi-agent/skills-sql-assistant.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b903293d1d28",
+   "covers": [
+    {
+     "skill": "x_context_windows",
+     "w": 0.4
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    },
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7111afc821b4",
+   "title": "skills",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/multi-agent/skills.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_7111afc821b4",
+   "covers": [
+    {
+     "skill": "x_context_windows",
+     "w": 0.4
+    },
+    {
+     "skill": "x_system_prompts",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2981d3187d25",
+   "title": "subagents personal assistant",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/multi-agent/subagents-personal-assistant.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2981d3187d25",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c04f4e970418",
+   "title": "subagents",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/multi-agent/subagents.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_c04f4e970418",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f07b729278ef",
+   "title": "observability",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/observability.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f07b729278ef",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.6
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1450a2c5273a",
+   "title": "overview",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/overview.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_1450a2c5273a",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e44375b2fd3",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/quickstart.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_3e44375b2fd3",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5c5a9d75a69",
+   "title": "short term memory",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/short-term-memory.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_a5c5a9d75a69",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.6
+    },
+    {
+     "skill": "x_context_windows",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c7e516aee34",
+   "title": "sql agent",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/sql-agent.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9c7e516aee34",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    },
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.3
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e50e42acc75d",
+   "title": "structured output",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/structured-output.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e50e42acc75d",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da069b239cd0",
+   "title": "evals",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/test/evals.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_da069b239cd0",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.4
+    },
+    {
+     "skill": "x_llm_as_judge",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41f1696d1671",
+   "title": "index",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/test/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_41f1696d1671",
+   "covers": [
+    {
+     "skill": "x_testing_unit",
+     "w": 0.3
+    },
+    {
+     "skill": "x_testing_integration",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f2e67ef5f28",
+   "title": "integration testing",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/test/integration-testing.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9f2e67ef5f28",
+   "covers": [
+    {
+     "skill": "x_testing_integration",
+     "w": 0.6
+    },
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9cca94ade504",
+   "title": "unit testing",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/test/unit-testing.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9cca94ade504",
+   "covers": [
+    {
+     "skill": "x_testing_unit",
+     "w": 0.5
+    },
+    {
+     "skill": "x_testing_mocking",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ded0f609c941",
+   "title": "tools",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/tools.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ded0f609c941",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f14fe37f3983",
+   "title": "voice agent",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langchain/voice-agent.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f14fe37f3983",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.4
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5ea3edd48f9",
+   "title": "add memory",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/add-memory.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d5ea3edd48f9",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f58e1a9cc15",
+   "title": "agentic rag",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/agentic-rag.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_3f58e1a9cc15",
+   "covers": [
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.5
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.2
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0808ee739f51",
+   "title": "checkpointers",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/checkpointers.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_0808ee739f51",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.7
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c06aa36096b2",
+   "title": "GRAPH RECURSION LIMIT",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/errors/GRAPH_RECURSION_LIMIT.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_c06aa36096b2",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cb18c37fecb8",
+   "title": "INVALID CHAT HISTORY",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/errors/INVALID_CHAT_HISTORY.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_cb18c37fecb8",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.6
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91349d9d707d",
+   "title": "INVALID CONCURRENT GRAPH UPDATE",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/errors/INVALID_CONCURRENT_GRAPH_UPDATE.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_91349d9d707d",
+   "covers": [
+    {
+     "skill": "x_race_conditions",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84000d11f085",
+   "title": "INVALID GRAPH NODE RETURN VALUE",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/errors/INVALID_GRAPH_NODE_RETURN_VALUE.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_84000d11f085",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e85272d555e",
+   "title": "MISSING CHECKPOINTER",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/errors/MISSING_CHECKPOINTER.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_5e85272d555e",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.6
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2123a072124b",
+   "title": "MULTIPLE SUBGRAPHS",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/errors/MULTIPLE_SUBGRAPHS.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2123a072124b",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_551fc4c9462c",
+   "title": "fault tolerance",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/fault-tolerance.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_551fc4c9462c",
+   "covers": [
+    {
+     "skill": "x_circuit_breaker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c305d1523708",
+   "title": "functional api",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/functional-api.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_c305d1523708",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.6
+    },
+    {
+     "skill": "x_agents_memory",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43b071c7c31f",
+   "title": "graph api control flow",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/graph-api-control-flow.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_43b071c7c31f",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d74e2cbcaf89",
+   "title": "graph api nodes",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/graph-api-nodes.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d74e2cbcaf89",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5dbab833fc84",
+   "title": "graph api send command",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/graph-api-send-command.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_5dbab833fc84",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95009a4180c0",
+   "title": "graph api state",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/graph-api-state.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_95009a4180c0",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1bdd68be4a64",
+   "title": "graph api visualize",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/graph-api-visualize.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_1bdd68be4a64",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b0196139202",
+   "title": "graph api",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/graph-api.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2b0196139202",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55ba4d7317a6",
+   "title": "local server",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/local-server.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_55ba4d7317a6",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0789a9f879e",
+   "title": "observability",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/observability.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e0789a9f879e",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be4e82e0aee3",
+   "title": "overview",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/overview.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_be4e82e0aee3",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0d33a9d4c828",
+   "title": "persistence",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/persistence.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_0d33a9d4c828",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.7
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6885b01d557e",
+   "title": "pregel",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/pregel.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_6885b01d557e",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6e6988a39cd",
+   "title": "quickstart",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/quickstart.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b6e6988a39cd",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f83e585c4a2",
+   "title": "sql agent",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/sql-agent.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_1f83e585c4a2",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    },
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69729b6d6fbe",
+   "title": "stores",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/stores.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_69729b6d6fbe",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a70f3e6ce01",
+   "title": "studio",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/studio.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_4a70f3e6ce01",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.4
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1057b79a30d",
+   "title": "test",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/test.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d1057b79a30d",
+   "covers": [
+    {
+     "skill": "x_testing_unit",
+     "w": 0.6
+    },
+    {
+     "skill": "x_testing_mocking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_94814d9fa250",
+   "title": "thinking in graph api",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/thinking-in-graph-api.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_94814d9fa250",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e6ba98c90f3",
+   "title": "use graph api",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/use-graph-api.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2e6ba98c90f3",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f8d9201d0d3",
+   "title": "use subgraphs",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/use-subgraphs.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_4f8d9201d0d3",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b804859e2bf",
+   "title": "workflows agents",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/langgraph/workflows-agents.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_4b804859e2bf",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.4
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_47d3b82929fd",
+   "title": "sap hana sparql qa agent",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/agents/sap_hana_sparql_qa_agent.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_47d3b82929fd",
+   "covers": [
+    {
+     "skill": "question_answering",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7a2f1426747",
+   "title": "redis llm caching",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/caches/redis_llm_caching.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_a7a2f1426747",
+   "covers": [
+    {
+     "skill": "x_nosql_redis",
+     "w": 0.4
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.3
+    },
+    {
+     "skill": "x_cache_aside",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dee711069bdd",
+   "title": "agentsystems notary",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/callbacks/agentsystems_notary.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_dee711069bdd",
+   "covers": [
+    {
+     "skill": "x_cryptography_hashing",
+     "w": 0.4
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_760e24d18c29",
+   "title": "google bigquery",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/callbacks/google_bigquery.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_760e24d18c29",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.5
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_581e4fa98649",
+   "title": "openinference",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/callbacks/openinference.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_581e4fa98649",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ca4a13b80ac",
+   "title": "sap hana sparql qa chain",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chains/sap_hana_sparql_qa_chain.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_0ca4a13b80ac",
+   "covers": [
+    {
+     "skill": "question_answering",
+     "w": 0.4
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_355ee256b97b",
+   "title": "amazon nova",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/amazon_nova.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_355ee256b97b",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f6378a8b9d5",
+   "title": "anthropic",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/anthropic.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_4f6378a8b9d5",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d387792c93d",
+   "title": "anthropic functions",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/anthropic_functions.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_8d387792c93d",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.6
+    },
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b5abf8cea06",
+   "title": "azure ai",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/azure_ai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_1b5abf8cea06",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_390900f72dc5",
+   "title": "azure chat openai",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/azure_chat_openai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_390900f72dc5",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3f457d319fd",
+   "title": "baseten",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/baseten.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f3f457d319fd",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe4beaa309a3",
+   "title": "bedrock",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/bedrock.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_fe4beaa309a3",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6cbec4832e29",
+   "title": "cerebras",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/cerebras.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_6cbec4832e29",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_560b25f0bb97",
+   "title": "cohere",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/cohere.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_560b25f0bb97",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_230ec7ee7839",
+   "title": "crusoe",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/crusoe.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_230ec7ee7839",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ca22ee2cdf0",
+   "title": "databricks",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/databricks.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_4ca22ee2cdf0",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_828c4ae7209e",
+   "title": "deepseek",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/deepseek.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_828c4ae7209e",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_990bd1ba99b9",
+   "title": "fireworks",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/fireworks.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_990bd1ba99b9",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52373081a6e6",
+   "title": "google anthropic vertex",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/google_anthropic_vertex.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_52373081a6e6",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da8c2afff0de",
+   "title": "google generative ai",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/google_generative_ai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_da8c2afff0de",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9625472f2790",
+   "title": "google vertex ai",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/google_vertex_ai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9625472f2790",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02f42c98fedf",
+   "title": "groq",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/groq.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_02f42c98fedf",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_89781139edf9",
+   "title": "huggingface",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/huggingface.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_89781139edf9",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_247e6191fc3e",
+   "title": "ibm watsonx",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/ibm_watsonx.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_247e6191fc3e",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbc09d56a378",
+   "title": "litellm",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/litellm.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_dbc09d56a378",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3327e8e6bc3c",
+   "title": "mistralai",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/mistralai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_3327e8e6bc3c",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_341480f4d250",
+   "title": "nvidia ai endpoints",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/nvidia_ai_endpoints.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_341480f4d250",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee44e8e5170c",
+   "title": "oci data science",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/oci_data_science.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ee44e8e5170c",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d66591ecc58",
+   "title": "oci generative ai",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/oci_generative_ai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2d66591ecc58",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_70b24608063a",
+   "title": "ollama",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/ollama.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_70b24608063a",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39bb6b66ce0e",
+   "title": "openai",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/openai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_39bb6b66ce0e",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_906fb5c9e3e8",
+   "title": "openrouter",
+   "role": "teach",
+   "ord": 159,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/openrouter.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_906fb5c9e3e8",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bca1e10591e9",
+   "title": "parallel",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/parallel.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_bca1e10591e9",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    },
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c57b2f84b351",
+   "title": "perplexity",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/perplexity.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_c57b2f84b351",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1acf7a6f508c",
+   "title": "qwen",
+   "role": "teach",
+   "ord": 162,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/qwen.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_1acf7a6f508c",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e4d95e2601c",
+   "title": "qwq",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/qwq.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2e4d95e2601c",
+   "covers": [
+    {
+     "skill": "x_chain_of_thought",
+     "w": 0.4
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e44e4319f8ec",
+   "title": "sambanova",
+   "role": "teach",
+   "ord": 164,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/sambanova.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e44e4319f8ec",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ab2ba354c6a",
+   "title": "vllm",
+   "role": "teach",
+   "ord": 167,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat/vllm.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_0ab2ba354c6a",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e05df88f261f",
+   "title": "cockroachdb",
+   "role": "teach",
+   "ord": 169,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/chat_message_histories/cockroachdb.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e05df88f261f",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0028e834d105",
+   "title": "index",
+   "role": "teach",
+   "ord": 170,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/checkpointers/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_0028e834d105",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d6166e0292cd",
+   "title": "google generative ai",
+   "role": "teach",
+   "ord": 171,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/decision_models/google_generative_ai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d6166e0292cd",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e396e86bb4e",
+   "title": "openai",
+   "role": "teach",
+   "ord": 172,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/decision_models/openai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_0e396e86bb4e",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e5ad1d9e580",
+   "title": "azure blob storage",
+   "role": "teach",
+   "ord": 174,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/azure_blob_storage.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2e5ad1d9e580",
+   "covers": [
+    {
+     "skill": "x_cloud_s3",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_664e6248db53",
+   "title": "docling",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/docling.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_664e6248db53",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dcf5b08a9359",
+   "title": "docugami",
+   "role": "teach",
+   "ord": 176,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/docugami.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_dcf5b08a9359",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_598f1bd3d059",
+   "title": "google alloydb",
+   "role": "teach",
+   "ord": 178,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/google_alloydb.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_598f1bd3d059",
+   "covers": [
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fac076e336de",
+   "title": "google bigquery",
+   "role": "teach",
+   "ord": 179,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/google_bigquery.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_fac076e336de",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5b7237a301c",
+   "title": "google bigtable",
+   "role": "teach",
+   "ord": 180,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/google_bigtable.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d5b7237a301c",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7ad31c147ec",
+   "title": "google cloud sql mysql",
+   "role": "teach",
+   "ord": 183,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/google_cloud_sql_mysql.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_a7ad31c147ec",
+   "covers": [
+    {
+     "skill": "x_relational_dbs_mysql",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fbbff4353453",
+   "title": "google cloud storage directory",
+   "role": "teach",
+   "ord": 184,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/google_cloud_storage_directory.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_fbbff4353453",
+   "covers": [
+    {
+     "skill": "x_cloud_s3",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_306585e820ef",
+   "title": "google cloud storage file",
+   "role": "teach",
+   "ord": 185,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/google_cloud_storage_file.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_306585e820ef",
+   "covers": [
+    {
+     "skill": "x_cloud_s3",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_387cd551668b",
+   "title": "google datastore",
+   "role": "teach",
+   "ord": 186,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/google_datastore.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_387cd551668b",
+   "covers": [
+    {
+     "skill": "x_nosql_mongodb",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f5552ad1090",
+   "title": "google firestore",
+   "role": "teach",
+   "ord": 188,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/google_firestore.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9f5552ad1090",
+   "covers": [
+    {
+     "skill": "x_nosql_mongodb",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_647048675111",
+   "title": "google memorystore redis",
+   "role": "teach",
+   "ord": 189,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/google_memorystore_redis.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_647048675111",
+   "covers": [
+    {
+     "skill": "x_nosql_redis",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7af2388a8baf",
+   "title": "langsmith",
+   "role": "teach",
+   "ord": 193,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/langsmith.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_7af2388a8baf",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c99290e32da7",
+   "title": "oracleai",
+   "role": "teach",
+   "ord": 195,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/oracleai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_c99290e32da7",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.4
+    },
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f0142479f40",
+   "title": "powerscale",
+   "role": "teach",
+   "ord": 196,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/powerscale.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_5f0142479f40",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b97b4825165b",
+   "title": "unstructured file",
+   "role": "teach",
+   "ord": 197,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/unstructured_file.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b97b4825165b",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6b2654ac6b51",
+   "title": "upstage",
+   "role": "teach",
+   "ord": 198,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_loaders/upstage.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_6b2654ac6b51",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7db5c68a6a8a",
+   "title": "ai21 semantic text splitter",
+   "role": "teach",
+   "ord": 199,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_transformers/ai21_semantic_text_splitter.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_7db5c68a6a8a",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6757aa92dc99",
+   "title": "cross encoder reranker",
+   "role": "teach",
+   "ord": 200,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_transformers/cross_encoder_reranker.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_6757aa92dc99",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac77f4555744",
+   "title": "google cloud vertexai rerank",
+   "role": "teach",
+   "ord": 201,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_transformers/google_cloud_vertexai_rerank.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ac77f4555744",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ce1ea676eee",
+   "title": "google docai",
+   "role": "teach",
+   "ord": 202,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_transformers/google_docai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2ce1ea676eee",
+   "covers": [
+    {
+     "skill": "x_multimodal_ocr",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27a1ad30b609",
+   "title": "google translate",
+   "role": "teach",
+   "ord": 203,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_transformers/google_translate.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_27a1ad30b609",
+   "covers": [
+    {
+     "skill": "x_nlp_tasks_translation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_05dfce4c6fab",
+   "title": "localai rerank",
+   "role": "teach",
+   "ord": 204,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_transformers/localai_rerank.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_05dfce4c6fab",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6f78aed140c",
+   "title": "voyageai reranker",
+   "role": "teach",
+   "ord": 205,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/document_transformers/voyageai-reranker.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f6f78aed140c",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ba5c9c51586",
+   "title": "azure openai",
+   "role": "teach",
+   "ord": 207,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/azure_openai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_7ba5c9c51586",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a829fcc005f",
+   "title": "baseten",
+   "role": "teach",
+   "ord": 208,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/baseten.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_4a829fcc005f",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d425b2ecc416",
+   "title": "bedrock",
+   "role": "teach",
+   "ord": 209,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/bedrock.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d425b2ecc416",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6bbf495a1cfb",
+   "title": "bge huggingface",
+   "role": "teach",
+   "ord": 210,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/bge_huggingface.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_6bbf495a1cfb",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0876bc603df3",
+   "title": "cohere",
+   "role": "teach",
+   "ord": 211,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/cohere.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_0876bc603df3",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a6c88a95064",
+   "title": "databricks",
+   "role": "teach",
+   "ord": 212,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/databricks.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_3a6c88a95064",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_faca4d51d604",
+   "title": "elasticsearch",
+   "role": "teach",
+   "ord": 213,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/elasticsearch.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_faca4d51d604",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25a0f767edf0",
+   "title": "fireworks",
+   "role": "teach",
+   "ord": 214,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/fireworks.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_25a0f767edf0",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8535c9162a13",
+   "title": "google generative ai",
+   "role": "teach",
+   "ord": 215,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/google_generative_ai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_8535c9162a13",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2affd747bee6",
+   "title": "google vertex ai",
+   "role": "teach",
+   "ord": 216,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/google_vertex_ai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2affd747bee6",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c79a9973a053",
+   "title": "huggingfacehub",
+   "role": "teach",
+   "ord": 217,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/huggingfacehub.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_c79a9973a053",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e153413a848d",
+   "title": "ibm watsonx",
+   "role": "teach",
+   "ord": 218,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/ibm_watsonx.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e153413a848d",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d2e6251f7349",
+   "title": "index",
+   "role": "teach",
+   "ord": 219,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d2e6251f7349",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.4
+    },
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4260fc2da76",
+   "title": "instruct embeddings",
+   "role": "teach",
+   "ord": 220,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/instruct_embeddings.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e4260fc2da76",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e66936548818",
+   "title": "mistralai",
+   "role": "teach",
+   "ord": 221,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/mistralai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e66936548818",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3de3f76e3d66",
+   "title": "nvidia ai endpoints",
+   "role": "teach",
+   "ord": 222,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/nvidia_ai_endpoints.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_3de3f76e3d66",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c967930f1df7",
+   "title": "oci generative ai",
+   "role": "teach",
+   "ord": 223,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/oci_generative_ai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_c967930f1df7",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_56f6af5eb073",
+   "title": "ollama",
+   "role": "teach",
+   "ord": 224,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/ollama.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_56f6af5eb073",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7acaca71d30d",
+   "title": "openai",
+   "role": "teach",
+   "ord": 225,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/openai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_7acaca71d30d",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_554bfe13b737",
+   "title": "oracleai",
+   "role": "teach",
+   "ord": 226,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/oracleai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_554bfe13b737",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5888756219b",
+   "title": "perplexity",
+   "role": "teach",
+   "ord": 227,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/perplexity.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f5888756219b",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee8282140f1d",
+   "title": "pinecone",
+   "role": "teach",
+   "ord": 228,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/pinecone.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ee8282140f1d",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.4
+    },
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b57df035a463",
+   "title": "sambanova",
+   "role": "teach",
+   "ord": 229,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/sambanova.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b57df035a463",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92a6838f4acc",
+   "title": "sentence transformers",
+   "role": "teach",
+   "ord": 230,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/sentence_transformers.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_92a6838f4acc",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.6
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17d442649c11",
+   "title": "text embeddings inference",
+   "role": "teach",
+   "ord": 231,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/text_embeddings_inference.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_17d442649c11",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_990501124c96",
+   "title": "together",
+   "role": "teach",
+   "ord": 232,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/together.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_990501124c96",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6700bd5860e",
+   "title": "upstage",
+   "role": "teach",
+   "ord": 233,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/upstage.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f6700bd5860e",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_876a31b5fd13",
+   "title": "voyageai",
+   "role": "teach",
+   "ord": 234,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/embeddings/voyageai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_876a31b5fd13",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f75ab7b96129",
+   "title": "cohere",
+   "role": "teach",
+   "ord": 246,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/llms/cohere.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f75ab7b96129",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_366461c32be1",
+   "title": "google vertex ai",
+   "role": "teach",
+   "ord": 248,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/llms/google_vertex_ai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_366461c32be1",
+   "covers": [
+    {
+     "skill": "x_gcp_vertex_ai",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1f1d93ec4d5",
+   "title": "huggingface endpoint",
+   "role": "teach",
+   "ord": 249,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/llms/huggingface_endpoint.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d1f1d93ec4d5",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e090a822629",
+   "title": "huggingface pipelines",
+   "role": "teach",
+   "ord": 250,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/llms/huggingface_pipelines.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9e090a822629",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca07f71c8253",
+   "title": "predictionguard",
+   "role": "teach",
+   "ord": 258,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/llms/predictionguard.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ca07f71c8253",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_guardrails",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25e9a29c371a",
+   "title": "sagemaker",
+   "role": "teach",
+   "ord": 259,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/llms/sagemaker.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_25e9a29c371a",
+   "covers": [
+    {
+     "skill": "x_aws_sagemaker",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45a7057b4964",
+   "title": "index",
+   "role": "teach",
+   "ord": 261,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/long-term-memory/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_45a7057b4964",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d05385e2b020",
+   "title": "index",
+   "role": "teach",
+   "ord": 262,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/memory/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d05385e2b020",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea41ba542f59",
+   "title": "mongodb long term memory",
+   "role": "teach",
+   "ord": 263,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/memory/mongodb-long-term-memory.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ea41ba542f59",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.5
+    },
+    {
+     "skill": "x_nosql_mongodb",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_435c7a8271db",
+   "title": "mongodb short term memory",
+   "role": "teach",
+   "ord": 264,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/memory/mongodb-short-term-memory.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_435c7a8271db",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.5
+    },
+    {
+     "skill": "x_nosql_mongodb",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4346f508f359",
+   "title": "anthropic",
+   "role": "teach",
+   "ord": 266,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/middleware/anthropic.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_4346f508f359",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fcb61f348d3c",
+   "title": "aws",
+   "role": "teach",
+   "ord": 267,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/middleware/aws.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_fcb61f348d3c",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_398183fba55d",
+   "title": "azure ai",
+   "role": "teach",
+   "ord": 268,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/middleware/azure_ai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_398183fba55d",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_guardrails",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffb24a53216a",
+   "title": "nvidia",
+   "role": "teach",
+   "ord": 270,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/middleware/nvidia.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ffb24a53216a",
+   "covers": [
+    {
+     "skill": "x_model_choice",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a0cad338a15",
+   "title": "openai",
+   "role": "teach",
+   "ord": 271,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/middleware/openai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9a0cad338a15",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_guardrails",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91f0ea83531c",
+   "title": "scaledown",
+   "role": "teach",
+   "ord": 272,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/middleware/scaledown.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_91f0ea83531c",
+   "covers": [
+    {
+     "skill": "x_context_windows",
+     "w": 0.6
+    },
+    {
+     "skill": "x_nlp_tasks_summarization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6baafbb1924f",
+   "title": "aerospike",
+   "role": "teach",
+   "ord": 273,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/aerospike.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_6baafbb1924f",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bbeb578b008e",
+   "title": "astradb",
+   "role": "teach",
+   "ord": 281,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/astradb.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_bbeb578b008e",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aae18f04b811",
+   "title": "chroma",
+   "role": "teach",
+   "ord": 289,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/chroma.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_aae18f04b811",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_94b3cfcb8658",
+   "title": "cockroachdb",
+   "role": "teach",
+   "ord": 290,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/cockroachdb.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_94b3cfcb8658",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.4
+    },
+    {
+     "skill": "x_isolation_levels",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_efa8c9b2c6cf",
+   "title": "cohere",
+   "role": "teach",
+   "ord": 291,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/cohere.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_efa8c9b2c6cf",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b992e1780923",
+   "title": "datadog",
+   "role": "teach",
+   "ord": 295,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/datadog.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b992e1780923",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.6
+    },
+    {
+     "skill": "x_monitoring_prometheus_grafana",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eabb83f753e4",
+   "title": "discord shikenso",
+   "role": "teach",
+   "ord": 299,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/discord-shikenso.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_eabb83f753e4",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51de9556dc58",
+   "title": "egnyte",
+   "role": "teach",
+   "ord": 302,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/egnyte.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_51de9556dc58",
+   "covers": [
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a5f6f236784",
+   "title": "elasticsearch",
+   "role": "teach",
+   "ord": 303,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/elasticsearch.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_6a5f6f236784",
+   "covers": [
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.4
+    },
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3da3d0167ce0",
+   "title": "exa search",
+   "role": "teach",
+   "ord": 304,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/exa_search.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_3da3d0167ce0",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b8b906c94893",
+   "title": "graph rag",
+   "role": "teach",
+   "ord": 307,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/graph_rag.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b8b906c94893",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.6
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_20d68116a82a",
+   "title": "graphsignal",
+   "role": "teach",
+   "ord": 308,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/graphsignal.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_20d68116a82a",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b9515b888fe",
+   "title": "helicone",
+   "role": "teach",
+   "ord": 310,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/helicone.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9b9515b888fe",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36d4d45e2183",
+   "title": "konlpy",
+   "role": "teach",
+   "ord": 314,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/konlpy.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_36d4d45e2183",
+   "covers": [
+    {
+     "skill": "x_tokenization_bpe_wordpiece",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ba6fa8f9041",
+   "title": "langchain decorators",
+   "role": "teach",
+   "ord": 316,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/langchain_decorators.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_1ba6fa8f9041",
+   "covers": [
+    {
+     "skill": "x_system_prompts",
+     "w": 0.5
+    },
+    {
+     "skill": "x_python_decorators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_61b6a1644e99",
+   "title": "langfair",
+   "role": "teach",
+   "ord": 317,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/langfair.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_61b6a1644e99",
+   "covers": [
+    {
+     "skill": "x_fairness_metrics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_569dde5b1a4d",
+   "title": "langfuse",
+   "role": "teach",
+   "ord": 318,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/langfuse.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_569dde5b1a4d",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.6
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d7448964a1f",
+   "title": "log10",
+   "role": "teach",
+   "ord": 321,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/log10.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9d7448964a1f",
+   "covers": [
+    {
+     "skill": "x_observability_logging",
+     "w": 0.5
+    },
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3508bc353e5e",
+   "title": "metal",
+   "role": "teach",
+   "ord": 323,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/metal.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_3508bc353e5e",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7b19b149a9d",
+   "title": "milvus",
+   "role": "teach",
+   "ord": 325,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/milvus.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_a7b19b149a9d",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a23152dd46cd",
+   "title": "mlflow tracking",
+   "role": "teach",
+   "ord": 328,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/mlflow_tracking.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_a23152dd46cd",
+   "covers": [
+    {
+     "skill": "x_experiment_tracking_mlflow",
+     "w": 0.7
+    },
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a73d412b253",
+   "title": "mongodb",
+   "role": "teach",
+   "ord": 331,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/mongodb.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2a73d412b253",
+   "covers": [
+    {
+     "skill": "x_nosql_mongodb",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cb9a342f126e",
+   "title": "mongodb atlas",
+   "role": "teach",
+   "ord": 332,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/mongodb_atlas.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_cb9a342f126e",
+   "covers": [
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.5
+    },
+    {
+     "skill": "x_nosql_mongodb",
+     "w": 0.3
+    },
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_993a042856ad",
+   "title": "motorhead",
+   "role": "teach",
+   "ord": 333,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/motorhead.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_993a042856ad",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a61d66eeb75",
+   "title": "nvidia",
+   "role": "teach",
+   "ord": 335,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/nvidia.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_8a61d66eeb75",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_832a2070608f",
+   "title": "oci",
+   "role": "teach",
+   "ord": 336,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/oci.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_832a2070608f",
+   "covers": [
+    {
+     "skill": "x_cloud_iam",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44f3cdef3fc2",
+   "title": "open agent spec",
+   "role": "teach",
+   "ord": 338,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/open_agent_spec.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_44f3cdef3fc2",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_53544bca9ab2",
+   "title": "oracleai",
+   "role": "teach",
+   "ord": 341,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/oracleai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_53544bca9ab2",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_938a8b487054",
+   "title": "parallel",
+   "role": "teach",
+   "ord": 343,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/parallel.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_938a8b487054",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d4095b479e6",
+   "title": "pinecone",
+   "role": "teach",
+   "ord": 345,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/pinecone.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_6d4095b479e6",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.8
+    },
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63240fa9011b",
+   "title": "plainid",
+   "role": "teach",
+   "ord": 347,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/plainid.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_63240fa9011b",
+   "covers": [
+    {
+     "skill": "x_auth_security_rbac",
+     "w": 0.5
+    },
+    {
+     "skill": "x_llm_evaluation_guardrails",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e93dae02ff86",
+   "title": "logging tracing portkey",
+   "role": "teach",
+   "ord": 349,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/portkey/logging_tracing_portkey.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e93dae02ff86",
+   "covers": [
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.7
+    },
+    {
+     "skill": "x_observability_logging",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_20ae0ad89276",
+   "title": "predictionguard",
+   "role": "teach",
+   "ord": 350,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/predictionguard.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_20ae0ad89276",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_guardrails",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_14df0100e3bc",
+   "title": "qdrant",
+   "role": "teach",
+   "ord": 352,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/qdrant.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_14df0100e3bc",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.7
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4bc6ff0cfcb",
+   "title": "redis",
+   "role": "teach",
+   "ord": 354,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/redis.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b4bc6ff0cfcb",
+   "covers": [
+    {
+     "skill": "x_nosql_redis",
+     "w": 0.6
+    },
+    {
+     "skill": "x_cache_aside",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b060e9c21f91",
+   "title": "remembrall",
+   "role": "teach",
+   "ord": 355,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/remembrall.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b060e9c21f91",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.5
+    },
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf4754e5daa3",
+   "title": "sap",
+   "role": "teach",
+   "ord": 358,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/sap.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_bf4754e5daa3",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a79a112574b",
+   "title": "tavily",
+   "role": "teach",
+   "ord": 362,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/tavily.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_1a79a112574b",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90f19baa313f",
+   "title": "timbr",
+   "role": "teach",
+   "ord": 364,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/timbr.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_90f19baa313f",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0baf7ed962f2",
+   "title": "toolbox",
+   "role": "teach",
+   "ord": 366,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/toolbox.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_0baf7ed962f2",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_687f01a49006",
+   "title": "trulens",
+   "role": "teach",
+   "ord": 368,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/trulens.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_687f01a49006",
+   "covers": [
+    {
+     "skill": "x_llm_as_judge",
+     "w": 0.4
+    },
+    {
+     "skill": "x_observability_tracing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af1c33ced0b0",
+   "title": "typesafe",
+   "role": "teach",
+   "ord": 369,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/typesafe.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_af1c33ced0b0",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e7c78ebfb702",
+   "title": "voyageai",
+   "role": "teach",
+   "ord": 372,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/voyageai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e7c78ebfb702",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.6
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d6be545085a0",
+   "title": "weaviate",
+   "role": "teach",
+   "ord": 373,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/weaviate.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d6be545085a0",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.7
+    },
+    {
+     "skill": "x_apis_graphql",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dfec12fc2d1f",
+   "title": "yeagerai",
+   "role": "teach",
+   "ord": 375,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/providers/yeagerai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_dfec12fc2d1f",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5505d6e335d7",
+   "title": "azure ai search",
+   "role": "teach",
+   "ord": 377,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/azure_ai_search.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_5505d6e335d7",
+   "covers": [
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.5
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f49d72309307",
+   "title": "bedrock",
+   "role": "teach",
+   "ord": 378,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/bedrock.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f49d72309307",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87d32e817c84",
+   "title": "box",
+   "role": "teach",
+   "ord": 379,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/box.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_87d32e817c84",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b207655d592b",
+   "title": "cohere reranker",
+   "role": "teach",
+   "ord": 380,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/cohere-reranker.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b207655d592b",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.7
+    },
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0574f936868b",
+   "title": "cohere",
+   "role": "teach",
+   "ord": 381,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/cohere.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_0574f936868b",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2f6db40b05ee",
+   "title": "egnyte",
+   "role": "teach",
+   "ord": 382,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/egnyte.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2f6db40b05ee",
+   "covers": [
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f9daf6f7183",
+   "title": "elasticsearch retriever",
+   "role": "teach",
+   "ord": 383,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/elasticsearch_retriever.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_5f9daf6f7183",
+   "covers": [
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.5
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_034839e30da8",
+   "title": "google drive",
+   "role": "teach",
+   "ord": 384,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/google_drive.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_034839e30da8",
+   "covers": [
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.4
+    },
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8f2482f0e5b",
+   "title": "google vertex ai search",
+   "role": "teach",
+   "ord": 385,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/google_vertex_ai_search.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e8f2482f0e5b",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    },
+    {
+     "skill": "x_gcp_vertex_ai",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a4b7c753571",
+   "title": "graph rag",
+   "role": "teach",
+   "ord": 386,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/graph_rag.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9a4b7c753571",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_268dd3e19bb1",
+   "title": "ibm watsonx ranker",
+   "role": "teach",
+   "ord": 387,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/ibm_watsonx_ranker.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_268dd3e19bb1",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_23ae4a3cc3c4",
+   "title": "mongodb atlas",
+   "role": "teach",
+   "ord": 389,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/mongodb_atlas.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_23ae4a3cc3c4",
+   "covers": [
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.6
+    },
+    {
+     "skill": "x_nosql_mongodb",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ebf156eaf88d",
+   "title": "nvidia",
+   "role": "teach",
+   "ord": 390,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/nvidia.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ebf156eaf88d",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2901192cf478",
+   "title": "parallel",
+   "role": "teach",
+   "ord": 391,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/parallel.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2901192cf478",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_923d80749d6e",
+   "title": "perplexity search",
+   "role": "teach",
+   "ord": 392,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/perplexity_search.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_923d80749d6e",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d249d9e2e9d",
+   "title": "pinecone rerank",
+   "role": "teach",
+   "ord": 393,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/pinecone_rerank.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_1d249d9e2e9d",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.7
+    },
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5fbbea919bbe",
+   "title": "ragatouille",
+   "role": "teach",
+   "ord": 394,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/retrievers/ragatouille.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_5fbbea919bbe",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.6
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e74b44f9fe4",
+   "title": "markdown header metadata splitter",
+   "role": "teach",
+   "ord": 401,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/splitters/markdown_header_metadata_splitter.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9e74b44f9fe4",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8fe68444ae37",
+   "title": "recursive json splitter",
+   "role": "teach",
+   "ord": 402,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/splitters/recursive_json_splitter.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_8fe68444ae37",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_326f092c63e0",
+   "title": "split html",
+   "role": "teach",
+   "ord": 403,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/splitters/split_html.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_326f092c63e0",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4fcf87a22e46",
+   "title": "astradb",
+   "role": "teach",
+   "ord": 404,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/stores/astradb.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_4fcf87a22e46",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8aefdfb0c51",
+   "title": "bigtable",
+   "role": "teach",
+   "ord": 405,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/stores/bigtable.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_c8aefdfb0c51",
+   "covers": [
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff8b1414cf0c",
+   "title": "elasticsearch",
+   "role": "teach",
+   "ord": 406,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/stores/elasticsearch.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ff8b1414cf0c",
+   "covers": [
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cache_aside",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9b52365c512",
+   "title": "in memory",
+   "role": "teach",
+   "ord": 408,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/stores/in_memory.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e9b52365c512",
+   "covers": [
+    {
+     "skill": "x_nosql_redis",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cache_aside",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80bcd43a3d9e",
+   "title": "index",
+   "role": "teach",
+   "ord": 409,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/stores/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_80bcd43a3d9e",
+   "covers": [
+    {
+     "skill": "x_cache_aside",
+     "w": 0.4
+    },
+    {
+     "skill": "x_nosql_redis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48fe6fb8d7e4",
+   "title": "openviking",
+   "role": "teach",
+   "ord": 410,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/stores/openviking.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_48fe6fb8d7e4",
+   "covers": [
+    {
+     "skill": "x_agents_memory",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_733603697256",
+   "title": "azure ai",
+   "role": "teach",
+   "ord": 412,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/azure_ai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_733603697256",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_afde5111e9f7",
+   "title": "azure ai services",
+   "role": "teach",
+   "ord": 413,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/azure_ai_services.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_afde5111e9f7",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e8a35489557",
+   "title": "azure logic apps",
+   "role": "teach",
+   "ord": 415,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/azure_logic_apps.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9e8a35489557",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46d50b115cb1",
+   "title": "bedrock agentcore web search",
+   "role": "teach",
+   "ord": 418,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/bedrock_agentcore_web_search.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_46d50b115cb1",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e3d22414bcc3",
+   "title": "cdp agentkit",
+   "role": "teach",
+   "ord": 419,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/cdp_agentkit.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e3d22414bcc3",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ef7d3e6d107",
+   "title": "composio",
+   "role": "teach",
+   "ord": 420,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/composio.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_5ef7d3e6d107",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    },
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_173590258b31",
+   "title": "databricks",
+   "role": "teach",
+   "ord": 421,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/databricks.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_173590258b31",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    },
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1526d947348",
+   "title": "discord",
+   "role": "teach",
+   "ord": 422,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/discord.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b1526d947348",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96d042c17e39",
+   "title": "exa search",
+   "role": "teach",
+   "ord": 423,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/exa_search.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_96d042c17e39",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c046548cbc8e",
+   "title": "google calendar",
+   "role": "teach",
+   "ord": 424,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/google_calendar.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_c046548cbc8e",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_357e1d4b4144",
+   "title": "google drive",
+   "role": "teach",
+   "ord": 426,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/google_drive.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_357e1d4b4144",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    },
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_928fd51adbcc",
+   "title": "google gmail",
+   "role": "teach",
+   "ord": 427,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/google_gmail.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_928fd51adbcc",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    },
+    {
+     "skill": "x_oauth_2_0",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5458f9eab51",
+   "title": "google imagen",
+   "role": "teach",
+   "ord": 428,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/google_imagen.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f5458f9eab51",
+   "covers": [
+    {
+     "skill": "x_diffusion_models",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9bc996eec73",
+   "title": "google search",
+   "role": "teach",
+   "ord": 429,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/google_search.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e9bc996eec73",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e71755050152",
+   "title": "ibm watsonx",
+   "role": "teach",
+   "ord": 430,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/ibm_watsonx.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e71755050152",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4c08cd25f19",
+   "title": "ibm watsonx sql",
+   "role": "teach",
+   "ord": 431,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/ibm_watsonx_sql.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b4c08cd25f19",
+   "covers": [
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.4
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    },
+    {
+     "skill": "x_sql_injection",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2ee333a6a63",
+   "title": "index",
+   "role": "teach",
+   "ord": 432,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e2ee333a6a63",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9fa370b34ef8",
+   "title": "mcp toolbox",
+   "role": "teach",
+   "ord": 433,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/mcp_toolbox.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9fa370b34ef8",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e538c79e4b26",
+   "title": "oracleai",
+   "role": "teach",
+   "ord": 434,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/oracleai.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e538c79e4b26",
+   "covers": [
+    {
+     "skill": "x_nlp_tasks_summarization",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f6001022818",
+   "title": "parallel extract",
+   "role": "teach",
+   "ord": 435,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/parallel_extract.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_1f6001022818",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1f2a73f54dea",
+   "title": "parallel findall",
+   "role": "teach",
+   "ord": 436,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/parallel_findall.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_1f2a73f54dea",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9dc01d0ddcb3",
+   "title": "parallel search",
+   "role": "teach",
+   "ord": 438,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/parallel_search.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9dc01d0ddcb3",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e3a5f1caf53b",
+   "title": "parallel task",
+   "role": "teach",
+   "ord": 439,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/parallel_task.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e3a5f1caf53b",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9076705bcb29",
+   "title": "perplexity search",
+   "role": "teach",
+   "ord": 440,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/perplexity_search.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9076705bcb29",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4ef447f85bd",
+   "title": "privy",
+   "role": "teach",
+   "ord": 441,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/privy.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f4ef447f85bd",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_759964a0aafd",
+   "title": "stagehand",
+   "role": "teach",
+   "ord": 442,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/stagehand.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_759964a0aafd",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f0a282c2ddfe",
+   "title": "stripe",
+   "role": "teach",
+   "ord": 443,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/stripe.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f0a282c2ddfe",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe7cab1b7c1f",
+   "title": "tableau",
+   "role": "teach",
+   "ord": 444,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/tableau.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_fe7cab1b7c1f",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.4
+    },
+    {
+     "skill": "x_sql_aggregations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a777df4bda8",
+   "title": "tavily crawl",
+   "role": "teach",
+   "ord": 445,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/tavily_crawl.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2a777df4bda8",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e60d3f920a97",
+   "title": "tavily extract",
+   "role": "teach",
+   "ord": 446,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/tavily_extract.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e60d3f920a97",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32a7fcd2c342",
+   "title": "tavily map",
+   "role": "teach",
+   "ord": 447,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/tavily_map.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_32a7fcd2c342",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cb019b167375",
+   "title": "tavily search",
+   "role": "teach",
+   "ord": 448,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/tavily_search.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_cb019b167375",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_134cecda6c8a",
+   "title": "unstructured transform",
+   "role": "teach",
+   "ord": 449,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/unstructured_transform.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_134cecda6c8a",
+   "covers": [
+    {
+     "skill": "x_rag_chunking",
+     "w": 0.5
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6de934aa8f7c",
+   "title": "upstage groundedness check",
+   "role": "teach",
+   "ord": 450,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/tools/upstage_groundedness_check.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_6de934aa8f7c",
+   "covers": [
+    {
+     "skill": "x_hallucination_detection",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9de20525c6a",
+   "title": "astradb",
+   "role": "teach",
+   "ord": 452,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/astradb.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_c9de20525c6a",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.6
+    },
+    {
+     "skill": "x_nosql_cassandra",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4e4b0e2e7b02",
+   "title": "azure cosmos db mongo vcore",
+   "role": "teach",
+   "ord": 453,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/azure_cosmos_db_mongo_vcore.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_4e4b0e2e7b02",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_nosql_mongodb",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_098dd89e5a1d",
+   "title": "azure cosmos db no sql",
+   "role": "teach",
+   "ord": 454,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/azure_cosmos_db_no_sql.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_098dd89e5a1d",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ec617a10edc",
+   "title": "azure db for postgresql",
+   "role": "teach",
+   "ord": 455,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/azure_db_for_postgresql.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_4ec617a10edc",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3b560c3cad5",
+   "title": "azuresearch",
+   "role": "teach",
+   "ord": 456,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/azuresearch.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b3b560c3cad5",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.6
+    },
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3af0e85a79f2",
+   "title": "chroma",
+   "role": "teach",
+   "ord": 457,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/chroma.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_3af0e85a79f2",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_059787d24214",
+   "title": "databricks vector search",
+   "role": "teach",
+   "ord": 458,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/databricks_vector_search.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_059787d24214",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f151c99d7d35",
+   "title": "elasticsearch",
+   "role": "teach",
+   "ord": 459,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/elasticsearch.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f151c99d7d35",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac2cb018400e",
+   "title": "google alloydb",
+   "role": "teach",
+   "ord": 460,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/google_alloydb.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ac2cb018400e",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f90c4e301980",
+   "title": "google bigquery vector search",
+   "role": "teach",
+   "ord": 461,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/google_bigquery_vector_search.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f90c4e301980",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d5e9ae504ed",
+   "title": "google cloud sql mysql",
+   "role": "teach",
+   "ord": 462,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/google_cloud_sql_mysql.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_5d5e9ae504ed",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_relational_dbs_mysql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa7113647f0b",
+   "title": "google cloud sql pg",
+   "role": "teach",
+   "ord": 463,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/google_cloud_sql_pg.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_aa7113647f0b",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d82a71d08c98",
+   "title": "google firestore",
+   "role": "teach",
+   "ord": 464,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/google_firestore.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d82a71d08c98",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9280c2fcd53",
+   "title": "google memorystore redis",
+   "role": "teach",
+   "ord": 465,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/google_memorystore_redis.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f9280c2fcd53",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_nosql_redis",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d83bea52d65",
+   "title": "google spanner",
+   "role": "teach",
+   "ord": 466,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/google_spanner.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2d83bea52d65",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_big_data_sql",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa9c1c636cc2",
+   "title": "google vertex ai feature store",
+   "role": "teach",
+   "ord": 467,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/google_vertex_ai_feature_store.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_aa9c1c636cc2",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_gcp_vertex_ai",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9dd3f18be94",
+   "title": "google vertex ai vector search",
+   "role": "teach",
+   "ord": 468,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/google_vertex_ai_vector_search.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_a9dd3f18be94",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.6
+    },
+    {
+     "skill": "x_gcp_vertex_ai",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d9a142f99f7",
+   "title": "in memory",
+   "role": "teach",
+   "ord": 469,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/in_memory.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9d9a142f99f7",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.6
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e34750a283de",
+   "title": "index",
+   "role": "teach",
+   "ord": 470,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/index.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e34750a283de",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b934716e9a07",
+   "title": "memorydb",
+   "role": "teach",
+   "ord": 471,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/memorydb.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_b934716e9a07",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_nosql_redis",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_47c0b8e5e1d6",
+   "title": "milvus",
+   "role": "teach",
+   "ord": 472,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/milvus.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_47c0b8e5e1d6",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0d4e102617c",
+   "title": "mongodb atlas",
+   "role": "teach",
+   "ord": 473,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/mongodb_atlas.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_e0d4e102617c",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_nosql_mongodb",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aac7a39ed25f",
+   "title": "neo4jvector",
+   "role": "teach",
+   "ord": 474,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/neo4jvector.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_aac7a39ed25f",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_rag_embeddings",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_58e34f17e51b",
+   "title": "oracle",
+   "role": "teach",
+   "ord": 475,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/oracle.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_58e34f17e51b",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_145199a96b09",
+   "title": "pgvector",
+   "role": "teach",
+   "ord": 476,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/pgvector.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_145199a96b09",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f2aa06a722f5",
+   "title": "pgvectorstore",
+   "role": "teach",
+   "ord": 477,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/pgvectorstore.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_f2aa06a722f5",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.4
+    },
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.4
+    },
+    {
+     "skill": "x_relational_dbs_postgresql",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_28bcefdf3db5",
+   "title": "pinecone",
+   "role": "teach",
+   "ord": 478,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/pinecone.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_28bcefdf3db5",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93b626d5eee6",
+   "title": "pinecone sparse",
+   "role": "teach",
+   "ord": 479,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/pinecone_sparse.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_93b626d5eee6",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cbda5576527a",
+   "title": "qdrant",
+   "role": "teach",
+   "ord": 480,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/qdrant.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_cbda5576527a",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_hybrid_search",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9fc5349d3b1f",
+   "title": "redis",
+   "role": "teach",
+   "ord": 481,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/redis.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_9fc5349d3b1f",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_nosql_redis",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2896cde04746",
+   "title": "s3 vectors",
+   "role": "teach",
+   "ord": 482,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/s3_vectors.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_2896cde04746",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cloud_s3",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_57b8fdc2eb2b",
+   "title": "sap hanavector",
+   "role": "teach",
+   "ord": 483,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/sap_hanavector.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_57b8fdc2eb2b",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_913c8d043b6f",
+   "title": "turbopuffer",
+   "role": "teach",
+   "ord": 484,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/turbopuffer.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_913c8d043b6f",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a22312c53eac",
+   "title": "valkey",
+   "role": "teach",
+   "ord": 485,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/valkey.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_a22312c53eac",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.5
+    },
+    {
+     "skill": "x_cache_aside",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba85140b083f",
+   "title": "weaviate",
+   "role": "teach",
+   "ord": 486,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/integrations/vectorstores/weaviate.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_ba85140b083f",
+   "covers": [
+    {
+     "skill": "x_vector_dbs_faiss_pinecone_pgvector",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d052e616d350",
+   "title": "langchain mcp adapters",
+   "role": "teach",
+   "ord": 487,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/migrate/langchain-mcp-adapters.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_d052e616d350",
+   "covers": [
+    {
+     "skill": "x_agents_mcp",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cee1261acc8b",
+   "title": "langchain v1",
+   "role": "teach",
+   "ord": 488,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/migrate/langchain-v1.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_cee1261acc8b",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_850734ac40a8",
+   "title": "langgraph supervisor",
+   "role": "teach",
+   "ord": 489,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/migrate/langgraph-supervisor.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_850734ac40a8",
+   "covers": [
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.6
+    },
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_088ec47c1bf6",
+   "title": "langgraph v1",
+   "role": "teach",
+   "ord": 490,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/migrate/langgraph-v1.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_088ec47c1bf6",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a06bb39c431f",
+   "title": "langchain v1",
+   "role": "teach",
+   "ord": 492,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/releases/langchain-v1.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_a06bb39c431f",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9d1f39364f4",
+   "title": "langgraph v1",
+   "role": "teach",
+   "ord": 493,
+   "url": "https://github.com/langchain-ai/docs/blob/8740a06595c90320c2377065af572425f0aee4d4/src/oss/python/releases/langgraph-v1.mdx",
+   "licence": "MIT",
+   "from_source": "xsrc_a9d1f39364f4",
+   "covers": [
+    {
+     "skill": "x_agent_frameworks_langchain_llamaindex",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+  "course_id": "CSX30",
+  "course_name": "Agile Computing",
+  "course_type": "DE",
+  "semester": 6,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "scrum", "name": "Scrum", "source": "syllabus", "children": [
+      {"id": "agile_manifesto", "name": "Agile manifesto and principles", "source": "syllabus"},
+      {"id": "agile_vs_waterfall", "name": "Agile vs. plan-driven development", "requires": ["agile_manifesto"]},
+      {"id": "scrum_roles", "name": "Scrum roles: product owner, scrum master, team", "source": "syllabus", "requires": ["agile_manifesto"]},
+      {"id": "scrum_artifacts", "name": "Scrum artifacts: product backlog, sprint backlog, increment", "source": "syllabus", "requires": ["scrum_roles"]},
+      {"id": "scrum_events", "name": "Scrum events: sprint, planning, daily scrum, review, retrospective", "source": "syllabus", "requires": ["scrum_artifacts"]}
+    ]},
+    {"id": "extreme_programming", "name": "Extreme Programming", "source": "syllabus", "children": [
+      {"id": "lean_principles", "name": "Lean principles and eliminating waste", "source": "syllabus", "requires": ["agile_manifesto"]},
+      {"id": "kanban_boards_wip", "name": "Kanban boards, WIP limits and flow", "source": "syllabus", "requires": ["lean_principles"]},
+      {"id": "tdd", "name": "Test-driven development", "source": "syllabus", "requires": ["c_function_definition_call"]},
+      {"id": "pair_programming", "name": "Pair programming", "source": "syllabus"},
+      {"id": "continuous_integration_refactoring", "name": "Continuous integration and refactoring", "requires": ["tdd"]}
+    ]},
+    {"id": "agile_estimation_planning", "name": "Agile estimation, planning and scaling", "source": "inferred", "children": [
+      {"id": "user_stories", "name": "User stories and acceptance criteria", "requires": ["scrum_artifacts"]},
+      {"id": "story_points_estimation", "name": "Story points and planning poker", "source": "syllabus", "requires": ["user_stories"]},
+      {"id": "release_sprint_planning", "name": "Velocity, release and sprint planning", "source": "syllabus", "requires": ["story_points_estimation"]},
+      {"id": "scaling_frameworks", "name": "Scaling frameworks: SAFe, LeSS, Scrum of Scrums", "source": "syllabus", "requires": ["scrum_events"]}
+    ]},
+    {"id": "agile_testing_qa", "name": "Agile testing and quality assurance", "source": "syllabus", "children": [
+      {"id": "agile_testing_quadrants", "name": "Agile testing quadrants and the test pyramid", "source": "syllabus", "requires": ["tdd"]},
+      {"id": "bdd_acceptance_testing", "name": "Behaviour-driven and acceptance testing", "requires": ["user_stories", "agile_testing_quadrants"]}
+    ]},
+    {"id": "agile_leadership_metrics", "name": "Agile leadership, culture and metrics", "source": "syllabus", "children": [
+      {"id": "servant_leadership", "name": "Servant leadership and self-organising teams", "source": "syllabus", "requires": ["scrum_roles"]},
+      {"id": "agile_metrics", "name": "Burndown charts, velocity, lead and cycle time", "source": "syllabus", "requires": ["release_sprint_planning", "kanban_boards_wip"]},
+      {"id": "continuous_improvement", "name": "Retrospectives and continuous improvement", "source": "syllabus", "requires": ["scrum_events"]},
+      {"id": "agile_tools_case_studies", "name": "Agile project tools and case studies", "source": "syllabus", "requires": ["agile_metrics"]}
+    ]}
+  ]
+}

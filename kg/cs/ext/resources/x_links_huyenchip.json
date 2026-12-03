@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_huyenchip",
+  "name": "huyenchip (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:huyenchip"
+ },
+ "resources": [
+  {
+   "id": "r_44a458a75069",
+   "title": "Machine Learning Interviews book (Chip Huyen)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://huyenchip.com/ml-interviews-book/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_ml_fundamentals",
+     "w": 0.4
+    },
+    {
+     "skill": "x_end_to_end_ml_design",
+     "w": 0.3
+    },
+    {
+     "skill": "x_statistics_questions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

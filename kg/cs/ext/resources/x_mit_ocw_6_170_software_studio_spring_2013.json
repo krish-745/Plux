@@ -1,0 +1,837 @@
+{
+ "course": {
+  "id": "x_mit_ocw_6_170_software_studio_spring_2013",
+  "name": "Software Studio",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:6-170-software-studio-spring-2013"
+ },
+ "resources": [
+  {
+   "id": "r_bc83914b39fd",
+   "title": "Recitation 1: Git",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_rec1-git/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bc83914b39fd",
+   "covers": [
+    {
+     "skill": "version_control_git",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6bbfa56c53df",
+   "title": "Recitation 4: Sessions and Authentication",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_rec4-sessauth/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6bbfa56c53df",
+   "covers": [
+    {
+     "skill": "x_sessions_and_cookies",
+     "w": 0.5
+    },
+    {
+     "skill": "x_auth_jwt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_344b38555149",
+   "title": "Recitation 5: HTML & CSS",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_rec5-htmlcss/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_344b38555149",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.4
+    },
+    {
+     "skill": "x_css_flexbox_grid",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc0b4cef97f0",
+   "title": "Recitation 6: jQuery",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_rec6-jquery/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dc0b4cef97f0",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_200637a8305e",
+   "title": "Recitation 7: Rails Security",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_rec7-railssec/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_200637a8305e",
+   "covers": [
+    {
+     "skill": "x_web_security_xss",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43b0f96538bc",
+   "title": "Recitation 7 Slides: Some Best Practices in Rails Security",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_rec7-railssecs/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_43b0f96538bc",
+   "covers": [
+    {
+     "skill": "x_web_security_xss",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b3f4d72710a",
+   "title": "Recitation 8: Rails Testing",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_rec8-railstes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3b3f4d72710a",
+   "covers": [
+    {
+     "skill": "testing_levels",
+     "w": 0.5
+    },
+    {
+     "skill": "black_white_box_testing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63e265bda196",
+   "title": "CORS and JS Snippets",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/pages/projects/project-1-web-analytics/cors-and-js-snippets/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_63e265bda196",
+   "covers": [
+    {
+     "skill": "x_web_security_csrf",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68b0426aa93b",
+   "title": "Project 2: Shopping Cart",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/pages/projects/project-2-shopping-cart/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_68b0426aa93b",
+   "covers": [
+    {
+     "skill": "x_sessions_and_cookies",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d535e20c8b48",
+   "title": "Project 3: Network Stickies",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/pages/projects/project-3-network-stickies/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d535e20c8b48",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d8e65b2145d2",
+   "title": "Ajax: Engage App",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_49-asyn-app/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d8e65b2145d2",
+   "covers": [
+    {
+     "skill": "x_promises_async_await",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_54d3f5fd0b7a",
+   "title": "Ajax: Introduction",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_47-asyn-intro/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_54d3f5fd0b7a",
+   "covers": [
+    {
+     "skill": "x_promises_async_await",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d370c6c1ef1c",
+   "title": "Analyzing Origins",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_58-anal-ogn/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d370c6c1ef1c",
+   "covers": [
+    {
+     "skill": "x_web_security_csrf",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0800d43a814c",
+   "title": "Code Review: Project 1",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_31-p1-cod-rw/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0800d43a814c",
+   "covers": [
+    {
+     "skill": "coding_standards_reviews",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a31f5f2c372",
+   "title": "Cross Site Request Forgery, Revisited",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_56-sec-rev/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6a31f5f2c372",
+   "covers": [
+    {
+     "skill": "x_web_security_xss",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_19a162df500e",
+   "title": "Document Object Model",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_06-dc-objt-mod/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_19a162df500e",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.7
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d9d2de79403",
+   "title": "DOM: Events & Listeners",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_45-dom-list/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8d9d2de79403",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ca08c4a0d3d",
+   "title": "DOM: Intro",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_42-dom-intro/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4ca08c4a0d3d",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_365e0745b369",
+   "title": "DOM: Programming Idioms",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_43-dom-idioms/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_365e0745b369",
+   "covers": [
+    {
+     "skill": "x_dom_manipulation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34093ee6dea2",
+   "title": "DOM: Unobtrusive JavaScript",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_44-dom-unbtr/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_34093ee6dea2",
+   "covers": [
+    {
+     "skill": "gui_event_handling",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_faca217ee4e2",
+   "title": "Finishing the Origin Story",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_59-fini-story/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_faca217ee4e2",
+   "covers": [
+    {
+     "skill": "x_web_security_csrf",
+     "w": 0.5
+    },
+    {
+     "skill": "x_owasp_top_10",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b30ac5bdee49",
+   "title": "HTTP: Hypertext Transfer Protocol",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_07-http-prtcol/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b30ac5bdee49",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_565a4e872548",
+   "title": "JavaScript: Abstract Types",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_39-java-adts/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_565a4e872548",
+   "covers": [
+    {
+     "skill": "adt_interface_vs_implementation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7bd7b694b73a",
+   "title": "JavaScript: Functionals",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_37-java-func/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7bd7b694b73a",
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b98591075edb",
+   "title": "JavaScript: Functions, Scope & Closures",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_35-java-fn-cls/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b98591075edb",
+   "covers": [
+    {
+     "skill": "x_javascript_typescript_closures",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2dbccbb03bb8",
+   "title": "JavaScript: Intro",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_32-java-intro/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2dbccbb03bb8",
+   "covers": [
+    {
+     "skill": "pl_history_evolution",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31905f12cc83",
+   "title": "JavaScript: This & New Nasty Effects",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_41-java-nast/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_31905f12cc83",
+   "covers": [
+    {
+     "skill": "static_dynamic_scoping",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fcf65904f732",
+   "title": "JavaScript: Values & Types",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_33-java-types/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fcf65904f732",
+   "covers": [
+    {
+     "skill": "values_types",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39637393bf93",
+   "title": "JavaScript: Variables",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_34-java-var/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_39637393bf93",
+   "covers": [
+    {
+     "skill": "binding_lifetime",
+     "w": 0.5
+    },
+    {
+     "skill": "block_structure_scope",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_075df49fa244",
+   "title": "Model-View-Controller",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_11-mdl-vw-cntrl/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_075df49fa244",
+   "covers": [
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2efe724f3af",
+   "title": "Modularity & Dependences",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_09-mdlrty-dp/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e2efe724f3af",
+   "covers": [
+    {
+     "skill": "modular_design",
+     "w": 0.6
+    },
+    {
+     "skill": "coupling_cohesion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b4e9f879499",
+   "title": "Object Models: Transformations",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_24-objt-mdl-tns/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5b4e9f879499",
+   "covers": [
+    {
+     "skill": "data_design",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1eaf51c8ee3",
+   "title": "Rails Models: Classes and Tables",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_23-rails-model/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b1eaf51c8ee3",
+   "covers": [
+    {
+     "skill": "x_er_modelling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6875fd80d4e",
+   "title": "RESTful APIs",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_13-restful-ser/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a6875fd80d4e",
+   "covers": [
+    {
+     "skill": "x_apis_rest",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_680bfaf765d4",
+   "title": "Security: Cross Site Attacks",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_53-sec-crs-ste/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_680bfaf765d4",
+   "covers": [
+    {
+     "skill": "x_web_security_xss",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0e0381123f98",
+   "title": "Security: Injection Attacks",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_52-sec-inj/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0e0381123f98",
+   "covers": [
+    {
+     "skill": "x_web_security_xss",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_86aa4314309d",
+   "title": "Software Development Processes",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_54-devel-proce/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_86aa4314309d",
+   "covers": [
+    {
+     "skill": "process_models",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7ec42481148",
+   "title": "Structure of the Web",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_03-www-struct/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c7ec42481148",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e0b7553a9cc",
+   "title": "The Domain Name System",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_05-dmn-names/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1e0b7553a9cc",
+   "covers": [
+    {
+     "skill": "x_http_https",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51cebf5addcb",
+   "title": "Ajax: Examples",
+   "role": "practice",
+   "ord": 85,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_48-asyn-exam/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_51cebf5addcb",
+   "covers": [
+    {
+     "skill": "x_promises_async_await",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8cab00fdcfc",
+   "title": "DOM: Star Rating Widget Example",
+   "role": "practice",
+   "ord": 86,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_46-dom-stars/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f8cab00fdcfc",
+   "covers": [
+    {
+     "skill": "gui_event_handling",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3a9cf1e7a37",
+   "title": "JavaScript: Closure Examples",
+   "role": "practice",
+   "ord": 90,
+   "url": "https://ocw.mit.edu/courses/6-170-software-studio-spring-2013/resources/mit6_170s13_36-java-cls-ex/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f3a9cf1e7a37",
+   "covers": [
+    {
+     "skill": "x_javascript_typescript_closures",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

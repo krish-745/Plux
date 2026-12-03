@@ -1,0 +1,278 @@
+{
+ "course_id": "MEX45",
+ "course_name": "Finite Element Method",
+ "course_type": "DE",
+ "semester": 8,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "fem_basic_concepts",
+   "name": "Basic Concepts",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fem_weak_and_bilinear_forms",
+     "name": "Weak formulation of a differential equation with linear and bilinear forms",
+     "source": "syllabus"
+    },
+    {
+     "id": "fem_weighted_residual_galerkin",
+     "name": "Weighted residual methods: collocation, subdomain, least squares and Galerkin",
+     "source": "syllabus",
+     "requires": [
+      "fem_weak_and_bilinear_forms"
+     ]
+    },
+    {
+     "id": "fem_variational_formulation",
+     "name": "Variational formulation and stationary functionals",
+     "source": "syllabus",
+     "requires": [
+      "variational_principle_intro",
+      "fem_weak_and_bilinear_forms"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem_one_dimensional_problems",
+   "name": "One Dimensional Problems",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fem_second_order_1d_bvp",
+     "name": "Second-order differential equations in one dimension",
+     "source": "syllabus",
+     "requires": [
+      "finite_difference_bvp"
+     ]
+    },
+    {
+     "id": "fem_linear_quadratic_shape_functions",
+     "name": "Linear and quadratic shape functions",
+     "source": "syllabus",
+     "requires": [
+      "fem_second_order_1d_bvp"
+     ]
+    },
+    {
+     "id": "fem_assembly_global_stiffness",
+     "name": "Local and global stiffness matrices and their assembly",
+     "source": "syllabus",
+     "requires": [
+      "fem_linear_quadratic_shape_functions"
+     ]
+    },
+    {
+     "id": "fem_penalty_multipoint_bcs",
+     "name": "Imposing boundary conditions by the penalty approach and multipoint constraints",
+     "source": "syllabus",
+     "requires": [
+      "fem_assembly_global_stiffness"
+     ]
+    },
+    {
+     "id": "fem_1d_solid_heat_fluid",
+     "name": "One-dimensional solid mechanics, heat and fluid problems, including axisymmetric problems",
+     "source": "syllabus",
+     "requires": [
+      "fem_assembly_global_stiffness"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem_trusses_beams_frames",
+   "name": "Trusses, Beams and Frames",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fem_plane_truss_element",
+     "name": "Plane truss element in local and global coordinates",
+     "source": "syllabus",
+     "requires": [
+      "truss_method_of_joints"
+     ]
+    },
+    {
+     "id": "fem_truss_stress_thermal",
+     "name": "Stress and temperature effects in truss members",
+     "source": "syllabus",
+     "requires": [
+      "fem_plane_truss_element"
+     ]
+    },
+    {
+     "id": "fem_euler_bernoulli_beam_element",
+     "name": "Euler-Bernoulli beam element with Hermite cubic shape functions",
+     "source": "syllabus",
+     "requires": [
+      "flexure_composite_pure_bending"
+     ]
+    },
+    {
+     "id": "fem_frame_element",
+     "name": "Frame element combining truss and beam action",
+     "source": "syllabus",
+     "requires": [
+      "fem_plane_truss_element",
+      "fem_euler_bernoulli_beam_element"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem_eigenvalue_time_dependent",
+   "name": "Eigenvalue and time-dependent problems",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fem_eigenvalue_formulation",
+     "name": "Eigenvalue formulation of FEM models for natural frequencies",
+     "source": "syllabus",
+     "requires": [
+      "natural_frequencies_mode_shapes",
+      "eigenvalues_eigenvectors"
+     ]
+    },
+    {
+     "id": "fem_semidiscrete_models",
+     "name": "Semidiscrete finite element models of time-dependent problems",
+     "source": "syllabus",
+     "requires": [
+      "ode_systems"
+     ]
+    },
+    {
+     "id": "fem_time_approximation_schemes",
+     "name": "Time approximation schemes for semidiscrete models",
+     "source": "syllabus",
+     "requires": [
+      "euler_forward_method",
+      "fem_dynamic_transient_response"
+     ]
+    },
+    {
+     "id": "fem_time_step_stability",
+     "name": "Stability of time-stepping and the step-size limit",
+     "source": "inferred",
+     "requires": [
+      "stiff_odes_stability"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem_two_dimensional_problems",
+   "name": "Two Dimensional Problems",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fem_single_variable_2d",
+     "name": "Single-variable problems in two dimensions",
+     "source": "syllabus",
+     "requires": [
+      "gradient_divergence_curl"
+     ]
+    },
+    {
+     "id": "fem_constant_strain_triangle",
+     "name": "Constant strain triangle element",
+     "source": "syllabus",
+     "requires": [
+      "fem_single_variable_2d",
+      "fem_element_types"
+     ]
+    },
+    {
+     "id": "fem_isoparametric_elements",
+     "name": "Isoparametric formulation, master elements and six-node and nine-node elements",
+     "source": "syllabus",
+     "requires": [
+      "jacobians"
+     ]
+    },
+    {
+     "ref": "gauss_quadrature"
+    },
+    {
+     "ref": "fem_error_convergence"
+    }
+   ]
+  },
+  {
+   "id": "fem_scalar_field_problems",
+   "name": "Scalar Field Problems",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fem_torsion_prandtl",
+     "name": "Torsion of a bar as a scalar field problem",
+     "source": "syllabus",
+     "requires": [
+      "saint_venant_prandtl_torsion"
+     ]
+    },
+    {
+     "id": "fem_heat_conduction_thin_fins",
+     "name": "Heat conduction and thin-fin heat transfer",
+     "source": "syllabus",
+     "requires": [
+      "fin_temperature_heat_loss",
+      "conduction_fourier_law_1d"
+     ]
+    },
+    {
+     "id": "fem_potential_flow",
+     "name": "Potential flow as a scalar field problem",
+     "source": "syllabus",
+     "requires": [
+      "velocity_potential"
+     ]
+    },
+    {
+     "id": "fem_essential_bcs_2d",
+     "name": "Imposing essential boundary conditions in scalar field problems",
+     "source": "syllabus",
+     "requires": [
+      "fem_penalty_multipoint_bcs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fem_elasticity_viscous_flow",
+   "name": "Elasticity and Viscous Incompressible Flow Problems",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "generalised_hookes_law_isotropic"
+    },
+    {
+     "ref": "plane_stress_plane_strain"
+    },
+    {
+     "ref": "strain_tensor_components"
+    },
+    {
+     "id": "fem_velocity_pressure_formulation",
+     "name": "Velocity-pressure formulation of incompressible viscous flow",
+     "source": "syllabus",
+     "requires": [
+      "cfd_governing_equations_boundary_conditions"
+     ]
+    },
+    {
+     "id": "fem_lmm_pm_incompressibility",
+     "name": "Lagrange multiplier and penalty models of incompressibility",
+     "source": "syllabus",
+     "requires": [
+      "fem_velocity_pressure_formulation",
+      "lagrange_multipliers"
+     ]
+    }
+   ]
+  }
+ ]
+}

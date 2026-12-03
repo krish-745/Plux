@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "x_links_stratascratch",
+  "name": "stratascratch (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:stratascratch"
+ },
+ "resources": [
+  {
+   "id": "r_a6776f9e1636",
+   "title": "StrataScratch data interview questions",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://www.stratascratch.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_joins",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.2
+    },
+    {
+     "skill": "sql_subqueries",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

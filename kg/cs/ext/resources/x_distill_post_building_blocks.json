@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_distill_post_building_blocks",
+  "name": "Distill: building blocks",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--building-blocks"
+ },
+ "resources": [
+  {
+   "id": "r_1f1c929b3afd",
+   "title": "AttributionSpatial",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/distillpub/post--building-blocks/blob/101b566dc08510535059a9b458c75f107daece27/src/diagrams/AttributionSpatial.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1f1c929b3afd",
+   "covers": [
+    {
+     "skill": "x_feature_importance",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

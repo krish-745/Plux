@@ -1,0 +1,232 @@
+{
+ "course": {
+  "id": "x_swcarpentry_sql_novice_survey",
+  "name": "Software Carpentry: Databases and SQL",
+  "url": null,
+  "licence": null,
+  "item": "swcarpentry:sql-novice-survey"
+ },
+ "resources": [
+  {
+   "id": "r_dbbf9a9b4d2b",
+   "title": "01 select",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/swcarpentry/sql-novice-survey/blob/690c506ced52644813d2e7709aa7a2d70226ca66/episodes/01-select.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dbbf9a9b4d2b",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c40019c1607c",
+   "title": "02 sort dup",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/swcarpentry/sql-novice-survey/blob/690c506ced52644813d2e7709aa7a2d70226ca66/episodes/02-sort-dup.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c40019c1607c",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c60e7f76b5d8",
+   "title": "03 filter",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/swcarpentry/sql-novice-survey/blob/690c506ced52644813d2e7709aa7a2d70226ca66/episodes/03-filter.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c60e7f76b5d8",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4934c15552c9",
+   "title": "04 calc",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/swcarpentry/sql-novice-survey/blob/690c506ced52644813d2e7709aa7a2d70226ca66/episodes/04-calc.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4934c15552c9",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_059f4b2a0bca",
+   "title": "05 null",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/swcarpentry/sql-novice-survey/blob/690c506ced52644813d2e7709aa7a2d70226ca66/episodes/05-null.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_059f4b2a0bca",
+   "covers": [
+    {
+     "skill": "x_null_three_valued_logic",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd401da73490",
+   "title": "06 agg",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/swcarpentry/sql-novice-survey/blob/690c506ced52644813d2e7709aa7a2d70226ca66/episodes/06-agg.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cd401da73490",
+   "covers": [
+    {
+     "skill": "sql_aggregation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7da156ef0c76",
+   "title": "07 join",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/swcarpentry/sql-novice-survey/blob/690c506ced52644813d2e7709aa7a2d70226ca66/episodes/07-join.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7da156ef0c76",
+   "covers": [
+    {
+     "skill": "sql_joins",
+     "w": 0.8
+    },
+    {
+     "skill": "relations_keys",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aaf09287ba78",
+   "title": "08 hygiene",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/swcarpentry/sql-novice-survey/blob/690c506ced52644813d2e7709aa7a2d70226ca66/episodes/08-hygiene.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_aaf09287ba78",
+   "covers": [
+    {
+     "skill": "normal_forms_1nf_3nf",
+     "w": 0.5
+    },
+    {
+     "skill": "relations_keys",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d65202850874",
+   "title": "09 create",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/swcarpentry/sql-novice-survey/blob/690c506ced52644813d2e7709aa7a2d70226ca66/episodes/09-create.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d65202850874",
+   "covers": [
+    {
+     "skill": "sql_ddl",
+     "w": 0.6
+    },
+    {
+     "skill": "sql_dml",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a4059005ac1",
+   "title": "10 prog",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/swcarpentry/sql-novice-survey/blob/690c506ced52644813d2e7709aa7a2d70226ca66/episodes/10-prog.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5a4059005ac1",
+   "covers": [
+    {
+     "skill": "x_db_access_python",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_005c72173003",
+   "title": "11 prog R",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/swcarpentry/sql-novice-survey/blob/690c506ced52644813d2e7709aa7a2d70226ca66/episodes/11-prog-R.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_005c72173003",
+   "covers": [
+    {
+     "skill": "x_db_access_r",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

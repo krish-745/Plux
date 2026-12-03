@@ -1,0 +1,6 @@
+# The submission's single command (PS section 6): `docker compose up` at the repo root starts prototype 1.1
+# (Postgres with the graph seed, the API, the web app and Adminer). The project itself lives in prototype/compose.yaml;
+# the phase-0 scaffold this file used to hold is replaced (asked for by the product lead, 17 Nov).
+name: funda-p1
+include:
+  - prototype/compose.yaml

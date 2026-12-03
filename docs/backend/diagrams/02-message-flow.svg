@@ -1,0 +1,207 @@
+<svg xml:space="preserve" xmlns="http://www.w3.org/2000/svg" width="1610" height="1230" viewBox="0 0 1610 1230" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+    <style>
+      .t { fill:#1f2937; font-size:13px; } .s { fill:#475569; font-size:12px; } .d { font-size:12px; fill:#1f2937; }
+      .h { fill:#0f172a; font-size:15px; font-weight:600; } .H { fill:#0f172a; font-size:24px; font-weight:700; }
+      .sec { fill:#ffffff; stroke:#cbd5e1; stroke-width:1.5; }
+      .built { fill:#e7f5ec; stroke:#2e8b57; stroke-width:1.5; } .build { fill:#fff4dd; stroke:#c98a00; stroke-width:1.5; }
+      .step { fill:#ffffff; stroke:#94a3b8; stroke-width:1.2; } .data { fill:#f8fafc; stroke:#cbd5e1; stroke-width:1.2; }
+      .ln { stroke:#475569; stroke-width:1.6; fill:none; }
+      .kg { fill:#1d4ed8; font-weight:600; } .p1 { fill:#0f766e; font-weight:600; } .en { fill:#6d28d9; font-weight:600; } .llm { fill:#be185d; font-weight:600; }
+    </style>
+  </defs>
+  <rect width="1610" height="1230" fill="#f8fafc"/>
+  <text x="40" y="44" class="H">2. A message's journey: guard, pick a path, then that path only</text>
+  <text x="40" y="68" class="s">Green: in 6.4 today. Amber: being built (PLAN.md). Table names are colour-coded by schema (key at the bottom).</text>
+
+  <!-- Entry -->
+  <rect x="40" y="90" width="480" height="180" rx="12" class="sec"/>
+  <text x="56" y="116" class="h">How a message comes in</text>
+  <text x="56" y="142" class="t"><tspan font-weight="600">Typed in chat</tspan> → POST /api/plux/turn, streamed back</text>
+  <text x="56" y="160" class="s">   sentence by sentence (the web app's old /api/professor/turn</text>
+  <text x="56" y="176" class="s">   forwards here after the cut-over)</text>
+  <text x="56" y="202" class="t"><tspan font-weight="600">Tap or button</tspan> → its own route, never the chat:</text>
+  <text x="56" y="220" class="s">   .../proposals/{id}/approve, .../blocks/{topic}/answers,</text>
+  <text x="56" y="236" class="s">   .../reject-course, .../profile ...</text>
+  <text x="56" y="258" class="t"><tspan font-weight="600">Voice</tspan> (later) → text, then the same as typed</text>
+  <path d="M520 180 H558" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Guard -->
+  <rect x="560" y="90" width="490" height="180" rx="12" class="built"/>
+  <text x="576" y="116" class="h">Guard (typed messages only, before any AI)</text>
+  <text x="576" y="140" class="t">1. Cut to 1,500 characters</text>
+  <text x="576" y="160" class="t">2. Attack rules ("ignore previous instructions", "reveal</text>
+  <text x="576" y="176" class="t">    your prompt") → fixed refusal, no tools, no AI</text>
+  <text x="576" y="196" class="t">3. Off-topic rules (cricket score, movies) → fixed reply</text>
+  <text x="576" y="216" class="t">4. Suspect words ("pretend", "mark me as proven") → one</text>
+  <text x="576" y="232" class="t">    small AI check; only these messages pay for it</text>
+  <text x="576" y="252" class="t">5. Pasted text or a wrapped attack → can talk, can't write</text>
+  <path d="M1050 180 H1078" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Pick a path -->
+  <rect x="1080" y="90" width="490" height="180" rx="12" class="build"/>
+  <text x="1096" y="116" class="h">Pick a path: code rules in order, first match wins</text>
+  <text x="1096" y="140" class="t">1. Came from a button or tap → <tspan font-weight="600">A</tspan></text>
+  <text x="1096" y="158" class="t">2. Typed "yes" / "no" and a change card is open → <tspan font-weight="600">A</tspan></text>
+  <text x="1096" y="176" class="t">3. "What's next", "why is this here", "my plan" → <tspan font-weight="600">B</tspan></text>
+  <text x="1096" y="194" class="t">4. /btw, aside button, practice screen, hi or thanks → <tspan font-weight="600">E</tspan></text>
+  <text x="1096" y="212" class="t">5. Explain or teach a topic the graph knows → <tspan font-weight="600">C</tspan></text>
+  <text x="1096" y="230" class="t">6. Anything else → <tspan font-weight="600">D</tspan> (changes, vague goals, questions</text>
+  <text x="1096" y="246" class="t">    across records). D's AI works out the meaning,</text>
+  <text x="1096" y="262" class="t">    so no separate guessing call is made first</text>
+
+  <path d="M1325 270 V284 H185 M185 284 V298 M495 284 V298 M805 284 V298 M1115 284 V298 M1425 284 V298" class="ln"/>
+  <path d="M185 290 V298" class="ln" marker-end="url(#arr)"/><path d="M495 290 V298" class="ln" marker-end="url(#arr)"/><path d="M805 290 V298" class="ln" marker-end="url(#arr)"/><path d="M1115 290 V298" class="ln" marker-end="url(#arr)"/><path d="M1425 290 V298" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Column headers -->
+  <rect x="40" y="300" width="290" height="96" rx="10" class="built"/>
+  <text x="54" y="324" class="h">A  Tap or button</text>
+  <text x="54" y="344" class="s">taps Accept on a change card;</text>
+  <text x="54" y="360" class="s">answers a practice question</text>
+  <text x="54" y="384" class="t" font-weight="600">0 AI calls</text>
+
+  <rect x="350" y="300" width="290" height="96" rx="10" class="built"/>
+  <text x="364" y="324" class="h">B  Fixed question</text>
+  <text x="364" y="344" class="s">"what's next?", "why is this in my</text>
+  <text x="364" y="360" class="s">plan?", "show my plan"</text>
+  <text x="364" y="384" class="t" font-weight="600">0-1 AI call (wording only)</text>
+
+  <rect x="660" y="300" width="290" height="96" rx="10" class="built"/>
+  <text x="674" y="324" class="h">C  Learn</text>
+  <text x="674" y="344" class="s">"explain deadlock", "how does</text>
+  <text x="674" y="360" class="s">Kruskal's algorithm work?"</text>
+  <text x="674" y="384" class="t" font-weight="600">1 AI call + 1 embedding</text>
+
+  <rect x="970" y="300" width="290" height="96" rx="10" class="build"/>
+  <text x="984" y="324" class="h">D  Change, or unclear</text>
+  <text x="984" y="344" class="s">"I only have 5 hours now", "maybe</text>
+  <text x="984" y="360" class="s">product, not coding"</text>
+  <text x="984" y="384" class="t" font-weight="600">1-4 AI calls (tool rounds)</text>
+
+  <rect x="1280" y="300" width="290" height="96" rx="10" class="built"/>
+  <text x="1294" y="324" class="h">E  Side question, small talk</text>
+  <text x="1294" y="344" class="s">"/btw what's a heap?", "thanks!",</text>
+  <text x="1294" y="360" class="s">a doubt on the practice screen</text>
+  <text x="1294" y="384" class="t" font-weight="600">1 AI call</text>
+
+  <!-- Steps A -->
+  <g>
+    <rect x="40" y="410" width="290" height="50" rx="8" class="step"/><text x="52" y="431" class="t">1 The route checks the ids and the</text><text x="52" y="449" class="t">   student. No AI anywhere on this path</text>
+    <rect x="40" y="468" width="290" height="50" rx="8" class="step"/><text x="52" y="489" class="t">2 Answer: graded in code against the</text><text x="52" y="507" class="t">   stored key → evidence → mastery</text>
+    <rect x="40" y="526" width="290" height="50" rx="8" class="step"/><text x="52" y="547" class="t">   Accept: the proposal is approved and</text><text x="52" y="565" class="t">   applied on the engine (05-plan-changes)</text>
+    <rect x="40" y="584" width="290" height="50" rx="8" class="step"/><text x="52" y="605" class="t">3 The engine re-plans (CP-SAT) when</text><text x="52" y="623" class="t">   needed → a new plan version</text>
+    <rect x="40" y="642" width="290" height="50" rx="8" class="step"/><text x="52" y="663" class="t">4 Change log row; screens refresh. The</text><text x="52" y="681" class="t">   change is worded later, checked, cached</text>
+  </g>
+  <!-- Steps B -->
+  <g>
+    <rect x="350" y="410" width="290" height="50" rx="8" class="step"/><text x="362" y="431" class="t">1 Code computes the answer from the</text><text x="362" y="449" class="t">   engine: next block, reasons, the plan</text>
+    <rect x="350" y="468" width="290" height="50" rx="8" class="step"/><text x="362" y="489" class="t">2 Small prompt: that answer plus the</text><text x="362" y="507" class="t">   student brief (about 2K tokens)</text>
+    <rect x="350" y="526" width="290" height="50" rx="8" class="step"/><text x="362" y="547" class="t">3 AI words it in 2-3 sentences; with no</text><text x="362" y="565" class="t">   AI, a template says the same facts</text>
+    <rect x="350" y="584" width="290" height="50" rx="8" class="step"/><text x="362" y="605" class="t">4 Each sentence checked: no number or</text><text x="362" y="623" class="t">   course that isn't in the facts</text>
+    <rect x="350" y="642" width="290" height="50" rx="8" class="step"/><text x="362" y="663" class="t">5 Save the turn; buttons to open the</text><text x="362" y="681" class="t">   screen it talks about</text>
+  </g>
+  <!-- Steps C -->
+  <g>
+    <rect x="660" y="410" width="290" height="50" rx="8" class="step"/><text x="672" y="431" class="t">1 Embed the message once (shared with</text><text x="672" y="449" class="t">   memory search); 2.5 s limit, then words</text>
+    <rect x="660" y="468" width="290" height="50" rx="8" class="step"/><text x="672" y="489" class="t">2 ground(): words → graph nodes → notes</text><text x="672" y="507" class="t">   through edges (03-retrieval)</text>
+    <rect x="660" y="526" width="290" height="50" rx="8" class="step"/><text x="672" y="547" class="t">3 Prompt: brief, skill level, up to 3</text><text x="672" y="565" class="t">   memories, up to 5 passages</text>
+    <rect x="660" y="584" width="290" height="50" rx="8" class="step"/><text x="672" y="605" class="t">4 AI answers with source tags; each</text><text x="672" y="623" class="t">   sentence checked; sources must exist</text>
+    <rect x="660" y="642" width="290" height="50" rx="8" class="step"/><text x="672" y="663" class="t">5 Save the turn; a memory check is</text><text x="672" y="681" class="t">   queued only if a fact was said</text>
+  </g>
+  <!-- Steps D -->
+  <g>
+    <rect x="970" y="410" width="290" height="50" rx="8" class="step"/><text x="982" y="431" class="t">1 Full prompt (06): brief, skill map,</text><text x="982" y="449" class="t">   memory, last session note, recent chat</text>
+    <rect x="970" y="468" width="290" height="50" rx="8" class="step"/><text x="982" y="489" class="t">2 Tool loop, at most 4 rounds: look up</text><text x="982" y="507" class="t">   records, try a change on a copy</text>
+    <rect x="970" y="526" width="290" height="50" rx="8" class="step"/><text x="982" y="547" class="t">3 propose_change → a Change card. Never</text><text x="982" y="565" class="t">   applied here; impossible → "blocked"</text>
+    <rect x="970" y="584" width="290" height="50" rx="8" class="step"/><text x="982" y="605" class="t">4 Sentence checks, including "I've</text><text x="982" y="623" class="t">   changed it" when nothing changed</text>
+    <rect x="970" y="642" width="290" height="50" rx="8" class="step"/><text x="982" y="663" class="t">5 Ledger: turn, card, memory and jobs</text><text x="982" y="681" class="t">   saved in one transaction, or none</text>
+  </g>
+  <!-- Steps E -->
+  <g>
+    <rect x="1280" y="410" width="290" height="50" rx="8" class="step"/><text x="1292" y="431" class="t">1 An aside goes in its own thread; the</text><text x="1292" y="449" class="t">   main chat stays where it was</text>
+    <rect x="1280" y="468" width="290" height="50" rx="8" class="step"/><text x="1292" y="489" class="t">2 Small prompt: brief and the last</text><text x="1292" y="507" class="t">   few turns</text>
+    <rect x="1280" y="526" width="290" height="50" rx="8" class="step"/><text x="1292" y="547" class="t">3 One short reply. On a practice</text><text x="1292" y="565" class="t">   question: hints, never the answer</text>
+    <rect x="1280" y="584" width="290" height="50" rx="8" class="step"/><text x="1292" y="605" class="t">4 Sentence checks</text><text x="1292" y="623" class="t">   (same module as every path)</text>
+    <rect x="1280" y="642" width="290" height="50" rx="8" class="step"/><text x="1292" y="663" class="t">5 Saved in the aside thread; a "Back</text><text x="1292" y="681" class="t">   to ..." button resumes the main chat</text>
+  </g>
+
+  <!-- Data boxes -->
+  <g>
+    <rect x="40" y="706" width="290" height="236" rx="10" class="data"/>
+    <text x="52" y="728" class="h">Reads</text>
+    <text x="52" y="748" class="d"><tspan class="kg">graph</tspan> kg_questions, kg_answers,</text>
+    <text x="52" y="764" class="d">   kg_hints</text>
+    <text x="52" y="782" class="d"><tspan class="en">engine</tspan> students, skill state,</text>
+    <text x="52" y="798" class="d">   plan_versions</text>
+    <text x="52" y="816" class="d"><tspan class="p1">app</tspan> p1_proposals</text>
+    <text x="52" y="846" class="h">Writes</text>
+    <text x="52" y="866" class="d"><tspan class="en">engine</tspan> evidence_log, skill state,</text>
+    <text x="52" y="882" class="d">   plan_versions</text>
+    <text x="52" y="900" class="d"><tspan class="p1">app</tspan> p1_proposals, p1_plan_meta,</text>
+    <text x="52" y="916" class="d">   p1_events, p1_shown</text>
+
+    <rect x="350" y="706" width="290" height="236" rx="10" class="data"/>
+    <text x="362" y="728" class="h">Reads</text>
+    <text x="362" y="748" class="d"><tspan class="en">engine</tspan> plan_versions, skill state,</text>
+    <text x="362" y="764" class="d">   students</text>
+    <text x="362" y="782" class="d"><tspan class="p1">app</tspan> p1_plan_meta (why it changed)</text>
+    <text x="362" y="800" class="d"><tspan class="kg">graph</tspan> kg_courses, kg_topics,</text>
+    <text x="362" y="816" class="d">   kg_skills (names only)</text>
+    <text x="362" y="846" class="h">Writes</text>
+    <text x="362" y="866" class="d"><tspan class="p1">app</tspan> p1_turns</text>
+    <text x="362" y="884" class="d"><tspan class="llm">llm</tspan> llm_calls (if the AI words it)</text>
+
+    <rect x="660" y="706" width="290" height="236" rx="10" class="data"/>
+    <text x="672" y="728" class="h">Reads</text>
+    <text x="672" y="748" class="d"><tspan class="kg">graph</tspan> kg_nodes, kg_edges, kg_notes,</text>
+    <text x="672" y="764" class="d">   kg_note_parts, kg_resources,</text>
+    <text x="672" y="780" class="d">   kg_vectors, kg_part_vectors</text>
+    <text x="672" y="798" class="d"><tspan class="p1">app</tspan> p1_memory, p1_vectors</text>
+    <text x="672" y="816" class="d"><tspan class="en">engine</tspan> skill state (their level)</text>
+    <text x="672" y="846" class="h">Writes</text>
+    <text x="672" y="866" class="d"><tspan class="p1">app</tspan> p1_turns, retrieval_events,</text>
+    <text x="672" y="882" class="d">   p1_jobs (only if triggered)</text>
+    <text x="672" y="900" class="d"><tspan class="llm">llm</tspan> llm_calls (answer + embedding)</text>
+
+    <rect x="970" y="706" width="290" height="236" rx="10" class="data"/>
+    <text x="982" y="728" class="h">Reads</text>
+    <text x="982" y="748" class="d"><tspan class="en">engine</tspan> students, plan_versions,</text>
+    <text x="982" y="764" class="d">   skill state (and copies for dry runs)</text>
+    <text x="982" y="782" class="d"><tspan class="p1">app</tspan> p1_threads, p1_turns,</text>
+    <text x="982" y="798" class="d">   p1_session_notes, p1_memory,</text>
+    <text x="982" y="814" class="d">   p1_proposals</text>
+    <text x="982" y="832" class="d"><tspan class="kg">graph</tspan> kg_courses, kg_goals, rules</text>
+    <text x="982" y="856" class="h">Writes</text>
+    <text x="982" y="876" class="d"><tspan class="p1">app</tspan> p1_turns, p1_proposals,</text>
+    <text x="982" y="892" class="d">   p1_tool_calls, p1_memory, p1_jobs</text>
+    <text x="982" y="910" class="d"><tspan class="llm">llm</tspan> llm_calls (1 per round)</text>
+    <text x="982" y="928" class="s">The live plan is untouched until Accept</text>
+
+    <rect x="1280" y="706" width="290" height="236" rx="10" class="data"/>
+    <text x="1292" y="728" class="h">Reads</text>
+    <text x="1292" y="748" class="d"><tspan class="p1">app</tspan> p1_threads, p1_turns</text>
+    <text x="1292" y="766" class="d"><tspan class="kg">graph</tspan> kg_notes, kg_hints (on a</text>
+    <text x="1292" y="782" class="d">   practice question)</text>
+    <text x="1292" y="846" class="h">Writes</text>
+    <text x="1292" y="866" class="d"><tspan class="p1">app</tspan> p1_turns (aside), p1_threads</text>
+    <text x="1292" y="884" class="d"><tspan class="llm">llm</tspan> llm_calls</text>
+  </g>
+
+  <!-- If the AI is down -->
+  <rect x="40" y="958" width="1530" height="92" rx="10" class="sec"/>
+  <text x="56" y="982" class="h">If the AI is slow, busy or down: no error text ever reaches the student</text>
+  <text x="56" y="1004" class="t"><tspan font-weight="600">A</tspan> unaffected.   <tspan font-weight="600">B</tspan> the template says the same facts.   <tspan font-weight="600">C</tspan> word-only search, passages shown with a template.   <tspan font-weight="600">D</tspan> rules read exact asks (hours, course codes),</text>
+  <text x="56" y="1022" class="t">and ask one clarifying question for the rest.   <tspan font-weight="600">E</tspan> a template reply.   Every fallback is counted (p1_degraded, llm_fallbacks) and shown on /api/admin/status.</text>
+
+  <!-- After any path -->
+  <rect x="40" y="1064" width="1530" height="84" rx="10" class="sec"/>
+  <text x="56" y="1088" class="h">After any path (background, only when triggered): see 07-jobs-admin-data</text>
+  <text x="56" y="1110" class="t">memory scan (a fact was said) · fold the chat (past the recent window) · embed new memories · close idle chats and write their notes (every ~10 min)</text>
+  <text x="56" y="1130" class="s">Jobs are queued in the same transaction as the turn, so a crash can't lose them.</text>
+
+  <!-- Key -->
+  <text x="40" y="1180" class="h">Key</text>
+  <text x="90" y="1180" class="d"><tspan class="kg">graph</tspan> = public kg_* tables   <tspan class="p1">app</tspan> = public p1_* tables   <tspan class="en">engine</tspan> = engine schema   <tspan class="llm">llm</tspan> = llm schema (every AI call is logged there)</text>
+  <text x="40" y="1205" class="s">"skill state" = engine.student_skill_state. Numbers marked as limits (2.5 s, 4 rounds, 3 memories, 5 passages) are today's settings; the tune plan may change them.</text>
+</svg>

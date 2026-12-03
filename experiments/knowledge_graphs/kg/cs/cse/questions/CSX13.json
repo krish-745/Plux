@@ -1,0 +1,441 @@
+{
+ "stems": [
+  {
+   "id": "q_csx13_mse2023_f5735f_s1_c",
+   "from_source": "src_f5735f74b7d4",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx13_mse2023_f5735f_s3",
+   "from_source": "src_f5735f74b7d4",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_csx13_mse2023_f5735f_1_a",
+   "course_id": "CSX13",
+   "source_kind": "pyq",
+   "from_source": "src_f5735f74b7d4",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "1(a)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "uniform_cost_search",
+     "w": 0.6
+    },
+    {
+     "skill": "bfs_search_ai",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx13_mse2023_f5735f_1_b",
+   "course_id": "CSX13",
+   "source_kind": "pyq",
+   "from_source": "src_f5735f74b7d4",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "1(b)",
+   "marks": 10,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "hill_climbing",
+     "w": 0.6
+    },
+    {
+     "skill": "heuristic_design",
+     "w": 0.2
+    },
+    {
+     "skill": "problem_formulation",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_csx13_mse2023_f5735f_1_c_i",
+   "course_id": "CSX13",
+   "source_kind": "pyq",
+   "from_source": "src_f5735f74b7d4",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "1(c)(i)",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx13_mse2023_f5735f_s1_c",
+   "tests": [
+    {
+     "skill": "heuristic_design",
+     "w": 0.5
+    },
+    {
+     "skill": "hill_climbing",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx13_mse2023_f5735f_1_c_ii",
+   "course_id": "CSX13",
+   "source_kind": "pyq",
+   "from_source": "src_f5735f74b7d4",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "1(c)(ii)",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx13_mse2023_f5735f_s1_c",
+   "tests": [
+    {
+     "skill": "problem_formulation",
+     "w": 0.5
+    },
+    {
+     "skill": "hill_climbing",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx13_mse2023_f5735f_2_a",
+   "course_id": "CSX13",
+   "source_kind": "pyq",
+   "from_source": "src_f5735f74b7d4",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "2(a)",
+   "marks": 3,
+   "paper_marks": 50,
+   "format": "proof",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "split_criteria",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx13_mse2023_f5735f_2_b",
+   "course_id": "CSX13",
+   "source_kind": "pyq",
+   "from_source": "src_f5735f74b7d4",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "2(b)",
+   "marks": 12,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "split_criteria",
+     "w": 0.8
+    },
+    {
+     "skill": "decision_tree_id3",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "q_csx13_mse2023_f5735f_3_a",
+   "course_id": "CSX13",
+   "source_kind": "pyq",
+   "from_source": "src_f5735f74b7d4",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "3(a)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx13_mse2023_f5735f_s3",
+   "tests": [
+    {
+     "skill": "least_squares_normal_equation",
+     "w": 0.6
+    },
+    {
+     "skill": "dm_prediction_regression",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx13_mse2023_f5735f_3_b",
+   "course_id": "CSX13",
+   "source_kind": "pyq",
+   "from_source": "src_f5735f74b7d4",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "3(b)",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx13_mse2023_f5735f_s3",
+   "tests": [
+    {
+     "skill": "least_squares_normal_equation",
+     "w": 0.6
+    },
+    {
+     "skill": "dm_prediction_regression",
+     "w": 0.4
+    }
+   ]
+  },
+  {
+   "id": "q_csx13_mse2023_f5735f_4",
+   "course_id": "CSX13",
+   "source_kind": "pyq",
+   "from_source": "src_f5735f74b7d4",
+   "exam": "MSE",
+   "year": 2023,
+   "number": "4",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "least_squares_normal_equation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx13_other_cbac0b_1",
+   "course_id": "CSX13",
+   "source_kind": "pyq",
+   "from_source": "src_cbac0bd1d043",
+   "exam": "Other",
+   "year": null,
+   "number": "1",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bfs_search_ai",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx13_other_cbac0b_2",
+   "course_id": "CSX13",
+   "source_kind": "pyq",
+   "from_source": "src_cbac0bd1d043",
+   "exam": "Other",
+   "year": null,
+   "number": "2",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "dfs_iterative_deepening",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx13_other_cbac0b_3",
+   "course_id": "CSX13",
+   "source_kind": "pyq",
+   "from_source": "src_cbac0bd1d043",
+   "exam": "Other",
+   "year": null,
+   "number": "3",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "dfs_iterative_deepening",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx13_other_cbac0b_4",
+   "course_id": "CSX13",
+   "source_kind": "pyq",
+   "from_source": "src_cbac0bd1d043",
+   "exam": "Other",
+   "year": null,
+   "number": "4",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "dfs_iterative_deepening",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx13_other_cbac0b_5",
+   "course_id": "CSX13",
+   "source_kind": "pyq",
+   "from_source": "src_cbac0bd1d043",
+   "exam": "Other",
+   "year": null,
+   "number": "5",
+   "marks": null,
+   "paper_marks": null,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "bfs_search_ai",
+     "w": 0.5
+    },
+    {
+     "skill": "dfs_iterative_deepening",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "n_csx13_6003f9_7bafebfc_d1",
+   "course_id": "CSX13",
+   "source_kind": "derived",
+   "from_source": "src_6003f9a74e22",
+   "derived_from": "n_csx13_6003f9_7bafebfc",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "ai_definitions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx13_6003f9_47287a2c_d1",
+   "course_id": "CSX13",
+   "source_kind": "derived",
+   "from_source": "src_6003f9a74e22",
+   "derived_from": "n_csx13_6003f9_47287a2c",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "ai_definitions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx13_6003f9_8c2806bb_d1",
+   "course_id": "CSX13",
+   "source_kind": "derived",
+   "from_source": "src_6003f9a74e22",
+   "derived_from": "n_csx13_6003f9_8c2806bb",
+   "format": "msq",
+   "tests": [
+    {
+     "skill": "ai_definitions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "n_csx13_6003f9_194d6ea6_d1",
+   "course_id": "CSX13",
+   "source_kind": "derived",
+   "from_source": "src_6003f9a74e22",
+   "derived_from": "n_csx13_6003f9_194d6ea6",
+   "format": "mcq",
+   "tests": [
+    {
+     "skill": "ai_definitions",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "written_by": "claude-haiku"
+   }
+  }
+ ],
+ "unmatched": []
+}

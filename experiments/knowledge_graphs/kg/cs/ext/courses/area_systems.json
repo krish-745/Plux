@@ -1,0 +1,245 @@
+{
+ "course_id": "area_systems",
+ "course_name": "Systems design, security and networking",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [
+  "systems"
+ ],
+ "topics": [
+  {
+   "id": "x_design_practice",
+   "name": "System design practice",
+   "children": [
+    {
+     "id": "x_design_trade_offs",
+     "name": "System design under requirements and trade-offs",
+     "requires": [
+      "amat"
+     ]
+    },
+    {
+     "id": "x_realtime_transit_design",
+     "name": "Real-time system design for transit",
+     "requires": [
+      "x_design_trade_offs",
+      "scheduling_criteria"
+     ]
+    },
+    {
+     "id": "x_writing_design_reports",
+     "name": "Writing a system design report",
+     "requires": [
+      "x_design_trade_offs"
+     ]
+    },
+    {
+     "id": "x_writing_final_design_report",
+     "name": "Writing a system design final report",
+     "requires": [
+      "x_writing_design_reports"
+     ]
+    },
+    {
+     "id": "x_grading_design_reports",
+     "name": "Grading a system design report against a rubric",
+     "requires": [
+      "x_writing_design_reports"
+     ]
+    },
+    {
+     "id": "x_presenting_designs",
+     "name": "Presenting a system design for feedback",
+     "requires": [
+      "x_design_trade_offs"
+     ]
+    },
+    {
+     "id": "x_peer_design_review",
+     "name": "Reviewing another team's design and weighing peer feedback",
+     "requires": [
+      "x_design_trade_offs"
+     ]
+    },
+    {
+     "id": "x_critiquing_design_papers",
+     "name": "Critiquing a systems design paper",
+     "requires": [
+      "x_design_trade_offs"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_design_principles",
+   "name": "Design principles",
+   "children": [
+    {
+     "id": "x_policy_vs_mechanism",
+     "name": "Policy versus mechanism in design",
+     "requires": [
+      "os_objectives"
+     ]
+    },
+    {
+     "id": "x_internet_design_survivability",
+     "name": "Internet design philosophy and survivability",
+     "requires": [
+      "osi_tcpip_layers"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_security_foundations",
+   "name": "Security foundations",
+   "children": [
+    {
+     "id": "x_security_threat_models",
+     "name": "Computer security threat models",
+     "requires": [
+      "os_objectives"
+     ]
+    },
+    {
+     "id": "x_principal_authentication",
+     "name": "Principal authentication and passwords",
+     "requires": [
+      "x_security_threat_models"
+     ]
+    },
+    {
+     "id": "x_security_engineering_failures",
+     "name": "Security engineering and why cryptosystems fail",
+     "requires": [
+      "x_security_threat_models",
+      "public_key_basics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_software_attacks",
+   "name": "Software attacks and defences",
+   "children": [
+    {
+     "id": "x_memory_corruption_defences",
+     "name": "Buffer overruns, memory corruption attacks and defences",
+     "requires": [
+      "logical_physical_addresses",
+      "x_security_threat_models"
+     ]
+    },
+    {
+     "id": "x_speculative_side_channels",
+     "name": "Speculative execution side-channel attacks",
+     "requires": [
+      "control_hazards_branch_prediction",
+      "cache_basics"
+     ]
+    },
+    {
+     "id": "x_trusting_software_provenance",
+     "name": "Trusting compilers and software provenance",
+     "requires": [
+      "x_memory_corruption_defences"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_network_attacks",
+   "name": "Network attacks and botnets",
+   "children": [
+    {
+     "id": "x_ddos_attacks",
+     "name": "Denial-of-service attacks and defences",
+     "requires": [
+      "tcp_connection_management",
+      "x_security_threat_models"
+     ]
+    },
+    {
+     "id": "x_botnets_domain_flux",
+     "name": "Botnet takeover, domain flux and intrusion detection",
+     "requires": [
+      "dns",
+      "x_ddos_attacks"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_anonymity_and_currency",
+   "name": "Anonymity and digital currency",
+   "children": [
+    {
+     "id": "x_tor_anonymity",
+     "name": "Tor anonymity and onion routing",
+     "requires": [
+      "x_security_threat_models"
+     ]
+    },
+    {
+     "id": "x_digital_currency_bitcoin",
+     "name": "Digital currency and Bitcoin",
+     "requires": [
+      "public_key_basics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_routing_and_queues",
+   "name": "Advanced routing and queue management",
+   "children": [
+    {
+     "id": "x_hierarchical_landmark_routing",
+     "name": "Hierarchical routing for large networks",
+     "requires": [
+      "distance_vector_routing"
+     ]
+    },
+    {
+     "id": "x_overlay_resilient_routing",
+     "name": "Overlay networks and resilient routing",
+     "requires": [
+      "osi_tcpip_layers"
+     ]
+    },
+    {
+     "id": "x_router_queue_management",
+     "name": "Router queue management and packet scheduling",
+     "requires": [
+      "tcp_congestion_control",
+      "delay_throughput"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_storage_and_performance",
+   "name": "Storage and performance",
+   "children": [
+    {
+     "id": "x_log_structured_file_system",
+     "name": "Log-structured file system design",
+     "requires": [
+      "file_allocation_methods",
+      "disk_structure"
+     ]
+    },
+    {
+     "id": "x_performance_improvement_techniques",
+     "name": "Performance improvement techniques",
+     "requires": [
+      "performance_metrics",
+      "amat"
+     ]
+    }
+   ]
+  }
+ ]
+}

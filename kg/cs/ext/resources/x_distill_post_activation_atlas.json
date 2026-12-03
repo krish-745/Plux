@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_distill_post_activation_atlas",
+  "name": "Distill: activation atlas",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--activation-atlas"
+ },
+ "resources": [
+  {
+   "id": "r_7da1e95f630c",
+   "title": "PatchExamples",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/distillpub/post--activation-atlas/blob/b54c33de82ba1be5399b165c8c011a4026b4cdaf/src/diagrams/PatchExamples.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7da1e95f630c",
+   "covers": [
+    {
+     "skill": "x_model_security",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

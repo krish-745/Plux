@@ -1,0 +1,76 @@
+{
+  "course_id": "CSX09",
+  "course_name": "Discrete Mathematics",
+  "course_type": "Core",
+  "semester": 3,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "logic_and_proofs", "name": "Logic and proofs", "source": "syllabus", "children": [
+      {"id": "propositional_logic", "name": "Propositional logic", "children": [
+        {"id": "connectives_truth_tables", "name": "Connectives and truth tables"},
+        {"id": "logical_equivalence", "name": "Laws of logic and logical equivalence", "source": "syllabus", "requires": ["connectives_truth_tables"]},
+        {"id": "rules_of_inference", "name": "Rules of inference", "source": "syllabus", "requires": ["logical_equivalence"]}
+      ]},
+      {"id": "predicate_logic", "name": "Predicates and quantifiers", "source": "syllabus", "children": [
+        {"id": "quantifiers", "name": "Universal and existential quantifiers, negating them", "source": "syllabus", "requires": ["logical_equivalence"]},
+        {"id": "nested_quantifiers", "name": "Nested quantifiers", "requires": ["quantifiers"]}
+      ]},
+      {"id": "proof_techniques", "name": "Proof techniques", "source": "syllabus", "children": [
+        {"id": "direct_contrapositive_proof", "name": "Direct proof and proof by contrapositive", "requires": ["rules_of_inference"]},
+        {"id": "proof_by_contradiction", "name": "Proof by contradiction", "requires": ["rules_of_inference"]},
+        {"id": "mathematical_induction", "name": "Mathematical and strong induction", "source": "syllabus", "requires": ["direct_contrapositive_proof"]},
+        {"id": "structural_induction_recursion", "name": "Recursive definitions and structural induction", "source": "syllabus", "requires": ["mathematical_induction"]}
+      ]}
+    ]},
+    {"id": "sets_relations_functions", "name": "Sets, relations and functions", "source": "syllabus", "children": [
+      {"id": "set_operations", "name": "Sets, set operations and Venn diagrams", "source": "syllabus"},
+      {"id": "relations", "name": "Relations", "source": "syllabus", "children": [
+        {"id": "relation_properties", "name": "Reflexive, symmetric, antisymmetric and transitive relations", "requires": ["set_operations"]},
+        {"id": "equivalence_relations", "name": "Equivalence relations and partitions", "requires": ["relation_properties"]},
+        {"id": "partial_orders", "name": "Partial orders, Hasse diagrams and lattices", "requires": ["relation_properties"]},
+        {"id": "relation_closures", "name": "Closures of relations and Warshall's algorithm", "requires": ["relation_properties"]}
+      ]},
+      {"id": "functions_discrete", "name": "Injective, surjective, bijective functions and composition", "source": "syllabus", "requires": ["set_operations"]},
+      {"id": "countability", "name": "Countable and uncountable sets", "requires": ["functions_discrete"]}
+    ]},
+    {"id": "counting", "name": "Counting and combinatorics", "source": "syllabus", "children": [
+      {"id": "sum_product_rules", "name": "Sum and product rules"},
+      {"id": "permutations_combinations", "name": "Permutations and combinations", "source": "syllabus", "requires": ["sum_product_rules"]},
+      {"id": "binomial_theorem", "name": "Binomial coefficients and identities", "requires": ["permutations_combinations"]},
+      {"id": "pigeonhole_principle", "name": "Pigeonhole principle", "requires": ["sum_product_rules"]},
+      {"id": "inclusion_exclusion", "name": "Inclusion-exclusion", "requires": ["set_operations", "permutations_combinations"]}
+    ]},
+    {"id": "discrete_recurrences", "name": "Recurrence relations", "source": "syllabus", "children": [
+      {"id": "modelling_with_recurrences", "name": "Modelling counting problems with recurrences", "requires": ["permutations_combinations"]},
+      {"id": "linear_homogeneous_recurrences", "name": "Solving linear recurrences with the characteristic equation", "requires": ["modelling_with_recurrences"]},
+      {"id": "generating_functions", "name": "Generating functions", "requires": ["linear_homogeneous_recurrences", "binomial_theorem"]}
+    ]},
+    {"id": "number_theory", "name": "Modular arithmetic", "source": "syllabus", "children": [
+      {"id": "divisibility_gcd", "name": "Divisibility, primes and the Euclidean algorithm"},
+      {"id": "modular_arithmetic_ops", "name": "Congruences and modular arithmetic", "source": "syllabus", "requires": ["divisibility_gcd"]},
+      {"id": "modular_inverse_crt", "name": "Modular inverses and the Chinese remainder theorem", "requires": ["modular_arithmetic_ops"]},
+      {"id": "fermat_euler", "name": "Fermat's little theorem and Euler's theorem", "requires": ["modular_arithmetic_ops"]}
+    ]},
+    {"id": "discrete_graph_theory", "name": "Graph theory", "source": "syllabus", "children": [
+      {"ref": "graph_terminology"},
+      {"id": "handshaking_degree", "name": "Handshaking lemma and degree sequences", "requires": ["graph_terminology"]},
+      {"id": "graph_isomorphism", "name": "Graph isomorphism", "requires": ["graph_terminology", "functions_discrete"]},
+      {"id": "euler_hamilton_paths", "name": "Euler and Hamilton paths and circuits", "requires": ["handshaking_degree"]},
+      {"id": "trees_properties", "name": "Properties of trees", "requires": ["graph_terminology", "mathematical_induction"]},
+      {"id": "planar_graphs", "name": "Planar graphs and Euler's formula", "requires": ["graph_terminology"]},
+      {"ref": "shortest_paths"},
+      {"ref": "minimum_spanning_tree"}
+    ]},
+    {"id": "algebraic_structures", "name": "Monoids and groups", "source": "syllabus", "children": [
+      {"id": "semigroups_monoids", "name": "Semigroups and monoids", "source": "syllabus", "requires": ["functions_discrete"]},
+      {"id": "groups", "name": "Groups, subgroups and Lagrange's theorem", "source": "syllabus", "requires": ["semigroups_monoids"]},
+      {"id": "cyclic_groups", "name": "Cyclic groups", "requires": ["groups", "modular_arithmetic_ops"]}
+    ]},
+    {"id": "discrete_probability", "name": "Elementary probability theory", "source": "syllabus", "children": [
+      {"ref": "probability_axioms"},
+      {"ref": "conditional_probability_bayes"},
+      {"id": "discrete_expectation_linearity", "name": "Linearity of expectation in counting problems", "requires": ["expectation_variance", "permutations_combinations"]}
+    ]}
+  ]
+}

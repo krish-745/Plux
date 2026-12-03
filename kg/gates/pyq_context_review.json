@@ -1,0 +1,73 @@
+{
+ "q_csx07_mse2025_457873_7": {
+  "context_sha256": "a8f405035f67a4d27103c041d5053ff6d743e3d5e5b9a5411eef7d3e9bae67d4",
+  "pdf_page": 1,
+  "previous_context_sha256": "00569489f6a36257cc2392377d8d45d1a31d517a3b63a9920d9fda5103866681",
+  "reason": "The source ends at the mark allocation. The schematic is requested as output.",
+  "source_question_number": "7",
+  "source_sha256": "457873c88aa2998952143c57ffc496cdc17ff333df13b327fc3e32ff380d5c65"
+ },
+ "q_csx07_mse_67c1a7_2": {
+  "context_sha256": "5ed70e87f7d9514a7109862b6bbb3eb0ba16eff70d22b0b6b46b6763e4889c25",
+  "pdf_page": 1,
+  "reason": "The logic diagram is requested as output.",
+  "source_question_number": "2",
+  "source_sha256": "67c1a752c5ca7532e18cdc3d61d19d6cc8cf5582f05a5416b26f3042561faaa4"
+ },
+ "q_csx07_mse_67c1a7_9": {
+  "context_sha256": "757d1781947828d51766fa8ad746304f2625ce4f60ee8de0ef7d8c79b6ab0ffe",
+  "pdf_page": 1,
+  "reason": "The full-adder diagram is requested as output.",
+  "source_question_number": "9",
+  "source_sha256": "67c1a752c5ca7532e18cdc3d61d19d6cc8cf5582f05a5416b26f3042561faaa4"
+ },
+ "q_csx07_mse_7b0d72_6": {
+  "context_sha256": "3e0f439d3af743dcc768208a7e5494c1987fe71b6720fd41d4cb327c7f0d82cb",
+  "pdf_page": 1,
+  "reason": "The register-file block diagram is requested as output.",
+  "source_question_number": "6",
+  "source_sha256": "7b0d72ebffa78a2c884f163bf3f361fb21ad15e587a67b41f85e0627fdaa2855"
+ },
+ "q_csx10_mse_08ea04_b3": {
+  "context_sha256": "0499e80adc70a6a4ab9a2936933e577bba78d9cdf2160abffec60405bf9ce710",
+  "pdf_page": 2,
+  "reason": "The four equations transcribe the referenced input tableau. The answer format still needs review.",
+  "source_question_number": "B3",
+  "source_sha256": "08ea0457d9ef669518a167fb170dd5b3aa9712470a5607cfaaf1d580ad82bb66"
+ },
+ "q_csx12_mse2023_c32fb4_4": {
+  "context_sha256": "0b41da2d04b4b50a59b617f427fcd69de0ed806f2e81499e2481a971902e1c02",
+  "pdf_page": 2,
+  "reason": "The written entities and relationships supply the input to the requested diagram.",
+  "source_question_number": "4",
+  "source_sha256": "c32fb4a7332bb6bea5d424588808c0ae149b2250ad5db6ff8c1c6c5aa690e476"
+ },
+ "q_csx19_ese_fc7618_12": {
+  "context_sha256": "8cd599836aac1ac55bcae4d3bdf3df2a21e5284d06186e15f15711a89e9d237f",
+  "pdf_page": 2,
+  "reason": "The interrupt-handling figure is requested as output.",
+  "source_question_number": "12",
+  "source_sha256": "fc76186789156a7c94a136f4b630779cbacf38aaf71aa5c5f13e2b9b9b8dfa85"
+ },
+ "q_csx23_ese_a062ac_2": {
+  "context_sha256": "44b86ba1b86e845e2dc18cecea880ecae44c2f178ea270dcd8bd96e2aa755f57",
+  "pdf_page": 1,
+  "reason": "Architectural diagram requested as output.",
+  "source_question_number": "2",
+  "source_sha256": "a062ac0c35d8d02073d6143eb59c3d70896ea42a771ac601036bbb96c5646f96"
+ },
+ "q_csx31_mse2014_2104a3_1_b": {
+  "context_sha256": "66bd6fd3650a36741d51c1e47e9fb8d038084bb4f90593497b0388e05b080238",
+  "pdf_page": 1,
+  "reason": "Use case diagram and table requested as output; the stored parent supplies the system description.",
+  "source_question_number": "1(b)",
+  "source_sha256": "2104a34914fc8f301ac76c073499da017759c194a3f48b9d98500268cfef4f07"
+ },
+ "q_csx38_mse2014_9bc627_2_a": {
+  "context_sha256": "b609a88b557dcb6b8c78e1dcdce172e1318d5f5d707ffd3034b3fb108e3b0575",
+  "pdf_page": 1,
+  "reason": "Illustrative diagram requested as output.",
+  "source_question_number": "2(a)",
+  "source_sha256": "9bc62723e3682e16689fa5ee9552e8eee47e6b29694b74d7ffc04bae493bf1bf"
+ }
+}

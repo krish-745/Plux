@@ -1,0 +1,202 @@
+{
+ "g_gate_numeric_0051": {
+  "nudge": "In extract-min, the last element moves to the root, then sifts down past the smaller child.",
+  "step": "Move the last array element to index one. Compare it with the smaller of its children and swap while it is larger, counting each swap."
+ },
+ "g_gate_numeric_0052": {
+  "nudge": "Count the swaps in each insertion and in the extract-min separately, then add them.",
+  "step": "Insert each key at the next index and sift up while it is smaller than its parent. Then do one extract-min, moving the last element to the root and sifting down. Add all the swaps."
+ },
+ "g_gate_numeric_0053": {
+  "nudge": "Insert each key with sift-up, then run two extract-min operations in order.",
+  "step": "Build the heap by inserting the keys one at a time. Remove the root twice, each time moving the last element to the root and sifting it down. Read the resulting array."
+ },
+ "g_gate_numeric_0054": {
+  "nudge": "Compare the swap count of sequential insertion with the swap count of bottom-up heapify on the same keys.",
+  "step": "Count the sift-up swaps as each key is inserted. Count the sift-down swaps in Floyd's method from the last internal node to the root. Subtract the second total from the first."
+ },
+ "g_gate_numeric_0055": {
+  "nudge": "Apply the bitwise AND and XOR inside the parentheses first, then the OR with the result.",
+  "step": "Compute 16 AND 29 and 16 XOR 3 in binary. Combine the two results with a bitwise OR."
+ },
+ "g_gate_numeric_0056": {
+  "nudge": "Shift each operand first, then combine the results with XOR.",
+  "step": "Shift 20 left by two and 22 right by one. Combine the two shifted values with a bitwise XOR."
+ },
+ "g_gate_numeric_0057": {
+  "nudge": "Complement the first operand, mask it to the low four bits, then OR with the shifted second operand.",
+  "step": "Apply the bitwise NOT to 27 and mask with 0x0F. Shift 5 left by three, then combine the two parts with OR."
+ },
+ "g_gate_numeric_0058": {
+  "nudge": "Check which operator has higher precedence, addition or the shift.",
+  "step": "Addition binds tighter than the left shift in C. Add the two numbers first, then shift the sum."
+ },
+ "g_gate_numeric_0059": {
+  "nudge": "Check which operator has higher precedence, AND or OR.",
+  "step": "Bitwise AND binds tighter than bitwise OR. Evaluate the AND of the last two values first, then OR the result with the first value."
+ },
+ "g_gate_numeric_0060": {
+  "nudge": "Check which operator has higher precedence, equality or bitwise AND.",
+  "step": "Equality binds tighter than bitwise AND in C. Evaluate the comparison first, then AND the result with the first variable."
+ },
+ "g_gate_numeric_0061": {
+  "nudge": "Work out the Gray code of the value, then clear its lowest set bit.",
+  "step": "Apply the XOR with the value shifted right by one to get the Gray code. Then AND the result with one less than itself."
+ },
+ "g_gate_numeric_0062": {
+  "nudge": "Swap the two nibbles of the value, then XOR with the constant.",
+  "step": "Mask the low four bits and shift them up, then combine with the high nibble shifted down. XOR the result with five."
+ },
+ "g_gate_numeric_0063": {
+  "nudge": "Apply the operator precedence rules step by step, starting with the arithmetic in each part.",
+  "step": "Compute the sum and shift on the left, and the product masked on the right. XOR the two results, then add the remaining term with its modulo."
+ },
+ "g_gate_numeric_0064": {
+  "nudge": "Apply division and multiplication left to right before addition and subtraction.",
+  "step": "Evaluate the integer quotient and the product in order, and the modulo separately. Then do the addition and subtraction left to right."
+ },
+ "g_gate_numeric_0065": {
+  "nudge": "Integer division truncates, so evaluate the quotient before the other operations.",
+  "step": "Compute the integer quotient and the product with the modulo first. Then do the subtraction and addition left to right."
+ },
+ "g_gate_numeric_0066": {
+  "nudge": "Follow the compound assignment statements in order, updating the variables as you go.",
+  "step": "Apply the compound addition to x first. Then compute the modulo of the new x to set y, and subtract y from x."
+ },
+ "g_gate_numeric_0067": {
+  "nudge": "Pay attention to which values the prefix and postfix operators use.",
+  "step": "The prefix increment changes x before it is used, and the postfix decrement uses y before it changes. Work out z from these values, then add the final y."
+ },
+ "g_gate_numeric_0068": {
+  "nudge": "Integer division in C99 truncates toward zero, and the remainder takes the sign of the dividend.",
+  "step": "Divide the first operand by the second, truncating toward zero, and find the remainder with the sign of the dividend. Combine them as quotient times ten plus remainder."
+ },
+ "g_gate_numeric_0069": {
+  "nudge": "Post-increment uses the old value, pre-decrement uses the new value.",
+  "step": "Work out the value of the postfix increment and the value after the prefix decrement. Compute the difference for c, then the product of the updated variables plus c."
+ },
+ "g_gate_numeric_0070": {
+  "nudge": "Assignments inside the condition and the chosen branch change the variables, but the other branch does not run.",
+  "step": "Apply the compound assignment to b and compare it with ten. Only the selected branch runs, so compute k from that branch and add the final values."
+ },
+ "g_gate_numeric_0071": {
+  "nudge": "Short-circuit operators skip the second operand when the first decides the result.",
+  "step": "Evaluate the first operand of each logical operator. Run the increment only when that operand does not decide the result, then add the two results."
+ },
+ "g_gate_numeric_0072": {
+  "nudge": "Work out the values of the prefix and postfix operators before the bitwise OR.",
+  "step": "Increment a first, then compute the product. Shift the old value of b left by one and OR with the product, then combine with the updated variables."
+ },
+ "g_gate_numeric_0073": {
+  "nudge": "In little-endian order, the least significant byte comes first.",
+  "step": "Write out the bytes of the word from the lowest address. Read the byte at the address asked and convert it to decimal."
+ },
+ "g_gate_numeric_0074": {
+  "nudge": "In big-endian order, the most significant byte comes first.",
+  "step": "Write out the bytes of the word from the lowest address. Read the byte at the address asked."
+ },
+ "g_gate_numeric_0075": {
+  "nudge": "In little-endian order, the least significant byte comes first.",
+  "step": "Write out the bytes of the word from the lowest address. Read the byte at the address asked and convert it to decimal."
+ },
+ "g_gate_numeric_0076": {
+  "nudge": "Find which array element holds the address, then read its bytes in little-endian order.",
+  "step": "Work out the start address of the element from the array layout. Take the byte at the offset asked, using the little-endian byte order."
+ },
+ "g_gate_numeric_0077": {
+  "nudge": "Write the value in little-endian order, then read the same bytes back in big-endian order.",
+  "step": "Write the bytes from least significant to most significant. Read the four bytes in the opposite order to form the value."
+ },
+ "g_gate_numeric_0078": {
+  "nudge": "Find which array element holds the address, then read its bytes in big-endian order.",
+  "step": "Work out the start address of the element from the array layout. Take the byte at the offset asked, in big-endian order."
+ },
+ "g_gate_numeric_0079": {
+  "nudge": "Read the four bytes from the first address, then read the two bytes in the other order.",
+  "step": "Write the bytes of the word in little-endian order. Combine the two bytes asked for in big-endian order and convert to decimal."
+ },
+ "g_gate_numeric_0080": {
+  "nudge": "Read the two bytes at the given address, then combine them in big-endian order.",
+  "step": "Find the bytes of the little-endian word at the stated offset. Combine them with the first byte as the high byte."
+ },
+ "g_gate_numeric_0081": {
+  "nudge": "Read the two bytes from the big-endian word, then combine them in little-endian order.",
+  "step": "Write the bytes of the word in big-endian order. Combine the two bytes asked for with the first as the low byte, and convert to decimal."
+ },
+ "g_gate_numeric_0082": {
+  "nudge": "Start with a greedy matching, then look for augmenting paths.",
+  "step": "Match each left vertex to a free right vertex where possible. Check whether any unmatched left vertex has an alternating path to a free right vertex, and count the matched pairs."
+ },
+ "g_gate_numeric_0083": {
+  "nudge": "Start with a greedy matching, then look for augmenting paths.",
+  "step": "Match edges greedily. Find an unmatched left vertex and search for an alternating path to a free right vertex, then flip that path and count again."
+ },
+ "g_gate_numeric_0084": {
+  "nudge": "Start with a greedy matching, then look for augmenting paths.",
+  "step": "Match edges greedily, then check for augmenting paths from each unmatched left vertex. Count the final matched pairs."
+ },
+ "g_gate_numeric_0085": {
+  "nudge": "Start from a greedy matching, then augment along alternating paths until none is left.",
+  "step": "Build a greedy matching of size two. Search for augmenting paths from the unmatched left vertices, flip any path you find, and count the matched pairs."
+ },
+ "g_gate_numeric_0086": {
+  "nudge": "Start with a greedy matching, then augment until no alternating path to a free right vertex remains.",
+  "step": "Match edges greedily, then search each unmatched left vertex for an augmenting path. Flip each path found and count the pairs."
+ },
+ "g_gate_numeric_0087": {
+  "nudge": "Start from a greedy matching, then augment along alternating paths until none is left.",
+  "step": "Build a greedy matching, then look for augmenting paths from unmatched left vertices. Flip each path and recount the matched pairs."
+ },
+ "g_gate_numeric_0088": {
+  "nudge": "Start from a greedy matching, then augment along alternating paths until none is left.",
+  "step": "Build a greedy matching, then search each unmatched left vertex for an augmenting path. Flip the path found and count again."
+ },
+ "g_gate_numeric_0089": {
+  "nudge": "Start with a greedy matching, then augment along alternating paths until none is left.",
+  "step": "Match edges greedily, then search for augmenting paths from unmatched left vertices. Flip each path found and recount."
+ },
+ "g_gate_numeric_0090": {
+  "nudge": "By Konig's theorem, the minimum vertex cover equals the maximum matching in a bipartite graph.",
+  "step": "Find a maximum matching of the bipartite graph with augmenting paths. Its size is the answer."
+ },
+ "g_gate_numeric_0091": {
+  "nudge": "Track the available expressions block by block, adding generated expressions and removing killed ones.",
+  "step": "Start with the set entering the first block. For each statement, remove expressions that use the assigned variable, then add the new expression computed. Read the set at the end of the second block."
+ },
+ "g_gate_numeric_0092": {
+  "nudge": "Track the available expressions block by block, adding generated expressions and removing killed ones.",
+  "step": "Start with the set entering the first block. For each statement, remove expressions that use the assigned variable, then add the new expression computed. Read the set at the end of the second block."
+ },
+ "g_gate_numeric_0093": {
+  "nudge": "Track the available expressions block by block, adding generated expressions and removing killed ones.",
+  "step": "Start with the set entering the first block. For each statement, remove expressions that use the assigned variable, then add the new expression computed. Count the set at the end of the second block."
+ },
+ "g_gate_numeric_0094": {
+  "nudge": "At a join point, keep only the expressions available on every incoming path.",
+  "step": "Find the output set of each predecessor block. Intersect them, and count the expressions that remain."
+ },
+ "g_gate_numeric_0095": {
+  "nudge": "At a join point, keep only the expressions available on every incoming path.",
+  "step": "Find the output set of each predecessor block. Intersect them, and pick the set that matches the choices."
+ },
+ "g_gate_numeric_0096": {
+  "nudge": "At a join point, keep only the expressions available on every incoming path.",
+  "step": "Find the output set of each predecessor block. Intersect them, and count the expressions that remain."
+ },
+ "g_gate_numeric_0097": {
+  "nudge": "For a loop, start each block's output as the full universe and iterate until the sets stop changing.",
+  "step": "Set the output of each non-entry block to the full universe. Repeat intersecting predecessor outputs and applying kills and generates until nothing changes, then read the header's input set."
+ },
+ "g_gate_numeric_0098": {
+  "nudge": "Split the code into basic blocks at leaders, then iterate the available-expression equations around the loop.",
+  "step": "Mark the leader lines first. Iterate the intersection equations for the loop header until the sets stop changing, then read the set before the header."
+ },
+ "g_gate_numeric_0099": {
+  "nudge": "Split the code into basic blocks at leaders, then iterate the available-expression equations around the loop.",
+  "step": "Mark the leader lines first. Iterate the loop equations until they settle, then count the expressions available on exit from the loop body."
+ },
+ "g_gate_numeric_0100": {
+  "nudge": "A leader is the first statement, any jump target, and any statement after a jump.",
+  "step": "Mark the first statement, each jump target, and each statement that follows a jump. Each leader starts one block, so count the leaders."
+ }
+}

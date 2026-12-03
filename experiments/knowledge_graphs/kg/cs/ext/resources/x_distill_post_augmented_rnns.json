@@ -1,0 +1,53 @@
+{
+ "course": {
+  "id": "x_distill_post_augmented_rnns",
+  "name": "Distill: augmented rnns",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--augmented-rnns"
+ },
+ "resources": [
+  {
+   "id": "r_97e6aa293d93",
+   "title": " index",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/distillpub/post--augmented-rnns/blob/fdc3526167133f5a97cee9e7cb48af293e67d66d/public/_index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_97e6aa293d93",
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.6
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16e80facad66",
+   "title": "index",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/distillpub/post--augmented-rnns/blob/fdc3526167133f5a97cee9e7cb48af293e67d66d/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_16e80facad66",
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_deeplearning_ai",
+  "name": "deeplearning_ai (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:deeplearning_ai"
+ },
+ "resources": [
+  {
+   "id": "r_1442c7dadeec",
+   "title": "DeepLearning.AI short courses",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.deeplearning.ai/courses",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "prompt_engineering",
+     "w": 0.4
+    },
+    {
+     "skill": "retrieval_augmented_generation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

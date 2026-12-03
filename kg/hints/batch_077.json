@@ -1,0 +1,202 @@
+{
+  "q_eex02_ese2025_416bc1_q4_a": {
+    "nudge": "Use three variables as select lines and evaluate the remaining variable for each input.",
+    "step": "For each setting of the select lines, compare the function values when the remaining variable is zero and one. Connect the corresponding MUX input to a constant or variable as needed."
+  },
+  "q_eex02_ese2025_416bc1_q4_b": {
+    "nudge": "A multiplexer implements a truth table through its data inputs.",
+    "step": "Use the three Boolean inputs as select lines of a suitable MUX. For each gate, assign its truth-table outputs to the corresponding data inputs."
+  },
+  "q_eex02_ese2025_784b41_1_i": {
+    "nudge": "Only the resistor dissipates average power in the ideal series circuit.",
+    "step": "Use the common current and $P_R=I^2R$; consider the average power of an ideal inductor separately."
+  },
+  "q_eex02_ese2025_784b41_1_ii": {
+    "nudge": "Maximum power transfer relates load and source resistance.",
+    "step": "Find the matching load, then calculate the current through the resulting series circuit and its load power."
+  },
+  "q_eex02_ese2025_784b41_1_iii": {
+    "nudge": "Find the equivalent load resistance from source voltage and power.",
+    "step": "Use $R_{eq}=V^2/P$. Let the two resistors be $k$ and $3k$ and equate their parallel combination to $R_{eq}$."
+  },
+  "q_eex02_ese2025_784b41_1_iv": {
+    "nudge": "Combine the parallel inductors before finding the time constant.",
+    "step": "For uncoupled inductors, $L_{eq}=L_1L_2/(L_1+L_2)$. Use $\\tau=L_{eq}/R$."
+  },
+  "q_eex02_ese2025_784b41_1_ix": {
+    "nudge": "Use the semiconductor mass-action relation.",
+    "step": "At equilibrium $np=n_i^2$. Substitute the intrinsic concentration and specified electron concentration, keeping concentration units consistent."
+  },
+  "q_eex02_ese2025_784b41_1_v": {
+    "nudge": "Use the damping coefficient for a parallel RLC circuit.",
+    "step": "In the standard natural-response equation, $\\alpha=1/(2RC)$. Convert capacitance to farads before substituting."
+  },
+  "q_eex02_ese2025_784b41_1_vi": {
+    "nudge": "Convert the complex phasor to magnitude and angle.",
+    "step": "Multiply out $j(12-j5)$, then calculate magnitude and argument. Use the stated cosine or sine phasor convention to reconstruct the time signal."
+  },
+  "q_eex02_ese2025_784b41_1_vii": {
+    "nudge": "Capacitor current is the time derivative of voltage times capacitance.",
+    "step": "Use $i=C\\,dv/dt$, differentiating the sinusoid with its angular-frequency factor and converting microfarads to farads."
+  },
+  "q_eex02_ese2025_784b41_1_viii": {
+    "nudge": "Average power depends on the real part of impedance.",
+    "step": "Compute $R=|Z|\\cos\\angle Z$, then use the correct rms or peak-current convention in the power formula."
+  },
+  "q_eex02_ese2025_784b41_1_x": {
+    "nudge": "Use the small-signal diode resistance relation.",
+    "step": "At the stated temperature, $r_d=\\eta V_T/I_D$. Rearrange for current, using thermal voltage in volts."
+  },
+  "q_eex02_ese2025_784b41_1_xi": {
+    "nudge": "Relate common-base and common-emitter current gains.",
+    "step": "Using $I_E=I_C+I_B$, express $\\beta=I_C/I_B$ in terms of $\\alpha=I_C/I_E$."
+  },
+  "q_eex02_ese2025_784b41_1_xiii": {
+    "nudge": "Use the bypassed-emitter gain approximation.",
+    "step": "With $r_o$ large, $|A_v|\\approx R_C/r_e$. Find $r_e$, then use the requested small-signal relationship."
+  },
+  "q_eex02_ese2025_784b41_1_xiv": {
+    "nudge": "Start with the non-inverting amplifier gain formula.",
+    "step": "Write $A_v=1+R_f/R_1$ and solve for the unknown resistance."
+  },
+  "q_eex02_ese2025_784b41_1_xix": {
+    "nudge": "Two-complement is formed from the bitwise complement.",
+    "step": "Invert each bit of the eight-bit word, then add one, retaining the specified width."
+  },
+  "q_eex02_ese2025_784b41_1_xv": {
+    "nudge": "Use repeated division by the new base.",
+    "step": "Divide 153 by 8, record the remainder, and repeat with the quotient. Read the remainders from last to first."
+  },
+  "q_eex02_ese2025_784b41_1_xvi": {
+    "nudge": "Apply Boolean idempotence and absorption.",
+    "step": "Factor $x+xy=x(1+y)$ and use Boolean addition rules. Compare with $x+x$."
+  },
+  "q_eex02_ese2025_784b41_1_xvii": {
+    "nudge": "Apply De Morgan law to the outer complement.",
+    "step": "Complement each factor and replace the product with a sum; then simplify the double complement."
+  },
+  "q_eex02_ese2025_784b41_1_xviii": {
+    "nudge": "The complement contains the missing minterms.",
+    "step": "List all two-variable minterm indices and remove those in $F$. Alternatively simplify $F$ first and complement it."
+  },
+  "q_eex02_ese2025_784b41_1_xx": {
+    "nudge": "A switch uses the extreme transistor operating states.",
+    "step": "Compare the state with negligible collector current to the state with low collector-emitter voltage when driven on."
+  },
+  "q_eex02_ese2025_784b41_2_i": {
+    "nudge": "Use the labelled current to establish a node voltage.",
+    "step": "Apply Ohm law to the resistor carrying the known current, then use node voltage differences and current balance to find the requested drops."
+  },
+  "q_eex02_ese2025_784b41_2_v": {
+    "nudge": "Group adjacent ones in a Gray-code Karnaugh map.",
+    "step": "Place minterms 0, 2, 8, and 10 in the map. Identify variables that remain unchanged across their largest valid group."
+  },
+  "q_eex02_ese2025_784b41_3_iii": {
+    "nudge": "The capacitor charges on conduction and discharges through the load.",
+    "step": "Compare input voltage with capacitor voltage to identify diode conduction. Between conduction intervals solve the RC discharge and locate the next crossing."
+  },
+  "q_eex02_ese2025_784b41_3_iv": {
+    "nudge": "Work from the gain target to the bias point.",
+    "step": "With the bypassed emitter and large $r_o$, estimate $r_e$ from $|A_v|\\approx R_C/r_e$. Use this to select bias current, then design the divider."
+  },
+  "q_eex02_ese2025_784b41_3_v": {
+    "nudge": "Group ones for SOP and zeros for POS on a Karnaugh map.",
+    "step": "Place the six specified minterms in Gray order. Form maximal power-of-two groups, including edge adjacency, and translate the constant variables."
+  },
+  "q_eex02_lab2022_720998_1": {
+    "nudge": "An exponential current decay becomes linear on a logarithmic plot.",
+    "step": "Write $i(t)=I_0e^{-t/\\tau}$ and take logarithms. Relate the fitted line slope to $\\tau$."
+  },
+  "q_eex02_mse2025_7ad569_1": {
+    "nudge": "Superposition relies on linearity.",
+    "step": "State the response as a sum of responses to individual independent sources. Replace inactive ideal voltage and current sources by their internal impedances."
+  },
+  "q_eex02_mse2025_7ad569_11": {
+    "nudge": "Find the Thevenin equivalent seen by the load.",
+    "step": "Calculate open-circuit voltage and equivalent resistance, retaining dependent sources. Then use the maximum-power condition for a resistive load."
+  },
+  "q_eex02_mse2025_7ad569_12": {
+    "nudge": "Solve the pre-switch DC state and the post-switch response.",
+    "step": "At long-time DC the capacitor is open-circuit. Its voltage is continuous through switching; use this initial value and the post-switch time constant."
+  },
+  "q_eex02_mse2025_7ad569_2": {
+    "nudge": "Examine the starting torque produced by a single alternating field.",
+    "step": "Represent the pulsating field as two counter-rotating fields. Consider their torques at rest, then how an auxiliary phase can break symmetry."
+  },
+  "q_eex02_mse2025_7ad569_3": {
+    "nudge": "Each delta branch sees a line-to-line voltage.",
+    "step": "Use the given phase voltage and $I_{phase}=V_{phase}/Z_{phase}$. Obtain line currents as differences of the appropriate branch currents."
+  },
+  "q_eex02_mse2025_7ad569_4_a": {
+    "nudge": "Use the rms value of a sinusoid.",
+    "step": "Divide the peak voltage by $\\sqrt2$."
+  },
+  "q_eex02_mse2025_7ad569_4_b": {
+    "nudge": "Angular frequency and ordinary frequency differ by $2\\pi$.",
+    "step": "Use $f=\\omega/(2\\pi)$ and preserve the units of angular frequency."
+  },
+  "q_eex02_mse2025_7ad569_4_c": {
+    "nudge": "Substitute the time into the given waveform.",
+    "step": "Convert milliseconds to seconds, calculate $\\omega t$ in radians, and evaluate the sine."
+  },
+  "q_eex02_mse2025_7ad569_5_a": {
+    "nudge": "Calculate the series impedance of the coil.",
+    "step": "Find $X_L=\\omega L$, form $Z=R+jX_L$, then divide the voltage phasor by $Z$."
+  },
+  "q_eex02_mse2025_7ad569_5_b": {
+    "nudge": "The phase of a series RL impedance follows from its components.",
+    "step": "Use $\\phi=\\tan^{-1}(\\omega L/R)$ and determine whether current leads or lags voltage."
+  },
+  "q_eex02_mse2025_7ad569_5_c": {
+    "nudge": "Use rms voltage and current for power.",
+    "step": "Calculate apparent power as $S=VI$ and active power as $P=I^2R$ using the current from the earlier part."
+  },
+  "q_eex02_mse2025_7ad569_7": {
+    "nudge": "Use parallel resonance and quality-factor relations.",
+    "step": "First compute $\\omega_0=1/\\sqrt{LC}$. Then use the parallel-circuit expression for $Q$ and relate bandwidth to $\\omega_0/Q$."
+  },
+  "q_eex02_mse2025_7ad569_8": {
+    "nudge": "Find the total admittance and set its imaginary part to zero.",
+    "step": "The coil branch is $1/(R+j\\omega L)$; add $j\\omega C$ and equate the total susceptance to zero."
+  },
+  "q_eex02_mse2025_7ad569_9": {
+    "nudge": "Real power remains fixed while the power factor changes.",
+    "step": "Calculate initial apparent power $S=P/\\mathrm{pf}$, then compare the generator capacity at unity power factor with that initial loading."
+  },
+  "q_eex02_mse2025_c467f3_1": {
+    "nudge": "Assign node voltages relative to a reference.",
+    "step": "Write Kirchhoff current equations at the unknown nodes, expressing each resistor current as a voltage difference divided by resistance."
+  },
+  "q_eex02_mse2025_c467f3_2_ii": {
+    "nudge": "Find the Thevenin equivalent at the load terminals.",
+    "step": "Remove $R_L$ to calculate open-circuit voltage, then find the equivalent resistance. Reconnect the load and use the resulting series circuit."
+  },
+  "q_eex02_mse2025_c467f3_3_i": {
+    "nudge": "The RL current is continuous at switching.",
+    "step": "Write $L\\,di/dt+Ri=E$ for the post-switch circuit. Use the initial and final values to sketch $i(t)$ and $v_L=L\\,di/dt$."
+  },
+  "q_eex02_mse2025_c467f3_3_ii": {
+    "nudge": "The natural response of an RL circuit is exponential.",
+    "step": "For $L\\,di/dt+Ri=0$, compare the solution exponent with $e^{-t/\\tau}$."
+  },
+  "q_eex02_mse2025_c467f3_4": {
+    "nudge": "Write the current sinusoid with its phase lag.",
+    "step": "Use $i(t)=I_m\\sin(\\omega t-\\phi)$ and $\\phi=\\tan^{-1}(\\omega L/R)$. Multiply by voltage and apply a product-to-sum identity."
+  },
+  "q_eex02_mse2025_c467f3_5_i": {
+    "nudge": "Apply the standard parallel RLC relations.",
+    "step": "Find $\\omega_0=1/\\sqrt{LC}$, then compute the quality factor and bandwidth with consistent units."
+  },
+  "q_eex02_mse2025_c467f3_5_ii": {
+    "nudge": "Half-power frequencies lie on either side of resonance.",
+    "step": "Use the bandwidth and resonant frequency relations, or solve the half-power condition for the circuit admittance."
+  },
+  "q_eex02_mse2025_c467f3_5_iii": {
+    "nudge": "Use the voltage across the resistor at resonance.",
+    "step": "Convert the sinusoidal voltage amplitude to rms, then calculate $P=V_{rms}^2/R$ for the parallel resistor."
+  },
+  "q_eex02_mse2025_c467f3_5_iv": {
+    "nudge": "Check what remains fixed as the frequency changes.",
+    "step": "The figure specifies an ideal voltage source across the parallel branches. Express resistor power using the fixed rms voltage and compare the half-power interpretation."
+  }
+}

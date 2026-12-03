@@ -1,0 +1,54 @@
+{
+  "course_id": "CSX23",
+  "course_name": "Natural Language Processing",
+  "course_type": "Core",
+  "semester": 5,
+  "ltpc": "3-0-3-4.5",
+  "credits": 4.5,
+  "topics": [
+    {"id": "nlp_basics", "name": "Introduction and basic text processing", "source": "syllabus", "children": [
+      {"id": "nlp_scope", "name": "Core NLP tasks: classification, tagging, parsing and generation", "source": "inferred"},
+      {"id": "nlp_text_processing", "name": "Tokenisation, normalisation and stemming with NLTK and spaCy", "source": "syllabus", "requires": ["regular_expressions"]},
+      {"id": "spelling_correction", "name": "Spelling correction with edit distance and the noisy channel", "source": "syllabus", "requires": ["nlp_text_processing", "memoization_vs_tabulation", "conditional_probability_bayes"]},
+      {"id": "ngram_language_models", "name": "N-gram language models and perplexity", "source": "syllabus", "requires": ["nlp_text_processing", "conditional_probability_bayes"]},
+      {"id": "lm_smoothing", "name": "Smoothing: add-k, Good-Turing, Kneser-Ney", "source": "syllabus", "requires": ["ngram_language_models"]}
+    ]},
+    {"id": "sequence_tagging", "name": "POS tagging, NER and sequence models", "source": "syllabus", "children": [
+      {"id": "pos_tagging", "name": "Part-of-speech tagging", "source": "syllabus", "requires": ["nlp_text_processing"]},
+      {"id": "hmm_tagging_viterbi", "name": "HMM tagging and Viterbi decoding", "requires": ["pos_tagging", "memoization_vs_tabulation"]},
+      {"id": "maxent_crf_tagging", "name": "MaxEnt and CRF sequence taggers", "source": "syllabus", "requires": ["hmm_tagging_viterbi", "softmax_multiclass"]},
+      {"id": "nlp_named_entity_recognition", "name": "Named entity recognition", "source": "syllabus", "requires": ["maxent_crf_tagging"]}
+    ]},
+    {"id": "semantics", "name": "Semantics and topic models", "source": "syllabus", "children": [
+      {"id": "constituency_parsing", "name": "Constituency parsing with CFGs and CKY", "source": "syllabus", "requires": ["cfg_design", "pos_tagging"]},
+      {"id": "dependency_parsing", "name": "Dependency parsing: transition-based and graph-based", "source": "syllabus", "requires": ["pos_tagging", "stack_operations"]},
+      {"id": "lexical_semantics", "name": "Lexical semantics: senses, WordNet, word-sense disambiguation", "source": "syllabus", "requires": ["nlp_text_processing"]},
+      {"id": "distributional_semantics", "name": "Distributional semantics and co-occurrence matrices", "source": "syllabus", "requires": ["nlp_text_processing", "matrix_operations"]},
+      {"id": "topic_models_lda", "name": "Topic models: LDA", "source": "syllabus", "requires": ["distributional_semantics", "conditional_probability_bayes"]}
+    ]},
+    {"id": "word_vectors", "name": "Word vector representations", "source": "syllabus", "children": [
+      {"id": "word2vec", "name": "word2vec: skip-gram and CBOW", "source": "syllabus", "requires": ["distributional_semantics", "stochastic_gradient_descent"]},
+      {"id": "glove", "name": "GloVe", "source": "syllabus", "requires": ["word2vec"]},
+      {"id": "contextual_embeddings", "name": "Advanced representations for language models: contextual embeddings", "source": "syllabus", "requires": ["glove", "neural_network_intro"]}
+    ]},
+    {"id": "information_extraction_tasks", "name": "Information extraction and document tasks", "source": "syllabus", "children": [
+      {"id": "entity_linking", "name": "Entity linking", "source": "syllabus", "requires": ["nlp_named_entity_recognition"]},
+      {"id": "nlp_relation_extraction", "name": "Information extraction: relations and events", "source": "syllabus", "requires": ["nlp_named_entity_recognition", "dependency_parsing"]},
+      {"id": "coreference_resolution", "name": "Coreference resolution", "source": "syllabus", "requires": ["nlp_named_entity_recognition"]},
+      {"id": "nlp_text_classification", "name": "Text and sentence classification", "source": "syllabus", "requires": ["word2vec", "logistic_regression_intro"]},
+      {"id": "text_summarization", "name": "Extractive and abstractive summarisation", "source": "syllabus", "requires": ["nlp_text_classification"]},
+      {"id": "nlp_sentiment_classification", "name": "Sentiment classification", "source": "syllabus", "requires": ["nlp_text_classification"]},
+      {"id": "aspect_opinion_mining", "name": "Aspect-based opinion mining", "source": "syllabus", "requires": ["nlp_sentiment_classification", "nlp_relation_extraction"]}
+    ]},
+    {"id": "nlp_generation_tasks", "name": "Machine translation, question answering and generation", "source": "syllabus", "children": [
+      {"id": "machine_translation", "name": "Statistical and neural machine translation", "source": "syllabus", "requires": ["ngram_language_models", "contextual_embeddings"]},
+      {"id": "question_answering", "name": "Question answering", "source": "syllabus", "requires": ["contextual_embeddings", "nlp_relation_extraction"]},
+      {"id": "natural_language_generation", "name": "Natural language generation", "source": "syllabus", "requires": ["machine_translation"]}
+    ]},
+    {"id": "transformers_llm", "name": "Transformers and neural language models", "children": [
+      {"ref": "self_attention"},
+      {"ref": "positional_encoding"},
+      {"ref": "transformer_blocks"}
+    ]}
+  ]
+}

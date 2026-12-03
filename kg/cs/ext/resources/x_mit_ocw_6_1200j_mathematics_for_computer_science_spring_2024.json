@@ -1,0 +1,1684 @@
+{
+ "course": {
+  "id": "x_mit_ocw_6_1200j_mathematics_for_computer_science_spring_2024",
+  "name": "Mathematics for Computer Science",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:6-1200j-mathematics-for-computer-science-spring-2024"
+ },
+ "resources": [
+  {
+   "id": "r_074dbbc0e80c",
+   "title": "Mathematics for Computer Science: Lecture 7: Recurrences",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=PvuwfciiH2U",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.5
+    },
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4403
+  },
+  {
+   "id": "r_0b047cef2667",
+   "title": "Mathematics for Computer Science: Lecture 21: Random Variables",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=WXIOdgaLCNM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4247
+  },
+  {
+   "id": "r_0b4aab57ebba",
+   "title": "Mathematics for Computer Science: Lecture 16: Counting Techniques",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=9X6HtUsxnDc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.6
+    },
+    {
+     "skill": "sum_product_rules",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4514
+  },
+  {
+   "id": "r_147fd1718039",
+   "title": "Mathematics for Computer Science: Lecture 19: Conditional Probability",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=wQBSalAFFC4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4844
+  },
+  {
+   "id": "r_16a364e93adf",
+   "title": "Mathematics for Computer Science: Lecture 6: Asymptotics",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=6dQQAn4L24s",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_big_o",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4705
+  },
+  {
+   "id": "r_1b3efd26e05e",
+   "title": "Mathematics for Computer Science: Lecture 18: Probability",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=Hjvy1w4ocQU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4079
+  },
+  {
+   "id": "r_24c8e6cc0ee3",
+   "title": "Mathematics for Computer Science: Lecture 8: Divisibility",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=XW9xERSeenI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4739
+  },
+  {
+   "id": "r_381fed9dee7f",
+   "title": "Mathematics for Computer Science: Lecture 14: Digraphs and DAGs",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=E33i67e_X9Q",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "graph_types",
+     "w": 0.6
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4741
+  },
+  {
+   "id": "r_71221b11c2c6",
+   "title": "Mathematics for Computer Science: Lecture 2: Contradiction and Induction",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=_NYsYuzMLs0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "proof_by_contradiction",
+     "w": 0.5
+    },
+    {
+     "skill": "mathematical_induction",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4778
+  },
+  {
+   "id": "r_76c2fabbf616",
+   "title": "Mathematics for Computer Science: Lecture 11: Graphs and Coloring",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=cB0UijRfOCQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "vertex_colouring",
+     "w": 0.5
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4875
+  },
+  {
+   "id": "r_90c1259977b1",
+   "title": "Mathematics for Computer Science: Lecture 10: Cryptography",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=hRDOmMEZtPo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "modular_inverse_crt",
+     "w": 0.4
+    },
+    {
+     "skill": "fermat_euler",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4869
+  },
+  {
+   "id": "r_982e41c1a1bc",
+   "title": "Mathematics for Computer Science: Lecture 22: Expectation",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=h6fbQD8NKKo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4831
+  },
+  {
+   "id": "r_a7619f562c81",
+   "title": "Mathematics for Computer Science: Lecture 24: Large Deviations: Chebyshev and Chernov Bound, Wrap Up",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=7FOFBqw1gMs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "probability_inequalities",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4969
+  },
+  {
+   "id": "r_ad3f5151b194",
+   "title": "Mathematics for Computer Science: Lecture 23: Expectation and Variance",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=047B4UrEaNw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4697
+  },
+  {
+   "id": "r_baa36e57655b",
+   "title": "Mathematics for Computer Science: Lecture 13: Connectivity and Trees",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=BVpOkj7W_xE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "trees_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4922
+  },
+  {
+   "id": "r_bafa25b79e8f",
+   "title": "Mathematics for Computer Science: Lecture 15: Relations and Counting",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=gwOxD51n3nc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "relation_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4726
+  },
+  {
+   "id": "r_c607aa1ca7c0",
+   "title": "Mathematics for Computer Science: Lecture 9: Modular Arithmetic",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=Nn8nBPyzzQ0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4785
+  },
+  {
+   "id": "r_c88abcff2f43",
+   "title": "Mathematics for Computer Science: Lecture 3: Casework and Strong Induction",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=GOgA8JGUiwI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mathematical_induction",
+     "w": 0.6
+    },
+    {
+     "skill": "direct_contrapositive_proof",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 5050
+  },
+  {
+   "id": "r_cb378823cf56",
+   "title": "Mathematics for Computer Science: Lecture 1: Predicates, Sets, and Proofs",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=sbpCTjmw85g",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "quantifiers",
+     "w": 0.4
+    },
+    {
+     "skill": "set_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4727
+  },
+  {
+   "id": "r_e85142e88f38",
+   "title": "Mathematics for Computer Science: Lecture 17: More Counting Techniques",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=sF5_cyLyyw0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "inclusion_exclusion",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4857
+  },
+  {
+   "id": "r_e9a35d2f63ef",
+   "title": "Mathematics for Computer Science: Lecture 20: Independence",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=qYia9FXN7Po",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4923
+  },
+  {
+   "id": "r_f5fe50887fe2",
+   "title": "Mathematics for Computer Science: Lecture 12: Matching",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=CEd313PPKXQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "bipartite_matching",
+     "w": 0.6
+    },
+    {
+     "skill": "stable_matching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4903
+  },
+  {
+   "id": "r_8c4d13ee845f",
+   "title": "Lecture 01: Proofs, Lecture Notes",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec01_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8c4d13ee845f",
+   "covers": [
+    {
+     "skill": "quantifiers",
+     "w": 0.3
+    },
+    {
+     "skill": "set_operations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e09e7b9c0a2f",
+   "title": "Lecture 02: Contradiction and Induction, Lecture Notes",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec02_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e09e7b9c0a2f",
+   "covers": [
+    {
+     "skill": "rules_of_inference",
+     "w": 0.6
+    },
+    {
+     "skill": "proof_by_contradiction",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2cc31bebd70b",
+   "title": "Lecture 2: Contradiction and Induction (transcript)",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture02-2024feb09_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2cc31bebd70b",
+   "covers": [
+    {
+     "skill": "proof_by_contradiction",
+     "w": 0.3
+    },
+    {
+     "skill": "rules_of_inference",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50eb59d88b35",
+   "title": "Lecture 03: Casework and Strong Induction, Lecture Notes",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec03_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_50eb59d88b35",
+   "covers": [
+    {
+     "skill": "mathematical_induction",
+     "w": 0.5
+    },
+    {
+     "skill": "direct_contrapositive_proof",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c3dcbebfe16",
+   "title": "Lecture 61200 transcript",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture03-2024feb20_v4_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6c3dcbebfe16",
+   "covers": [
+    {
+     "skill": "mathematical_induction",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fee591c38d59",
+   "title": "Lecture 06: Asymptotics, Lecture Notes",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec06_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fee591c38d59",
+   "covers": [
+    {
+     "skill": "x_big_o",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5f9dfcc8adc",
+   "title": "Lecture 6: Asymptotics (transcript)",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture06-2024feb27_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b5f9dfcc8adc",
+   "covers": [
+    {
+     "skill": "x_big_o",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3eedce75978",
+   "title": "Lecture 07: Recurrences, Lecture Notes",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec07_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b3eedce75978",
+   "covers": [
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.6
+    },
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ee0cac59234",
+   "title": "Lecture 7: Recurrences (transcript)",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture07-2024feb29_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6ee0cac59234",
+   "covers": [
+    {
+     "skill": "linear_homogeneous_recurrences",
+     "w": 0.5
+    },
+    {
+     "skill": "modelling_with_recurrences",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d569cd943e5",
+   "title": "Lecture 08: Divisibility, Lecture Notes",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec08_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1d569cd943e5",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa1cd621c006",
+   "title": "Lecture 8: Divisibility (transcript)",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture08-2024mar05_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aa1cd621c006",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e3999897d8b",
+   "title": "Lecture 09: Modular Arithmetic, Lecture Notes",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec09_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8e3999897d8b",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_319186c7c810",
+   "title": "Lecture 9: Modular Arithmetic (transcript)",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture09-2024mar12_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_319186c7c810",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.5
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2f528450ca76",
+   "title": "Lecture 10: Cryptography, Lecture Notes",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec10_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2f528450ca76",
+   "covers": [
+    {
+     "skill": "modular_inverse_crt",
+     "w": 0.4
+    },
+    {
+     "skill": "fermat_euler",
+     "w": 0.3
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd67fabd8adf",
+   "title": "Lecture 10: Cryptography (transcript)",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture10-2024mar14_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dd67fabd8adf",
+   "covers": [
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.4
+    },
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4793ef8071a",
+   "title": "Lecture 11: Graphs and Coloring, Lecture Notes",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec11_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f4793ef8071a",
+   "covers": [
+    {
+     "skill": "graph_types",
+     "w": 0.4
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5258b449c64a",
+   "title": "Lecture 11: Graphs and Coloring (transcript)",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture11-2024mar19_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5258b449c64a",
+   "covers": [
+    {
+     "skill": "graph_types",
+     "w": 0.4
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee5fc575950a",
+   "title": "Lecture 12: Matching, Lecture Notes",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec12_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ee5fc575950a",
+   "covers": [
+    {
+     "skill": "bipartite_matching",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_417b1847a0c2",
+   "title": "Lecture 12: Matching (transcript)",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture12-2024mar21_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_417b1847a0c2",
+   "covers": [
+    {
+     "skill": "bipartite_matching",
+     "w": 0.5
+    },
+    {
+     "skill": "stable_matching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_edd33a9bf605",
+   "title": "Lecture 13: Connectivity Trees, Lecture Notes",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec13_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_edd33a9bf605",
+   "covers": [
+    {
+     "skill": "vertex_edge_connectivity",
+     "w": 0.4
+    },
+    {
+     "skill": "trees_properties",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_194e83081c4d",
+   "title": "Lecture 13: Connectivity and Trees (transcript)",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture13-2024apr02_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_194e83081c4d",
+   "covers": [
+    {
+     "skill": "trees_properties",
+     "w": 0.3
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2386a76096ae",
+   "title": "Lecture 14: Diagraphs, Lecture Notes",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec14_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2386a76096ae",
+   "covers": [
+    {
+     "skill": "graph_types",
+     "w": 0.6
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a70d0a5613d3",
+   "title": "Lecture 14: Digraphs and DAGs (transcript)",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture14-2024apr04_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a70d0a5613d3",
+   "covers": [
+    {
+     "skill": "graph_types",
+     "w": 0.6
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c7bb7aa2c94",
+   "title": "Lecture 15: Relations and Counting, Lecture Notes",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec15_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7c7bb7aa2c94",
+   "covers": [
+    {
+     "skill": "relation_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "equivalence_relations",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_58722aca5eaf",
+   "title": "Lecture 15: Relations and Counting (transcript)",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture15-2024apr09_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_58722aca5eaf",
+   "covers": [
+    {
+     "skill": "relation_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "functions_discrete",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb68ccb78a73",
+   "title": "Lecture 16: Counting, Lecture Notes",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec16_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fb68ccb78a73",
+   "covers": [
+    {
+     "skill": "sum_product_rules",
+     "w": 0.6
+    },
+    {
+     "skill": "permutations_combinations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51817ef30e14",
+   "title": "Lecture 16: Counting Techniques (transcript)",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture16-2024apr11_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_51817ef30e14",
+   "covers": [
+    {
+     "skill": "permutations_combinations",
+     "w": 0.6
+    },
+    {
+     "skill": "sum_product_rules",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_29ae49ae4e55",
+   "title": "Lecture 17: More Counting, Lecture Notes",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec17_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_29ae49ae4e55",
+   "covers": [
+    {
+     "skill": "inclusion_exclusion",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_550f3c608964",
+   "title": "Lecture 17: More Counting Techniques (transcript)",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture17-2024apr16_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_550f3c608964",
+   "covers": [
+    {
+     "skill": "inclusion_exclusion",
+     "w": 0.6
+    },
+    {
+     "skill": "sum_product_rules",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5992bc6ee6e",
+   "title": "Lecture 18: Introduction to Probability, Lecture Notes",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec18_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f5992bc6ee6e",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00462267d841",
+   "title": "Lecture 18: Probability (transcript)",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture18-2024apr23_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_00462267d841",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9dcd98c1a954",
+   "title": "Lecture 19: Conditional Probability, Lecture Notes",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec19_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9dcd98c1a954",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1457ce29cb35",
+   "title": "Lecture 19: Conditional Probability (transcript)",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture19-2024apr25_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1457ce29cb35",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff4a18ef86c5",
+   "title": "Lecture 20: Independence, Lecture Notes",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec20_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ff4a18ef86c5",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa87ac340cd9",
+   "title": "Lecture 20: Independence (transcript)",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture20-2024apr30_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aa87ac340cd9",
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95c89717c53f",
+   "title": "Lecture 21: Random Variables, Lecture Notes",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec21_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_95c89717c53f",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d2d7156f6547",
+   "title": "Lecture 21: Random Variables (transcript)",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture21-2024may02_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d2d7156f6547",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d98bac37081",
+   "title": "Lecture 22: Expectation, Lecture Notes",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec22_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5d98bac37081",
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1200999bd80",
+   "title": "Lecture 22: Expectation (transcript)",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture22-2024may07_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d1200999bd80",
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f3f7f3034dd",
+   "title": "Lecture 23: Expectation and Variance (transcript)",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture23-2024may09_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6f3f7f3034dd",
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff08968eaf12",
+   "title": "Lecture 24: Large Deviations, Chebyschev and Chernoff Bound, Wrap Up Lecture Notes",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_lec24_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ff08968eaf12",
+   "covers": [
+    {
+     "skill": "probability_inequalities",
+     "w": 0.6
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6b9edf090f8",
+   "title": "Lecture 24: Large Deviations: Chebyshev and Chernov Bound, Wrap Up (transcript)",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/61200-sp24-lecture24-2024may14_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f6b9edf090f8",
+   "covers": [
+    {
+     "skill": "probability_inequalities",
+     "w": 0.6
+    },
+    {
+     "skill": "expectation_variance",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c2026d6ba83",
+   "title": "Problem Set 01",
+   "role": "practice",
+   "ord": 50,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_pset01_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3c2026d6ba83",
+   "covers": [
+    {
+     "skill": "quantifiers",
+     "w": 0.3
+    },
+    {
+     "skill": "rules_of_inference",
+     "w": 0.3
+    },
+    {
+     "skill": "proof_by_contradiction",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9931070a93b",
+   "title": "Problem Set 02",
+   "role": "practice",
+   "ord": 51,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_pset02_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e9931070a93b",
+   "covers": [
+    {
+     "skill": "direct_contrapositive_proof",
+     "w": 0.4
+    },
+    {
+     "skill": "mathematical_induction",
+     "w": 0.3
+    },
+    {
+     "skill": "proof_by_contradiction",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80ea0d284421",
+   "title": "Problem Set 04",
+   "role": "practice",
+   "ord": 53,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_pset04_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_80ea0d284421",
+   "covers": [
+    {
+     "skill": "x_big_o",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_947397d9e271",
+   "title": "Problem Set 05",
+   "role": "practice",
+   "ord": 54,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_pset05_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_947397d9e271",
+   "covers": [
+    {
+     "skill": "divisibility_gcd",
+     "w": 0.5
+    },
+    {
+     "skill": "modular_arithmetic_ops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_216651e31213",
+   "title": "Problem Set 06",
+   "role": "practice",
+   "ord": 55,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_pset06_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_216651e31213",
+   "covers": [
+    {
+     "skill": "mathematical_induction",
+     "w": 0.4
+    },
+    {
+     "skill": "vertex_colouring",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a3f1e1fd33dc",
+   "title": "Problem Set 07",
+   "role": "practice",
+   "ord": 56,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_pset07_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a3f1e1fd33dc",
+   "covers": [
+    {
+     "skill": "trees_properties",
+     "w": 0.5
+    },
+    {
+     "skill": "handshaking_degree",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7281a1b3ba5",
+   "title": "Problem Set 08",
+   "role": "practice",
+   "ord": 57,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_pset08_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a7281a1b3ba5",
+   "covers": [
+    {
+     "skill": "equivalence_relations",
+     "w": 0.5
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce69e9568e09",
+   "title": "Problem Set 09",
+   "role": "practice",
+   "ord": 58,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_pset09_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ce69e9568e09",
+   "covers": [
+    {
+     "skill": "binomial_theorem",
+     "w": 0.4
+    },
+    {
+     "skill": "pigeonhole_principle",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2948815ffd79",
+   "title": "Problem Set 10",
+   "role": "practice",
+   "ord": 59,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_pset10_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2948815ffd79",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.5
+    },
+    {
+     "skill": "discrete_expectation_linearity",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5cdc0ff41161",
+   "title": "Warm Up 02 Problems",
+   "role": "practice",
+   "ord": 61,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_wu02-probs_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5cdc0ff41161",
+   "covers": [
+    {
+     "skill": "proof_by_contradiction",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_53e016c3dafa",
+   "title": "Warm Up 03 Problems",
+   "role": "practice",
+   "ord": 62,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_wu03-probs_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_53e016c3dafa",
+   "covers": [
+    {
+     "skill": "mathematical_induction",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa7f4b64728f",
+   "title": "Warm Up 06 Problems",
+   "role": "practice",
+   "ord": 65,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_wu06-probs_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aa7f4b64728f",
+   "covers": [
+    {
+     "skill": "x_big_o",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0337fb5d24a8",
+   "title": "Warm Up 07 Problems",
+   "role": "practice",
+   "ord": 66,
+   "url": "https://ocw.mit.edu/courses/6-1200j-mathematics-for-computer-science-spring-2024/resources/mit6_1200j_s24_wu07-probs_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0337fb5d24a8",
+   "covers": [
+    {
+     "skill": "x_big_o",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

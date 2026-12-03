@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "des_x_links_material",
+  "name": "material (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:material"
+ },
+ "resources": [
+  {
+   "id": "des_r_45dc0c3fedcb",
+   "title": "Material Design 3",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://m3.material.io/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_material_design_and_apple_hig",
+     "w": 0.5
+    },
+    {
+     "skill": "des_design_tokens",
+     "w": 0.3
+    },
+    {
+     "skill": "des_semantic_colours",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

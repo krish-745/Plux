@@ -1,0 +1,61 @@
+{
+ "course": {
+  "id": "x_links_aws",
+  "name": "aws (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:aws"
+ },
+ "resources": [
+  {
+   "id": "r_35986aa56c02",
+   "title": "AWS Builders' Library",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://aws.amazon.com/builders-library/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_circuit_breaker",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c52edcae33f4",
+   "title": "AWS documentation",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://docs.aws.amazon.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_aws_ec2",
+     "w": 0.2
+    },
+    {
+     "skill": "x_cloud_s3",
+     "w": 0.2
+    },
+    {
+     "skill": "x_cloud_lambda",
+     "w": 0.2
+    },
+    {
+     "skill": "x_cloud_iam",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

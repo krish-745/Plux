@@ -1,0 +1,1545 @@
+[
+ {
+  "id": "n_mex26_1050ef_3442c56c",
+  "course_id": "MEX26",
+  "from_source": "src_1050ef3b59a8",
+  "title": "Curve fitting, regression and interpolation intro",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "newton_difference_interpolation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_1050ef_51e7a5bf",
+  "course_id": "MEX26",
+  "from_source": "src_1050ef3b59a8",
+  "title": "Linear interpolation with Newton's formula",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "newton_difference_interpolation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_1050ef_eb584f3d",
+  "course_id": "MEX26",
+  "from_source": "src_1050ef3b59a8",
+  "title": "Quadratic interpolation and its coefficients",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "newton_difference_interpolation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_1050ef_77d4792c",
+  "course_id": "MEX26",
+  "from_source": "src_1050ef3b59a8",
+  "title": "General Newton polynomial with divided differences",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "newton_difference_interpolation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_1050ef_4c2fef5b",
+  "course_id": "MEX26",
+  "from_source": "src_1050ef3b59a8",
+  "title": "Higher divided differences and recursion",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "newton_difference_interpolation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_1050ef_f7faaff6",
+  "course_id": "MEX26",
+  "from_source": "src_1050ef3b59a8",
+  "title": "Forward and backward difference tables",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "newton_difference_interpolation",
+    "w": 0.5
+   },
+   {
+    "skill": "finite_difference_formulae",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_1050ef_9087bb50",
+  "course_id": "MEX26",
+  "from_source": "src_1050ef3b59a8",
+  "title": "Finite divided difference table for five points",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "newton_difference_interpolation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_1050ef_eae69ad8",
+  "course_id": "MEX26",
+  "from_source": "src_1050ef3b59a8",
+  "title": "Error of Newton's interpolating polynomial",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "newton_difference_interpolation",
+    "w": 0.6
+   },
+   {
+    "skill": "difference_error_analysis",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_1050ef_0a40aeb0",
+  "course_id": "MEX26",
+  "from_source": "src_1050ef3b59a8",
+  "title": "Newton-Gregory forward formula for equal spacing",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "newton_difference_interpolation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_1050ef_7f7a1cfb",
+  "course_id": "MEX26",
+  "from_source": "src_1050ef3b59a8",
+  "title": "Pseudocode for Newton interpolation",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "newton_difference_interpolation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_336a25_f27a01a3",
+  "course_id": "MEX26",
+  "from_source": "src_336a25a3907a",
+  "title": "Taylor's theorem and remainder",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "difference_error_analysis",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_336a25_f2011695",
+  "course_id": "MEX26",
+  "from_source": "src_336a25a3907a",
+  "title": "Taylor expansion and truncation order",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "difference_error_analysis",
+    "w": 0.7
+   },
+   {
+    "skill": "finite_difference_formulae",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_336a25_3de49795",
+  "course_id": "MEX26",
+  "from_source": "src_336a25a3907a",
+  "title": "First and second derivative difference formulas",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "finite_difference_formulae",
+    "w": 0.7
+   },
+   {
+    "skill": "difference_error_analysis",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_336a25_516a7272",
+  "course_id": "MEX26",
+  "from_source": "src_336a25a3907a",
+  "title": "Summary tables of difference approximations",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "finite_difference_formulae",
+    "w": 0.6
+   },
+   {
+    "skill": "difference_error_analysis",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_3571e1_d92e56a7",
+  "course_id": "MEX26",
+  "from_source": "src_3571e108344b",
+  "title": "Truncation and round-off error sources",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "truncation_error_series",
+    "w": 0.6
+   },
+   {
+    "skill": "round_off_error_binary",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_3571e1_4e4946a4",
+  "course_id": "MEX26",
+  "from_source": "src_3571e108344b",
+  "title": "Binary integers and two's complement",
+  "pages": [
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "round_off_error_binary",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_3571e1_7b0fa4b4",
+  "course_id": "MEX26",
+  "from_source": "src_3571e108344b",
+  "title": "Integer overflow and underflow",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "round_off_error_binary",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_3571e1_1463151f",
+  "course_id": "MEX26",
+  "from_source": "src_3571e108344b",
+  "title": "Floating-point representation and normalisation",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "round_off_error_binary",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_3571e1_586b6ac6",
+  "course_id": "MEX26",
+  "from_source": "src_3571e108344b",
+  "title": "IEEE 754 single and double precision",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "round_off_error_binary",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_39b0ac_65f893fc",
+  "course_id": "MEX26",
+  "from_source": "src_39b0acb9e819",
+  "title": "Euler's method and its error orders",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "euler_forward_method",
+    "w": 0.8
+   },
+   {
+    "skill": "difference_error_analysis",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_39b0ac_20217091",
+  "course_id": "MEX26",
+  "from_source": "src_39b0acb9e819",
+  "title": "Graphical Euler step and step-size effect",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "euler_forward_method",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_39b0ac_3da4d99e",
+  "course_id": "MEX26",
+  "from_source": "src_39b0acb9e819",
+  "title": "Midpoint (modified Euler) method",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "euler_forward_method",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_39b0ac_0c101b0e",
+  "course_id": "MEX26",
+  "from_source": "src_39b0acb9e819",
+  "title": "Runge-Kutta general increment form",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "runge_kutta_fourth_order",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_39b0ac_d4127230",
+  "course_id": "MEX26",
+  "from_source": "src_39b0acb9e819",
+  "title": "Comparing second-order and higher Runge-Kutta",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "runge_kutta_fourth_order",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_39b0ac_54b7a9dc",
+  "course_id": "MEX26",
+  "from_source": "src_39b0acb9e819",
+  "title": "Predictor-corrector and Heun's method",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "predictor_corrector_method",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_39b0ac_3d5b7aa3",
+  "course_id": "MEX26",
+  "from_source": "src_39b0acb9e819",
+  "title": "Corrector convergence and spring-mass setup",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "predictor_corrector_method",
+    "w": 0.4
+   },
+   {
+    "skill": "ivp_systems_multivariable",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_39b0ac_29b55c7d",
+  "course_id": "MEX26",
+  "from_source": "src_39b0acb9e819",
+  "title": "RK4 pseudocode for spring-mass-damper",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "runge_kutta_fourth_order",
+    "w": 0.5
+   },
+   {
+    "skill": "ivp_systems_multivariable",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_5ad87b_e5aac336",
+  "course_id": "MEX26",
+  "from_source": "src_5ad87b08f36a",
+  "title": "Shooting with RK2 for rod heat transfer",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "shooting_method",
+    "w": 0.7
+   },
+   {
+    "skill": "ivp_systems_multivariable",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_5ad87b_caaf016a",
+  "course_id": "MEX26",
+  "from_source": "src_5ad87b08f36a",
+  "title": "RK2 steps and shooting correction",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "shooting_method",
+    "w": 0.8
+   },
+   {
+    "skill": "ivp_systems_multivariable",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_7ce4f1_06f0cf4d",
+  "course_id": "MEX26",
+  "from_source": "src_7ce4f13b41c1",
+  "title": "Boundary value problems and shooting idea",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "shooting_method",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_7ce4f1_de1ee38b",
+  "course_id": "MEX26",
+  "from_source": "src_7ce4f13b41c1",
+  "title": "Shooting with RK4 and linear correction",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "shooting_method",
+    "w": 0.7
+   },
+   {
+    "skill": "runge_kutta_fourth_order",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_7ce4f1_92dfc5cd",
+  "course_id": "MEX26",
+  "from_source": "src_7ce4f13b41c1",
+  "title": "Finite-difference setup for boundary value problem",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "finite_difference_bvp",
+    "w": 0.7
+   },
+   {
+    "skill": "finite_difference_formulae",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_7ce4f1_f5c6b93f",
+  "course_id": "MEX26",
+  "from_source": "src_7ce4f13b41c1",
+  "title": "Tridiagonal system from boundary conditions",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "finite_difference_bvp",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_95a469_080a311b",
+  "course_id": "MEX26",
+  "from_source": "src_95a469c0a61f",
+  "title": "Euler's method for coupled ODE systems",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ivp_systems_multivariable",
+    "w": 0.6
+   },
+   {
+    "skill": "euler_forward_method",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_95a469_61ec451a",
+  "course_id": "MEX26",
+  "from_source": "src_95a469c0a61f",
+  "title": "Stiff ODEs and explicit stability limit",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "stiff_odes_stability",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_95a469_d693de13",
+  "course_id": "MEX26",
+  "from_source": "src_95a469c0a61f",
+  "title": "Implicit Euler for a stiff equation",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "stiff_odes_stability",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_95a469_2418bfc3",
+  "course_id": "MEX26",
+  "from_source": "src_95a469c0a61f",
+  "title": "Explicit versus implicit Euler comparison results",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "stiff_odes_stability",
+    "w": 0.6
+   },
+   {
+    "skill": "ivp_systems_multivariable",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_95a469_2ae8b365",
+  "course_id": "MEX26",
+  "from_source": "src_95a469c0a61f",
+  "title": "Implicit Euler for a stiff ODE system",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "ivp_systems_multivariable",
+    "w": 0.5
+   },
+   {
+    "skill": "stiff_odes_stability",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_ae4dca_46449afe",
+  "course_id": "MEX26",
+  "from_source": "src_ae4dca5b85a0",
+  "title": "Bisection method and stopping criteria",
+  "pages": [
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "bisection_method",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_ae4dca_bf049693",
+  "course_id": "MEX26",
+  "from_source": "src_ae4dca5b85a0",
+  "title": "Regula falsi (false position) method",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "regula_falsi_method",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_ae4dca_6faabbfb",
+  "course_id": "MEX26",
+  "from_source": "src_ae4dca5b85a0",
+  "title": "Fixed-point iteration for root finding",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "fixed_point_iteration",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_ae4dca_f0315a31",
+  "course_id": "MEX26",
+  "from_source": "src_ae4dca5b85a0",
+  "title": "Newton-Raphson method and its pitfalls",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "newton_raphson_method",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_ae4dca_dea41b66",
+  "course_id": "MEX26",
+  "from_source": "src_ae4dca5b85a0",
+  "title": "Secant method from backward differences",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "secant_method",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_ae4dca_3ddce798",
+  "course_id": "MEX26",
+  "from_source": "src_ae4dca5b85a0",
+  "title": "Multivariate Newton method for two equations",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "newton_raphson_method",
+    "w": 0.7
+   },
+   {
+    "skill": "taylor_two_var",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_ae4dca_999d8b70",
+  "course_id": "MEX26",
+  "from_source": "src_ae4dca5b85a0",
+  "title": "Jacobian form of the two-equation Newton step",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "newton_raphson_method",
+    "w": 0.6
+   },
+   {
+    "skill": "jacobians",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_bffb40_88f788a0",
+  "course_id": "MEX26",
+  "from_source": "src_bffb407fcead",
+  "title": "Matrix form of linear equations",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "linear_systems",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_bffb40_7f802ff5",
+  "course_id": "MEX26",
+  "from_source": "src_bffb407fcead",
+  "title": "Special matrix types: diagonal, triangular, banded",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "special_matrices",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_bffb40_d7107a99",
+  "course_id": "MEX26",
+  "from_source": "src_bffb407fcead",
+  "title": "Matrix addition, scalar and product rules",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "matrix_operations",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_bffb40_8586c9a8",
+  "course_id": "MEX26",
+  "from_source": "src_bffb407fcead",
+  "title": "Transpose, trace and augmented matrices",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "matrix_operations",
+    "w": 0.6
+   },
+   {
+    "skill": "linear_systems",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_bffb40_53b16835",
+  "course_id": "MEX26",
+  "from_source": "src_bffb407fcead",
+  "title": "Cramer's rule for small systems",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "cramers_rule_small_systems",
+    "w": 0.7
+   },
+   {
+    "skill": "determinants",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_bffb40_8c867aeb",
+  "course_id": "MEX26",
+  "from_source": "src_bffb407fcead",
+  "title": "Naive Gauss elimination forward phase",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "gauss_elimination_pivoting",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_bffb40_0cb0c426",
+  "course_id": "MEX26",
+  "from_source": "src_bffb407fcead",
+  "title": "Back substitution and elimination pseudocode",
+  "pages": [
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "gauss_elimination_pivoting",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_bffb40_5eaa9070",
+  "course_id": "MEX26",
+  "from_source": "src_bffb407fcead",
+  "title": "Gauss elimination with partial pivoting pseudocode",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "gauss_elimination_pivoting",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_bffb40_ed15a78f",
+  "course_id": "MEX26",
+  "from_source": "src_bffb407fcead",
+  "title": "Matrix inverse by Gauss elimination",
+  "pages": [
+   11
+  ],
+  "covers": [
+   {
+    "skill": "matrix_inverse",
+    "w": 0.5
+   },
+   {
+    "skill": "gauss_elimination_pivoting",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_bffb40_47551622",
+  "course_id": "MEX26",
+  "from_source": "src_bffb407fcead",
+  "title": "Inverse columns by back substitution",
+  "pages": [
+   12
+  ],
+  "covers": [
+   {
+    "skill": "matrix_inverse",
+    "w": 0.5
+   },
+   {
+    "skill": "gauss_elimination_pivoting",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_bffb40_72c6549b",
+  "course_id": "MEX26",
+  "from_source": "src_bffb407fcead",
+  "title": "LU decomposition of a matrix",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "lu_decomposition_inversion",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_bffb40_f21a82a9",
+  "course_id": "MEX26",
+  "from_source": "src_bffb407fcead",
+  "title": "Solving linear systems with LU",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "lu_decomposition_inversion",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_e34a4b_a8d72b39",
+  "course_id": "MEX26",
+  "from_source": "src_e34a4b80f5a9",
+  "title": "Newton-Cotes formulas and single-segment trapezoid",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "composite_trapezoid_simpson",
+    "w": 0.7
+   },
+   {
+    "skill": "newton_difference_interpolation",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_e34a4b_8b9704b1",
+  "course_id": "MEX26",
+  "from_source": "src_e34a4b80f5a9",
+  "title": "Error of the single-segment trapezoid",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "difference_error_analysis",
+    "w": 0.5
+   },
+   {
+    "skill": "composite_trapezoid_simpson",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_e34a4b_d4717627",
+  "course_id": "MEX26",
+  "from_source": "src_e34a4b80f5a9",
+  "title": "Multiple-segment trapezoidal rule and error",
+  "pages": [
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "composite_trapezoid_simpson",
+    "w": 0.6
+   },
+   {
+    "skill": "difference_error_analysis",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_e34a4b_17f62155",
+  "course_id": "MEX26",
+  "from_source": "src_e34a4b80f5a9",
+  "title": "Composite trapezoid formula and algorithms",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "composite_trapezoid_simpson",
+    "w": 0.7
+   },
+   {
+    "skill": "difference_error_analysis",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_e34a4b_a0118dde",
+  "course_id": "MEX26",
+  "from_source": "src_e34a4b80f5a9",
+  "title": "Simpson's 1/3 rule derivation",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "composite_trapezoid_simpson",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_e34a4b_03c65cb6",
+  "course_id": "MEX26",
+  "from_source": "src_e34a4b80f5a9",
+  "title": "Multiple-segment Simpson's 1/3 rule and error",
+  "pages": [
+   10
+  ],
+  "covers": [
+   {
+    "skill": "composite_trapezoid_simpson",
+    "w": 0.6
+   },
+   {
+    "skill": "difference_error_analysis",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_e34a4b_3059a838",
+  "course_id": "MEX26",
+  "from_source": "src_e34a4b80f5a9",
+  "title": "Simpson's 1/3 and 3/8 rules, pseudocode",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "composite_trapezoid_simpson",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_e34a4b_2291947f",
+  "course_id": "MEX26",
+  "from_source": "src_e34a4b80f5a9",
+  "title": "Polynomial exactness of trapezoid and Simpson",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "composite_trapezoid_simpson",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_e34a4b_ee30b740",
+  "course_id": "MEX26",
+  "from_source": "src_e34a4b80f5a9",
+  "title": "Why Gauss quadrature frees the nodes",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "gauss_quadrature",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_e34a4b_60aa5b8a",
+  "course_id": "MEX26",
+  "from_source": "src_e34a4b80f5a9",
+  "title": "Two-point Gauss quadrature derivation",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "gauss_quadrature",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_e34a4b_3435d5bf",
+  "course_id": "MEX26",
+  "from_source": "src_e34a4b80f5a9",
+  "title": "Mapping an interval onto [-1, 1]",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "gauss_quadrature",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_e34a4b_3d45bc4d",
+  "course_id": "MEX26",
+  "from_source": "src_e34a4b80f5a9",
+  "title": "Gauss quadrature worked example and higher points",
+  "pages": [
+   17
+  ],
+  "covers": [
+   {
+    "skill": "gauss_quadrature",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_f9af8e_607df417",
+  "course_id": "MEX26",
+  "from_source": "src_f9af8e916d0f",
+  "title": "Jacobi and Gauss-Seidel iteration formulas",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "jacobi_gauss_seidel_iteration",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex26_f9af8e_ae0476de",
+  "course_id": "MEX26",
+  "from_source": "src_f9af8e916d0f",
+  "title": "Relaxation and the weighting factor omega",
+  "pages": [
+   3
+  ],
+  "covers": [
+   {
+    "skill": "sor_relaxation_factor",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

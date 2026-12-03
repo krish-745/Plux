@@ -1,0 +1,1478 @@
+{
+ "course": {
+  "id": "x_ms_for_beginners_data_science_for_beginners",
+  "name": "Data Science for Beginners",
+  "url": null,
+  "licence": null,
+  "item": "ms_for_beginners:data-science-for-beginners"
+ },
+ "resources": [
+  {
+   "id": "r_63f980478a21",
+   "title": "README",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/1-Introduction/01-defining-data-science/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_63f980478a21",
+   "covers": [
+    {
+     "skill": "data_science_process",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f05a3eacc88",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/1-Introduction/01-defining-data-science/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0f05a3eacc88",
+   "covers": [
+    {
+     "skill": "data_science_process",
+     "w": 0.5
+    },
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5e5af0a508b",
+   "title": "notebook",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/1-Introduction/01-defining-data-science/notebook.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_d5e5af0a508b",
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d6775d7a15cb",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/1-Introduction/01-defining-data-science/solution/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d6775d7a15cb",
+   "covers": [
+    {
+     "skill": "data_science_process",
+     "w": 0.5
+    },
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_08b6aab93038",
+   "title": "notebook",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/1-Introduction/01-defining-data-science/solution/notebook.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_08b6aab93038",
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8325351400d",
+   "title": "README",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/1-Introduction/02-ethics/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a8325351400d",
+   "covers": [
+    {
+     "skill": "privacy_preserving_dm",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b7264ef145f0",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/1-Introduction/02-ethics/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b7264ef145f0",
+   "covers": [
+    {
+     "skill": "privacy_preserving_dm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c353ec0ac05",
+   "title": "README",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/1-Introduction/03-defining-data/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_3c353ec0ac05",
+   "covers": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a58fa9905ff3",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/1-Introduction/03-defining-data/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_a58fa9905ff3",
+   "covers": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90bb7cf1ec18",
+   "title": "README",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/1-Introduction/04-stats-and-probability/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_90bb7cf1ec18",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    },
+    {
+     "skill": "pmf_pdf",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_73ba98dc538a",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/1-Introduction/04-stats-and-probability/assignment.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_73ba98dc538a",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.6
+    },
+    {
+     "skill": "matplotlib_plots",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de49e0c9bcef",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/1-Introduction/04-stats-and-probability/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_de49e0c9bcef",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.5
+    },
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0ea79610033",
+   "title": "notebook",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/1-Introduction/04-stats-and-probability/notebook.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_c0ea79610033",
+   "covers": [
+    {
+     "skill": "pmf_pdf",
+     "w": 0.4
+    },
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.3
+    },
+    {
+     "skill": "numpy_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9481db34bee0",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/1-Introduction/04-stats-and-probability/solution/assignment.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_9481db34bee0",
+   "covers": [
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.5
+    },
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d3ea251e03e",
+   "title": "README",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/1-Introduction/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8d3ea251e03e",
+   "covers": [
+    {
+     "skill": "data_science_process",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_29a1c05d1a38",
+   "title": "README",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/2-Working-With-Data/05-relational-databases/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_29a1c05d1a38",
+   "covers": [
+    {
+     "skill": "relations_keys",
+     "w": 0.5
+    },
+    {
+     "skill": "dbms_vs_files",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_700289162ae6",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/2-Working-With-Data/05-relational-databases/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_700289162ae6",
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.4
+    },
+    {
+     "skill": "sql_joins",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_97955909078e",
+   "title": "README",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/2-Working-With-Data/06-non-relational/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_97955909078e",
+   "covers": [
+    {
+     "skill": "database_models",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1a66f90b335",
+   "title": "notebook",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/2-Working-With-Data/07-python/R/notebook.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_d1a66f90b335",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_648062176fd2",
+   "title": "README",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/2-Working-With-Data/07-python/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_648062176fd2",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.6
+    },
+    {
+     "skill": "python_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e736f55e8773",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/2-Working-With-Data/07-python/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e736f55e8773",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.5
+    },
+    {
+     "skill": "matplotlib_plots",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_356d97168cf8",
+   "title": "notebook covidspread",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/2-Working-With-Data/07-python/notebook-covidspread.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_356d97168cf8",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.5
+    },
+    {
+     "skill": "matplotlib_plots",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cbd7d6354499",
+   "title": "notebook papers",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/2-Working-With-Data/07-python/notebook-papers.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_cbd7d6354499",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.6
+    },
+    {
+     "skill": "matplotlib_plots",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf39e3271991",
+   "title": "notebook",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/2-Working-With-Data/07-python/notebook.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_bf39e3271991",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e6fff0d33cc0",
+   "title": "README",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/2-Working-With-Data/08-data-preparation/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e6fff0d33cc0",
+   "covers": [
+    {
+     "skill": "data_cleaning_pandas",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c5e48f0ce17",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/2-Working-With-Data/08-data-preparation/assignment.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_6c5e48f0ce17",
+   "covers": [
+    {
+     "skill": "data_cleaning_pandas",
+     "w": 0.6
+    },
+    {
+     "skill": "data_governance_quality",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_764d63198f11",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/2-Working-With-Data/08-data-preparation/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_764d63198f11",
+   "covers": [
+    {
+     "skill": "data_cleaning_pandas",
+     "w": 0.6
+    },
+    {
+     "skill": "data_governance_quality",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_88a56e26a506",
+   "title": "notebook",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/2-Working-With-Data/08-data-preparation/notebook.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_88a56e26a506",
+   "covers": [
+    {
+     "skill": "data_cleaning_pandas",
+     "w": 0.5
+    },
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ae06a8900847",
+   "title": "README",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/2-Working-With-Data/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_ae06a8900847",
+   "covers": [
+    {
+     "skill": "database_models",
+     "w": 0.5
+    },
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c49228c844f",
+   "title": "README",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/09-visualization-quantities/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_3c49228c844f",
+   "covers": [
+    {
+     "skill": "matplotlib_plots",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_97aecab2cd0d",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/09-visualization-quantities/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_97aecab2cd0d",
+   "covers": [
+    {
+     "skill": "matplotlib_plots",
+     "w": 0.6
+    },
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f1ab872573ec",
+   "title": "notebook",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/09-visualization-quantities/solution/notebook.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_f1ab872573ec",
+   "covers": [
+    {
+     "skill": "matplotlib_plots",
+     "w": 0.6
+    },
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92ab0688fe4b",
+   "title": "README",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/10-visualization-distributions/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_92ab0688fe4b",
+   "covers": [
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.5
+    },
+    {
+     "skill": "distributions_outliers",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d939dcfb4598",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/10-visualization-distributions/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d939dcfb4598",
+   "covers": [
+    {
+     "skill": "distributions_outliers",
+     "w": 0.6
+    },
+    {
+     "skill": "matplotlib_plots",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_811920489708",
+   "title": "notebook",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/10-visualization-distributions/solution/notebook.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_811920489708",
+   "covers": [
+    {
+     "skill": "distributions_outliers",
+     "w": 0.5
+    },
+    {
+     "skill": "matplotlib_plots",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc90d2eb3ef5",
+   "title": "README",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/11-visualization-proportions/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_cc90d2eb3ef5",
+   "covers": [
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d15353f8b61",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/11-visualization-proportions/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8d15353f8b61",
+   "covers": [
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2130bad60fac",
+   "title": "notebook",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/11-visualization-proportions/solution/notebook.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_2130bad60fac",
+   "covers": [
+    {
+     "skill": "matplotlib_plots",
+     "w": 0.6
+    },
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_89f0d74ef709",
+   "title": "README",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/12-visualization-relationships/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_89f0d74ef709",
+   "covers": [
+    {
+     "skill": "correlation_covariance",
+     "w": 0.5
+    },
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f2e37e39a94",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/12-visualization-relationships/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6f2e37e39a94",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.5
+    },
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50c4c34343d2",
+   "title": "notebook",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/12-visualization-relationships/solution/notebook.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_50c4c34343d2",
+   "covers": [
+    {
+     "skill": "da_matplotlib_seaborn",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0bcfb154632e",
+   "title": "README",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/13-meaningful-visualizations/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0bcfb154632e",
+   "covers": [
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c674bdf06552",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/13-meaningful-visualizations/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_c674bdf06552",
+   "covers": [
+    {
+     "skill": "x_visualization_plotly",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6038b8e60302",
+   "title": "correlation analysis",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/13-meaningful-visualizations/correlation-analysis.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_6038b8e60302",
+   "covers": [
+    {
+     "skill": "correlation_covariance",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_04294dd8160d",
+   "title": "README",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/R/09-visualization-quantities/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_04294dd8160d",
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f7d1e5a77342",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/R/09-visualization-quantities/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f7d1e5a77342",
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.6
+    },
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ce3f9b31721",
+   "title": "README",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/R/10-visualization-distributions/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0ce3f9b31721",
+   "covers": [
+    {
+     "skill": "distributions_outliers",
+     "w": 0.5
+    },
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd6ec0faeaad",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/R/10-visualization-distributions/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_cd6ec0faeaad",
+   "covers": [
+    {
+     "skill": "distributions_outliers",
+     "w": 0.6
+    },
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6abb5e046aba",
+   "title": "README",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/R/11-visualization-proportions/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6abb5e046aba",
+   "covers": [
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e6d21ee14767",
+   "title": "README",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/R/12-visualization-relationships/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e6d21ee14767",
+   "covers": [
+    {
+     "skill": "correlation_covariance",
+     "w": 0.5
+    },
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93ba116679b9",
+   "title": "README",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/R/13-meaningful-vizualizations/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_93ba116679b9",
+   "covers": [
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_079f40d4264d",
+   "title": "README",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/3-Data-Visualization/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_079f40d4264d",
+   "covers": [
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd8c967025c4",
+   "title": "README",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/4-Data-Science-Lifecycle/14-Introduction/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_dd8c967025c4",
+   "covers": [
+    {
+     "skill": "lifecycle_discovery",
+     "w": 0.4
+    },
+    {
+     "skill": "lifecycle_data_preparation",
+     "w": 0.3
+    },
+    {
+     "skill": "lifecycle_communicate_operationalize",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f54342522fbd",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/4-Data-Science-Lifecycle/14-Introduction/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f54342522fbd",
+   "covers": [
+    {
+     "skill": "lifecycle_discovery",
+     "w": 0.6
+    },
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dfa622b9ace1",
+   "title": "notebook",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/4-Data-Science-Lifecycle/14-Introduction/notebook.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_dfa622b9ace1",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a17d7e71f9f",
+   "title": "README",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/4-Data-Science-Lifecycle/15-analyzing/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_8a17d7e71f9f",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_38eab2b027c9",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/4-Data-Science-Lifecycle/15-analyzing/assignment.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_38eab2b027c9",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.6
+    },
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fbefe7dc8bd1",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/4-Data-Science-Lifecycle/15-analyzing/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_fbefe7dc8bd1",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.6
+    },
+    {
+     "skill": "central_tendency_variability",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44d9d9132811",
+   "title": "notebook",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/4-Data-Science-Lifecycle/15-analyzing/notebook.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_44d9d9132811",
+   "covers": [
+    {
+     "skill": "pandas_dataframes",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_960df135a9d3",
+   "title": "README",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/4-Data-Science-Lifecycle/16-communication/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_960df135a9d3",
+   "covers": [
+    {
+     "skill": "lifecycle_communicate_operationalize",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d48dacf9c64a",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/4-Data-Science-Lifecycle/16-communication/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_d48dacf9c64a",
+   "covers": [
+    {
+     "skill": "lifecycle_communicate_operationalize",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b61e191fa7a",
+   "title": "README",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/5-Data-Science-In-Cloud/17-Introduction/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_1b61e191fa7a",
+   "covers": [
+    {
+     "skill": "cloud_data_warehouse",
+     "w": 0.6
+    },
+    {
+     "skill": "big_data_warehousing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77d29df44072",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/5-Data-Science-In-Cloud/17-Introduction/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_77d29df44072",
+   "covers": [
+    {
+     "skill": "cloud_data_warehouse",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3664268fcba9",
+   "title": "README",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/5-Data-Science-In-Cloud/19-Azure/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_3664268fcba9",
+   "covers": [
+    {
+     "skill": "x_azure_ml",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf430c8d50d7",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/5-Data-Science-In-Cloud/19-Azure/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bf430c8d50d7",
+   "covers": [
+    {
+     "skill": "x_azure_ml",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f32f81bb7da2",
+   "title": "notebook",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/5-Data-Science-In-Cloud/19-Azure/notebook.ipynb",
+   "licence": "MIT",
+   "from_source": "xsrc_f32f81bb7da2",
+   "covers": [
+    {
+     "skill": "x_azure_ml",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a6659e3bac7",
+   "title": "README",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/5-Data-Science-In-Cloud/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_0a6659e3bac7",
+   "covers": [
+    {
+     "skill": "cloud_data_warehouse",
+     "w": 0.5
+    },
+    {
+     "skill": "big_data_warehousing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b297cebf49db",
+   "title": "README",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/6-Data-Science-In-Wild/20-Real-World-Examples/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b297cebf49db",
+   "covers": [
+    {
+     "skill": "data_driven_decisions",
+     "w": 0.6
+    },
+    {
+     "skill": "data_science_process",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8823bc1d7e3",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/microsoft/Data-Science-For-Beginners/blob/4d2ac427ad6f022e73a75c4f46a28bbb7978ec3f/6-Data-Science-In-Wild/20-Real-World-Examples/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e8823bc1d7e3",
+   "covers": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.5
+    },
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

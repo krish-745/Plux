@@ -1,0 +1,49 @@
+{
+ "course": {
+  "id": "x_distill_post_gnn_intro",
+  "name": "Distill: gnn intro",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--gnn-intro"
+ },
+ "resources": [
+  {
+   "id": "r_f0c8f329b6f5",
+   "title": "index",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/distillpub/post--gnn-intro/blob/94c55ef1e63248a361b2d0f700594ad3ab1ab9a9/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f0c8f329b6f5",
+   "covers": [
+    {
+     "skill": "x_gnn_message_passing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_051669bab342",
+   "title": "index",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/distillpub/post--gnn-intro/blob/94c55ef1e63248a361b2d0f700594ad3ab1ab9a9/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_051669bab342",
+   "covers": [
+    {
+     "skill": "x_gnn_message_passing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

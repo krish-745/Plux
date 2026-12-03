@@ -1,0 +1,2517 @@
+{
+ "course": {
+  "id": "x_hf_transformers_docs_transformers",
+  "name": "Hugging Face Transformers documentation",
+  "url": null,
+  "licence": null,
+  "item": "hf_transformers_docs:transformers"
+ },
+ "resources": [
+  {
+   "id": "r_6e0e9dfb0893",
+   "title": "accelerate",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/accelerate.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6e0e9dfb0893",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_79a290e49cd7",
+   "title": "add audio processing components",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/add_audio_processing_components.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_79a290e49cd7",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a2f56e5afc9",
+   "title": "add new model",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/add_new_model.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5a2f56e5afc9",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49813d454aca",
+   "title": "add new pipeline",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/add_new_pipeline.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_49813d454aca",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49e166839595",
+   "title": "add vision processing components",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/add_vision_processing_components.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_49e166839595",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bbfdaccba64e",
+   "title": "assisted decoding",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/assisted_decoding.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bbfdaccba64e",
+   "covers": [
+    {
+     "skill": "x_speculative_decoding",
+     "w": 0.6
+    },
+    {
+     "skill": "x_decoding_greedy_top_k_top_p_temperature",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bbb03ee7b3ef",
+   "title": "attention interface",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/attention_interface.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bbb03ee7b3ef",
+   "covers": [
+    {
+     "skill": "x_self_attention",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c527992ae7c1",
+   "title": "cache explanation",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/cache_explanation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c527992ae7c1",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11cb0254a423",
+   "title": "chat content patterns",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/chat_content_patterns.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_11cb0254a423",
+   "covers": [
+    {
+     "skill": "x_system_prompts",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a9adcafcb6e",
+   "title": "chat extras",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/chat_extras.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9a9adcafcb6e",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f75936274ba3",
+   "title": "chat response parsing",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/chat_response_parsing.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f75936274ba3",
+   "covers": [
+    {
+     "skill": "x_structured_outputs",
+     "w": 0.6
+    },
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0083694bf764",
+   "title": "axolotl",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/community_integrations/axolotl.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0083694bf764",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_sft",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2381ed91e0cc",
+   "title": "nanotron",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/community_integrations/nanotron.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2381ed91e0cc",
+   "covers": [
+    {
+     "skill": "x_llm_fundamentals_pretraining",
+     "w": 0.6
+    },
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d61048ac6917",
+   "title": "nemo automodel finetuning",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/community_integrations/nemo_automodel_finetuning.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d61048ac6917",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_sft",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00138c5832f2",
+   "title": "nemo automodel pretraining",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/community_integrations/nemo_automodel_pretraining.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_00138c5832f2",
+   "covers": [
+    {
+     "skill": "x_llm_fundamentals_pretraining",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5ba1ac218e9",
+   "title": "sglang",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/community_integrations/sglang.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e5ba1ac218e9",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_batching",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f3a51c71a54",
+   "title": "tensorrt llm",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/community_integrations/tensorrt-llm.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6f3a51c71a54",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.4
+    },
+    {
+     "skill": "x_inference_optimization_batching",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_83396a3f3cec",
+   "title": "torchtitan",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/community_integrations/torchtitan.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_83396a3f3cec",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.5
+    },
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd4a62f4c663",
+   "title": "trl",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/community_integrations/trl.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dd4a62f4c663",
+   "covers": [
+    {
+     "skill": "x_fine_tuning_rlhf",
+     "w": 0.4
+    },
+    {
+     "skill": "x_fine_tuning_dpo",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0555e2419d64",
+   "title": "unsloth",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/community_integrations/unsloth.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0555e2419d64",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.4
+    },
+    {
+     "skill": "x_fine_tuning_sft",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f63c63e426a",
+   "title": "vllm",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/community_integrations/vllm.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8f63c63e426a",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_vllm",
+     "w": 0.7
+    },
+    {
+     "skill": "x_kv_cache",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8bd9ee4190a1",
+   "title": "continuous batching",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/continuous_batching.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8bd9ee4190a1",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_batching",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dcfdab6163a4",
+   "title": "continuous batching architecture",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/continuous_batching_architecture.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dcfdab6163a4",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_batching",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_946799922d2b",
+   "title": "custom tokenizers",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/custom_tokenizers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_946799922d2b",
+   "covers": [
+    {
+     "skill": "x_tokenization_bpe_wordpiece",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46acb161f6f5",
+   "title": "ddp",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/ddp.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_46acb161f6f5",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbddfa0e3306",
+   "title": "debugging",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/debugging.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_dbddfa0e3306",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_97bfcda1af8b",
+   "title": "deepspeed",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/deepspeed.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_97bfcda1af8b",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1b1133e9143",
+   "title": "exporters",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/exporters.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b1b1133e9143",
+   "covers": [
+    {
+     "skill": "x_model_serving_onnx",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e712bf12b1ee",
+   "title": "exporters extend",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/exporters_extend.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e712bf12b1ee",
+   "covers": [
+    {
+     "skill": "x_model_serving_onnx",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c5b4e8f438b3",
+   "title": "exporters quantization",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/exporters_quantization.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c5b4e8f438b3",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.6
+    },
+    {
+     "skill": "x_model_serving_onnx",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f4da43cae344",
+   "title": "fast tokenizers",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/fast_tokenizers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f4da43cae344",
+   "covers": [
+    {
+     "skill": "x_tokenization_bpe_wordpiece",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_013951b5328f",
+   "title": "fsdp",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/fsdp.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_013951b5328f",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b825865b43bc",
+   "title": "generation features",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/generation_features.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_b825865b43bc",
+   "covers": [
+    {
+     "skill": "x_decoding_greedy_top_k_top_p_temperature",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf819920c69a",
+   "title": "generation strategies",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/generation_strategies.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_cf819920c69a",
+   "covers": [
+    {
+     "skill": "x_decoding_greedy_top_k_top_p_temperature",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_09d65cf4e6fd",
+   "title": "hpo train",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/hpo_train.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_09d65cf4e6fd",
+   "covers": [
+    {
+     "skill": "x_hyperparameter_tuning_grid_random_bayesian",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_559f12f0dda3",
+   "title": "kv cache",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/kv_cache.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_559f12f0dda3",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eff6d8e41b8f",
+   "title": "llm tutorial",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/llm_tutorial.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_eff6d8e41b8f",
+   "covers": [
+    {
+     "skill": "x_decoding_greedy_top_k_top_p_temperature",
+     "w": 0.6
+    },
+    {
+     "skill": "x_kv_cache",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d62c20458d61",
+   "title": "llm tutorial optimization",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/llm_tutorial_optimization.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d62c20458d61",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.3
+    },
+    {
+     "skill": "x_kv_cache",
+     "w": 0.3
+    },
+    {
+     "skill": "x_inference_optimization_batching",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4dba14806209",
+   "title": "model memory anatomy",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/model_memory_anatomy.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4dba14806209",
+   "covers": [
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_47ccd678ad13",
+   "title": "model sharing",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/model_sharing.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_47ccd678ad13",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8df2f1dd26c",
+   "title": "models",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/models.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c8df2f1dd26c",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_441a32462286",
+   "title": "multimodal processing",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/multimodal_processing.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_441a32462286",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6dcb5bb5213c",
+   "title": "nvidia gpu",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/nvidia_gpu.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6dcb5bb5213c",
+   "covers": [
+    {
+     "skill": "x_gpu_utilization",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c22e71b7c7b1",
+   "title": "optimization overview",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/optimization_overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c22e71b7c7b1",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.3
+    },
+    {
+     "skill": "x_inference_optimization_distillation",
+     "w": 0.3
+    },
+    {
+     "skill": "x_inference_optimization_batching",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_592a8faae28b",
+   "title": "optimizers",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/optimizers.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_592a8faae28b",
+   "covers": [
+    {
+     "skill": "x_lr_scheduling",
+     "w": 0.5
+    },
+    {
+     "skill": "x_optimization_adam",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8526d78f99b1",
+   "title": "paged attention",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/paged_attention.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8526d78f99b1",
+   "covers": [
+    {
+     "skill": "x_kv_cache",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_97144da5d061",
+   "title": "peft",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/peft.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_97144da5d061",
+   "covers": [
+    {
+     "skill": "x_lora_qlora",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2fdf91430e4f",
+   "title": "perf infer gpu multi",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/perf_infer_gpu_multi.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2fdf91430e4f",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b29c7201ddc",
+   "title": "perf torch compile",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/perf_torch_compile.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1b29c7201ddc",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7abddb29f958",
+   "title": "perf train gpu many",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/perf_train_gpu_many.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7abddb29f958",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1711e14ac09f",
+   "title": "perplexity",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/perplexity.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1711e14ac09f",
+   "covers": [
+    {
+     "skill": "x_llm_evaluation_benchmarks",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e1151855320",
+   "title": "pipeline tutorial",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/pipeline_tutorial.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_8e1151855320",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_21524bc9fadd",
+   "title": "pipeline webserver",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/pipeline_webserver.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_21524bc9fadd",
+   "covers": [
+    {
+     "skill": "x_model_serving_fastapi",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44e0fea65c87",
+   "title": "aqlm",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/aqlm.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_44e0fea65c87",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_962f8449b179",
+   "title": "auto round",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/auto_round.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_962f8449b179",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fda8ab567d8b",
+   "title": "awq",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/awq.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fda8ab567d8b",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22a3776e78d1",
+   "title": "bitnet",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/bitnet.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_22a3776e78d1",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e34fd6f1daa0",
+   "title": "bitsandbytes",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/bitsandbytes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e34fd6f1daa0",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf41ef955673",
+   "title": "compile",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/compile.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bf41ef955673",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_47cbd3be268a",
+   "title": "compressed tensors",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/compressed_tensors.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_47cbd3be268a",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_797eaaabc920",
+   "title": "concept guide",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/concept_guide.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_797eaaabc920",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3ba4e711813",
+   "title": "dequantize",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/dequantize.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f3ba4e711813",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba490da918d9",
+   "title": "eetq",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/eetq.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ba490da918d9",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9556c02da004",
+   "title": "fbgemm fp8",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/fbgemm_fp8.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9556c02da004",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_75de5a0c37a7",
+   "title": "finegrained fp8",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/finegrained_fp8.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_75de5a0c37a7",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ebec1219a426",
+   "title": "finetune",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/finetune.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ebec1219a426",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.6
+    },
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8008d134f60",
+   "title": "fouroversix",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/fouroversix.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f8008d134f60",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d10dcaa24d0a",
+   "title": "fp quant",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/fp_quant.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d10dcaa24d0a",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e34c8d4a47fe",
+   "title": "gguf",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/gguf.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e34c8d4a47fe",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f25b64f2137",
+   "title": "gptq",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/gptq.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5f25b64f2137",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c4321fba3d2d",
+   "title": "higgs",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/higgs.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c4321fba3d2d",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f7f9a3602a3a",
+   "title": "hqq",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/hqq.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f7f9a3602a3a",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41bf3975fa7a",
+   "title": "metal",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/metal.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_41bf3975fa7a",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9976647dd9bd",
+   "title": "mxfp4",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/mxfp4.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9976647dd9bd",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c66ed8d0ccc9",
+   "title": "nvfp4",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/nvfp4.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c66ed8d0ccc9",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_38518139bff2",
+   "title": "optimum",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/optimum.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_38518139bff2",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b0837e7a113",
+   "title": "overview",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/overview.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3b0837e7a113",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a4153311cbf",
+   "title": "quanto",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/quanto.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4a4153311cbf",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f3353654f53",
+   "title": "quark",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/quark.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7f3353654f53",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e5a82322e80",
+   "title": "save",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/save.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6e5a82322e80",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1ff04d9822e",
+   "title": "selecting",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/selecting.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d1ff04d9822e",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96888819091c",
+   "title": "sinq",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/sinq.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_96888819091c",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0e73e9fbc2b",
+   "title": "skip modules",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/skip_modules.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e0e73e9fbc2b",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_125aac4a8940",
+   "title": "spqr",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/spqr.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_125aac4a8940",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9947746d76d7",
+   "title": "torchao",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/torchao.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9947746d76d7",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a2348097ee9",
+   "title": "vptq",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quantization/vptq.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4a2348097ee9",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_quantization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_20d63e718525",
+   "title": "quicktour",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/quicktour.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_20d63e718525",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3aebb19fc7e",
+   "title": "serialization",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/serialization.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d3aebb19fc7e",
+   "covers": [
+    {
+     "skill": "x_model_serving_onnx",
+     "w": 0.6
+    },
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_14777a384109",
+   "title": "serving",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/serve-cli/serving.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_14777a384109",
+   "covers": [
+    {
+     "skill": "x_model_serving_fastapi",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_faac18538f73",
+   "title": "serving optims",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/serve-cli/serving_optims.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_faac18538f73",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_batching",
+     "w": 0.5
+    },
+    {
+     "skill": "x_kv_cache",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ef6bec48a496",
+   "title": "tiny agents",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/serve-cli/tiny_agents.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ef6bec48a496",
+   "covers": [
+    {
+     "skill": "x_tool_function_calling",
+     "w": 0.5
+    },
+    {
+     "skill": "x_multi_agent_systems",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce3d3a042f51",
+   "title": "any to any",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/any_to_any.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ce3d3a042f51",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_206a7c4b774d",
+   "title": "audio text to text",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/audio_text_to_text.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_206a7c4b774d",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e29e965b7919",
+   "title": "document question answering",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/document_question_answering.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e29e965b7919",
+   "covers": [
+    {
+     "skill": "question_answering",
+     "w": 0.6
+    },
+    {
+     "skill": "multimodal_models",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3598d32b1642",
+   "title": "image classification",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/image_classification.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3598d32b1642",
+   "covers": [
+    {
+     "skill": "x_image_classification",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9966a8ef370",
+   "title": "image text to text",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/image_text_to_text.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f9966a8ef370",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a30363ef16bd",
+   "title": "instance segmentation",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/instance_segmentation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a30363ef16bd",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c56e53d1f90f",
+   "title": "knowledge distillation for image classification",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/knowledge_distillation_for_image_classification.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c56e53d1f90f",
+   "covers": [
+    {
+     "skill": "x_inference_optimization_distillation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6dcf5ada2e20",
+   "title": "language modeling",
+   "role": "teach",
+   "ord": 162,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/language_modeling.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6dcf5ada2e20",
+   "covers": [
+    {
+     "skill": "x_llm_fundamentals_pretraining",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_697909345569",
+   "title": "mask generation",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/mask_generation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_697909345569",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab7a2522db0c",
+   "title": "masked language modeling",
+   "role": "teach",
+   "ord": 164,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/masked_language_modeling.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_ab7a2522db0c",
+   "covers": [
+    {
+     "skill": "x_pretrained_models_bert",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_49ac903f52e4",
+   "title": "multiple choice",
+   "role": "teach",
+   "ord": 166,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/multiple_choice.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_49ac903f52e4",
+   "covers": [
+    {
+     "skill": "question_answering",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_775be6c9f30a",
+   "title": "object detection",
+   "role": "teach",
+   "ord": 167,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/object_detection.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_775be6c9f30a",
+   "covers": [
+    {
+     "skill": "x_object_detection_yolo_faster_r_cnn",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a9711558732",
+   "title": "prompting",
+   "role": "teach",
+   "ord": 168,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/prompting.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0a9711558732",
+   "covers": [
+    {
+     "skill": "x_zero_few_shot",
+     "w": 0.5
+    },
+    {
+     "skill": "x_system_prompts",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7d675c010016",
+   "title": "question answering",
+   "role": "teach",
+   "ord": 169,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/question_answering.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_7d675c010016",
+   "covers": [
+    {
+     "skill": "question_answering",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c50216f3693",
+   "title": "semantic segmentation",
+   "role": "teach",
+   "ord": 170,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/semantic_segmentation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_9c50216f3693",
+   "covers": [
+    {
+     "skill": "x_segmentation_u_net_mask_r_cnn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0d784d930fe4",
+   "title": "sequence classification",
+   "role": "teach",
+   "ord": 171,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/sequence_classification.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_0d784d930fe4",
+   "covers": [
+    {
+     "skill": "x_nlp_tasks_classification",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_06bd75d9888b",
+   "title": "summarization",
+   "role": "teach",
+   "ord": 172,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/summarization.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_06bd75d9888b",
+   "covers": [
+    {
+     "skill": "x_nlp_tasks_summarization",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8dd4bcfe1db",
+   "title": "token classification",
+   "role": "teach",
+   "ord": 174,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/token_classification.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e8dd4bcfe1db",
+   "covers": [
+    {
+     "skill": "nlp_named_entity_recognition",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3bd3e64a60b6",
+   "title": "training vision backbone",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/training_vision_backbone.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_3bd3e64a60b6",
+   "covers": [
+    {
+     "skill": "x_transfer_learning",
+     "w": 0.6
+    },
+    {
+     "skill": "x_image_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d43c52f0b9e9",
+   "title": "translation",
+   "role": "teach",
+   "ord": 176,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/translation.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_d43c52f0b9e9",
+   "covers": [
+    {
+     "skill": "x_nlp_tasks_translation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44d12f4c54bd",
+   "title": "video text to text",
+   "role": "teach",
+   "ord": 178,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/video_text_to_text.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_44d12f4c54bd",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fac935685844",
+   "title": "visual document retrieval",
+   "role": "teach",
+   "ord": 179,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/visual_document_retrieval.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_fac935685844",
+   "covers": [
+    {
+     "skill": "x_retrieval_and_re_ranking",
+     "w": 0.5
+    },
+    {
+     "skill": "x_multimodal_ocr",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_daa07c4b65d9",
+   "title": "visual question answering",
+   "role": "teach",
+   "ord": 180,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/visual_question_answering.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_daa07c4b65d9",
+   "covers": [
+    {
+     "skill": "multimodal_models",
+     "w": 0.6
+    },
+    {
+     "skill": "question_answering",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb62042cc349",
+   "title": "zero shot image classification",
+   "role": "teach",
+   "ord": 181,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/zero_shot_image_classification.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_bb62042cc349",
+   "covers": [
+    {
+     "skill": "x_multimodal_clip",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e2a728fa31a",
+   "title": "zero shot object detection",
+   "role": "teach",
+   "ord": 182,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tasks/zero_shot_object_detection.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2e2a728fa31a",
+   "covers": [
+    {
+     "skill": "x_object_detection_yolo_faster_r_cnn",
+     "w": 0.5
+    },
+    {
+     "skill": "x_multimodal_clip",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2cb90567041c",
+   "title": "tensor parallelism",
+   "role": "teach",
+   "ord": 183,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tensor_parallelism.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_2cb90567041c",
+   "covers": [
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5396fac6ec57",
+   "title": "testing",
+   "role": "teach",
+   "ord": 184,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/testing.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5396fac6ec57",
+   "covers": [
+    {
+     "skill": "x_testing_unit",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9c73212d27f",
+   "title": "tokenizer summary",
+   "role": "teach",
+   "ord": 185,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/tokenizer_summary.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f9c73212d27f",
+   "covers": [
+    {
+     "skill": "x_tokenization_bpe_wordpiece",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55d43ef755b2",
+   "title": "torch compile",
+   "role": "teach",
+   "ord": 186,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/torch_compile.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_55d43ef755b2",
+   "covers": [
+    {
+     "skill": "x_dl_frameworks_pytorch",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e7c5368c1223",
+   "title": "trainer",
+   "role": "teach",
+   "ord": 187,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/trainer.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e7c5368c1223",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c72ba775041",
+   "title": "trainer callbacks",
+   "role": "teach",
+   "ord": 188,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/trainer_callbacks.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4c72ba775041",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8d8aa8851cf",
+   "title": "trainer customize",
+   "role": "teach",
+   "ord": 189,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/trainer_customize.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_f8d8aa8851cf",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e684cdd466f",
+   "title": "trainer recipes",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/trainer_recipes.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6e684cdd466f",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.7
+    },
+    {
+     "skill": "x_distributed_training_ddp",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a12e1548b0a",
+   "title": "training",
+   "role": "teach",
+   "ord": 191,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/training.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1a12e1548b0a",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.6
+    },
+    {
+     "skill": "x_fine_tuning_sft",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e72a9c9545ee",
+   "title": "troubleshooting",
+   "role": "teach",
+   "ord": 192,
+   "url": "https://github.com/huggingface/transformers/blob/3a134bc37f7c22c801b618e289b0255425f22647/docs/source/en/troubleshooting.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e72a9c9545ee",
+   "covers": [
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

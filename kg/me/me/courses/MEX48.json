@@ -1,0 +1,224 @@
+{
+ "course_id": "MEX48",
+ "course_name": "Mechanical Characterization of Materials",
+ "course_type": "DE",
+ "semester": 8,
+ "ltpc": "3-0-0-3",
+ "credits": 3,
+ "topics": [
+  {
+   "id": "introduction_mechanical_behaviour",
+   "name": "Introduction",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "elastic_plastic_deformation",
+     "name": "Elastic and plastic deformation under load",
+     "source": "syllabus"
+    },
+    {
+     "ref": "slip_systems_crss"
+    },
+    {
+     "id": "deformation_twinning",
+     "name": "Deformation twinning and its role in plastic flow",
+     "source": "syllabus"
+    },
+    {
+     "ref": "grain_size_hall_petch"
+    },
+    {
+     "id": "temperature_rate_environment_flow",
+     "name": "Effect of temperature, strain rate and environment on flow",
+     "source": "syllabus",
+     "requires": [
+      "plastic_deformation_flow_stress"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "monotonic_tests",
+   "name": "Monotonic Tests",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "tensile_yield_uts_elongation"
+    },
+    {
+     "id": "compression_torsional_shear_behaviour",
+     "name": "Compression and torsional shear behaviour",
+     "source": "syllabus"
+    },
+    {
+     "id": "notch_bend_flexure_behaviour",
+     "name": "Notch sensitivity and flexural strength in bend tests",
+     "source": "syllabus"
+    },
+    {
+     "id": "hardness_wear_measurement",
+     "name": "Hardness at macro, micro and nano scales, and wear measurement",
+     "source": "syllabus"
+    },
+    {
+     "id": "hydrogen_embrittlement_evaluation",
+     "name": "Hydrogen embrittlement and how it is evaluated",
+     "source": "syllabus"
+    }
+   ]
+  },
+  {
+   "id": "fatigue",
+   "name": "Fatigue",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "fatigue_regimes_endurance_limit",
+     "name": "Low-, high- and giga-cycle fatigue and the endurance limit",
+     "source": "syllabus"
+    },
+    {
+     "id": "basquin_coffin_manson_laws",
+     "name": "Basquin and Coffin-Manson life laws",
+     "source": "syllabus"
+    },
+    {
+     "id": "strain_energy_life_prediction",
+     "name": "Strain energy density laws for fatigue life prediction",
+     "source": "syllabus",
+     "requires": [
+      "basquin_coffin_manson_laws"
+     ]
+    },
+    {
+     "id": "cyclic_stress_strain_hardening",
+     "name": "Cyclic stress-strain curve and cyclic hardening or softening",
+     "source": "syllabus"
+    },
+    {
+     "ref": "fatigue_stress_concentration_kf"
+    },
+    {
+     "id": "thermo_mechanical_rolling_contact_fatigue",
+     "name": "Thermo-mechanical and rolling contact fatigue",
+     "source": "syllabus",
+     "requires": [
+      "hertz_contact_stress"
+     ]
+    },
+    {
+     "id": "hydrogen_defect_fatigue",
+     "name": "Hydrogen and material defects as fatigue life reducers",
+     "source": "syllabus",
+     "requires": [
+      "hydrogen_embrittlement_evaluation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fracture",
+   "name": "Fracture",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "stress_concentration_factor_kt"
+    },
+    {
+     "id": "stress_intensity_griffith_energy",
+     "name": "Griffith energy balance and the stress intensity factor K",
+     "source": "syllabus"
+    },
+    {
+     "ref": "charpy_impact_transition"
+    },
+    {
+     "id": "fracture_toughness_k1c_j1c",
+     "name": "Fracture toughness K1c and elastoplastic J1c",
+     "source": "syllabus",
+     "requires": [
+      "stress_intensity_griffith_energy"
+     ]
+    },
+    {
+     "id": "fcgr_paris_law",
+     "name": "Fatigue crack growth rate and the Paris law",
+     "source": "syllabus",
+     "requires": [
+      "stress_intensity_griffith_energy"
+     ]
+    },
+    {
+     "id": "short_crack_threshold_kth",
+     "name": "Short crack growth and the threshold stress intensity Kth",
+     "source": "syllabus",
+     "requires": [
+      "fcgr_paris_law"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "creep",
+   "name": "Creep",
+   "source": "syllabus",
+   "children": [
+    {
+     "ref": "creep_curve_stages"
+    },
+    {
+     "id": "creep_crack_growth",
+     "name": "Creep crack growth under sustained load",
+     "source": "syllabus",
+     "requires": [
+      "creep_curve_stages"
+     ]
+    },
+    {
+     "id": "stress_relaxation_creep_fatigue",
+     "name": "Stress relaxation and creep-fatigue interaction",
+     "source": "syllabus",
+     "requires": [
+      "creep_curve_stages"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sheet_metal_forming",
+   "name": "Sheet Metal Forming",
+   "source": "syllabus",
+   "children": [
+    {
+     "id": "planar_anisotropy_r_ratio",
+     "name": "Planar anisotropy and the r-ratio",
+     "source": "syllabus"
+    },
+    {
+     "id": "deep_drawing_ratio",
+     "name": "Limiting drawing ratio in deep drawing",
+     "source": "syllabus",
+     "requires": [
+      "planar_anisotropy_r_ratio"
+     ]
+    },
+    {
+     "id": "forming_limit_diagram",
+     "name": "Forming limit diagram and limit strains",
+     "source": "syllabus",
+     "requires": [
+      "strain_tensor_components"
+     ]
+    },
+    {
+     "id": "hole_expansion_springback",
+     "name": "Hole expansion ratio and springback after forming",
+     "source": "syllabus",
+     "requires": [
+      "plastic_deformation_flow_stress"
+     ]
+    }
+   ]
+  }
+ ]
+}

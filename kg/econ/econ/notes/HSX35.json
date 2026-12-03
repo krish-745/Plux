@@ -1,0 +1,2167 @@
+[
+ {
+  "id": "n_hsx35_4ac882_820c1c15",
+  "course_id": "HSX35",
+  "from_source": "src_4ac882af5bd1",
+  "title": "Unbiasedness of the OLS slope",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "unbiased_estimator_definition",
+    "w": 0.6
+   },
+   {
+    "skill": "mvue_definition_properties",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_4ac882_fd815cc4",
+  "course_id": "HSX35",
+  "from_source": "src_4ac882af5bd1",
+  "title": "Intercept estimator and minimum variance proof",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "mvue_definition_properties",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_4ac882_29baf123",
+  "course_id": "HSX35",
+  "from_source": "src_4ac882af5bd1",
+  "title": "Mean and variance of the intercept",
+  "pages": [
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "unbiased_estimator_definition",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_4ac882_fe85e851",
+  "course_id": "HSX35",
+  "from_source": "src_4ac882af5bd1",
+  "title": "Heteroskedasticity tests and consequences",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "chi_square_test_statistic",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_4ac882_9bfd74d8",
+  "course_id": "HSX35",
+  "from_source": "src_4ac882af5bd1",
+  "title": "Unbiasedness of the variance estimator",
+  "pages": [
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "unbiased_estimator_definition",
+    "w": 0.5
+   },
+   {
+    "skill": "consistency_estimator",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_4ac882_59d65111",
+  "course_id": "HSX35",
+  "from_source": "src_4ac882af5bd1",
+  "title": "Sample variance and standard error",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "unbiased_estimator_definition",
+    "w": 0.4
+   },
+   {
+    "skill": "sampling_distributions",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_4ac882_645cbdc7",
+  "course_id": "HSX35",
+  "from_source": "src_4ac882af5bd1",
+  "title": "Maximum likelihood estimation of the mean",
+  "pages": [
+   22
+  ],
+  "covers": [
+   {
+    "skill": "mle_derivation",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_4ac882_3d019d8d",
+  "course_id": "HSX35",
+  "from_source": "src_4ac882af5bd1",
+  "title": "Bayes rule, normal probability and X'X singularity",
+  "pages": [
+   23
+  ],
+  "covers": [
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 0.3
+   },
+   {
+    "skill": "normal_distribution",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_4ac882_dc89659a",
+  "course_id": "HSX35",
+  "from_source": "src_4ac882af5bd1",
+  "title": "Non-parametric methods and chi-square tests",
+  "pages": [
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "chi_square_tests",
+    "w": 0.6
+   },
+   {
+    "skill": "chi_square_degrees_of_freedom",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_4ac882_00ed6115",
+  "course_id": "HSX35",
+  "from_source": "src_4ac882af5bd1",
+  "title": "Bayesian statistics and Bayes theorem",
+  "pages": [
+   34
+  ],
+  "covers": [
+   {
+    "skill": "prior_posterior_conjugate",
+    "w": 0.5
+   },
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_4ac882_47ec2d9b",
+  "course_id": "HSX35",
+  "from_source": "src_4ac882af5bd1",
+  "title": "Hypothesis tests for means and variances",
+  "pages": [
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "two_sample_t_test",
+    "w": 0.3
+   },
+   {
+    "skill": "variance_two_sided_test",
+    "w": 0.2
+   },
+   {
+    "skill": "one_sample_t_test",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_71b499_3d972c6f",
+  "course_id": "HSX35",
+  "from_source": "src_71b499308905",
+  "title": "Central moments and Pearson skewness",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "expectation_variance",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_71b499_7d31b3ba",
+  "course_id": "HSX35",
+  "from_source": "src_71b499308905",
+  "title": "Kurtosis and Jarque-Bera normality test",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "chi_square_test_statistic",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_71b499_4f10017f",
+  "course_id": "HSX35",
+  "from_source": "src_71b499308905",
+  "title": "Hypothesis testing steps and errors",
+  "pages": [
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "hypotheses_errors",
+    "w": 0.4
+   },
+   {
+    "skill": "test_statistic_critical_region",
+    "w": 0.3
+   },
+   {
+    "skill": "power_and_significance",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_71b499_690431fe",
+  "course_id": "HSX35",
+  "from_source": "src_71b499308905",
+  "title": "Binomial mean, variance and central moments",
+  "pages": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "covers": [
+   {
+    "skill": "binomial_distribution",
+    "w": 0.6
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_71b499_1bb95398",
+  "course_id": "HSX35",
+  "from_source": "src_71b499308905",
+  "title": "Geometric distribution and binomial kurtosis",
+  "pages": [
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "geometric_negative_binomial",
+    "w": 0.6
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_71b499_86714b2f",
+  "course_id": "HSX35",
+  "from_source": "src_71b499308905",
+  "title": "Poisson mean, variance and limit",
+  "pages": [
+   17,
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "poisson_distribution",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_089a2431",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Random variables and cumulative distributions",
+  "pages": [
+   1,
+   2
+  ],
+  "covers": [
+   {
+    "skill": "cdf",
+    "w": 0.5
+   },
+   {
+    "skill": "pmf_pdf",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_a3c9ea3e",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "CDF properties and types of variables",
+  "pages": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "covers": [
+   {
+    "skill": "cdf",
+    "w": 0.6
+   },
+   {
+    "skill": "pmf_pdf",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_24600d5d",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Expectation and variance of a variable",
+  "pages": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "covers": [
+   {
+    "skill": "expectation_variance",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_db057c0c",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Moment generating function and its properties",
+  "pages": [
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "expectation_variance",
+    "w": 0.3
+   },
+   {
+    "skill": "moments_mgf",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_5967f14f",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Median of a continuous variable",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "cdf",
+    "w": 0.5
+   },
+   {
+    "skill": "pmf_pdf",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_2aef412a",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Cauchy CDF and binomial mean, variance",
+  "pages": [
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "binomial_distribution",
+    "w": 0.6
+   },
+   {
+    "skill": "cdf",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_ba5b1f23",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Poisson mean, variance and MGF",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "poisson_distribution",
+    "w": 0.727
+   },
+   {
+    "skill": "moments_mgf",
+    "w": 0.273
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_d157c0ed",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Uniform, exponential and gamma distributions",
+  "pages": [
+   19,
+   20,
+   21,
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "uniform_exponential",
+    "w": 0.5
+   },
+   {
+    "skill": "beta_gamma",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_105c7d82",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Normal distribution: density, mean, variance",
+  "pages": [
+   24,
+   25,
+   26,
+   27
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_8f20582e",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Standardising a normal and its CDF",
+  "pages": [
+   28,
+   29,
+   30
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.7
+   },
+   {
+    "skill": "cdf",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_26f6f473",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Standard normal area property tables",
+  "pages": [
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_f49a033a",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Transformation of a random variable",
+  "pages": [
+   34,
+   35,
+   36,
+   37
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_b4dfea72",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Chi-square distribution and transformations",
+  "pages": [
+   38,
+   39,
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "chi_square_distribution",
+    "w": 0.5
+   },
+   {
+    "skill": "beta_gamma",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_13c56b4f",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Transformations: squares and absolute values",
+  "pages": [
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_90cfe98b",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Two-dimensional variables and joint PMF",
+  "pages": [
+   44,
+   45,
+   46
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.3
+   },
+   {
+    "skill": "cdf",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_a6b61a6b",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Marginal and conditional densities",
+  "pages": [
+   47
+  ],
+  "covers": [
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 0.4
+   },
+   {
+    "skill": "pmf_pdf",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_12063de0",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Covariance and correlation coefficient",
+  "pages": [
+   48,
+   49,
+   50
+  ],
+  "covers": [
+   {
+    "skill": "expectation_variance",
+    "w": 0.5
+   },
+   {
+    "skill": "correlation_covariance",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_6e3535e5",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Tutorial 1: densities, moments, transformations",
+  "pages": [
+   51,
+   52,
+   53,
+   54,
+   55,
+   56,
+   57
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.3
+   },
+   {
+    "skill": "cdf",
+    "w": 0.3
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_7fb9f65c",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Tutorial 2: joint, marginal and conditional densities",
+  "pages": [
+   58,
+   59,
+   60,
+   61
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.273
+   },
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 0.273
+   },
+   {
+    "skill": "expectation_variance",
+    "w": 0.182
+   },
+   {
+    "skill": "correlation_covariance",
+    "w": 0.273
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_dc5d1fe2",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Conditional expectation and variance",
+  "pages": [
+   62,
+   63,
+   64
+  ],
+  "covers": [
+   {
+    "skill": "expectation_variance",
+    "w": 0.6
+   },
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_7bc37461",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Transformations of two random variables",
+  "pages": [
+   65,
+   66,
+   67
+  ],
+  "covers": [
+   {
+    "skill": "pmf_pdf",
+    "w": 0.5
+   },
+   {
+    "skill": "transformed_random_variable",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_a164acf7",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Bivariate normal sum and difference transform",
+  "pages": [
+   68
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.455
+   },
+   {
+    "skill": "pmf_pdf",
+    "w": 0.273
+   },
+   {
+    "skill": "transformed_random_variable",
+    "w": 0.273
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_912025c3",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Sum of normals and t-distribution setup",
+  "pages": [
+   69,
+   70
+  ],
+  "covers": [
+   {
+    "skill": "t_and_f_distributions",
+    "w": 0.6
+   },
+   {
+    "skill": "normal_distribution",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_84e84eb2",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Transforming two random variables jointly",
+  "pages": [
+   71,
+   72,
+   73,
+   74,
+   75
+  ],
+  "covers": [
+   {
+    "skill": "expectation_variance",
+    "w": 0.3
+   },
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 0.3
+   },
+   {
+    "skill": "transformed_random_variable",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_b431cb8c",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Sample mean and sample variance distributions",
+  "pages": [
+   76,
+   77,
+   78,
+   79,
+   80
+  ],
+  "covers": [
+   {
+    "skill": "random_sample_iid",
+    "w": 0.273
+   },
+   {
+    "skill": "chi_square_distribution",
+    "w": 0.455
+   },
+   {
+    "skill": "moments_mgf",
+    "w": 0.273
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_159fb127",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Chi-square percentiles from the table",
+  "pages": [
+   81,
+   82
+  ],
+  "covers": [
+   {
+    "skill": "chi_square_distribution",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_153f74ea",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Student t distribution and percentiles",
+  "pages": [
+   83,
+   84,
+   85,
+   86
+  ],
+  "covers": [
+   {
+    "skill": "t_and_f_distributions",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_ac49a62d",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "F distribution and its percentiles",
+  "pages": [
+   87,
+   88,
+   89
+  ],
+  "covers": [
+   {
+    "skill": "t_and_f_distributions",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_d530eb44",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Estimators, parameter space, unbiasedness",
+  "pages": [
+   90,
+   91,
+   92,
+   93
+  ],
+  "covers": [
+   {
+    "skill": "unbiased_estimator_definition",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_8d16f2d3",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Unbiased estimators: many, none, or useless",
+  "pages": [
+   94,
+   95,
+   96
+  ],
+  "covers": [
+   {
+    "skill": "unbiased_estimator_definition",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_0a002aad",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "MSE criterion and UMVUE with Cramer-Rao",
+  "pages": [
+   97,
+   98,
+   99,
+   100
+  ],
+  "covers": [
+   {
+    "skill": "mse_criterion",
+    "w": 0.3
+   },
+   {
+    "skill": "mvue_definition_properties",
+    "w": 0.4
+   },
+   {
+    "skill": "cramer_rao_bound",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_5422a9e3",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Method of moments estimation",
+  "pages": [
+   101,
+   102,
+   103,
+   104,
+   105
+  ],
+  "covers": [
+   {
+    "skill": "moment_method_estimation",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_a01d3263",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Maximum likelihood derivation for Bernoulli and normal",
+  "pages": [
+   106,
+   107,
+   108,
+   109
+  ],
+  "covers": [
+   {
+    "skill": "mle_derivation",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_05073042",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "MLE for variance, invariance and gamma",
+  "pages": [
+   110,
+   111,
+   112,
+   113,
+   114
+  ],
+  "covers": [
+   {
+    "skill": "mle_derivation",
+    "w": 0.5
+   },
+   {
+    "skill": "mle_properties",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_69362f32",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Order statistics definition and binomial tail",
+  "pages": [
+   119
+  ],
+  "covers": [
+   {
+    "skill": "order_statistics_definition",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_b0206255",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Joint pdf of order statistics",
+  "pages": [
+   120,
+   121,
+   122
+  ],
+  "covers": [
+   {
+    "skill": "order_statistics_joint_pdf",
+    "w": 0.6
+   },
+   {
+    "skill": "order_statistics_definition",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_e04d098c",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Minimum order statistic distribution",
+  "pages": [
+   123,
+   124,
+   125
+  ],
+  "covers": [
+   {
+    "skill": "sample_min_max_range",
+    "w": 0.6
+   },
+   {
+    "skill": "order_statistics_marginal_pdf",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_cca7613c",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Maximum order statistic and j-th marginal",
+  "pages": [
+   126,
+   127,
+   128,
+   129,
+   130
+  ],
+  "covers": [
+   {
+    "skill": "order_statistics_marginal_pdf",
+    "w": 0.6
+   },
+   {
+    "skill": "sample_min_max_range",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_687c2e9d",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Joint pdf of two order statistics",
+  "pages": [
+   131,
+   132,
+   133,
+   134
+  ],
+  "covers": [
+   {
+    "skill": "order_statistics_joint_pdf",
+    "w": 0.6
+   },
+   {
+    "skill": "sample_min_max_range",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_27a27b3a",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Tutorial 4: consistency and sufficiency",
+  "pages": [
+   135
+  ],
+  "covers": [
+   {
+    "skill": "consistency_estimator",
+    "w": 0.4
+   },
+   {
+    "skill": "sufficient_statistics_factorization",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_b2a1385d",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Factorization theorem examples and uniform range setup",
+  "pages": [
+   136,
+   137,
+   138,
+   139
+  ],
+  "covers": [
+   {
+    "skill": "sufficient_statistics_factorization",
+    "w": 0.6
+   },
+   {
+    "skill": "sample_min_max_range",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_6ebe21a2",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Range distribution of a uniform sample",
+  "pages": [
+   140,
+   141,
+   142,
+   143
+  ],
+  "covers": [
+   {
+    "skill": "sample_min_max_range",
+    "w": 0.6
+   },
+   {
+    "skill": "order_statistics_joint_pdf",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_4504a24a",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Exponential order statistics and conditional expectation",
+  "pages": [
+   144,
+   145,
+   146
+  ],
+  "covers": [
+   {
+    "skill": "order_statistics_joint_pdf",
+    "w": 0.6
+   },
+   {
+    "skill": "conditional_probability_bayes",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_3b5e95dd",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Sufficiency defined by conditional distribution",
+  "pages": [
+   147,
+   148,
+   149,
+   150
+  ],
+  "covers": [
+   {
+    "skill": "sufficient_statistics_factorization",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_320462dc",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Sufficiency checks: Bernoulli sum and counterexample",
+  "pages": [
+   151,
+   152
+  ],
+  "covers": [
+   {
+    "skill": "sufficient_statistics_factorization",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_d5043547",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Neyman factorization for Bernoulli and normal",
+  "pages": [
+   153,
+   154,
+   155
+  ],
+  "covers": [
+   {
+    "skill": "sufficient_statistics_factorization",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_0717669b",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Neyman factorization for uniform and MLE",
+  "pages": [
+   156,
+   157,
+   158
+  ],
+  "covers": [
+   {
+    "skill": "sufficient_statistics_factorization",
+    "w": 0.4
+   },
+   {
+    "skill": "mle_derivation",
+    "w": 0.3
+   },
+   {
+    "skill": "order_statistics_marginal_pdf",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_b99097f9",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "MSE of MLE versus unbiased estimator",
+  "pages": [
+   159,
+   160,
+   161,
+   162
+  ],
+  "covers": [
+   {
+    "skill": "mse_criterion",
+    "w": 0.4
+   },
+   {
+    "skill": "mle_properties",
+    "w": 0.2
+   },
+   {
+    "skill": "order_statistics_marginal_pdf",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_9e95d2a4",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "UMVUE comparison with shifted exponential",
+  "pages": [
+   163,
+   164
+  ],
+  "covers": [
+   {
+    "skill": "mse_criterion",
+    "w": 0.4
+   },
+   {
+    "skill": "mvue_definition_properties",
+    "w": 0.3
+   },
+   {
+    "skill": "order_statistics_marginal_pdf",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_8f9a5c11",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Interval estimation and confidence level",
+  "pages": [
+   165,
+   166,
+   167
+  ],
+  "covers": [
+   {
+    "skill": "ci_normal_mean",
+    "w": 0.4
+   },
+   {
+    "skill": "pivotal_quantities",
+    "w": 0.3
+   },
+   {
+    "skill": "coverage_probability_confidence_level",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_38f0e6d2",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Tutorial 5: estimators, Weibull MLE, normal CI",
+  "pages": [
+   168,
+   169,
+   170
+  ],
+  "covers": [
+   {
+    "skill": "ci_normal_mean",
+    "w": 0.4
+   },
+   {
+    "skill": "mle_derivation",
+    "w": 0.3
+   },
+   {
+    "skill": "mse_criterion",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_99ba97c4",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Central Limit Theorem and normal approximation",
+  "pages": [
+   171,
+   172
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 0.4
+   },
+   {
+    "skill": "binomial_distribution",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_fae8e87f",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Large-sample and variance confidence intervals",
+  "pages": [
+   173,
+   174,
+   175
+  ],
+  "covers": [
+   {
+    "skill": "ci_normal_mean",
+    "w": 0.4
+   },
+   {
+    "skill": "ci_variance_proportion",
+    "w": 0.3
+   },
+   {
+    "skill": "shortest_length_and_sample_size",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_48f1d58c",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Confidence interval for difference of means",
+  "pages": [
+   176,
+   177
+  ],
+  "covers": [
+   {
+    "skill": "ci_normal_mean",
+    "w": 0.5
+   },
+   {
+    "skill": "pivotal_quantities",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_01617e9c",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Pooled variance confidence intervals",
+  "pages": [
+   178,
+   179,
+   180
+  ],
+  "covers": [
+   {
+    "skill": "pooled_t_test",
+    "w": 0.4
+   },
+   {
+    "skill": "ci_normal_mean",
+    "w": 0.3
+   },
+   {
+    "skill": "t_and_f_distributions",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_070aa5b6",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Confidence interval for variance ratio",
+  "pages": [
+   181,
+   182,
+   183,
+   184
+  ],
+  "covers": [
+   {
+    "skill": "ci_variance_proportion",
+    "w": 0.5
+   },
+   {
+    "skill": "t_and_f_distributions",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_31c044cf",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Approximate CIs for proportion and mean",
+  "pages": [
+   185,
+   186
+  ],
+  "covers": [
+   {
+    "skill": "ci_variance_proportion",
+    "w": 0.4
+   },
+   {
+    "skill": "ci_normal_mean",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_f81417cb",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Bayes estimation: prior, loss and risk",
+  "pages": [
+   187,
+   188,
+   189
+  ],
+  "covers": [
+   {
+    "skill": "prior_posterior_conjugate",
+    "w": 0.3
+   },
+   {
+    "skill": "quadratic_loss_posterior_mean",
+    "w": 0.3
+   },
+   {
+    "skill": "bayes_normal_mean",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_71556925",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Bayes estimators under squared error loss",
+  "pages": [
+   190,
+   191,
+   192
+  ],
+  "covers": [
+   {
+    "skill": "quadratic_loss_posterior_mean",
+    "w": 0.4
+   },
+   {
+    "skill": "bayes_poisson_exponential_gamma",
+    "w": 0.3
+   },
+   {
+    "skill": "bayes_normal_mean",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_9c1b2bfe",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Bayesian credible interval for a mean",
+  "pages": [
+   193,
+   194
+  ],
+  "covers": [
+   {
+    "skill": "bayes_normal_mean",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_0264cd35",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Conjugate priors and LINEX loss",
+  "pages": [
+   195,
+   196
+  ],
+  "covers": [
+   {
+    "skill": "prior_posterior_conjugate",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_e9dbed33",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Simple and composite hypotheses",
+  "pages": [
+   197,
+   198
+  ],
+  "covers": [
+   {
+    "skill": "hypotheses_errors",
+    "w": 0.6
+   },
+   {
+    "skill": "null_alternative_hypotheses",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_926d0f4a",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Significance level and critical region",
+  "pages": [
+   199,
+   200,
+   201
+  ],
+  "covers": [
+   {
+    "skill": "power_and_significance",
+    "w": 0.4
+   },
+   {
+    "skill": "test_statistic_critical_region",
+    "w": 0.4
+   },
+   {
+    "skill": "hypotheses_errors",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_e08ccaf1",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Z test for a normal mean",
+  "pages": [
+   202,
+   203,
+   204
+  ],
+  "covers": [
+   {
+    "skill": "test_normal_mean",
+    "w": 0.727
+   },
+   {
+    "skill": "one_sample_t_test",
+    "w": 0.273
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_16d9b03b",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Z tests, one- and two-sided, p-values",
+  "pages": [
+   205,
+   206,
+   207
+  ],
+  "covers": [
+   {
+    "skill": "test_normal_mean",
+    "w": 0.75
+   },
+   {
+    "skill": "one_sample_t_test",
+    "w": 0.25
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_db8de778",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "t test for mean with unknown variance",
+  "pages": [
+   208,
+   209
+  ],
+  "covers": [
+   {
+    "skill": "one_sample_t_test",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_5f2c07d1",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "One-sided t test: fibreglass tyres",
+  "pages": [
+   210
+  ],
+  "covers": [
+   {
+    "skill": "one_sample_t_test",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9b24ca_8318e120",
+  "course_id": "HSX35",
+  "from_source": "src_9b24ca5be9d4",
+  "title": "Comparing two population means",
+  "pages": [
+   211,
+   212,
+   213
+  ],
+  "covers": [
+   {
+    "skill": "two_sample_t_test",
+    "w": 0.6
+   },
+   {
+    "skill": "pooled_t_test",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

@@ -1,0 +1,42 @@
+{
+ "course": {
+  "id": "des_x_links_sensible",
+  "name": "sensible (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:sensible"
+ },
+ "resources": [
+  {
+   "id": "des_r_5ac2e1d402b5",
+   "title": "Rocket Surgery Made Easy (Steve Krug)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://sensible.com/rocket-surgery-made-easy/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "des_test_scripts",
+     "w": 0.3
+    },
+    {
+     "skill": "des_think_aloud",
+     "w": 0.3
+    },
+    {
+     "skill": "des_task_success_rate",
+     "w": 0.2
+    },
+    {
+     "skill": "des_moderated_vs_unmoderated",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

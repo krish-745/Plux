@@ -1,0 +1,216 @@
+{
+ "course": {
+  "id": "fnd_x_mit_ocw_15_393_nuts_and_bolts_of_new_ventures_january_iap_2025",
+  "name": "Nuts and Bolts of New Ventures",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:15-393-nuts-and-bolts-of-new-ventures-january-iap-2025"
+ },
+ "resources": [
+  {
+   "id": "fnd_r_16697c4eedd3",
+   "title": "Nuts and Bolts of New Ventures: Session 1, Part 2: Market Identification and Sales: Finding Your Customer",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=8OH72JS7FZg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_market_segmentation",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_early_adopters",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 5335
+  },
+  {
+   "id": "fnd_r_369663d276f4",
+   "title": "Nuts and Bolts of New Ventures: Session 4, Part 1: Presenting Your Venture",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=-Op1GLwFuV4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_pitching_storytelling",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_pitching_to_a_panel",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 4930
+  },
+  {
+   "id": "fnd_r_c788788579cc",
+   "title": "Nuts and Bolts of New Ventures: Session 2, Part 2: How Are You Going to Make Money?—The Business/Venture Model",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=wzC4PddpFnA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "fnd_pricing_models_freemium_subscription_usage",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "duration_s": 3780
+  },
+  {
+   "id": "fnd_r_352d9a28496c",
+   "title": "Session 1, Part 2: Market Identification and Sales: Finding Your Customer transcript",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/15-393-nuts-and-bolts-of-new-ventures-january-iap-2025/resources/ocw_15393_session1-part2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_352d9a28496c",
+   "covers": [
+    {
+     "skill": "fnd_market_segmentation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_df36c56811ef",
+   "title": "Session 2, Part 2: Business/Venture Model",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/15-393-nuts-and-bolts-of-new-ventures-january-iap-2025/resources/mit15_393_iap25_session2_part2_slides_kivel_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_df36c56811ef",
+   "covers": [
+    {
+     "skill": "fnd_pricing_models_freemium_subscription_usage",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_2d613c178b63",
+   "title": "Session 2, Part 2: How Are You Going to Make Money?—The Business/Venture Model transcript",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/15-393-nuts-and-bolts-of-new-ventures-january-iap-2025/resources/ocw_15393_session2-part2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2d613c178b63",
+   "covers": [
+    {
+     "skill": "fnd_pricing_models_freemium_subscription_usage",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_861ab3eb9376",
+   "title": "Session 4, Part 1: Presenting Your Venture",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/15-393-nuts-and-bolts-of-new-ventures-january-iap-2025/resources/mit15_393_iap25_session4_part1_slides_jones_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_861ab3eb9376",
+   "covers": [
+    {
+     "skill": "fnd_pitching_storytelling",
+     "w": 0.5
+    },
+    {
+     "skill": "fnd_pitch_deck_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_2103bc62b295",
+   "title": "Session 4, Part 1: Presenting Your Venture transcript",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/15-393-nuts-and-bolts-of-new-ventures-january-iap-2025/resources/ocw_15393_session4-part1_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2103bc62b295",
+   "covers": [
+    {
+     "skill": "fnd_pitching_storytelling",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_06de1dfac36b",
+   "title": "15.393 IAP 25 Thinking About Valuation",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/15-393-nuts-and-bolts-of-new-ventures-january-iap-2025/resources/mit15_393_iap25_thinking_about_valuation_ses5_part1_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_06de1dfac36b",
+   "covers": [
+    {
+     "skill": "fnd_pre_post_money_valuation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "fnd_r_d8840bdc6fce",
+   "title": "15.393 IAP25 Dilution: A Primer.docx",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/15-393-nuts-and-bolts-of-new-ventures-january-iap-2025/resources/mit15_393_iap25_dilution_ses5_part1_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d8840bdc6fce",
+   "covers": [
+    {
+     "skill": "fnd_term_sheets_dilution",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,202 @@
+{
+ "g_gate_numeric_0001": {
+  "nudge": "Find the miss rate first, then apply the one-level AMAT formula.",
+  "step": "Subtract the hit rate from one to get the miss rate. Then add the hit time to the miss rate times the miss penalty."
+ },
+ "g_gate_numeric_0002": {
+  "nudge": "Find the miss rate first, then apply the one-level AMAT formula.",
+  "step": "Subtract the hit rate from one to get the miss rate. Then add the hit time to the miss rate times the miss penalty."
+ },
+ "g_gate_numeric_0003": {
+  "nudge": "Rearrange the one-level AMAT formula to solve for the miss rate, then convert to a hit rate.",
+  "step": "Subtract the hit time from the given AMAT, then divide by the miss penalty to get the miss rate. Subtract that from one and convert to a percentage."
+ },
+ "g_gate_numeric_0004": {
+  "nudge": "For a two-level hierarchy, nest the L2 access inside the L1 miss term.",
+  "step": "Work out the L1 miss rate and the L2 local miss rate. Inside the L1 term, add the L2 hit time to the L2 miss rate times the memory penalty, then add the L1 hit time."
+ },
+ "g_gate_numeric_0005": {
+  "nudge": "For a two-level hierarchy, nest the L2 access inside the L1 miss term.",
+  "step": "Work out the L1 miss rate and the L2 local miss rate. Inside the L1 term, add the L2 hit time to the L2 miss rate times the memory penalty, then add the L1 hit time."
+ },
+ "g_gate_numeric_0006": {
+  "nudge": "Solve the nested AMAT formula for the unknown L2 hit time.",
+  "step": "Use the L1 miss rate and the L2 local miss rate to form the inner term. Subtract the L1 hit time from the given AMAT, divide by the L1 miss rate, then subtract the memory term."
+ },
+ "g_gate_numeric_0007": {
+  "nudge": "Use the global miss rate for the memory term and the L1 miss rate for the L2 term.",
+  "step": "Add the L1 hit time, the L1 miss rate times the L2 hit time, and the global miss rate times the memory penalty."
+ },
+ "g_gate_numeric_0008": {
+  "nudge": "Weight each access type's L1 miss rate by its share of references, then nest the L2 term.",
+  "step": "Work out the overall L1 miss rate as the weighted sum of each cache's miss rate. Then apply the nested L2 formula with that overall miss rate."
+ },
+ "g_gate_numeric_0009": {
+  "nudge": "Convert the global L2 miss rate to a local rate by dividing by the L1 miss rate.",
+  "step": "Divide the global miss rate by the L1 miss rate to get the local L2 miss rate. Subtract that from one and convert to a percentage."
+ },
+ "g_gate_numeric_0010": {
+  "nudge": "Need is Max minus Allocation for each process and resource.",
+  "step": "Find the row for the process and the column for the resource. Subtract the allocated count from the maximum count."
+ },
+ "g_gate_numeric_0011": {
+  "nudge": "Compute the Need matrix first, then check each candidate order in turn against Available.",
+  "step": "Find Need as Max minus Allocation for each process. Then start with Available and try each order, adding a finished process's allocation back before the next one."
+ },
+ "g_gate_numeric_0012": {
+  "nudge": "Need for one process is Max minus Allocation, entry by entry.",
+  "step": "Subtract the allocated count from the maximum count for each resource in that process's row. Add the three differences."
+ },
+ "g_gate_numeric_0013": {
+  "nudge": "Compute Need first, then list the orderings that pass the Banker's check.",
+  "step": "Find Need for each process. Start from Available and test each process order, keeping only the orders where every process's Need fits the current Work."
+ },
+ "g_gate_numeric_0014": {
+  "nudge": "Available is the total minus the sum of the allocations in each column.",
+  "step": "Add the allocation column by column, subtract from the total, and then check which order passes the safety test."
+ },
+ "g_gate_numeric_0015": {
+  "nudge": "Find the minimum amount of the unknown resource that lets some full schedule run.",
+  "step": "Compute Need and the current Available. Test which orders work when the unknown amount is raised step by step, and stop at the first value that allows a complete order."
+ },
+ "g_gate_numeric_0016": {
+  "nudge": "Available is the total minus the column sums of the allocations.",
+  "step": "Add the allocation for each resource across all processes, subtract from the totals, and then count the orders that pass the safety check."
+ },
+ "g_gate_numeric_0017": {
+  "nudge": "Grant the request tentatively, then rerun the safety check.",
+  "step": "Subtract the request from Available and add it to the process's allocation. Recompute Need, then test which order completes all processes."
+ },
+ "g_gate_numeric_0018": {
+  "nudge": "Add up the current allocations for each resource, then find the extra amount of R2 needed.",
+  "step": "Sum each column of the allocation table. Compare the Available values with the Need of the processes that must finish first, and add the shortfall to the allocated total of R2."
+ },
+ "g_gate_numeric_0019": {
+  "nudge": "A full tree of a given height has a fixed number of nodes on each level, each with a fixed number of keys.",
+  "step": "Count the nodes on each level as the branching factor to the power of the level. Multiply by the keys per node, then sum over all levels."
+ },
+ "g_gate_numeric_0020": {
+  "nudge": "The minimum key count comes from minimum occupancy at every level below the root.",
+  "step": "Find the minimum number of children for a non-root node and the keys that implies. Count the nodes per level, then add the root's minimum key."
+ },
+ "g_gate_numeric_0021": {
+  "nudge": "The minimum key count comes from minimum occupancy at every level below the root.",
+  "step": "Find the minimum number of children for a non-root node and the keys that implies. Count the nodes per level, then add the root's minimum key."
+ },
+ "g_gate_numeric_0022": {
+  "nudge": "Insert each key in order and count the splits when a node reaches its maximum.",
+  "step": "Track the tree after each insertion. Each time a node reaches the maximum key count, it splits; count the splits as you go."
+ },
+ "g_gate_numeric_0023": {
+  "nudge": "Insert each key in order and count the splits when a node reaches its maximum.",
+  "step": "Track the tree after each insertion. Each time a node reaches the maximum key count, it splits; count the splits as you go."
+ },
+ "g_gate_numeric_0024": {
+  "nudge": "Find the largest height whose minimum key count still fits within the number of keys.",
+  "step": "For each height, compute the minimum keys from minimum occupancy at each level. Find the largest height where that minimum is not more than the key count."
+ },
+ "g_gate_numeric_0025": {
+  "nudge": "Insert each key in order and count the splits when a node reaches its maximum.",
+  "step": "Track the tree after each insertion. Each time a node reaches the maximum key count, it splits; count the splits as you go."
+ },
+ "g_gate_numeric_0026": {
+  "nudge": "Insert each key in order and count the splits when a node reaches its maximum.",
+  "step": "Track the tree after each insertion. Each time a node reaches the maximum key count, it splits; count the splits as you go."
+ },
+ "g_gate_numeric_0027": {
+  "nudge": "Find the smallest height whose maximum key count reaches the number of keys.",
+  "step": "For each height, compute the maximum keys from full nodes at every level. Increase the height until that maximum is at least the key count."
+ },
+ "g_gate_numeric_0028": {
+  "nudge": "Run BFS level by level from the source, counting one step per edge.",
+  "step": "Start with the source at distance zero and visit its neighbours. Continue layer by layer until the target is reached, and read off its distance."
+ },
+ "g_gate_numeric_0029": {
+  "nudge": "Run BFS level by level from the source, counting one step per edge.",
+  "step": "Start with the source at distance zero and visit its neighbours. Continue layer by layer, recording each vertex's distance as it is first reached."
+ },
+ "g_gate_numeric_0030": {
+  "nudge": "Run BFS level by level from the source, counting one step per edge.",
+  "step": "Find each vertex's distance from the source layer by layer. Then add the distances up."
+ },
+ "g_gate_numeric_0031": {
+  "nudge": "Run BFS level by level from the source, counting one step per edge.",
+  "step": "Compute distances from the source by layers. Then count the vertices whose distance is exactly the value asked for."
+ },
+ "g_gate_numeric_0032": {
+  "nudge": "Run BFS level by level from the source, counting one step per edge.",
+  "step": "Find the first layer from the source, then the next layer from its unvisited neighbours. Collect the vertices at the requested distance."
+ },
+ "g_gate_numeric_0033": {
+  "nudge": "Run BFS from the source over the connected part only, then add the finite distances.",
+  "step": "Record each vertex's distance by layers, leaving out any vertex that is never reached. Add the distances of the reached vertices."
+ },
+ "g_gate_numeric_0034": {
+  "nudge": "For a directed graph, follow only edges in their stated direction during BFS.",
+  "step": "From the source, follow outgoing arcs layer by layer. Add the distances of the vertices that are reached."
+ },
+ "g_gate_numeric_0035": {
+  "nudge": "For a directed graph, follow only edges in their stated direction during BFS.",
+  "step": "From the source, follow outgoing arcs layer by layer. Write the distance for each vertex, using a marker for vertices never reached."
+ },
+ "g_gate_numeric_0036": {
+  "nudge": "Compare the distances before and after removing one edge, vertex by vertex.",
+  "step": "Compute the BFS distances from the source with the full graph, then without the removed edge. Count the vertices whose distance grew or that became unreachable."
+ },
+ "g_gate_numeric_0037": {
+  "nudge": "The inorder successor of a node with two children is the smallest key in its right subtree.",
+  "step": "Build the tree by inserting the keys in order. Go to the right child of the deleted node, then follow left children as far as possible."
+ },
+ "g_gate_numeric_0038": {
+  "nudge": "Replace the deleted node with its inorder successor, then remove the successor from its old place.",
+  "step": "Build the tree, find the successor in the right subtree, and copy its key into the deleted node. Remove the successor node, then write the preorder traversal."
+ },
+ "g_gate_numeric_0039": {
+  "nudge": "After replacing the deleted key with its successor, write the preorder and read the position asked.",
+  "step": "Build the tree, find the successor, and substitute it for the deleted key. Write the preorder traversal and read the requested position."
+ },
+ "g_gate_numeric_0040": {
+  "nudge": "Replace the deleted key with its successor, reattach the successor's right subtree, then write the preorder.",
+  "step": "Build the tree, find the successor, and move its right subtree up into its old place. Write the preorder traversal and read the requested position."
+ },
+ "g_gate_numeric_0041": {
+  "nudge": "Replace the deleted node with its inorder successor, then write the preorder traversal.",
+  "step": "Build the tree, find the successor in the right subtree, and copy its key into the deleted node. Remove the successor node, then write the preorder traversal."
+ },
+ "g_gate_numeric_0042": {
+  "nudge": "Replace the deleted key with its successor, then add the first three keys of the preorder.",
+  "step": "Build the tree, find the successor, and substitute it. Write the preorder traversal and add the first three keys."
+ },
+ "g_gate_numeric_0043": {
+  "nudge": "Apply the first deletion, then find the successor for the second deletion in the updated tree.",
+  "step": "Build the tree and delete the first key using its successor. In the updated tree, find the minimum of the right subtree of the second key."
+ },
+ "g_gate_numeric_0044": {
+  "nudge": "Apply the two deletions in order, each time replacing a two-child node with its successor.",
+  "step": "Build the tree. Delete the first key using its successor, then delete the second key using its successor in the updated tree, and write the preorder."
+ },
+ "g_gate_numeric_0045": {
+  "nudge": "Apply the two deletions in order, each time replacing a two-child node with its successor.",
+  "step": "Build the tree. Delete the first key using its successor, then delete the second key using its successor in the updated tree, and write the preorder. Read the position asked."
+ },
+ "g_gate_numeric_0046": {
+  "nudge": "Each swap during insertion is one step up the heap from the new leaf to its parent while it is smaller.",
+  "step": "Place the new key at the next index. Compare it with its parent, swap while it is smaller, and count the swaps."
+ },
+ "g_gate_numeric_0047": {
+  "nudge": "Insert at the next free index, then sift up while the key is smaller than its parent.",
+  "step": "Place the new key at the next index and compare with the parent index. Swap while smaller, then write the resulting array."
+ },
+ "g_gate_numeric_0048": {
+  "nudge": "The height of a complete binary tree with n nodes is the floor of the base-two logarithm of n.",
+  "step": "Find the largest power of two not above the node count. Its exponent is the height."
+ },
+ "g_gate_numeric_0049": {
+  "nudge": "Heapify sifts down each internal node from the last one to the root, counting each swap.",
+  "step": "Start at the last internal index and sift down each node in turn toward the root. Count the swaps and write the final array if needed."
+ },
+ "g_gate_numeric_0050": {
+  "nudge": "After extract-min, move the last element to the root and sift it down.",
+  "step": "Remove the root, put the last element at index one, then repeatedly swap with the smaller child until the heap order holds."
+ }
+}

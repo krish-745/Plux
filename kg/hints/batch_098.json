@@ -1,0 +1,202 @@
+{
+ "g_cs_numeric_0001": {
+  "nudge": "Find the row of the first matrix and the column of the second that meet at the asked position.",
+  "step": "Pair up the entries of that row and that column, multiply each pair, then add the products. For a product of three matrices, form the first two products before multiplying by the third."
+ },
+ "g_cs_numeric_0002": {
+  "nudge": "Find the row of the first matrix and the column of the second that meet at the asked position.",
+  "step": "Pair up the entries of that row and that column, multiply each pair, then add the products. For a product of three matrices, form the first two products before multiplying by the third."
+ },
+ "g_cs_numeric_0003": {
+  "nudge": "Find the row of the first matrix and the column of the second that meet at the asked position.",
+  "step": "Pair up the entries of that row and that column, multiply each pair, then add the products. For a product of three matrices, form the first two products before multiplying by the third."
+ },
+ "g_cs_numeric_0011": {
+  "nudge": "Find the row of the first matrix and the column of the second that meet at the asked position.",
+  "step": "Pair up the entries of that row and that column, multiply each pair, then add the products. For a product of three matrices, form the first two products before multiplying by the third."
+ },
+ "g_cs_numeric_0012": {
+  "nudge": "Find the row of the first matrix and the column of the second that meet at the asked position.",
+  "step": "Pair up the entries of that row and that column, multiply each pair, then add the products. For a product of three matrices, form the first two products before multiplying by the third."
+ },
+ "g_cs_numeric_0013": {
+  "nudge": "Find the row of the first matrix and the column of the second that meet at the asked position.",
+  "step": "Pair up the entries of that row and that column, multiply each pair, then add the products. For a product of three matrices, form the first two products before multiplying by the third."
+ },
+ "g_cs_numeric_0021": {
+  "nudge": "Find the row of the first matrix and the column of the second that meet at the asked position.",
+  "step": "Pair up the entries of that row and that column, multiply each pair, then add the products. For a product of three matrices, form the first two products before multiplying by the third."
+ },
+ "g_cs_numeric_0022": {
+  "nudge": "Find the row of the first matrix and the column of the second that meet at the asked position.",
+  "step": "Pair up the entries of that row and that column, multiply each pair, then add the products. For a product of three matrices, form the first two products before multiplying by the third."
+ },
+ "g_cs_numeric_0023": {
+  "nudge": "Find the row of the first matrix and the column of the second that meet at the asked position.",
+  "step": "Pair up the entries of that row and that column, multiply each pair, then add the products. For a product of three matrices, form the first two products before multiplying by the third."
+ },
+ "g_cs_numeric_0101": {
+  "nudge": "For a 2 by 2 matrix, subtract one cross product from the other. A 3 by 3 needs a row expansion or the Sarrus products.",
+  "step": "Write the main diagonal product and the anti-diagonal product of a 2 by 2 matrix. For a 3 by 3 matrix, expand along a row with a zero if there is one, using the 2 by 2 minors."
+ },
+ "g_cs_numeric_0102": {
+  "nudge": "For a 2 by 2 matrix, subtract one cross product from the other. A 3 by 3 needs a row expansion or the Sarrus products.",
+  "step": "Write the main diagonal product and the anti-diagonal product of a 2 by 2 matrix. For a 3 by 3 matrix, expand along a row with a zero if there is one, using the 2 by 2 minors."
+ },
+ "g_cs_numeric_0103": {
+  "nudge": "For a 2 by 2 matrix, subtract one cross product from the other. A 3 by 3 needs a row expansion or the Sarrus products.",
+  "step": "Write the main diagonal product and the anti-diagonal product of a 2 by 2 matrix. For a 3 by 3 matrix, expand along a row with a zero if there is one, using the 2 by 2 minors."
+ },
+ "g_cs_numeric_0111": {
+  "nudge": "For a 2 by 2 matrix, subtract one cross product from the other. A 3 by 3 needs a row expansion or the Sarrus products.",
+  "step": "Write the main diagonal product and the anti-diagonal product of a 2 by 2 matrix. For a 3 by 3 matrix, expand along a row with a zero if there is one, using the 2 by 2 minors."
+ },
+ "g_cs_numeric_0112": {
+  "nudge": "For a 2 by 2 matrix, subtract one cross product from the other. A 3 by 3 needs a row expansion or the Sarrus products.",
+  "step": "Write the main diagonal product and the anti-diagonal product of a 2 by 2 matrix. For a 3 by 3 matrix, expand along a row with a zero if there is one, using the 2 by 2 minors."
+ },
+ "g_cs_numeric_0113": {
+  "nudge": "For a 2 by 2 matrix, subtract one cross product from the other. A 3 by 3 needs a row expansion or the Sarrus products.",
+  "step": "Write the main diagonal product and the anti-diagonal product of a 2 by 2 matrix. For a 3 by 3 matrix, expand along a row with a zero if there is one, using the 2 by 2 minors."
+ },
+ "g_cs_numeric_0121": {
+  "nudge": "For a 2 by 2 matrix, subtract one cross product from the other. A 3 by 3 needs a row expansion or the Sarrus products.",
+  "step": "Write the main diagonal product and the anti-diagonal product of a 2 by 2 matrix. For a 3 by 3 matrix, expand along a row with a zero if there is one, using the 2 by 2 minors."
+ },
+ "g_cs_numeric_0122": {
+  "nudge": "For a 2 by 2 matrix, subtract one cross product from the other. A 3 by 3 needs a row expansion or the Sarrus products.",
+  "step": "Write the main diagonal product and the anti-diagonal product of a 2 by 2 matrix. For a 3 by 3 matrix, expand along a row with a zero if there is one, using the 2 by 2 minors."
+ },
+ "g_cs_numeric_0123": {
+  "nudge": "For a 2 by 2 matrix, subtract one cross product from the other. A 3 by 3 needs a row expansion or the Sarrus products.",
+  "step": "Write the main diagonal product and the anti-diagonal product of a 2 by 2 matrix. For a 3 by 3 matrix, expand along a row with a zero if there is one, using the 2 by 2 minors."
+ },
+ "g_cs_numeric_0201": {
+  "nudge": "The inverse is the adjugate divided by the determinant, so start by finding the determinant.",
+  "step": "Compute det(A), then the cofactor at the transposed position of the asked entry, with sign (-1) to the power of row plus column. Divide that cofactor by det(A)."
+ },
+ "g_cs_numeric_0202": {
+  "nudge": "The inverse is the adjugate divided by the determinant, so start by finding the determinant.",
+  "step": "Compute det(A), then the cofactor at the transposed position of the asked entry, with sign (-1) to the power of row plus column. Divide that cofactor by det(A)."
+ },
+ "g_cs_numeric_0203": {
+  "nudge": "The inverse is the adjugate divided by the determinant, so start by finding the determinant.",
+  "step": "Compute det(A), then the cofactor at the transposed position of the asked entry, with sign (-1) to the power of row plus column. Divide that cofactor by det(A)."
+ },
+ "g_cs_numeric_0211": {
+  "nudge": "The inverse is the adjugate divided by the determinant, so start by finding the determinant.",
+  "step": "Compute det(A), then the cofactor at the transposed position of the asked entry, with sign (-1) to the power of row plus column. Divide that cofactor by det(A)."
+ },
+ "g_cs_numeric_0212": {
+  "nudge": "The inverse is the adjugate divided by the determinant, so start by finding the determinant.",
+  "step": "Compute det(A), then the cofactor at the transposed position of the asked entry, with sign (-1) to the power of row plus column. Divide that cofactor by det(A)."
+ },
+ "g_cs_numeric_0213": {
+  "nudge": "The inverse is the adjugate divided by the determinant, so start by finding the determinant.",
+  "step": "Compute det(A), then the cofactor at the transposed position of the asked entry, with sign (-1) to the power of row plus column. Divide that cofactor by det(A)."
+ },
+ "g_cs_numeric_0221": {
+  "nudge": "The inverse is the adjugate divided by the determinant, so start by finding the determinant.",
+  "step": "Compute det(A), then the cofactor at the transposed position of the asked entry, with sign (-1) to the power of row plus column. Divide that cofactor by det(A)."
+ },
+ "g_cs_numeric_0222": {
+  "nudge": "The inverse is the adjugate divided by the determinant, so start by finding the determinant.",
+  "step": "Compute det(A), then the cofactor at the transposed position of the asked entry, with sign (-1) to the power of row plus column. Divide that cofactor by det(A)."
+ },
+ "g_cs_numeric_0223": {
+  "nudge": "The inverse is the adjugate divided by the determinant, so start by finding the determinant.",
+  "step": "Compute det(A), then the cofactor at the transposed position of the asked entry, with sign (-1) to the power of row plus column. Divide that cofactor by det(A)."
+ },
+ "g_cs_numeric_0301": {
+  "nudge": "The load factor is the number of keys divided by the number of slots.",
+  "step": "Write the key count over the slot count from the question, then simplify the fraction before you read it off."
+ },
+ "g_cs_numeric_0302": {
+  "nudge": "The load factor is the number of keys divided by the number of slots.",
+  "step": "Write the key count over the slot count from the question, then simplify the fraction before you read it off."
+ },
+ "g_cs_numeric_0303": {
+  "nudge": "The load factor is the number of keys divided by the number of slots.",
+  "step": "Write the key count over the slot count from the question, then simplify the fraction before you read it off."
+ },
+ "g_cs_numeric_0311": {
+  "nudge": "Find the home slot first, then move forward or along the probe offsets until a free slot appears.",
+  "step": "Work out each home slot as the key mod m. Place the keys in the given order, stepping to the next slot when one is taken, and track the slot of the key asked about."
+ },
+ "g_cs_numeric_0312": {
+  "nudge": "Find the home slot first, then move forward or along the probe offsets until a free slot appears.",
+  "step": "Work out each home slot as the key mod m. Place the keys in the given order, stepping to the next slot when one is taken, and track the slot of the key asked about."
+ },
+ "g_cs_numeric_0313": {
+  "nudge": "Find the home slot first, then move forward or along the probe offsets until a free slot appears.",
+  "step": "Work out each home slot as the key mod m. Place the keys in the given order, stepping to the next slot when one is taken, and track the slot of the key asked about."
+ },
+ "g_cs_numeric_0321": {
+  "nudge": "Try the probe offsets 0, 1, 4, 9 and so on from the home slot, reducing each mod 11.",
+  "step": "List the slots (h + i squared) mod 11 for i = 0, 1, 2 in order. Stop at the first slot that is not in the occupied list."
+ },
+ "g_cs_numeric_0322": {
+  "nudge": "Find alpha as n over m first, then substitute it into the unsuccessful-search formula.",
+  "step": "Compute 1 minus alpha and square it, then take the reciprocal. Add 1 to that reciprocal, then halve the result."
+ },
+ "g_cs_numeric_0323": {
+  "nudge": "Try the probe offsets 0, 1, 4, 9 and so on from the home slot, reducing each mod 11.",
+  "step": "List the slots (h + i squared) mod 11 for i = 0, 1, 2 in order. Stop at the first slot that is not in the occupied list."
+ },
+ "g_cs_numeric_0401": {
+  "nudge": "Each place value is a power of the base, starting with 1 at the right.",
+  "step": "Write the place values from the right under the digits. Multiply each digit by its place value and add the results."
+ },
+ "g_cs_numeric_0402": {
+  "nudge": "Each place value is a power of the base, starting with 1 at the right.",
+  "step": "Write the place values from the right under the digits. Multiply each digit by its place value and add the results."
+ },
+ "g_cs_numeric_0403": {
+  "nudge": "Each place value is a power of the base, starting with 1 at the right.",
+  "step": "Write the place values from the right under the digits. Multiply each digit by its place value and add the results."
+ },
+ "g_cs_numeric_0411": {
+  "nudge": "Each place value is a power of the base, starting with 1 at the right.",
+  "step": "Write the place values from the right under the digits. Multiply each digit by its place value and add the results."
+ },
+ "g_cs_numeric_0412": {
+  "nudge": "Each place value is a power of the base, starting with 1 at the right.",
+  "step": "Write the place values from the right under the digits. Multiply each digit by its place value and add the results."
+ },
+ "g_cs_numeric_0413": {
+  "nudge": "Each place value is a power of the base, starting with 1 at the right.",
+  "step": "Write the place values from the right under the digits. Multiply each digit by its place value and add the results."
+ },
+ "g_cs_numeric_0421": {
+  "nudge": "Read the top bit first: if it is set, the value is negative.",
+  "step": "Write the byte in binary and check the top bit. If it is set, subtract 256 from the unsigned value, otherwise keep the value as it is."
+ },
+ "g_cs_numeric_0422": {
+  "nudge": "Read the top bit first: if it is set, the value is negative.",
+  "step": "Write the byte in binary and check the top bit. If it is set, subtract 256 from the unsigned value, otherwise keep the value as it is."
+ },
+ "g_cs_numeric_0423": {
+  "nudge": "Read the top bit first: if it is set, the value is negative.",
+  "step": "Write the byte in binary and check the top bit. If it is set, subtract 256 from the unsigned value, otherwise keep the value as it is."
+ },
+ "g_cs_numeric_0501": {
+  "nudge": "Tag bits are the address bits left once the index and offset bits are removed.",
+  "step": "Find the offset bits from the block size and the index bits from the number of sets. Subtract both from the address width."
+ },
+ "g_cs_numeric_0502": {
+  "nudge": "Tag bits are the address bits left once the index and offset bits are removed.",
+  "step": "Find the offset bits from the block size and the index bits from the number of sets. Subtract both from the address width."
+ },
+ "g_cs_numeric_0503": {
+  "nudge": "Tag bits are the address bits left once the index and offset bits are removed.",
+  "step": "Find the offset bits from the block size and the index bits from the number of sets. Subtract both from the address width."
+ },
+ "g_cs_numeric_0511": {
+  "nudge": "Tag bits are the address bits left once the index and offset bits are removed.",
+  "step": "Find the offset bits from the block size and the index bits from the number of sets. Subtract both from the address width."
+ },
+ "g_cs_numeric_0512": {
+  "nudge": "Tag bits are the address bits left once the index and offset bits are removed.",
+  "step": "Find the offset bits from the block size and the index bits from the number of sets. Subtract both from the address width."
+ }
+}

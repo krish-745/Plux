@@ -1,0 +1,603 @@
+[
+ {
+  "id": "n_csx09_eb4f8f_217a463c",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Graph definition and adjacency matrix",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "graph_terminology",
+    "w": 0.6
+   },
+   {
+    "skill": "adjacency_matrix",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_9c9ae19c",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Incidence matrix and principal minors",
+  "pages": [
+   2
+  ],
+  "covers": [
+   {
+    "skill": "adjacency_matrix",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_b5751050",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Degree matrix, degree and handshaking lemma",
+  "pages": [
+   3,
+   4
+  ],
+  "covers": [
+   {
+    "skill": "handshaking_degree",
+    "w": 0.6
+   },
+   {
+    "skill": "graph_terminology",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_f034ee6f",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Regular graphs, subgraphs and complete graphs",
+  "pages": [
+   5
+  ],
+  "covers": [
+   {
+    "skill": "graph_terminology",
+    "w": 0.6
+   },
+   {
+    "skill": "handshaking_degree",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_646716a1",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Bipartite graphs and complete bipartite graphs",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "graph_terminology",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_0fd3484b",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Graph isomorphism definition and example",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "graph_isomorphism",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_d288e279",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Isomorphism as equivalence and invariants",
+  "pages": [
+   7
+  ],
+  "covers": [
+   {
+    "skill": "graph_isomorphism",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_dd2978c7",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Walks, paths and cycles",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "graph_terminology",
+    "w": 0.7
+   },
+   {
+    "skill": "mathematical_induction",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_1eadcd6d",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Proof that walks contain paths",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "mathematical_induction",
+    "w": 0.5
+   },
+   {
+    "skill": "graph_terminology",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_0e1a38ac",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Connectivity and connected components",
+  "pages": [
+   9
+  ],
+  "covers": [
+   {
+    "skill": "graph_terminology",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_bf4cdf95",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Trees, leaves and component bounds",
+  "pages": [
+   10,
+   11
+  ],
+  "covers": [
+   {
+    "skill": "trees_properties",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_c8652c5f",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Spanning trees, cut-edges and Cayley's formula",
+  "pages": [
+   12,
+   13
+  ],
+  "covers": [
+   {
+    "skill": "trees_properties",
+    "w": 0.7
+   },
+   {
+    "skill": "graph_terminology",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_6796eb25",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Matrix tree theorem statement",
+  "pages": [
+   14
+  ],
+  "covers": [
+   {
+    "skill": "adjacency_matrix",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_e40e48b1",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Matrix tree theorem proof via Cauchy-Binet",
+  "pages": [
+   15
+  ],
+  "covers": [
+   {
+    "skill": "trees_properties",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_26c593d7",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Matrix tree theorem proof: triangular argument",
+  "pages": [
+   16
+  ],
+  "covers": [
+   {
+    "skill": "trees_properties",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_ef0effab",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Cayley's formula and vertex connectivity start",
+  "pages": [
+   17,
+   18
+  ],
+  "covers": [
+   {
+    "skill": "graph_terminology",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_8d905681",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Vertex and edge connectivity examples",
+  "pages": [
+   19
+  ],
+  "covers": [
+   {
+    "skill": "graph_terminology",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_3eb064c6",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Whitney's theorem: edge connectivity",
+  "pages": [
+   20
+  ],
+  "covers": [
+   {
+    "skill": "graph_terminology",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_5b99ee25",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Whitney proof and blocks",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "graph_terminology",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_4d42d0f6",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Internally disjoint paths and Menger's theorem",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "graph_terminology",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_8e9ff113",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Eulerian trails and tours",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "euler_hamilton_paths",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_292f0187",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Euler tour theorem and trail corollary",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "euler_hamilton_paths",
+    "w": 0.7
+   },
+   {
+    "skill": "handshaking_degree",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_7d2900dd",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Hamiltonian cycles and examples",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "euler_hamilton_paths",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_e299d00c",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Hamiltonian necessary conditions and bipartite case",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "euler_hamilton_paths",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_754f6726",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Degree-sum condition for Hamiltonian graphs",
+  "pages": [
+   28,
+   29
+  ],
+  "covers": [
+   {
+    "skill": "euler_hamilton_paths",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_d99cd5ca",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Planar drawings and Jordan curve theorem",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "planar_graphs",
+    "w": 0.6
+   },
+   {
+    "skill": "graph_terminology",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_3d1c2ca4",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Euler's formula and planar edge bounds",
+  "pages": [
+   31,
+   32
+  ],
+  "covers": [
+   {
+    "skill": "planar_graphs",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx09_eb4f8f_13ef698f",
+  "course_id": "CSX09",
+  "from_source": "src_eb4f8f737b44",
+  "title": "Chromatic number, Brooks and planar colouring",
+  "pages": [
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "mathematical_induction",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]
