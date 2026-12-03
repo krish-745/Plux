@@ -24,3 +24,5 @@ updated: 2026-12-03
 
 **Done when:**
 - Each item has a named reviewer and a date, and the verified fields are set by people.
+
+**Note 2026-12-03 (tech-pm):** items 1–8 are tabs on the T196 review page (`python -m evals.labels.review --rater <handle>`, branch `wbs/2.30-label-review`). Item 4 is blocked: the goal-pack slots have no samples to label yet. Its designer issue lists and founder case reviews overlap items 2a and 2c. Item 8 is blocked because the figure matches are only on the product lead's machine; see [T231](T231-push-the-figure-matches-for-review.md). In item 7, none of the 795 held keys carries an agent proposal, so each one needs a person to set the key or keep it held.
