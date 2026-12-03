@@ -44,9 +44,6 @@ importers:
       dialkit:
         specifier: 2.2.0
         version: 2.2.0(motion@14.10.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      distortion-waves:
-        specifier: 0.1.0
-        version: 0.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       kubai-icons:
         specifier: 0.17.0
         version: 0.17.0
@@ -672,12 +669,6 @@ packages:
         optional: true
       vue:
         optional: true
-
-  distortion-waves@0.1.0:
-    resolution: {integrity: sha512-Y+UgvTq+KtvPOp26piB940ikKKWIf3MOMA8PoaFrSwOskbCDjNSwWW8vo0x6UvB2a9IjNGLBgu+f9+ORm0/sYg==}
-    peerDependencies:
-      react: '>=18.0.0'
-      react-dom: '>=18.0.0'
 
   dom-accessibility-api@0.5.16:
     resolution: {integrity: sha512-X7BJ2yElsnOJ30pZF4uIIDfBEVgF4XEBxL9Bxhy6dnrm5hkzqmsWHGTiHqRiITNhMyFLyAiWndIJP7Z1NTteDg==}
@@ -1476,11 +1467,6 @@ snapshots:
   dialkit@2.2.0(motion@14.10.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     optionalDependencies:
       motion: 14.10.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
-
-  distortion-waves@0.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
-    dependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 

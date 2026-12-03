@@ -11,6 +11,7 @@ import { proxy, ref } from 'valtio/vanilla'
 import { aboutSubject, dock, turn, type Subject, type Turn } from '@/mvp/dock'
 import { find, undo as undoChange } from '@/mvp/log'
 import { notebook, uncapture } from '@/mvp/notebook'
+import { sweepInto } from '@/base/glass/sweep'
 
 /** What Plux did on the surface for one turn: where it went, what it points at, and the words on the tool card. */
 export interface Act {
@@ -113,7 +114,8 @@ export function perform(a: Act) {
   if (typeof location === 'undefined') return
   if (place(here()) !== place(a.href) || here() !== a.href) {
     agent.swaps += 1
-    location.hash = a.href
+    const to = a.href
+    sweepInto(() => (location.hash = to), { from: 'left' })
   }
 }
 
@@ -131,7 +133,8 @@ export function undoTurn(id: string) {
   agent.target = null
   if (typeof location !== 'undefined' && here() === at.act.href && at.act.from !== at.act.href) {
     agent.swaps += 1
-    location.hash = at.act.from || 'today'
+    const back = at.act.from || 'today'
+    sweepInto(() => (location.hash = back), { from: 'left' })
   }
 }
 

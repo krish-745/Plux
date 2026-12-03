@@ -7,7 +7,7 @@ import { useTrack } from '@/base/store'
 import { agent } from './agent'
 import { dock } from '@/mvp/dock'
 import AgentSidebar from './AgentSidebar'
-import { Sweep, type SweepHandle } from './fx'
+import { sweepInto } from '@/base/glass/sweep'
 import Spotlight from './spot'
 import TalkScreen from './TalkScreen'
 import { LOOKS, type SurfaceLook } from './Surface'
@@ -15,20 +15,14 @@ import './agent.css'
 
 export default function AgentLayer({ look, setLook }: { look: SurfaceLook; setLook: (l: SurfaceLook) => void }) {
   useTrack(agent)
-  const sweep = useRef<SweepHandle>(null)
   /* The hand-over: the wave crosses the surface from the sidebar's edge as the product makes room. Only on opening,
      never on each turn (the more often people see it, the less it moves). */
   const was = useRef(agent.open)
   useEffect(() => {
-    if (agent.open && !was.current) window.setTimeout(() => sweep.current?.play(), 80)
+    if (agent.open && !was.current) window.setTimeout(() => sweepInto(() => {}, { from: 'left' }), 80)
     was.current = agent.open
   }, [agent.open])
-  /* Plux swapping the view gets the wave too. */
-  const swaps = useRef(agent.swaps)
-  useEffect(() => {
-    if (agent.swaps !== swaps.current && agent.open) sweep.current?.play()
-    swaps.current = agent.swaps
-  }, [agent.swaps, agent.open])
+  /* Plux swapping the view gets the wave too: perform() and undoTurn() turn the page behind it (agent.ts). */
 
   /* What's selected belongs to the page it was selected on: a new place starts with nothing selected. */
   useEffect(() => {
@@ -41,9 +35,6 @@ export default function AgentLayer({ look, setLook }: { look: SurfaceLook; setLo
   return (
     <>
       <AgentSidebar />
-      <div className="ag-sweep-frame" aria-hidden="true">
-        <Sweep ref={sweep} type="horizontal" />
-      </div>
       <Spotlight />
       {agent.talk && <TalkScreen />}
       {proto && <LookPicker look={look} setLook={setLook} />}

@@ -2,6 +2,7 @@
  * Live DialKit controls for the /mvp product (Agent sidebar & surface, Voice orb, Sidebars, Lustre motion, and
  * dev states). Mounted only on `/mvp?dev`, keeping `/` and production `/mvp` untouched (G1).
  */
+import { sweepInto } from '@/base/glass/sweep'
 import { useDialKit } from 'dialkit'
 import { useEffect, useRef } from 'react'
 import { agent, closeAgent, openAgent } from '@/agent/agent'
@@ -66,7 +67,7 @@ export function MvpDials() {
       onAction: (action) => {
         if (action.endsWith('Toggle sidebar')) agent.open ? closeAgent() : openAgent()
         else if (action.endsWith('Toggle Just talk')) agent.talk = !agent.talk
-        else if (action.endsWith('Replay wave') && agent.open) agent.swaps += 1
+        else if (action.endsWith('Replay wave') && agent.open) sweepInto(() => {}, { from: 'left' })
       }
     }
   )
