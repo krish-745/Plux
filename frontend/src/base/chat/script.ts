@@ -1,0 +1,159 @@
+/*
+ * Plux's side of a conversation, played from a script instead of a model. `demoScript` is the Studio's sample: it walks
+ * every card and every form kind once. Sample facts (course names, counts) are illustrative and labelled so in the
+ * Studio. A real flow (the onboarding) writes its own Script with the same shape.
+ */
+import type { Answer, AskSpec, Beat, ChatMsg, Opt, Script, ToolPart } from './types'
+
+/** The answer a card was given, found by its id. */
+export function answerOf(msgs: readonly ChatMsg[], id: string): unknown {
+  for (const m of msgs) for (const p of m.parts) if (p.type === 'tool' && p.args.id === id && p.result !== undefined) return p.result
+  return undefined
+}
+
+/** The labels an answer stands for, in the order the options were offered. */
+export function labelsOf(answer: unknown, options: readonly Opt[]): string[] {
+  const a = answer as Answer | undefined
+  if (!a || 'skipped' in a) return []
+  if ('text' in a) return a.text ? [a.text] : []
+  if ('pick' in a) return options.filter((o) => o.id === a.pick).map((o) => o.label)
+  if ('picks' in a) return options.filter((o) => a.picks.includes(o.id)).map((o) => o.label)
+  return []
+}
+
+/** The form a turn left open: the last `ask` card with no answer yet, if nothing came after it. */
+export function pendingAsk(msgs: readonly ChatMsg[]): { msg: ChatMsg; part: ToolPart; spec: AskSpec } | null {
+  const msg = msgs[msgs.length - 1]
+  if (!msg || msg.role !== 'assistant') return null
+  for (let i = msg.parts.length - 1; i >= 0; i--) {
+    const p = msg.parts[i]
+    if (p?.type === 'tool' && p.name === 'ask') return p.result === undefined ? { msg, part: p, spec: p.args as unknown as AskSpec } : null
+  }
+  return null
+}
+
+const ask = (spec: AskSpec): Beat => ({ tool: 'ask', args: spec as unknown as Record<string, unknown> })
+
+const COURSES: Opt[] = [
+  { id: 'ds', label: 'Data Structures', hint: 'exam in 3 weeks' },
+  { id: 'sig', label: 'Signals and Systems', hint: 'exam in 5 weeks' },
+  { id: 'prob', label: 'Probability', hint: 'quiz on Friday' },
+  { id: 'econ', label: 'Economics', hint: 'no exam yet' }
+]
+const NOTES: Opt[] = [
+  { id: 'paper', label: 'Paper notebook' },
+  { id: 'photos', label: 'Photos on my phone' },
+  { id: 'slides', label: 'Class slides' },
+  { id: 'drive', label: 'A shared drive' },
+  { id: 'group', label: 'The class group chat' },
+  { id: 'tablet', label: 'Tablet notes' },
+  { id: 'none', label: 'Nowhere yet' }
+]
+const QUESTIONS = [
+  {
+    id: 'hard',
+    q: 'Which parts feel shaky?',
+    multi: true,
+    own: true,
+    options: [
+      { id: 'trees', label: 'Trees', hint: 'rotations, balancing' },
+      { id: 'graphs', label: 'Graphs' },
+      { id: 'dp', label: 'Dynamic programming', hint: 'the table part' },
+      { id: 'heaps', label: 'Heaps' }
+    ]
+  },
+  {
+    id: 'when',
+    q: 'When do you study best?',
+    options: [
+      { id: 'morning', label: 'Mornings', hint: 'before class' },
+      { id: 'evening', label: 'Evenings' },
+      { id: 'late', label: 'Late nights' }
+    ]
+  },
+  {
+    id: 'long',
+    q: 'How long can you sit at once?',
+    own: true,
+    options: [
+      { id: '20', label: '20 min', hint: 'a bus ride' },
+      { id: '45', label: '45 min' },
+      { id: '90', label: '90 min', hint: 'a full lab slot' }
+    ]
+  }
+]
+
+export const SAMPLE_SUGGESTIONS = [
+  { prompt: 'Data Structures, 3rd sem', title: 'Data Structures, 3rd sem' },
+  { prompt: 'Five courses, two exams soon', title: 'Five courses, two exams soon' }
+]
+
+/** Plux opens every form on demand: the Studio's buttons send these. */
+export const FORM_PROMPTS: Record<AskSpec['kind'], string> = {
+  field: 'Show the one-field form',
+  pick: 'Show pick one',
+  multi: 'Show search and pick',
+  steps: 'Show the question stepper'
+}
+
+/** One sample of each form kind, for the Studio's buttons. */
+export const SAMPLE_ASKS: Record<AskSpec['kind'], AskSpec> = {
+  field: { kind: 'field', id: 'week', title: 'Your week', note: 'Only you see this name.', label: 'Name', placeholder: 'Week 1', skip: true },
+  pick: { kind: 'pick', id: 'first', title: 'Start with', note: 'The one you open first tomorrow.', options: COURSES },
+  multi: { kind: 'multi', id: 'notes', title: 'Your notes today', note: 'Pick every place they live.', options: NOTES, search: 'Search places', skip: true },
+  steps: { kind: 'steps', id: 'shape', title: 'Data Structures', questions: QUESTIONS, skip: true }
+}
+
+/** The week the summary card offers, before the student trims it. */
+const WEEK = [
+  { id: 'lessons', label: '12 lessons', on: true },
+  { id: 'checks', label: '6 checks', on: true },
+  { id: 'reviews', label: '4 reviews', on: true },
+  { id: 'mock', label: '1 mock exam', on: false },
+  { id: 'flash', label: 'Flashcards', on: false }
+]
+
+function nameOf(msgs: readonly ChatMsg[]) {
+  const a = answerOf(msgs, 'week') as Answer | undefined
+  return a && 'text' in a && a.text.trim() ? a.text.trim() : 'Week 1'
+}
+
+function firstOf(msgs: readonly ChatMsg[]) {
+  return labelsOf(answerOf(msgs, 'first'), COURSES)[0] ?? 'Data Structures'
+}
+
+export const demoScript: Script = {
+  open: [{ say: 'What are you studying this term? A course name is enough.' }],
+  suggestions: (msgs) => (msgs.some((m) => m.role === 'user') ? [] : SAMPLE_SUGGESTIONS),
+  reply(input, msgs) {
+    if (input.kind === 'text') {
+      const kind = (Object.keys(FORM_PROMPTS) as AskSpec['kind'][]).find((k) => FORM_PROMPTS[k] === input.text)
+      if (kind) return [{ say: 'Here it is.' }, ask({ ...SAMPLE_ASKS[kind], id: `${SAMPLE_ASKS[kind].id}-${msgs.length}` })]
+      const files = input.files?.length ?? 0
+      return [
+        ...(files ? [{ say: `Got ${files === 1 ? 'your file' : `${files} files`}. I read them here; nothing leaves this device.` }] : []),
+        { tool: 'steps', args: { title: 'Reading your term', steps: ['5 courses', '2 exams in the next 3 weeks', 'About 9 free hours a week'], done: 'Week drafted', took: 3 } },
+        { wait: 2200 },
+        { say: 'Your week needs a name. Call it something you’ll recognise.' },
+        ask(SAMPLE_ASKS.field)
+      ]
+    }
+    const { id, value } = input
+    if (input.tool === 'summary') {
+      const kept = (value as { picks?: string[] }).picks ?? []
+      return [
+        { say: `Building ${nameOf(msgs)}. It takes a few seconds.` },
+        { tool: 'progress', args: { title: 'items added', rows: WEEK.filter((w) => kept.includes(w.id)).map((w) => ({ id: w.id, label: w.label.replace(/^\d+ /, ''), total: Number(w.label.match(/^\d+/)?.[0] ?? 8) })) } },
+        { wait: 600 + kept.length * 700 },
+        { tool: 'did', args: { doing: 'Putting it on Today', done: `${nameOf(msgs)} is on Today`, href: 'today' } },
+        { say: `Done. ${firstOf(msgs)} first, tomorrow at 9. Start there?` }
+      ]
+    }
+    if (id === 'week') return [{ say: `${nameOf(msgs)} it is. Which course comes first?` }, ask(SAMPLE_ASKS.pick)]
+    if (id === 'first') return [{ say: `${firstOf(msgs)} first. Where do your notes for it live?` }, ask(SAMPLE_ASKS.multi)]
+    if (id === 'notes') return [{ say: `Three quick ones about ${firstOf(msgs)}. One at a time.` }, ask({ ...SAMPLE_ASKS.steps, title: firstOf(msgs) })]
+    if (id === 'shape') return [{ say: 'Here’s the week I’d build. Remove what you don’t need.' }, { tool: 'summary', args: { id: 'week-plan', title: `${nameOf(msgs)}, 7 days`, note: 'Picked from what you told me.', items: WEEK } }]
+    return [{ say: 'Noted.' }]
+  }
+}
+

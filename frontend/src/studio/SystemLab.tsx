@@ -17,6 +17,7 @@ import { Switch, SwitchThumb } from '@ui-sdk/react/switch'
 import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs'
 import { toast } from '@/base/glass'
 import GlassLab from './GlassLab'
+import ChatLab from './ChatLab'
 import { Toggle } from '@ui-sdk/react/toggle'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@ui-sdk/react/tooltip'
 import { HandWrite } from '../base/HandWrite'
@@ -285,6 +286,7 @@ export default function SystemLab() {
           </section>
 
           <GlassLab />
+          <ChatLab />
 
           <section className="ds-sec">
             <h2>Controls</h2>

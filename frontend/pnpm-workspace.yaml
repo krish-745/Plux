@@ -1,0 +1,7 @@
+# assistant-ui (src/base/chat) is pinned with its own family to releases at least two weeks old.
+overrides:
+  '@assistant-ui/core': 0.3.35
+  '@assistant-ui/store': 0.3.23
+  '@assistant-ui/tap': 0.9.25
+  assistant-stream: 0.3.57
+  assistant-cloud: 0.2.11
