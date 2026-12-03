@@ -53,6 +53,8 @@ h1 { font-size: 22px; letter-spacing: -.015em; margin: 0; }
 .label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--g500); margin-bottom: 4px; font-weight: 600; }
 .text { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; }
 .math { font-family: "Cambria Math", "Times New Roman", serif; font-size: 1.05em; }
+.text pre.code { font: 13.5px/1.5 ui-monospace, Consolas, monospace; background: var(--n50); border: 1px solid var(--g100); border-radius: var(--r-sm); padding: 10px 12px; margin: 8px 0; white-space: pre; overflow-x: auto; }
+.text code { font: 13.5px ui-monospace, Consolas, monospace; background: var(--n50); border: 1px solid var(--g100); border-radius: 4px; padding: 0 4px; }
 .text sub, .text sup { font-size: .75em; }
 .text.muted { color: var(--g500); font-style: italic; }
 .opts { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
@@ -179,13 +181,29 @@ function tex(src) {
   while ((m = re.exec(t))) { out.push(t.slice(last, m.index).replace(/[{}]/g, "")); out.push($(m[1] === "_" ? "sub" : "sup", {}, m[3] ?? m[4])); last = re.lastIndex; }
   out.push(t.slice(last).replace(/[{}]/g, "")); return out;
 }
-function rich(text) {
-  const nodes = []; const parts = String(text).replace(/\u00e2\u20ac\u201c|\u00e2\u20ac\u201d/g, "–").split(/(\$\$?[^$]+\$\$?)/g);
-  for (const part of parts) {
+function inline(text) {
+  const nodes = [];
+  for (const part of text.split(/(\$\$?[^$]+\$\$?)/g)) {
     if (/^\$/.test(part)) { nodes.push($("span", { class: "math" }, tex(part.replace(/^\$\$?|\$\$?$/g, "").trim()))); continue; }
-    const md = part.replace(/^#{1,6}\s*/gm, "").split(/(\*\*[^*]+\*\*)/g);
-    for (const bit of md) nodes.push(/^\*\*.+\*\*$/.test(bit) ? $("b", {}, bit.slice(2, -2)) : bit);
+    for (const bit of part.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/g)) {
+      if (/^\*\*.+\*\*$/.test(bit)) nodes.push($("b", {}, bit.slice(2, -2)));
+      else if (/^`.+`$/.test(bit)) nodes.push($("code", {}, bit.slice(1, -1)));
+      else nodes.push(bit.replace(/\*\*/g, ""));  // a lone ** left by the PDF import
+    }
   }
+  return nodes;
+}
+function rich(text) {
+  // Clean import leftovers: mis-decoded dashes, HTML comments such as page markers, heading marks.
+  const clean = String(text).replace(/â€[“”]/g, "–").replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/^#{1,6}\s*/gm, "").replace(/\n{3,}/g, "\n\n").trim();
+  const nodes = [];
+  clean.split(/(```[^\n]*\n?[\s\S]*?(?:```|$))/g).forEach(chunk => {
+    if (chunk.startsWith("```")) {
+      const body = chunk.replace(/^```[^\n]*\n?/, "").replace(/```$/, "").replace(/^\n+|\s+$/g, "");
+      nodes.push($("pre", { class: "code" }, body));
+    } else if (chunk) nodes.push(...inline(chunk.replace(/^\n+|\n+$/g, "")));
+  });
   return nodes;
 }
 function field(label, value) {
