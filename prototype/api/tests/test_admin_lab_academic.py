@@ -6,7 +6,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from experiments.prototype_1_3.schemas import EvidenceEvent
+from experiments.prototype_1_3.schemas import AssessmentProof, EvidenceEvent
 from experiments.prototype_1_3.triggers import T5
 
 
@@ -136,6 +136,8 @@ def add_answer(w, sid, topic, item_id, seq):
         event_id=0, student_id=sid, node_id=topic, item_id=item_id,
         signal_type="diagnostic_quiz", raw_score=100, attempts=1,
         time_spent_mins=5, expected_time_mins=5, timestamp_days=seq / 1000,
+        proof=AssessmentProof(question_id=item_id, trust="person-checked", eligible=True,
+                              strong=True, unseen=True, confident_eligible=True),
     ))[-1]
 
 

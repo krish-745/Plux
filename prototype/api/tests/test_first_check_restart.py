@@ -37,12 +37,15 @@ def test_first_check_is_short_and_deterministically_calibrates_the_plan(client):
     assert right[3] != miss[3]
 
 
-def test_restart_at_fourteen_days_keeps_proof_and_all_prior_evidence(client):
+def test_restart_at_fourteen_days_keeps_proof_and_all_prior_evidence(client, monkeypatch):
+    from experiments.prototype_1_3 import settings
     from experiments.prototype_1_3.schemas import EvidenceEvent
     from prototype.api import kg_read, onboarding, planlog
     from prototype.api.engine import world
 
     w = world()
+    monkeypatch.setattr(w, "preset", "d017")
+    monkeypatch.setattr(settings, "ACTIVE", dict(settings.PRESETS["d017"]))
     draft = _start(client, claims={})
     assert client.post(f"/api/onboarding/{draft}/check/skip").status_code == 200
     sid = _finish(client, draft)["student_id"]

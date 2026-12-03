@@ -1,11 +1,22 @@
 """Contract tests for the consent-gated student Notebook upload experiment."""
 
-import os
-
-os.environ["FUNDA_NOTE_UPLOADS"] = "1"
+import pytest
 
 
-def test_upload_requires_a_recorded_consent_and_stores_text_in_notebook(client):
+@pytest.fixture
+def upload_client(client, monkeypatch):
+    from prototype.api import uploads
+
+    monkeypatch.setenv("FUNDA_NOTE_UPLOADS", "1")
+    router = client.app.router
+    monkeypatch.setattr(router, "routes", list(router.routes))
+    if not any(getattr(route, "path", "").endswith("/notebook/uploads") for route in router.routes):
+        client.app.include_router(uploads.router)
+    return client
+
+
+def test_upload_requires_a_recorded_consent_and_stores_text_in_notebook(upload_client):
+    client = upload_client
     client.post("/api/students/S026/notebook/consent", json={"consented": False})
     rejected = client.post(
         "/api/students/S026/notebook/uploads",
@@ -28,7 +39,8 @@ def test_upload_requires_a_recorded_consent_and_stores_text_in_notebook(client):
     assert client.get("/api/students/S028/notebook/uploads").json() == []
 
 
-def test_photo_upload_is_kept_local_behind_the_ocr_stub(client):
+def test_photo_upload_is_kept_local_behind_the_ocr_stub(upload_client):
+    client = upload_client
     client.post("/api/students/S026/notebook/consent", json={"consented": True})
     # A generated 1x1 PNG fixture; image-to-text is intentionally a local stub in this venv.
     png = bytes.fromhex(
@@ -44,7 +56,8 @@ def test_photo_upload_is_kept_local_behind_the_ocr_stub(client):
     assert saved.json()["text"] == ""
 
 
-def test_upload_type_and_size_limits_are_typed(client):
+def test_upload_type_and_size_limits_are_typed(upload_client):
+    client = upload_client
     client.post("/api/students/S026/notebook/consent", json={"consented": True})
     wrong_type = client.post(
         "/api/students/S026/notebook/uploads",
@@ -61,20 +74,13 @@ def test_upload_type_and_size_limits_are_typed(client):
     assert oversized.json()["detail"]["code"] == "note_upload_too_large"
 
 
-def test_upload_flag_off_does_not_mount_routes(monkeypatch):
-    import importlib
-
-    monkeypatch.delenv("FUNDA_NOTE_UPLOADS", raising=False)
-    from prototype.api import main
-
-    app = importlib.reload(main).app
-    paths = set(app.openapi()["paths"])
+def test_upload_flag_off_does_not_mount_routes(client):
+    paths = {getattr(route, "path", "") for route in client.app.routes}
     assert not any(path.endswith(("/notebook/uploads", "/notebook/consent")) for path in paths)
-    monkeypatch.setenv("FUNDA_NOTE_UPLOADS", "1")
-    importlib.reload(main)
 
 
-def test_upload_egress_has_no_outside_hosts(client, monkeypatch):
+def test_upload_egress_has_no_outside_hosts(upload_client, monkeypatch):
+    client = upload_client
     from prototype.api.tests.test_egress import egress_guard
 
     client.post("/api/students/S026/notebook/consent", json={"consented": True})
@@ -87,7 +93,8 @@ def test_upload_egress_has_no_outside_hosts(client, monkeypatch):
     assert set(hosts) <= {"127.0.0.1", "localhost", "::1", "db", "api", "web", "speech", "voice"}
 
 
-def test_forget_keeps_uploads_unless_notebook_is_included(client):
+def test_forget_keeps_uploads_unless_notebook_is_included(upload_client):
+    client = upload_client
     client.post("/api/students/S026/notebook/consent", json={"consented": True})
     uploaded = client.post(
         "/api/students/S026/notebook/uploads",
@@ -106,7 +113,8 @@ def test_forget_keeps_uploads_unless_notebook_is_included(client):
                    for row in client.get("/api/students/S026/notebook/uploads").json())
 
 
-def test_uploaded_text_never_reaches_planning_proof_or_plux_prompts(client, monkeypatch):
+def test_uploaded_text_never_reaches_planning_proof_or_plux_prompts(upload_client, monkeypatch):
+    client = upload_client
     import json
     from types import SimpleNamespace
 
