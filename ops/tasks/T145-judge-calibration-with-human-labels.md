@@ -2,13 +2,13 @@
 id: T145
 type: task
 owner: tech-pm
-status: open
+status: doing
 stream: 2
 approver: product-lead
 replaces: [T092]
 links: [T109]
 assigned_by: product-lead
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 # T145: Judge calibration with human labels
 
@@ -28,3 +28,5 @@ updated: 2026-12-03
 **Replaces:** T092 (kept for history, marked superseded).
 
 **Note 2026-12-03 (product lead):** reassigned to tech-pm, with the product lead approving. The packs are ready; see the note in [T196](T196-human-label-sprint.md).
+
+**Note 2026-12-04 (tech-pm), status → doing:** Joint labels done (T196). **Asked of the product lead:** label the T145 and Plux packs once more on your own, without looking (`python -m evals.labels.review --rater product-lead`, `wbs/2.30-label-review`, about 10 minutes). κ can then be scored.

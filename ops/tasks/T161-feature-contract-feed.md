@@ -2,13 +2,13 @@
 id: T161
 type: task
 owner: tech-pm
-status: open
+status: doing
 stream: 2
 approver: product-lead
 plan: [B-1.3]
 links: [T100, T162]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 # T161: Feature contract feed: every PRD v2 feature, its route and its status
 
@@ -29,3 +29,5 @@ updated: 2026-12-02
 **Note 2026-12-03 (tech-pm):** First draft on `wbs/2.17-contract-feed`: 264 of 264 PRD v2 requirements and 32 of 32 /mvp screens mapped, deterministic generator. **Product lead**: review the hand map. Regenerate per the T181 refresh rule (only when the base SHA moves).
 
 **Note 2026-12-03 (tech-pm):** Feed regenerated on `wbs/2.17-contract-feed` at base `9deb8a30` (only the base line changed, `--check` clean; needs the pruned-image venv with fastapi>=0.110). Regenerate again after the 17:00 window if the base moves.
+
+**Note 2026-12-04 (tech-pm), status → doing:** Feed built on `wbs/2.17-contract-feed` (264 of 264 requirements, 32 of 32 screens). **Review asked of the product lead:** check the hand map. tech-pm regenerates it at each window.

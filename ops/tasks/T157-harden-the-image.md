@@ -2,12 +2,12 @@
 id: T157
 type: task
 owner: tech-pm
-status: open
+status: doing
 stream: 2
 plan: [B-3.1, B-3.2, B-3.3]
 replaces: [T017]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 # T157: Harden the image: clean clone, both architectures, pinned LiteLLM
 
@@ -32,3 +32,5 @@ updated: 2026-12-02
 **Note 2026-12-03 (tech-pm):** Voice at 1.1 GB (tech-3's plan) is still over the cap on **arm64**, the judges' platform: 3.92 + 1.1 = **5.02 GB**. Proposed on `wbs/2.12-harden-image` (tech-3 to accept): Adminer behind a `debug` profile (−0.17 GB, which also fixes the www.adminer.org egress) and the API healthcheck at timeout 10 s / start_period 180 s. That gives 4.85 GB, only 0.15 GB of headroom. **Product lead** (web is the frontend stream): the web image is 1.56 GB. Next.js `output: 'standalone'` on a slim multi-stage Node base usually gets it to about 0.3 GB, about 1 GB of margin. **Tech lead / organisers**: is the 5 GB cap decimal GB (what docker reports) or GiB?
 
 **Note 2026-12-03 (product lead):** the slimmer web image (Next.js standalone) is postponed to the late phase, when the frontend is done and the branches are merging. The rest of T157 goes ahead.
+
+**Note 2026-12-04 (tech-pm), status → doing:** `wbs/2.12-harden-image`: default image 3.92 GB on arm64. **Review asked of tech-3:** accept the proposed trim (Adminer behind a `debug` profile), so that voice fits under 5 GB.

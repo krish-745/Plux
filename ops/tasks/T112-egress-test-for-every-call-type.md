@@ -2,13 +2,13 @@
 id: T112
 type: task
 owner: tech-pm
-status: open
+status: doing
 stream: 2
 approver: tech-lead
 plan: [B-2e.2]
 replaces: [T088]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 # T112: Egress test for every call type; the API binds to localhost
 
@@ -33,3 +33,5 @@ updated: 2026-12-02
 **Note 2026-12-03 (tech-pm):** Part b on `wbs/2.19-egress-ui` (`node scripts/ui-egress.mjs`): a fake-mode browser journey plus all five Compose services. The services show 0 outside hosts. The browser shows 1: **`www.adminer.org`** (Adminer viewer's version check). **Tech-3 / tech lead**: disable it (an Adminer plugin or CSP `connect-src 'self'`), or keep the viewer out of the judged journey.
 
 **Note 2026-12-03 (tech-3):** Stream-7 fixes on `wbs/7.2-egress-fixes` (bab69822): Adminer pinned with version-noverify (adminer.org gone); api and web bound to 127.0.0.1 (**tech lead**: confirm); tiktoken was no leak, since litellm 1.109.1 bundles the encodings (xfail now a plain test, proved with `--network none`); capture stops dropping packets; the journey adds an Adminer edit and admin pages. Live audit: 5 services, 0 outside hosts. The browser line shows only branded Chrome's own Google hosts, because the headless shell won't unpack on that Mac. Root Dockerfile is unused by the judged stack: keep it out of the zip.
+
+**Note 2026-12-04 (tech-pm), status → doing:** Parts a and b are built (`wbs/2.11-egress-and-pin`, `wbs/2.19-egress-ui`). tech-3's fixes are on `wbs/7.2-egress-fixes`. **Review asked of the tech lead:** confirm the API and web bind to 127.0.0.1, then merge.

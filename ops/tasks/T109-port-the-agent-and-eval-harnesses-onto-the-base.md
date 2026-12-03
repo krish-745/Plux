@@ -2,13 +2,13 @@
 id: T109
 type: task
 owner: tech-pm
-status: open
+status: doing
 stream: 2
 plan: [B-1.2]
 replaces: [T089, T090, T012]
 links: [T143]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 # T109: Port the agent and eval harnesses onto the base
 
@@ -30,3 +30,5 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/2.10-evals-on-base`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T089, T090, T012 (kept for history, marked superseded).
+
+**Note 2026-12-04 (tech-pm), status → doing:** Built on `wbs/2.10-evals-on-base`, kept up to date with the base. **Review asked of the tech lead:** merge it at the next window.

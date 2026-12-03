@@ -2,11 +2,11 @@
 id: T196
 type: task
 owner: tech-pm
-status: open
+status: doing
 stream: 1
 links: [T123, T145, T173, T195]
 assigned_by: product-lead
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 # T196: One human-label sprint for every gate that needs people
 
@@ -41,3 +41,5 @@ updated: 2026-12-03
 - Graph edges and tags (T123): `evals/t123/v52/g_edge_labels.csv` (50 direct edges per programme, 45 sensible to pass) and `g_tag_labels.csv` (18 of 20) on `wbs/2.29-dq-scorecard` (0f9a6e8d). Instructions are in `evals/t123/README.md`. A second reviewer fills `label_b` for agreement.
 
 **Note 2026-12-04 (tech-pm):** labelled on the review page (`wbs/2.30-label-review`, `evals/labels/T196-SPRINT.md`). tech-pm and the product lead labelled every item together: one consensus answer each, marked `joint`. With no independent second rating, κ isn't measured. Results on bank v55: G-TAG PASS (20/20); G-EDGE CSE PASS (45), AI & DS PASS (49), Economics FAIL (41), Mechanical FAIL (38), so the 21 bad links go to [T232](T232-fix-the-21-prerequisite-links.md). T190: all 494 reviewed, 406 approved to ship as practice, 88 rejected. The Plux packs are labelled on draft choices. The κ gates (Plux, T145 calibration) still need an independent second pass.
+
+**Note 2026-12-04 (tech-pm), status → doing:** All sets labelled jointly and scored (see the 4 Dec note). Left: the κ gates. **Asked of the product lead:** the independent pass described on T145.

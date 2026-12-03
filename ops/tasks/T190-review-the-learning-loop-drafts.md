@@ -2,12 +2,12 @@
 id: T190
 type: task
 owner: tech-pm
-status: open
+status: done
 stream: 2
 approver: tech-1
 links: [T103, T110, T196]
 assigned_by: product-lead
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 # T190: Review the learning-loop question drafts
 
@@ -32,3 +32,5 @@ updated: 2026-12-03
 **Note 2026-12-03 (tech-pm), updates my reminder above:** under DECISIONS Merge-8 (tech lead, 2 Dec), machine-checked generated questions now enter the bank tagged `trust = machine-checked`, so they no longer wait outside it. The human review still matters: it is what moves them up to reviewed trust. **Product lead** and tech-1: please schedule it.
 
 **Note 2026-12-03 (product lead):** reassigned to tech-pm for the people review. The code checks, blinded review pack and ship gate are built (`wbs/2.21-t190-draft-checks` a89ecb21). The stream 4 sign-off on 3 Dec allows only code-pass drafts, as practice, never proof, after people review them. See [T196](T196-human-label-sprint.md).
+
+**Note 2026-12-04 (tech-pm), status → done:** People review done: all 494 drafts reviewed jointly by tech-pm and the product lead, 406 approved as practice and 88 rejected (`wbs/2.30-label-review`, `evals/t190/out/ship`). Left for the release owner, **tech-1**: load the 406 into the next bank release with trust set to match. That step isn't a people task, so it moves to tech-1 and this task closes.

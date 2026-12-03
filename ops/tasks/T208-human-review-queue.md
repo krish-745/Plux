@@ -2,11 +2,11 @@
 id: T208
 type: task
 owner: tech-pm
-status: open
+status: done
 stream: 2
 links: [T123, T190, T194, T195, T196, T179]
 assigned_by: product-lead
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 # T208: The human-review queue for today's data work
 
@@ -30,3 +30,5 @@ updated: 2026-12-03
 **Pushed 3 Dec (product lead):** 170 of the 193 are on `wbs/2.31-figure-review` (`67349ea2`) at `evals/labels/figures_r5/`: `matches.jsonl` (question text, evidence, blank verdict fields) and `crops/<question_id>.jpg`. No PDF names or paths. A text check found no institute term in any crop's own text, but logos need eyes. 123 carry `institute_text_on_same_page` (check the crop edges). 23 stay held: 6 with an institute term, 11 without a source path, 6 without a crop file. See the README there.
 
 **Note 2026-12-04 (tech-pm):** reviewed jointly by tech-pm and the product lead on the review page: 47 dated rows, 119 studio assets (2a–2d), 8 key fixes, the 85 T230 key clashes and 170 figure matches (`wbs/2.31-figure-review`). Item 4 stays blocked (no critique, pitch or SOP samples yet). The other 710 held T230 keys stay held. The agents' answers for the 85 key clashes were never committed, so they were judged against the old key only. Verdicts are in `evals/labels/ratings/` on the reviewer's machine. They still need writing back to their sources by each owner.
+
+**Note 2026-12-04 (tech-pm), status → done:** All reviewable items have a named reviewer and a date (tech-pm with the product lead, joint). Item 4 stays blocked until T179's samples exist. **Review asked of each source owner:** copy the verdicts from the review page into your source files. Dated rows and studio go to the **product lead**, and key fixes and key clashes to **tech-1** (T230).

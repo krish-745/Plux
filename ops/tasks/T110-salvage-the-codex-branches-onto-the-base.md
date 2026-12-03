@@ -2,13 +2,13 @@
 id: T110
 type: task
 owner: tech-pm
-status: open
+status: doing
 stream: 2
 approver: tech-lead
 plan: [B-1.10]
 links: [T180, T190]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 # T110: Settle the Codex work Merge-1 left out
 
@@ -51,3 +51,5 @@ updated: 2026-12-02
 test gate passed. **Don't redo the merge.** Left for tech-pm: base-check and the green line on `082b1d03`, update
 `ops/branches.md`, then retire the `codex/*` refs. The 61 commits under a personal author name are removed by the
 submission snapshot (T159), not now.
+
+**Note 2026-12-04 (tech-pm), status → doing:** Merge-9 landed and tech-pm fixed its one real failure (`wbs/2.20-merge9-fixes`). **Review asked of the tech lead:** merge that fix and retire the `codex/*` refs.

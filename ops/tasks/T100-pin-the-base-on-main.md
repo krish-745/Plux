@@ -2,13 +2,13 @@
 id: T100
 type: task
 owner: tech-pm
-status: open
+status: doing
 stream: 2
 plan: [B-0.5, B-1.3]
 replaces: [T054]
 links: [D021]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 # T100: Pin the base on main and put the contract file on it
 
@@ -28,3 +28,5 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/2.9-pin-base`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T054 (kept for history, marked superseded).
+
+**Note 2026-12-04 (tech-pm), status → doing:** Built on `wbs/2.9-pin-base`, kept up to date with the base. **Review asked of the tech lead:** merge it at the next window, then confirm `scripts/base-check.sh` passes on the base.

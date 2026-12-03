@@ -2,12 +2,12 @@
 id: T111
 type: task
 owner: tech-pm
-status: open
+status: doing
 stream: 2
 plan: [B-2e.3]
 replaces: [T054]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 # T111: One green line at every merge window, with a real test database
 
@@ -26,3 +26,5 @@ updated: 2026-12-02
 **Replaces:** T054 (kept for history, marked superseded).
 
 **Note 2026-12-03 (tech-pm):** On `wbs/2.13-green-line`: test DB (`scripts/test-db.sh`, port 5435); DB tests now run (skips 394 → 1). That exposes **17 failures + 5 errors on the base** that were hidden by skips (list in the T111a report). `scripts/green-line.sh` prints RED honestly; the Adobe and egress-UI slots print NOT_BUILT until 2.14 and 2.19 merge. **Tech lead**: triage the 17 + 5 at the next window.
+
+**Note 2026-12-04 (tech-pm), status → doing:** `wbs/2.13-green-line`: the real test DB now runs, exposing 17 failures and 5 errors on the base (T111a report). **Review asked of the tech lead:** assign each failure to its stream owner. tech-pm keeps the green line.
