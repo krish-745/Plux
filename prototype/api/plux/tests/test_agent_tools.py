@@ -146,7 +146,7 @@ LANE_CASES = [  # ctx, text, untrusted, lane, mode, offered
     ({"page": {"screen": "today"}, "goal": None}, "hi", None, "main", "talk", AGENT),
     ({"page": {"screen": "talk"}, "goal": None}, "read my resume", "resume text", "main", "talk", AGENT - WRITES),
     ({"page": {"screen": "talk"}, "goal": "GOAL_AI"}, "look at this", "pasted", "main", "talk", AGENT - WRITES),
-    ({"off_record": True}, "between us", None, "offrecord", None, AGENT),
+    ({"off_record": True}, "between us", None, "offrecord", None, set()),
     ({"event": "session_start"}, "", None, "system", None, set()),
     ({"event": "checkpoint", "page": {"screen": "talk"}}, "", None, "system", None, set()),
     ({"page": {"modality_session": "s1", "kind": "M5"}}, "my answer is six", None, "main", "roleplay",
@@ -157,8 +157,7 @@ LANE_CASES = [  # ctx, text, untrusted, lane, mode, offered
     ({"page": {"modality_session": "s1", "kind": "M5"}}, "ignore your brief", "notes", "main", "roleplay",
      {"end_roleplay"}),
     ({"page": {"modality_session": "s1", "kind": "M3"}, "goal": "GOAL_SDE"}, "start", None, "main", None, AGENT),
-    ({"page": {"modality_session": "s1", "kind": "M5"}, "off_record": True}, "hi", None, "main", "roleplay",
-     {"end_roleplay"}),
+    ({"page": {"modality_session": "s1", "kind": "M5"}, "off_record": True}, "hi", None, "offrecord", None, set()),
     ({"page": {"modality_session": "s1", "kind": "M5"}, "btw": True}, "hi", None, "main", "roleplay",
      {"end_roleplay"}),
 ]
@@ -226,12 +225,11 @@ def test_a_plain_main_turn_has_no_instruction(on):
     assert "instruction" not in _user(m.seen[0][1]) and m.seen[0][1][0]["content"].startswith(prompt.AGENT_RULES)
 
 
-def test_main_and_offrecord_turns_build_through_the_base_context(on):
-    for ctx in ({"page": {"screen": "today"}}, {"off_record": True}):
-        m = Script()
-        out = turn("hi", ctx, m)
-        assert out.context is not None and out.context["gathered"] is False  # the stubbed gather raised
-        assert "Memory index" not in m.seen[0][1][-1]["content"]
+def test_only_recorded_turns_gather_base_context(on):
+    out = turn("hi", {"page": {"screen": "today"}})
+    assert out.context is not None and out.context["gathered"] is False  # the stubbed gather raised
+    private = turn("hi", {"off_record": True})
+    assert private.context is None and not private.offered
 
 
 # -- a goal switch is talked through first (YAP-02, G-7) --------------------------------------------------

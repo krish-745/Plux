@@ -77,7 +77,8 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
     lane = lanes.choose(ctx, inp.text, inp.lane)
     untrusted = bool(inp.untrusted_text)
     agentic = lanes.agent_tools()
-    mode, rp_session = _agent_mode(ctx, inp.student_id) if agentic and lane != "system" else (None, None)
+    private = bool(ctx.get("off_record"))
+    mode, rp_session = _agent_mode(ctx, inp.student_id) if agentic and lane not in ("system", "offrecord") else (None, None)
     if mode == "roleplay":  # a role play outranks the side and off-record lanes, as its lane did (T172)
         lane = "main"
     rp = lane == "roleplay" or mode == "roleplay"
@@ -106,7 +107,7 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         out.ms = int((time.monotonic() - started) * 1000)
         return out
 
-    mems = ledger.memories(inp.student_id)
+    mems = [] if private else ledger.memories(inp.student_id)
     tc = tools.Ctx(inp.student_id, lane, untrusted, page, mems, text=inp.text, goal=ctx.get("goal") or page.get("goal"),
                    turn_id=out.turn_id, session=session)
     text = re.sub(r"^\s*/btw\s*", "", inp.text, flags=re.I)
@@ -118,7 +119,10 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         brief = roleplay.brief_block(session.brief_id)
         ctx = {**ctx, "history": [f"{'Student' if t['who'] == 'student' else 'You'}: {t['text']}"
                                   for t in session.transcript[:-1]]}
-    if agentic and not rp and lane in ("main", "offrecord"):  # G-3: the base's blocks under E4's cap
+    if private:
+        messages = [{"role": "system", "content": prompt.system_prompt(lane, agent=agentic)},
+                    {"role": "user", "content": prompt.user_block(text, {}, "", inp.untrusted_text, lane)}]
+    elif agentic and not rp and lane == "main":  # G-3: the base's blocks under E4's cap
         system = prompt.system_prompt(lane, agent=True)
         messages, out.context = agent_context.messages(
             inp.student_id, text, page, list(ctx.get("history") or []), memory.index(mems), system, offered,

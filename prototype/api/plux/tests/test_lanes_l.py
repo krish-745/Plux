@@ -81,7 +81,7 @@ LANE_CASES = [
      ALL - {"start_check"} - WRITES),
     ({"page": {"screen": "talk"}, "goal": "GOAL_AI"}, "look at this", "pasted", "talk",
      ALL - {"start_check", "update_profile"} - WRITES),
-    ({"off_record": True}, "between us", None, "offrecord", ALL),
+    ({"off_record": True}, "between us", None, "offrecord", set()),
     ({"event": "session_start"}, "", None, "system", set()),
     ({"event": "checkpoint", "page": {"screen": "talk"}}, "", None, "system", set()),
     ({"page": {"modality_session": "s1", "kind": "M5"}}, "my answer is six", None, "roleplay", set()),

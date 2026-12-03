@@ -9,6 +9,7 @@ from typing import Iterator, Literal
 from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
+from prototype.api.modeldoor.door import call_meta
 
 from .agent import TurnIn, run_turn
 
@@ -22,6 +23,7 @@ class TurnBody(BaseModel):
     lane: Literal["main", "side"] | None = None
     page: dict = Field(default_factory=dict)
     end: bool = False   # the role play's End button (T172; ignored outside a role play)
+    off_record: bool = False
 
 
 def _ev(type_: str, **data) -> str:
@@ -30,12 +32,13 @@ def _ev(type_: str, **data) -> str:
 
 def events(body: TurnBody) -> Iterator[str]:
     yield _ev("status", line="Thinking")
-    ctx = {"page": body.page, "btw": body.lane == "side", "end": body.end}
+    ctx = {"page": body.page, "btw": body.lane == "side", "end": body.end, "off_record": body.off_record}
     if "goal" in body.page:  # null means "no goal yet": the talk lane's front door (YAP-01)
         ctx["goal"] = body.page["goal"]
     try:
-        out = run_turn(TurnIn(student_id=body.student_id, text=body.text, context=ctx, lane=body.lane,
-                              session_id=body.session_id))
+        with call_meta(off_record=body.off_record):
+            out = run_turn(TurnIn(student_id=body.student_id, text=body.text, context=ctx, lane=body.lane,
+                                  session_id=body.session_id))
     except Exception:  # noqa: BLE001 - never an error after the stream opens
         yield _ev("text", delta="I'll have that in a moment. Ask me again.")
         yield _ev("done", turn_id=None, lane=body.lane or "main", cites=[], fallback=True)
