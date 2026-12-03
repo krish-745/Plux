@@ -1,0 +1,162 @@
+[
+  {
+    "id": "fr_designer_02_1",
+    "title": "Meals that fit a student's diet",
+    "situation": "Students in a university residence describe how they chose and ate meals during the last month. Their routines differ, even when they use the same dining hall.",
+    "skill_ids": ["des_problem_statements", "des_how_might_we_questions", "des_assumption_mapping", "des_synthesis_and_affinity_mapping"],
+    "goal_ids": ["goal_designer"],
+    "notes": [
+      {"id":"n01","text":"I skipped the hot meal twice last week after the ingredient card left out whether the sauce contained dairy."},
+      {"id":"n02","text":"The dining hall's wall clock is five minutes slow, so I usually arrive before my friends."},
+      {"id":"n03","text":"The dining app feels incomplete without a personalized allergy menu and meal alerts."},
+      {"id":"n04","text":"I eat at the dining hall most evenings and have left without dinner three times this month because I could not confirm ingredients in time."},
+      {"id":"n05","text":"A visiting debate team ate here once and said the tables were too close together for their group."},
+      {"id":"n06","text":"I avoid the soup after two recent meals because staff could not tell me whether its stock contained nuts."},
+      {"id":"n07","text":"My room is on the quiet side of the residence, so I hear very little dining hall noise."},
+      {"id":"n08","text":"I get annoyed when the menu shows every dish instead of hiding dishes based on ingredients I select."},
+      {"id":"n09","text":"The hall's tray return cart squeaks whenever someone pushes it back into place."},
+      {"id":"n10","text":"For most meals I ask a worker to check a package, and I have changed my order four times this month when an ingredient was unclear."},
+      {"id":"n11","text":"My cousin visited once and thought the serving spoons were too small."},
+      {"id":"n12","text":"I avoid dairy and eat here most days. The dining hall has always let me confirm ingredients before choosing a meal."}
+    ],
+    "segment_options": {
+      "a":"Students who choose quick residence meals between classes.",
+      "b":"Regular residence diners who check ingredients for dietary restrictions.",
+      "c":"Students who eat socially and have no dietary restrictions.",
+      "d":"Students who cook at home except on busy days."
+    },
+    "need_options": {
+      "a":"compare meal prices before deciding where to eat",
+      "b":"find a familiar table during the busiest dining period",
+      "c":"confirm which ingredients a meal contains before choosing what to eat",
+      "d":"collect dinner quickly when evening activities leave little time"
+    },
+    "answer_key": {
+      "tags":{"n01":"pain","n02":"noise","n03":"feature_request","n04":"pain","n05":"outlier","n06":"pain","n07":"noise","n08":"feature_request","n09":"noise","n10":"pain","n11":"outlier","n12":"outlier"},
+      "segment":"b",
+      "need":"c",
+      "support_note_ids":["n01","n04","n06","n10"],
+      "contradiction_note_id":"n12"
+    }
+  },
+  {
+    "id": "fr_designer_02_2",
+    "title": "Finding a place for group work",
+    "situation": "Students use shared study areas in the university library for group assignments. A researcher asks about recent sessions and what students did when plans changed.",
+    "skill_ids": ["des_problem_statements", "des_how_might_we_questions", "des_assumption_mapping", "des_synthesis_and_affinity_mapping"],
+    "goal_ids": ["goal_designer"],
+    "notes": [
+      {"id":"n01","text":"Our group arrived for a booked room twice this month and found another group still inside, so we split up to work."},
+      {"id":"n02","text":"I like the library's blue wall paint better than the green paint in the old building."},
+      {"id":"n03","text":"The reservation page feels unfinished without direct messages between groups and an automatic room swap."},
+      {"id":"n04","text":"When a room was unavailable, three of us spent twenty minutes walking between floors before finding somewhere we could talk."},
+      {"id":"n05","text":"A student who uses the library only during a once-a-year conference preferred the larger meeting rooms."},
+      {"id":"n06","text":"Last week our group had to relocate halfway through a session when a scheduled class began in the space we had found."},
+      {"id":"n07","text":"I usually study alone in the silent reading room and do not need space to speak with classmates."},
+      {"id":"n08","text":"It feels old-fashioned that there are no occupancy sensors showing each room on a live map."},
+      {"id":"n09","text":"Our group has met in the library every week this term and twice had to abandon a session because no suitable space was free."},
+      {"id":"n11","text":"A visitor who came to print one page said the staircase felt steep."},
+      {"id":"n10","text":"We always find somewhere to work immediately and have never moved rooms or split up during a library session."},
+      {"id":"n12","text":"I usually borrow a desk lamp from the library desk when the light in my study corner feels dim."}
+    ],
+    "segment_options": {
+      "a":"Students who mainly visit the library alone and choose quiet spaces for individual study.",
+      "b":"Students who come to the library for brief individual tasks and rarely need to stay in one place.",
+      "c":"Students who use library rooms for occasional formal presentations to people outside their course.",
+      "d":"Students who meet repeatedly for group coursework."
+    },
+    "need_options": {
+      "a":"find a suitable room for group work",
+      "b":"reserve presentation equipment for visiting students attending a formal course talk",
+      "c":"avoid noise from other students during individual reading sessions",
+      "d":"find the quickest route from the library entrance to the printing desk"
+    },
+    "answer_key": {
+      "tags":{"n01":"pain","n02":"noise","n03":"feature_request","n04":"pain","n05":"outlier","n06":"pain","n07":"noise","n08":"feature_request","n09":"pain","n10":"outlier","n11":"outlier","n12":"noise"},
+      "segment":"d",
+      "need":"a",
+      "support_note_ids":["n01","n04","n06","n09"],
+      "contradiction_note_id":"n10"
+    }
+  },
+  {
+    "id": "fr_designer_02_3",
+    "title": "Preparing placement documents",
+    "situation": "Students applying for placements submit several documents through a university process. Interviews focus on what happened during applications they completed this term.",
+    "skill_ids": ["des_problem_statements", "des_how_might_we_questions", "des_assumption_mapping", "des_synthesis_and_affinity_mapping"],
+    "goal_ids": ["goal_designer"],
+    "notes": [
+      {"id":"n01","text":"I uploaded one CV with a typo in its filename, then corrected it before sending the application."},
+      {"id":"n02","text":"My seminar was moved to a different room yesterday, which made me late for lunch."},
+      {"id":"n03","text":"The application process feels outdated without automatic rewriting and one-click submission based on the placement description."},
+      {"id":"n04","text":"The application page timed out twice, and I had to reconstruct which supporting documents were still missing."},
+      {"id":"n05","text":"A visiting student made one application and preferred sending a paper folder by post."},
+      {"id":"n06","text":"I have spent an evening assembling the same evidence for two applications because I could not see what each one still needed."},
+      {"id":"n08","text":"I find the page frustrating because it lacks a checklist with drag-and-drop reuse across applications."},
+      {"id":"n09","text":"I missed a submission deadline last month after assuming a reference letter had uploaded when the page had not saved it."},
+      {"id":"n10","text":"I now keep a separate folder for each application after twice attaching an outdated transcript by mistake."},
+      {"id":"n11","text":"A student applying only for a summer program abroad said the local placement calendar did not fit their dates."},
+      {"id":"n07","text":"My commute was delayed by a train signal fault on the morning I submitted an application."},
+      {"id":"n12","text":"I finished both applications well ahead of time and never needed to replace a file or check which items were outstanding."}
+    ],
+    "segment_options": {
+      "a":"Students applying for several placements and tracking required documents through the university process.",
+      "b":"Students who accepted one placement and are completing its required onboarding paperwork before starting work.",
+      "c":"Students exploring career paths without submitting applications during the current term.",
+      "d":"Students seeking short volunteer experiences that do not require supporting documents."
+    },
+    "need_options": {
+      "a":"learn which placement fields employers tend to notice during interviews",
+      "b":"track required documents and send correct versions before deadlines",
+      "c":"compare placement locations with their preferred travel distance",
+      "d":"ask other students which employers reply most quickly after applications close"
+    },
+    "answer_key": {
+      "tags":{"n01":"noise","n02":"noise","n03":"feature_request","n04":"pain","n05":"outlier","n06":"pain","n07":"noise","n08":"feature_request","n09":"pain","n10":"pain","n11":"outlier","n12":"outlier"},
+      "segment":"a",
+      "need":"b",
+      "support_note_ids":["n04","n06","n09","n10"],
+      "contradiction_note_id":"n12"
+    }
+  },
+  {
+    "id": "fr_designer_02_4",
+    "title": "Collecting shared laundry",
+    "situation": "Residents of a university hall use a shared laundry room and sometimes coordinate collections with classmates. Interviews cover the last few weeks of use.",
+    "skill_ids": ["des_problem_statements", "des_how_might_we_questions", "des_assumption_mapping", "des_synthesis_and_affinity_mapping"],
+    "goal_ids": ["goal_designer"],
+    "notes": [
+      {"id":"n01","text":"I returned after class twice this week to find my finished wash moved because I did not know when the cycle ended."},
+      {"id":"n02","text":"The laundry room poster uses a typeface I find difficult to read."},
+      {"id":"n03","text":"Shared laundry feels behind the times without phone alerts and a paid collection and folding service."},
+      {"id":"n04","text":"I have waited by the machines for twenty minutes because I was worried another resident would remove my finished load."},
+      {"id":"n05","text":"A conference guest washed clothes once and wished the building had a dry-cleaning service."},
+      {"id":"n06","text":"I changed my study plans twice last week to collect laundry before another person needed the machine."},
+      {"id":"n07","text":"I do not use the shared laundry room because my room has its own washer and dryer."},
+      {"id":"n08","text":"I find the current setup inconvenient because there's no live status view or room-based reservations."},
+      {"id":"n09","text":"I have arrived after a cycle finished three times this month and found my clothes in an unknown basket."},
+      {"id":"n10","text":"My loads are always ready when I return, and I have never waited or changed plans to collect them."},
+      {"id":"n11","text":"I find the printed wash-care symbols hard to distinguish on one of the room's older machine panels."},
+      {"id":"n12","text":"The laundry room notice has a faded corner that I noticed while waiting for my cycle."}
+    ],
+    "segment_options": {
+      "a":"Residents who hand-wash clothes except for bedding.",
+      "b":"Residents who wash club kits in the hall laundry after weekend matches.",
+      "c":"Residents who use shared machines regularly and coordinate collection around classes and study.",
+      "d":"Residents who normally do laundry off campus but occasionally use the shared machines when visiting friends."
+    },
+    "need_options": {
+      "a":"choose a detergent that suits delicate clothing",
+      "b":"find out whether a machine is clean before beginning a wash",
+      "c":"plan study sessions around the least crowded laundry room hours whenever possible during the week",
+      "d":"know when a wash ends and collect it around other commitments"
+    },
+    "answer_key": {
+      "tags":{"n01":"pain","n02":"noise","n03":"feature_request","n04":"pain","n05":"outlier","n06":"pain","n07":"outlier","n08":"feature_request","n09":"pain","n10":"outlier","n11":"noise","n12":"noise"},
+      "segment":"c",
+      "need":"d",
+      "support_note_ids":["n01","n04","n06","n09"],
+      "contradiction_note_id":"n10"
+    }
+  }
+]
