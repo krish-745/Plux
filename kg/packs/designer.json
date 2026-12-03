@@ -1,0 +1,1591 @@
+{
+  "bank_sha": "1a7c2c386edb1b2d7146c0ed17e6af5547a9d189495948fc686cd41b22b52f5b",
+  "bank_version": 51,
+  "cards": {
+    "case_study": {
+      "declared_proof": "kappa",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "des_r_b9511bb01ea3"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [
+        "openstax_writing_guide"
+      ],
+      "prove": {
+        "candidate": "viva_briefs",
+        "human_gate": "STU-03 human-labelled case-study rubric and STU-04 portfolio viva for outside work.",
+        "practice_sources": [
+          "local:viva"
+        ],
+        "reason": "Section checks cannot establish whether the case study supports its outcome claim or explains the reasoning behind the design.",
+        "status": "deferred"
+      },
+      "units": {
+        "des_a_case_study_outcome": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c04_des_a_case_study_outcome_01",
+              "g_quick_rest_c04_des_a_case_study_outcome_02",
+              "g_quick_rest_c04_des_a_case_study_outcome_03"
+            ],
+            "source": "bank:quick_rest_c04"
+          }
+        ],
+        "des_a_case_study_problem": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c04_des_a_case_study_problem_01",
+              "g_quick_rest_c04_des_a_case_study_problem_02",
+              "g_quick_rest_c04_des_a_case_study_problem_03"
+            ],
+            "source": "bank:quick_rest_c04"
+          }
+        ],
+        "des_a_case_study_process": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c04_des_a_case_study_process_01",
+              "g_quick_rest_c04_des_a_case_study_process_02",
+              "g_quick_rest_c04_des_a_case_study_process_03"
+            ],
+            "source": "bank:quick_rest_c04"
+          }
+        ],
+        "des_a_case_study_storytelling": []
+      }
+    },
+    "colour_contrast": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "des_r_1444e8463f22"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "code_graded_studio_asset",
+        "sources": [
+          "studio:planted_screens:screen_01",
+          "studio:planted_screens:screen_02",
+          "studio:planted_screens:screen_03",
+          "studio:planted_screens:screen_04",
+          "studio:planted_screens:screen_06",
+          "studio:planted_screens:screen_08",
+          "studio:planted_screens:screen_10",
+          "studio:planted_screens:screen_11",
+          "studio:planted_screens:screen_12",
+          "studio:planted_screens:screen_14",
+          "studio:planted_screens:screen_16",
+          "studio:planted_screens:screen_19",
+          "studio:planted_screens:screen_21",
+          "studio:planted_screens:screen_24",
+          "studio:planted_screens:screen_27",
+          "studio:planted_screens:screen_30"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "des_wcag_contrast_ratios": [
+          {
+            "count": 14,
+            "sample_items": [
+              "g_design_cases_0022",
+              "g_design_cases_0029",
+              "g_design_cases_0033"
+            ],
+            "source": "bank:design_cases"
+          },
+          {
+            "count": 9,
+            "sample_items": [
+              "g_design_mcq_0026",
+              "g_design_mcq_0027",
+              "g_design_mcq_0028"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ]
+      }
+    },
+    "customer_interviews": {
+      "declared_proof": "known",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "des_r_266881115d4f"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "code_or_known_answer",
+        "sources": [
+          "local:interview:customer_interviews"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "des_avoiding_leading_questions": [
+          {
+            "count": 8,
+            "sample_items": [
+              "g_design_cases_0002",
+              "g_design_cases_0005",
+              "g_design_cases_0007"
+            ],
+            "source": "bank:design_cases"
+          },
+          {
+            "count": 11,
+            "sample_items": [
+              "g_design_mcq_0046",
+              "g_design_mcq_0047",
+              "g_design_mcq_0048"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ],
+        "des_open_ended_questions": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c06_des_open_ended_questions_01",
+              "g_quick_rest_c06_des_open_ended_questions_02",
+              "g_quick_rest_c06_des_open_ended_questions_03"
+            ],
+            "source": "bank:quick_rest_c06"
+          }
+        ]
+      }
+    },
+    "d_accessibility": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "des_r_1444e8463f22",
+          "des_r_a2bff8e97a2b"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:design_cases",
+          "bank:design_mcq"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "des_error_identification": [
+          {
+            "count": 12,
+            "sample_items": [
+              "g_design_mcq_0001",
+              "g_design_mcq_0002",
+              "g_design_mcq_0003"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ],
+        "des_focus_order": [
+          {
+            "count": 9,
+            "sample_items": [
+              "g_design_mcq_0021",
+              "g_design_mcq_0022",
+              "g_design_mcq_0023"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ],
+        "des_target_size": [
+          {
+            "count": 5,
+            "sample_items": [
+              "g_design_mcq_0029",
+              "g_design_mcq_0030",
+              "g_design_mcq_0229"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ],
+        "des_wcag_contrast_ratios": [
+          {
+            "count": 14,
+            "sample_items": [
+              "g_design_cases_0022",
+              "g_design_cases_0029",
+              "g_design_cases_0033"
+            ],
+            "source": "bank:design_cases"
+          },
+          {
+            "count": 9,
+            "sample_items": [
+              "g_design_mcq_0026",
+              "g_design_mcq_0027",
+              "g_design_mcq_0028"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ]
+      }
+    },
+    "d_agent_experience": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "note_agent_experience_confirm_and_undo",
+          "note_agent_experience_conversation_design",
+          "note_agent_experience_failure_and_handoff",
+          "note_agent_experience_showing_uncertainty",
+          "note_agent_experience_tools_and_capabilities"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [
+        "hax_guidelines",
+        "pair_guidebook"
+      ],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:design_mcq",
+          "bank:quick_rest_c05",
+          "bank:quick_rest_c07"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "des_confirm_and_undo": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_design_mcq_0089",
+              "g_design_mcq_0095",
+              "g_design_mcq_0104"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ],
+        "des_conversation_design": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c05_des_conversation_design_01",
+              "g_quick_rest_c05_des_conversation_design_02",
+              "g_quick_rest_c05_des_conversation_design_03"
+            ],
+            "source": "bank:quick_rest_c05"
+          }
+        ],
+        "des_failure_and_hand_off": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c05_des_failure_and_hand_off_01",
+              "g_quick_rest_c05_des_failure_and_hand_off_02",
+              "g_quick_rest_c05_des_failure_and_hand_off_03"
+            ],
+            "source": "bank:quick_rest_c05"
+          }
+        ],
+        "des_showing_uncertainty": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c07_des_showing_uncertainty_01",
+              "g_quick_rest_c07_des_showing_uncertainty_02",
+              "g_quick_rest_c07_des_showing_uncertainty_03"
+            ],
+            "source": "bank:quick_rest_c07"
+          }
+        ],
+        "des_tool_and_capability_descriptions": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c07_des_tool_and_capability_descriptions_01",
+              "g_quick_rest_c07_des_tool_and_capability_descriptions_02",
+              "g_quick_rest_c07_des_tool_and_capability_descriptions_03"
+            ],
+            "source": "bank:quick_rest_c07"
+          }
+        ]
+      }
+    },
+    "d_ux_research": {
+      "declared_proof": "known",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "des_r_62e19cf2d530",
+          "des_r_a46825a760d0"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:design_cases",
+          "bank:design_mcq"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "des_recruiting_and_sampling": [
+          {
+            "count": 5,
+            "sample_items": [
+              "g_design_cases_0003",
+              "g_design_cases_0010",
+              "g_design_cases_0016"
+            ],
+            "source": "bank:design_cases"
+          },
+          {
+            "count": 13,
+            "sample_items": [
+              "g_design_mcq_0036",
+              "g_design_mcq_0037",
+              "g_design_mcq_0038"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ],
+        "des_research_ops": [
+          {
+            "count": 10,
+            "sample_items": [
+              "g_design_mcq_0056",
+              "g_design_mcq_0057",
+              "g_design_mcq_0058"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ],
+        "des_research_planning": [
+          {
+            "count": 15,
+            "sample_items": [
+              "g_design_cases_0001",
+              "g_design_cases_0004",
+              "g_design_cases_0008"
+            ],
+            "source": "bank:design_cases"
+          },
+          {
+            "count": 49,
+            "sample_items": [
+              "g_design_mcq_0031",
+              "g_design_mcq_0032",
+              "g_design_mcq_0033"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ],
+        "des_synthesising_findings": [
+          {
+            "count": 11,
+            "sample_items": [
+              "g_design_mcq_0051",
+              "g_design_mcq_0052",
+              "g_design_mcq_0053"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ]
+      }
+    },
+    "design_critique": {
+      "declared_proof": "known",
+      "labelled_by": null,
+      "learn": {
+        "candidate": "UICrit rights and approved planted-screen issue lists",
+        "reason": "No dated eligible learning resource or original note was found in the checkout.",
+        "status": "deferred"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:quick_rest_c05"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "des_defending_decisions": [],
+        "des_design_critique_round_iterating": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c05_des_design_critique_round_iterating_01",
+              "g_quick_rest_c05_des_design_critique_round_iterating_02",
+              "g_quick_rest_c05_des_design_critique_round_iterating_03"
+            ],
+            "source": "bank:quick_rest_c05"
+          }
+        ],
+        "des_giving_and_receiving_feedback": []
+      }
+    },
+    "design_tool": {
+      "declared_proof": "viva",
+      "labelled_by": null,
+      "learn": {
+        "candidate": "openly licensed design-tool practice guide",
+        "reason": "No dated eligible learning resource or original note was found in the checkout.",
+        "status": "deferred"
+      },
+      "link_refs": [],
+      "prove": {
+        "candidate": "viva_briefs",
+        "human_gate": "STU-04 project viva on the learner's design file and export.",
+        "practice_sources": [
+          "local:viva"
+        ],
+        "reason": "Checking a synthetic record cannot establish how the learner built frames, responsive layouts and styles in their design file.",
+        "status": "deferred"
+      },
+      "units": {
+        "des_auto_layout": [
+          {
+            "count": 12,
+            "sample_items": [
+              "g_design_numeric_0049",
+              "g_design_numeric_0050",
+              "g_design_numeric_0051"
+            ],
+            "source": "bank:design_numeric"
+          }
+        ],
+        "des_figma_frames": [
+          {
+            "count": 12,
+            "sample_items": [
+              "g_design_numeric_0109",
+              "g_design_numeric_0110",
+              "g_design_numeric_0111"
+            ],
+            "source": "bank:design_numeric"
+          }
+        ],
+        "des_working_in_a_design_tool_styles": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_noncs_c03_des_working_in_a_design_tool_styles_01",
+              "g_quick_noncs_c03_des_working_in_a_design_tool_styles_02",
+              "g_quick_noncs_c03_des_working_in_a_design_tool_styles_03"
+            ],
+            "source": "bank:quick_noncs_c03"
+          }
+        ]
+      }
+    },
+    "framing_a_problem": {
+      "declared_proof": "kappa",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "des_r_abc9c1b02c32"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "assessment_scope": "Evidence-grounded problem, assumption and How Might We choices in bounded M18 cases.",
+        "evidence": "code_graded_studio_asset",
+        "human_gate": "STU-03 human-labelled rubric for the quality of open-ended framing and justification.",
+        "sources": [
+          "studio:design_framing:framing_ferry",
+          "studio:design_framing:framing_locker",
+          "studio:design_framing:framing_market",
+          "studio:design_framing:framing_studio"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "des_assumption_mapping": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c04_des_assumption_mapping_01",
+              "g_quick_rest_c04_des_assumption_mapping_02",
+              "g_quick_rest_c04_des_assumption_mapping_03"
+            ],
+            "source": "bank:quick_rest_c04"
+          }
+        ],
+        "des_how_might_we_questions": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c06_des_how_might_we_questions_01",
+              "g_quick_rest_c06_des_how_might_we_questions_02",
+              "g_quick_rest_c06_des_how_might_we_questions_03"
+            ],
+            "source": "bank:quick_rest_c06"
+          }
+        ],
+        "des_problem_statements": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c06_des_problem_statements_01",
+              "g_quick_rest_c06_des_problem_statements_02",
+              "g_quick_rest_c06_des_problem_statements_03"
+            ],
+            "source": "bank:quick_rest_c06"
+          }
+        ]
+      }
+    },
+    "laws_of_ux": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "note_laws_of_ux"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:design_mcq"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "des_fitts_s_law": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_design_mcq_0067",
+              "g_design_mcq_0080",
+              "g_design_mcq_0185"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ],
+        "des_hick_s_law": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_design_mcq_0068",
+              "g_design_mcq_0081",
+              "g_design_mcq_0189"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ],
+        "des_jakob_s_law": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_design_mcq_0070",
+              "g_design_mcq_0082",
+              "g_design_mcq_0193"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ],
+        "des_miller_s_law": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_design_mcq_0069",
+              "g_design_mcq_0079",
+              "g_design_mcq_0197"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ]
+      }
+    },
+    "layout_spacing": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "des_r_6774747762fe",
+          "des_r_7d7586ecea39"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:design_cases",
+          "bank:design_numeric"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "des_layout_and_spacing_alignment": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_design_cases_0035",
+              "g_design_cases_0046",
+              "g_design_cases_0053"
+            ],
+            "source": "bank:design_cases"
+          }
+        ],
+        "des_layout_and_spacing_grids": [
+          {
+            "count": 12,
+            "sample_items": [
+              "g_design_numeric_0025",
+              "g_design_numeric_0026",
+              "g_design_numeric_0027"
+            ],
+            "source": "bank:design_numeric"
+          }
+        ],
+        "des_layout_and_spacing_whitespace": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_design_cases_0026",
+              "g_design_cases_0034",
+              "g_design_cases_0036"
+            ],
+            "source": "bank:design_cases"
+          }
+        ]
+      }
+    },
+    "prototyping": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "des_r_17c64e9401b9"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "code_or_known_answer",
+        "sources": [
+          "local:flows:prototyping"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "des_interactive_prototypes": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_noncs_c03_des_interactive_prototypes_01",
+              "g_quick_noncs_c03_des_interactive_prototypes_02",
+              "g_quick_noncs_c03_des_interactive_prototypes_03"
+            ],
+            "source": "bank:quick_noncs_c03"
+          }
+        ],
+        "des_testing_with_prototypes": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_noncs_c03_des_testing_with_prototypes_01",
+              "g_quick_noncs_c03_des_testing_with_prototypes_02",
+              "g_quick_noncs_c03_des_testing_with_prototypes_03"
+            ],
+            "source": "bank:quick_noncs_c03"
+          }
+        ]
+      }
+    },
+    "usability_testing": {
+      "declared_proof": "known",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "des_r_72c3b470c316"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:design_mcq",
+          "bank:design_numeric"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "des_task_success_rate": [
+          {
+            "count": 12,
+            "sample_items": [
+              "g_design_numeric_0013",
+              "g_design_numeric_0014",
+              "g_design_numeric_0015"
+            ],
+            "source": "bank:design_numeric"
+          }
+        ],
+        "des_test_scripts": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_design_mcq_0046",
+              "g_design_mcq_0050",
+              "g_design_mcq_0219"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ],
+        "des_think_aloud": [
+          {
+            "count": 4,
+            "sample_items": [
+              "g_design_mcq_0049",
+              "g_design_mcq_0223",
+              "g_design_mcq_0224"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ]
+      }
+    },
+    "visual_hierarchy": {
+      "declared_proof": "known",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "des_r_1444e8463f22",
+          "des_r_45c9bf9d1671"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:design_cases",
+          "bank:design_mcq",
+          "bank:quick_noncs_c03"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "des_hierarchy_with_type": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_design_cases_0031",
+              "g_design_cases_0038",
+              "g_design_cases_0041"
+            ],
+            "source": "bank:design_cases"
+          }
+        ],
+        "des_visual_hierarchy_contrast": [
+          {
+            "count": 7,
+            "sample_items": [
+              "g_design_cases_0024",
+              "g_design_cases_0025",
+              "g_design_cases_0029"
+            ],
+            "source": "bank:design_cases"
+          },
+          {
+            "count": 5,
+            "sample_items": [
+              "g_design_mcq_0076",
+              "g_design_mcq_0100",
+              "g_design_mcq_0232"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ],
+        "des_visual_hierarchy_proximity": [
+          {
+            "count": 1,
+            "sample_items": [
+              "g_design_mcq_0073"
+            ],
+            "source": "bank:design_mcq"
+          },
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_noncs_c03_des_visual_hierarchy_proximity_01",
+              "g_quick_noncs_c03_des_visual_hierarchy_proximity_02",
+              "g_quick_noncs_c03_des_visual_hierarchy_proximity_03"
+            ],
+            "source": "bank:quick_noncs_c03"
+          }
+        ]
+      }
+    },
+    "wireframing": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "des_r_17c64e9401b9",
+          "des_r_e7f03e008507"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "code_or_known_answer",
+        "sources": [
+          "local:flows:wireframing"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "des_low_fidelity_sketches": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c06_des_low_fidelity_sketches_01",
+              "g_quick_rest_c06_des_low_fidelity_sketches_02",
+              "g_quick_rest_c06_des_low_fidelity_sketches_03"
+            ],
+            "source": "bank:quick_rest_c06"
+          }
+        ],
+        "des_user_flows": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_design_mcq_0071",
+              "g_design_mcq_0075",
+              "g_design_mcq_0086"
+            ],
+            "source": "bank:design_mcq"
+          }
+        ]
+      }
+    }
+  },
+  "external_source_status": "existing_kg_metadata_only_t124_manifest_pending",
+  "goal": "designer",
+  "labels": {
+    "labelled_by": null,
+    "slots": {
+      "critique_labels": {
+        "entries": [],
+        "labelled_by": null,
+        "required": 50
+      },
+      "design_key_checks": {
+        "entries": [],
+        "labelled_by": null,
+        "required": 12
+      },
+      "designer_issue_lists": {
+        "entries": [],
+        "labelled_by": null,
+        "required": 30
+      }
+    }
+  },
+  "links": {
+    "hax_guidelines": {
+      "access_date": "2026-11-29",
+      "licence": "site terms of use; no open licence",
+      "locator": null,
+      "mode": "link_only",
+      "path": "docs/sources/deep-goals/source-map.yaml",
+      "redistributed": false,
+      "url": "https://www.microsoft.com/en-us/research/project/guidelines-for-human-ai-interaction/"
+    },
+    "openstax_writing_guide": {
+      "access_date": "2026-11-29",
+      "licence": "CC BY-NC-SA 4.0 (preface; search results said CC BY)",
+      "locator": null,
+      "mode": "link_only",
+      "path": "docs/sources/deep-goals/source-map.yaml",
+      "redistributed": false,
+      "url": "https://openstax.org/books/writing-guide/pages/preface"
+    },
+    "pair_guidebook": {
+      "access_date": "2026-11-29",
+      "licence": "none stated: no licence, terms or CC notice on the rendered guidebook or PAIR home (browser, 2026-11-29); default copyright",
+      "locator": null,
+      "mode": "link_only",
+      "path": "docs/sources/deep-goals/source-map.yaml",
+      "redistributed": false,
+      "url": "https://pair.withgoogle.com/guidebook/"
+    }
+  },
+  "mock": {
+    "blueprint": "mock:goal_designer",
+    "candidate": "T195 studio assets and T196 human labels",
+    "forms": [
+      {
+        "sections": [],
+        "seed": 0,
+        "short_slots": []
+      },
+      {
+        "sections": [],
+        "seed": 1,
+        "short_slots": []
+      },
+      {
+        "sections": [],
+        "seed": 2,
+        "short_slots": []
+      }
+    ],
+    "reason": "The original checked section exists; the full staged studio mock has unverified practice steps.",
+    "selection": "generated_v51_only",
+    "status": "deferred"
+  },
+  "schema_version": 1,
+  "sources": {
+    "bank:design_cases": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "design_cases",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/design_cases.jsonl"
+    },
+    "bank:design_mcq": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "design_mcq",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/design_mcq.jsonl"
+    },
+    "bank:design_numeric": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "design_numeric",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/design_numeric.jsonl"
+    },
+    "bank:quick_noncs_c03": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "quick_noncs_c03",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_noncs_c03.jsonl"
+    },
+    "bank:quick_rest_c04": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "quick_rest_c04",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_rest_c04.jsonl"
+    },
+    "bank:quick_rest_c05": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "quick_rest_c05",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_rest_c05.jsonl"
+    },
+    "bank:quick_rest_c06": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "quick_rest_c06",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_rest_c06.jsonl"
+    },
+    "bank:quick_rest_c07": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "quick_rest_c07",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_rest_c07.jsonl"
+    },
+    "des_r_1444e8463f22": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "W3C Document License 2023",
+      "map_key": "wcag22",
+      "noncommercial": false,
+      "path": "kg/design/ext/resources/des_x_wcag22.json",
+      "sha256": "a841e416663b2c0bb21936744bb8bd3884bf21e21fd3e1c2961cb11cc415742d",
+      "title": "Success Criterion 1.4.3 Contrast (Minimum)",
+      "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum"
+    },
+    "des_r_17c64e9401b9": {
+      "access_date": "2025-07-23",
+      "kind": "resource",
+      "licence": "OGL v3.0",
+      "map_key": "govuk_service_manual_research",
+      "noncommercial": false,
+      "path": "kg/design/ext/resources/des_x_govuk_service_manual.json",
+      "sha256": "29b7f0a094eccfecf4dd6f166c578e6d88de9b28f0d240c7cdaa12d0679fc756",
+      "title": "User research in alpha",
+      "url": "https://www.gov.uk/service-manual/user-research/user-research-in-alpha"
+    },
+    "des_r_266881115d4f": {
+      "access_date": "2025-07-23",
+      "kind": "resource",
+      "licence": "OGL v3.0",
+      "map_key": "govuk_service_manual_research",
+      "noncommercial": false,
+      "path": "kg/design/ext/resources/des_x_govuk_service_manual.json",
+      "sha256": "2e31f1de094104fd77be1c8acd88f06f09b7b4ec766920f5d3d32d548d165534",
+      "title": "Using in-depth interviews",
+      "url": "https://www.gov.uk/service-manual/user-research/using-in-depth-interviews"
+    },
+    "des_r_45c9bf9d1671": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "OGL v3.0",
+      "map_key": "govuk_design_system",
+      "noncommercial": false,
+      "path": "kg/design/ext/resources/des_x_govuk_design_system_govuk_design_system.json",
+      "sha256": "5aa8f313a145cb047fb1e31ad86107d2fc6d1fc002c52bd1da8daf73f2e7e165",
+      "title": "Headings",
+      "url": "https://design-system.service.gov.uk/styles/headings/"
+    },
+    "des_r_62e19cf2d530": {
+      "access_date": "2025-07-23",
+      "kind": "resource",
+      "licence": "OGL v3.0",
+      "map_key": "govuk_service_manual_research",
+      "noncommercial": false,
+      "path": "kg/design/ext/resources/des_x_govuk_service_manual.json",
+      "sha256": "683c08d9c08d235b8575f10b4aa74626eb3913118a7911f3941eec7b21c6eb18",
+      "title": "Analyse a research session",
+      "url": "https://www.gov.uk/service-manual/user-research/analyse-a-research-session"
+    },
+    "des_r_6774747762fe": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "OGL v3.0",
+      "map_key": "govuk_design_system",
+      "noncommercial": false,
+      "path": "kg/design/ext/resources/des_x_govuk_design_system_govuk_design_system.json",
+      "sha256": "c118ee280ae8e70ee18ffc60bf9fbf74e4b686b6277959e3e3e01b3a9c9abb2c",
+      "title": "Spacing",
+      "url": "https://design-system.service.gov.uk/styles/spacing/"
+    },
+    "des_r_72c3b470c316": {
+      "access_date": "2025-07-23",
+      "kind": "resource",
+      "licence": "OGL v3.0",
+      "map_key": "govuk_service_manual_research",
+      "noncommercial": false,
+      "path": "kg/design/ext/resources/des_x_govuk_service_manual.json",
+      "sha256": "7ac22dd17896388d83458201cee54d004cc5f51a95ac45c53add17e54c1a15bf",
+      "title": "Using moderated usability testing",
+      "url": "https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing"
+    },
+    "des_r_7d7586ecea39": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "OGL v3.0",
+      "map_key": "govuk_design_system",
+      "noncommercial": false,
+      "path": "kg/design/ext/resources/des_x_govuk_design_system_govuk_design_system.json",
+      "sha256": "ce28a3fba0e6dac388f74bfba2712821f5e2005dde1bbc64886ebbe8a1697822",
+      "title": "Layout",
+      "url": "https://design-system.service.gov.uk/styles/layout/"
+    },
+    "des_r_a2bff8e97a2b": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "W3C Document License 2023",
+      "map_key": "wcag22",
+      "noncommercial": false,
+      "path": "kg/design/ext/resources/des_x_wcag22.json",
+      "sha256": "99e67705ed4d0cb6b996961fe364949735186baeae6893fc50e71961545e15e9",
+      "title": "Success Criterion 2.5.8 Target Size (Minimum)",
+      "url": "https://www.w3.org/TR/WCAG22/#target-size-minimum"
+    },
+    "des_r_a46825a760d0": {
+      "access_date": "2025-07-23",
+      "kind": "resource",
+      "licence": "OGL v3.0",
+      "map_key": "govuk_service_manual_research",
+      "noncommercial": false,
+      "path": "kg/design/ext/resources/des_x_govuk_service_manual.json",
+      "sha256": "2e77aa382f0ca10a13790d229800d525ed514ccad40f22994222655f0c0bd066",
+      "title": "Plan a round of user research",
+      "url": "https://www.gov.uk/service-manual/user-research/plan-round-of-user-research"
+    },
+    "des_r_abc9c1b02c32": {
+      "access_date": "2025-07-23",
+      "kind": "resource",
+      "licence": "OGL v3.0",
+      "map_key": "govuk_service_manual_research",
+      "noncommercial": false,
+      "path": "kg/design/ext/resources/des_x_govuk_service_manual.json",
+      "sha256": "303d4b1f72610ef0e5b1324c8619af6a01b6a17b31c01d0d0959d13c0d9c83a1",
+      "title": "Learning about users and their needs",
+      "url": "https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs"
+    },
+    "des_r_b9511bb01ea3": {
+      "access_date": "2025-07-23",
+      "kind": "resource",
+      "licence": "OGL v3.0",
+      "map_key": "govuk_service_manual_research",
+      "noncommercial": false,
+      "path": "kg/design/ext/resources/des_x_govuk_service_manual.json",
+      "sha256": "6a578a21220713069f74aba2162c59ccdee25e19ae9d3aef5ba25bb17c17055e",
+      "title": "Sharing user research findings",
+      "url": "https://www.gov.uk/service-manual/user-research/sharing-user-research-findings"
+    },
+    "des_r_e7f03e008507": {
+      "access_date": "2025-07-23",
+      "kind": "resource",
+      "licence": "OGL v3.0",
+      "map_key": "govuk_service_manual_research",
+      "noncommercial": false,
+      "path": "kg/design/ext/resources/des_x_govuk_service_manual.json",
+      "sha256": "c1ec6830139faab8925f2bbfc45e87c520c771bc9b1a54bb55ff60fae6943ac2",
+      "title": "Creating an experience map",
+      "url": "https://www.gov.uk/service-manual/user-research/creating-an-experience-map"
+    },
+    "local:flows:prototyping": {
+      "access_date": "2026-12-03",
+      "asset_ids": [
+        "flow_01",
+        "flow_02",
+        "flow_03",
+        "flow_04",
+        "flow_05",
+        "flow_06",
+        "flow_07",
+        "flow_08",
+        "flow_09",
+        "flow_10",
+        "flow_11",
+        "flow_12",
+        "flow_13",
+        "flow_14",
+        "flow_15"
+      ],
+      "count": 15,
+      "kind": "practice_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/flows/flows.json",
+      "verifier": "bank/scripts/flows/check.py"
+    },
+    "local:flows:wireframing": {
+      "access_date": "2026-12-03",
+      "asset_ids": [
+        "flow_01",
+        "flow_02",
+        "flow_03",
+        "flow_04",
+        "flow_05",
+        "flow_06",
+        "flow_07",
+        "flow_08",
+        "flow_09",
+        "flow_10",
+        "flow_11",
+        "flow_12",
+        "flow_13",
+        "flow_14",
+        "flow_15"
+      ],
+      "count": 15,
+      "kind": "practice_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/flows/flows.json",
+      "verifier": "bank/scripts/flows/check.py"
+    },
+    "local:interview:customer_interviews": {
+      "access_date": "2026-12-03",
+      "asset_ids": [
+        "iscript_01",
+        "iscript_02",
+        "iscript_03",
+        "iscript_04",
+        "iscript_05",
+        "iscript_06",
+        "iscript_07",
+        "iscript_08",
+        "iscript_09",
+        "iscript_10",
+        "iscript_11",
+        "iscript_12",
+        "iscript_13",
+        "iscript_14",
+        "iscript_15"
+      ],
+      "count": 15,
+      "kind": "practice_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/interview/scripts.json",
+      "verifier": "bank/scripts/interview/score.py"
+    },
+    "local:viva": {
+      "access_date": "2026-12-03",
+      "count": 12,
+      "kind": "practice_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/viva/briefs.json",
+      "verifier": "bank/scripts/viva/check.py"
+    },
+    "mock:goal_designer": {
+      "access_date": "2026-12-03",
+      "kind": "mock_blueprint",
+      "licence": "project-original",
+      "path": "bank/mocks/blueprints/goal_designer.json"
+    },
+    "note_agent_experience_confirm_and_undo": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "project-original",
+      "path": "bank/notes/agent_experience/confirm_and_undo.md",
+      "title": "Confirm and Undo in Agent Workflows"
+    },
+    "note_agent_experience_conversation_design": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "project-original",
+      "path": "bank/notes/agent_experience/conversation_design.md",
+      "title": "Conversation Design — Choosing Chat vs. Structured Controls"
+    },
+    "note_agent_experience_failure_and_handoff": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "project-original",
+      "path": "bank/notes/agent_experience/failure_and_handoff.md",
+      "title": "Failure and Hand-off to a Person"
+    },
+    "note_agent_experience_showing_uncertainty": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "project-original",
+      "path": "bank/notes/agent_experience/showing_uncertainty.md",
+      "title": "Showing Uncertainty Without Breaking Trust"
+    },
+    "note_agent_experience_tools_and_capabilities": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "project-original",
+      "path": "bank/notes/agent_experience/tools_and_capabilities.md",
+      "title": "Describing an Agent's Tools and Capabilities"
+    },
+    "note_laws_of_ux": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/laws_of_ux.md",
+      "title": "Interface choices and learning effort"
+    },
+    "studio:design_framing:framing_ferry": {
+      "access_date": "2026-12-03",
+      "asset_group": "design_framing",
+      "asset_id": "framing_ferry",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/design_framing/cases.json",
+      "skill_ids": [
+        "des_assumption_mapping",
+        "des_how_might_we_questions",
+        "des_problem_statements"
+      ],
+      "verifier": "bank/scripts/design_framing/check.py"
+    },
+    "studio:design_framing:framing_locker": {
+      "access_date": "2026-12-03",
+      "asset_group": "design_framing",
+      "asset_id": "framing_locker",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/design_framing/cases.json",
+      "skill_ids": [
+        "des_assumption_mapping",
+        "des_how_might_we_questions",
+        "des_problem_statements"
+      ],
+      "verifier": "bank/scripts/design_framing/check.py"
+    },
+    "studio:design_framing:framing_market": {
+      "access_date": "2026-12-03",
+      "asset_group": "design_framing",
+      "asset_id": "framing_market",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/design_framing/cases.json",
+      "skill_ids": [
+        "des_assumption_mapping",
+        "des_how_might_we_questions",
+        "des_problem_statements"
+      ],
+      "verifier": "bank/scripts/design_framing/check.py"
+    },
+    "studio:design_framing:framing_studio": {
+      "access_date": "2026-12-03",
+      "asset_group": "design_framing",
+      "asset_id": "framing_studio",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/design_framing/cases.json",
+      "skill_ids": [
+        "des_assumption_mapping",
+        "des_how_might_we_questions",
+        "des_problem_statements"
+      ],
+      "verifier": "bank/scripts/design_framing/check.py"
+    },
+    "studio:planted_screens:screen_01": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_01",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_01.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_target_size",
+        "des_user_flows",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_02": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_02",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_01.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_target_size",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_03": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_03",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_01.json",
+      "skill_ids": [
+        "des_target_size",
+        "des_user_flows",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_04": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_04",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_01.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_06": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_06",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_02.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_target_size",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_08": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_08",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_02.json",
+      "skill_ids": [
+        "des_target_size",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_10": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_10",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_02.json",
+      "skill_ids": [
+        "des_target_size",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_11": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_11",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_03.json",
+      "skill_ids": [
+        "des_target_size",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_12": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_12",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_03.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_14": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_14",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_03.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_16": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_16",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_04.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_target_size",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_19": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_19",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_04.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_user_flows",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_21": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_21",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_05.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_target_size",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_24": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_24",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_05.json",
+      "skill_ids": [
+        "des_user_flows",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_27": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_27",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_06.json",
+      "skill_ids": [
+        "des_user_flows",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    },
+    "studio:planted_screens:screen_30": {
+      "access_date": "2026-12-03",
+      "asset_group": "planted_screens",
+      "asset_id": "screen_30",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/planted_screens/screens_06.json",
+      "skill_ids": [
+        "des_error_identification",
+        "des_visual_hierarchy_proximity",
+        "des_wcag_contrast_ratios"
+      ],
+      "verifier": "bank/scripts/planted_screens/check.py"
+    }
+  }
+}

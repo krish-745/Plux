@@ -1,0 +1,585 @@
+{
+  "bank_sha": "1a7c2c386edb1b2d7146c0ed17e6af5547a9d189495948fc686cd41b22b52f5b",
+  "bank_version": 51,
+  "cards": {
+    "u_csat": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "note_csat_argument_assumptions",
+          "note_csat_counting",
+          "note_csat_ordering_constraints",
+          "note_csat_passage_inference",
+          "note_csat_percentages_ratios",
+          "note_csat_rates",
+          "note_csat_sufficiency",
+          "note_csat_tables"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:gate_numeric6",
+          "bank:gate_verbal",
+          "bank:gre_algebra",
+          "bank:mental_maths",
+          "bank:mental_maths_sprint",
+          "bank:quick_band3_c17",
+          "bank:quick_band_c27",
+          "bank:quick_v42_c44"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "reading_comprehension": [
+          {
+            "count": 7,
+            "sample_items": [
+              "g_gate_verbal_0027",
+              "g_gate_verbal_0028",
+              "g_gate_verbal_0029"
+            ],
+            "source": "bank:gate_verbal"
+          }
+        ],
+        "x_analytical_reasoning": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_band3_c17_x_analytical_reasoning_01",
+              "g_quick_band3_c17_x_analytical_reasoning_02",
+              "g_quick_band3_c17_x_analytical_reasoning_03"
+            ],
+            "source": "bank:quick_band3_c17"
+          },
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_band_c27_x_analytical_reasoning_01",
+              "g_quick_band_c27_x_analytical_reasoning_02",
+              "g_quick_band_c27_x_analytical_reasoning_03"
+            ],
+            "source": "bank:quick_band_c27"
+          },
+          {
+            "count": 9,
+            "sample_items": [
+              "g_quick_v42_c44_x_analytical_reasoning_01",
+              "g_quick_v42_c44_x_analytical_reasoning_02",
+              "g_quick_v42_c44_x_analytical_reasoning_03"
+            ],
+            "source": "bank:quick_v42_c44"
+          }
+        ],
+        "x_data_interpretation": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_gate_numeric6_0031",
+              "g_gate_numeric6_0032",
+              "g_gate_numeric6_0033"
+            ],
+            "source": "bank:gate_numeric6"
+          }
+        ],
+        "x_fractions_and_percentages": [
+          {
+            "count": 19,
+            "sample_items": [
+              "g_gre_algebra_0016",
+              "g_gre_algebra_0017",
+              "g_gre_algebra_0018"
+            ],
+            "source": "bank:gre_algebra"
+          },
+          {
+            "count": 60,
+            "sample_items": [
+              "g_mental_maths_0061",
+              "g_mental_maths_0062",
+              "g_mental_maths_0063"
+            ],
+            "source": "bank:mental_maths"
+          },
+          {
+            "count": 100,
+            "sample_items": [
+              "g_mental_maths_sprint_0049",
+              "g_mental_maths_sprint_0050",
+              "g_mental_maths_sprint_0051"
+            ],
+            "source": "bank:mental_maths_sprint"
+          }
+        ],
+        "x_numerical_aptitude": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_gate_numeric6_0013",
+              "g_gate_numeric6_0014",
+              "g_gate_numeric6_0015"
+            ],
+            "source": "bank:gate_numeric6"
+          }
+        ],
+        "x_speed_arithmetic": [
+          {
+            "count": 60,
+            "sample_items": [
+              "g_mental_maths_0001",
+              "g_mental_maths_0002",
+              "g_mental_maths_0003"
+            ],
+            "source": "bank:mental_maths"
+          },
+          {
+            "count": 140,
+            "sample_items": [
+              "g_mental_maths_sprint_0001",
+              "g_mental_maths_sprint_0002",
+              "g_mental_maths_sprint_0003"
+            ],
+            "source": "bank:mental_maths_sprint"
+          }
+        ]
+      }
+    },
+    "u_gs_prelims": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "candidate": "PRS Legislative Research plus a rights-checked GS outline",
+        "reason": "No dated eligible learning resource or original note was found in the checkout.",
+        "status": "deferred"
+      },
+      "link_refs": [
+        "ncert_textbooks",
+        "nios_material",
+        "upsc_answer_keys",
+        "upsc_question_papers"
+      ],
+      "prove": {
+        "assessment_scope": "Original known-answer items for polity, public finance and environment within GS prelims.",
+        "evidence": "code_graded_studio_asset",
+        "sources": [
+          "studio:gs_prelims:gs_budget",
+          "studio:gs_prelims:gs_cap",
+          "studio:gs_prelims:gs_carbon",
+          "studio:gs_prelims:gs_externality",
+          "studio:gs_prelims:gs_grant",
+          "studio:gs_prelims:gs_powers",
+          "studio:gs_prelims:gs_public_good",
+          "studio:gs_prelims:gs_tax"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "balanced_surplus_deficit_budget": [],
+        "carbon_pricing_global_warming": [],
+        "direct_indirect_taxes": [],
+        "emissions_cap_permit_price": [],
+        "government_unitary_federal": [],
+        "national_local_public_goods": [],
+        "social_private_costs_benefits": [],
+        "unconditional_conditional_grants": []
+      }
+    },
+    "u_interview": {
+      "declared_proof": "kappa",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "note_upsc_interview_judgment",
+          "note_upsc_interview_profile",
+          "note_upsc_interview_uncertainty"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [
+        "upsc_notification"
+      ],
+      "prove": {
+        "candidate": "roleplay_briefs",
+        "human_gate": "STU-03 human-labelled UPSC board interview rubric on observed responses.",
+        "reason": "A scripted checklist cannot assess judgement, candour under pressure or responsiveness to an interview board's follow-up questions.",
+        "status": "deferred"
+      },
+      "units": {}
+    },
+    "u_mains_writing": {
+      "declared_proof": "kappa",
+      "labelled_by": null,
+      "learn": {
+        "candidate": "dated open technical-writing course plus reviewed original mains prompts",
+        "reason": "No dated eligible learning resource or original note was found in the checkout.",
+        "status": "deferred"
+      },
+      "link_refs": [
+        "upsc_question_papers"
+      ],
+      "prove": {
+        "assessment_scope": "M23 word limit, structure and prompted coverage.",
+        "candidate": "mains_prompts",
+        "human_gate": "STU-03 κ-gated human-labelled M23 content rubric.",
+        "practice_sources": [
+          "studio:mains_writing:mains_grant_recusal",
+          "studio:mains_writing:mains_water_alert"
+        ],
+        "reason": "M23 remains Practised pending agreement with human ratings of content.",
+        "status": "deferred"
+      },
+      "units": {
+        "reading_comprehension": [
+          {
+            "count": 7,
+            "sample_items": [
+              "g_gate_verbal_0027",
+              "g_gate_verbal_0028",
+              "g_gate_verbal_0029"
+            ],
+            "source": "bank:gate_verbal"
+          }
+        ],
+        "summarisation_precis": []
+      }
+    }
+  },
+  "external_source_status": "existing_kg_metadata_only_t124_manifest_pending",
+  "goal": "upsc",
+  "labels": {
+    "labelled_by": null,
+    "slots": {
+      "mains_labels": {
+        "entries": [],
+        "labelled_by": null,
+        "required": 50
+      },
+      "prelims_key_checks": {
+        "entries": [],
+        "labelled_by": null,
+        "required": 50
+      }
+    }
+  },
+  "links": {
+    "ncert_textbooks": {
+      "access_date": null,
+      "licence": "copyright NCERT; free to read, no republication",
+      "locator": null,
+      "mode": "link_only",
+      "path": "docs/sources/deep-goals/source-map.yaml",
+      "redistributed": false,
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    "nios_material": {
+      "access_date": "2026-11-29",
+      "licence": "protected by Indian copyright law (no open licence seen)",
+      "locator": null,
+      "mode": "link_only",
+      "path": "docs/sources/deep-goals/source-map.yaml",
+      "redistributed": false,
+      "url": "https://www.nios.ac.in/"
+    },
+    "upsc_answer_keys": {
+      "access_date": "2026-11-29",
+      "licence": "same website policy",
+      "locator": null,
+      "mode": "link_only",
+      "path": "docs/sources/deep-goals/source-map.yaml",
+      "redistributed": false,
+      "url": null
+    },
+    "upsc_notification": {
+      "access_date": null,
+      "licence": "same website policy",
+      "locator": null,
+      "mode": "link_only",
+      "path": "docs/sources/deep-goals/source-map.yaml",
+      "redistributed": false,
+      "url": "https://www.upsc.gov.in/"
+    },
+    "upsc_question_papers": {
+      "access_date": "2026-11-29",
+      "licence": "UPSC website policy: reproduction free of charge AFTER taking proper permission, accurately, source acknowledged",
+      "locator": null,
+      "mode": "link_only",
+      "path": "docs/sources/deep-goals/source-map.yaml",
+      "redistributed": false,
+      "url": "https://www.upsc.gov.in/exam-documents/question-papers/"
+    }
+  },
+  "mock": {
+    "candidate": "Official UPSC notice as a link and original prelims blueprint",
+    "reason": "No released blueprint with checked original GS and CSAT supply.",
+    "status": "deferred"
+  },
+  "schema_version": 1,
+  "sources": {
+    "bank:gate_numeric6": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "gate_numeric6",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/gate_numeric6.jsonl"
+    },
+    "bank:gate_verbal": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "gate_verbal",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/gate_verbal.jsonl"
+    },
+    "bank:gre_algebra": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "gre_algebra",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/gre_algebra.jsonl"
+    },
+    "bank:mental_maths": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "mental_maths",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/mental_maths.jsonl"
+    },
+    "bank:mental_maths_sprint": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "mental_maths_sprint",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/mental_maths_sprint.jsonl"
+    },
+    "bank:quick_band3_c17": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "quick_band3_c17",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_band3_c17.jsonl"
+    },
+    "bank:quick_band_c27": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "quick_band_c27",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_band_c27.jsonl"
+    },
+    "bank:quick_v42_c44": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "quick_v42_c44",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_v42_c44.jsonl"
+    },
+    "note_csat_argument_assumptions": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/csat_argument_assumptions.md",
+      "title": "Testing an Argument's Assumptions"
+    },
+    "note_csat_counting": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/csat_counting.md",
+      "title": "Small arrangement counts"
+    },
+    "note_csat_ordering_constraints": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/csat_ordering_constraints.md",
+      "title": "Solving Ordering Constraints"
+    },
+    "note_csat_passage_inference": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/csat_passage_inference.md",
+      "title": "Distinguishing Inference from Extrapolation"
+    },
+    "note_csat_percentages_ratios": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/csat_percentages_ratios.md",
+      "title": "Percentages and ratios"
+    },
+    "note_csat_rates": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/csat_rates.md",
+      "title": "Work and travel rates"
+    },
+    "note_csat_sufficiency": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/csat_sufficiency.md",
+      "title": "Deciding Whether Information Is Sufficient"
+    },
+    "note_csat_tables": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/csat_tables.md",
+      "title": "Weighted means and tables"
+    },
+    "note_upsc_interview_judgment": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/upsc_interview_judgment.md",
+      "title": "Making a reasoned decision in an interview"
+    },
+    "note_upsc_interview_profile": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/upsc_interview_profile.md",
+      "title": "Discussing fictional experience clearly"
+    },
+    "note_upsc_interview_uncertainty": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/upsc_interview_uncertainty.md",
+      "title": "Separating facts from inference"
+    },
+    "studio:gs_prelims:gs_budget": {
+      "access_date": "2026-12-03",
+      "asset_group": "gs_prelims",
+      "asset_id": "gs_budget",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/gs_prelims/items.json",
+      "skill_ids": [
+        "balanced_surplus_deficit_budget"
+      ],
+      "verifier": "bank/scripts/gs_prelims/check.py"
+    },
+    "studio:gs_prelims:gs_cap": {
+      "access_date": "2026-12-03",
+      "asset_group": "gs_prelims",
+      "asset_id": "gs_cap",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/gs_prelims/items.json",
+      "skill_ids": [
+        "emissions_cap_permit_price"
+      ],
+      "verifier": "bank/scripts/gs_prelims/check.py"
+    },
+    "studio:gs_prelims:gs_carbon": {
+      "access_date": "2026-12-03",
+      "asset_group": "gs_prelims",
+      "asset_id": "gs_carbon",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/gs_prelims/items.json",
+      "skill_ids": [
+        "carbon_pricing_global_warming"
+      ],
+      "verifier": "bank/scripts/gs_prelims/check.py"
+    },
+    "studio:gs_prelims:gs_externality": {
+      "access_date": "2026-12-03",
+      "asset_group": "gs_prelims",
+      "asset_id": "gs_externality",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/gs_prelims/items.json",
+      "skill_ids": [
+        "social_private_costs_benefits"
+      ],
+      "verifier": "bank/scripts/gs_prelims/check.py"
+    },
+    "studio:gs_prelims:gs_grant": {
+      "access_date": "2026-12-03",
+      "asset_group": "gs_prelims",
+      "asset_id": "gs_grant",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/gs_prelims/items.json",
+      "skill_ids": [
+        "unconditional_conditional_grants"
+      ],
+      "verifier": "bank/scripts/gs_prelims/check.py"
+    },
+    "studio:gs_prelims:gs_powers": {
+      "access_date": "2026-12-03",
+      "asset_group": "gs_prelims",
+      "asset_id": "gs_powers",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/gs_prelims/items.json",
+      "skill_ids": [
+        "government_unitary_federal"
+      ],
+      "verifier": "bank/scripts/gs_prelims/check.py"
+    },
+    "studio:gs_prelims:gs_public_good": {
+      "access_date": "2026-12-03",
+      "asset_group": "gs_prelims",
+      "asset_id": "gs_public_good",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/gs_prelims/items.json",
+      "skill_ids": [
+        "national_local_public_goods"
+      ],
+      "verifier": "bank/scripts/gs_prelims/check.py"
+    },
+    "studio:gs_prelims:gs_tax": {
+      "access_date": "2026-12-03",
+      "asset_group": "gs_prelims",
+      "asset_id": "gs_tax",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/gs_prelims/items.json",
+      "skill_ids": [
+        "direct_indirect_taxes"
+      ],
+      "verifier": "bank/scripts/gs_prelims/check.py"
+    },
+    "studio:mains_writing:mains_grant_recusal": {
+      "access_date": "2026-12-03",
+      "asset_group": "mains_writing",
+      "asset_id": "mains_grant_recusal",
+      "kind": "studio_practice_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/mains_writing/prompts.json",
+      "skill_ids": [
+        "reading_comprehension",
+        "summarisation_precis"
+      ],
+      "verifier": "bank/scripts/mains_writing/check.py"
+    },
+    "studio:mains_writing:mains_water_alert": {
+      "access_date": "2026-12-03",
+      "asset_group": "mains_writing",
+      "asset_id": "mains_water_alert",
+      "kind": "studio_practice_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/mains_writing/prompts.json",
+      "skill_ids": [
+        "reading_comprehension",
+        "summarisation_precis"
+      ],
+      "verifier": "bank/scripts/mains_writing/check.py"
+    }
+  }
+}

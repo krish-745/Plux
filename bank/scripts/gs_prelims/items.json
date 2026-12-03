@@ -1,0 +1,114 @@
+[
+  {
+    "id": "gs_powers",
+    "skill_ids": ["government_unitary_federal"],
+    "brief": "In a fictional republic, the constitution gives the provinces exclusive control of local roads. A law passed by the national legislature cannot remove that power.",
+    "question": "Which feature most directly supports describing this arrangement as federal?",
+    "options": [
+      "Provincial powers are protected by the constitution.",
+      "Provinces use similar names for their local roads.",
+      "National legislators represent several road districts.",
+      "Road maintenance occurs within provincial borders."
+    ],
+    "key": 0,
+    "reason": "The constitution divides authority and protects the provincial assignment from ordinary national legislation."
+  },
+  {
+    "id": "gs_grant",
+    "skill_ids": ["unconditional_conditional_grants"],
+    "brief": "A fictional treasury offers a fixed transfer to each municipality. The transfer can fund only stormwater drains. The municipality contributes no matching money.",
+    "question": "Which description fits that transfer?",
+    "options": [
+      "An unrestricted grant with a required local match.",
+      "A purpose-restricted grant without a local match.",
+      "An unrestricted grant without a required local match.",
+      "A purpose-restricted grant with a required local match."
+    ],
+    "key": 1,
+    "reason": "The spending restriction makes the grant conditional. There is no match requirement."
+  },
+  {
+    "id": "gs_budget",
+    "skill_ids": ["balanced_surplus_deficit_budget"],
+    "brief": "A fictional town forecasts 36 credits of tax receipts and 22 credits of fees. Its outlays total 64 credits. It has no other receipts.",
+    "question": "How should the balance be described before financing?",
+    "options": [
+      "A budget deficit of 22 credits.",
+      "A budget surplus of 6 credits.",
+      "A budget deficit of 6 credits.",
+      "A budget surplus of 22 credits."
+    ],
+    "key": 2,
+    "reason": "Outlays exceed the 58 credits of receipts by 6."
+  },
+  {
+    "id": "gs_tax",
+    "skill_ids": ["direct_indirect_taxes"],
+    "brief": "A council charges a household levy that is based on the household's annual income. Separately, a shop remits a levy added to individual retail purchases.",
+    "question": "How are the levies usually classified, in the order stated?",
+    "options": [
+      "Indirect tax, then direct tax.",
+      "Indirect tax, then indirect tax.",
+      "Direct tax, then direct tax.",
+      "Direct tax, then indirect tax."
+    ],
+    "key": 3,
+    "reason": "Income is taxed directly, and the retail levy taxes a transaction."
+  },
+  {
+    "id": "gs_public_good",
+    "skill_ids": ["national_local_public_goods"],
+    "brief": "A beacon broadcasts a navigation signal. All radios in its small coastal service area can receive it at once. Adding listeners has no effect on reception, and the signal cannot exclude individual radios.",
+    "question": "Which classification best fits reception of the signal?",
+    "options": [
+      "A public good with local benefits.",
+      "A private good with local benefits.",
+      "A public good with national benefits.",
+      "A private good with national benefits."
+    ],
+    "key": 0,
+    "reason": "Reception is non-rival and non-excludable, while the stated service area limits its reach."
+  },
+  {
+    "id": "gs_carbon",
+    "skill_ids": ["carbon_pricing_global_warming"],
+    "brief": "A fictional jurisdiction charges each producer 7 credits per unit of verified emissions. One producer can avoid four units for a total cost of 20 credits.",
+    "question": "What is the producer's net financial saving if it avoids all four units?",
+    "options": [
+      "A saving of 7 credits.",
+      "A saving of 8 credits.",
+      "A saving of 20 credits.",
+      "A saving of 28 credits."
+    ],
+    "key": 1,
+    "reason": "Avoided charges are 4 × 7, and the producer spends 20 to avoid them."
+  },
+  {
+    "id": "gs_cap",
+    "skill_ids": ["emissions_cap_permit_price"],
+    "brief": "A market regulator issues 120 tradable permits this year. One permit covers one unit of emissions. Banking, borrowing and offsets are barred, and the rule is fully enforced.",
+    "question": "What can be determined from the number issued alone?",
+    "options": [
+      "The permit price must rise to 120 credits.",
+      "Every permit holder must emit 120 units.",
+      "Total covered emissions cannot exceed 120 units.",
+      "The number of permit trades cannot exceed 120."
+    ],
+    "key": 2,
+    "reason": "The permit supply caps compliant emissions. It does not determine prices or resale frequency."
+  },
+  {
+    "id": "gs_externality",
+    "skill_ids": ["social_private_costs_benefits"],
+    "brief": "A workshop pays 41 credits to make one additional batch. Noise from that batch imposes 9 credits of uncompensated harm on nearby residents. There are no other incremental costs.",
+    "question": "Which pair gives the private and social cost of the extra batch, respectively?",
+    "options": [
+      "32 credits and 41 credits.",
+      "32 credits and 50 credits.",
+      "41 credits and 41 credits.",
+      "41 credits and 50 credits."
+    ],
+    "key": 3,
+    "reason": "Private costs are 41, and social costs add the 9 of harm borne by others."
+  }
+]
