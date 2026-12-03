@@ -43,3 +43,6 @@ local/
 
 # T205: real transcripts and the reader output never go into git
 transcripts/
+
+# T205 eval: generated made-up transcripts (python evals/t205/make_fakes.py)
+evals/t205/files/
