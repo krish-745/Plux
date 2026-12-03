@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "blocks": [
+    {"kind":"headline","text":"Term-break ride-share","events":["page_view"]},
+    {"kind":"value","text":"Find someone leaving your campus on the same day and split the fare."},
+    {"kind":"cta","text":"Find a shared ride","events":["cta_click"]},
+    {"kind":"form","submit_label":"Request a match","fields":[{"name":"travel_date","label":"Travel date","type":"date","required":true,"error":"Enter a real travel date in YYYY-MM-DD format."},{"name":"destination","label":"Destination","type":"choice","required":true,"error":"Choose the airport or railway station.","options":["Airport","Railway station"]}],"events":["submit"]},
+    {"kind":"confirmation","text":"We'll notify you. Your ride request is saved.","events":["done"]},
+    {"kind":"list","items":["Airport rides","Railway station rides"]}
+  ]
+}
