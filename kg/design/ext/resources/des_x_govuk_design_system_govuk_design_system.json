@@ -2858,6 +2858,278 @@
     "status": "proposed",
     "tagged_by": "manual"
    }
+  },
+  {
+   "id": "des_r_1a1bb810e64f",
+   "title": "index",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://github.com/alphagov/govuk-design-system/blob/5f31aa7e06a2d9324e6fd4289eeaf815c4a00d46/src/patterns/problem-with-the-service-pages/index.md",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_1a1bb810e64f",
+   "covers": [
+    {
+     "skill": "des_error_identification",
+     "w": 0.3
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_30beeb9a67eb",
+   "title": "index",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/alphagov/govuk-design-system/blob/5f31aa7e06a2d9324e6fd4289eeaf815c4a00d46/src/patterns/bank-details/index.md",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_30beeb9a67eb",
+   "covers": [
+    {
+     "skill": "des_error_identification",
+     "w": 0.3
+    },
+    {
+     "skill": "des_test_scripts",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_3a5b1befe16d",
+   "title": "index",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://github.com/alphagov/govuk-design-system/blob/5f31aa7e06a2d9324e6fd4289eeaf815c4a00d46/src/patterns/names/index.md",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_3a5b1befe16d",
+   "covers": [
+    {
+     "skill": "des_error_identification",
+     "w": 0.3
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_661559fde650",
+   "title": "index",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/alphagov/govuk-design-system/blob/5f31aa7e06a2d9324e6fd4289eeaf815c4a00d46/src/patterns/dates/index.md",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_661559fde650",
+   "covers": [
+    {
+     "skill": "des_error_identification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_744c9e430b29",
+   "title": "index",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/alphagov/govuk-design-system/blob/5f31aa7e06a2d9324e6fd4289eeaf815c4a00d46/src/patterns/addresses/index.md",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_744c9e430b29",
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.3
+    },
+    {
+     "skill": "des_information_architecture",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_80388ab3551e",
+   "title": "index",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://github.com/alphagov/govuk-design-system/blob/5f31aa7e06a2d9324e6fd4289eeaf815c4a00d46/src/patterns/validation/index.md",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_80388ab3551e",
+   "covers": [
+    {
+     "skill": "des_error_identification",
+     "w": 0.4
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_97b7cc6edda2",
+   "title": "index",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/alphagov/govuk-design-system/blob/5f31aa7e06a2d9324e6fd4289eeaf815c4a00d46/src/patterns/exit-a-page-quickly/index.md",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_97b7cc6edda2",
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.3
+    },
+    {
+     "skill": "des_error_identification",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_b012c06e17f3",
+   "title": "index",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://github.com/alphagov/govuk-design-system/blob/5f31aa7e06a2d9324e6fd4289eeaf815c4a00d46/src/patterns/phone-numbers/index.md",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_b012c06e17f3",
+   "covers": [
+    {
+     "skill": "des_error_identification",
+     "w": 0.3
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_c7e1bf76e36b",
+   "title": "index",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/alphagov/govuk-design-system/blob/5f31aa7e06a2d9324e6fd4289eeaf815c4a00d46/src/patterns/cookies-page/index.md",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_c7e1bf76e36b",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.2
+    },
+    {
+     "skill": "des_information_architecture",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_e56fc2d34353",
+   "title": "index",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/alphagov/govuk-design-system/blob/5f31aa7e06a2d9324e6fd4289eeaf815c4a00d46/src/patterns/page-not-found-pages/index.md",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_e56fc2d34353",
+   "covers": [
+    {
+     "skill": "des_error_identification",
+     "w": 0.3
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_ebfcee125453",
+   "title": "index",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://github.com/alphagov/govuk-design-system/blob/5f31aa7e06a2d9324e6fd4289eeaf815c4a00d46/src/patterns/contact-a-department-or-service-team/index.md",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_ebfcee125453",
+   "covers": [
+    {
+     "skill": "des_tool_and_capability_descriptions",
+     "w": 0.3
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_fdbe9bde0d68",
+   "title": "index",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://github.com/alphagov/govuk-design-system/blob/5f31aa7e06a2d9324e6fd4289eeaf815c4a00d46/src/patterns/service-unavailable-pages/index.md",
+   "licence": "OGL-UK-3.0",
+   "from_source": "xsrc_fdbe9bde0d68",
+   "covers": [
+    {
+     "skill": "des_error_identification",
+     "w": 0.3
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

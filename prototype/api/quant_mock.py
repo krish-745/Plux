@@ -212,9 +212,11 @@ def _check_form(form: Form, attempt: dict) -> None:
 def _validate_action(form: Form, action: Step) -> dict:
     objective = form.objective
     if action.step < len(objective) and isinstance(action, Answer):
-        value = _answer_value(form.release.question(objective[action.step]["id"]), action.response)
+        item_id = objective[action.step]["id"]
+        value = _answer_value(form.release.question(item_id), action.response)
         if isinstance(value, Fraction):
-            value = str(Decimal(value.numerator) / Decimal(value.denominator))
+            key = form.release.supply.items[item_id].key
+            value = str(value) if key.rational is not None else str(Decimal(value.numerator) / Decimal(value.denominator))
         return {"response": value}
     if len(objective) <= action.step < len(objective) + form.scenario["turns"] and isinstance(action, Quote):
         if action.bid >= action.ask:

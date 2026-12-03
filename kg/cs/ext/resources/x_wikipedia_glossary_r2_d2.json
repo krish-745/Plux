@@ -1,0 +1,29 @@
+{
+ "course": {
+  "id": "x_wikipedia_glossary_r2_d2",
+  "name": "Wikipedia glossary R2 (D2 - Computer architecture)",
+  "item": "wikipedia:glossary_r2_d2"
+ },
+ "resources": [
+  {
+   "id": "r_fc5030fccc28",
+   "title": "Addressing mode",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Addressing_mode",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_fc5030fccc28",
+   "covers": [
+    {
+     "skill": "dma",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

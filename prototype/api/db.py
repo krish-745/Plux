@@ -286,6 +286,7 @@ def ensure_ready() -> dict:
             loader.fill_verified_source_metadata(conn)
             loader.remove_held_generated_items(conn)
             loader.activate_bank_v39(conn, SEED)
+            loader.activate_quant_bank(conn, SEED)
             if added_questions:
                 cs_counts = counts.setdefault("cs", {})
                 cs_counts["kg_questions"] = cs_counts.get("kg_questions", 0) + added_questions

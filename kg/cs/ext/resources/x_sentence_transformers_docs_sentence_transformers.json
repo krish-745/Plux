@@ -914,6 +914,33 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_e74d88c7cd0c",
+   "title": "examples",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/huggingface/sentence-transformers/blob/688fd663e7b242f41f3f62296d08c69937efeb00/docs/sentence_transformer/training/examples.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e74d88c7cd0c",
+   "covers": [
+    {
+     "skill": "x_sentence_embeddings",
+     "w": 0.45
+    },
+    {
+     "skill": "x_hugging_face_transformers",
+     "w": 0.2
+    },
+    {
+     "skill": "x_nlp_tasks_classification",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

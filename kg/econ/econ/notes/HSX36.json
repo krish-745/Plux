@@ -784,5 +784,118 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_hsx36_4e77fd_dfea8acb",
+  "course_id": "HSX36",
+  "from_source": "src_4e77fd3cc40f",
+  "title": "Roles of government and market in economy",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "government_and_markets",
+    "w": 0.8
+   },
+   {
+    "skill": "alternative_economic_systems",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_672010_44aef984",
+  "course_id": "HSX36",
+  "from_source": "src_6720107c84aa",
+  "title": "Comparing mixed economy and market socialism",
+  "pages": [
+   8
+  ],
+  "covers": [
+   {
+    "skill": "alternative_economic_systems",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_672010_7c2567ab",
+  "course_id": "HSX36",
+  "from_source": "src_6720107c84aa",
+  "title": "Market, command, mixed, and market socialism systems",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "covers": [
+   {
+    "skill": "alternative_economic_systems",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx36_fefb28_2829484e",
+  "course_id": "HSX36",
+  "from_source": "src_fefb287016a4",
+  "title": "Macroeconomic price adjustment in AD-AS model",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "price_adjustment_mechanism",
+    "w": 0.6
+   },
+   {
+    "skill": "macro_equilibrium",
+    "w": 0.2
+   },
+   {
+    "skill": "aggregate_supply",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

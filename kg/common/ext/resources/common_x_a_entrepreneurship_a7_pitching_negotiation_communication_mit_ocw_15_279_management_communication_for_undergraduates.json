@@ -1,0 +1,89 @@
+{
+ "course": {
+  "id": "common_x_a_entrepreneurship_a7_pitching_negotiation_communication_mit_ocw_15_279_management_communication_for_undergraduates",
+  "name": "MIT OCW 15.279 Management Communication for Undergraduates",
+  "item": "A_Entrepreneurship/A7_Pitching_negotiation_communication/MIT OCW 15.279 Management Communication for Undergraduates"
+ },
+ "resources": [
+  {
+   "id": "common_r_1f57d3e17e0d",
+   "title": "Lecture 17 and 18: Cross-Cultural Communication",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/15-279-management-communication-for-undergraduates-fall-2012/resources/mit15_279f12_lec17and18/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.279 Management Communication for Undergraduates, Fall 2012. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_1f57d3e17e0d",
+   "covers": [
+    {
+     "skill": "intercultural_neutral_language",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_370aa4351004",
+   "title": "Lecture 13: Team Reports and Presentations",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/15-279-management-communication-for-undergraduates-fall-2012/resources/mit15_279f12_lec13/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.279 Management Communication for Undergraduates, Fall 2012. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_370aa4351004",
+   "covers": [
+    {
+     "skill": "presentations",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_4556a746e20d",
+   "title": "Rubric: Professional Presentations",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/15-279-management-communication-for-undergraduates-fall-2012/resources/mit15_279f12_rubrcprsnt/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.279 Management Communication for Undergraduates, Fall 2012. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_4556a746e20d",
+   "covers": [
+    {
+     "skill": "presentations",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_fe71b901cddd",
+   "title": "Lectures 3 and 4: Giving Presentations",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/15-279-management-communication-for-undergraduates-fall-2012/resources/mit15_279f12_lec03and04/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.279 Management Communication for Undergraduates, Fall 2012. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_fe71b901cddd",
+   "covers": [
+    {
+     "skill": "presentations",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

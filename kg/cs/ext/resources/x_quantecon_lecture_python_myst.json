@@ -926,6 +926,71 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_93555745ad4c",
+   "title": "troubleshooting",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/troubleshooting.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_93555745ad4c",
+   "covers": [
+    {
+     "skill": "x_python_for_ml_jupyter",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6d622fbd146",
+   "title": "inventory q",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/inventory_q.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a6d622fbd146",
+   "covers": [
+    {
+     "skill": "x_scikit_learn",
+     "w": 0.3
+    },
+    {
+     "skill": "supervised_vs_unsupervised",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5cc9d16428b",
+   "title": "genetic classifier",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/QuantEcon/lecture-python.myst/blob/f6d51df8cca856e4978d6ca353efe90e84f6ed63/lectures/genetic_classifier.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f5cc9d16428b",
+   "covers": [
+    {
+     "skill": "x_scikit_learn",
+     "w": 0.3
+    },
+    {
+     "skill": "supervised_vs_unsupervised",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

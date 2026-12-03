@@ -1,0 +1,662 @@
+[
+ {
+  "id": "n_mex40_0cbf05_266226f6",
+  "course_id": "MEX40",
+  "from_source": "src_0cbf0588a0b9",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cfd_solution_techniques_tradeoffs",
+    "w": 0.5
+   },
+   {
+    "skill": "fdm_unsteady_discretisation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_0dcc26_456cc5c3",
+  "course_id": "MEX40",
+  "from_source": "src_0dcc260f78e4",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "difference_error_analysis",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_191ed6_909af09d",
+  "course_id": "MEX40",
+  "from_source": "src_191ed6c916d6",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fdm_unsteady_discretisation",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_253e00_d1d24eb7",
+  "course_id": "MEX40",
+  "from_source": "src_253e00f4f55a",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "difference_error_analysis",
+    "w": 0.5
+   },
+   {
+    "skill": "fdm_unsteady_discretisation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_27b1bc_ac9a1c1e",
+  "course_id": "MEX40",
+  "from_source": "src_27b1bcc2f83d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fdm_steady_linear_system",
+    "w": 0.5
+   },
+   {
+    "skill": "cfd_boundary_conditions_flow",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_2f959a_c3a2410e",
+  "course_id": "MEX40",
+  "from_source": "src_2f959a7b3158",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "jacobi_gauss_seidel_iteration",
+    "w": 0.5
+   },
+   {
+    "skill": "fdm_steady_linear_system",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_3272cd_f25f9add",
+  "course_id": "MEX40",
+  "from_source": "src_3272cdc793bb",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fvm_control_volume_balance",
+    "w": 0.5
+   },
+   {
+    "skill": "navier_stokes_newtonian_flow",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_328893_e327c54f",
+  "course_id": "MEX40",
+  "from_source": "src_3288931fc5bb",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fvm_control_volume_balance",
+    "w": 0.5
+   },
+   {
+    "skill": "fvm_diffusion_flux",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_33eebb_8a2b3182",
+  "course_id": "MEX40",
+  "from_source": "src_33eebbde96f5",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fdm_von_neumann_stability",
+    "w": 0.5
+   },
+   {
+    "skill": "difference_error_analysis",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_39e98d_fb7c5e2c",
+  "course_id": "MEX40",
+  "from_source": "src_39e98d6b2c86",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "difference_error_analysis",
+    "w": 0.5
+   },
+   {
+    "skill": "pde_classification_elliptic_parabolic_hyperbolic",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_40ee6c_c2287cb6",
+  "course_id": "MEX40",
+  "from_source": "src_40ee6c753eaf",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "navier_stokes_newtonian_flow",
+    "w": 0.5
+   },
+   {
+    "skill": "fdm_explicit_scheme",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_4f42d2_8df38ef4",
+  "course_id": "MEX40",
+  "from_source": "src_4f42d268c3e7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cfd_boundary_conditions_flow",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_6c4635_1c98ae2b",
+  "course_id": "MEX40",
+  "from_source": "src_6c4635d80617",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fdm_implicit_scheme",
+    "w": 0.5
+   },
+   {
+    "skill": "fvm_unsteady_terms",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_76cbfd_fe6f59ac",
+  "course_id": "MEX40",
+  "from_source": "src_76cbfdf6a7c5",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fdm_implicit_scheme",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_78ac89_75c42bd9",
+  "course_id": "MEX40",
+  "from_source": "src_78ac89d3547f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fdm_implicit_scheme",
+    "w": 0.5
+   },
+   {
+    "skill": "navier_stokes_newtonian_flow",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_7c1b76_481e9fac",
+  "course_id": "MEX40",
+  "from_source": "src_7c1b76da128e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cfd_solution_techniques_tradeoffs",
+    "w": 0.5
+   },
+   {
+    "skill": "cfd_solution_steps",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_7de832_4a9131fa",
+  "course_id": "MEX40",
+  "from_source": "src_7de832521cc8",
+  "title": "C++ Gauss-Seidel relaxation implementation",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "jacobi_gauss_seidel_iteration",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_80aeb8_a3d5834e",
+  "course_id": "MEX40",
+  "from_source": "src_80aeb872f12e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fvm_unsteady_terms",
+    "w": 0.5
+   },
+   {
+    "skill": "fvm_diffusion_flux",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_89c57a_9ef6ec9a",
+  "course_id": "MEX40",
+  "from_source": "src_89c57a8d1150",
+  "title": "Python Gauss-Seidel and relaxation solver",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "jacobi_gauss_seidel_iteration",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_8c247b_4e1820b7",
+  "course_id": "MEX40",
+  "from_source": "src_8c247b2743f3",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fvm_simple_algorithm",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_8dc7d1_e414cf02",
+  "course_id": "MEX40",
+  "from_source": "src_8dc7d155ec35",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fdm_unsteady_discretisation",
+    "w": 0.5
+   },
+   {
+    "skill": "fdm_steady_linear_system",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_912012_839d0fbd",
+  "course_id": "MEX40",
+  "from_source": "src_912012e80a75",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fdm_implicit_scheme",
+    "w": 0.5
+   },
+   {
+    "skill": "fdm_explicit_scheme",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_990936_f27a20fd",
+  "course_id": "MEX40",
+  "from_source": "src_990936e282c4",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fdm_implicit_scheme",
+    "w": 0.5
+   },
+   {
+    "skill": "cfd_solution_steps",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_b50cd2_4ccb8f32",
+  "course_id": "MEX40",
+  "from_source": "src_b50cd2c24283",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fvm_unsteady_terms",
+    "w": 0.5
+   },
+   {
+    "skill": "fdm_von_neumann_stability",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_be4ba6_824fe5f6",
+  "course_id": "MEX40",
+  "from_source": "src_be4ba650f1a7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fdm_implicit_scheme",
+    "w": 0.5
+   },
+   {
+    "skill": "fvm_unsteady_terms",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_c2e01f_4726d9aa",
+  "course_id": "MEX40",
+  "from_source": "src_c2e01f3e08be",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "fdm_von_neumann_stability",
+    "w": 0.5
+   },
+   {
+    "skill": "fdm_steady_linear_system",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_db90b5_7f81862c",
+  "course_id": "MEX40",
+  "from_source": "src_db90b5c07559",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "jacobi_gauss_seidel_iteration",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_de4b14_7900ed44",
+  "course_id": "MEX40",
+  "from_source": "src_de4b14f1cfc5",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "navier_stokes_newtonian_flow",
+    "w": 0.5
+   },
+   {
+    "skill": "fdm_implicit_scheme",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_mex40_e9945e_4e0096a8",
+  "course_id": "MEX40",
+  "from_source": "src_e9945e2c323b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "navier_stokes_newtonian_flow",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

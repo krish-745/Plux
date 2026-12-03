@@ -1161,5 +1161,237 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_hsx42_00253c_b97fc074",
+  "course_id": "HSX42",
+  "from_source": "src_00253c57618b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "open_economy_is_lm_policy",
+    "w": 0.5
+   },
+   {
+    "skill": "open_economy_is_curve",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_3bb99d_77161990",
+  "course_id": "HSX42",
+  "from_source": "src_3bb99d112cf8",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "uncovered_interest_parity",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_79f920_80f64f26",
+  "course_id": "HSX42",
+  "from_source": "src_79f92093df69",
+  "title": "e = 0) is the",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "open_economy_is_curve",
+    "w": 0.5
+   },
+   {
+    "skill": "unemployment_stylised_facts",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_79f920_d1c7699f",
+  "course_id": "HSX42",
+  "from_source": "src_79f92093df69",
+  "title": "e = 0) to PC (P # e",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "open_economy_is_curve",
+    "w": 0.5
+   },
+   {
+    "skill": "open_economy_is_lm_policy",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_9b3472_9ac4abe5",
+  "course_id": "HSX42",
+  "from_source": "src_9b3472145af6",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "open_economy_is_curve",
+    "w": 0.5
+   },
+   {
+    "skill": "open_economy_income_equilibrium",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_c1e271_d595f253",
+  "course_id": "HSX42",
+  "from_source": "src_c1e2718b6bce",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "unemployment_stylised_facts",
+    "w": 0.5
+   },
+   {
+    "skill": "open_economy_is_curve",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_d1d468_c35a5f96",
+  "course_id": "HSX42",
+  "from_source": "src_d1d4682c2c7d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "open_economy_is_curve",
+    "w": 0.5
+   },
+   {
+    "skill": "investment_present_value",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_d92ce1_728ef540",
+  "course_id": "HSX42",
+  "from_source": "src_d92ce136e66b",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "solow_model_steady_state",
+    "w": 0.5
+   },
+   {
+    "skill": "open_economy_is_curve",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_e3f0d7_8d62abe4",
+  "course_id": "HSX42",
+  "from_source": "src_e3f0d7110d7e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "uncovered_interest_parity",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx42_fde376_da161a8e",
+  "course_id": "HSX42",
+  "from_source": "src_fde376171f09",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "unemployment_stylised_facts",
+    "w": 0.5
+   },
+   {
+    "skill": "open_economy_is_curve",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

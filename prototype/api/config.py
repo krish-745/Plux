@@ -8,11 +8,16 @@ fetch would be an outbound call.
 from __future__ import annotations
 
 import os
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]  # the repo root
 PROTO = ROOT / "prototype"
+
+# Settings also load in entry points that do not import the retrieval module.
+sys.path.insert(0, str(ROOT / "kb" / "src"))
+from kb import vectors as kb_vectors  # noqa: E402
 
 os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
@@ -218,7 +223,7 @@ def get_door_settings() -> DoorSettings:
         llm_max_retries=int(env("LLM_MAX_RETRIES", "2")),
         llm_daily_cap=int(env("LLM_DAILY_CAP", "500")),
         llm_reasoning_effort=effort if effort in EFFORTS else "",
-        llm_effort_by_call=_effort_map(env("LLM_EFFORT_BY_CALL", "route=low,chat_summarize=low,memory_extract=low")),
+        llm_effort_by_call=_effort_map(env("LLM_EFFORT_BY_CALL", "turn=low,side_question=low,reply=low,explain=low,hint=low,route=low,guard=low,rerank=low,onboard_fill=low,memory_extract=low,chat_summarize=low,admin_digest=low,course_draft=low,preflight=low")),
         llm_model_by_call=_model_map(env("LLM_MODEL_BY_CALL", "")),
         llm_send_temperature=p1.llm_send_temperature,
         openrouter_data_collection=env("OPENROUTER_DATA_COLLECTION", "deny"),
@@ -311,7 +316,7 @@ def get_memory_settings() -> MemorySettings:
         # the size stream 4 settled (EMBEDDING_DIMENSIONS, 256 on 2.5), so memory's key matches kg_vectors.model
         embedding_dim=max(64, _int_env("EMBEDDING_DIMENSIONS", _int_env("EMBEDDING_DIM", 1024))),
         retrieval=(env("MEMORY_RETRIEVAL") or "fts").strip().lower(),
-        embed_timeout_ms=max(50, _int_env("EMBED_TIMEOUT_MS", 1200)),  # 2026-11-30, OpenRouter large@256: p50 634, p90 749, p95 1110 ms
+        embed_timeout_ms=kb_vectors.embed_timeout_ms(),  # DECISIONS F3: shared KB and memory embedding budget
         sim_floor=f("MEMORY_SIM_FLOOR", 0.30),
         dup_cos=f("MEMORY_DUP_COS", 0.88),
         memory_wait_ms=max(0, _int_env("MEMORY_WAIT_MS", 150)),

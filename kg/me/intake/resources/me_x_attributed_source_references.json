@@ -1,0 +1,4660 @@
+{
+ "course": {
+  "id": "me_x_attributed_source_references",
+  "name": "Attributed source references"
+ },
+ "resources": [
+  {
+   "id": "me_r_770d7b5496fd",
+   "title": "Environmentally sustainable services",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://www.gov.uk/service-manual/design/environmentally-sustainable-services",
+   "licence": "OGL-UK-3.0",
+   "nc": false,
+   "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "carbon_emissions_per_kwh",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_673fb085b6e1",
+   "title": "lightning talks",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/openpracticelibrary/openpracticelibrary/blob/ebf9ea6e84432787098c47a91fc3bb3e41817840/src/pages/practice/lightning-talks.md",
+   "licence": "CC-BY-4.0",
+   "nc": false,
+   "attribution": "Open Practice Library (github.com/openpracticelibrary/openpracticelibrary), CC-BY-4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "technical_slide_design",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_25658a523afd",
+   "title": "writing",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/contribute/docs/writing.md",
+   "licence": "CC-BY-3.0",
+   "nc": false,
+   "attribution": "Flutter documentation (github.com/flutter/website), CC-BY-3.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "technical_grammar_style_editing",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_6166353d8d6e",
+   "title": "faq",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/flutter/website/blob/acea4202cfbaa99aa520a154b34603cd420776ae/sites/docs/src/content/perf/faq.md",
+   "licence": "CC-BY-3.0",
+   "nc": false,
+   "attribution": "Flutter documentation (github.com/flutter/website), CC-BY-3.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dynamometer_power_endurance_testing",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_c75988a3adad",
+   "title": "TOP004",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://github.com/TheOdinProject/curriculum/blob/174e7adb5eb233c02b5c75ea7fe2f56c4b40213c/markdownlint/docs/TOP004.md",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "The Odin Project curriculum (github.com/TheOdinProject/curriculum), CC-BY-NC-SA-4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "technical_heading_organization",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_c20a7641de4f",
+   "title": "1. Vectors and Matrices",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/1.-vectors-and-matrices/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.02SC Multivariable Calculus, Fall 2010. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.3
+    },
+    {
+     "skill": "determinants",
+     "w": 0.2
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.2
+    },
+    {
+     "skill": "span_linear_independence",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_218821af2083",
+   "title": "Practice Exam",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/1.-vectors-and-matrices/exam-1/practice-exam/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.02SC Multivariable Calculus, Fall 2010. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    },
+    {
+     "skill": "determinants",
+     "w": 0.2
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_231de832b9f6",
+   "title": "Session 22: Review of Topics",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/1.-vectors-and-matrices/exam-1/session-22-review-of-topics/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.02SC Multivariable Calculus, Fall 2010. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "determinants",
+     "w": 0.2
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.2
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_d7df2504925a",
+   "title": "Session 23: Review of Problems",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/1.-vectors-and-matrices/exam-1/session-23-review-of-problems/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.02SC Multivariable Calculus, Fall 2010. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.2
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_f1269e988762",
+   "title": "Part A: Vectors, Determinants and Planes",
+   "role": "teach",
+   "ord": 174,
+   "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/1.-vectors-and-matrices/part-a-vectors-determinants-and-planes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.02SC Multivariable Calculus, Fall 2010. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "span_linear_independence",
+     "w": 0.3
+    },
+    {
+     "skill": "basis_dimension",
+     "w": 0.2
+    },
+    {
+     "skill": "determinants",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_5ac41ccf2cf0",
+   "title": "Part B: Matrices and Systems of Equations",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/1.-vectors-and-matrices/part-b-matrices-and-systems-of-equations/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.02SC Multivariable Calculus, Fall 2010. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_inverse",
+     "w": 0.2
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_b3919db17b61",
+   "title": "Part C: Parametric Equations for Curves",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/1.-vectors-and-matrices/part-c-parametric-equations-for-curves/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.02SC Multivariable Calculus, Fall 2010. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "parametric_polynomial_curves",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_20ef942e469e",
+   "title": "2. Partial Derivatives",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/2.-partial-derivatives/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.02SC Multivariable Calculus, Fall 2010. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "partial_derivatives",
+     "w": 0.4
+    },
+    {
+     "skill": "critical_points_hessian_test",
+     "w": 0.2
+    },
+    {
+     "skill": "multivariable_chain_rule",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_8ef843a2b38a",
+   "title": "Session 45: Review of Topics",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/2.-partial-derivatives/exam-2/session-45-review-of-topics/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.02SC Multivariable Calculus, Fall 2010. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "partial_derivatives",
+     "w": 0.3
+    },
+    {
+     "skill": "lagrange_multipliers",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_2e0f98b562fa",
+   "title": "Session 46: Review of Problems",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/2.-partial-derivatives/exam-2/session-46-review-of-problems/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.02SC Multivariable Calculus, Fall 2010. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "partial_derivatives",
+     "w": 0.3
+    },
+    {
+     "skill": "lagrange_multipliers",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_17f5d9960b54",
+   "title": "3. Double Integrals and Line Integrals in the Plane",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/3.-double-integrals-and-line-integrals-in-the-plane/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.02SC Multivariable Calculus, Fall 2010. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 0.4
+    },
+    {
+     "skill": "change_variables_integration",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_79a8b15964b4",
+   "title": "4. Triple Integrals and Surface Integrals in 3-Space",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/4.-triple-integrals-and-surface-integrals-in-3-space/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.02SC Multivariable Calculus, Fall 2010. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 0.4
+    },
+    {
+     "skill": "area_volume_applications",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_04ae35760e52",
+   "title": "Session 100: Unit 2 Review",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/final-exam-1/review/session-100-unit-2-review/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.02SC Multivariable Calculus, Fall 2010. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "lagrange_multipliers",
+     "w": 0.2
+    },
+    {
+     "skill": "multiple_integrals",
+     "w": 0.2
+    },
+    {
+     "skill": "partial_derivatives",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_f31e497788db",
+   "title": "Session 101: Unit 3 Review",
+   "role": "teach",
+   "ord": 178,
+   "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/final-exam-1/review/session-101-unit-3-review/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.02SC Multivariable Calculus, Fall 2010. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 0.3
+    },
+    {
+     "skill": "change_variables_integration",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_57475a104ae8",
+   "title": "Session 102: Unit 4 Review",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/final-exam-1/review/session-102-unit-4-review/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.02SC Multivariable Calculus, Fall 2010. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "area_volume_applications",
+     "w": 0.3
+    },
+    {
+     "skill": "multiple_integrals",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_f2df2cc07689",
+   "title": "Session 99: Unit 1 Review",
+   "role": "teach",
+   "ord": 177,
+   "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/pages/final-exam-1/review/session-99-unit-1-review/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.02SC Multivariable Calculus, Fall 2010. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "basis_dimension",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.2
+    },
+    {
+     "skill": "partial_derivatives",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_c5e731046504",
+   "title": "Final Exam",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/final-exam/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.03SC Differential Equations, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "exact_equations_integrating_factor",
+     "w": 0.3
+    },
+    {
+     "skill": "separable_linear_first_order",
+     "w": 0.3
+    },
+    {
+     "skill": "homogeneous_constant_coeff",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_379bf7441e61",
+   "title": "Unit I: First Order Differential Equations",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.03SC Differential Equations, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "separable_linear_first_order",
+     "w": 0.5
+    },
+    {
+     "skill": "exact_equations_integrating_factor",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_3b8e7f008cfd",
+   "title": "Exam 1",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/exam-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.03SC Differential Equations, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "exact_equations_integrating_factor",
+     "w": 0.3
+    },
+    {
+     "skill": "separable_linear_first_order",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_f6ac7299883b",
+   "title": "Geometric Methods",
+   "role": "teach",
+   "ord": 181,
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/geometric-methods/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.03SC Differential Equations, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "separable_linear_first_order",
+     "w": 0.3
+    },
+    {
+     "skill": "ode_systems",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_d9f3a627dd12",
+   "title": "Linear vs. Nonlinear",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/linear-vs--nonlinear/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.03SC Differential Equations, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "ode_systems",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_aa3e7fcf1338",
+   "title": "Numerical Methods",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/numerical-methods/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.03SC Differential Equations, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "picard_iteration",
+     "w": 0.3
+    },
+    {
+     "skill": "separable_linear_first_order",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_c965cb233058",
+   "title": "Sinusoidal Functions",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-i-first-order-differential-equations/sinusoidal-functions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.03SC Differential Equations, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "bessel_functions",
+     "w": 0.3
+    },
+    {
+     "skill": "special_matrices",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_ae31359a212c",
+   "title": "Unit II: Second Order Constant Coefficient Linear Equations",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-ii-second-order-constant-coefficient-linear-equations/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.03SC Differential Equations, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "homogeneous_constant_coeff",
+     "w": 0.4
+    },
+    {
+     "skill": "ode_systems",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_8d7684e45525",
+   "title": "Exam 3",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/exam-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.03SC Differential Equations, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "ode_systems",
+     "w": 0.3
+    },
+    {
+     "skill": "homogeneous_constant_coeff",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_5e3401a6b60b",
+   "title": "Unit IV: First-order Systems",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.03SC Differential Equations, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "ode_systems",
+     "w": 0.4
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_3632899f3f5e",
+   "title": "Linear Systems",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/linear-systems-introduction/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.03SC Differential Equations, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.4
+    },
+    {
+     "skill": "ode_systems",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_4d5ae77380c8",
+   "title": "Linearization Near Critical Points",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/linearization-near-critical-points/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.03SC Differential Equations, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    },
+    {
+     "skill": "ode_systems",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_18d5a19491a8",
+   "title": "Matrix Exponentials",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/matrix-exponentials/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.03SC Differential Equations, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_281e559463da",
+   "title": "Nonlinear Systems",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/nonlinear-systems/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.03SC Differential Equations, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "ode_systems",
+     "w": 0.4
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_39365bff2573",
+   "title": "Qualitative Behavior: Phase Portraits",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iv-first-order-systems/qualitative-behavior-phase-portraits/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.03SC Differential Equations, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    },
+    {
+     "skill": "ode_systems",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_3ae4ca7f1905",
+   "title": "Assignments",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://ocw.mit.edu/courses/2-087-engineering-math-differential-equations-and-linear-algebra-fall-2014/pages/assignments/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.087 Engineering Math: Differential Equations and Linear Algebra, Fall 2014. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "homogeneous_constant_coeff",
+     "w": 0.4
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_ca4239f2e696",
+   "title": "Exams",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://ocw.mit.edu/courses/2-087-engineering-math-differential-equations-and-linear-algebra-fall-2014/pages/exams/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.087 Engineering Math: Differential Equations and Linear Algebra, Fall 2014. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "homogeneous_constant_coeff",
+     "w": 0.3
+    },
+    {
+     "skill": "ode_systems",
+     "w": 0.3
+    },
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_ffb1c484fcb2",
+   "title": "MATLAB Scripts",
+   "role": "teach",
+   "ord": 185,
+   "url": "https://ocw.mit.edu/courses/2-087-engineering-math-differential-equations-and-linear-algebra-fall-2014/pages/matlab-scripts/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.087 Engineering Math: Differential Equations and Linear Algebra, Fall 2014. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    },
+    {
+     "skill": "sfd_bmd",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_81549f0aff42",
+   "title": "Related Resources",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://ocw.mit.edu/courses/2-087-engineering-math-differential-equations-and-linear-algebra-fall-2014/pages/related-resources/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.087 Engineering Math: Differential Equations and Linear Algebra, Fall 2014. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.4
+    },
+    {
+     "skill": "ode_systems",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_3a574d7aafe9",
+   "title": "Calendar",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://ocw.mit.edu/courses/2-087-engineering-math-differential-equations-and-linear-algebra-fall-2014/pages/calendar/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.087 Engineering Math: Differential Equations and Linear Algebra, Fall 2014. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "homogeneous_constant_coeff",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.2
+    },
+    {
+     "skill": "ode_systems",
+     "w": 0.2
+    },
+    {
+     "skill": "separable_linear_first_order",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_65a020520b68",
+   "title": "Syllabus",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://ocw.mit.edu/courses/2-087-engineering-math-differential-equations-and-linear-algebra-fall-2014/pages/syllabus/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.087 Engineering Math: Differential Equations and Linear Algebra, Fall 2014. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "eigenvalues_eigenvectors",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.2
+    },
+    {
+     "skill": "ode_systems",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_2f64e0b87567",
+   "title": "Online Textbook",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/online-textbook/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_d27fa6d95ba3",
+   "title": "Readings",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/readings/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_94ae0c2c565f",
+   "title": "Review: Vectors",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/review-vectors/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "me_r_a0bb75866811",
+   "title": "Week 1: Kinematics",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_83e540c9bfcc",
+   "title": "1.3 Displacement Vector in 1D",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/1-3-displacement-vector-in-1d/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "me_r_ca404fc228e8",
+   "title": "1.6 Derivatives",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/1-6-derivatives/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "riemann_integral",
+     "w": 0.4
+    },
+    {
+     "skill": "multiple_integrals",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_e656858c5a53",
+   "title": "1.7 Worked Example - Derivatives in Kinematics",
+   "role": "teach",
+   "ord": 168,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/1-7-worked-example-derivatives-in-kinematics/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "normal_tangential_components",
+     "w": 0.666667
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.2
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.133333
+    }
+   ]
+  },
+  {
+   "id": "me_r_402ad9ed4e66",
+   "title": "2.3 Worked Example - Acceleration from Position",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/2-3-worked-example-acceleration-from-position/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.3
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_220341b5b56f",
+   "title": "2.5 List of Useful Integrals",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/2-5-list-of-useful-integrals/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 0.3
+    },
+    {
+     "skill": "riemann_integral",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_72a2be0de037",
+   "title": "3.4 Projectile Motion",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/3-4-projectile-motion/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.4
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_bef79968a0bc",
+   "title": "PS.1.2 Shooting the Apple",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/ps-1-2-shooting-the-apple/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_a6826887faf6",
+   "title": "PS.1.3 Worked Example: Braking Car",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/ps-1-3-worked-example-braking-car/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_bce4efea0a3d",
+   "title": "PS.1.4 Sketch the Motion",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-1-kinematics/ps-1-4-sketch-the-motion/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_e020b500c14d",
+   "title": "Week 10: Rotational Motion",
+   "role": "teach",
+   "ord": 166,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "product_of_inertia",
+     "w": 0.37037
+    },
+    {
+     "skill": "second_moment_of_mass",
+     "w": 0.37037
+    },
+    {
+     "skill": "area_moment_of_inertia",
+     "w": 0.148148
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.111111
+    }
+   ]
+  },
+  {
+   "id": "me_r_f9b8c1e19fd5",
+   "title": "31.4 Worked Example - Atwood Machine",
+   "role": "teach",
+   "ord": 182,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/31-4-worked-example-atwood-machine/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_5a57989d80b5",
+   "title": "31.6 Non-Slip Condition",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/31-6-non-slip-condition/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.4
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_3fd6aaa0e52e",
+   "title": "Problem Set 10",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/problem-set-10/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dry_friction",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_22eb86ac421d",
+   "title": "PS.10.1 Blocks and Massive Pulley",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-10-rotational-motion/ps-10-1-blocks-and-massive-pulley/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_6ebcf04cc52a",
+   "title": "Week 11: Angular Momentum",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-11-angular-momentum/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "angular_momentum_rate_system",
+     "w": 0.588235
+    },
+    {
+     "skill": "dry_friction",
+     "w": 0.235294
+    },
+    {
+     "skill": "belt_friction",
+     "w": 0.176471
+    }
+   ]
+  },
+  {
+   "id": "me_r_dbe352b3ea66",
+   "title": "33.3 Summary So Far",
+   "role": "teach",
+   "ord": 165,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-11-angular-momentum/33-3-summary-so-far/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.3
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_ccf6960fc31c",
+   "title": "Problem Set 11",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-11-angular-momentum/problem-set-11/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.3
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_90f7a1498e47",
+   "title": "Week 12: Rotations and Translation - Rolling",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-12-rotations-and-translation-rolling/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_2deafa04f95f",
+   "title": "Problem Set 12",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-12-rotations-and-translation-rolling/problem-set-12/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_b619ea8e96aa",
+   "title": "Week 2: Newton's Laws",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.3
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_4705585bae84",
+   "title": "5.2 Worked Example: Gravity Superposition",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/5-2-worked-example-gravity-superposition/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_9342d7284df2",
+   "title": "Problem Set 2",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/problem-set-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dry_friction",
+     "w": 0.4
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_ce25cfca22ea",
+   "title": "PS.2.1 Worked Example: Sliding Block",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/ps-2-1-worked-example-sliding-block/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dry_friction",
+     "w": 0.4
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_f191accdceb0",
+   "title": "PS.2.2 Worked Example: Pushing Stacked Blocks",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/ps-2-2-worked-example-pushing-stacked-blocks/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dry_friction",
+     "w": 0.4
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_ed537f007784",
+   "title": "PS.2.3 Window Washer Problem",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-2-newtons-laws/ps-2-3-window-washer-problem/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.4
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_3db984fb70fd",
+   "title": "Week 3: Circular Motion",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "polar_cylindrical_motion",
+     "w": 0.588235
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.235294
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.176471
+    }
+   ]
+  },
+  {
+   "id": "me_r_2d41429963b8",
+   "title": "10.1 Circular Motion – Acceleration",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/10-1-circular-motion-2013-acceleration/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_705535f52daf",
+   "title": "10.4 Review of Rotational Kinematics",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/10-4-review-of-rotational-kinematics/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_1f9f5b82c35f",
+   "title": "11.2 Worked Example - Car on a Banked Turn",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/11-2-worked-example-car-on-a-banked-turn/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_1b9eb1d7d760",
+   "title": "9.1 Uniform Circular Motion",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/9-1-uniform-circular-motion/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_0c73d0a9dca6",
+   "title": "9.3 Period and Frequency",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/9-3-period-and-frequency/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_829348949f43",
+   "title": "Problem Set 3",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/problem-set-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_ce8d73dcbbd5",
+   "title": "PS.3.1 Worked Example - Orbital Circular Motion",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-3-circular-motion/ps-3-1-worked-example-orbital-circular-motion/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_d31e747985a4",
+   "title": "Week 4: Drag Forces, Constraints and Continuous Systems",
+   "role": "teach",
+   "ord": 159,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-4-drag-forces-constraints-and-continuous-systems/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.3
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_45dcbe3cc05b",
+   "title": "Problem Set 4",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-4-drag-forces-constraints-and-continuous-systems/problem-set-4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_00f5f07dc9a4",
+   "title": "Week 5: Momentum and Impulse",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_c873a3de9745",
+   "title": "15.3 Worked Example - Bouncing Ball",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/15-3-worked-example-bouncing-ball/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_4ac378b9bec3",
+   "title": "Problem Set 5",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-5-momentum-and-impulse/problem-set-5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_e38b0fc1583b",
+   "title": "Week 6: Continuous Mass Transfer",
+   "role": "teach",
+   "ord": 167,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-6-continuous-mass-transfer/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_18bc3ca464e7",
+   "title": "Problem Set 6",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-6-continuous-mass-transfer/problem-set-6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.3
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_b06f5f5d317a",
+   "title": "PS.6.1 Rocket Sled Problem",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-6-continuous-mass-transfer/ps-6-1-rocket-sled-problem/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_21d3a122dee6",
+   "title": "PS.6.2 Snowplow Problem",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-6-continuous-mass-transfer/ps-6-2-snowplow-problem/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_641036fe5dfa",
+   "title": "Week 7: Kinetic Energy and Work",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-7-kinetic-energy-and-work/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "multiple_integrals",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_223e96d96975",
+   "title": "20.6 Power",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-7-kinetic-energy-and-work/20-6-power/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_07443158194f",
+   "title": "Problem Set 7",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-7-kinetic-energy-and-work/problem-set-7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dry_friction",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.2
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_325f735215ef",
+   "title": "Week 8: Potential Energy and Energy Conservation",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-8-potential-energy-and-energy-conservation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_94d4a6a3866e",
+   "title": "Problem Set 8",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-8-potential-energy-and-energy-conservation/problem-set-8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_b08548119b0e",
+   "title": "Week 9: Collision Theory",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-9-collision-theory/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_d2a78a73f6e9",
+   "title": "27.5 Worked Example - Gravitational Slingshot",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-9-collision-theory/27-5-worked-example-gravitational-slingshot/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_706fd1a5cadd",
+   "title": "Problem Set 9",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/week-9-collision-theory/problem-set-9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_e9bba13e0109",
+   "title": "Syllabus",
+   "role": "teach",
+   "ord": 171,
+   "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/pages/syllabus/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 8.01SC Classical Mechanics, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.4
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.3
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_851326e41d08",
+   "title": "Pre-University Calculus - TU Delft OCW",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://ocw.tudelft.nl/courses/pre-university-calculus/?view=lectures&paging=4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Pre-university Calculus. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "critical_points_hessian_test",
+     "w": 0.3
+    },
+    {
+     "skill": "multiple_integrals",
+     "w": 0.3
+    },
+    {
+     "skill": "riemann_integral",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_1ae279573187",
+   "title": "1. Functions (Part 1) - TU Delft OCW",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.tudelft.nl/courses/pre-university-calculus/subjects/1-functions-part-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Pre-university Calculus. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "continuity_one_var",
+     "w": 0.3
+    },
+    {
+     "skill": "critical_points_hessian_test",
+     "w": 0.3
+    },
+    {
+     "skill": "riemann_integral",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_676dc56ce97a",
+   "title": "2. Functions (Part 2) - TU Delft OCW",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://ocw.tudelft.nl/courses/pre-university-calculus/subjects/2-functions-part-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Pre-university Calculus. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "continuity_one_var",
+     "w": 0.3
+    },
+    {
+     "skill": "critical_points_hessian_test",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_59b6ae39cac3",
+   "title": "3. Equations (Part 1) - TU Delft OCW",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://ocw.tudelft.nl/courses/pre-university-calculus/subjects/3-equations-part-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Pre-university Calculus. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    },
+    {
+     "skill": "exact_equations_integrating_factor",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_95fa734183af",
+   "title": "4. Equations (Part 2) - TU Delft OCW",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://ocw.tudelft.nl/courses/pre-university-calculus/subjects/4-equations-part-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Pre-university Calculus. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.3
+    },
+    {
+     "skill": "exact_equations_integrating_factor",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_4d4b95008286",
+   "title": "5. Differentiation - TU Delft OCW",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://ocw.tudelft.nl/courses/pre-university-calculus/subjects/5-differentiation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Pre-university Calculus. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "critical_points_hessian_test",
+     "w": 0.4
+    },
+    {
+     "skill": "continuity_one_var",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_4096a116dcfb",
+   "title": "6. Integration - TU Delft OCW",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://ocw.tudelft.nl/courses/pre-university-calculus/subjects/6-integration/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Pre-university Calculus. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 0.4
+    },
+    {
+     "skill": "riemann_integral",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_34c7a732c0e5",
+   "title": "Assignments",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/1-050-engineering-mechanics-i-fall-2007/pages/assignments/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 1.050 Engineering Mechanics I, Fall 2007. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.2
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    },
+    {
+     "skill": "normal_shear_stress",
+     "w": 0.2
+    },
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_cf991a5fa09c",
+   "title": "Problem Sets",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/pages/problem-sets2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 16.001 Unified Engineering: Materials and Structures, Fall 2021. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.2
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    },
+    {
+     "skill": "normal_shear_stress",
+     "w": 0.2
+    },
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_f226dbcfb32d",
+   "title": "Quizzes",
+   "role": "teach",
+   "ord": 176,
+   "url": "https://ocw.mit.edu/courses/16-001-unified-engineering-materials-and-structures-fall-2021/pages/quizzes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 16.001 Unified Engineering: Materials and Structures, Fall 2021. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.2
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    },
+    {
+     "skill": "normal_shear_stress",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_b41ee2bd21bb",
+   "title": "Assignments",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://ocw.mit.edu/courses/2-001-mechanics-materials-i-fall-2006/pages/assignments/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.001 Mechanics & Materials I, Fall 2006. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 0.3
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.3
+    },
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_66f0c73123ec",
+   "title": "Assignments",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-spring-2004/pages/assignments/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.002 Mechanics and Materials II, Spring 2004. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 0.3
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.3
+    },
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_fd8267fb4400",
+   "title": "Angular Momentum and Motion of Rotating Rigid Bodies",
+   "role": "teach",
+   "ord": 184,
+   "url": "https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/angular-momentum-and-motion-of-rotating-rigid-bodies/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.003SC Engineering Dynamics, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.2
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_04772db1dfc9",
+   "title": "Angular Momentum and Rotating Masses",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/angular-momentum-and-rotating-masses/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.003SC Engineering Dynamics, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_8e41a77fa0dc",
+   "title": "Angular Momentum and Torque",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/angular-momentum-and-torque/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.003SC Engineering Dynamics, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_221d96c99b1e",
+   "title": "Final Exam",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/final-exam/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.003SC Engineering Dynamics, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_9d5cd6178ff8",
+   "title": "Finding Equations of Motion for Rigid Body Rotation",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/finding-equations-of-motion-for-rigid-body-rotation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.003SC Engineering Dynamics, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_612f7742ebb4",
+   "title": "Free Body Diagrams and Fictitious Forces",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/free-body-diagrams-and-fictitious-forces/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.003SC Engineering Dynamics, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.4
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_ae9ebde83b88",
+   "title": "Newton's Laws, Vectors, and Reference Frames",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/newton2019s-laws-vectors-and-reference-frames/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.003SC Engineering Dynamics, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_02cf0ae8dedd",
+   "title": "Quiz 1",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/quiz-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.003SC Engineering Dynamics, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_1be9dd0e1cd3",
+   "title": "Quiz Review Lecture & Quiz 2",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/quiz-review-lecture-quiz-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.003SC Engineering Dynamics, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.3
+    },
+    {
+     "skill": "equivalent_force_systems",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_8ee1321cf3cf",
+   "title": "Vibration Analysis by Mode Superposition",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://ocw.mit.edu/courses/2-003sc-engineering-dynamics-fall-2011/pages/vibration-analysis-by-mode-superposition/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.003SC Engineering Dynamics, Fall 2011. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "fem_eigenvalue_formulation",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_12e9fe82dfce",
+   "title": "Assignments",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/pages/assignments/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.080J Structural Mechanics, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.4
+    },
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.3
+    },
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_a2d574ef5c15",
+   "title": "Instructor Insights",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/pages/instructor-insights/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.080J Structural Mechanics, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.5
+    },
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_98240d6595a8",
+   "title": "Lecture Notes",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/pages/lecture-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.080J Structural Mechanics, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.3
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_e91ad7fd8a3e",
+   "title": "Recitations",
+   "role": "teach",
+   "ord": 170,
+   "url": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/pages/recitations/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.080J Structural Mechanics, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.4
+    },
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.3
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_b556a37182f3",
+   "title": "Calendar",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/pages/calendar/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.080J Structural Mechanics, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.4
+    },
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.3
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_40ed77928947",
+   "title": "Syllabus",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/pages/syllabus/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.080J Structural Mechanics, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "principle_virtual_work",
+     "w": 0.526316
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.210526
+    },
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.157895
+    },
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.105263
+    }
+   ]
+  },
+  {
+   "id": "me_r_733fdf4af618",
+   "title": "Advanced Beam Theory - TU Delft OCW",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://ocw.tudelft.nl/courses/advanced-structural-analysis/subjects/advanced-beam-theory/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Advanced Structural Analysis. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.4
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_59ea32d1da6e",
+   "title": "Advanced Structural Analysis Basic II - TU Delft OCW",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://ocw.tudelft.nl/courses/advanced-structural-analysis/subjects/advanced-structural-analysis-basic-ii/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Advanced Structural Analysis. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.5
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_93b0ab3a6255",
+   "title": "Plate Theory III - TU Delft OCW",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://ocw.tudelft.nl/courses/advanced-structural-analysis/subjects/plate-theory-iii/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Advanced Structural Analysis. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "ritz_method",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_25b3c82d2469",
+   "title": "Advanced Structural Analysis Basics I - TU Delft OCW",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://ocw.tudelft.nl/courses/advanced-structural-analysis/subjects/subject-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Advanced Structural Analysis. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.4
+    },
+    {
+     "skill": "axially_loaded_members",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_3d09859a1507",
+   "title": "Aerospace Mechanics of Materials - TU Delft OCW",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://ocw.tudelft.nl/courses/aerospace-mechanics-of-materials/?view=readings&paging=2",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Aerospace Mechanics of Materials. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "axially_loaded_members",
+     "w": 0.4
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_d9b23a13b041",
+   "title": "Subjects - TU Delft OCW",
+   "role": "teach",
+   "ord": 162,
+   "url": "https://ocw.tudelft.nl/courses/aerospace-mechanics-of-materials/mechanics-subjects/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Aerospace Mechanics of Materials. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.3
+    },
+    {
+     "skill": "axially_loaded_members",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_75c5f1f487c6",
+   "title": "2. Axial Loaded Members - TU Delft OCW",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://ocw.tudelft.nl/courses/aerospace-mechanics-of-materials/mechanics-subjects/axial-loaded-members/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Aerospace Mechanics of Materials. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "axially_loaded_members",
+     "w": 0.7
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_85eeea2ffb63",
+   "title": "4. Bending Moment in Beams - TU Delft OCW",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://ocw.tudelft.nl/courses/aerospace-mechanics-of-materials/mechanics-subjects/bending-moment-in-beams/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Aerospace Mechanics of Materials. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.4
+    },
+    {
+     "skill": "sfd_bmd",
+     "w": 0.3
+    },
+    {
+     "skill": "normal_shear_stress",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_2a137f98902f",
+   "title": "6. Combined Loading - TU Delft OCW",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://ocw.tudelft.nl/courses/aerospace-mechanics-of-materials/mechanics-subjects/combined-loading/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Aerospace Mechanics of Materials. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.4
+    },
+    {
+     "skill": "normal_shear_stress",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_a34aa09d033f",
+   "title": "8. Deflection of Beams - TU Delft OCW",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://ocw.tudelft.nl/courses/aerospace-mechanics-of-materials/mechanics-subjects/deflection-of-beams/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Aerospace Mechanics of Materials. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.4
+    },
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.3
+    },
+    {
+     "skill": "sfd_bmd",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_0e562432a3c3",
+   "title": "5. Transverse Shear in Beams - TU Delft OCW",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.tudelft.nl/courses/aerospace-mechanics-of-materials/mechanics-subjects/quantum-spin-hall-effect/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Aerospace Mechanics of Materials. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "normal_shear_stress",
+     "w": 0.5
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_11a2bf6ca63c",
+   "title": "Review - TU Delft OCW",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.tudelft.nl/courses/aerospace-mechanics-of-materials/mechanics-subjects/review/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Aerospace Mechanics of Materials. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.3
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.3
+    },
+    {
+     "skill": "area_moment_of_inertia",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_19a9bbcd23d0",
+   "title": "1. Stress, Strain and Hooke's Law - TU Delft OCW",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.tudelft.nl/courses/aerospace-mechanics-of-materials/mechanics-subjects/stress-strain-and-hooke-law/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Aerospace Mechanics of Materials. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.5
+    },
+    {
+     "skill": "normal_shear_stress",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_2168efaf8b82",
+   "title": "7. Stress Transformations - TU Delft OCW",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://ocw.tudelft.nl/courses/aerospace-mechanics-of-materials/mechanics-subjects/stress-transformations/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Aerospace Mechanics of Materials. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "plane_stress_off_axis_transformation",
+     "w": 0.588235
+    },
+    {
+     "skill": "normal_shear_stress",
+     "w": 0.235294
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.176471
+    }
+   ]
+  },
+  {
+   "id": "me_r_ead04923ab76",
+   "title": "3. Torsion - TU Delft OCW",
+   "role": "teach",
+   "ord": 172,
+   "url": "https://ocw.tudelft.nl/courses/aerospace-mechanics-of-materials/mechanics-subjects/torsion/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Aerospace Mechanics of Materials. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "shaft_cutout_torsion",
+     "w": 0.555556
+    },
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.333333
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.111111
+    }
+   ]
+  },
+  {
+   "id": "me_r_bd0cbd64dc24",
+   "title": "Discrete Structures - TU Delft OCW",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://ocw.tudelft.nl/courses/buckling-of-structures/subjects/discrete-structures/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Buckling of Structures. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.4
+    },
+    {
+     "skill": "static_indeterminacy",
+     "w": 0.3
+    },
+    {
+     "skill": "equilibrium_equations",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_61c689234369",
+   "title": "Torsion (mechanics)",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://en.wikipedia.org/wiki/Torsion_(mechanics)",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "noncircular_section_torsion",
+     "w": 0.5
+    },
+    {
+     "skill": "saint_venant_prandtl_torsion",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "me_r_6e805b30086c",
+   "title": "Assignments",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://ocw.mit.edu/courses/2-000-how-and-why-machines-work-spring-2002/pages/assignments/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.000 How and Why Machines Work, Spring 2002. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "free_body_diagrams",
+     "w": 0.3
+    },
+    {
+     "skill": "force_vectors_moments",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_fbd5ef9fd7df",
+   "title": "Readings",
+   "role": "teach",
+   "ord": 183,
+   "url": "https://ocw.mit.edu/courses/2-72-elements-of-mechanical-design-spring-2009/pages/readings/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.72 Elements of Mechanical Design, Spring 2009. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "beams_frames_loading",
+     "w": 0.3
+    },
+    {
+     "skill": "torsion_circular_shafts",
+     "w": 0.3
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_2e70805d0eaf",
+   "title": "Assignments",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/2-800-tribology-fall-2004/pages/assignments/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.800 Tribology, Fall 2004. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dry_friction",
+     "w": 0.3
+    },
+    {
+     "skill": "belt_friction",
+     "w": 0.2
+    },
+    {
+     "skill": "wedge_screw_friction",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_f3626522ee0e",
+   "title": "Lecture Notes",
+   "role": "teach",
+   "ord": 179,
+   "url": "https://ocw.mit.edu/courses/2-800-tribology-fall-2004/pages/lecture-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.800 Tribology, Fall 2004. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dry_friction",
+     "w": 0.3
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_b509343e75f3",
+   "title": "Readings",
+   "role": "teach",
+   "ord": 133,
+   "url": "https://ocw.mit.edu/courses/2-800-tribology-fall-2004/pages/readings/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.800 Tribology, Fall 2004. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dry_friction",
+     "w": 0.3
+    },
+    {
+     "skill": "belt_friction",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_704258087439",
+   "title": "Study Materials",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://ocw.mit.edu/courses/2-800-tribology-fall-2004/pages/study-materials/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.800 Tribology, Fall 2004. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dry_friction",
+     "w": 0.3
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_c49e2fc7d849",
+   "title": "Calendar",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://ocw.mit.edu/courses/2-800-tribology-fall-2004/pages/calendar/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.800 Tribology, Fall 2004. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dry_friction",
+     "w": 0.3
+    },
+    {
+     "skill": "stress_strain_relation",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_b8ad45b2c8a3",
+   "title": "Syllabus",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://ocw.mit.edu/courses/2-800-tribology-fall-2004/pages/syllabus/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.800 Tribology, Fall 2004. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dry_friction",
+     "w": 0.3
+    },
+    {
+     "skill": "belt_friction",
+     "w": 0.2
+    },
+    {
+     "skill": "wedge_screw_friction",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_158d9cb3f14a",
+   "title": "Fatigue (material)",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikipedia.org/wiki/Fatigue_(material)",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "fatigue_sn_curve_metals",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_b758ab423936",
+   "title": "Boundary Layers, Separation, and Drag",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://ocw.mit.edu/courses/2-25-advanced-fluid-mechanics-fall-2013/pages/boundary-layers-separation-and-drag/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.25 Advanced Fluid Mechanics, Fall 2013. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "aero_wake_flow_separation",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_663a8247d7c3",
+   "title": "Activities - TU Delft OCW",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://ocw.tudelft.nl/courses/fluid-flow-heat-mass-transfer/subjects/activities/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "TU Delft OpenCourseWare, Fluid Flow, Heat and Mass Transfer. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "lab_emissivity_measurement",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_f64426b2419e",
+   "title": "Syllabus",
+   "role": "teach",
+   "ord": 180,
+   "url": "https://ocw.mit.edu/courses/2-051-introduction-to-heat-transfer-fall-2015/pages/syllabus/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.051 Introduction to Heat Transfer, Fall 2015. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "zeroth_law_thermal_equilibrium",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_0ab73c9decf0",
+   "title": "Convection (heat transfer)",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikipedia.org/wiki/Convection_(heat_transfer)",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "lab_convection_coefficients",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_7e39533544c0",
+   "title": "Exams",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://ocw.mit.edu/courses/2-830j-control-of-manufacturing-processes-sma-6303-spring-2008/pages/exams/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.830J Control of Manufacturing Processes (SMA 6303), Spring 2008. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "chi_square_tests",
+     "w": 0.3
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.3
+    },
+    {
+     "skill": "confidence_intervals",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_34546b845f1e",
+   "title": "Lecture Slides",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://ocw.mit.edu/courses/2-830j-control-of-manufacturing-processes-sma-6303-spring-2008/pages/lecture-slides/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.830J Control of Manufacturing Processes (SMA 6303), Spring 2008. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "sampling_distributions",
+     "w": 0.3
+    },
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.2
+    },
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.2
+    },
+    {
+     "skill": "normal_distribution",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_871b088767ab",
+   "title": "Readings",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://ocw.mit.edu/courses/2-830j-control-of-manufacturing-processes-sma-6303-spring-2008/pages/readings/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.830J Control of Manufacturing Processes (SMA 6303), Spring 2008. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.3
+    },
+    {
+     "skill": "sampling_distributions",
+     "w": 0.3
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_38f90392b327",
+   "title": "Calendar",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://ocw.mit.edu/courses/2-830j-control-of-manufacturing-processes-sma-6303-spring-2008/pages/calendar/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.830J Control of Manufacturing Processes (SMA 6303), Spring 2008. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "hypotheses_errors",
+     "w": 0.3
+    },
+    {
+     "skill": "sampling_distributions",
+     "w": 0.3
+    },
+    {
+     "skill": "chi_square_tests",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_988ac4350f6c",
+   "title": "Lecture Notes",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/pages/lecture-notes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.854 Introduction to Manufacturing Systems, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.3
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.3
+    },
+    {
+     "skill": "geometric_negative_binomial",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_3bcc99c21b6a",
+   "title": "Memorylessness in exponential and geometric random variables",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/pages/lecture-notes/memorylessness/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.854 Introduction to Manufacturing Systems, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "uniform_exponential",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_269552b768b6",
+   "title": "Notes on Covariance",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/pages/lecture-notes/notes-on-covariance/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.854 Introduction to Manufacturing Systems, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "expectation_variance",
+     "w": 0.5
+    },
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 0.3
+    }
+   ]
+  },
+  {
+   "id": "me_r_1a275ac266c1",
+   "title": "The Mysterious τ",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/pages/lecture-notes/the-mysterious-t/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.854 Introduction to Manufacturing Systems, Fall 2016. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "reliability_availability_mtbf",
+     "w": 0.588235
+    },
+    {
+     "skill": "uniform_exponential",
+     "w": 0.235294
+    },
+    {
+     "skill": "geometric_negative_binomial",
+     "w": 0.176471
+    }
+   ]
+  },
+  {
+   "id": "me_r_4b8fa3768998",
+   "title": "Why This Matters",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://ocw.mit.edu/courses/3-091-introduction-to-solid-state-chemistry-fall-2018/pages/why-this-matters-videos/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 3.091 Introduction to Solid-State Chemistry, Fall 2018. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "tidal_wave_energy",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_c7e1a6b0380c",
+   "title": "Crystal structure",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://en.wikipedia.org/wiki/Crystal_structure",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "laminate_symmetry_classification",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_d6842f158af3",
+   "title": "Forging",
+   "role": "teach",
+   "ord": 160,
+   "url": "https://en.wikipedia.org/wiki/Forging",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "hot_vs_cold_working",
+     "w": 0.5
+    },
+    {
+     "skill": "recovery_recrystallization",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "me_r_5b5533dd6652",
+   "title": "Heat treating",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://en.wikipedia.org/wiki/Heat_treating",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "martensitic_transformation",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_1cb726e573fd",
+   "title": "Sand casting",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://en.wikipedia.org/wiki/Sand_casting",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "casting_terminology_flask",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_d092b861e656",
+   "title": "Assignments",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/pages/assignments/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.086 Numerical Computation for Mechanical Engineers, Fall 2014. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.2
+    },
+    {
+     "skill": "multiple_integrals",
+     "w": 0.2
+    },
+    {
+     "skill": "point_estimation_unbiased",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_dbaf4d8dad30",
+   "title": "MATLAB Tutorials",
+   "role": "teach",
+   "ord": 164,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/pages/matlab-tutorials/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.086 Numerical Computation for Mechanical Engineers, Fall 2014. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.2
+    },
+    {
+     "skill": "ode_systems",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_790dc893d023",
+   "title": "Mini Quizzes",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/pages/mini-quizzes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.086 Numerical Computation for Mechanical Engineers, Fall 2014. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.3
+    },
+    {
+     "skill": "multiple_integrals",
+     "w": 0.2
+    },
+    {
+     "skill": "ode_systems",
+     "w": 0.2
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_7e6dfd49b66c",
+   "title": "Nutshells & GUIs",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/pages/nutshells-guis/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.086 Numerical Computation for Mechanical Engineers, Fall 2014. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.2
+    },
+    {
+     "skill": "multiple_integrals",
+     "w": 0.2
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_71c0f7e5e3ed",
+   "title": "Calendar",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/pages/calendar/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.086 Numerical Computation for Mechanical Engineers, Fall 2014. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.3
+    },
+    {
+     "skill": "ode_systems",
+     "w": 0.2
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_94aa2becacbd",
+   "title": "Syllabus",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/pages/syllabus/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 2.086 Numerical Computation for Mechanical Engineers, Fall 2014. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.3
+    },
+    {
+     "skill": "matrix_operations",
+     "w": 0.2
+    },
+    {
+     "skill": "ode_systems",
+     "w": 0.2
+    },
+    {
+     "skill": "probability_axioms",
+     "w": 0.2
+    }
+   ]
+  },
+  {
+   "id": "me_r_a36e0101f64d",
+   "title": "an introduction to plain language",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/an-introduction-to-plain-language.md",
+   "licence": "CC0-1.0",
+   "nc": false,
+   "attribution": "Digital.gov resources (incl. usability.gov material) (github.com/GSA/digitalgov.gov), CC0-1.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "clear_concise_writing_pitfalls",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_061bfa0e0a92",
+   "title": "interpolate",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/scipy/scipy/blob/1e2e5031529d8b2595fd868f1d52e973798eb54f/doc/source/tutorial/interpolate.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "SciPy Tutorial Documentation (repo) (github.com/scipy/scipy), BSD-3-Clause.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "cubic_spline_interpolation",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_c49d7f80c683",
+   "title": "data format",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://github.com/sktime/sktime/blob/d805c9ff38274b1b0c6afe52e5e2d06a957f0b95/docs/source/api_reference/data_format.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "sktime Time-Series ML Docs (github.com/sktime/sktime), BSD-3-Clause.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "abstract_extended_formats_templates",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_baf25dceaa6e",
+   "title": "Electronic band structure",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://en.wikipedia.org/wiki/Electronic_band_structure",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "band_gap_electronic_2d_materials",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_54f1f8069e0c",
+   "title": "Photodiode",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://en.wikipedia.org/wiki/Photodiode",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "solar_pv_cell_operation",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_4e4795ffaa37",
+   "title": "Vector calculus",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://en.wikipedia.org/wiki/Vector_calculus",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "tensor_fields_differentiation_divergence",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_abe75afc9a60",
+   "title": "Plasticity (physics)",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://en.wikipedia.org/wiki/Plasticity_(physics)",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "elastic_plastic_deformation",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_a3164a3b7202",
+   "title": "Reinforced concrete",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://en.wikipedia.org/wiki/Reinforced_concrete",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "fibre_reinforcement_materials",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_4ed46fa90997",
+   "title": "4.18: Example 4.7",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://eng.libretexts.org/Bookshelves/Civil_Engineering/Fundamentals_of_Foundation_Engineering_and_their_Applications_2e/04%3A_SETTLEMENT_OF_SHALLOW_FOUNDATIONS/4.18%3A_Example_4.7",
+   "licence": "CC-BY-4.0",
+   "nc": false,
+   "attribution": "George Kouretzis (CAUL), Fundamentals of Foundation Engineering and their Applications 2e, Engineering LibreTexts. CC BY 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "fem_constant_strain_triangle",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_e6ace0a49f3c",
+   "title": "6.42: Example 6.12",
+   "role": "teach",
+   "ord": 169,
+   "url": "https://eng.libretexts.org/Bookshelves/Civil_Engineering/Fundamentals_of_Foundation_Engineering_and_their_Applications_2e/06%3A_PILE_FOUNDATIONS/6.42%3A_Example_6.12",
+   "licence": "CC-BY-4.0",
+   "nc": false,
+   "attribution": "George Kouretzis (CAUL), Fundamentals of Foundation Engineering and their Applications 2e, Engineering LibreTexts. CC BY 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "max_strain_criterion_lamina",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_23793d886850",
+   "title": "Air pollution",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://en.wikipedia.org/wiki/Air_pollution",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "emission_reduction_technologies",
+     "w": 1.0
+    }
+   ]
+  }
+ ]
+}

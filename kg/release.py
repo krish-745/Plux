@@ -70,6 +70,9 @@ def bank_sha(graphs, seed=SEED):
                    "gates/served_completeness_quarantine.json", "gates/g4_receipts.json", "release.py"):
         h.update(f"{policy}\n".encode())
         h.update((HERE / policy).read_bytes().replace(b"\r\n", b"\n"))
+    for policy in ("prototype/api/grading.py", "bank/mocks/supply.py", "bank/mocks/build.py"):
+        h.update(f"{policy}\n".encode())
+        h.update((ROOT / policy).read_bytes().replace(b"\r\n", b"\n"))
     for pattern in STUDIO_ASSESSMENTS:
         for path in sorted(ROOT.glob(pattern)):
             h.update(f"{path.relative_to(ROOT)}\n".encode())
@@ -239,15 +242,18 @@ def latest():
     return vs[-1] if vs else (0, None)
 
 
-def write():
+def write(version=None):
     n, last = latest()
-    m = manifest(n + 1)
+    version = n + 1 if version is None else version
+    if version <= n:
+        raise ValueError(f"new bank version must be greater than v{n}")
+    m = manifest(version)
     if last and json.loads(last.read_text(encoding="utf-8"))["bank_sha"] == m["bank_sha"]:
         print(f"bank unchanged since {last.name}: no new release")
         readiness(m)
         return 0
     OUT.mkdir(exist_ok=True)
-    p = OUT / f"bank_v{n + 1}.json"
+    p = OUT / f"bank_v{version}.json"
     p.write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
     print(f"{p.relative_to(ROOT)}: {m['tiers']}, gates {json.dumps({k: v for k, v in m['gates'].items() if isinstance(v, dict)})}")
     readiness(m)
@@ -261,4 +267,8 @@ def readiness(m):
 
 
 if __name__ == "__main__":
-    sys.exit(write())
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", type=int, help="new bank version, skipping numbers in use on other branches")
+    sys.exit(write(parser.parse_args().version))

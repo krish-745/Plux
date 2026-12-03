@@ -2609,6 +2609,139 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_071a0330f72f",
+   "title": "faq",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/apache/airflow/blob/1195d1b11ccd7178d09960a9ea47ab005983c540/airflow-core/docs/faq.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_071a0330f72f",
+   "covers": [
+    {
+     "skill": "x_data_pipelines_airflow",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_18534da31564",
+   "title": "dag result",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/apache/airflow/blob/1195d1b11ccd7178d09960a9ea47ab005983c540/airflow-core/docs/authoring-and-scheduling/dag-result.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_18534da31564",
+   "covers": [
+    {
+     "skill": "x_data_pipelines_airflow",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1bdb49dde740",
+   "title": "index",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/apache/airflow/blob/1195d1b11ccd7178d09960a9ea47ab005983c540/airflow-core/docs/core-concepts/auth-manager/index.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1bdb49dde740",
+   "covers": [
+    {
+     "skill": "x_data_pipelines_airflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4bff5cc69838",
+   "title": "index",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/apache/airflow/blob/1195d1b11ccd7178d09960a9ea47ab005983c540/airflow-core/docs/installation/index.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_4bff5cc69838",
+   "covers": [
+    {
+     "skill": "x_data_pipelines_airflow",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ea3f299463e",
+   "title": "database erd ref",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/apache/airflow/blob/1195d1b11ccd7178d09960a9ea47ab005983c540/airflow-core/docs/database-erd-ref.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_5ea3f299463e",
+   "covers": [
+    {
+     "skill": "x_data_pipelines_airflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6871d8058876",
+   "title": "cli and env variables ref",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/apache/airflow/blob/1195d1b11ccd7178d09960a9ea47ab005983c540/airflow-core/docs/cli-and-env-variables-ref.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_6871d8058876",
+   "covers": [
+    {
+     "skill": "x_data_pipelines_airflow",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5d79a8aa5a2",
+   "title": "configurations ref",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/apache/airflow/blob/1195d1b11ccd7178d09960a9ea47ab005983c540/airflow-core/docs/configurations-ref.rst",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_e5d79a8aa5a2",
+   "covers": [
+    {
+     "skill": "x_data_pipelines_airflow",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

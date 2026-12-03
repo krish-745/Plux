@@ -1,0 +1,5 @@
+[
+{"id":"n_more_d0f492ad871d3d6d16b1","course_id":"CSX16","from_source":"src_more_d0f492ad871d3d6d16b1","title":"CSX16 · lecture notes · d0f492ad","pages":[2,3],"covers":[{"skill":"io_subsystem_design","w":0.198},{"skill":"multi_cycle_datapath","w":0.198},{"skill":"sparc_arm","w":0.198},{"skill":"superpipelining","w":0.198},{"skill":"vliw","w":0.198}],"review":{"status":"proposed","tagged_by":"data_intake"}},
+{"id":"n_more_16e1428557d0931a1ade","course_id":"CSX16","from_source":"src_more_16e1428557d0931a1ade","title":"CSX16 · lecture notes · 16e14285","pages":[24],"covers":[{"skill":"structural_hazards","w":0.99}],"review":{"status":"proposed","tagged_by":"data_intake"}},
+{"id":"n_more_b418cddaaff38fcd7516","course_id":"CSX16","from_source":"src_more_b418cddaaff38fcd7516","title":"CSX16 · lecture notes · b418cdda","pages":[11],"covers":[{"skill":"risc_vs_cisc","w":0.99}],"review":{"status":"proposed","tagged_by":"data_intake"}}
+]
