@@ -57,7 +57,8 @@ def test_plux_cites_the_scoped_port_result(client, monkeypatch, qvec):
         embedded.append((who, text))
         return qvec, "hybrid" if qvec else "fts_off"
 
-    def passages(student, text, k, *, qvec=None):
+    def passages(student, text, k, *, qvec=None, off_record=False):
+        assert not off_record
         searched.append((retrieve.graphs_for(student), text, qvec))
         return [passage, unused]
 

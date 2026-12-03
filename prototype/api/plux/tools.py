@@ -148,15 +148,23 @@ class Ctx:
     rehearsed: list[str] = field(default_factory=list)  # G-7: goals costed this turn, recorded once it commits
     ledger: Any = None                         # T228: where memory lives (ledger.StoreLedger in the app)
     passages: dict[str, dict] = field(default_factory=dict)  # T228: this turn's searched passages by id, for cites
-    _vectors: dict[str, Any] = field(default_factory=dict)   # one embedding per text per turn
+    _turn_vector: tuple | None = None                         # the turn's one embedding try (see vector)
 
-    def vector(self, text: str) -> list[float] | None:
-        """The text's embedding, made once per turn (None with vectors off): vectors.message_vector, never stored."""
-        if text not in self._vectors:
+    def vector(self, query: str) -> list[float] | bool | None:
+        """The search vector for `query`, as the Professor's turn picks it (T120-ALIGN): the student's own words share
+        the turn's one embedding (vectors.message_vector, never stored), False when it timed out (word match, no second
+        wait); any other query is None, so ground() embeds it under its own timeout. Off the record, always False:
+        nothing goes to the embedding door with the student's id."""
+        if self.lane == "offrecord":
+            return False
+        if query.strip() != re.sub(r"^\s*/btw\s*", "", self.text, flags=re.I).strip():
+            return None
+        if self._turn_vector is None:  # one try per turn
             from prototype.api import vectors
 
-            self._vectors[text] = vectors.message_vector(self.student_id, text)[0]
-        return self._vectors[text]
+            vec, mode = vectors.message_vector(self.student_id, query)
+            self._turn_vector = ("vec", vec) if vec else ("none", False if mode == "fts_timeout" else None)
+        return self._turn_vector[1]
 
 
 def run(name: str, args: dict, c: Ctx) -> dict:
@@ -228,13 +236,16 @@ def _profile(student_id: str) -> Any:
 
 
 def _search_notes(a: dict, c: Ctx) -> dict:
-    """T228: the decided retrieval, the Professor's: graph first, word and meaning search fused (RRF), floors, cite
-    the best page (retrieval_port.passages over kb). The port falls back to word match itself when vectors are off or
-    kb fails. Each passage carries its `sources` (page cites); the reply cites passages as [id]."""
+    """T228 on T120's one grounding path: retrieval_port.passages, which searches through kb.ground.ground() (graph
+    first, word and meaning search fused, floors, cite the best page), as the Professor and /btw do. The port falls
+    back to word match itself when vectors are off or kb fails. Each passage carries its `sources` (page cites); the
+    reply cites passages as [id], and the done event carries the cited ones (agent._cites). Off the record: no
+    embedding, no retrieval event, no rerank call."""
     from prototype.api import retrieval_port
 
     try:
-        notes = retrieval_port.passages(_profile(c.student_id), a["query"], NOTES_K, qvec=c.vector(a["query"]))
+        notes = retrieval_port.passages(_profile(c.student_id), a["query"], NOTES_K, qvec=c.vector(a["query"]),
+                                        off_record=c.lane == "offrecord")
     except Exception:  # noqa: BLE001 - a failed search is said, not guessed around
         log.warning("plux search_notes failed", exc_info=True)
         return error("timeout", what="notes")
