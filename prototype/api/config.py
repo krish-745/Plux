@@ -110,6 +110,10 @@ def _flag(name: str, default: str = "") -> bool:
     return os.environ.get(name, default).strip().lower() in ("1", "true", "yes", "on")
 
 
+def board_runtime_enabled() -> bool:
+    return _flag("FUNDA_BOARD_RUNTIME")
+
+
 @dataclass(frozen=True)
 class DoorSettings:
     llm_model: str
