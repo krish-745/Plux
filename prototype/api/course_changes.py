@@ -944,12 +944,6 @@ def after_change(graph: str, planner: bool, sids: list[str], reason: str) -> dic
     retrieve._alias_map.cache_clear()
     retrieve._materials_cached.cache_clear()
     retrieve.skill_graph.cache_clear()
-    try:  # tech-1's live upload (kb.ingest, wbs/4.1) keeps the skill -> course map in memory until the number of skill
-        # vectors changes; an add_ref, rename or move doesn't change that number, so drop it here
-        from kb.ingest import locate
-        locate._index.clear()
-    except ImportError:
-        pass
     with db.cursor() as cur:
         rag.sync_index(cur)  # word search over notes (p1_note_fts) includes new material now
     queued = jobs.enqueue("kg_reembed", graph)
