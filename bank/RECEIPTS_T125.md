@@ -1,6 +1,6 @@
 # T125 family gate receipts
 
-Code verified at `a55a7876`. The short gates in `bank/test_families.py` exercise seeds 0?19, compare seed zero against the pinned bank and block socket connections and DNS. The serial `FUNDA_SLOW=1` sweep checks seeds 0?999. Timings combine the T125 handoff and this run.
+Code verified at `a55a7876`. The short gates in `bank/test_families.py` exercise seeds 0–19, compare seed zero against the pinned bank and block socket connections and DNS. The serial `FUNDA_SLOW=1` sweep checks seeds 0–999. Timings combine the T125 handoff and this run.
 
 The combined short-gate, hint, GRE selector, and quant mock suite reported `113 passed, 50 skipped`. All 50 generator families passed the 1,000-seed gate.
 
@@ -70,16 +70,16 @@ All 5,342 pinned items have a nonempty `nudge` and `step`. All packaged family h
 
 Ten most reused effective texts across both rungs, sorted alphabetically for ties.
 
-- 12 uses for ?Add the diagonal partials for divergence; for curl, form the three cross-partial differences.?
-- 12 uses for ?Add the distances before applying the normalized closeness formula; the alternative shape asks for the distance aggregate.?
-- 12 uses for ?Apply Euclidean remainders to the two displayed integers.?
-- 12 uses for ?Apply L=D−A to the all-ones vector and to vectors whose entries sum to zero.?
-- 12 uses for ?Apply the adjacency action to each subspace; distinguish the leading eigenvalue from the repeated one.?
-- 12 uses for ?Apply the threshold to all nodes simultaneously, then count or encode the newly activated nodes.?
-- 12 uses for ?Center the paired measurements and compare their cross-products.?
-- 12 uses for ?Check each inactive node against its own active-neighbour fraction.?
-- 12 uses for ?Choose the improving endpoint, then evaluate the dual objective there and compare it with the primal value.?
-- 12 uses for ?Classify stationary points and compare function values over the real line; do not restrict the search to a finite grid.?
+- 12 uses for “Add the diagonal partials for divergence; for curl, form the three cross-partial differences.”
+- 12 uses for “Add the distances before applying the normalized closeness formula; the alternative shape asks for the distance aggregate.”
+- 12 uses for “Apply Euclidean remainders to the two displayed integers.”
+- 12 uses for “Apply L=D−A to the all-ones vector and to vectors whose entries sum to zero.”
+- 12 uses for “Apply the adjacency action to each subspace; distinguish the leading eigenvalue from the repeated one.”
+- 12 uses for “Apply the threshold to all nodes simultaneously, then count or encode the newly activated nodes.”
+- 12 uses for “Center the paired measurements and compare their cross-products.”
+- 12 uses for “Check each inactive node against its own active-neighbour fraction.”
+- 12 uses for “Choose the improving endpoint, then evaluate the dual objective there and compare it with the primal value.”
+- 12 uses for “Classify stationary points and compare function values over the real line; do not restrict the search to a finite grid.”
 
 ## Readiness
 
