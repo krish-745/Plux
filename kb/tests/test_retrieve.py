@@ -425,10 +425,14 @@ def test_search_rows_match_the_agreed_text():
     s = rows["insertion_sort"]
     assert s["level"] == 3 and s["row_text"].startswith(s["ctx"] + " · ") and s["name"] in s["row_text"]
     # three levels (4.1 ad05f34): a topic holding skills is always an L2, so no skill row loses its L2 names
-    assert not _q("""SELECT 1 FROM kg_edges e JOIN kg_nodes s ON s.id = e.src AND s.kind = 'skill'
+    # Materialise level 2 once so seed-wide checks don't expand the search view per edge.
+    assert not _q("""WITH visible_topics AS MATERIALIZED (
+                         SELECT item_id FROM kg_search_rows WHERE level = 2
+                     )
+                     SELECT 1 FROM kg_edges e JOIN kg_nodes s ON s.id = e.src AND s.kind = 'skill'
                      JOIN kg_nodes t ON t.id = e.dst AND t.kind = 'topic'
-                     WHERE e.type = 'part_of' AND NOT EXISTS (SELECT 1 FROM kg_search_rows r
-                                                              WHERE r.item_id = t.id AND r.level = 2) LIMIT 1""")
+                     WHERE e.type = 'part_of' AND NOT EXISTS (SELECT 1 FROM visible_topics r
+                                                              WHERE r.item_id = t.id) LIMIT 1""")
     two = _q("""SELECT e.src AS skill, array_agg(r.name) AS l2s FROM kg_edges e
                 JOIN kg_search_rows r ON r.item_id = e.dst AND r.level = 2
                 JOIN kg_nodes n ON n.id = e.src AND n.kind = 'skill'
