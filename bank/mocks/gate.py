@@ -1,18 +1,16 @@
-"""Assemble 3 deterministic 65-question (100-mark) GATE CS mock forms."""
+"""Legacy inputs for the external GATE draft regenerator.
+
+Runtime GATE forms use the release-backed builder in bank.mocks.build.
+"""
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
 from random import Random
 
-from kg.release import judge
-
 ROOT = Path(__file__).resolve().parent.parent.parent
 SEED_CS = ROOT / "seed_data" / "kg" / "cs"
-SEED_ROOT = ROOT / "seed_data" / "kg"
 RATINGS_PATH = ROOT / "kg" / "cs" / "gate_ratings.jsonl"  # goal_gate_cs ratings with GATE sections (tracked; work/ is not)
 BANK_OUT = ROOT / "bank" / "out"
-HELD_ITEMS_PATH = ROOT / "kg" / "gates" / "held_generated_items.json"
-MOCKS_OUT = Path(__file__).resolve().parent / "out"
 
 TECH_SECTIONS = [
     "Engineering Mathematics",
@@ -136,25 +134,6 @@ def _load_ga_pool():
     return buckets
 
 
-def _machine_checked_tiers() -> dict[str, str]:
-    tiers = {}
-    for graph in sorted(p.name for p in SEED_ROOT.iterdir() if p.is_dir()):
-        for q, _fails, _code_key, _agreed, tier in judge(graph):
-            tiers[q["id"]] = tier
-    return tiers
-
-
-def _machine_checked_pool(buckets, tiers: dict[str, str], held: set[str]):
-    return {
-        key: [
-            {**item, "tier": tiers[item["id"]]}
-            for item in items
-            if tiers.get(item["id"]) == "machine-checked" and item["id"] not in held
-        ]
-        for key, items in buckets.items()
-    }
-
-
 def _interleave_by_format(rng: Random, items: list[dict]) -> list[dict]:
     """Shuffle within each format and interleave msq, numeric, mcq for format diversity."""
     by_fmt = defaultdict(list)
@@ -172,11 +151,10 @@ def _interleave_by_format(rng: Random, items: list[dict]) -> list[dict]:
 
 
 def build_forms(seed: int = 0) -> list[dict]:
+    """Assemble the offline draft regenerator's prevalidated pools."""
     rng = Random(seed)
-    tiers = _machine_checked_tiers()
-    held = set(json.loads(HELD_ITEMS_PATH.read_text(encoding="utf-8")).get("ids", []))
-    tech_buckets = _machine_checked_pool(_load_technical_pool(), tiers, held)
-    ga_buckets = _machine_checked_pool(_load_ga_pool(), tiers, held)
+    tech_buckets = _load_technical_pool()
+    ga_buckets = _load_ga_pool()
 
     # Pre-order each bucket deterministically so forms pop disjoint items; shortages remain empty.
     tech_queues = {k: _interleave_by_format(rng, v) for k, v in tech_buckets.items()}
@@ -249,15 +227,7 @@ def build_forms(seed: int = 0) -> list[dict]:
     return forms
 
 
-def write_forms(seed: int = 0) -> list[Path]:
-    MOCKS_OUT.mkdir(parents=True, exist_ok=True)
-    paths = []
-    for idx, form in enumerate(build_forms(seed), 1):
-        p = MOCKS_OUT / f"gate_form_{idx}.json"
-        p.write_bytes((json.dumps(form, indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8"))
-        paths.append(p)
-    return paths
-
-
 if __name__ == "__main__":
-    write_forms()
+    from bank.mocks.build import main
+
+    main("goal_gate_cs")
