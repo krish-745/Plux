@@ -1410,8 +1410,13 @@ def _draft_call(system: str, user: str) -> str:
     from prototype.api import llm
     door = llm.get_llm()
     if door is None:
+        llm.note_off("course_draft")  # T156: no template can draft a course; the 503 says write it by hand, counted
         raise NoModel("No model is set (LLM_MODEL), so there is nothing to draft with: write the change set by hand.")
-    return door.json("course_draft", system=system, user=user, schema=DRAFT_SCHEMA, name="course_tree")
+    try:
+        return door.json("course_draft", system=system, user=user, schema=DRAFT_SCHEMA, name="course_tree")
+    except llm.LLMUnavailable as e:  # the route answers 502 "nothing was written"; counted like every other fallback
+        door.note_fallback("course_draft", type(e).__name__)
+        raise
 
 
 def draft(d: DraftIn) -> dict:
