@@ -201,7 +201,7 @@
    "number": "6",
    "marks": 3,
    "paper_marks": null,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"

@@ -43,7 +43,7 @@ def test_all_notes_valid():
     paths = sorted(NOTES_DIR.glob('*/*.md'))
     assert len(paths) >= 9  # every note folder is checked; new cards add notes
     seen_ids: set[str] = set()
-    skill_cache = {'cs': _load_skills('cs'), 'design': _load_skills('design')}
+    skill_cache = {graph: _load_skills(graph) for graph in ('cs', 'design', 'econ', 'me')}
 
     for path in paths:
         meta, body = _parse_note(path)
@@ -56,7 +56,7 @@ def test_all_notes_valid():
         seen_ids.add(note_id)
 
         graph = meta['graph']
-        assert graph in ('cs', 'design'), f'{path}: unexpected graph {graph!r}'
+        assert graph in skill_cache, f'{path}: unexpected graph {graph!r}'
         if path.parent.name == 'gate_aptitude':
             assert graph == 'cs'
         elif path.parent.name == 'agent_experience':

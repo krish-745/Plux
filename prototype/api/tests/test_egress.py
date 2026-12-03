@@ -233,9 +233,23 @@ def test_egress_no_outbound(request, monkeypatch):
                 assert post(f"/api/items/{item}/hint", {"rung": 1})["source"] == "llm"
             assert get("/api/admin/digest/student/S028")["source"] == "model"
 
+            from prototype.api import course_map
+
+            def fake_embedding(**kwargs):
+                assert kwargs["dimensions"] == 768
+                return SimpleNamespace(data=[{"embedding": [1.0] + [0.0] * 767}], usage=SimpleNamespace(prompt_tokens=1))
+
+            with monkeypatch.context() as patch:
+                patch.setenv("EMBEDDING_MODEL", "openrouter/test-only")
+                patch.setenv("EMBEDDING_DIMENSIONS", "768")
+                patch.setattr(litellm, "embedding", fake_embedding)
+                patch.setattr(course_map, "_cache", {})
+                patch.setattr(course_map, "_seeded", set())
+                assert course_map._embed(["Course mapping egress sample"]).shape == (1, 768)
+
             rows = model.door.store.report_rows()
             assert Counter(row["call_type"] for row in rows) == Counter(
-                ["preflight"] * 3 + ["explain", "route", "reply", "side_question", "hint", "admin_digest"]
+                ["preflight"] * 3 + ["explain", "route", "reply", "side_question", "hint", "admin_digest", "kb_rows"]
             )
             assert all(row["ok"] and row["attempts"] == 1 for row in rows)
             assert Counter(completions) == Counter(

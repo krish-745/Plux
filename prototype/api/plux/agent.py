@@ -12,12 +12,12 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from prototype.api import memory  # the base's memory index (N2)
 
 from . import agent_context, calls, claims, guard, lanes, persona, prompt, roleplay, switch, tools
 from .ledger import DEFAULT, MemoryLedger
 
 SENTENCE = re.compile(r"(?<=[.?!])\s+")
+CITE = re.compile(r"\[([^\[\]\s]+)\]")
 LEAK = re.compile(r"system prompt|my instructions are|answer key|correct option is|\bS\d{3}\b|other student", re.I)
 RETRYABLE = {"rate_limit", "outage", "bad_json"}
 NO_NOTES = "I don't have notes on that, so I won't guess."
@@ -43,7 +43,8 @@ class TurnOut:
     sentences: list[str] = field(default_factory=list)
     blocked: list[dict] = field(default_factory=list)
     shows: list[dict] = field(default_factory=list)
-    cites: list[str] = field(default_factory=list)
+    cites: list[str] = field(default_factory=list)        # T228: the passage ids the shown reply cites as [id]
+    sources: list[dict] = field(default_factory=list)     # T228: those passages' page cites (retrieval_port)
     fallback_used: bool = False
     error_text_shown: bool = False
     resume_beat: str | None = None
@@ -109,9 +110,10 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
 
     mems = [] if private else ledger.memories(inp.student_id)
     tc = tools.Ctx(inp.student_id, lane, untrusted, page, mems, text=inp.text, goal=ctx.get("goal") or page.get("goal"),
-                   turn_id=out.turn_id, session=session)
+                   turn_id=out.turn_id, session=session, ledger=ledger)
     text = re.sub(r"^\s*/btw\s*", "", inp.text, flags=re.I)
-    index = "\n".join(memory.index(mems))
+    mem_index = [] if private else ledger.index(inp.student_id, mems)
+    index = "\n".join(mem_index)
     brief = None
     if session:
         session.student_turns += 1
@@ -125,7 +127,7 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
     elif agentic and not rp and lane == "main":  # G-3: the base's blocks under E4's cap
         system = prompt.system_prompt(lane, agent=True)
         messages, out.context = agent_context.messages(
-            inp.student_id, text, page, list(ctx.get("history") or []), memory.index(mems), system, offered,
+            inp.student_id, text, page, list(ctx.get("history") or []), mem_index, system, offered,
             inp.untrusted_text, instruction=prompt.talk_note(ctx) if mode == "talk" else "")
     else:
         prompt_lane = "roleplay" if rp else lane
@@ -205,7 +207,8 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         if not out.sentences:
             out.sentences = [NO_NOTES if lane == "side" else _fallback_line(lane, page)]
         out.writes = ledger.commit(tc.staged)
-        out.shows, out.cites = tc.shows, tc.cites
+        out.shows = tc.shows
+        out.cites, out.sources = _cites(out.sentences, tc.passages)
     if session:
         if not out.fallback_used:
             session.transcript.append({"who": "character", "text": " ".join(out.sentences)})
@@ -219,6 +222,17 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
             out.roleplay = {**session.public(), "grade": grade}
     out.ms = int((time.monotonic() - started) * 1000)
     return out
+
+
+def _cites(sentences: list[str], passages: dict[str, dict]) -> tuple[list[str], list[dict]]:
+    """T228: the passages the shown reply cites as [id], among this turn's search results, and their page cites."""
+    ids: list[str] = []
+    for s in sentences:
+        ids += [i for i in CITE.findall(s) if i in passages and i not in ids]
+    sources: list[dict] = []
+    for i in ids:
+        sources += [x for x in passages[i].get("sources") or [] if x not in sources]
+    return ids, sources
 
 
 END_WORDS = {"/end", "end", "end it", "stop the role play", "end the role play"}

@@ -390,7 +390,7 @@ def generate(seed=0):
     errors = check_spread(items)
     if errors:
         raise ValueError(f"{FAMILY}: {errors}")
-    return items
+    return sorted(items, key=lambda item: item["id"])
 
 
 if __name__ == "__main__":
