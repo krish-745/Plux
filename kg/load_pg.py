@@ -593,7 +593,8 @@ def _load_priority_items(conn, path, families, new_ids, version):
 
     prefixes = tuple(f"g_{family}_" for family in families)
     questions = {
-        q["id"]: q for q in release.read("cs", "kg_questions", path) if q["id"].startswith(prefixes)
+        q["id"]: q for q in release.read("cs", "kg_questions", path)
+        if q["id"] in new_ids and q["id"].startswith(prefixes)
     }
     if not questions or questions.keys() != new_ids:
         raise ValueError(f"v{version} additions differ from the packaged priority batch")
