@@ -1,6 +1,7 @@
 #!/bin/sh
 # Rebuild seed_data/ after new bank items or hints, and cut a release. Run from the repo root with Postgres up
 # (docker start kb-db-1) and .env filled. The database kb_seed must already hold every graph.
+# From nothing, with no preloaded database and all six graphs, use kg/regen_all.sh instead (T103).
 set -e
 set -a; . ./.env; set +a
 export DATABASE_URL="host=127.0.0.1 port=5432 dbname=kb_seed user=kb password=kb" PYTHONPATH=kb/src

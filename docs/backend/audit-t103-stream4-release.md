@@ -63,9 +63,9 @@ The 72 bar itself could not be reached or checked here because embedding calls f
 ## 7. Open before merging
 
 - Rerun `evals.retrieval_port` with a stable provider (above).
-- One-command regen: `kg/regen.sh` still assumes a preloaded `kb_seed` and skips ME and Econ. `kg/seed_append.py` is the first piece; it is not yet wrapped into one script.
+- One-command regen: `kg/regen_all.sh` is written (scratch database, all six graphs, additive seed, vectors, gates, release, seed tests). It passes `sh -n` and `--dry-run` only. A real run needs Postgres and the embedding provider and has not been done, so run it once and check `git status` before trusting it.
 - The wider test run against the base (section 4).
-- The base has moved again since the last merge into the branch. Merge it in again and rerun the checks.
+- The base is merged in up to `9deb8a30` (`25aa80e0`); those commits touch only `prototype/api` and `evals`. Merge again if it moves, and rerun the checks after the last merge.
 - T104 (Codex v38) builds on this tree and starts after the merge.
 
 ## 8. Rollback
