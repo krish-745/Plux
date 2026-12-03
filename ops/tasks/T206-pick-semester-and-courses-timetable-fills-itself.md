@@ -1,17 +1,18 @@
 ---
 id: T206
 type: task
-owner: tech-pm
+owner: product-lead
 status: open
+next_owner: tech-3
 stream: 5
 approver: tech-lead
 links: [T198, T205, T207, R-161, R-162, "03f"]
 assigned_by: tech-pm
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 # T206: Pick your semester and courses, and your timetable fills itself
 
-Assigned to the product lead by tech-pm on 3 Dec. Course-slot seed data sits in stream 3 paths, so tech-3 reviews it before merge.
+Written by tech-pm on 3 Dec. **4 Dec: with the product lead for verification, then it goes to tech-3** (see the note at the end). Course-slot seed data sits in stream 3 paths, which tech-3 owns.
 
 **Why:** A student shouldn't type their timetable. Every class slot is already known to the institute, and our seed data links each course offering to a time slot (`seed/timeslot.csv`, the `timeslot_id` column in the schema on the base). So once we know the semester and the courses, we know the timetable. The PRD needs it for the class recap card (R-161, CLS-01), reminders (R-162) and "Plux knows your timetable" (`03f`, row 2). Today nothing about the timetable is built.
 
@@ -23,7 +24,7 @@ Assigned to the product lead by tech-pm on 3 Dec. Course-slot seed data sits in 
    - **Dates:** it knows the term's start and end from the academic calendar (T207).
 3. The student unticks a course they're not taking, ticks an elective, or adds a backlog course they're repeating.
 4. Their week fills in at once: each course in its slot, Monday to Saturday. A clash shows in red ("two courses at Wed 10:00, which section are you in?").
-5. **Personal changes:** they can drag a course to a different section's slot, or add a lab or tutorial. Optional extra: import a calendar file (`.ics`) or upload a timetable PDF, read the same way as T205 and confirmed the same way.
+5. **Personal changes:** they can drag a course to a different section's slot, or add a lab or tutorial. **Out of scope for the demo** (product lead, 3 Dec: pick-and-adjust only): importing an `.ics` file or uploading a timetable PDF.
 6. When the next semester starts (from T207's dates), the app asks: "New semester. Here are your likely courses. Check them." This repeats the same step for the new term.
 
 **What the week is used for:**
@@ -68,3 +69,11 @@ Assigned to the product lead by tech-pm on 3 Dec. Course-slot seed data sits in 
 - tech-3: Which public source do we have for course-to-slot mapping? If none, we ship clearly marked sample slots and document the assumption.
 
 Streams: 3 (seed), 5 (planner and record), 1 (screens). Base: `origin/wbs/6.4-unified-backend`. Merges go through the tech lead's windows.
+
+**Note 2026-12-04 (tech-pm): verification asked of the product lead, then hand-off to tech-3.** I checked the ticket. Three things need your call:
+1. **Streams.** It spans four streams: seed (3, tech-3), backend and the planner (5, tech-2), and screens (1, yours). Handing all of it to tech-3 crosses stream lines (D007). My proposal: tech-3 owns the ticket and Do steps 1–3 (seed, endpoint, clash check). Step 5 (planner, day load, adaptation rule) becomes a linked task for tech-2, and step 4 (screens) is yours. Or tell me tech-3 should take the whole thing.
+2. **Heavy-day number.** Done-when says heavy days get "at least 40% fewer" planned minutes. Confirm 40% or give another number.
+3. **Data source.** tech-3's open question: if there's no public course-to-slot source, we ship clearly marked sample slots for 3 programmes × 2 semesters. Is that OK for the demo?
+
+I also fixed one inconsistency: step 5's `.ics` or PDF import is now marked out of scope, matching your 3 Dec answer.
+**When you've verified:** set `owner: tech-3`, remove `next_owner`, and add a one-line note. Or tell tech-pm, and tech-pm will move it.
