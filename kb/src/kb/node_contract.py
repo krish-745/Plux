@@ -73,6 +73,25 @@ def _sources(conn, rows: list[dict]) -> dict[str, dict]:
         )
         found.update({row["id"]: {"kind": "resource", "url": row["url"], "licence": row["licence"],
                                   "document_id": row["document_id"]} for row in cur.fetchall()})
+        remaining = [node_id for node_id in ids if node_id not in found]
+        if remaining:
+            cur.execute(
+                """WITH RECURSIVE up(root_id, node_id, graph) AS (
+                     SELECT id, id, graph FROM kg_nodes WHERE id = ANY(%s) AND kind IN ('topic', 'skill')
+                     UNION
+                     SELECT u.root_id, parent.id, u.graph FROM up u
+                     JOIN kg_edges e ON e.src = u.node_id AND e.type = 'part_of'
+                     JOIN kg_nodes parent ON parent.id = e.dst AND parent.kind IN ('topic', 'course')
+                       AND parent.graph IN (u.graph, 'common'))
+                   SELECT DISTINCT ON (u.root_id) u.root_id, c.course_code
+                   FROM up u JOIN kg_courses c ON c.id = u.node_id
+                   LEFT JOIN kg_skills s ON s.id = u.root_id
+                   WHERE c.course_code IS NOT NULL AND c.course_type <> 'External'
+                   ORDER BY u.root_id, (c.id = s.course_id) DESC NULLS LAST, c.id""",
+                (remaining,),
+            )
+            found.update({row["root_id"]: {"kind": "course", "course_code": row["course_code"]}
+                          for row in cur.fetchall()})
     return found
 
 

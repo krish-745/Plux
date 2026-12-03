@@ -84,6 +84,20 @@ def test_source_shapes_for_course_skill_topic_and_resource():
     assert set(by_kind["resource"]) == {"kind", "url", "licence", "document_id"} and by_kind["resource"]["kind"] == "resource"
 
 
+def test_course_tree_supplies_source_when_no_note_is_linked():
+    skill = _q(
+        """SELECT s.id, c.course_code FROM kg_skills s JOIN kg_courses c ON c.id = s.course_id
+           JOIN kg_node_courses path ON path.node_id = s.id AND path.course_id = c.id
+           JOIN kg_nodes n ON n.id = s.id
+           WHERE n.graph = 'cs' AND c.course_type <> 'External' AND c.course_code IS NOT NULL
+             AND NOT EXISTS (SELECT 1 FROM kg_edges e JOIN kg_notes k ON k.id = e.src
+                             WHERE e.type = 'covers' AND e.dst = s.id)
+           ORDER BY s.id LIMIT 1"""
+    )[0]
+    result = node_contract.enrich_rows(_conn(), [{"id": skill["id"]}])[0]
+    assert result["source"] == {"kind": "course", "course_code": skill["course_code"]}
+
+
 def test_dev_only_resource_urls_stay_hidden_in_grounded_sources():
     private_id, public_id = "test_resource_private", "test_resource_public"
     private_url, public_url = "https://example.invalid/private", "https://example.invalid/public"
@@ -152,7 +166,11 @@ def test_coverage_matches_direct_sql_counts(tmp_path):
                      SELECT n.id FROM scope n JOIN kg_courses c USING (id) WHERE n.kind = 'course'
                      UNION SELECT n.id FROM scope n JOIN kg_resources r USING (id) WHERE n.kind = 'resource'
                      UNION SELECT DISTINCT d.root_id FROM down d JOIN kg_edges e ON e.dst = d.node_id AND e.type = 'covers'
-                       JOIN scope note ON note.id = e.src AND note.kind = 'note')
+                       JOIN scope note ON note.id = e.src AND note.kind = 'note'
+                     UNION SELECT n.id FROM scope n JOIN kg_node_courses path ON path.node_id = n.id
+                       JOIN kg_courses c ON c.id = path.course_id JOIN kg_nodes cn ON cn.id = c.id
+                       WHERE n.kind IN ('topic', 'skill') AND cn.graph IN (n.graph, 'common')
+                         AND c.course_code IS NOT NULL AND c.course_type <> 'External')
                    SELECT count(*) AS count FROM source_ids""", graphs)[0]["count"]
 
     assert got == {"nodes": nodes, "with_summary": summaries, "with_source": source_count,
