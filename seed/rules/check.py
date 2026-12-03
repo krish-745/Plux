@@ -172,6 +172,36 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
             errors.append(f"course {cid}: source {c.get('source')!r} not in sources.csv")
     unchecked = sum(1 for c in courses if not c.get("verified_by"))
 
+    # Elective syllabi (elective_syllabus.jsonl, from the course pages of the curriculum PDFs): one row per elective
+    # code. Unchecked rows are counted, not release-blocking, like the course columns.
+    syllabi = load("elective_syllabus.jsonl", here) if (here / "elective_syllabus.jsonl").exists() else []
+    if syllabi:
+        by_code = {}
+        for r in syllabi:
+            code = r.get("course_code")
+            for f in ("course_code", "title", "elective_ids", "objectives", "outline", "status", "source", "as_of",
+                      "verified_by"):
+                if f not in r:
+                    errors.append(f"syllabus {code}: missing {f}")
+            if code in by_code:
+                errors.append(f"syllabus {code}: duplicate course code")
+            by_code[code] = r
+            if r.get("status") not in ("published", NP):
+                errors.append(f"syllabus {code}: status {r.get('status')!r}")
+            if r.get("status") == "published" and not (isinstance(r.get("page"), int) and r.get("source") in sources):
+                errors.append(f"syllabus {code}: a published syllabus needs its source and page")
+            if r.get("status") == "published" and r.get("objectives") == NP and r.get("outline") == NP:
+                errors.append(f"syllabus {code}: published with neither objectives nor outline")
+            if r.get("status") == NP and any(r.get(f) != NP for f in ("objectives", "outline")):
+                errors.append(f"syllabus {code}: status not published but has text")
+            for f in ("objectives", "outline", "description", "outcomes"):
+                if re.search(r"\.ac\.in|<institute-host>", str(r.get(f))):
+                    errors.append(f"syllabus {code}: {f} has an institute address")
+        missing = {e["course_code"] for e in electives} - set(by_code)
+        if missing:
+            errors.append(f"elective_syllabus.jsonl lacks {len(missing)} elective codes; rerun syllabus_extract.py")
+    syllabus_unchecked = sum(1 for r in syllabi if not r.get("verified_by"))
+
     # DQ-12
     kinds = {r["kind"] for r in rules}
     for name, need in DQ12.items():
@@ -198,10 +228,13 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
         errors += [f"DQ-06: {w} has no verified_by" for w in waiting]
     if courses:
         waiting_courses[:] = [unchecked, len(courses)]
+    if syllabi:
+        waiting_syllabi[:] = [syllabus_unchecked, len(syllabi), sum(r.get("status") == "published" for r in syllabi)]
     return errors, waiting
 
 
 waiting_courses: list[int] = []
+waiting_syllabi: list[int] = []
 
 
 def main() -> int:
@@ -215,6 +248,9 @@ def main() -> int:
               f"{len(load('open_elective.jsonl'))} elective rows, DQ-12 4 of 4")
         if waiting_courses:
             print(f"INFO course_columns: {waiting_courses[1] - waiting_courses[0]} of {waiting_courses[1]} rows hand-checked")
+        if waiting_syllabi:
+            u, n, pub = waiting_syllabi
+            print(f"INFO elective_syllabus: {pub} of {n} elective codes have a course page; {n - u} of {n} hand-checked")
     return 1 if errors else 0
 
 
