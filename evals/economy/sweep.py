@@ -94,7 +94,7 @@ def sweep_receipt(seeds: tuple[int, ...] = SEEDS, rules=None) -> dict:
         "varied_assumptions": [
             "A2 p mean varies; standard deviation 0.15, clamp 0.2–0.95, weights 60/30/10",
             "A3 hint share varies; no answer-shown passes",
-            ("A4 level-up stamp chance varies" if engine else
+            ("A4 level-up chance varies; ENGINE pays the Advanced award after the third level-up" if engine else
              "A4 level-up chance varies; reward cycle and milestone frequency unchanged"),
         ],
         "verdict": "PASS" if len(criteria) == 6 and all(c["verdict"] == "PASS" for c in criteria.values()) else "FAIL",

@@ -59,3 +59,7 @@ class EconomyConfig:
 
 
 DEFAULT = EconomyConfig()
+
+# ENGINE replay only. Use DLY-05's roughly weekly challenge cadence as a
+# completion assumption for the optional deck, alongside ECO-09's awards.
+ENGINE_CHALLENGE_DAYS_PER_WEEK = 1
