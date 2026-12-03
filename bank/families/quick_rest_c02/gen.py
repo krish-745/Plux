@@ -177,7 +177,7 @@ def cool_cases():
     for base, child, dispatches, expected in fixtures:
         implementations = {"A": base, "B": child}
         values = [implementations[target or "B"] for target in dispatches]
-        calls = ["x@A.value()" if target else "x.value()" for target in dispatches]
+        calls = ["x @ A.value()" if target else "x.value()" for target in dispatches]
         yield Case(
             f"In COOL, class `A` defines `value(): Int {{ {base} }}` and class `B inherits A` "
             f"overrides it with `value(): Int {{ {child} }}`. With `let x: A <- new B in {' + '.join(calls)}`, "
