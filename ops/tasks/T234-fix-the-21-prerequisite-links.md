@@ -1,5 +1,5 @@
 ---
-id: T232
+id: T234
 type: task
 owner: tech-1
 status: open
@@ -8,7 +8,7 @@ links: [T126, T123, T196]
 assigned_by: tech-pm
 updated: 2026-12-04
 ---
-# T232: Fix the 21 prerequisite links people judged not sensible
+# T234: Fix the 21 prerequisite links people judged not sensible
 
 **Why:** The G-EDGE human check on bank v55 (T123 via T196) fails for two programmes: Economics 41 of 50 sensible and Mechanical 38 of 50, against a bar of 45. CSE (45) and AI & DS (49) pass. tech-pm and the product lead labelled every link together (joint labels, `wbs/2.30-label-review`, `evals/t123/v55/g_edge_labels.csv`).
 
