@@ -108,7 +108,7 @@ def load_items(entry: dict, repo: Path = REPO) -> list[dict]:
         if not path.exists():
             return []
         rows = [r for r in read_jsonl(path) if r["split"] == entry.get("split", "tune")
-                and r["set_id"] == entry.get("set_id", r["set_id"])]
+                and r["set_id"] == entry.get("set_id", r["set_id"]) and r["type"] == entry.get("type", r["type"])]
         return [{"key": r["item_id"], "type": r["type"], "view": {"kind": "pack", "type": r["type"],
                  "content": r["blinded_content"]}, "record": {k: r[k] for k in CORE}} for r in rows]
     rows = _read_sheet(repo / entry["sheet"])
@@ -208,7 +208,8 @@ def _assign_roster(path: Path, entry: dict, roster: list[str]) -> None:
     rows = read_jsonl(path)
     changed = False
     for row in rows:
-        if row["set_id"] == entry.get("set_id", row["set_id"]) and not row["rater_handles"]:
+        if (row["set_id"] == entry.get("set_id", row["set_id"]) and row["type"] == entry.get("type", row["type"])
+                and not row["rater_handles"]):
             row["rater_handles"] = list(roster)
             changed = True
     if changed:

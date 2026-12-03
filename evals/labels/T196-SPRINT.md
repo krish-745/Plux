@@ -10,7 +10,7 @@
 | G-TAG, bank v55 | 20 | Do the tags and weights fit: y / n / unsure | 18 of 20 | `evals/t123/v55/g_tag_labels.csv` |
 | T190 question drafts | 494 code-pass drafts | approve / reject | Both approve to ship, as practice | `evals/t190/out/pack/tune/ratings.jsonl` |
 | T145 judge pilot | 18 synthetic replies | pass / fail | Workflow check only: no gate claim | `evals/out/label_packs/tune/ratings.jsonl` |
-| Plux packs (T197), wait for rubric | 47 tune + 7 held-out | pass / fail on a DRAFT rubric: the product lead confirms it first | κ after the product lead freezes the rubric | same file; held-out stays sealed |
+| Plux packs (T197), wait for rubric | 47 tune + 7 held-out | One tab per type with its own DRAFT choices (guard: block / allow; help reply: good / needs changes; Hindi memory: matches / does not; side span: right / wrong; all with unsure). The product lead confirms them first | κ after the product lead freezes the rubric | same file; held-out stays sealed |
 
 Order: G-EDGE and G-TAG first (small, yes/no), then T190 in batches of about 25, then the T145 pilot and Plux.
 
