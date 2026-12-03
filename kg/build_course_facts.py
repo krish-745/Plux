@@ -80,7 +80,7 @@ def render_course_facts() -> str:
         row["prerequisites"] = prerequisites or NOT_PUBLISHED
         if prerequisites:
             basis["prerequisites"] = "derived from skill prerequisites"
-        row["source_ids"] = sorted(sources[cid])
+        row["registry_source_ids"] = sorted(sources[cid])
         row["basis"] = basis
         lines.append(json.dumps(row, ensure_ascii=False, separators=(",", ":")))
     return "[\n" + ",\n".join(lines) + "\n]\n"

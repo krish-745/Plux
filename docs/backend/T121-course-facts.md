@@ -14,8 +14,10 @@ basis. For example, `fact("CSX06", "semester_offered")` returns
 `{"value": "Odd", "basis": "derived from curriculum semester"}`
 (`seed_data/course_facts.json`).
 
-- `semester` is stated in the packaged curriculum. `semester_offered`
-  records the parity of that curriculum semester.
+- `semester` is stated in the packaged curriculum. The seed file derives
+  `semester_offered` from that semester's parity and records the derivation in
+  `basis`. The engine still derives parity independently and carries no basis
+  marker (`experiments/prototype_1_3/realdata.py:323`).
 - `prerequisites` lists earlier internal courses that own skills required by a
   skill taught in the course. The derivation uses at least one skill edge and
   expands topic targets to leaves. The list describes skill dependencies
@@ -23,8 +25,9 @@ basis. For example, `fact("CSX06", "semester_offered")` returns
   for cases 2 and 3 remain blocked on T033 (`docs/backend/DECISIONS.md:70`).
 - `delivery_mode` and `effective_date` are unpublished in the checked course
   files. Missing facts use the same literal string in the seed and the lookup.
-- `source_ids` identifies material registered for the course
-  (`kg/SCHEMA.md:64`). Each published field has its own `basis`.
+- `registry_source_ids` identifies registered course materials, including notes
+  and exam papers (`kg/SCHEMA.md:64`). These IDs are course metadata. Use each
+  fact's `basis` entry for how its value was obtained.
 
 ## Baseline
 

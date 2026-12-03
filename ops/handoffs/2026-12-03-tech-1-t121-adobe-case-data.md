@@ -1,32 +1,63 @@
-# T121 handoff: data behind the Adobe cases (tech-1, 3 Dec)
+# T121 handoff for tech-1 (3 Dec)
 
-**State (3 Dec, 06:00):** course-facts layer, case 3 blocked, reply guard helper built and tested (28 tests pass). Minors still parked. Branch `wbs/4.8-adobe-case-data` is cut from the base tip `e1bab411`; `scripts/base-check.sh` says OK.
+T121 branched from `e1bab411`. The product lead authorised the stream 5 edits
+and parked T033. Cases 2 and 3 now return a blocked response with
+`not published` when their rules are missing. The app checks every requested
+credit or elective limit before solving. The engine2 endpoint keeps the
+existing HTTP 503 and `missing_source` response for credits and uses it for
+the new minor lever. Neither endpoint supplies a plan when the rule is
+missing. The deterministic engine is unchanged.
 
-**Decision (product lead, 3 Dec):** leave minors for now. Cases 2 and 3 report blocked until T033's rows are on the base. tech-3's rows are on `wbs/3.6-rules-tables` (`1a455d68`, 62 rows, none verified by a person) and are not cherry-picked.
+## Facts and rule loading
 
-**Found on the base:**
-- `seed/*.csv` is invented sample data (its README says so): 18 courses, 77 offerings, 5 rules. Real institute data goes in new files.
-- The real catalogue is `seed_data/kg/*/kg_courses.json` (cs: 372 rows, 59 internal). It has code, semester, course_type, credits, ltpc, summer. It has no delivery mode, effective date, official prerequisites or masked source (`kg/SCHEMA.md` says official prerequisites have no table yet).
-- Course-code guards already exist: `app/validator/check.py:151`, `app/llm/schemas.py:67`, `app/planner/problem.py:181`, `prototype/api/main.py:441`. Each needs checking against which catalogue it reads.
-- Two data worlds: `app/` reads SQL from the sample CSVs; `prototype/api` reads the `kg_*` tables. The Adobe case tests in `app/planner/tests/test_adobe_cases.py` use the sample CSV world.
+- `seed_data/course_facts.json` covers 217 internal courses across six graphs.
+  Offering parity and skill prerequisites are derived. Delivery mode and
+  effective date remain `not published`. The checked local sources lack both.
+  `registry_source_ids` identifies course materials. The per-field `basis`
+  explains each known value. The seed stays outside the recursive graph export.
+- Case 3 uses T033's `minor_cgpa` kind. The loader still needs to translate
+  T033's value, applicability and effective-term fields into the planner's
+  rule shape. tech-3's `credit_min_sem` and `credit_max_sem` have no match for
+  `min_remaining_credits` and `min_elective_slots`. Loading needs a
+  verified mapping for the remaining-credit and elective-slot rules.
+- T033 remains parked. The 62 rows on tech-3's branch are unverified by a
+  person. No rows were loaded. Goal graphs and bank trust stay with T103.
 
-**Open:**
-1. Which backend serves the Adobe cases (read `docs/backend/ARCHITECTURE.md`). If `app/`, file a task to tech-2 for guard changes (stream 5).
-2. Goal graphs and bank trust: leave to T103 (one stream 4 release onto the base). Do not push v34 alone.
-3. `scripts/overlap-check.sh` crashed with no module `yaml`; fix before the first code commit.
-4. Credit scale: use tech-3's R001 (28) and R002 (16); tech-3 confirms against the ordinance PDF.
+## Verification
 
-**Next:** write the checks first (missing row returns "not published"; unknown course code rejected; unknown stays unknown, never a numeric default), then add the missing course facts as new sourced rows.
+| Check | Detached base | T121 |
+| --- | --- | --- |
+| All app tests | 57 passed (11 in the Adobe case file) | 62 passed (13 in that file) |
+| Offline engine2 lever tests | New tests failed against the pushed implementation | 2 passed |
+| Prototype 1.3 engine | 228 passed, 23 skipped | 228 passed, 23 skipped |
+| Course facts and guard | Files absent | 14 passed, including byte-for-byte regeneration |
+| Data quality | Incomplete | Identical Markdown and JSON reports. DQ-10, DQ-13 and DQ-14 fail in both |
+| T059 | Seven distinct nodes require Postgres | Same fixture dependency. New offline checks cover cases 2 and 3 |
 
-## Built (3 Dec)
-- `seed_data/course_facts.json` (217 internal courses, six graphs): semester stated; Odd/Even derived from it with basis; delivery mode and effective date `not published` (no local file carries them); prerequisites derived from skill edges (125) or `not published` (92); registry source ids. Built by `kg/build_course_facts.py`, read through `kg/course_facts.py` (`fact`, `is_known`; unknown code raises `KeyError`). Kept outside `seed_data/kg` because `kb/tests/test_seed.py` walks every json there.
-- `kg/course_guard.py`: `unknown_codes(text)` for the reply path. Stream 6 wires it in (not done here).
-- `app/planner/cases.py`: `Minor` edit (case 3) returns blocked, "not published", until a `minor_min_cpi` rule row exists. Edit in stream 5's file authorised by the product lead.
-- Baseline before edits: app cases 11 passed; prototype_1_3 tests 228 passed, 23 skipped; `evals data_quality` INCOMPLETE (DQ-10, 13, 14 fail, existing).
-- Not run: the Postgres round-trip test (`kb/tests/test_seed.py::test_seed_round_trip`); path set checked statically instead. Run it before merge.
-- `scripts/anonymity-check.sh` exits 1 on existing history and tracked files (git identity, co-author lines, private terms), not on the new files.
+An early baseline study-hours test reached its configured Postgres store
+despite the temporary directory in the test. The second replay saw 2 hours
+and an unchanged plan, where the test expected 4 hours before the edit and
+a replan. The isolated rerun reproduced the failure. The test can persist an
+edit to its synthetic learner. The study-hours checks, persisted router
+checks, T059 and `kb/tests/test_seed.py::test_seed_round_trip` were excluded
+from the branch run. Docker was not started.
 
-## Still open
-- Wire `unknown_codes` into the reply path (stream 6, tech lead): task needed.
-- Delivery mode, effective date: no local source. Needs tech-3's snapshots or a person.
-- Minors and rules (T033) parked; goal graphs and bank trust wait on T103.
+Independent review covered the integration-base diff and the pending
+changes, then verified the planner rule check and provenance wording.
+Existing code comments were retained. The repository-wide anonymity check
+still fails on existing history and tracked content. The current base check
+rejects this branch against the integration tip, which is 23 commits past
+`e1bab411`. The intervening commits leave the T121 paths untouched.
+
+## Stream 6 task draft for tech lead approval
+
+**Reject unknown course codes in student-facing replies.** In the shared
+reply validator, call `kg.course_guard.unknown_codes(text)` before publishing
+text. Pass known catalogue codes and valid aliases. Route unknown codes
+through the existing checked fallback and prevent the unvalidated text from
+reaching the student. Verify a known internal course, an external course,
+a valid alias, an invented code and ordinary credits or CPI text. Include
+the actual reply entry point in the tests.
+
+The stream 6 task on main, the T121 status entry and stream 5 integration
+remain review items. The tech lead signs off before the integration window.

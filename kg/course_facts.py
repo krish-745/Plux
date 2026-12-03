@@ -47,7 +47,10 @@ def is_known(code: str, *, aliases: Mapping[str, str] | None = None) -> bool:
 
 
 def fact(code: str, field: str, *, aliases: Mapping[str, str] | None = None) -> str | dict:
-    """Return a published value and basis, or the unpublished marker."""
+    """Return a published value and basis, or the unpublished marker.
+
+    The seed stores registry_source_ids as course metadata outside the fact fields.
+    """
     resolved = _resolve(code, aliases)
     if resolved is None:
         raise KeyError(f"unknown course: {code}")

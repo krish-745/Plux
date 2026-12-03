@@ -70,7 +70,7 @@ def test_alias_must_resolve_to_a_catalogue_code():
     assert fact("TEST-ALIAS", "semester_offered", aliases=aliases) == fact("CSX06", "semester_offered")
 
 
-def test_fact_rows_have_sources_and_provenance(catalogue, facts):
+def test_fact_rows_have_registry_ids_and_fact_bases(catalogue, facts):
     internal_codes = {code for code, (_, row) in catalogue.items() if row["course_type"] != "External"}
     assert facts.keys() == internal_codes
     registries = {
@@ -78,14 +78,14 @@ def test_fact_rows_have_sources_and_provenance(catalogue, facts):
     }
     for code, row in facts.items():
         graph, course = catalogue[code]
-        assert isinstance(row["source_ids"], list)
-        assert row["source_ids"] == sorted({
+        assert isinstance(row["registry_source_ids"], list)
+        assert row["registry_source_ids"] == sorted({
             source["id"] for source in registries.get(graph, []) if source["course_id"] == course["id"]
         })
         assert "synthetic" not in row
         assert set(row) == {
             "course_code", "semester", "semester_offered", "delivery_mode", "effective_date",
-            "prerequisites", "source_ids", "basis",
+            "prerequisites", "registry_source_ids", "basis",
         }
         assert row["semester"] == course["semester"]
         assert type(row["semester"]) is int and row["semester"] > 0
@@ -93,7 +93,7 @@ def test_fact_rows_have_sources_and_provenance(catalogue, facts):
         assert row["delivery_mode"] == row["effective_date"] == "not published"
         published = {
             field for field, value in row.items()
-            if field not in {"course_code", "source_ids", "basis"} and value != "not published"
+            if field not in {"course_code", "registry_source_ids", "basis"} and value != "not published"
         }
         assert set(row["basis"]) == published
         assert all(isinstance(basis, str) and basis.strip() for basis in row["basis"].values())
