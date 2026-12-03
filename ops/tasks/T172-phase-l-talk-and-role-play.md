@@ -2,13 +2,13 @@
 id: T172
 type: task
 owner: tech-3
-status: open
+status: done
 stream: 3
 approver: tech-lead
 plan: [L.3]
 replaces: [T082]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T172: Phase L: talk and role-play lanes
 
@@ -35,3 +35,6 @@ Outside the core, still built (N3, D022). It runs on its own branch behind a fla
 - **Role-play cap (Q-ROLECAP) 12 turns or 15 minutes:** being checked on a small synthetic set
   (`wbs/6.18-rolecap-check`, off this branch); accepted unless that check finds a problem.
 - Keep pushing to `wbs/3.8-talk-role-play`; later fixes go through the same merger.
+
+## Done (tech-3, 3 Dec)
+- Merged into the base by the tech lead (420052dc), switch off. Lane redesign continues in T201; the role-play cap check runs on `wbs/6.18-rolecap-check`.
