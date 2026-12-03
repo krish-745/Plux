@@ -594,9 +594,34 @@ def main(argv):
                 return 1
         print("node summaries imported; existing approvals preserved")
         return 0
+    if "--teaching-links" in argv:
+        import argparse
+
+        sys.path.insert(0, str(HERE.parent))
+        from kg.teaching_links import bind_teaching_digest, check_bank_membership, rebuild
+        from kg import release
+
+        parser = argparse.ArgumentParser(description="Build the teaching links for the packaged bank")
+        parser.add_argument("--teaching-links", action="store_true")
+        parser.add_argument("--external-chunks", type=Path)
+        opts = parser.parse_args(argv)
+        check_bank_membership()
+        print("Teaching links:", rebuild(chunk_dir=opts.external_chunks))
+        _, manifest = release.latest()
+        if manifest and not bind_teaching_digest(manifest):
+            print("Teaching links built; the bank manifest still needs to be reconciled", file=sys.stderr)
+        return 0
     if "--release" in argv:  # a frozen bank version from seed_data/kg (kg/release.py, PRD v2 04f §5)
-        from release import write
-        return write()
+        sys.path.insert(0, str(HERE.parent))
+        from kg import release
+        from kg.teaching_links import bind_teaching_digest, check_bank_membership
+
+        check_bank_membership()
+        status = release.write()
+        _, manifest = release.latest()
+        if not status and manifest:
+            bind_teaching_digest(manifest)
+        return status
     if "--load-seed" in argv:  # no JSON, work/ or pipeline needed: seed_data/kg/ holds every graph as plain JSON
         only = [argv[argv.index("--graph") + 1]] if "--graph" in argv else None  # --graph g: that graph only
         if only:
