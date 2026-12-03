@@ -1,5 +1,6 @@
 """T171: the Today to-do contract against the shipped planner and Postgres."""
 
+import json
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 
@@ -18,7 +19,7 @@ SKILL = "des_8pt_spacing_system"
 
 @pytest.fixture
 def design(client, monkeypatch):
-    monkeypatch.setenv("P1_TODOS", "1")
+    monkeypatch.setenv("P1_TODOS", "demo")
     _ok(client.post("/api/admin/reset"))
     _set_goal(client, SID, "GOAL_DESIGNER")
     yield client
@@ -53,9 +54,78 @@ def test_flag_off_returns_status_before_looking_up_student(client, monkeypatch):
     assert _ok(client.post("/api/students/unknown/todos/123/accept")) == {"status": "disabled"}
 
 
-def test_release_selects_only_eligible_fresh_verified_plan_sources(design):
+@pytest.fixture
+def civil(client, monkeypatch):
+    class PreviewDate(date):
+        @classmethod
+        def today(cls):
+            return date(2026, 12, 3)
+
+    monkeypatch.setattr(todos, "date", PreviewDate)
+    monkeypatch.setenv("P1_TODOS", "demo")
+    _ok(client.post("/api/admin/reset"))
+    _set_goal(client, SID, "GOAL_CIVIL_SERVICES")
+    return client
+
+
+def test_dated_demo_reminders_need_no_check_and_never_leak_to_release(civil, monkeypatch):
+    assert todos._plan(world(), SID)[1] == {}
+    cards = _refresh(civil)["coming_up"]
+    assert cards
+    assert all(card["kind"] == "reminder" and card["source"]["demo"] for card in cards)
+    card = cards[0]
+    assert "Unverified" in card["title"]
+    assert card["why"]["skill"] is None
+    assert card["eligibility"]["status"] == "check eligibility"
+    assert card["eligibility"]["url"]
+    assert _ok(civil.get(f"{TODOS}/schedule/{card['source']['row_id']}")) == {"status": "not published"}
+    route = f"{TODOS}/{card['id']}"
+    _ok(civil.post(f"{route}/accept"))
+    assert _refresh(civil)["outside_steps"][0]["id"] == card["id"]
+    assert _ok(civil.post(f"{route}/done"))["return_check"] is None
+    assert _refresh(civil)["return_check"] is None
+    monkeypatch.setenv("P1_TODOS", "1")
+    assert _refresh(civil) == {"status": "ready", "coming_up": [], "outside_steps": [], "return_check": None}
+    assert civil.post(f"{route}/done").status_code == 404
+    monkeypatch.setenv("P1_TODOS", "demo")
+    assert _refresh(civil)["coming_up"]
+    world().set_clock(SID, 31)
+    assert _refresh(civil)["coming_up"] == []
+
+
+def test_verified_dated_row_uses_student_clock_and_schedule_fallback(civil, tmp_path, monkeypatch):
+    from prototype.api import todo_seed
+
+    monkeypatch.setattr(todo_seed, "DATED_DIRECTORY", tmp_path)
+    monkeypatch.setenv("P1_TODOS", "1")
+    row = {
+        "id": "upsc-cse-2027-prelims", "kind": "exam", "title": "Civil Services prelims",
+        "date_kind": "event", "status": "published", "valid_from": "2027-05-23",
+        "valid_to": "2027-05-23", "published_by": "Exam authority",
+        "source_url": "https://example.org/dates", "eligibility": "Check cycle requirements.",
+        "eligibility_url": "https://example.org/eligibility", "last_checked": "2026-12-03",
+        "refresh_days": 2, "verified_by": "reviewer", "demo": False,
+    }
+    with (tmp_path / "rows.jsonl").open("w", encoding="utf-8") as stream:
+        for variant in (row, row | {"id": "upsc-cse-2027-mains-start", "demo": True},
+                        row | {"id": "unverified-scholarship", "kind": "scholarship", "verified_by": None}):
+            stream.write(json.dumps(variant) + "\n")
+    schedule = f"{TODOS}/schedule/{row['id']}"
+    card, = _refresh(civil)["coming_up"]
+    assert card["by"] == row["valid_to"]
+    assert card["source"]["verified"] and not card["source"]["demo"]
+    assert card["eligibility"]["url"] == row["eligibility_url"]
+    assert _ok(civil.get(schedule))["valid_to"] == row["valid_to"]
+    assert _ok(civil.get(f"{TODOS}/schedule/missing")) == {"status": "not published"}
+    _ok(civil.post(f"{TODOS}/{card['id']}/accept"))
+    world().set_clock(SID, 3)
+    assert _refresh(civil)["coming_up"] == []
+    assert _ok(civil.get(schedule)) == {"status": "not published"}
+    assert civil.post(f"{TODOS}/{card['id']}/done").status_code == 404
+
+
+def test_demo_selects_only_eligible_fresh_verified_legacy_plan_sources(design):
     _source("good")
-    _source("demo", demo=True)
     _source("stale", valid_to=-1)
     _source("old-check", checked=-181)
     _source("unverified", verified=False)
@@ -108,6 +178,19 @@ def test_demo_seed_does_not_enter_release_and_role_copy_omits_identifiers(design
     monkeypatch.setenv("P1_TODOS", "1")
     assert _refresh(design)["coming_up"] == []
     assert design.post(f"{TODOS}/{demo_cards[0]['id']}/accept").status_code == 404
+    with db.cursor() as cur:
+        cur.execute("DELETE FROM p1_todos WHERE source_id LIKE 'demo-%'")
+        cur.execute("DELETE FROM p1_todo_sources WHERE id LIKE 'demo-%'")
+
+
+def test_release_ignores_persisted_legacy_rows(design, monkeypatch):
+    _source("persisted")
+    card, = _refresh(design)["coming_up"]
+    monkeypatch.setenv("P1_TODOS", "1")
+    assert _refresh(design)["coming_up"] == []
+    assert design.post(f"{TODOS}/{card['id']}/accept").status_code == 404
+    monkeypatch.setenv("P1_TODOS", "demo")
+    assert _refresh(design)["coming_up"] == [card]
 
 
 def test_generic_role_copy_omits_seed_identity(design):
