@@ -1,0 +1,113 @@
+{
+  "summary": {
+    "l0_goals": 4,
+    "l1_courses": 8,
+    "l2_topics": 58,
+    "l3_skills": 160,
+    "total_questions": 5760,
+    "baseline_questions": 1440,
+    "live_bank_questions_ingested": 522,
+    "template_questions_generated": 3798,
+    "difficulties_covered": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "course_breakdown": {
+      "CSX02": {
+        "l2_topics": 6,
+        "l3_skills": 20,
+        "questions": 720,
+        "formats": [
+          "mcq",
+          "msq",
+          "numeric"
+        ]
+      },
+      "CSX03": {
+        "l2_topics": 8,
+        "l3_skills": 20,
+        "questions": 720,
+        "formats": [
+          "mcq",
+          "msq",
+          "numeric"
+        ]
+      },
+      "CSX06": {
+        "l2_topics": 9,
+        "l3_skills": 18,
+        "questions": 648,
+        "formats": [
+          "mcq",
+          "msq",
+          "numeric"
+        ]
+      },
+      "CSX07": {
+        "l2_topics": 10,
+        "l3_skills": 28,
+        "questions": 1008,
+        "formats": [
+          "mcq",
+          "msq",
+          "numeric"
+        ]
+      },
+      "CSX09": {
+        "l2_topics": 8,
+        "l3_skills": 20,
+        "questions": 720,
+        "formats": [
+          "mcq",
+          "numeric"
+        ]
+      },
+      "CSX11": {
+        "l2_topics": 5,
+        "l3_skills": 18,
+        "questions": 648,
+        "formats": [
+          "mcq",
+          "msq",
+          "numeric"
+        ]
+      },
+      "CSX16": {
+        "l2_topics": 6,
+        "l3_skills": 18,
+        "questions": 648,
+        "formats": [
+          "mcq",
+          "msq",
+          "numeric"
+        ]
+      },
+      "CSX19": {
+        "l2_topics": 6,
+        "l3_skills": 18,
+        "questions": 648,
+        "formats": [
+          "mcq",
+          "msq",
+          "numeric"
+        ]
+      }
+    }
+  },
+  "sha256": {
+    "goals.json": "6c3d2f4c420b4f0d6549ba9706b4cec1bc75ec455c4d5e96f1d3d11dde34c5a3",
+    "courses.json": "e4e19368ba24b2c5a75a31166e0fba9c83a5efa400d34cd6b753598b8f4ceceb",
+    "topics_l2.json": "0b88f96aa1ff094036bdf32fd17817dfd5beb8e7d889163623e7be66c585301a",
+    "skills.json": "54e2fc962739b18dad3f53666f3a08bc5acb994a22da5696958fdca79e359633",
+    "kg_hierarchy.json": "2ebde0b0b8589b9799a575ce61e24a25997a7db661f3a2f5885537aec7d6467b",
+    "questions.jsonl": "7eb585e1ccacee5f83711f0f1ed509e81685a89a8a6ea422a5344333378f0314"
+  }
+}

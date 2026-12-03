@@ -55,7 +55,10 @@ class Recovery:
 
     def summer_repeats(self, profile: StudentProfile, kg) -> dict[str, int]:
         repeats = {}
-        load = Counter()
+        load = Counter({
+            term: sum(route == "supplementary_exam" for route in options.values())
+            for term, options in profile.summer_recovery.items()
+        })
         # Reserve limited summer slots for backlogs with no regular offering first.
         priority = sorted(self.pending, key=lambda code: (bool(self.regular_offerings(kg.courses[code], profile)), code))
         for code in priority:

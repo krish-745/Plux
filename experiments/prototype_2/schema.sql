@@ -11,6 +11,15 @@ CREATE TABLE IF NOT EXISTS p2_config (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS p2_config_one_active ON p2_config (active) WHERE active;
 
+-- Keep legacy versions intact for replay and activate attempt-aware evidence for new events.
+WITH previous AS (
+    UPDATE p2_config SET active = false
+    WHERE active AND NOT ("values" ? 'attempt_evidence')
+    RETURNING "values"
+)
+INSERT INTO p2_config (active, note, "values")
+SELECT true, 'attempt-aware evidence', "values" || '{"attempt_evidence":true}'::jsonb FROM previous;
+
 CREATE TABLE IF NOT EXISTS p2_fsrs_params (
     version    serial PRIMARY KEY,
     created_at timestamptz NOT NULL DEFAULT now(),
@@ -56,6 +65,10 @@ CREATE TABLE IF NOT EXISTS p2_topic_state (
     PRIMARY KEY (student_id, skill_id),
     CHECK ((fsrs_s IS NULL) = (last_review_at IS NULL))
 );
+ALTER TABLE p2_topic_state ADD COLUMN IF NOT EXISTS follow_up_at timestamptz;
+ALTER TABLE p2_topic_state ADD COLUMN IF NOT EXISTS review_session text;
+ALTER TABLE p2_topic_state ADD COLUMN IF NOT EXISTS missed_items text[] NOT NULL DEFAULT '{}';
+ALTER TABLE p2_topic_state ADD COLUMN IF NOT EXISTS memory_from_course boolean NOT NULL DEFAULT false;
 
 -- Append-only: one row per (event, skill). `event` holds the raw input, so the whole state can be rebuilt from here.
 CREATE TABLE IF NOT EXISTS p2_answer_log (
@@ -94,6 +107,7 @@ CREATE TABLE IF NOT EXISTS p2_answer_log (
 );
 CREATE INDEX IF NOT EXISTS p2_answer_log_student ON p2_answer_log (student_id, id);
 CREATE UNIQUE INDEX IF NOT EXISTS p2_answer_log_event_skill ON p2_answer_log (event_id, skill_id);
+ALTER TABLE p2_answer_log ADD COLUMN IF NOT EXISTS independent_recall boolean NOT NULL DEFAULT true;
 
 -- Question difficulty (ARCHITECTURE.md section 12). The seed is the starting guess, written once per question from
 -- stream 4's rank and never changed. A version is a full set of calibrated difficulties from the nightly batch;
@@ -129,6 +143,7 @@ CREATE TABLE IF NOT EXISTS p2_item_param (
 ALTER TABLE p2_course_grade ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAULT 'record'
     CHECK (source IN ('record', 'you_said'));
 ALTER TABLE p2_course_grade ADD COLUMN IF NOT EXISTS recorded_at timestamptz;  -- NULL: known from completed_at on
+ALTER TABLE p2_course_grade ADD COLUMN IF NOT EXISTS minor_id text CHECK (btrim(minor_id) <> '');
 
 -- Append-only: the latest row recorded by a moment is the profile at that moment.
 CREATE TABLE IF NOT EXISTS p2_student_profile (
@@ -174,3 +189,71 @@ CREATE INDEX IF NOT EXISTS p2_answer_log_onboarding ON p2_answer_log (student_id
 -- Spreading reads y, weight, b and c back from the log, and replay must match live exactly: keep them at full precision.
 ALTER TABLE p2_answer_log ALTER COLUMN y TYPE double precision, ALTER COLUMN weight TYPE double precision,
     ALTER COLUMN a TYPE double precision, ALTER COLUMN b TYPE double precision, ALTER COLUMN c TYPE double precision;
+
+-- Standalone minor catalogue. Course IDs and goal IDs are logical references, not KG foreign keys.
+CREATE TABLE IF NOT EXISTS p2_minor (
+    minor_id text PRIMARY KEY,
+    title text NOT NULL,
+    offering_department text NOT NULL,
+    credits numeric NOT NULL CHECK (credits > 0),
+    minimum_cpi numeric NOT NULL CHECK (minimum_cpi BETWEEN 0 AND 10),
+    excluded_programmes text[] NOT NULL,
+    requires_mba_dual_degree boolean NOT NULL,
+    source_page text NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS p2_minor_course (
+    course_id text PRIMARY KEY,
+    title text,
+    semester integer NOT NULL CHECK (semester BETWEEN 1 AND 12),
+    credits numeric NOT NULL CHECK (credits > 0),
+    contact_hours numeric CHECK (contact_hours >= 0)
+);
+ALTER TABLE p2_minor_course ADD COLUMN IF NOT EXISTS ltp numeric[] CHECK (cardinality(ltp) = 3);
+ALTER TABLE p2_minor_course ADD COLUMN IF NOT EXISTS curriculum_page integer CHECK (curriculum_page > 0);
+ALTER TABLE p2_minor_course ADD COLUMN IF NOT EXISTS curriculum_sha256 text;
+
+CREATE TABLE IF NOT EXISTS p2_minor_requirement (
+    minor_id text NOT NULL REFERENCES p2_minor (minor_id),
+    course_id text NOT NULL REFERENCES p2_minor_course (course_id),
+    choice_group integer CHECK (choice_group > 0),
+    PRIMARY KEY (minor_id, course_id)
+);
+
+CREATE TABLE IF NOT EXISTS p2_minor_course_goal_weight (
+    course_id text NOT NULL REFERENCES p2_minor_course (course_id),
+    goal_id text NOT NULL,
+    weight double precision CHECK (weight >= 0),
+    skill_weights jsonb NOT NULL DEFAULT '{}',
+    source text NOT NULL,
+    CHECK ((source = 'unmapped') = (weight IS NULL)),
+    PRIMARY KEY (course_id, goal_id)
+);
+ALTER TABLE p2_minor_course_goal_weight DROP CONSTRAINT IF EXISTS p2_minor_course_goal_weight_source_check;
+ALTER TABLE p2_minor_course_goal_weight ADD CONSTRAINT p2_minor_course_goal_weight_source_check
+    CHECK (source IN ('existing_skill_tags', 'syllabus_reviewed', 'unmapped', 'curated'));
+
+CREATE TABLE IF NOT EXISTS p2_minor_course_syllabus (
+    course_id text PRIMARY KEY REFERENCES p2_minor_course (course_id),
+    source_title text NOT NULL,
+    source_page integer CHECK (source_page > 0),
+    source_sha256 text,
+    topics text[] NOT NULL,
+    skill_evidence jsonb NOT NULL
+);
+ALTER TABLE p2_minor_course_syllabus ALTER COLUMN source_page DROP NOT NULL;
+ALTER TABLE p2_minor_course_syllabus ALTER COLUMN source_sha256 DROP NOT NULL;
+ALTER TABLE p2_minor_course_syllabus ADD COLUMN IF NOT EXISTS description text;
+ALTER TABLE p2_minor_course_syllabus ADD COLUMN IF NOT EXISTS review_status text NOT NULL DEFAULT 'verified'
+    CHECK (review_status IN ('verified', 'draft'));
+
+-- Weekly study plans are versioned separately from semester course schedules.
+CREATE TABLE IF NOT EXISTS p2_week_plan (
+    student_id text NOT NULL REFERENCES p2_student (student_id) ON DELETE CASCADE,
+    week_start date NOT NULL,
+    version integer NOT NULL,
+    planned_at timestamptz NOT NULL,
+    plan jsonb NOT NULL,
+    change jsonb NOT NULL,
+    PRIMARY KEY (student_id, week_start, version)
+);

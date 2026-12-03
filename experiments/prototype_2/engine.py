@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from dataclasses import dataclass, replace
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 import psycopg
 
@@ -23,7 +23,7 @@ from experiments.prototype_2.evidence import AnswerEvent, Event, Observation
 from experiments.prototype_2.mastery import PROVEN, SkillState
 from experiments.prototype_2.memory import Fsrs
 
-ENGINE_VERSION = "p2-state-0.1"
+ENGINE_VERSION = "p2-state-0.2"
 
 
 def utc(at: datetime) -> datetime:
@@ -49,6 +49,11 @@ class View:
     passed_items: tuple[str, ...]
     prior_source: str
     state: SkillState
+
+    @property
+    def missed_items(self) -> tuple[str, ...]:
+        """Distinct items missed since the last independent pass on this skill."""
+        return self.state.missed_items
 
 
 @dataclass
@@ -165,7 +170,8 @@ class Core:
         if card is not None:
             m = fsrs.start(card[0], card[1])
             mem = replace(m, s=m.s * cfg.course_memory_mult)
-        return SkillState(student, skill, p.theta, p.var, x.b_ref, memory=mem, prior_source=p.source, updated_at=at)
+        return SkillState(student, skill, p.theta, p.var, x.b_ref, memory=mem, prior_source=p.source, updated_at=at,
+                          memory_from_course=cfg.attempt_evidence and mem is not None)
 
     # -- one observation ---------------------------------------------------------------------------------------
     def step(self, s: SkillState, o: Observation, at: datetime, single: bool, fsrs: Fsrs) -> tuple[SkillState, dict]:
@@ -175,18 +181,43 @@ class Core:
         upd = belief.update(s.theta, v_eff, o.y, o.w, o.a, o.b, o.c, cfg)
         counted = o.w > 0
         mem, review, g = s.memory, False, None
-        from_course = s.memory is not None and s.n_answers == 0  # only a finished course starts a card before answers
-        if counted and o.memory_event and memory.is_review(s.memory, at):
+        from_course = s.memory_from_course or (s.memory is not None and s.n_answers == 0)
+        new_session = o.session_id is None or o.session_id != s.review_session
+        ready = s.follow_up_at is None or at >= s.follow_up_at
+        if counted and o.memory_event and memory.is_review(s.memory, at) and (
+            not cfg.attempt_evidence or (new_session and ready)
+        ):
             g = memory.grade(o.passed, o.hinted_or_slow, o.fast, o.b, s.theta)
             mem = fsrs.start(g, at) if s.memory is None else fsrs.review(s.memory, g, at)
             review = True
         passed = s.passed_items
         if o.passed and o.question_id and o.question_id not in passed:
             passed = (*passed, o.question_id)
+        follow_up, missed = s.follow_up_at, s.missed_items
+        independent = o.memory_event if cfg.attempt_evidence else counted and single
+        if cfg.attempt_evidence:
+            if independent and o.question_id:
+                if o.passed:
+                    missed = ()
+                elif o.question_id not in missed:
+                    missed = (*missed, o.question_id)
+            if review and o.passed:
+                follow_up = None
+            elif review and follow_up is not None and at >= follow_up:
+                follow_up = at + timedelta(hours=cfg.assisted_follow_up_hours)
+            if o.assisted_success:
+                short = at + timedelta(hours=cfg.assisted_follow_up_hours)
+                follow_up = min(date for date in (short, follow_up, s.due_at) if date is not None and date > at)
         after = replace(s, theta=upd.theta, var=upd.var, memory=mem, passed_items=passed,
-                        last_was_miss=(o.y < 0.5) if (counted and single) else s.last_was_miss,
+                        follow_up_at=follow_up, missed_items=missed,
+                        review_session=o.session_id if review or o.assisted_success else s.review_session,
+                        memory_from_course=from_course and not review if cfg.attempt_evidence else False,
+                        last_was_miss=(o.y < 0.5) if independent else s.last_was_miss,
                         n_answers=s.n_answers + (1 if counted else 0), updated_at=at)
-        status, clear = mastery.next_status(s, after, at, single, o.passed, counted, upd.var, cfg)
+        status, clear = mastery.next_status(
+            s, after, at, review if cfg.attempt_evidence else single, o.passed, counted, upd.var, cfg,
+            proof_eligible=not cfg.attempt_evidence or o.passed,
+        )
         if clear:
             after = mastery.cleared(after)
         if status != PROVEN or mem is None:
@@ -200,8 +231,9 @@ class Core:
                "a": o.a, "b": o.b, "c": o.c, "p_before": upd.p_before, "theta_before": s.theta, "var_before": s.var,
                "recall_before": rec, "theta_after": after.theta, "var_after": after.var, "fsrs_review": review,
                "fsrs_grade": g, "fsrs_s_after": mem.s if mem else None, "fsrs_d_after": mem.d if mem else None,
-               "status_before": mastery.status_at(s, at), "status_after": status, "due_before": s.due_at,
-               "due_after": due, "fsrs_from_course": review and from_course}
+               "status_before": mastery.status_at(s, at), "status_after": status, "due_before": s.next_check_at,
+               "due_after": after.next_check_at, "fsrs_from_course": review and from_course,
+               "independent_recall": independent}
         return after, row
 
     # -- one event ---------------------------------------------------------------------------------------------
@@ -229,8 +261,8 @@ class Core:
         fsrs = Fsrs(self.weights, scale)
         rec = fsrs.recall_at(s.memory, now)
         v = memory.var_eff(s.var, rec, self.cfg)
-        mean, low = belief.mastery(s.theta, v, s.b_ref, self.cfg)
-        return View(s.student_id, s.skill_id, mastery.status_at(s, now), s.theta, v, mean, low, rec, s.due_at,
+        mean, low = belief.mastery(s.theta, v, s.b_ref, self.cfg, recall=rec)
+        return View(s.student_id, s.skill_id, mastery.status_at(s, now), s.theta, v, mean, low, rec, s.next_check_at,
                     s.n_answers, s.passed_items, s.prior_source, s)
 
 
@@ -275,7 +307,7 @@ class Engine:
         conn = self.conn
         all_states = store.load_states(conn, student_id, lock=lock)
         facts = store.facts_at(conn, student_id, at)
-        spread = spread_rows(store.onboarding_answers(conn, student_id))
+        spread = spread_rows(store.onboarding_answers(conn, student_id, independent_only=True))
         return StudentContext(facts, all_states.get, lambda: all_states, spread)
 
     def on_event(self, e: Event) -> list[SkillState]:
@@ -361,7 +393,8 @@ def replay(conn: psycopg.Connection, student_id: str, overrides: dict | None = N
         for s in new:
             states[s.skill_id] = s
         spread += [(r["skill_id"], r["y"], r["weight"], r["b"], r["c"]) for r in rows
-                   if r["context"] == "onboarding" and r["kind"] == "answer" and r["weight"] > 0]
+                   if r["context"] == "onboarding" and r["kind"] == "answer" and r["weight"] > 0
+                   and r["independent_recall"]]
         if rows_out is not None:
             rows_out += [{**r, "cfg": core.cfg} for r in rows]
     return states

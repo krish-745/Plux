@@ -26,8 +26,11 @@ def logit(p: float) -> float:
     return math.log(p / (1 - p))
 
 
-def p_right(theta: float, a: float, b: float, c: float) -> float:
-    """3PL: the chance of a right answer, guessing included."""
+def p_right(theta: float, a: float, b: float, c: float, var: float = 0.0) -> float:
+    """3PL: the chance of a right answer, guessing included (with optional Gaussian marginalization)."""
+    if var > 0.0:
+        scale = 1.0 / math.sqrt(1.0 + (math.pi / 8.0) * a * a * var)
+        return c + (1 - c) * sigmoid(a * scale * (theta - b))
     return c + (1 - c) * sigmoid(a * (theta - b))
 
 
@@ -69,9 +72,14 @@ def update(theta: float, var_eff: float, y: float, w: float, a: float, b: float,
     return Update(t, 1.0 / (1.0 / v0 + info), p_before)
 
 
-def mastery(theta: float, var: float, b_ref: float, cfg: Config) -> tuple[float, float]:
+def mastery(theta: float, var: float, b_ref: float, cfg: Config, recall: float = 1.0) -> tuple[float, float]:
     """(mean, cautious) chance of passing a typical question of this skill, without guessing. Cautious uses the
     lower edge of a 75% one-sided band on theta."""
-    mean = sigmoid(cfg.a_ref * (theta - b_ref))
-    low = sigmoid(cfg.a_ref * (theta - cfg.lcb_z * math.sqrt(max(var, 0.0)) - b_ref))
+    theta_eff = theta - cfg.forget_theta_beta * (1.0 - recall)
+    if cfg.marginalize_var and var > 0.0:
+        scale = 1.0 / math.sqrt(1.0 + (math.pi / 8.0) * (cfg.a_ref ** 2) * var)
+        mean = sigmoid(cfg.a_ref * scale * (theta_eff - b_ref))
+    else:
+        mean = sigmoid(cfg.a_ref * (theta_eff - b_ref))
+    low = sigmoid(cfg.a_ref * (theta_eff - cfg.lcb_z * math.sqrt(max(var, 0.0)) - b_ref))
     return mean, low

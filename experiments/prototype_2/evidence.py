@@ -3,8 +3,7 @@
 Two kinds of event:
 * AnswerEvent: one question answered, or "I haven't covered this" (a miss at full weight, guessing floor 0).
   Right or wrong, never a score in between. Hints, a slow answer and the
-  question's tag weight lower how much it counts (w); a fast wrong answer is a random click (w = 0); only the first
-  attempt is evidence.
+  question's tag weight lower how much it counts (w). Retries count less for ability and separately from recall.
 * AggregateEvent: a total score on a paper (exam, assignment, project): the share right counts as one observation per
   skill at the paper's difficulty, weighted by the paper's weight times the skill's share of it.
 Module completion is never evidence and has no event here. Pure functions.
@@ -23,6 +22,16 @@ CONTEXTS = ("practice", "onboarding")
 
 
 @dataclass(frozen=True)
+class Hint:
+    at: datetime
+    kind: str = "nudge"  # nudge | step
+
+    def __post_init__(self):
+        if self.at.tzinfo is None or self.kind not in ("nudge", "step"):
+            raise ValueError("a hint needs a timezone-aware timestamp and kind nudge or step")
+
+
+@dataclass(frozen=True)
 class AnswerEvent:
     event_id: str
     student_id: str
@@ -35,6 +44,9 @@ class AnswerEvent:
     expected_time_s: float | None = None
     not_covered: bool = False  # "I haven't covered this": a miss at full weight with no guessing (ONBOARDING.md 3)
     context: str = "practice"  # practice | onboarding: only onboarding answers spread (ONBOARDING.md 6.1)
+    session_id: str | None = None
+    hint_events: tuple[Hint, ...] = ()
+    revealed_at: datetime | None = None
 
     kind = "answer"
 
@@ -43,12 +55,19 @@ class AnswerEvent:
             raise ValueError("an answer marked 'I haven't covered this' cannot be right")
         if self.context not in CONTEXTS:
             raise ValueError(f"context must be one of {CONTEXTS}")
+        if self.attempt < 1 or self.hints < 0:
+            raise ValueError("attempt starts at 1 and hints must be nonnegative")
+        if self.revealed_at is not None and self.revealed_at.tzinfo is None:
+            raise ValueError("reveal time must be timezone-aware")
 
     def to_json(self) -> dict:
         return {"kind": self.kind, "event_id": self.event_id, "student_id": self.student_id,
                 "question_id": self.question_id, "correct": self.correct, "at": self.at.isoformat(),
                 "hints": self.hints, "attempt": self.attempt, "time_spent_s": self.time_spent_s,
-                "expected_time_s": self.expected_time_s, "not_covered": self.not_covered, "context": self.context}
+                "expected_time_s": self.expected_time_s, "not_covered": self.not_covered, "context": self.context,
+                "session_id": self.session_id,
+                "hint_events": [{"at": h.at.isoformat(), "kind": h.kind} for h in self.hint_events],
+                "revealed_at": self.revealed_at.isoformat() if self.revealed_at else None}
 
 
 @dataclass(frozen=True)
@@ -77,7 +96,9 @@ def event_from_json(d: dict) -> Event:
     if d["kind"] == "answer":
         return AnswerEvent(d["event_id"], d["student_id"], d["question_id"], d["correct"], at, d["hints"], d["attempt"],
                            d["time_spent_s"], d["expected_time_s"], d.get("not_covered", False),
-                           d.get("context", "practice"))
+                           d.get("context", "practice"), d.get("session_id"),
+                           tuple(Hint(datetime.fromisoformat(h["at"]), h["kind"]) for h in d.get("hint_events", ())),
+                           datetime.fromisoformat(d["revealed_at"]) if d.get("revealed_at") else None)
     if d["kind"] == "aggregate":
         return AggregateEvent(d["event_id"], d["student_id"], at, d["score"], d["skills"], d["paper_weight"],
                               d["difficulty"])
@@ -93,11 +114,13 @@ class Observation:
     b: float
     c: float
     question_id: str | None
-    memory_event: bool  # may count as an FSRS review (single answers only, first attempt, w > 0)
+    memory_event: bool  # independent recall eligible for a memory review
     passed: bool  # a right answer on a question (CARD-09 counts these); False for totals
     hinted_or_slow: bool
     fast: bool
     note: str = ""
+    assisted_success: bool = False
+    session_id: str | None = None
 
 
 def time_ratio(e: AnswerEvent) -> float | None:
@@ -106,32 +129,49 @@ def time_ratio(e: AnswerEvent) -> float | None:
     return e.time_spent_s / e.expected_time_s
 
 
-def answer_weight(e: AnswerEvent, cfg: Config) -> tuple[float, str]:
+def help_used(e: AnswerEvent) -> tuple[int, int, bool]:
+    """Hints and reveals observed before submission. A timed receipt takes precedence over a legacy hint count."""
+    kinds = [h.kind for h in e.hint_events if h.at <= e.at]
+    nudges = kinds.count("nudge") if e.hint_events else e.hints
+    return nudges, kinds.count("step"), e.revealed_at is not None and e.revealed_at <= e.at
+
+
+def answer_weight(e: AnswerEvent, cfg: Config, fmt: str = "numeric") -> tuple[float, str]:
     """How much one answer counts before the tag weight, and why it is less than 1."""
-    if e.attempt > 1:
+    if e.attempt > 1 and not cfg.attempt_evidence:
         return 0.0, "retry"
+    nudges, steps, revealed = help_used(e) if cfg.attempt_evidence else (e.hints, 0, False)
+    if revealed:
+        return 0.0, "solution revealed"
     if e.not_covered:
         return 1.0, "not covered"  # full weight: time and hints say nothing about a skill not yet met
     r = time_ratio(e)
     if r is not None and r < cfg.rapid_ratio and not e.correct:
         return 0.0, "rapid guess"
-    w = cfg.hint_factor ** max(0, e.hints)
+    w = cfg.hint_factor ** nudges * cfg.step_hint_factor ** steps
+    if e.attempt > 1:
+        w *= cfg.retry_weight * cfg.retry_decay ** (e.attempt - 2)
+        if fmt in ("mcq", "msq"):
+            w *= cfg.choice_retry_factor
     if r is not None and r > cfg.slow_ratio:
         w *= max(cfg.time_factor_floor, math.exp(-cfg.slow_gamma * (r - cfg.slow_ratio)))
-    return w, "hints" if e.hints else ""
+    return w, "retry" if e.attempt > 1 else "hints" if nudges or steps else ""
 
 
 def from_answer(e: AnswerEvent, item: ItemParams, tags: dict[str, float], cfg: Config) -> list[Observation]:
     """`tags`: the question's skills (canonical ids) and their tests weights."""
-    w0, note = answer_weight(e, cfg)
+    w0, note = answer_weight(e, cfg, item.format)
     r = time_ratio(e)
     slow = r is not None and r > cfg.slow_ratio
     fast = r is not None and r < cfg.fast_ratio
     c = 0.0 if e.not_covered else item.c  # no guessing on a question the student chose not to try
+    helped = (any(help_used(e)) if cfg.attempt_evidence else e.hints > 0) and not e.not_covered
+    aided = cfg.attempt_evidence and (helped or e.attempt > 1)
+    recall = w0 > 0 and not aided
     return [Observation(skill, 1.0 if e.correct else 0.0, w0 * tw, item.a, item.b, c, e.question_id,
-                        memory_event=w0 > 0, passed=e.correct and w0 > 0,
-                        hinted_or_slow=(e.hints > 0 or slow) and not e.not_covered,
-                        fast=fast, note=note)
+                        memory_event=recall, passed=e.correct and recall,
+                        hinted_or_slow=(helped or slow) and not e.not_covered,
+                        fast=fast, note=note, assisted_success=aided and e.correct, session_id=e.session_id)
             for skill, tw in sorted(tags.items()) if tw > 0]
 
 

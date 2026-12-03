@@ -142,6 +142,7 @@ def candidates(
     todo += [code for code, c in kg.courses.items() if unmet & set(c.teaches)]
     todo += sorted(req.courses | recovery.pending)  # the programme's own, whatever the goal
     todo += list(profile.approved_overloads.values())
+    todo += [code for codes in profile.approved_minor_additions.values() for code in codes]
     while todo:
         c = todo.pop()
         if c in considered or c not in kg.courses:
@@ -152,7 +153,7 @@ def candidates(
     required = set(req.cores) | set(req.backlog_cores) | recovery.pending
     for code in sorted(considered):
         c = kg.courses[code]
-        if code in profile.completed_courses or code in summer_repeats:
+        if code in profile.completed_courses or code in profile.completed_minor_courses or code in summer_repeats:
             continue
         if code in profile.locked_out_nodes and code not in required:
             excluded[code] = "REJECTED_BY_STUDENT"
@@ -280,15 +281,38 @@ class _Model:
         regular = own | set(req.backlog_cores) | recovery.pending
         for slot in req.missed_slots:
             regular.update(kg.slots()[slot])
+        if overload_policy and profile.approved_minor_additions:
+            minor_choices = {}
+            for term, additions in sorted(profile.approved_minor_additions.items()):
+                for code, minor in sorted(additions.items()):
+                    if minor not in minor_choices:
+                        minor_choices[minor] = m.NewBoolVar(f"minor_{minor}")
+                        if profile.recorded_minor_id and minor != profile.recorded_minor_id:
+                            m.Add(minor_choices[minor] == 0)
+                    if (code, term) in x:
+                        m.AddImplication(x[code, term], minor_choices[minor])
+            m.Add(sum(minor_choices.values()) <= 1).OnlyEnforceIf(group("ONE_MINOR"))
+        for name, choice in sorted(profile.minor_choice_groups.items()):
+            completed = profile.recorded_minor_id == choice.minor_id and bool(
+                profile.completed_minor_courses.intersection(choice.courses)
+            )
+            selections = [
+                x[code, term] for term in sems for code in choice.courses
+                if (code, term) in x and profile.approved_minor_additions.get(term, {}).get(code) == choice.minor_id
+            ]
+            m.Add(sum(selections) <= (0 if completed else 1))
+            if selections and not completed:
+                m.Add(sum(selections) == 1).OnlyEnforceIf(group(f"PROGRAMME_MINOR_CHOICE_{name}"))
         counted = {}
         for s in sems:
             counted[s] = cands
             if overload_policy:
                 approved = overload_status(profile, s)["approved_course"]
+                approved_extras = profile.approved_minor_additions.get(s, {}).keys() | {approved}
                 for c in cands:
-                    if c not in regular and c != approved:
+                    if c not in regular and c not in approved_extras:
                         m.Add(x[c, s] == 0).OnlyEnforceIf(group(f"OVERLOAD_APPROVAL_S{s}"))
-                counted[s] = [c for c in cands if c != approved or c in regular]
+                counted[s] = [c for c in cands if c in regular or c not in approved_extras]
         cap = rules.get("max_credits_per_sem", DEFAULT_RULES["max_credits_per_sem"])
         for s in sems:
             limit = profile.next_sem_credit_headroom if s == profile.current_semester else cap
@@ -304,16 +328,18 @@ class _Model:
             planned_or_deferred = set(kg.courses)
         for s in sems:
             fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s, planned_or_deferred)
+            exempt_repeats = recovery.pending.intersection(profile.approved_backlog_cap_exemptions.get(s, ()))
+            load_courses = [c for c in counted[s] if c not in exempt_repeats]
             # a core course the programme puts here stays fixed load here while the plan leaves it out
             home = [c for c in cands if kg.courses[c].course_type == "Core" and kg.courses[c].semester == s
                     and c not in recovery.affected and not rules.get("planned_load_only")]
             left = {c: 1 - sum(x[c, t] for t in sems) for c in home}
             if tot_cap is not None:  # ordinance 8.4(b), fixed load counted
-                tenths = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in counted[s])
+                tenths = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in load_courses)
                 tenths += sum(round(kg.courses[c].credits * 10) * left[c] for c in home)
                 m.Add(tenths + round(fx_cr * 10) <= round(tot_cap * 10)).OnlyEnforceIf(group(f"TOTAL_CREDIT_CAP_S{s}"))
             if hrs_cap is not None:
-                tenths = sum(round(kg.courses[c].weekly_workload_hrs * 10) * x[c, s] for c in counted[s])
+                tenths = sum(round(kg.courses[c].weekly_workload_hrs * 10) * x[c, s] for c in load_courses)
                 tenths += sum(round(kg.courses[c].weekly_workload_hrs * 10) * left[c] for c in home)
                 m.Add(tenths + round(fx_hr * 10) <= round(hrs_cap * 10)).OnlyEnforceIf(group(f"CONTACT_HOURS_CAP_S{s}"))
         if profile.remaining_open_electives is not None:
@@ -445,6 +471,8 @@ def _solve_macro(profile, goal, kg, states, requests, rules, recovery, summer_re
         core = mus(model, active)
         conflict = sorted(set(conflict) | set(core))
         drop = [g for g in core if g.startswith("USER_PLACE_")] or [g for g in core if g.startswith("USER_")]
+        if not drop and rules.get("prefer_programme"):
+            drop = [g for g in core if g.startswith("PROGRAMME_MINOR_CHOICE_")]
         if not drop and rules.get("prefer_programme"):
             drop = [g for g in core if g.startswith("PROGRAMME_SLOT_")]
         if not drop:

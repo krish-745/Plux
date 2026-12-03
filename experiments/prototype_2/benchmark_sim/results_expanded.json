@@ -1,0 +1,796 @@
+{
+  "by_world": {
+    "checkpoint_gain": {
+      "integration": {
+        "checks_per_genuine": 25.06,
+        "days_to_genuine": 122.56285714285714,
+        "false": 459,
+        "false_proven_rate": 0.39603106125970666,
+        "final_fresh": 0.6354681069958849,
+        "first_proofs_by_attempt_limit": {
+          "10": {
+            "false": 0,
+            "genuine": 0
+          },
+          "15": {
+            "false": 0,
+            "genuine": 0
+          },
+          "5": {
+            "false": 0,
+            "genuine": 0
+          }
+        },
+        "fresh_by_day": {
+          "112": 0.6103780864197531,
+          "140": 0.6284722222222222,
+          "167": 0.6354681069958849,
+          "28": 0.5291666666666667,
+          "56": 0.5802469135802469,
+          "84": 0.6010931069958848
+        },
+        "genuine": 700,
+        "mean_due_reviews": 32.592592592592595,
+        "mean_genuine": 6.481481481481482,
+        "mean_proven_at_end": 9.796296296296296,
+        "mean_questions": 951.6296296296297,
+        "mean_study_minutes": 2370.398611111111,
+        "proofs": 1159,
+        "runs": 108
+      },
+      "p2_stock": {
+        "checks_per_genuine": 11.863687150837988,
+        "days_to_genuine": 87.67150837988827,
+        "false": 687,
+        "false_proven_rate": 0.43426042983565105,
+        "final_fresh": 0.5988811728395061,
+        "first_proofs_by_attempt_limit": {
+          "10": {
+            "false": 203,
+            "genuine": 538
+          },
+          "15": {
+            "false": 358,
+            "genuine": 717
+          },
+          "5": {
+            "false": 1,
+            "genuine": 1
+          }
+        },
+        "fresh_by_day": {
+          "112": 0.5830118312757202,
+          "140": 0.5920524691358025,
+          "167": 0.5988811728395061,
+          "28": 0.5095550411522634,
+          "56": 0.5675025720164609,
+          "84": 0.5808384773662552
+        },
+        "genuine": 895,
+        "mean_due_reviews": 41.68518518518518,
+        "mean_genuine": 8.287037037037036,
+        "mean_proven_at_end": 11.462962962962964,
+        "mean_questions": 786.2314814814815,
+        "mean_study_minutes": 2381.625154320988,
+        "proofs": 1582,
+        "runs": 108
+      },
+      "p2_tuned": {
+        "checks_per_genuine": 15.0484496124031,
+        "days_to_genuine": 102.80813953488372,
+        "false": 186,
+        "false_proven_rate": 0.26495726495726496,
+        "final_fresh": 0.5989711934156378,
+        "first_proofs_by_attempt_limit": {
+          "10": {
+            "false": 18,
+            "genuine": 171
+          },
+          "15": {
+            "false": 53,
+            "genuine": 314
+          },
+          "5": {
+            "false": 0,
+            "genuine": 0
+          }
+        },
+        "fresh_by_day": {
+          "112": 0.5781893004115226,
+          "140": 0.5876671810699589,
+          "167": 0.5989711934156378,
+          "28": 0.5094907407407407,
+          "56": 0.5656635802469135,
+          "84": 0.5773533950617283
+        },
+        "genuine": 516,
+        "mean_due_reviews": 22.453703703703702,
+        "mean_genuine": 4.777777777777778,
+        "mean_proven_at_end": 3.1018518518518516,
+        "mean_questions": 788.175925925926,
+        "mean_study_minutes": 2394.310802469136,
+        "proofs": 702,
+        "runs": 108
+      }
+    },
+    "steady_gain": {
+      "integration": {
+        "checks_per_genuine": 25.055160142348754,
+        "days_to_genuine": 123.35053380782918,
+        "false": 491,
+        "false_proven_rate": 0.466286799620133,
+        "final_fresh": 0.5883359053497943,
+        "first_proofs_by_attempt_limit": {
+          "10": {
+            "false": 0,
+            "genuine": 0
+          },
+          "15": {
+            "false": 0,
+            "genuine": 0
+          },
+          "5": {
+            "false": 0,
+            "genuine": 0
+          }
+        },
+        "fresh_by_day": {
+          "112": 0.5738683127572016,
+          "140": 0.5837319958847736,
+          "167": 0.5883359053497943,
+          "28": 0.5169495884773663,
+          "56": 0.5511316872427984,
+          "84": 0.5644933127572016
+        },
+        "genuine": 562,
+        "mean_due_reviews": 30.046296296296298,
+        "mean_genuine": 5.203703703703703,
+        "mean_proven_at_end": 8.722222222222221,
+        "mean_questions": 960.3888888888889,
+        "mean_study_minutes": 2384.0037037037036,
+        "proofs": 1053,
+        "runs": 108
+      },
+      "p2_stock": {
+        "checks_per_genuine": 11.04016620498615,
+        "days_to_genuine": 84.93351800554017,
+        "false": 635,
+        "false_proven_rate": 0.4679439941046426,
+        "final_fresh": 0.5583590534979423,
+        "first_proofs_by_attempt_limit": {
+          "10": {
+            "false": 225,
+            "genuine": 484
+          },
+          "15": {
+            "false": 373,
+            "genuine": 613
+          },
+          "5": {
+            "false": 1,
+            "genuine": 1
+          }
+        },
+        "fresh_by_day": {
+          "112": 0.5480324074074074,
+          "140": 0.5513631687242798,
+          "167": 0.5583590534979423,
+          "28": 0.5025591563786008,
+          "56": 0.5402649176954732,
+          "84": 0.5483024691358025
+        },
+        "genuine": 722,
+        "mean_due_reviews": 37.72222222222222,
+        "mean_genuine": 6.685185185185185,
+        "mean_proven_at_end": 9.231481481481481,
+        "mean_questions": 799.8425925925926,
+        "mean_study_minutes": 2391.372839506173,
+        "proofs": 1357,
+        "runs": 108
+      },
+      "p2_tuned": {
+        "checks_per_genuine": 14.194029850746269,
+        "days_to_genuine": 97.96766169154229,
+        "false": 200,
+        "false_proven_rate": 0.33222591362126247,
+        "final_fresh": 0.5533822016460905,
+        "first_proofs_by_attempt_limit": {
+          "10": {
+            "false": 16,
+            "genuine": 139
+          },
+          "15": {
+            "false": 57,
+            "genuine": 264
+          },
+          "5": {
+            "false": 0,
+            "genuine": 0
+          }
+        },
+        "fresh_by_day": {
+          "112": 0.5433384773662552,
+          "140": 0.5456147119341563,
+          "167": 0.5533822016460905,
+          "28": 0.5025848765432099,
+          "56": 0.539210390946502,
+          "84": 0.5454989711934156
+        },
+        "genuine": 402,
+        "mean_due_reviews": 20.666666666666668,
+        "mean_genuine": 3.7222222222222223,
+        "mean_proven_at_end": 2.2037037037037037,
+        "mean_questions": 795.6111111111111,
+        "mean_study_minutes": 2393.9010802469134,
+        "proofs": 602,
+        "runs": 108
+      }
+    }
+  },
+  "cohort": {
+    "cohort_files_sha256": {
+      "learner_truth.jsonl": "335ddb9b0a79bb6150d0ee533551ed300d2574f414611e9106cdac171397a432",
+      "learners.jsonl": "a661eeb1165666756aeeb0ba835ff409ba3d120504151e54bfb5f0d6bc9804d5"
+    },
+    "cohort_seed": 202612033,
+    "days": 168,
+    "learners_by_split": {
+      "development": 108,
+      "evaluation": 36
+    },
+    "question_bank_sha256": "04ae1bd7e8e0ae655fd338d8a2eeed76d4f6ca1da36c783422373b6c36cfcdc8",
+    "response_generator_sha256": "0bfff086e1ec1c2340681f2f84b0f9944177ecfd661e1c9a265e9b70643eadd5",
+    "response_seeds": [
+      719,
+      1447,
+      2129
+    ],
+    "skills_sha256": "3bb7c1a667109adc12adbd077efbff9c7290f0ffaab013081a2d43b1cd7e457d",
+    "version": 2,
+    "worlds": [
+      "steady_gain",
+      "checkpoint_gain"
+    ]
+  },
+  "days": 168,
+  "evaluation": {
+    "integration": {
+      "checks_per_genuine": 25.057844690966718,
+      "days_to_genuine": 122.9136291600634,
+      "false": 950,
+      "false_proven_rate": 0.4294755877034358,
+      "final_fresh": 0.6119020061728394,
+      "first_proofs_by_attempt_limit": {
+        "10": {
+          "false": 0,
+          "genuine": 0
+        },
+        "15": {
+          "false": 0,
+          "genuine": 0
+        },
+        "5": {
+          "false": 0,
+          "genuine": 0
+        }
+      },
+      "fresh_by_day": {
+        "112": 0.5921231995884774,
+        "140": 0.6061021090534979,
+        "167": 0.6119020061728394,
+        "28": 0.5230581275720164,
+        "56": 0.5656893004115227,
+        "84": 0.5827932098765433
+      },
+      "genuine": 1262,
+      "mean_due_reviews": 31.319444444444443,
+      "mean_genuine": 5.842592592592593,
+      "mean_proven_at_end": 9.25925925925926,
+      "mean_questions": 956.0092592592592,
+      "mean_study_minutes": 2377.2011574074077,
+      "proofs": 2212,
+      "runs": 216
+    },
+    "p2_stock": {
+      "checks_per_genuine": 11.495980210265925,
+      "days_to_genuine": 86.44897959183673,
+      "false": 1322,
+      "false_proven_rate": 0.449812861517523,
+      "final_fresh": 0.5786201131687243,
+      "first_proofs_by_attempt_limit": {
+        "10": {
+          "false": 428,
+          "genuine": 1022
+        },
+        "15": {
+          "false": 731,
+          "genuine": 1330
+        },
+        "5": {
+          "false": 2,
+          "genuine": 2
+        }
+      },
+      "fresh_by_day": {
+        "112": 0.5655221193415637,
+        "140": 0.5717078189300412,
+        "167": 0.5786201131687243,
+        "28": 0.5060570987654321,
+        "56": 0.553883744855967,
+        "84": 0.5645704732510288
+      },
+      "genuine": 1617,
+      "mean_due_reviews": 39.7037037037037,
+      "mean_genuine": 7.486111111111111,
+      "mean_proven_at_end": 10.347222222222221,
+      "mean_questions": 793.0370370370371,
+      "mean_study_minutes": 2386.4989969135804,
+      "proofs": 2939,
+      "runs": 216
+    },
+    "p2_tuned": {
+      "checks_per_genuine": 14.674291938997822,
+      "days_to_genuine": 100.6884531590414,
+      "false": 386,
+      "false_proven_rate": 0.2960122699386503,
+      "final_fresh": 0.5761766975308642,
+      "first_proofs_by_attempt_limit": {
+        "10": {
+          "false": 34,
+          "genuine": 310
+        },
+        "15": {
+          "false": 110,
+          "genuine": 578
+        },
+        "5": {
+          "false": 0,
+          "genuine": 0
+        }
+      },
+      "fresh_by_day": {
+        "112": 0.5607638888888888,
+        "140": 0.5666409465020577,
+        "167": 0.5761766975308642,
+        "28": 0.5060378086419752,
+        "56": 0.5524369855967078,
+        "84": 0.5614261831275721
+      },
+      "genuine": 918,
+      "mean_due_reviews": 21.560185185185187,
+      "mean_genuine": 4.25,
+      "mean_proven_at_end": 2.6527777777777777,
+      "mean_questions": 791.8935185185185,
+      "mean_study_minutes": 2394.1059413580247,
+      "proofs": 1304,
+      "runs": 216
+    }
+  },
+  "false_proven_target": 0.05,
+  "fsrs_fit": {
+    "active_weights": [
+      0.053,
+      0.4353872053872052,
+      0.576625,
+      8.2956,
+      6.4133,
+      0.8334,
+      3.0194,
+      0.001,
+      0.9985066666666667,
+      0.12217333333333334,
+      0.35377777777777775,
+      2.22525,
+      0.0614,
+      0.2629,
+      1.6483,
+      0.6014,
+      1.8729,
+      0.5425,
+      0.0912,
+      0.0658,
+      0.8
+    ],
+    "candidate_weights": [
+      0.053,
+      0.4353872053872052,
+      0.576625,
+      8.2956,
+      6.4133,
+      0.8334,
+      3.0194,
+      0.001,
+      0.9985066666666667,
+      0.12217333333333334,
+      0.35377777777777775,
+      2.22525,
+      0.0614,
+      0.2629,
+      1.6483,
+      0.6014,
+      1.8729,
+      0.5425,
+      0.0912,
+      0.0658,
+      0.8
+    ],
+    "counts": {
+      "fit": 1200,
+      "validation": 528
+    },
+    "guard": {
+      "adopt": true,
+      "base": 0.8809347903320378,
+      "fitted": 0.6458495572779965,
+      "ladder": 0.8423717708283116
+    },
+    "scope": "pooled weights on development learners only",
+    "weights_at_bounds": [
+      0,
+      2,
+      20
+    ]
+  },
+  "integration_commit": "08969f49d32f60b8c07be256ee8e89c52f8b3d94",
+  "integration_variant": "V7_floor_decay",
+  "preset": "d017",
+  "proof_floor": 0.8,
+  "review_cap_per_week_per_arm": 8,
+  "smoke": false,
+  "tuned_minus_integration": {
+    "final_fresh": {
+      "delta": -0.03572530864197531,
+      "interval_95": [
+        -0.04558256172839507,
+        -0.026260288065843622
+      ]
+    },
+    "first_genuine": {
+      "delta": -1.5925925925925926,
+      "interval_95": [
+        -2.685185185185185,
+        -0.5925925925925926
+      ]
+    },
+    "first_proven": {
+      "delta": -4.203703703703704,
+      "interval_95": [
+        -6.1157407407407405,
+        -2.4444444444444446
+      ]
+    },
+    "minutes": {
+      "delta": 16.904783950617276,
+      "interval_95": [
+        -4.409336419753092,
+        45.92060185185185
+      ]
+    },
+    "questions": {
+      "delta": -164.11574074074076,
+      "interval_95": [
+        -187.00925925925924,
+        -140.0787037037037
+      ]
+    },
+    "reviews": {
+      "delta": -9.75925925925926,
+      "interval_95": [
+        -14.930555555555555,
+        -4.976851851851851
+      ]
+    }
+  },
+  "tuned_minus_stock": {
+    "final_fresh": {
+      "delta": -0.002443415637860084,
+      "interval_95": [
+        -0.005343364197530868,
+        0.0006172839506172807
+      ]
+    },
+    "first_genuine": {
+      "delta": -3.236111111111111,
+      "interval_95": [
+        -5.25,
+        -1.6574074074074074
+      ]
+    },
+    "first_proven": {
+      "delta": -7.569444444444445,
+      "interval_95": [
+        -9.569444444444445,
+        -5.62962962962963
+      ]
+    },
+    "minutes": {
+      "delta": 7.606944444444441,
+      "interval_95": [
+        1.0111882716049185,
+        19.730015432098764
+      ]
+    },
+    "questions": {
+      "delta": -1.1435185185185186,
+      "interval_95": [
+        -5.101851851851851,
+        3.6527777777777777
+      ]
+    },
+    "reviews": {
+      "delta": -18.14351851851852,
+      "interval_95": [
+        -23.5,
+        -12.87962962962963
+      ]
+    }
+  },
+  "tuning": {
+    "calibration_learners": 72,
+    "candidates": {
+      "cautious_irt": {
+        "checks_per_genuine": 13.17732558139535,
+        "days_to_genuine": 93.52906976744185,
+        "false": 287,
+        "false_proven_rate": 0.4548335974643423,
+        "final_fresh": 0.5426593232966616,
+        "first_proofs_by_attempt_limit": {
+          "10": {
+            "false": 57,
+            "genuine": 180
+          },
+          "15": {
+            "false": 132,
+            "genuine": 247
+          },
+          "5": {
+            "false": 0,
+            "genuine": 0
+          }
+        },
+        "fresh_by_day": {
+          "112": 0.530190868610317,
+          "140": 0.5408443671700206,
+          "167": 0.5426593232966616,
+          "28": 0.4775046824919358,
+          "56": 0.5158652933910264,
+          "84": 0.5268053306630521
+        },
+        "genuine": 344,
+        "mean_due_reviews": 31.23611111111111,
+        "mean_genuine": 4.777777777777778,
+        "mean_proven_at_end": 3.2916666666666665,
+        "mean_questions": 754.7222222222222,
+        "mean_study_minutes": 2278.3233796296295,
+        "proofs": 631,
+        "runs": 72
+      },
+      "higher_proof_bar": {
+        "checks_per_genuine": 15.534090909090908,
+        "days_to_genuine": 103.13257575757575,
+        "false": 151,
+        "false_proven_rate": 0.363855421686747,
+        "final_fresh": 0.5435282764269734,
+        "first_proofs_by_attempt_limit": {
+          "10": {
+            "false": 13,
+            "genuine": 86
+          },
+          "15": {
+            "false": 50,
+            "genuine": 149
+          },
+          "5": {
+            "false": 0,
+            "genuine": 0
+          }
+        },
+        "fresh_by_day": {
+          "112": 0.5303490521294111,
+          "140": 0.5422441193284981,
+          "167": 0.5435282764269734,
+          "28": 0.4775046824919358,
+          "56": 0.515754714008093,
+          "84": 0.5269624356582115
+        },
+        "genuine": 264,
+        "mean_due_reviews": 16.958333333333332,
+        "mean_genuine": 3.6666666666666665,
+        "mean_proven_at_end": 2.6527777777777777,
+        "mean_questions": 754.1944444444445,
+        "mean_study_minutes": 2278.2891203703707,
+        "proofs": 415,
+        "runs": 72
+      },
+      "stock_irt": {
+        "checks_per_genuine": 10.841075794621027,
+        "days_to_genuine": 78.34474327628362,
+        "false": 426,
+        "false_proven_rate": 0.5101796407185629,
+        "final_fresh": 0.5423508494454236,
+        "first_proofs_by_attempt_limit": {
+          "10": {
+            "false": 165,
+            "genuine": 271
+          },
+          "15": {
+            "false": 266,
+            "genuine": 345
+          },
+          "5": {
+            "false": 7,
+            "genuine": 11
+          }
+        },
+        "fresh_by_day": {
+          "112": 0.5306703710284044,
+          "140": 0.5407077836458926,
+          "167": 0.5423508494454236,
+          "28": 0.47754973361881015,
+          "56": 0.5166732794883216,
+          "84": 0.527289886020046
+        },
+        "genuine": 409,
+        "mean_due_reviews": 53.15277777777778,
+        "mean_genuine": 5.680555555555555,
+        "mean_proven_at_end": 6.027777777777778,
+        "mean_questions": 750.1388888888889,
+        "mean_study_minutes": 2256.935185185185,
+        "proofs": 835,
+        "runs": 72
+      },
+      "three_passes": {
+        "checks_per_genuine": 10.791666666666666,
+        "days_to_genuine": 78.22303921568627,
+        "false": 422,
+        "false_proven_rate": 0.5084337349397591,
+        "final_fresh": 0.5426634032564202,
+        "first_proofs_by_attempt_limit": {
+          "10": {
+            "false": 168,
+            "genuine": 271
+          },
+          "15": {
+            "false": 271,
+            "genuine": 344
+          },
+          "5": {
+            "false": 7,
+            "genuine": 11
+          }
+        },
+        "fresh_by_day": {
+          "112": 0.5303328432850735,
+          "140": 0.5410375779760666,
+          "167": 0.5426634032564202,
+          "28": 0.47754973361881015,
+          "56": 0.5169041483891889,
+          "84": 0.5273962560609837
+        },
+        "genuine": 408,
+        "mean_due_reviews": 47.736111111111114,
+        "mean_genuine": 5.666666666666667,
+        "mean_proven_at_end": 4.888888888888889,
+        "mean_questions": 751.7638888888889,
+        "mean_study_minutes": 2269.8273148148146,
+        "proofs": 830,
+        "runs": 72
+      },
+      "weak_prior": {
+        "checks_per_genuine": 12.239067055393585,
+        "days_to_genuine": 86.43148688046647,
+        "false": 281,
+        "false_proven_rate": 0.45032051282051283,
+        "final_fresh": 0.5428386181965599,
+        "first_proofs_by_attempt_limit": {
+          "10": {
+            "false": 57,
+            "genuine": 196
+          },
+          "15": {
+            "false": 126,
+            "genuine": 266
+          },
+          "5": {
+            "false": 0,
+            "genuine": 0
+          }
+        },
+        "fresh_by_day": {
+          "112": 0.5299524122648483,
+          "140": 0.5419499971220708,
+          "167": 0.5428386181965599,
+          "28": 0.4780905219961418,
+          "56": 0.5165253553163787,
+          "84": 0.5265060904086857
+        },
+        "genuine": 343,
+        "mean_due_reviews": 32.05555555555556,
+        "mean_genuine": 4.763888888888889,
+        "mean_proven_at_end": 3.513888888888889,
+        "mean_questions": 755.2361111111111,
+        "mean_study_minutes": 2278.760185185185,
+        "proofs": 624,
+        "runs": 72
+      }
+    },
+    "chosen": "higher_proof_bar",
+    "proof_tuning_learners": 36,
+    "selected_config": {
+      "a_default": 1.0,
+      "a_ref": 1.0,
+      "c_mcq_default": 0.25,
+      "c_msq": 0.1,
+      "c_open": 0.02,
+      "claim_confident_mu": 0.5,
+      "claim_confident_var": 0.9,
+      "claim_never_mu": -1.0,
+      "claim_never_var": 0.5,
+      "claim_rusty_mu": 0.0,
+      "claim_rusty_var": 0.8,
+      "claims_pull": false,
+      "course_memory_mult": 1.0,
+      "depth_default": 1.0,
+      "desired_retention": 0.9,
+      "diag_formats": "mcq,msq,short,numeric",
+      "diag_max_questions": 12,
+      "diag_max_seconds": 600.0,
+      "diag_per_area": 2,
+      "diag_prereq_hops": 2,
+      "diag_prereq_weight": 0.5,
+      "diag_stop_var": 0.65,
+      "diff_mid": 5.5,
+      "diff_scale": 1.5,
+      "fast_ratio": 0.5,
+      "forget_kappa": 1.0,
+      "grade_easy": 0.85,
+      "grade_good": 0.6,
+      "grade_mean": 0.7,
+      "grade_mid_offset": 0.375,
+      "grade_mid_weight": 0.5,
+      "grade_sd": 0.15,
+      "hint_factor": 0.7,
+      "item_max_shift": 1.5,
+      "item_newton_steps": 5,
+      "item_var0": 1.0,
+      "known_cautious": 0.7,
+      "lcb_z": 1.282,
+      "max_step": 2.0,
+      "mu_pop": 0.0,
+      "newton_steps": 3,
+      "pi_taken": 0.9,
+      "prior_fit_held_out_share": 0.25,
+      "prior_fit_min_first": 200,
+      "prior_fit_min_gain": 0.002,
+      "prior_mode": "combined",
+      "process_noise": 0.045,
+      "proven_bar": 0.86,
+      "proven_min_items": 3,
+      "rapid_ratio": 0.15,
+      "rho_grade": 0.5,
+      "rho_pre_down": 0.6,
+      "rho_pre_up": 0.2,
+      "rho_self_all": 0.3,
+      "rho_self_area": 0.5,
+      "rho_spread_down": 0.4,
+      "rho_spread_up": 0.4,
+      "self_n0": 5.0,
+      "sigma_pop": 1.0,
+      "slow_gamma": 0.1,
+      "slow_ratio": 1.5,
+      "spread_fade": 0.5,
+      "spread_hops": 3,
+      "time_factor_floor": 0.3,
+      "tune_held_out_share": 0.25,
+      "tune_min_reviews": 1000,
+      "var_floor_prior": 0.35,
+      "var_grade": 0.55,
+      "var_grade_per_day": 0.002,
+      "var_max": 1.0,
+      "var_prereq": 1.2,
+      "z_max": 2.5,
+      "z_pass": 0.2,
+      "z_pass_var": 0.8
+    }
+  }
+}

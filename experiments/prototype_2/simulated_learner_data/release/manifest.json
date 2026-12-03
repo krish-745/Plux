@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "funda-independent-learner-benchmark",
+  "dataset_version": "1.0.0",
+  "data_origin": "synthetic",
+  "created_at": "2026-12-03T07:05:34.350Z",
+  "generator_seed": 20261203,
+  "reference_files": {
+    "skills.json": {
+      "path": "../benchmark_bank/skills.json",
+      "sha256": "3bb7c1a667109adc12adbd077efbff9c7290f0ffaab013081a2d43b1cd7e457d"
+    },
+    "questions.jsonl": {
+      "path": "../benchmark_bank/questions.jsonl",
+      "sha256": "04ae1bd7e8e0ae655fd338d8a2eeed76d4f6ca1da36c783422373b6c36cfcdc8"
+    }
+  },
+  "files": {
+    "learners.jsonl": {
+      "row_count": 120,
+      "sha256": "be42a379fa52a70849af540f6768f737cf6a32372952baf5d2cebad4e14293f0",
+      "access_scope": "shared"
+    },
+    "cases.jsonl": {
+      "row_count": 144,
+      "sha256": "f6ceedb32f9adb2f28a0a007656ad75a9903fed9481303be03ef1da93f9e95d4",
+      "access_scope": "shared"
+    },
+    "course_entries.jsonl": {
+      "row_count": 232,
+      "sha256": "f7788806e43a73bbe5d738ff8406e1efde3fc8d1ea3667e83be9a93b475df2a6",
+      "access_scope": "shared"
+    },
+    "availability.jsonl": {
+      "row_count": 5106,
+      "sha256": "8a58fe486958183780059caa205e4246aef9cb23a2f0f92ce6892fabde20c601",
+      "access_scope": "shared"
+    },
+    "assessment_assignments.jsonl": {
+      "row_count": 8928,
+      "sha256": "3dbdebdc74d7cc78694f1dfab98fd0b5db2587b516d6bd1477024ebdc7dac04d",
+      "access_scope": "evaluator_only"
+    },
+    "sessions.jsonl": {
+      "row_count": 5009,
+      "sha256": "76e85393ee3cd31e7f70829733531397df4d7bf986d8c6996a86a1efe1364bed",
+      "access_scope": "mixed_by_session_kind"
+    },
+    "opportunities.jsonl": {
+      "row_count": 57383,
+      "sha256": "0c95b4d19218e0fec8ca93aa4424b0686b18e03017cd28caf26339cf0956bb05",
+      "access_scope": "mixed_by_parent_session"
+    },
+    "events.jsonl": {
+      "row_count": 111489,
+      "sha256": "1016cbcdfb93b0cb017b71f3659f7635e9806bea0963cf11229256476169c87d",
+      "access_scope": "mixed_by_parent_session"
+    },
+    "private_reference.jsonl": {
+      "row_count": 27840,
+      "sha256": "ca9db168c1753ef22dcb21d79dbd3a12fb185acec54860a73c2689922018ec53",
+      "access_scope": "evaluator_only"
+    },
+    "private_learner_profiles.jsonl": {
+      "row_count": 120,
+      "sha256": "df035a988484e2192eefd2fd074c61b8b0c9f2fa74680c6eeea5a70be9fbf191",
+      "access_scope": "evaluator_only"
+    }
+  },
+  "counts": {
+    "learners_total": 120,
+    "learners_by_split": {
+      "development": 40,
+      "evaluation": 80
+    },
+    "cases_total": 144,
+    "cases_by_split": {
+      "development": 48,
+      "evaluation": 96
+    }
+  },
+  "reference_scales": {
+    "latent_skill_mastery_prob_0_1": {
+      "value_type": "float",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "description": "Independent latent probability at observed_at that the learner solves a canonical medium-difficulty (difficulty=5.5) open-response item on skill_id without hints, derived from dual-trace conceptual mastery, short-term activation, prerequisite readiness, active misconceptions, and learner slip tendency."
+    }
+  }
+}

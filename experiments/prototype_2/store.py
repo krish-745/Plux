@@ -11,6 +11,7 @@ import os
 from dataclasses import dataclass, field
 from datetime import datetime
 from functools import wraps
+from math import ceil
 from pathlib import Path
 
 import psycopg
@@ -35,7 +36,10 @@ def connect(url: str | None = None) -> psycopg.Connection:
 
 
 def migrate(conn: psycopg.Connection) -> None:
+    from experiments.prototype_2 import minor_catalogue
+
     conn.execute(SCHEMA.read_text(encoding="utf-8"))
+    minor_catalogue.seed(conn)
     conn.commit()
 
 
@@ -128,6 +132,7 @@ def calibration_rows(conn: psycopg.Connection, after_id: int) -> list[tuple]:
     return conn.execute("""SELECT id, question_id, y, weight, a, c, theta_before, var_before, recall_before,
                                   config_version
                            FROM p2_answer_log WHERE kind = 'answer' AND weight > 0 AND question_id IS NOT NULL
+                             AND independent_recall
                              AND id > %s ORDER BY id""", (after_id,)).fetchall()
 
 
@@ -189,6 +194,36 @@ class KG:
                                               JOIN kg_skill_canonical k ON k.skill = e.dst
                                               JOIN kg_nodes n ON n.id = e.src AND n.kind = 'question'
                                               WHERE e.type = 'tests' AND k.canonical = %s ORDER BY 1""", (skill_id,)))
+
+    def study_material(self, skills: tuple[str, ...]) -> tuple[dict, dict]:
+        """Keyed practice questions and linked notes for canonical skills."""
+        questions: dict[str, list[tuple[str, str]]] = {}
+        for skill, item, fmt in self._q(
+            """SELECT DISTINCT k.canonical, q.id, q.format FROM kg_edges e
+               JOIN kg_skill_canonical k ON k.skill = e.dst
+               JOIN kg_questions q ON q.id = e.src
+               JOIN kg_nodes n ON n.id = q.id AND n.kind = 'question'
+               JOIN kg_answers a ON a.question_id = q.id
+               WHERE e.type = 'tests' AND k.canonical = ANY(%s)
+                 AND q.format IN ('mcq', 'msq', 'numeric')
+                 AND NULLIF(btrim(q.question_text), '') IS NOT NULL
+                 AND NULLIF(btrim(a.answer), '') IS NOT NULL
+                 AND to_jsonb(q)->>'trust' IN ('machine-checked', 'person-checked', 'calibrated')
+                 AND NOT COALESCE((to_jsonb(q)->>'needs_figure')::boolean, false)
+               ORDER BY 1, 2""", (list(skills),)
+        ):
+            questions.setdefault(skill, []).append((item, fmt))
+        notes: dict[str, list[str]] = {}
+        for skill, item in self._q(
+            """SELECT DISTINCT k.canonical, n.id FROM kg_edges e
+               JOIN kg_skill_canonical k ON k.skill = e.dst
+               JOIN kg_notes n ON n.id = e.src
+               WHERE e.type = 'covers' AND k.canonical = ANY(%s)
+                 AND NULLIF(btrim(n.note_text), '') IS NOT NULL
+               ORDER BY 1, 2""", (list(skills),)
+        ):
+            notes.setdefault(skill, []).append(item)
+        return questions, notes
 
     @_memo
     def course_questions(self, skill_id: str) -> tuple[str, ...]:
@@ -330,18 +365,32 @@ def set_grades(conn: psycopg.Connection, student_id: str, grades: list[CourseGra
                recorded_at: datetime | None = None) -> None:
     """`recorded_at`: when we learned the grade. None means known from the day the course ended (seed records)."""
     ensure_student(conn, student_id)
+    minor_ids = {g.minor_id for g in grades if g.minor_id is not None}
+    if minor_ids:
+        conn.execute("SELECT student_id FROM p2_student WHERE student_id = %s FOR UPDATE", (student_id,))
+        minor_ids.update(row[0] for row in conn.execute(
+            "SELECT DISTINCT minor_id FROM p2_course_grade WHERE student_id = %s AND minor_id IS NOT NULL",
+            (student_id,),
+        ).fetchall())
+        if len(minor_ids) > 1:
+            raise ValueError("a student may take only one minor")
     for g in grades:
-        conn.execute("""INSERT INTO p2_course_grade (student_id, course_id, grade, completed_at, source, recorded_at)
-                        VALUES (%s, %s, %s, %s, %s, %s)
+        row = conn.execute("""INSERT INTO p2_course_grade
+                        (student_id, course_id, grade, completed_at, source, recorded_at, minor_id)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s)
                         ON CONFLICT (student_id, course_id) DO UPDATE SET grade = EXCLUDED.grade,
                         completed_at = EXCLUDED.completed_at, source = EXCLUDED.source,
-                        recorded_at = EXCLUDED.recorded_at""",
-                     (student_id, g.course_id, g.grade, g.completed_at, source, recorded_at))
+                        recorded_at = EXCLUDED.recorded_at
+                        WHERE p2_course_grade.minor_id IS NOT DISTINCT FROM EXCLUDED.minor_id
+                        RETURNING course_id""",
+                     (student_id, g.course_id, g.grade, g.completed_at, source, recorded_at, g.minor_id)).fetchone()
+        if row is None:
+            raise ValueError(f"{g.course_id} already belongs to a different transcript")
 
 
 def grades(conn: psycopg.Connection, student_id: str, known_at: datetime | None = None) -> list[CourseGrade]:
-    """The student's grades; with `known_at`, only those we knew by then."""
-    sql = "SELECT course_id, grade, completed_at FROM p2_course_grade WHERE student_id = %s"
+    """The student's major grades, optionally restricted to what we knew by a given time."""
+    sql = "SELECT course_id, grade, completed_at FROM p2_course_grade WHERE student_id = %s AND minor_id IS NULL"
     args: tuple = (student_id,)
     if known_at is not None:
         sql += " AND COALESCE(recorded_at, completed_at) <= %s"
@@ -452,7 +501,8 @@ class FactsHistory:
 
     def __init__(self, conn: psycopg.Connection, student_id: str):
         self.grades = conn.execute("""SELECT course_id, grade, completed_at, COALESCE(recorded_at, completed_at)
-                                      FROM p2_course_grade WHERE student_id = %s ORDER BY course_id""",
+                                      FROM p2_course_grade WHERE student_id = %s AND minor_id IS NULL
+                                      ORDER BY course_id""",
                                    (student_id,)).fetchall()
         self.profiles = conn.execute("""SELECT recorded_at, programme, year, semester, not_passed, hours_per_week,
                                         session_minutes, constraints FROM p2_student_profile WHERE student_id = %s
@@ -486,11 +536,12 @@ class FactsHistory:
         return out
 
 
-def onboarding_answers(conn: psycopg.Connection, student_id: str) -> list[tuple]:
+def onboarding_answers(conn: psycopg.Connection, student_id: str, *, independent_only: bool = False) -> list[tuple]:
     """Counted onboarding answers in log order: (skill, question, y, weight, b, c, at, time_spent_s)."""
     return conn.execute("""SELECT skill_id, question_id, y, weight, b, c, at, (event->>'time_spent_s')::float
                            FROM p2_answer_log WHERE student_id = %s AND context = 'onboarding' AND kind = 'answer'
-                           ORDER BY id""", (student_id,)).fetchall()
+                             AND (NOT %s OR independent_recall)
+                           ORDER BY id""", (student_id, independent_only)).fetchall()
 
 
 def asked_questions(conn: psycopg.Connection, student_id: str) -> set[str]:
@@ -510,13 +561,16 @@ def set_student_scale(conn: psycopg.Connection, student_id: str, scale: float) -
 # ------------------------------------------------------------------------------------------------ state
 
 STATE_COLS = ("student_id, skill_id, theta, var, b_ref, fsrs_s, fsrs_d, last_review_at, passed_items, last_was_miss, "
-              "n_answers, status, due_at, prior_source, updated_at")
+              "n_answers, status, due_at, prior_source, updated_at, follow_up_at, review_session, missed_items, "
+              "memory_from_course")
 
 
 def _state(row: tuple) -> SkillState:
-    (sid, skill, theta, var, b_ref, s, d, last, passed, miss, n, status, due, src, upd) = row
+    (sid, skill, theta, var, b_ref, s, d, last, passed, miss, n, status, due, src, upd,
+     follow_up, review_session, missed, memory_from_course) = row
     mem = MemoryState(s, d, last) if s is not None else None
-    return SkillState(sid, skill, theta, var, b_ref, mem, tuple(passed), miss, n, status, due, src, upd)
+    return SkillState(sid, skill, theta, var, b_ref, mem, tuple(passed), miss, n, status, due, src, upd,
+                      follow_up, review_session, tuple(missed), memory_from_course)
 
 
 def load_states(conn: psycopg.Connection, student_id: str, skills: list[str] | None = None,
@@ -534,22 +588,25 @@ def save_state(conn: psycopg.Connection, s: SkillState, engine_version: str, con
     m = s.memory
     conn.execute(
         f"""INSERT INTO p2_topic_state ({STATE_COLS}, engine_version, config_version)
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             ON CONFLICT (student_id, skill_id) DO UPDATE SET theta = EXCLUDED.theta, var = EXCLUDED.var,
               b_ref = EXCLUDED.b_ref, fsrs_s = EXCLUDED.fsrs_s, fsrs_d = EXCLUDED.fsrs_d,
               last_review_at = EXCLUDED.last_review_at, passed_items = EXCLUDED.passed_items,
               last_was_miss = EXCLUDED.last_was_miss, n_answers = EXCLUDED.n_answers, status = EXCLUDED.status,
               due_at = EXCLUDED.due_at, prior_source = EXCLUDED.prior_source, updated_at = EXCLUDED.updated_at,
+              follow_up_at = EXCLUDED.follow_up_at, review_session = EXCLUDED.review_session,
+              missed_items = EXCLUDED.missed_items, memory_from_course = EXCLUDED.memory_from_course,
               engine_version = EXCLUDED.engine_version, config_version = EXCLUDED.config_version""",
         (s.student_id, s.skill_id, s.theta, s.var, s.b_ref, m.s if m else None, m.d if m else None,
          m.last_review_at if m else None, list(s.passed_items), s.last_was_miss, s.n_answers, s.status, s.due_at,
-         s.prior_source, s.updated_at, engine_version, config_version))
+         s.prior_source, s.updated_at, s.follow_up_at, s.review_session, list(s.missed_items), s.memory_from_course,
+         engine_version, config_version))
 
 
 LOG_COLS = ("event_id, student_id, at, kind, question_id, skill_id, event, y, weight, note, a, b, c, p_before, "
             "theta_before, var_before, recall_before, theta_after, var_after, fsrs_review, fsrs_grade, fsrs_s_after, "
             "fsrs_d_after, status_before, status_after, due_before, due_after, config_version, fsrs_version, "
-            "fsrs_scale, item_version, context, fsrs_from_course")
+            "fsrs_scale, item_version, context, fsrs_from_course, independent_recall")
 
 
 def append_log(conn: psycopg.Connection, row: dict) -> None:
@@ -591,3 +648,55 @@ def adopt_config(conn: psycopg.Connection, cfg: Config, note: str) -> int:
         conn.execute("UPDATE p2_config SET active = false WHERE active")
         return conn.execute('INSERT INTO p2_config (active, note, "values") VALUES (true, %s, %s) RETURNING version',
                             (note, json.dumps(cfg.to_json()))).fetchone()[0]
+
+
+def lock_week_student(conn, student: str) -> None:
+    ensure_student(conn, student)
+    conn.execute("SELECT student_id FROM p2_student WHERE student_id = %s FOR UPDATE", (student,))
+
+
+def week_history(conn, student: str, week_start) -> list[dict]:
+    return [
+        {"version": version, "planned_at": at, "plan": plan, "change": change}
+        for version, at, plan, change in conn.execute(
+            """SELECT version, planned_at, plan, change FROM p2_week_plan
+               WHERE student_id = %s AND week_start = %s ORDER BY version""", (student, week_start)
+        ).fetchall()
+    ]
+
+
+def save_week(conn, student: str, week_start, version: int, at: datetime, plan: dict, change: dict) -> None:
+    conn.execute(
+        "INSERT INTO p2_week_plan VALUES (%s, %s, %s, %s, %s::jsonb, %s::jsonb)",
+        (student, week_start, version, at, json.dumps(plan), json.dumps(change)),
+    )
+
+
+def week_answer_minutes(conn, student: str, start: datetime, end: datetime) -> int:
+    """Count each weekly answer once even when it updates multiple skills."""
+    seconds, = conn.execute(
+        """SELECT COALESCE(sum(seconds), 0) FROM (
+               SELECT DISTINCT event_id, GREATEST(0, (event->>'time_spent_s')::float) AS seconds
+               FROM p2_answer_log
+               WHERE student_id = %s AND at >= %s AND at <= %s AND event->>'context' = 'practice'
+                 AND EXISTS (
+                     SELECT 1 FROM p2_week_plan w
+                     WHERE w.student_id = %s AND w.planned_at <= p2_answer_log.at
+                       AND w.planned_at >= %s
+                       AND w.plan->'blocks' @> jsonb_build_array(jsonb_build_object(
+                           'item_id', p2_answer_log.question_id, 'source', 'kg_questions'))
+                 )
+           ) answers""", (student, start, end, student, start)
+    ).fetchone()
+    return ceil(seconds / 60)
+
+
+def latest_week(conn, student: str, week_start) -> dict | None:
+    row = conn.execute(
+        """SELECT version, planned_at, plan, change FROM p2_week_plan
+           WHERE student_id = %s AND week_start = %s ORDER BY version DESC LIMIT 1""", (student, week_start)
+    ).fetchone()
+    if row is None:
+        return None
+    version, at, plan, change = row
+    return {"version": version, "planned_at": at, "plan": plan, "change": change}

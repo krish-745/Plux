@@ -60,7 +60,7 @@ def first_answers(conn: psycopg.Connection, sids: list[str], overrides: dict) ->
         rows: list[dict] = []
         replay(conn, sid, overrides, rows, cache)
         for r in rows:
-            if r["kind"] != "answer" or r["weight"] <= 0 or r["status_before"] != "new":
+            if r["kind"] != "answer" or not r["independent_recall"] or r["status_before"] != "new":
                 continue
             v = memory.var_eff(r["var_before"], r["recall_before"], r["cfg"])
             out.append((prior.p_first_right(r["theta_before"], v, r["a"], r["b"], r["c"]), r["y"], r["weight"]))

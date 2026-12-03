@@ -76,6 +76,26 @@ def test_regular_repeat_at_plus_two_and_pass_unlocks_deferred_core():
     assert "backlog_recovery" not in updated["programme"]
 
 
+def test_backlog_cap_exemption_requires_approval_for_the_repeat_semester():
+    courses = [
+        dict(_course("BACKLOG", 4), weekly_workload_hrs=4),
+        dict(_course("CORE", 6), credits=27, weekly_workload_hrs=30),
+    ]
+    planner, profile = _planner(
+        courses, current_semester=6, failed_courses={"BACKLOG": 4},
+        approved_backlog_cap_exemptions={6: {"BACKLOG"}},
+    )
+    planner.initial_plan(profile.student_id)
+    _, plan = planner.store.latest_plan(profile.student_id)
+    assert set(plan["semesters"]["6"]) == {"BACKLOG", "CORE"}
+    assert verify_plan(plan, profile, planner.kg, {}, planner.rules) == []
+
+    wrong_term = profile.model_copy(update={"approved_backlog_cap_exemptions": {8: {"BACKLOG"}}})
+    violations = verify_plan(plan, wrong_term, planner.kg, {}, planner.rules)
+    assert any("over the cap of 28" in violation for violation in violations)
+    assert any("over the cap of 32" in violation for violation in violations)
+
+
 @pytest.mark.parametrize("offerings", [[], [6]])
 def test_no_offering_at_plus_two_keeps_backlog_and_dependents_unplaced(offerings):
     planner, profile = _planner([
@@ -103,18 +123,22 @@ def test_odd_semester_failure_repeats_after_the_following_even_semester():
     assert plan["semesters"]["6"] == ["DEPENDENT"]
 
 
-def test_summer_capacity_sends_remaining_backlog_to_regular_repeat():
+@pytest.mark.parametrize("exams, expected_summer, expected_regular", [
+    ({}, {"A": 4, "B": 4, "D": 4}, {"C": 6}),
+    ({"EXAM": "supplementary_exam"}, {"A": 4, "D": 4}, {"B": 6, "C": 6}),
+])
+def test_summer_capacity_sends_remaining_backlog_to_regular_repeat(exams, expected_summer, expected_regular):
     courses = ["A", "B", "C", "D"]
     planner, profile = _planner(
         [_course(code, 4) for code in courses[:-1]] + [_course("D", 4, offerings=[])],
         failed_courses=dict.fromkeys(courses, 4),
-        summer_recovery={4: dict.fromkeys(courses, "repeat")},
+        summer_recovery={4: {**dict.fromkeys(courses, "repeat"), **exams}},
     )
     planner.initial_plan(profile.student_id)
     _, plan = planner.store.latest_plan(profile.student_id)
     recovery = plan["programme"]["backlog_recovery"]
-    assert recovery["summer"] == {"A": 4, "B": 4, "D": 4}
-    assert recovery["regular"] == {"C": 6}
+    assert recovery["summer"] == expected_summer
+    assert recovery["regular"] == expected_regular
 
 
 def test_summer_route_can_clear_a_backlog_after_the_last_regular_semester():

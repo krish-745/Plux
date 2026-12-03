@@ -179,9 +179,9 @@ class Diagnostic:
         best = None
         for q, fmt in qs:
             diff, f, n_opt = self.kg.question(q)
-            c = item_params.guess_floor(f, n_opt, self.cfg)
+            item = item_params.item_params(q, diff, f, n_opt, self.cfg)
             b = self.eng.core.items.b(q)
-            _, info = belief.grad_info(theta, 1.0, 1.0, self.cfg.a_default, b, c)
+            _, info = belief.grad_info(theta, 1.0, 1.0, item.a, b, item.c)
             key = (-round(info, 12), tiebreak(student, q))
             if best is None or key < best[0]:
                 best = (key, q, fmt)

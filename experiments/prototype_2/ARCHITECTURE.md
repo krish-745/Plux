@@ -93,11 +93,11 @@ No foreign keys into `kg_*` tables. A graph reload must never delete student sta
 
 ### 5.1 `AnswerEvent`
 
-One question answered. Fields: `event_id`, `student_id`, `question_id`, `correct` (bool), `at` (timezone-aware), `hints`, `attempt`, `time_spent_s`, `expected_time_s`, `not_covered` (bool), `context` (`practice` or `onboarding`).
+One question answered. Fields include the result, a timezone-aware answer time, the attempt number, time spent, expected time, and context. When available, also send `session_id`, timestamped `hint_events` of kind `nudge` or `step`, and `revealed_at`. Timed help applies only to answers submitted at or after it. The older `hints` count still works when timed receipts are absent. The sender starts attempt numbering at one for each new question opportunity, including a later review.
 
 - **"I haven't covered this"** (`not_covered = True`): a miss at full weight, guessing floor c set to 0, FSRS grade Again. Time and hints are ignored. Never a rapid guess.
 - **Context tag**: `onboarding` answers are tagged so reports, the evaluation and the nightly fits can tell them apart. Onboarding answers also spread along prerequisites (section 11). It does not change the maths.
-- Retries (`attempt > 1`): weight 0, logged but no state change.
+- A retry earns partial IRT weight, starting at 0.25 for a numeric question and 0.125 for a choice question. Each further retry halves that weight. A revealed answer is logged as practice without ability evidence.
 
 ### 5.2 `AggregateEvent`
 
@@ -120,9 +120,9 @@ Total scores never count as FSRS reviews and never prove a skill. They move abil
 ### 6.2 Evidence (`evidence.py`)
 
 - Each answer becomes y = 1 (right) or 0 (wrong). No in-between scores.
-- Weight w = 0.7^hints × time factor × tag weight. The time factor is 1, dropping gently when the answer took much longer than expected (`exp(-γ × (ratio − slow_ratio))`). The tag weight is the question-to-skill weight from the KG.
+- Weight w = retry factor × hint factors × time factor × tag weight. Nudges multiply weight by 0.7 each and worked steps by 0.4 each. The time factor is 1, dropping gently when the answer took much longer than expected (`exp(-γ × (ratio − slow_ratio))`). The tag weight is the question-to-skill weight from the KG.
 - Rapid guess (time/expected < 0.15, and wrong): w = 0, dropped.
-- Only the first attempt counts. Retries are practice and do not change ability.
+- Unassisted first submissions can count toward proof and FSRS recall. Assisted successes can schedule a short follow-up. They do not lengthen the FSRS interval. The skill view exposes distinct independently missed questions since the last independent pass.
 - A question tagged to three skills gives three observations, one per skill.
 - Total scores (exam, assignment, project): the share right becomes one observation per skill at the paper's median difficulty, each weighted by `paper_weight × skill_share`.
 - Module completion is never evidence.
@@ -178,7 +178,7 @@ Then 2–3 Newton steps on the log posterior (a Gaussian prior around the old th
 
 - The card starts at the skill's first assessed answer (or at a finished course, section 6.3).
 - The first answer each UTC day on a skill is an FSRS review; later answers that day only update ability.
-- **Grade:** wrong → Again; right with hints or slow → Hard; right → Good; right, fast, on a question harder than θ → Easy.
+- **Recall grade:** wrong → Again; right but slow → Hard; right → Good; right, fast, on a question harder than θ → Easy. A correct retry or assisted answer requests a short follow-up instead of an FSRS grade. A later independent recall can settle that follow-up.
 - **Recall:** R(t) = (1 + factor · t / S)^(−w₂₀), the FSRS-6 curve with its learned decay. `factor` is `0.9^(1/decay) − 1`. The per-student `scale` stretches stability (fitted by the tuner; 1.0 until then).
 - **Coupling (worked out when read, never stored):** var_eff = min(var_max, var + κ × (1 − R(t))). Forgetting makes us less sure; it does not lower θ.
 - **Next review:** the FSRS interval at desired retention 0.90 sets `due_at`.
@@ -256,7 +256,9 @@ View(student_id, skill_id, status, theta, var, mastery, cautious, recall, due_at
 | `diff_mid`, `diff_scale` | 5.5, 1.5 | Maps ranks 1 to 10 onto about ±3 |
 | `a_default` | 1.0 | No data to fit it |
 | `c_mcq_default` / `c_msq` / `c_open` | 0.25 / 0.10 / 0.02 | Chance of guessing right, by format |
-| `hint_factor` | 0.7 per hint | Hints slow proof, never block it |
+| `hint_factor` / `step_hint_factor` | 0.7 / 0.4 | IRT weight per nudge or worked step |
+| `retry_weight` / `retry_decay` / `choice_retry_factor` | 0.25 / 0.5 / 0.5 | Partial IRT weight for successive retries and the additional choice-format discount |
+| `assisted_follow_up_hours` | 24 | Short check after a correct aided response |
 | `slow_ratio` / `slow_gamma` / `time_factor_floor` | 1.5 / 0.10 / 0.3 | A slow answer's weight drops gently |
 | `rapid_ratio` | 0.15 | Below this and wrong: a random click, w = 0 |
 | `fast_ratio` | 0.5 | Right, this fast, on a hard question: FSRS grade Easy |
@@ -419,7 +421,7 @@ A coordinate search over the starting-guess settings, replaying every student's 
 
 All tests run on Postgres (no skipping without it):
 
-- **Behaviour tests** (`test_engine.py`): a hinted student still reaches Proven; a pure guesser never does; a 0.9 grade needs fewer answers than no grade; forgetting never removes Proven by itself; the same log always gives the same state.
+- **Behaviour tests** (`test_engine.py`): hints and retries update ability separately from independent recall; a later recall settles a short follow-up; a pure guesser never reaches Proven; forgetting leaves proof due for review; replay reconstructs the stored state.
 - **Math tests** (`test_math.py`): ability update correctness, FSRS agreement with engine/fsrs.py, 3PL properties.
 - **Calibration tests** (`test_calibrate.py`): the nightly calibration on synthetic data.
 - **Tuner tests** (`test_tuner.py`): the FSRS re-fit path.

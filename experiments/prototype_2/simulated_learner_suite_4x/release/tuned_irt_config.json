@@ -1,0 +1,239 @@
+{
+  "best_candidate": "cand_s72_balanced",
+  "score": 4.117896445292225,
+  "config": {
+    "diff_mid": 5.5,
+    "diff_scale": 1.5,
+    "a_default": 1.0,
+    "c_msq": 0.1,
+    "c_open": 0.02,
+    "c_mcq_default": 0.25,
+    "attempt_evidence": true,
+    "retry_weight": 0.25,
+    "retry_decay": 0.5,
+    "choice_retry_factor": 0.5,
+    "hint_factor": 0.7,
+    "step_hint_factor": 0.4,
+    "assisted_follow_up_hours": 24.0,
+    "slow_ratio": 1.5,
+    "slow_gamma": 0.1,
+    "time_factor_floor": 0.3,
+    "rapid_ratio": 0.15,
+    "fast_ratio": 0.5,
+    "grade_mid_weight": 0.5,
+    "grade_mid_offset": 0.375,
+    "var_grade": 0.55,
+    "var_grade_per_day": 0.002,
+    "var_prereq": 1.2,
+    "var_max": 0.5184,
+    "prior_mode": "combined",
+    "mu_pop": 0.0,
+    "sigma_pop": 0.72,
+    "var_floor_prior": 0.23,
+    "rho_grade": 0.5,
+    "depth_default": 1.0,
+    "grade_mean": 0.7,
+    "grade_sd": 0.15,
+    "z_max": 2.5,
+    "z_pass": 0.2,
+    "z_pass_var": 0.8,
+    "pi_taken": 0.9,
+    "rho_pre_down": 0.6,
+    "rho_pre_up": 0.2,
+    "rho_spread_up": 0.4,
+    "rho_spread_down": 0.4,
+    "spread_fade": 0.5,
+    "spread_hops": 3,
+    "self_n0": 5.0,
+    "rho_self_area": 0.5,
+    "rho_self_all": 0.3,
+    "claims_pull": false,
+    "claim_confident_mu": 0.5,
+    "claim_confident_var": 0.46,
+    "claim_rusty_mu": 0.0,
+    "claim_rusty_var": 0.41,
+    "claim_never_mu": -1.0,
+    "claim_never_var": 0.26,
+    "course_memory_mult": 1.0,
+    "grade_easy": 0.85,
+    "grade_good": 0.6,
+    "diag_max_questions": 12,
+    "diag_max_seconds": 600.0,
+    "diag_per_area": 2,
+    "diag_stop_var": 0.34,
+    "diag_formats": "mcq,msq,short,numeric",
+    "diag_prereq_hops": 2,
+    "diag_prereq_weight": 0.5,
+    "known_cautious": 0.7,
+    "prior_fit_min_first": 200,
+    "prior_fit_held_out_share": 0.25,
+    "prior_fit_min_gain": 0.002,
+    "process_noise": 0.045,
+    "newton_steps": 3,
+    "max_step": 2.0,
+    "forget_kappa": 1.0,
+    "forget_theta_beta": 0.85,
+    "marginalize_var": true,
+    "desired_retention": 0.86,
+    "a_ref": 1.0,
+    "lcb_z": 0.8,
+    "proven_bar": 0.8,
+    "proven_min_items": 3,
+    "item_var0": 1.0,
+    "item_newton_steps": 5,
+    "item_max_shift": 1.5,
+    "tune_min_reviews": 1000,
+    "tune_held_out_share": 0.25,
+    "a_by_format": {},
+    "guess_odds_by_format": {}
+  },
+  "fsrs_weights": [
+    0.212,
+    1.2931,
+    2.3065,
+    8.2956,
+    6.4133,
+    0.8334,
+    3.0194,
+    0.001,
+    1.8722,
+    0.1666,
+    0.796,
+    1.4835,
+    0.0614,
+    0.2629,
+    1.6483,
+    0.6014,
+    1.8729,
+    0.5425,
+    0.0912,
+    0.0658,
+    0.1542
+  ],
+  "calibrated_b": null,
+  "use_topic_claims": false,
+  "format_fits": {
+    "mcq": {
+      "responses": 18353,
+      "a": 0.3499999999999999,
+      "guess_odds_multiplier": 0.62188505646502,
+      "objective_before": 12992.515828169377,
+      "objective_after": 11664.546450534817
+    },
+    "msq": {
+      "responses": 2412,
+      "a": 0.631283645506926,
+      "guess_odds_multiplier": 0.7225273536420721,
+      "objective_before": 1291.9516725541657,
+      "objective_after": 1264.618230486175
+    },
+    "numeric": {
+      "responses": 25785,
+      "a": 0.4723665527410147,
+      "guess_odds_multiplier": 0.4,
+      "objective_before": 17398.750214889827,
+      "objective_after": 16027.487785818459
+    }
+  },
+  "dev_summary": {
+    "cases": 192,
+    "learners": 160,
+    "assessment": {
+      "baseline": {
+        "assigned": 2408,
+        "attempted": 1862,
+        "correct": 701,
+        "accuracy": 0.37647690655209454,
+        "correct_per_assigned": 0.2911129568106312,
+        "status": {
+          "submitted": 1862,
+          "not_covered": 478,
+          "never_opened": 36,
+          "skipped": 32
+        }
+      },
+      "interim": {
+        "assigned": 3218,
+        "attempted": 3059,
+        "correct": 1942,
+        "accuracy": 0.6348479895390651,
+        "correct_per_assigned": 0.603480422622747,
+        "status": {
+          "submitted": 3059,
+          "never_opened": 153,
+          "skipped": 5,
+          "not_covered": 1
+        }
+      },
+      "final": {
+        "assigned": 4017,
+        "attempted": 3974,
+        "correct": 2564,
+        "accuracy": 0.6451937594363362,
+        "correct_per_assigned": 0.6382872790639781,
+        "status": {
+          "submitted": 3974,
+          "never_opened": 42,
+          "skipped": 1
+        }
+      },
+      "delayed": {
+        "assigned": 2834,
+        "attempted": 2778,
+        "correct": 1816,
+        "accuracy": 0.6537077033837293,
+        "correct_per_assigned": 0.6407904022582922,
+        "status": {
+          "submitted": 2778,
+          "never_opened": 52,
+          "skipped": 4
+        }
+      }
+    },
+    "proofs": {
+      "first": 2579,
+      "genuine": 1421,
+      "false": 1158,
+      "false_rate": 0.44901124466847614,
+      "attempts_per_genuine": 50.587614356087265,
+      "presentations_per_genuine": 39.55876143560872,
+      "minutes_per_genuine": 25.48765918367347,
+      "days_per_genuine": 36.89935280704284
+    },
+    "checkpoint_proof": {
+      "baseline": {
+        "known": 0,
+        "proven": 0,
+        "genuine": 0
+      },
+      "interim": {
+        "known": 303,
+        "proven": 764,
+        "genuine": 52
+      },
+      "final": {
+        "known": 352,
+        "proven": 2315,
+        "genuine": 104
+      },
+      "delayed": {
+        "known": 0,
+        "proven": 2315,
+        "genuine": 0
+      }
+    },
+    "mastery_mae": {
+      "interim": 0.1603160940110634,
+      "final": 0.1267234418526953,
+      "delayed": 0.14107492176879316
+    },
+    "heldout_logloss": 0.5897930298346937,
+    "heldout_brier": 0.19191353289715263,
+    "effort": {
+      "study_minutes_per_case": 1216.325811111111,
+      "presentations_per_case": 1485.2708333333333,
+      "submissions_per_case": 2026.9479166666667,
+      "due_presentations_per_case": 75.86458333333333
+    }
+  }
+}

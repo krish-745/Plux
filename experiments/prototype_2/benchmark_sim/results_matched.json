@@ -1,0 +1,295 @@
+{
+  "arms": {
+    "integration": {
+      "checks_per_genuine": 21.248206599713058,
+      "days_to_genuine": 126.17073170731707,
+      "false": 744,
+      "false_proven_rate": 0.5163081193615545,
+      "final_fresh": 0.5744984567901235,
+      "fresh_by_day": {
+        "112": 0.5629629629629629,
+        "140": 0.5631751543209876,
+        "167": 0.5744984567901235,
+        "28": 0.5068094135802469,
+        "56": 0.5374614197530865,
+        "84": 0.5474344135802469
+      },
+      "genuine": 697,
+      "mean_due_reviews": 21.171296296296298,
+      "mean_genuine": 3.2268518518518516,
+      "mean_proven_at_end": 5.685185185185185,
+      "mean_questions": 843.8703703703703,
+      "mean_study_minutes": 2003.895524691358,
+      "practice_attempts_by_format": {
+        "mcq": 173032,
+        "msq": 9131,
+        "numeric": 113
+      },
+      "proof_by_attempt_limit": {
+        "10": {
+          "false": 0,
+          "genuine": 0,
+          "skill_opportunities": 8640
+        },
+        "15": {
+          "false": 0,
+          "genuine": 0,
+          "skill_opportunities": 8640
+        },
+        "20": {
+          "false": 291,
+          "genuine": 408,
+          "skill_opportunities": 8640
+        },
+        "25": {
+          "false": 532,
+          "genuine": 602,
+          "skill_opportunities": 8640
+        },
+        "30": {
+          "false": 640,
+          "genuine": 638,
+          "skill_opportunities": 8640
+        },
+        "5": {
+          "false": 0,
+          "genuine": 0,
+          "skill_opportunities": 8640
+        }
+      },
+      "proofs": 1441,
+      "runs": 216
+    },
+    "p2_tuned": {
+      "checks_per_genuine": 12.719117647058823,
+      "days_to_genuine": 87.4235294117647,
+      "false": 935,
+      "false_proven_rate": 0.4074074074074074,
+      "final_fresh": 0.5641010802469135,
+      "fresh_by_day": {
+        "112": 0.555054012345679,
+        "140": 0.5546682098765432,
+        "167": 0.5641010802469135,
+        "28": 0.5015432098765432,
+        "56": 0.5324266975308641,
+        "84": 0.540625
+      },
+      "genuine": 1360,
+      "mean_due_reviews": 47.55555555555556,
+      "mean_genuine": 6.296296296296297,
+      "mean_proven_at_end": 3.8796296296296298,
+      "mean_questions": 843.8703703703703,
+      "mean_study_minutes": 2470.2023919753087,
+      "practice_attempts_by_format": {
+        "mcq": 31343,
+        "msq": 1206,
+        "numeric": 149727
+      },
+      "proof_by_attempt_limit": {
+        "10": {
+          "false": 205,
+          "genuine": 712,
+          "skill_opportunities": 8640
+        },
+        "15": {
+          "false": 419,
+          "genuine": 993,
+          "skill_opportunities": 8640
+        },
+        "20": {
+          "false": 630,
+          "genuine": 1191,
+          "skill_opportunities": 8640
+        },
+        "25": {
+          "false": 822,
+          "genuine": 1310,
+          "skill_opportunities": 8640
+        },
+        "30": {
+          "false": 889,
+          "genuine": 1350,
+          "skill_opportunities": 8640
+        },
+        "5": {
+          "false": 0,
+          "genuine": 0,
+          "skill_opportunities": 8640
+        }
+      },
+      "proofs": 2295,
+      "runs": 216
+    }
+  },
+  "by_world": {
+    "checkpoint_gain": {
+      "integration": {
+        "checks_per_genuine": 21.711779448621552,
+        "days_to_genuine": 124.81954887218045,
+        "false": 356,
+        "false_proven_rate": 0.47152317880794703,
+        "final_fresh": 0.596604938271605,
+        "fresh_by_day": {
+          "112": 0.5814429012345679,
+          "140": 0.5834104938271605,
+          "167": 0.596604938271605,
+          "28": 0.5111496913580247,
+          "56": 0.5508487654320988,
+          "84": 0.5639274691358025
+        },
+        "genuine": 399,
+        "mean_due_reviews": 21.962962962962962,
+        "mean_genuine": 3.6944444444444446,
+        "mean_proven_at_end": 5.962962962962963,
+        "mean_questions": 838.1851851851852,
+        "mean_study_minutes": 1993.8277777777778,
+        "proofs": 755,
+        "runs": 108
+      },
+      "p2_tuned": {
+        "checks_per_genuine": 13.397208121827411,
+        "days_to_genuine": 88.8984771573604,
+        "false": 450,
+        "false_proven_rate": 0.36348949919224555,
+        "final_fresh": 0.5864583333333333,
+        "fresh_by_day": {
+          "112": 0.5736882716049383,
+          "140": 0.5739197530864197,
+          "167": 0.5864583333333333,
+          "28": 0.5061342592592593,
+          "56": 0.5452932098765432,
+          "84": 0.5568672839506172
+        },
+        "genuine": 788,
+        "mean_due_reviews": 49.388888888888886,
+        "mean_genuine": 7.296296296296297,
+        "mean_proven_at_end": 4.592592592592593,
+        "mean_questions": 838.1851851851852,
+        "mean_study_minutes": 2469.4143518518517,
+        "proofs": 1238,
+        "runs": 108
+      }
+    },
+    "steady_gain": {
+      "integration": {
+        "checks_per_genuine": 20.62751677852349,
+        "days_to_genuine": 127.97986577181209,
+        "false": 388,
+        "false_proven_rate": 0.565597667638484,
+        "final_fresh": 0.5523919753086419,
+        "fresh_by_day": {
+          "112": 0.544483024691358,
+          "140": 0.5429398148148148,
+          "167": 0.5523919753086419,
+          "28": 0.5024691358024691,
+          "56": 0.5240740740740741,
+          "84": 0.5309413580246913
+        },
+        "genuine": 298,
+        "mean_due_reviews": 20.37962962962963,
+        "mean_genuine": 2.759259259259259,
+        "mean_proven_at_end": 5.407407407407407,
+        "mean_questions": 849.5555555555555,
+        "mean_study_minutes": 2013.9632716049382,
+        "proofs": 686,
+        "runs": 108
+      },
+      "p2_tuned": {
+        "checks_per_genuine": 11.784965034965035,
+        "days_to_genuine": 85.39160839160839,
+        "false": 485,
+        "false_proven_rate": 0.4588457899716178,
+        "final_fresh": 0.5417438271604939,
+        "fresh_by_day": {
+          "112": 0.5364197530864198,
+          "140": 0.5354166666666667,
+          "167": 0.5417438271604939,
+          "28": 0.4969521604938272,
+          "56": 0.5195601851851852,
+          "84": 0.5243827160493827
+        },
+        "genuine": 572,
+        "mean_due_reviews": 45.72222222222222,
+        "mean_genuine": 5.296296296296297,
+        "mean_proven_at_end": 3.1666666666666665,
+        "mean_questions": 849.5555555555555,
+        "mean_study_minutes": 2470.9904320987657,
+        "proofs": 1057,
+        "runs": 108
+      }
+    }
+  },
+  "cohort": {
+    "cohort_files_sha256": {
+      "learner_truth.jsonl": "23b0f4baf88f2c87a257e8cdc0a982a9d04e25f3be87b77fb2ed442415215275",
+      "learners.jsonl": "f67fc1557521a3dad3706e8e4a1f2fe17ef512cddf4e3c27237f211ff05fc52c"
+    },
+    "cohort_seed": 20261203,
+    "days": 168,
+    "learners_by_split": {
+      "development": 108,
+      "evaluation": 36
+    },
+    "question_bank_sha256": "711e3b98413bfb05a8ebbb588b6281556a41a7f2cc8626a252a620ab66e9a4b2",
+    "response_generator_sha256": "0bfff086e1ec1c2340681f2f84b0f9944177ecfd661e1c9a265e9b70643eadd5",
+    "response_seeds": [
+      143,
+      571,
+      907
+    ],
+    "skills_sha256": "3bb7c1a667109adc12adbd077efbff9c7290f0ffaab013081a2d43b1cd7e457d",
+    "version": 1,
+    "worlds": [
+      "steady_gain",
+      "checkpoint_gain"
+    ]
+  },
+  "design": "same learner, seed, day and count of attempts; stop both arms when the first cannot fit an offer",
+  "integration_commit": "08969f49d32f60b8c07be256ee8e89c52f8b3d94",
+  "settings": "cautious_irt",
+  "smoke": false,
+  "tuned_minus_integration": {
+    "final_fresh": {
+      "delta": -0.010397376543209874,
+      "interval_95": [
+        -0.01275077160493827,
+        -0.007966820987654319
+      ]
+    },
+    "first_genuine": {
+      "delta": 3.0694444444444446,
+      "interval_95": [
+        1.8101851851851853,
+        4.388888888888889
+      ]
+    },
+    "first_proven": {
+      "delta": 3.953703703703704,
+      "interval_95": [
+        2.148148148148148,
+        5.740740740740741
+      ]
+    },
+    "minutes": {
+      "delta": 466.3068672839506,
+      "interval_95": [
+        390.83194444444445,
+        544.7421296296296
+      ]
+    },
+    "questions": {
+      "delta": 0.0,
+      "interval_95": [
+        0.0,
+        0.0
+      ]
+    },
+    "reviews": {
+      "delta": 26.38425925925926,
+      "interval_95": [
+        17.305555555555557,
+        35.68518518518519
+      ]
+    }
+  }
+}

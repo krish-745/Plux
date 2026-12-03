@@ -1,0 +1,1710 @@
+{
+  "fsrs_development": {
+    "action": "adopted",
+    "active": [
+      0.053,
+      0.323275,
+      0.576625,
+      6.284545454545454,
+      6.4133,
+      0.8334,
+      3.0194,
+      0.001,
+      0.46805,
+      0.04165,
+      0.199,
+      1.4835,
+      0.0614,
+      0.2629,
+      1.6483,
+      0.6014,
+      1.8729,
+      0.5425,
+      0.0912,
+      0.0658,
+      0.34695
+    ],
+    "bounds": [
+      0,
+      1,
+      2,
+      8,
+      9,
+      10
+    ],
+    "candidate": [
+      0.053,
+      0.323275,
+      0.576625,
+      6.284545454545454,
+      6.4133,
+      0.8334,
+      3.0194,
+      0.001,
+      0.46805,
+      0.04165,
+      0.199,
+      1.4835,
+      0.0614,
+      0.2629,
+      1.6483,
+      0.6014,
+      1.8729,
+      0.5425,
+      0.0912,
+      0.0658,
+      0.34695
+    ],
+    "guard": {
+      "adopt": true,
+      "base": 0.8805729872822987,
+      "fitted": 0.6982571179480574,
+      "ladder": 0.8253514817722061
+    },
+    "minimum": 1000,
+    "reviews": {
+      "fit": 14082,
+      "validation": 2393
+    }
+  },
+  "integration_commit": "9deb8a30f865bcf0bab1337d9d146349522395a5",
+  "integration_preset": "d017",
+  "prototype2_config": {
+    "a_default": 1.0,
+    "a_ref": 1.0,
+    "assisted_follow_up_hours": 24.0,
+    "attempt_evidence": true,
+    "c_mcq_default": 0.25,
+    "c_msq": 0.1,
+    "c_open": 0.02,
+    "choice_retry_factor": 0.5,
+    "claim_confident_mu": 0.5,
+    "claim_confident_var": 0.9,
+    "claim_never_mu": -1.0,
+    "claim_never_var": 0.5,
+    "claim_rusty_mu": 0.0,
+    "claim_rusty_var": 0.8,
+    "claims_pull": false,
+    "course_memory_mult": 1.0,
+    "depth_default": 1.0,
+    "desired_retention": 0.9,
+    "diag_formats": "mcq,msq,short,numeric",
+    "diag_max_questions": 12,
+    "diag_max_seconds": 600.0,
+    "diag_per_area": 2,
+    "diag_prereq_hops": 2,
+    "diag_prereq_weight": 0.5,
+    "diag_stop_var": 0.65,
+    "diff_mid": 5.5,
+    "diff_scale": 1.5,
+    "fast_ratio": 0.5,
+    "forget_kappa": 1.0,
+    "grade_easy": 0.85,
+    "grade_good": 0.6,
+    "grade_mean": 0.7,
+    "grade_mid_offset": 0.375,
+    "grade_mid_weight": 0.5,
+    "grade_sd": 0.15,
+    "hint_factor": 0.7,
+    "item_max_shift": 1.5,
+    "item_newton_steps": 5,
+    "item_var0": 1.0,
+    "known_cautious": 0.7,
+    "lcb_z": 0.674,
+    "max_step": 2.0,
+    "mu_pop": 0.0,
+    "newton_steps": 3,
+    "pi_taken": 0.9,
+    "prior_fit_held_out_share": 0.25,
+    "prior_fit_min_first": 200,
+    "prior_fit_min_gain": 0.002,
+    "prior_mode": "combined",
+    "process_noise": 0.045,
+    "proven_bar": 0.8,
+    "proven_min_items": 2,
+    "rapid_ratio": 0.15,
+    "retry_decay": 0.5,
+    "retry_weight": 0.25,
+    "rho_grade": 0.5,
+    "rho_pre_down": 0.6,
+    "rho_pre_up": 0.2,
+    "rho_self_all": 0.3,
+    "rho_self_area": 0.5,
+    "rho_spread_down": 0.4,
+    "rho_spread_up": 0.4,
+    "self_n0": 5.0,
+    "sigma_pop": 1.0,
+    "slow_gamma": 0.1,
+    "slow_ratio": 1.5,
+    "spread_fade": 0.5,
+    "spread_hops": 3,
+    "step_hint_factor": 0.4,
+    "time_factor_floor": 0.3,
+    "tune_held_out_share": 0.25,
+    "tune_min_reviews": 1000,
+    "var_floor_prior": 0.35,
+    "var_grade": 0.55,
+    "var_grade_per_day": 0.002,
+    "var_max": 1.0,
+    "var_prereq": 1.2,
+    "z_max": 2.5,
+    "z_pass": 0.2,
+    "z_pass_var": 0.8
+  },
+  "prototype2_source_sha256": {
+    "belief.py": "8963ade88162c1fa65d2fd13d707e81d1409694d30e589da37ad9d9914811a18",
+    "config.py": "3ed4cf1c7821039fb438e8ab65e716b1ffa88ec6c95898d921acf22a50c6a815",
+    "diagnostic.py": "cbb81858d331bd357ca01d196d1135a3a6696140cbc46c2976f4736fa058bbe0",
+    "engine.py": "527985824228b73bddc4eb34b8f7aec59a117e7caee1a3a73534c6a2b0f6a0c5",
+    "evidence.py": "dc84515c1c8eea9221b3e39fe39f5393f900cf19c2c2fcd11905a33f218ac2d5",
+    "item_params.py": "016b97fed14575f95c36ec0f2891b11d53e3e41d1dc105d8262000da4df1c4e8",
+    "mastery.py": "4a24271d9eefbddc951f01eb6467025288bef6100cb224fdc90100395bec8fd4",
+    "memory.py": "1622e00998fbb6250f8327c7687512f2a6fe3af14784ef8ff6a56c6dc55abb31",
+    "prior.py": "5553e1d8053021a7ec418bc99ff9d60a1fdb1824585718ef530e79e4e2ced565"
+  },
+  "release_manifest_sha256": "9695a7ff5bd7405ff3a2d74274b2c3e36828036f2e503f96456ea0ba1814f0a7",
+  "review_cap_per_week": 8,
+  "runner_sha256": "190929282ed814a1a853dedeefca0f95afb8d81b895b91cd4de124b4886d3d9f",
+  "runs": {
+    "matched_presentations": {
+      "arms": {
+        "integration_ladder": {
+          "assessment": {
+            "baseline": {
+              "accuracy": 0.37028824833702884,
+              "assigned": 1152,
+              "attempted": 902,
+              "correct": 334,
+              "correct_per_assigned": 0.2899305555555556,
+              "status": {
+                "never_opened": 27,
+                "not_covered": 205,
+                "skipped": 18,
+                "submitted": 902
+              }
+            },
+            "delayed": {
+              "accuracy": 0.6279434850863422,
+              "assigned": 1344,
+              "attempted": 1274,
+              "correct": 800,
+              "correct_per_assigned": 0.5952380952380952,
+              "status": {
+                "never_opened": 68,
+                "skipped": 2,
+                "submitted": 1274
+              }
+            },
+            "final": {
+              "accuracy": 0.6095490716180372,
+              "assigned": 1920,
+              "attempted": 1885,
+              "correct": 1149,
+              "correct_per_assigned": 0.5984375,
+              "status": {
+                "never_opened": 34,
+                "skipped": 1,
+                "submitted": 1885
+              }
+            },
+            "interim": {
+              "accuracy": 0.6296043656207367,
+              "assigned": 1536,
+              "attempted": 1466,
+              "correct": 923,
+              "correct_per_assigned": 0.6009114583333334,
+              "status": {
+                "never_opened": 70,
+                "submitted": 1466
+              }
+            }
+          },
+          "cases": 96,
+          "checkpoint_proof": {
+            "baseline": {
+              "genuine": 0,
+              "known": 0,
+              "proven": 0
+            },
+            "delayed": {
+              "genuine": 0,
+              "known": 0,
+              "proven": 2587
+            },
+            "final": {
+              "genuine": 6,
+              "known": 10,
+              "proven": 2587
+            },
+            "interim": {
+              "genuine": 8,
+              "known": 103,
+              "proven": 956
+            }
+          },
+          "effort": {
+            "budget_minutes_per_case": 1537.1875,
+            "counts": {
+              "abandoned": 6911,
+              "correct_submissions": 77972,
+              "due_presentations": 3258,
+              "engine_events": 82202,
+              "hint": 13459,
+              "missing_duration": 2324,
+              "not_covered": 111,
+              "presentations": 86775,
+              "retries": 21155,
+              "skipped": 174,
+              "solution_reveal": 4287,
+              "study_sessions": 2967,
+              "submissions": 107644,
+              "submitted": 79579
+            },
+            "due_presentations_per_case": 33.9375,
+            "formats": {
+              "mcq": 77385,
+              "msq": 4049,
+              "numeric": 5341
+            },
+            "presentations_per_case": 903.90625,
+            "study_minutes_per_case": 412.38251059027783,
+            "submissions_per_case": 1121.2916666666667
+          },
+          "final_delayed_slices": {
+            "delayed": {
+              "band": {
+                "easy": {
+                  "accuracy": 0.8369351669941061,
+                  "assigned": 543,
+                  "attempted": 509,
+                  "correct": 426,
+                  "correct_per_assigned": 0.7845303867403315,
+                  "status": {
+                    "never_opened": 34,
+                    "submitted": 509
+                  }
+                },
+                "hard": {
+                  "accuracy": 0.3087431693989071,
+                  "assigned": 384,
+                  "attempted": 366,
+                  "correct": 113,
+                  "correct_per_assigned": 0.2942708333333333,
+                  "status": {
+                    "never_opened": 16,
+                    "skipped": 2,
+                    "submitted": 366
+                  }
+                },
+                "medium": {
+                  "accuracy": 0.6541353383458647,
+                  "assigned": 417,
+                  "attempted": 399,
+                  "correct": 261,
+                  "correct_per_assigned": 0.6258992805755396,
+                  "status": {
+                    "never_opened": 18,
+                    "submitted": 399
+                  }
+                }
+              },
+              "course_id": {
+                "CSX07": {
+                  "accuracy": 0.6557377049180327,
+                  "assigned": 651,
+                  "attempted": 610,
+                  "correct": 400,
+                  "correct_per_assigned": 0.6144393241167435,
+                  "status": {
+                    "never_opened": 39,
+                    "skipped": 2,
+                    "submitted": 610
+                  }
+                },
+                "CSX09": {
+                  "accuracy": 0.6024096385542169,
+                  "assigned": 693,
+                  "attempted": 664,
+                  "correct": 400,
+                  "correct_per_assigned": 0.5772005772005772,
+                  "status": {
+                    "never_opened": 29,
+                    "submitted": 664
+                  }
+                }
+              },
+              "format": {
+                "mcq": {
+                  "accuracy": 0.7174311926605504,
+                  "assigned": 579,
+                  "attempted": 545,
+                  "correct": 391,
+                  "correct_per_assigned": 0.6753022452504318,
+                  "status": {
+                    "never_opened": 33,
+                    "skipped": 1,
+                    "submitted": 545
+                  }
+                },
+                "msq": {
+                  "accuracy": null,
+                  "assigned": 0,
+                  "attempted": 0,
+                  "correct": 0,
+                  "correct_per_assigned": null,
+                  "status": {}
+                },
+                "numeric": {
+                  "accuracy": 0.5610425240054869,
+                  "assigned": 765,
+                  "attempted": 729,
+                  "correct": 409,
+                  "correct_per_assigned": 0.534640522875817,
+                  "status": {
+                    "never_opened": 35,
+                    "skipped": 1,
+                    "submitted": 729
+                  }
+                }
+              }
+            },
+            "final": {
+              "band": {
+                "easy": {
+                  "accuracy": 0.8591117917304747,
+                  "assigned": 672,
+                  "attempted": 653,
+                  "correct": 561,
+                  "correct_per_assigned": 0.8348214285714286,
+                  "status": {
+                    "never_opened": 19,
+                    "submitted": 653
+                  }
+                },
+                "hard": {
+                  "accuracy": 0.29411764705882354,
+                  "assigned": 654,
+                  "attempted": 646,
+                  "correct": 190,
+                  "correct_per_assigned": 0.290519877675841,
+                  "status": {
+                    "never_opened": 7,
+                    "skipped": 1,
+                    "submitted": 646
+                  }
+                },
+                "medium": {
+                  "accuracy": 0.6791808873720137,
+                  "assigned": 594,
+                  "attempted": 586,
+                  "correct": 398,
+                  "correct_per_assigned": 0.67003367003367,
+                  "status": {
+                    "never_opened": 8,
+                    "submitted": 586
+                  }
+                }
+              },
+              "course_id": {
+                "CSX07": {
+                  "accuracy": 0.601842374616172,
+                  "assigned": 993,
+                  "attempted": 977,
+                  "correct": 588,
+                  "correct_per_assigned": 0.5921450151057401,
+                  "status": {
+                    "never_opened": 15,
+                    "skipped": 1,
+                    "submitted": 977
+                  }
+                },
+                "CSX09": {
+                  "accuracy": 0.6178414096916299,
+                  "assigned": 927,
+                  "attempted": 908,
+                  "correct": 561,
+                  "correct_per_assigned": 0.6051779935275081,
+                  "status": {
+                    "never_opened": 19,
+                    "submitted": 908
+                  }
+                }
+              },
+              "format": {
+                "mcq": {
+                  "accuracy": 0.6849489795918368,
+                  "assigned": 799,
+                  "attempted": 784,
+                  "correct": 537,
+                  "correct_per_assigned": 0.672090112640801,
+                  "status": {
+                    "never_opened": 15,
+                    "submitted": 784
+                  }
+                },
+                "msq": {
+                  "accuracy": 0.3076923076923077,
+                  "assigned": 78,
+                  "attempted": 78,
+                  "correct": 24,
+                  "correct_per_assigned": 0.3076923076923077,
+                  "status": {
+                    "submitted": 78
+                  }
+                },
+                "numeric": {
+                  "accuracy": 0.5747800586510264,
+                  "assigned": 1043,
+                  "attempted": 1023,
+                  "correct": 588,
+                  "correct_per_assigned": 0.5637583892617449,
+                  "status": {
+                    "never_opened": 19,
+                    "skipped": 1,
+                    "submitted": 1023
+                  }
+                }
+              }
+            }
+          },
+          "learners": 80,
+          "proofs": {
+            "attempts_per_genuine": 35.98828828828829,
+            "days_per_genuine": 29.05341258965215,
+            "false": 1499,
+            "false_rate": 0.5745496358758145,
+            "first": 2609,
+            "genuine": 1110,
+            "minutes_on_skill_per_genuine": 15.004911441441442,
+            "presentations_per_genuine": 28.076576576576578,
+            "reached_by_attempt_limit": {
+              "10": {
+                "false": 0,
+                "genuine": 0
+              },
+              "15": {
+                "false": 0,
+                "genuine": 0
+              },
+              "20": {
+                "false": 347,
+                "genuine": 129
+              },
+              "25": {
+                "false": 863,
+                "genuine": 284
+              },
+              "30": {
+                "false": 1127,
+                "genuine": 437
+              },
+              "5": {
+                "false": 0,
+                "genuine": 0
+              }
+            }
+          }
+        },
+        "irt_fsrs": {
+          "assessment": {
+            "baseline": {
+              "accuracy": 0.37028824833702884,
+              "assigned": 1152,
+              "attempted": 902,
+              "correct": 334,
+              "correct_per_assigned": 0.2899305555555556,
+              "status": {
+                "never_opened": 27,
+                "not_covered": 205,
+                "skipped": 18,
+                "submitted": 902
+              }
+            },
+            "delayed": {
+              "accuracy": 0.6300940438871473,
+              "assigned": 1344,
+              "attempted": 1276,
+              "correct": 804,
+              "correct_per_assigned": 0.5982142857142857,
+              "status": {
+                "never_opened": 68,
+                "submitted": 1276
+              }
+            },
+            "final": {
+              "accuracy": 0.6155885471898197,
+              "assigned": 1920,
+              "attempted": 1886,
+              "correct": 1161,
+              "correct_per_assigned": 0.6046875,
+              "status": {
+                "never_opened": 34,
+                "submitted": 1886
+              }
+            },
+            "interim": {
+              "accuracy": 0.6236338797814208,
+              "assigned": 1536,
+              "attempted": 1464,
+              "correct": 913,
+              "correct_per_assigned": 0.5944010416666666,
+              "status": {
+                "never_opened": 70,
+                "not_covered": 1,
+                "skipped": 1,
+                "submitted": 1464
+              }
+            }
+          },
+          "cases": 96,
+          "checkpoint_proof": {
+            "baseline": {
+              "genuine": 0,
+              "known": 0,
+              "proven": 0
+            },
+            "delayed": {
+              "genuine": 0,
+              "known": 0,
+              "proven": 1429
+            },
+            "final": {
+              "genuine": 4,
+              "known": 4,
+              "proven": 1429
+            },
+            "interim": {
+              "genuine": 25,
+              "known": 93,
+              "proven": 1089
+            }
+          },
+          "effort": {
+            "budget_minutes_per_case": 1537.1875,
+            "counts": {
+              "abandoned": 10496,
+              "correct_submissions": 73966,
+              "due_presentations": 5840,
+              "engine_events": 123310,
+              "hint": 24481,
+              "missing_duration": 2728,
+              "not_covered": 268,
+              "presentations": 86775,
+              "retries": 38051,
+              "skipped": 21,
+              "solution_reveal": 4691,
+              "study_sessions": 2967,
+              "submissions": 123042,
+              "submitted": 75990
+            },
+            "due_presentations_per_case": 60.833333333333336,
+            "formats": {
+              "mcq": 13633,
+              "msq": 476,
+              "numeric": 72666
+            },
+            "presentations_per_case": 903.90625,
+            "study_minutes_per_case": 888.7842560763888,
+            "submissions_per_case": 1281.6875
+          },
+          "final_delayed_slices": {
+            "delayed": {
+              "band": {
+                "easy": {
+                  "accuracy": 0.8290766208251473,
+                  "assigned": 543,
+                  "attempted": 509,
+                  "correct": 422,
+                  "correct_per_assigned": 0.7771639042357275,
+                  "status": {
+                    "never_opened": 34,
+                    "submitted": 509
+                  }
+                },
+                "hard": {
+                  "accuracy": 0.28804347826086957,
+                  "assigned": 384,
+                  "attempted": 368,
+                  "correct": 106,
+                  "correct_per_assigned": 0.2760416666666667,
+                  "status": {
+                    "never_opened": 16,
+                    "submitted": 368
+                  }
+                },
+                "medium": {
+                  "accuracy": 0.6917293233082706,
+                  "assigned": 417,
+                  "attempted": 399,
+                  "correct": 276,
+                  "correct_per_assigned": 0.6618705035971223,
+                  "status": {
+                    "never_opened": 18,
+                    "submitted": 399
+                  }
+                }
+              },
+              "course_id": {
+                "CSX07": {
+                  "accuracy": 0.6209150326797386,
+                  "assigned": 651,
+                  "attempted": 612,
+                  "correct": 380,
+                  "correct_per_assigned": 0.5837173579109063,
+                  "status": {
+                    "never_opened": 39,
+                    "submitted": 612
+                  }
+                },
+                "CSX09": {
+                  "accuracy": 0.6385542168674698,
+                  "assigned": 693,
+                  "attempted": 664,
+                  "correct": 424,
+                  "correct_per_assigned": 0.6118326118326118,
+                  "status": {
+                    "never_opened": 29,
+                    "submitted": 664
+                  }
+                }
+              },
+              "format": {
+                "mcq": {
+                  "accuracy": 0.7032967032967034,
+                  "assigned": 579,
+                  "attempted": 546,
+                  "correct": 384,
+                  "correct_per_assigned": 0.6632124352331606,
+                  "status": {
+                    "never_opened": 33,
+                    "submitted": 546
+                  }
+                },
+                "msq": {
+                  "accuracy": null,
+                  "assigned": 0,
+                  "attempted": 0,
+                  "correct": 0,
+                  "correct_per_assigned": null,
+                  "status": {}
+                },
+                "numeric": {
+                  "accuracy": 0.5753424657534246,
+                  "assigned": 765,
+                  "attempted": 730,
+                  "correct": 420,
+                  "correct_per_assigned": 0.5490196078431373,
+                  "status": {
+                    "never_opened": 35,
+                    "submitted": 730
+                  }
+                }
+              }
+            },
+            "final": {
+              "band": {
+                "easy": {
+                  "accuracy": 0.8683001531393568,
+                  "assigned": 672,
+                  "attempted": 653,
+                  "correct": 567,
+                  "correct_per_assigned": 0.84375,
+                  "status": {
+                    "never_opened": 19,
+                    "submitted": 653
+                  }
+                },
+                "hard": {
+                  "accuracy": 0.3075734157650695,
+                  "assigned": 654,
+                  "attempted": 647,
+                  "correct": 199,
+                  "correct_per_assigned": 0.30428134556574926,
+                  "status": {
+                    "never_opened": 7,
+                    "submitted": 647
+                  }
+                },
+                "medium": {
+                  "accuracy": 0.674061433447099,
+                  "assigned": 594,
+                  "attempted": 586,
+                  "correct": 395,
+                  "correct_per_assigned": 0.664983164983165,
+                  "status": {
+                    "never_opened": 8,
+                    "submitted": 586
+                  }
+                }
+              },
+              "course_id": {
+                "CSX07": {
+                  "accuracy": 0.6165644171779141,
+                  "assigned": 993,
+                  "attempted": 978,
+                  "correct": 603,
+                  "correct_per_assigned": 0.6072507552870091,
+                  "status": {
+                    "never_opened": 15,
+                    "submitted": 978
+                  }
+                },
+                "CSX09": {
+                  "accuracy": 0.6145374449339207,
+                  "assigned": 927,
+                  "attempted": 908,
+                  "correct": 558,
+                  "correct_per_assigned": 0.6019417475728155,
+                  "status": {
+                    "never_opened": 19,
+                    "submitted": 908
+                  }
+                }
+              },
+              "format": {
+                "mcq": {
+                  "accuracy": 0.701530612244898,
+                  "assigned": 799,
+                  "attempted": 784,
+                  "correct": 550,
+                  "correct_per_assigned": 0.688360450563204,
+                  "status": {
+                    "never_opened": 15,
+                    "submitted": 784
+                  }
+                },
+                "msq": {
+                  "accuracy": 0.3076923076923077,
+                  "assigned": 78,
+                  "attempted": 78,
+                  "correct": 24,
+                  "correct_per_assigned": 0.3076923076923077,
+                  "status": {
+                    "submitted": 78
+                  }
+                },
+                "numeric": {
+                  "accuracy": 0.5732421875,
+                  "assigned": 1043,
+                  "attempted": 1024,
+                  "correct": 587,
+                  "correct_per_assigned": 0.5627996164908916,
+                  "status": {
+                    "never_opened": 19,
+                    "submitted": 1024
+                  }
+                }
+              }
+            }
+          },
+          "learners": 80,
+          "proofs": {
+            "attempts_per_genuine": 32.255172413793105,
+            "days_per_genuine": 18.802336885388158,
+            "false": 934,
+            "false_rate": 0.47922011287839916,
+            "first": 1949,
+            "genuine": 1015,
+            "minutes_on_skill_per_genuine": 19.91022264367816,
+            "presentations_per_genuine": 24.251231527093594,
+            "reached_by_attempt_limit": {
+              "10": {
+                "false": 32,
+                "genuine": 20
+              },
+              "15": {
+                "false": 145,
+                "genuine": 102
+              },
+              "20": {
+                "false": 269,
+                "genuine": 192
+              },
+              "25": {
+                "false": 395,
+                "genuine": 310
+              },
+              "30": {
+                "false": 561,
+                "genuine": 477
+              },
+              "5": {
+                "false": 1,
+                "genuine": 0
+              }
+            }
+          }
+        }
+      },
+      "irt_minus_integration_paired": {
+        "baseline": {
+          "all_assigned": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "n": 1152
+          },
+          "both_attempted": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "n": 902
+          }
+        },
+        "delayed": {
+          "all_assigned": {
+            "ci95": [
+              -0.020089285714285716,
+              0.025036818851251842
+            ],
+            "delta": 0.002976190476190476,
+            "n": 1344
+          },
+          "both_attempted": {
+            "ci95": [
+              -0.022256331542594012,
+              0.02570480928689884
+            ],
+            "delta": 0.002354788069073783,
+            "n": 1274
+          }
+        },
+        "final": {
+          "all_assigned": {
+            "ci95": [
+              -0.01631578947368421,
+              0.02903225806451613
+            ],
+            "delta": 0.00625,
+            "n": 1920
+          },
+          "both_attempted": {
+            "ci95": [
+              -0.016059957173447537,
+              0.02768549280177187
+            ],
+            "delta": 0.00636604774535809,
+            "n": 1885
+          }
+        },
+        "interim": {
+          "all_assigned": {
+            "ci95": [
+              -0.03033980582524272,
+              0.017857142857142856
+            ],
+            "delta": -0.006510416666666667,
+            "n": 1536
+          },
+          "both_attempted": {
+            "ci95": [
+              -0.030833917309039945,
+              0.01895424836601307
+            ],
+            "delta": -0.006147540983606557,
+            "n": 1464
+          }
+        }
+      }
+    },
+    "same_windows": {
+      "arms": {
+        "integration_ladder": {
+          "assessment": {
+            "baseline": {
+              "accuracy": 0.37028824833702884,
+              "assigned": 1152,
+              "attempted": 902,
+              "correct": 334,
+              "correct_per_assigned": 0.2899305555555556,
+              "status": {
+                "never_opened": 27,
+                "not_covered": 205,
+                "skipped": 18,
+                "submitted": 902
+              }
+            },
+            "delayed": {
+              "accuracy": 0.6271585557299842,
+              "assigned": 1344,
+              "attempted": 1274,
+              "correct": 799,
+              "correct_per_assigned": 0.5944940476190477,
+              "status": {
+                "never_opened": 68,
+                "skipped": 2,
+                "submitted": 1274
+              }
+            },
+            "final": {
+              "accuracy": 0.6076352067868505,
+              "assigned": 1920,
+              "attempted": 1886,
+              "correct": 1146,
+              "correct_per_assigned": 0.596875,
+              "status": {
+                "never_opened": 34,
+                "submitted": 1886
+              }
+            },
+            "interim": {
+              "accuracy": 0.616382252559727,
+              "assigned": 1536,
+              "attempted": 1465,
+              "correct": 903,
+              "correct_per_assigned": 0.587890625,
+              "status": {
+                "never_opened": 70,
+                "skipped": 1,
+                "submitted": 1465
+              }
+            }
+          },
+          "cases": 96,
+          "checkpoint_proof": {
+            "baseline": {
+              "genuine": 0,
+              "known": 0,
+              "proven": 0
+            },
+            "delayed": {
+              "genuine": 0,
+              "known": 0,
+              "proven": 3037
+            },
+            "final": {
+              "genuine": 0,
+              "known": 0,
+              "proven": 3037
+            },
+            "interim": {
+              "genuine": 49,
+              "known": 129,
+              "proven": 2609
+            }
+          },
+          "effort": {
+            "budget_minutes_per_case": 1537.1875,
+            "counts": {
+              "abandoned": 12711,
+              "correct_submissions": 96312,
+              "due_presentations": 4693,
+              "engine_events": 104688,
+              "hint": 13681,
+              "missing_duration": 2905,
+              "not_covered": 102,
+              "presentations": 112374,
+              "retries": 24578,
+              "skipped": 158,
+              "solution_reveal": 6906,
+              "study_sessions": 2967,
+              "submissions": 136172,
+              "submitted": 99403
+            },
+            "due_presentations_per_case": 48.885416666666664,
+            "formats": {
+              "mcq": 82091,
+              "msq": 3879,
+              "numeric": 26404
+            },
+            "presentations_per_case": 1170.5625,
+            "study_minutes_per_case": 534.6035678819445,
+            "submissions_per_case": 1418.4583333333333
+          },
+          "final_delayed_slices": {
+            "delayed": {
+              "band": {
+                "easy": {
+                  "accuracy": 0.8369351669941061,
+                  "assigned": 543,
+                  "attempted": 509,
+                  "correct": 426,
+                  "correct_per_assigned": 0.7845303867403315,
+                  "status": {
+                    "never_opened": 34,
+                    "submitted": 509
+                  }
+                },
+                "hard": {
+                  "accuracy": 0.2896174863387978,
+                  "assigned": 384,
+                  "attempted": 366,
+                  "correct": 106,
+                  "correct_per_assigned": 0.2760416666666667,
+                  "status": {
+                    "never_opened": 16,
+                    "skipped": 2,
+                    "submitted": 366
+                  }
+                },
+                "medium": {
+                  "accuracy": 0.6691729323308271,
+                  "assigned": 417,
+                  "attempted": 399,
+                  "correct": 267,
+                  "correct_per_assigned": 0.6402877697841727,
+                  "status": {
+                    "never_opened": 18,
+                    "submitted": 399
+                  }
+                }
+              },
+              "course_id": {
+                "CSX07": {
+                  "accuracy": 0.6049180327868853,
+                  "assigned": 651,
+                  "attempted": 610,
+                  "correct": 369,
+                  "correct_per_assigned": 0.5668202764976958,
+                  "status": {
+                    "never_opened": 39,
+                    "skipped": 2,
+                    "submitted": 610
+                  }
+                },
+                "CSX09": {
+                  "accuracy": 0.6475903614457831,
+                  "assigned": 693,
+                  "attempted": 664,
+                  "correct": 430,
+                  "correct_per_assigned": 0.6204906204906205,
+                  "status": {
+                    "never_opened": 29,
+                    "submitted": 664
+                  }
+                }
+              },
+              "format": {
+                "mcq": {
+                  "accuracy": 0.7045871559633028,
+                  "assigned": 579,
+                  "attempted": 545,
+                  "correct": 384,
+                  "correct_per_assigned": 0.6632124352331606,
+                  "status": {
+                    "never_opened": 33,
+                    "skipped": 1,
+                    "submitted": 545
+                  }
+                },
+                "msq": {
+                  "accuracy": null,
+                  "assigned": 0,
+                  "attempted": 0,
+                  "correct": 0,
+                  "correct_per_assigned": null,
+                  "status": {}
+                },
+                "numeric": {
+                  "accuracy": 0.5692729766803841,
+                  "assigned": 765,
+                  "attempted": 729,
+                  "correct": 415,
+                  "correct_per_assigned": 0.5424836601307189,
+                  "status": {
+                    "never_opened": 35,
+                    "skipped": 1,
+                    "submitted": 729
+                  }
+                }
+              }
+            },
+            "final": {
+              "band": {
+                "easy": {
+                  "accuracy": 0.8361408882082695,
+                  "assigned": 672,
+                  "attempted": 653,
+                  "correct": 546,
+                  "correct_per_assigned": 0.8125,
+                  "status": {
+                    "never_opened": 19,
+                    "submitted": 653
+                  }
+                },
+                "hard": {
+                  "accuracy": 0.31530139103554866,
+                  "assigned": 654,
+                  "attempted": 647,
+                  "correct": 204,
+                  "correct_per_assigned": 0.3119266055045872,
+                  "status": {
+                    "never_opened": 7,
+                    "submitted": 647
+                  }
+                },
+                "medium": {
+                  "accuracy": 0.6757679180887372,
+                  "assigned": 594,
+                  "attempted": 586,
+                  "correct": 396,
+                  "correct_per_assigned": 0.6666666666666666,
+                  "status": {
+                    "never_opened": 8,
+                    "submitted": 586
+                  }
+                }
+              },
+              "course_id": {
+                "CSX07": {
+                  "accuracy": 0.6053169734151329,
+                  "assigned": 993,
+                  "attempted": 978,
+                  "correct": 592,
+                  "correct_per_assigned": 0.5961732124874118,
+                  "status": {
+                    "never_opened": 15,
+                    "submitted": 978
+                  }
+                },
+                "CSX09": {
+                  "accuracy": 0.6101321585903083,
+                  "assigned": 927,
+                  "attempted": 908,
+                  "correct": 554,
+                  "correct_per_assigned": 0.5976267529665588,
+                  "status": {
+                    "never_opened": 19,
+                    "submitted": 908
+                  }
+                }
+              },
+              "format": {
+                "mcq": {
+                  "accuracy": 0.6862244897959183,
+                  "assigned": 799,
+                  "attempted": 784,
+                  "correct": 538,
+                  "correct_per_assigned": 0.6733416770963705,
+                  "status": {
+                    "never_opened": 15,
+                    "submitted": 784
+                  }
+                },
+                "msq": {
+                  "accuracy": 0.28205128205128205,
+                  "assigned": 78,
+                  "attempted": 78,
+                  "correct": 22,
+                  "correct_per_assigned": 0.28205128205128205,
+                  "status": {
+                    "submitted": 78
+                  }
+                },
+                "numeric": {
+                  "accuracy": 0.572265625,
+                  "assigned": 1043,
+                  "attempted": 1024,
+                  "correct": 586,
+                  "correct_per_assigned": 0.5618408437200384,
+                  "status": {
+                    "never_opened": 19,
+                    "submitted": 1024
+                  }
+                }
+              }
+            }
+          },
+          "learners": 80,
+          "proofs": {
+            "attempts_per_genuine": 36.8279869827987,
+            "days_per_genuine": 15.880196110788265,
+            "false": 920,
+            "false_rate": 0.29957668511885377,
+            "first": 3071,
+            "genuine": 2151,
+            "minutes_on_skill_per_genuine": 15.433429683867969,
+            "presentations_per_genuine": 29.93816829381683,
+            "reached_by_attempt_limit": {
+              "10": {
+                "false": 0,
+                "genuine": 0
+              },
+              "15": {
+                "false": 0,
+                "genuine": 0
+              },
+              "20": {
+                "false": 190,
+                "genuine": 258
+              },
+              "25": {
+                "false": 448,
+                "genuine": 682
+              },
+              "30": {
+                "false": 628,
+                "genuine": 1044
+              },
+              "5": {
+                "false": 0,
+                "genuine": 0
+              }
+            }
+          }
+        },
+        "irt_fsrs": {
+          "assessment": {
+            "baseline": {
+              "accuracy": 0.37028824833702884,
+              "assigned": 1152,
+              "attempted": 902,
+              "correct": 334,
+              "correct_per_assigned": 0.2899305555555556,
+              "status": {
+                "never_opened": 27,
+                "not_covered": 205,
+                "skipped": 18,
+                "submitted": 902
+              }
+            },
+            "delayed": {
+              "accuracy": 0.627742946708464,
+              "assigned": 1344,
+              "attempted": 1276,
+              "correct": 801,
+              "correct_per_assigned": 0.5959821428571429,
+              "status": {
+                "never_opened": 68,
+                "submitted": 1276
+              }
+            },
+            "final": {
+              "accuracy": 0.6283138918345705,
+              "assigned": 1920,
+              "attempted": 1886,
+              "correct": 1185,
+              "correct_per_assigned": 0.6171875,
+              "status": {
+                "never_opened": 34,
+                "submitted": 1886
+              }
+            },
+            "interim": {
+              "accuracy": 0.6297814207650273,
+              "assigned": 1536,
+              "attempted": 1464,
+              "correct": 922,
+              "correct_per_assigned": 0.6002604166666666,
+              "status": {
+                "never_opened": 70,
+                "not_covered": 1,
+                "skipped": 1,
+                "submitted": 1464
+              }
+            }
+          },
+          "cases": 96,
+          "checkpoint_proof": {
+            "baseline": {
+              "genuine": 0,
+              "known": 0,
+              "proven": 0
+            },
+            "delayed": {
+              "genuine": 0,
+              "known": 0,
+              "proven": 2521
+            },
+            "final": {
+              "genuine": 5,
+              "known": 11,
+              "proven": 2521
+            },
+            "interim": {
+              "genuine": 32,
+              "known": 104,
+              "proven": 1267
+            }
+          },
+          "effort": {
+            "budget_minutes_per_case": 1537.1875,
+            "counts": {
+              "abandoned": 11422,
+              "correct_submissions": 85177,
+              "due_presentations": 5840,
+              "engine_events": 140180,
+              "hint": 26807,
+              "missing_duration": 3095,
+              "not_covered": 268,
+              "presentations": 99137,
+              "retries": 42737,
+              "skipped": 22,
+              "solution_reveal": 5146,
+              "study_sessions": 2967,
+              "submissions": 139912,
+              "submitted": 87425
+            },
+            "due_presentations_per_case": 60.833333333333336,
+            "formats": {
+              "mcq": 14540,
+              "msq": 500,
+              "numeric": 84097
+            },
+            "presentations_per_case": 1032.6770833333333,
+            "study_minutes_per_case": 1014.4487430555555,
+            "submissions_per_case": 1457.4166666666667
+          },
+          "final_delayed_slices": {
+            "delayed": {
+              "band": {
+                "easy": {
+                  "accuracy": 0.8290766208251473,
+                  "assigned": 543,
+                  "attempted": 509,
+                  "correct": 422,
+                  "correct_per_assigned": 0.7771639042357275,
+                  "status": {
+                    "never_opened": 34,
+                    "submitted": 509
+                  }
+                },
+                "hard": {
+                  "accuracy": 0.2717391304347826,
+                  "assigned": 384,
+                  "attempted": 368,
+                  "correct": 100,
+                  "correct_per_assigned": 0.2604166666666667,
+                  "status": {
+                    "never_opened": 16,
+                    "submitted": 368
+                  }
+                },
+                "medium": {
+                  "accuracy": 0.6992481203007519,
+                  "assigned": 417,
+                  "attempted": 399,
+                  "correct": 279,
+                  "correct_per_assigned": 0.6690647482014388,
+                  "status": {
+                    "never_opened": 18,
+                    "submitted": 399
+                  }
+                }
+              },
+              "course_id": {
+                "CSX07": {
+                  "accuracy": 0.6356209150326797,
+                  "assigned": 651,
+                  "attempted": 612,
+                  "correct": 389,
+                  "correct_per_assigned": 0.5975422427035331,
+                  "status": {
+                    "never_opened": 39,
+                    "submitted": 612
+                  }
+                },
+                "CSX09": {
+                  "accuracy": 0.6204819277108434,
+                  "assigned": 693,
+                  "attempted": 664,
+                  "correct": 412,
+                  "correct_per_assigned": 0.5945165945165946,
+                  "status": {
+                    "never_opened": 29,
+                    "submitted": 664
+                  }
+                }
+              },
+              "format": {
+                "mcq": {
+                  "accuracy": 0.6886446886446886,
+                  "assigned": 579,
+                  "attempted": 546,
+                  "correct": 376,
+                  "correct_per_assigned": 0.6493955094991365,
+                  "status": {
+                    "never_opened": 33,
+                    "submitted": 546
+                  }
+                },
+                "msq": {
+                  "accuracy": null,
+                  "assigned": 0,
+                  "attempted": 0,
+                  "correct": 0,
+                  "correct_per_assigned": null,
+                  "status": {}
+                },
+                "numeric": {
+                  "accuracy": 0.5821917808219178,
+                  "assigned": 765,
+                  "attempted": 730,
+                  "correct": 425,
+                  "correct_per_assigned": 0.5555555555555556,
+                  "status": {
+                    "never_opened": 35,
+                    "submitted": 730
+                  }
+                }
+              }
+            },
+            "final": {
+              "band": {
+                "easy": {
+                  "accuracy": 0.8805513016845329,
+                  "assigned": 672,
+                  "attempted": 653,
+                  "correct": 575,
+                  "correct_per_assigned": 0.8556547619047619,
+                  "status": {
+                    "never_opened": 19,
+                    "submitted": 653
+                  }
+                },
+                "hard": {
+                  "accuracy": 0.31530139103554866,
+                  "assigned": 654,
+                  "attempted": 647,
+                  "correct": 204,
+                  "correct_per_assigned": 0.3119266055045872,
+                  "status": {
+                    "never_opened": 7,
+                    "submitted": 647
+                  }
+                },
+                "medium": {
+                  "accuracy": 0.6928327645051194,
+                  "assigned": 594,
+                  "attempted": 586,
+                  "correct": 406,
+                  "correct_per_assigned": 0.6835016835016835,
+                  "status": {
+                    "never_opened": 8,
+                    "submitted": 586
+                  }
+                }
+              },
+              "course_id": {
+                "CSX07": {
+                  "accuracy": 0.6257668711656442,
+                  "assigned": 993,
+                  "attempted": 978,
+                  "correct": 612,
+                  "correct_per_assigned": 0.6163141993957704,
+                  "status": {
+                    "never_opened": 15,
+                    "submitted": 978
+                  }
+                },
+                "CSX09": {
+                  "accuracy": 0.6310572687224669,
+                  "assigned": 927,
+                  "attempted": 908,
+                  "correct": 573,
+                  "correct_per_assigned": 0.6181229773462783,
+                  "status": {
+                    "never_opened": 19,
+                    "submitted": 908
+                  }
+                }
+              },
+              "format": {
+                "mcq": {
+                  "accuracy": 0.7244897959183674,
+                  "assigned": 799,
+                  "attempted": 784,
+                  "correct": 568,
+                  "correct_per_assigned": 0.7108886107634543,
+                  "status": {
+                    "never_opened": 15,
+                    "submitted": 784
+                  }
+                },
+                "msq": {
+                  "accuracy": 0.3076923076923077,
+                  "assigned": 78,
+                  "attempted": 78,
+                  "correct": 24,
+                  "correct_per_assigned": 0.3076923076923077,
+                  "status": {
+                    "submitted": 78
+                  }
+                },
+                "numeric": {
+                  "accuracy": 0.5791015625,
+                  "assigned": 1043,
+                  "attempted": 1024,
+                  "correct": 593,
+                  "correct_per_assigned": 0.5685522531160115,
+                  "status": {
+                    "never_opened": 19,
+                    "submitted": 1024
+                  }
+                }
+              }
+            }
+          },
+          "learners": 80,
+          "proofs": {
+            "attempts_per_genuine": 39.94952251023192,
+            "days_per_genuine": 23.860357739897555,
+            "false": 1134,
+            "false_rate": 0.43615384615384617,
+            "first": 2600,
+            "genuine": 1466,
+            "minutes_on_skill_per_genuine": 25.029757253296953,
+            "presentations_per_genuine": 29.22305593451569,
+            "reached_by_attempt_limit": {
+              "10": {
+                "false": 32,
+                "genuine": 20
+              },
+              "15": {
+                "false": 141,
+                "genuine": 101
+              },
+              "20": {
+                "false": 264,
+                "genuine": 192
+              },
+              "25": {
+                "false": 389,
+                "genuine": 309
+              },
+              "30": {
+                "false": 555,
+                "genuine": 476
+              },
+              "5": {
+                "false": 1,
+                "genuine": 0
+              }
+            }
+          }
+        }
+      },
+      "irt_minus_integration_paired": {
+        "baseline": {
+          "all_assigned": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "n": 1152
+          },
+          "both_attempted": {
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "n": 902
+          }
+        },
+        "delayed": {
+          "all_assigned": {
+            "ci95": [
+              -0.024271844660194174,
+              0.026595744680851064
+            ],
+            "delta": 0.001488095238095238,
+            "n": 1344
+          },
+          "both_attempted": {
+            "ci95": [
+              -0.0249597423510467,
+              0.02885345482156416
+            ],
+            "delta": 0.0007849293563579278,
+            "n": 1274
+          }
+        },
+        "final": {
+          "all_assigned": {
+            "ci95": [
+              -0.005319148936170213,
+              0.04587628865979381
+            ],
+            "delta": 0.0203125,
+            "n": 1920
+          },
+          "both_attempted": {
+            "ci95": [
+              -0.0046923879040667365,
+              0.04559270516717325
+            ],
+            "delta": 0.020678685047720042,
+            "n": 1886
+          }
+        },
+        "interim": {
+          "all_assigned": {
+            "ci95": [
+              -0.01747311827956989,
+              0.039713541666666664
+            ],
+            "delta": 0.012369791666666666,
+            "n": 1536
+          },
+          "both_attempted": {
+            "ci95": [
+              -0.016005567153792623,
+              0.04375
+            ],
+            "delta": 0.014354066985645933,
+            "n": 1463
+          }
+        }
+      }
+    }
+  },
+  "simulated_proof_truth_threshold": 0.8,
+  "simulator_source_sha256": {
+    "archetypes.py": "4eb98562a2273773b2e8ceedf089b7efdef658cefa75828b4c56f40d98ec85cf",
+    "generator.py": "3353b8046c04793dcd15c6696fb8233dfb8619cc4ab2038f0ebb61b5dd2133aa",
+    "learner_model.py": "d457dcaf7ffb68acc1297c807bf4053e975f6c3bdce148db4de02088fe89dd7e"
+  },
+  "smoke": false,
+  "timings_from_development": {
+    "mcq/all": {
+      "sample": 2509,
+      "seconds": 22.52
+    },
+    "mcq/easy": {
+      "sample": 1198,
+      "seconds": 16.5225
+    },
+    "mcq/hard": {
+      "sample": 472,
+      "seconds": 34.3235
+    },
+    "mcq/medium": {
+      "sample": 839,
+      "seconds": 26.855
+    },
+    "msq/all": {
+      "sample": 203,
+      "seconds": 38.66
+    },
+    "msq/easy": {
+      "sample": 81,
+      "seconds": 29.411
+    },
+    "msq/medium": {
+      "sample": 122,
+      "seconds": 49.2855
+    },
+    "numeric/all": {
+      "sample": 10370,
+      "seconds": 49.665499999999994
+    },
+    "numeric/easy": {
+      "sample": 2027,
+      "seconds": 29.613
+    },
+    "numeric/hard": {
+      "sample": 3744,
+      "seconds": 64.28450000000001
+    },
+    "numeric/medium": {
+      "sample": 4599,
+      "seconds": 47.596
+    }
+  }
+}

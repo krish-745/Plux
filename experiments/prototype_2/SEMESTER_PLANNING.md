@@ -39,7 +39,7 @@ Programme values are graph IDs such as `cse` and `aids`. Course inputs use stabl
 3. Generate course and term options. Required cores stay in their prescribed terms when feasible, with exceptions for repeats and courses deferred by a first-year block. Term-specific offering facts can rule out a course in a given term. Use an approved course from the correct elective group to fill each open slot. A completed option fills its slot, and one course is placed at most once.
 4. Solve with CP-SAT. Each variable represents whether a course is placed in a given semester. Institute rules include the 28-credit and 32-contact-hour upper limits, the first-year completion rule, correct slot membership and term availability. The planner also applies extra-credit headroom, same-term exclusions that involve an elective option, rejected elective choices and placement requests. Required courses cannot be removed through the rejection list. Where a request conflicts with requirements, the solver can drop the request. Where requirements cannot all fit, it returns a valid partial schedule with the missing requirements and reasons.
 5. Rank eligible options using the leading goal's skill map, weighting skills marked ready or locked. Skills shown as known or proven add no elective-ranking weight. Course-to-skill links are for personalisation. A learning prerequisite alone creates no registration restriction.
-6. Run the independent plan verifier before returning the result. The response exposes timetable choices, assumptions, recovery conditions and actual scheduled load. The solver's institute cap calculations follow the existing ordinance convention for approved overloads.
+6. Run the independent plan verifier before returning the result. The response exposes timetable choices, assumptions, recovery conditions and actual scheduled load. The solver excludes approved overloads and approved minor additions from its credit and contact-hour cap calculations.
 
 ## Backlog and overload inputs
 
@@ -55,9 +55,28 @@ Fields below go under `constraints["semester_plan"]` in `save_facts`. Save a new
 | `offered_semesters` | Course ID to confirmed regular terms. An empty list means no confirmed offering. An absent entry uses the catalogue pattern for repeats. |
 | `cpi`, `consecutive_low_cpi_semesters` | Transcript CPI on a 0–10 scale and earlier low-CPI semesters, used for standing and overload. |
 | `approved_overloads` | Semester to the specific course approved as an extra. Approval and eligibility are shown separately. |
+| `approved_minor_additions` | Semester to a mapping of approved catalogue course IDs to minor IDs. Use the same minor ID for all courses in that minor and retain past approvals for completed minor additions. Request courses through `placements`. The plan can use only one minor across semesters. Approved additions are exempt from the credit and contact-hour caps in that semester and appear in the displayed load. |
+| `approved_minor_semester_exceptions` | Semester to course IDs explicitly approved by the department for that different semester. The mapped semester is the default timetable. An off-semester placement needs both the addition and exception approvals. |
+| `admitted_minor_id` | The minor the student reports being admitted to. This loads its compulsory courses and choice groups automatically and permits standard placements without individual course approvals. A minor on the transcript also establishes admission. |
 | `next_sem_credit_headroom` | Optional extra-credit headroom carried through the shared solver. |
 | `mutex_course_pairs`, `rejected_courses` | Pairs of curriculum courses to keep apart and elective options the student declines. A pair can contain two elective options or one compulsory course and one elective option. The planner tries to keep the pair apart while filling the required slots. If the preference conflicts with programme requirements, the planner drops it and lists any courses that must still be taken together in `unmet_course_pair_preferences`. Pairs of two compulsory courses are ignored and listed in `ignored_course_pairs`. |
 | `last_semester` | Inclusive planning horizon, default 8, up to 12 when supplied. |
+
+The plan exposes `major_semesters`, `minor_semesters`, and separate credit and contact-hour subtotals. Combined load still describes the actual time and credits scheduled.
+
+For Physics, `minor_choices` reports one choice per published option group. The planner ranks approved, offered options using the main goal’s skill weights and skips courses in `rejected_courses`. If a group has no workable option, the plan reports it as unfilled and explains that the requirement cannot be met with the current choices.
+
+`minor_required_courses` reports which compulsory courses are completed, scheduled, or unfilled. A department-approved semester exception can move a curriculum course for an admitted student. Recorded minor passes satisfy minor requirements only.
+
+Before the student confirms admission, `minor_recommendations` shows up to three matches for their leading goal. It ranks known skill coverage, flags courses with unmapped goal weights, and leaves admission to the student’s report.
+
+The minor catalogue lives in `p2_minor`, `p2_minor_course`, and `p2_minor_requirement`. Approved minor placements and minor transcript credits read these tables. `p2_minor_course_goal_weight` has a row for every minor course and current goal. Initial weights reuse verified skill tags where available. An unmapped weight stays NULL. Missing minor contact hours remain unknown in the displayed load. Graph refreshes add new goal rows and refresh inherited weights while preserving curated weights.
+
+Course titles, credits, and lecture, tutorial and practical hours come from the supplied revised curriculum. Each course records the PDF page and snapshot hash. Use the minor table’s credit and hour values for minor courses shared with a major.
+
+`p2_minor_course_syllabus` records whether a description is verified or drafted from related material. Only verified syllabus evidence contributes goal weights.
+
+Record a minor grade with `CourseGrade(..., minor_id="physics")` through the normal grade API. Existing grade records and grades entered without a minor ID belong to the major transcript. A course can appear on one transcript only. `Onboarding.transcripts(student, at)` returns the two records, with credits earned from recorded passes only. If a passed course has no catalogue credit value, its transcript reports an unknown earned-credit total.
 
 The planner prefers an announced summer repeat within the shared three-repeat summer capacity. Otherwise it checks the **most recent failed regular semester plus two**. If there is no valid route, the backlog remains open. The legacy `not_passed` list can keep a course open, but the missed term must be supplied before the repeat can be scheduled.
 

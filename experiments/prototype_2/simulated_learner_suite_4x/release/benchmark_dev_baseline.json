@@ -1,0 +1,337 @@
+{
+  "split": "development",
+  "review_cap_per_week": 8,
+  "fsrs_development": {
+    "active": [
+      0.053,
+      0.323275,
+      0.576625,
+      2.0739,
+      6.4133,
+      0.8334,
+      3.0194,
+      0.001,
+      0.46805,
+      0.04165,
+      0.199,
+      0.370875,
+      0.0614,
+      0.2629,
+      1.6483,
+      0.6014,
+      1.8729,
+      0.5425,
+      0.0912,
+      0.0658,
+      0.1542
+    ],
+    "reviews": {
+      "fit": 94561,
+      "validation": 34722
+    },
+    "minimum": 1000,
+    "candidate": [
+      0.053,
+      0.323275,
+      0.576625,
+      2.0739,
+      6.4133,
+      0.8334,
+      3.0194,
+      0.001,
+      0.46805,
+      0.04165,
+      0.199,
+      0.370875,
+      0.0614,
+      0.2629,
+      1.6483,
+      0.6014,
+      1.8729,
+      0.5425,
+      0.0912,
+      0.0658,
+      0.1542
+    ],
+    "guard": {
+      "adopt": true,
+      "fitted": 0.6892272058321198,
+      "base": 0.8460147271604715,
+      "ladder": 0.7864467082699298
+    },
+    "action": "adopted"
+  },
+  "arms": {
+    "prototype2_baseline": {
+      "cases": 192,
+      "learners": 160,
+      "assessment": {
+        "baseline": {
+          "assigned": 2408,
+          "attempted": 1862,
+          "correct": 701,
+          "accuracy": 0.37647690655209454,
+          "correct_per_assigned": 0.2911129568106312,
+          "status": {
+            "submitted": 1862,
+            "not_covered": 478,
+            "never_opened": 36,
+            "skipped": 32
+          }
+        },
+        "interim": {
+          "assigned": 3218,
+          "attempted": 3062,
+          "correct": 1871,
+          "accuracy": 0.6110385369039844,
+          "correct_per_assigned": 0.5814170292106898,
+          "status": {
+            "submitted": 3062,
+            "never_opened": 153,
+            "skipped": 3
+          }
+        },
+        "final": {
+          "assigned": 4017,
+          "attempted": 3974,
+          "correct": 2477,
+          "accuracy": 0.6233014594866633,
+          "correct_per_assigned": 0.6166293253671894,
+          "status": {
+            "submitted": 3974,
+            "never_opened": 42,
+            "skipped": 1
+          }
+        },
+        "delayed": {
+          "assigned": 2834,
+          "attempted": 2780,
+          "correct": 1798,
+          "accuracy": 0.6467625899280576,
+          "correct_per_assigned": 0.634438955539873,
+          "status": {
+            "submitted": 2780,
+            "never_opened": 52,
+            "skipped": 2
+          }
+        }
+      },
+      "proofs": {
+        "first": 4825,
+        "genuine": 2077,
+        "false": 2748,
+        "false_rate": 0.5695336787564766,
+        "attempts_per_genuine": 41.08473760231102,
+        "presentations_per_genuine": 31.10688493018777,
+        "minutes_per_genuine": 21.469519948643878,
+        "days_per_genuine": 32.29411284942893
+      },
+      "checkpoint_proof": {
+        "baseline": {
+          "known": 0,
+          "proven": 0,
+          "genuine": 0
+        },
+        "interim": {
+          "known": 156,
+          "proven": 1682,
+          "genuine": 56
+        },
+        "final": {
+          "known": 171,
+          "proven": 4338,
+          "genuine": 64
+        },
+        "delayed": {
+          "known": 0,
+          "proven": 4338,
+          "genuine": 0
+        }
+      },
+      "mastery_mae": {
+        "interim": 0.16687531292323424,
+        "final": 0.17516987035570697,
+        "delayed": 0.20778503086093372
+      },
+      "heldout_logloss": 0.6473044984735677,
+      "heldout_brier": 0.2015517756160463,
+      "effort": {
+        "study_minutes_per_case": 1120.1593543402778,
+        "presentations_per_case": 1295.1666666666667,
+        "submissions_per_case": 1802.0052083333333,
+        "due_presentations_per_case": 75.90625
+      }
+    },
+    "integration_ladder": {
+      "cases": 192,
+      "learners": 160,
+      "assessment": {
+        "baseline": {
+          "assigned": 2408,
+          "attempted": 1862,
+          "correct": 701,
+          "accuracy": 0.37647690655209454,
+          "correct_per_assigned": 0.2911129568106312,
+          "status": {
+            "submitted": 1862,
+            "not_covered": 478,
+            "never_opened": 36,
+            "skipped": 32
+          }
+        },
+        "interim": {
+          "assigned": 3218,
+          "attempted": 3065,
+          "correct": 1956,
+          "accuracy": 0.6381729200652528,
+          "correct_per_assigned": 0.6078309509011809,
+          "status": {
+            "submitted": 3065,
+            "never_opened": 153
+          }
+        },
+        "final": {
+          "assigned": 4017,
+          "attempted": 3975,
+          "correct": 2477,
+          "accuracy": 0.6231446540880503,
+          "correct_per_assigned": 0.6166293253671894,
+          "status": {
+            "submitted": 3975,
+            "never_opened": 42
+          }
+        },
+        "delayed": {
+          "assigned": 2834,
+          "attempted": 2782,
+          "correct": 1791,
+          "accuracy": 0.6437814521926671,
+          "correct_per_assigned": 0.6319689484827099,
+          "status": {
+            "submitted": 2782,
+            "never_opened": 52
+          }
+        }
+      },
+      "proofs": {
+        "first": 6583,
+        "genuine": 3265,
+        "false": 3318,
+        "false_rate": 0.5040255202795079,
+        "attempts_per_genuine": 42.463399693721286,
+        "presentations_per_genuine": 32.832465543644716,
+        "minutes_per_genuine": 19.698621556916795,
+        "days_per_genuine": 32.123609113181324
+      },
+      "checkpoint_proof": {
+        "baseline": {
+          "known": 0,
+          "proven": 0,
+          "genuine": 0
+        },
+        "interim": {
+          "known": 390,
+          "proven": 2717,
+          "genuine": 62
+        },
+        "final": {
+          "known": 353,
+          "proven": 6459,
+          "genuine": 25
+        },
+        "delayed": {
+          "known": 0,
+          "proven": 6459,
+          "genuine": 0
+        }
+      },
+      "mastery_mae": {
+        "interim": 0.20505110072855273,
+        "final": 0.18853214437656007,
+        "delayed": 0.15249569503510374
+      },
+      "heldout_logloss": null,
+      "heldout_brier": null,
+      "effort": {
+        "study_minutes_per_case": 898.4276727430556,
+        "presentations_per_case": 1672.3854166666667,
+        "submissions_per_case": 2130.65625,
+        "due_presentations_per_case": 45.03125
+      }
+    }
+  },
+  "baseline_irt_minus_integration": {
+    "baseline": {
+      "all_assigned": {
+        "delta": 0.0,
+        "n": 2408,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "both_attempted": {
+        "delta": 0.0,
+        "n": 1862,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "interim": {
+      "all_assigned": {
+        "delta": -0.026413921690490987,
+        "n": 3218,
+        "ci95": [
+          -0.04562043795620438,
+          -0.008713942307692308
+        ]
+      },
+      "both_attempted": {
+        "delta": -0.02775963422599608,
+        "n": 3062,
+        "ci95": [
+          -0.04837640821736249,
+          -0.008623442989460236
+        ]
+      }
+    },
+    "final": {
+      "all_assigned": {
+        "delta": 0.0,
+        "n": 4017,
+        "ci95": [
+          -0.01777137367915466,
+          0.017486061834769386
+        ]
+      },
+      "both_attempted": {
+        "delta": 0.0,
+        "n": 3974,
+        "ci95": [
+          -0.017135549872122763,
+          0.017729623245506032
+        ]
+      }
+    },
+    "delayed": {
+      "all_assigned": {
+        "delta": 0.0024700070571630206,
+        "n": 2834,
+        "ci95": [
+          -0.01559177888022679,
+          0.020114942528735632
+        ]
+      },
+      "both_attempted": {
+        "delta": 0.002517985611510791,
+        "n": 2780,
+        "ci95": [
+          -0.013689253935660506,
+          0.019869942196531792
+        ]
+      }
+    }
+  }
+}

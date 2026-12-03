@@ -49,10 +49,6 @@ WATCH_MARGIN = 0.5
 # 10.1: eight semesters normally, twelve consecutive at most
 NORMAL_SEMESTERS = 8
 MAX_SEMESTERS = 12
-# 7.3: six lecture-based and four laboratory courses per semester; a seventh lecture course needs the Faculty
-# Advisor's recommendation and DAPC approval (needs the lecture/lab call for L-T-P-mixed courses)
-MAX_LECTURE_COURSES = 6
-MAX_LAB_COURSES = 4
 # 7.2: a programme asks for 166.0 to 167.0 credits in all; the curriculum document gives the exact number per programme
 TOTAL_CREDITS_RANGE = (166.0, 167.0)
 # 7.4, 13.9: Extra Academic Activities in the first four semesters, graded PP or NP, outside SPI and CPI

@@ -5,13 +5,12 @@ Step 1, the state and mastery engine, is built: one Bayesian IRT ability per ski
 ## Run it
 
 ```bash
-experiments/kg/pull.sh                          # stream 4's latest graph into experiments/kg/base (if not already)
-experiments/prototype_2/pg_setup.sh             # Postgres on port 5434 with that graph loaded; prints DATABASE_URL
+experiments/prototype_2/pg_setup.sh             # fetch the latest published bank from Entire and synchronise Postgres
 export DATABASE_URL=postgresql://funda:funda@127.0.0.1:5434/funda
 .venv/bin/python -m pytest experiments/prototype_2 -q
 ```
 
-After a new pull, run `pg_setup.sh --reset`: a test fails when Postgres holds an older graph than the pull.
+Each setup run checks Entire for the highest numbered published bank branch and refreshes Postgres when the commit changes. It preserves the Prototype 2 learner tables. To use a particular upstream branch or tag, set `FUNDA_KG_REF`. Use `--refresh` to re-import the same revision. The imported version is recorded in `p2_kg_source` and `experiments/kg/live/SOURCE.json`. The latter points to the local cache by commit. Restart an already running engine after a refresh so it rebuilds its graph caches.
 
 Every test needs Postgres. Without it the suite fails rather than skipping.
 
@@ -74,3 +73,25 @@ The onboarding evaluation (made-up students): `python -m experiments.prototype_2
 ## Semester course planner
 
 Use `Onboarding.semester_plan()` to generate the verified CP-SAT course schedule. See [Semester planning](SEMESTER_PLANNING.md) for inputs, examples, rules, and tests.
+
+## Weekly study plan
+
+Call `Onboarding.weekly_plan(student, at)` after saving the programme, semester and
+available study hours. It returns a saved plan version, its next action and the
+reason for the change. The week starts on Monday in the timezone of `at`.
+
+```python
+record = ob.weekly_plan("student-1", now)
+action = record["plan"]["next_action"]
+if action and action["source"] == "kg_questions":
+    # Grade the answer through the caller's usual answer checker first.
+    record = ob.weekly_answer(AnswerEvent("answer-1", "student-1", action["item_id"],
+                                          correct=True, at=answered_at, time_spent_s=60))
+history = ob.weekly_history("student-1", now)
+```
+
+Supply known workloads through `constraints["weekly_plan"]["items"]`. Each item
+has an `id`, `minutes`, and a `kind` of `mandatory`, `exam` or `optional`.
+Exam prep needs a real `exam_date`. Non-exam items may have a `due_on` date.
+Keep the remaining workload current in those inputs. Weekly practice answers
+update skill state and the plan together, and keep that week's course choices.

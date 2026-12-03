@@ -1,0 +1,915 @@
+{
+  "split": "evaluation",
+  "cases_evaluated": 384,
+  "review_cap_per_week": 8,
+  "fsrs_development": {
+    "active": [
+      0.053,
+      0.323275,
+      0.576625,
+      2.0739,
+      6.4133,
+      0.8334,
+      3.0194,
+      0.001,
+      0.46805,
+      0.04165,
+      0.199,
+      0.370875,
+      0.0614,
+      0.2629,
+      1.6483,
+      0.6014,
+      1.8729,
+      0.5425,
+      0.0912,
+      0.0658,
+      0.1542
+    ],
+    "reviews": {
+      "fit": 94561,
+      "validation": 34722
+    },
+    "minimum": 1000,
+    "candidate": [
+      0.053,
+      0.323275,
+      0.576625,
+      2.0739,
+      6.4133,
+      0.8334,
+      3.0194,
+      0.001,
+      0.46805,
+      0.04165,
+      0.199,
+      0.370875,
+      0.0614,
+      0.2629,
+      1.6483,
+      0.6014,
+      1.8729,
+      0.5425,
+      0.0912,
+      0.0658,
+      0.1542
+    ],
+    "guard": {
+      "adopt": true,
+      "fitted": 0.6892272058321198,
+      "base": 0.8460147271604715,
+      "ladder": 0.7864467082699298
+    },
+    "action": "adopted"
+  },
+  "arms": {
+    "prototype2_pretune_baseline": {
+      "cases": 384,
+      "learners": 320,
+      "assessment": {
+        "baseline": {
+          "assigned": 4790,
+          "attempted": 3773,
+          "correct": 1480,
+          "accuracy": 0.39226080042406575,
+          "correct_per_assigned": 0.3089770354906054,
+          "status": {
+            "submitted": 3773,
+            "not_covered": 868,
+            "skipped": 73,
+            "never_opened": 76
+          }
+        },
+        "interim": {
+          "assigned": 6418,
+          "attempted": 6083,
+          "correct": 3723,
+          "accuracy": 0.612033536084169,
+          "correct_per_assigned": 0.5800872545964475,
+          "status": {
+            "submitted": 6083,
+            "never_opened": 324,
+            "skipped": 10,
+            "not_covered": 1
+          }
+        },
+        "final": {
+          "assigned": 7999,
+          "attempted": 7909,
+          "correct": 4951,
+          "accuracy": 0.6259957011000127,
+          "correct_per_assigned": 0.6189523690461307,
+          "status": {
+            "submitted": 7909,
+            "never_opened": 90
+          }
+        },
+        "delayed": {
+          "assigned": 5650,
+          "attempted": 5310,
+          "correct": 3475,
+          "accuracy": 0.6544256120527306,
+          "correct_per_assigned": 0.6150442477876106,
+          "status": {
+            "submitted": 5310,
+            "never_opened": 337,
+            "skipped": 3
+          }
+        }
+      },
+      "proofs": {
+        "first": 10067,
+        "genuine": 4284,
+        "false": 5783,
+        "false_rate": 0.5744511771133406,
+        "attempts_per_genuine": 40.89869281045752,
+        "presentations_per_genuine": 30.59407096171802,
+        "minutes_per_genuine": 22.423604209461562,
+        "days_per_genuine": 33.49950078174441
+      },
+      "checkpoint_proof": {
+        "baseline": {
+          "known": 0,
+          "proven": 0,
+          "genuine": 0
+        },
+        "interim": {
+          "known": 302,
+          "proven": 3552,
+          "genuine": 77
+        },
+        "final": {
+          "known": 184,
+          "proven": 9135,
+          "genuine": 109
+        },
+        "delayed": {
+          "known": 0,
+          "proven": 9135,
+          "genuine": 0
+        }
+      },
+      "mastery_mae": {
+        "interim": 0.16666033683925238,
+        "final": 0.18507542041175654,
+        "delayed": 0.21883572777475702
+      },
+      "heldout_logloss": 0.6417767348353841,
+      "heldout_brier": 0.20031081699616293,
+      "effort": {
+        "study_minutes_per_case": 1135.2106328559028,
+        "presentations_per_case": 1289.453125,
+        "submissions_per_case": 1798.5182291666667,
+        "due_presentations_per_case": 75.89322916666667
+      }
+    },
+    "prototype2_coldstart_tuned": {
+      "cases": 384,
+      "learners": 320,
+      "assessment": {
+        "baseline": {
+          "assigned": 4790,
+          "attempted": 3773,
+          "correct": 1480,
+          "accuracy": 0.39226080042406575,
+          "correct_per_assigned": 0.3089770354906054,
+          "status": {
+            "submitted": 3773,
+            "not_covered": 868,
+            "skipped": 73,
+            "never_opened": 76
+          }
+        },
+        "interim": {
+          "assigned": 6418,
+          "attempted": 6085,
+          "correct": 3726,
+          "accuracy": 0.6123253903040263,
+          "correct_per_assigned": 0.580554689934559,
+          "status": {
+            "submitted": 6085,
+            "never_opened": 324,
+            "skipped": 8,
+            "not_covered": 1
+          }
+        },
+        "final": {
+          "assigned": 7999,
+          "attempted": 7907,
+          "correct": 4997,
+          "accuracy": 0.6319716706715568,
+          "correct_per_assigned": 0.6247030878859857,
+          "status": {
+            "submitted": 7907,
+            "never_opened": 90,
+            "skipped": 2
+          }
+        },
+        "delayed": {
+          "assigned": 5650,
+          "attempted": 5311,
+          "correct": 3438,
+          "accuracy": 0.647335718320467,
+          "correct_per_assigned": 0.608495575221239,
+          "status": {
+            "submitted": 5311,
+            "never_opened": 337,
+            "skipped": 2
+          }
+        }
+      },
+      "proofs": {
+        "first": 8210,
+        "genuine": 3363,
+        "false": 4847,
+        "false_rate": 0.5903775883069428,
+        "attempts_per_genuine": 44.417781742491826,
+        "presentations_per_genuine": 33.69491525423729,
+        "minutes_per_genuine": 24.37538115274061,
+        "days_per_genuine": 34.28298198118344
+      },
+      "checkpoint_proof": {
+        "baseline": {
+          "known": 0,
+          "proven": 0,
+          "genuine": 0
+        },
+        "interim": {
+          "known": 415,
+          "proven": 2531,
+          "genuine": 86
+        },
+        "final": {
+          "known": 236,
+          "proven": 7263,
+          "genuine": 137
+        },
+        "delayed": {
+          "known": 0,
+          "proven": 7263,
+          "genuine": 0
+        }
+      },
+      "mastery_mae": {
+        "interim": 0.14736371902598241,
+        "final": 0.1417967669870345,
+        "delayed": 0.16197008442904906
+      },
+      "heldout_logloss": 0.5879075374806864,
+      "heldout_brier": 0.19084398053251603,
+      "effort": {
+        "study_minutes_per_case": 1204.9670796006944,
+        "presentations_per_case": 1372.984375,
+        "submissions_per_case": 1905.6614583333333,
+        "due_presentations_per_case": 75.88020833333333
+      }
+    },
+    "integration_ladder": {
+      "cases": 384,
+      "learners": 320,
+      "assessment": {
+        "baseline": {
+          "assigned": 4790,
+          "attempted": 3773,
+          "correct": 1480,
+          "accuracy": 0.39226080042406575,
+          "correct_per_assigned": 0.3089770354906054,
+          "status": {
+            "submitted": 3773,
+            "not_covered": 868,
+            "skipped": 73,
+            "never_opened": 76
+          }
+        },
+        "interim": {
+          "assigned": 6418,
+          "attempted": 6092,
+          "correct": 3838,
+          "accuracy": 0.6300065659881812,
+          "correct_per_assigned": 0.5980056092240573,
+          "status": {
+            "submitted": 6092,
+            "never_opened": 324,
+            "skipped": 2
+          }
+        },
+        "final": {
+          "assigned": 7999,
+          "attempted": 7905,
+          "correct": 4871,
+          "accuracy": 0.6161922833649589,
+          "correct_per_assigned": 0.6089511188898612,
+          "status": {
+            "submitted": 7905,
+            "never_opened": 90,
+            "skipped": 4
+          }
+        },
+        "delayed": {
+          "assigned": 5650,
+          "attempted": 5310,
+          "correct": 3435,
+          "accuracy": 0.6468926553672316,
+          "correct_per_assigned": 0.6079646017699115,
+          "status": {
+            "submitted": 5310,
+            "never_opened": 337,
+            "skipped": 3
+          }
+        }
+      },
+      "proofs": {
+        "first": 13525,
+        "genuine": 7009,
+        "false": 6516,
+        "false_rate": 0.48177449168207026,
+        "attempts_per_genuine": 43.47581680696248,
+        "presentations_per_genuine": 33.55471536595805,
+        "minutes_per_genuine": 20.6373081324012,
+        "days_per_genuine": 32.67736589459551
+      },
+      "checkpoint_proof": {
+        "baseline": {
+          "known": 0,
+          "proven": 0,
+          "genuine": 0
+        },
+        "interim": {
+          "known": 720,
+          "proven": 5612,
+          "genuine": 62
+        },
+        "final": {
+          "known": 372,
+          "proven": 13265,
+          "genuine": 48
+        },
+        "delayed": {
+          "known": 0,
+          "proven": 13265,
+          "genuine": 0
+        }
+      },
+      "mastery_mae": {
+        "interim": 0.20060628758273116,
+        "final": 0.1843580304348442,
+        "delayed": 0.14704428606935416
+      },
+      "heldout_logloss": null,
+      "heldout_brier": null,
+      "effort": {
+        "study_minutes_per_case": 892.7384618055556,
+        "presentations_per_case": 1628.7213541666667,
+        "submissions_per_case": 2081.4817708333335,
+        "due_presentations_per_case": 46.518229166666664
+      }
+    },
+    "prototype2_improved": {
+      "cases": 384,
+      "learners": 320,
+      "assessment": {
+        "baseline": {
+          "assigned": 4790,
+          "attempted": 3773,
+          "correct": 1480,
+          "accuracy": 0.39226080042406575,
+          "correct_per_assigned": 0.3089770354906054,
+          "status": {
+            "submitted": 3773,
+            "not_covered": 868,
+            "skipped": 73,
+            "never_opened": 76
+          }
+        },
+        "interim": {
+          "assigned": 6418,
+          "attempted": 6086,
+          "correct": 3781,
+          "accuracy": 0.6212619125862635,
+          "correct_per_assigned": 0.5891243377999377,
+          "status": {
+            "submitted": 6086,
+            "never_opened": 324,
+            "skipped": 7,
+            "not_covered": 1
+          }
+        },
+        "final": {
+          "assigned": 7999,
+          "attempted": 7907,
+          "correct": 5012,
+          "accuracy": 0.6338687239155179,
+          "correct_per_assigned": 0.6265783222902863,
+          "status": {
+            "submitted": 7907,
+            "never_opened": 90,
+            "skipped": 2
+          }
+        },
+        "delayed": {
+          "assigned": 5650,
+          "attempted": 5311,
+          "correct": 3459,
+          "accuracy": 0.6512897759367351,
+          "correct_per_assigned": 0.612212389380531,
+          "status": {
+            "submitted": 5311,
+            "never_opened": 337,
+            "skipped": 2
+          }
+        }
+      },
+      "proofs": {
+        "first": 5367,
+        "genuine": 2653,
+        "false": 2714,
+        "false_rate": 0.5056828768399478,
+        "attempts_per_genuine": 50.98567659253675,
+        "presentations_per_genuine": 39.35393893705239,
+        "minutes_per_genuine": 27.73235015077271,
+        "days_per_genuine": 37.449528444406056
+      },
+      "checkpoint_proof": {
+        "baseline": {
+          "known": 0,
+          "proven": 0,
+          "genuine": 0
+        },
+        "interim": {
+          "known": 567,
+          "proven": 1368,
+          "genuine": 71
+        },
+        "final": {
+          "known": 391,
+          "proven": 4702,
+          "genuine": 114
+        },
+        "delayed": {
+          "known": 0,
+          "proven": 4702,
+          "genuine": 0
+        }
+      },
+      "mastery_mae": {
+        "interim": 0.15413690313123715,
+        "final": 0.1311162535203893,
+        "delayed": 0.14571587092519542
+      },
+      "heldout_logloss": 0.5852394732593565,
+      "heldout_brier": 0.19068571232751927,
+      "effort": {
+        "study_minutes_per_case": 1241.0540326822918,
+        "presentations_per_case": 1482.2578125,
+        "submissions_per_case": 2027.484375,
+        "due_presentations_per_case": 75.86979166666667
+      }
+    }
+  },
+  "paired_deltas": {
+    "coldstart_tuned_minus_integration": {
+      "baseline": {
+        "all_assigned": {
+          "delta": 0.0,
+          "n": 4790,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0,
+          "n": 3773,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "interim": {
+        "all_assigned": {
+          "delta": -0.017450919289498285,
+          "n": 6418,
+          "ci95": [
+            -0.030270102452654456,
+            -0.00464
+          ]
+        },
+        "both_attempted": {
+          "delta": -0.018077239112571898,
+          "n": 6085,
+          "ci95": [
+            -0.030965391621129327,
+            -0.005814919421830869
+          ]
+        }
+      },
+      "final": {
+        "all_assigned": {
+          "delta": 0.015751968996124514,
+          "n": 7999,
+          "ci95": [
+            0.004329004329004329,
+            0.027200791295746787
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.015943312666076175,
+          "n": 7903,
+          "ci95": [
+            0.00510073960724305,
+            0.02714153316562955
+          ]
+        }
+      },
+      "delayed": {
+        "all_assigned": {
+          "delta": 0.0005309734513274337,
+          "n": 5650,
+          "ci95": [
+            -0.011732851985559567,
+            0.01080793763288448
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0007535795026375283,
+          "n": 5308,
+          "ci95": [
+            -0.011713583978839977,
+            0.01282051282051282
+          ]
+        }
+      }
+    },
+    "coldstart_tuned_minus_pretune_baseline": {
+      "baseline": {
+        "all_assigned": {
+          "delta": 0.0,
+          "n": 4790,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0,
+          "n": 3773,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "interim": {
+        "all_assigned": {
+          "delta": 0.00046743533811156125,
+          "n": 6418,
+          "ci95": [
+            -0.011401641836424446,
+            0.01173563928350834
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0003290014805066623,
+          "n": 6079,
+          "ci95": [
+            -0.011292962356792145,
+            0.0124036205162588
+          ]
+        }
+      },
+      "final": {
+        "all_assigned": {
+          "delta": 0.005750718839854982,
+          "n": 7999,
+          "ci95": [
+            -0.005382262996941896,
+            0.016751918158567775
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.005817629948147211,
+          "n": 7907,
+          "ci95": [
+            -0.005568915327173776,
+            0.018047788510421964
+          ]
+        }
+      },
+      "delayed": {
+        "all_assigned": {
+          "delta": -0.0065486725663716815,
+          "n": 5650,
+          "ci95": [
+            -0.01847290640394089,
+            0.0040809084457061745
+          ]
+        },
+        "both_attempted": {
+          "delta": -0.006970610399397136,
+          "n": 5308,
+          "ci95": [
+            -0.01986632008911994,
+            0.005237493227379447
+          ]
+        }
+      }
+    },
+    "pretune_baseline_minus_integration": {
+      "baseline": {
+        "all_assigned": {
+          "delta": 0.0,
+          "n": 4790,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0,
+          "n": 3773,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "interim": {
+        "all_assigned": {
+          "delta": -0.017918354627609847,
+          "n": 6418,
+          "ci95": [
+            -0.029868942395611095,
+            -0.004966887417218543
+          ]
+        },
+        "both_attempted": {
+          "delta": -0.018576360348512247,
+          "n": 6083,
+          "ci95": [
+            -0.031660983925962005,
+            -0.005140109434587962
+          ]
+        }
+      },
+      "final": {
+        "all_assigned": {
+          "delta": 0.010001250156269533,
+          "n": 7999,
+          "ci95": [
+            -0.0018459266551809008,
+            0.022111801242236023
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.009993674889310564,
+          "n": 7905,
+          "ci95": [
+            -0.002142677085959163,
+            0.021314387211367674
+          ]
+        }
+      },
+      "delayed": {
+        "all_assigned": {
+          "delta": 0.007079646017699115,
+          "n": 5650,
+          "ci95": [
+            -0.004900245012250612,
+            0.017909356725146198
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.007537214999057848,
+          "n": 5307,
+          "ci95": [
+            -0.004460137520906894,
+            0.01954943213554273
+          ]
+        }
+      }
+    },
+    "improved_irt_minus_integration": {
+      "baseline": {
+        "all_assigned": {
+          "delta": 0.0,
+          "n": 4790,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0,
+          "n": 3773,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "interim": {
+        "all_assigned": {
+          "delta": -0.008881271424119663,
+          "n": 6418,
+          "ci95": [
+            -0.020657276995305163,
+            0.003727865796831314
+          ]
+        },
+        "both_attempted": {
+          "delta": -0.00903713440683536,
+          "n": 6086,
+          "ci95": [
+            -0.021822422122272197,
+            0.003495921425004162
+          ]
+        }
+      },
+      "final": {
+        "all_assigned": {
+          "delta": 0.017627203400425052,
+          "n": 7999,
+          "ci95": [
+            0.005605381165919282,
+            0.028853359980014988
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.01771479185119575,
+          "n": 7903,
+          "ci95": [
+            0.0046686551679419016,
+            0.029282576866764276
+          ]
+        }
+      },
+      "delayed": {
+        "all_assigned": {
+          "delta": 0.004247787610619469,
+          "n": 5650,
+          "ci95": [
+            -0.00904977375565611,
+            0.01649746192893401
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.004333082140165787,
+          "n": 5308,
+          "ci95": [
+            -0.009539842873176206,
+            0.017212029506336296
+          ]
+        }
+      }
+    },
+    "improved_irt_minus_pretune_baseline": {
+      "baseline": {
+        "all_assigned": {
+          "delta": 0.0,
+          "n": 4790,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0,
+          "n": 3773,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "interim": {
+        "all_assigned": {
+          "delta": 0.009037083203490184,
+          "n": 6418,
+          "ci95": [
+            -0.00427892234548336,
+            0.020662460567823344
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.009207497533706017,
+          "n": 6082,
+          "ci95": [
+            -0.0033255736614566014,
+            0.021999352960207053
+          ]
+        }
+      },
+      "final": {
+        "all_assigned": {
+          "delta": 0.007625953244155519,
+          "n": 7999,
+          "ci95": [
+            -0.004772070827577546,
+            0.01955655206776283
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.007714683192108258,
+          "n": 7907,
+          "ci95": [
+            -0.004968326915911067,
+            0.019167717528373266
+          ]
+        }
+      },
+      "delayed": {
+        "all_assigned": {
+          "delta": -0.002831858407079646,
+          "n": 5650,
+          "ci95": [
+            -0.014141061452513967,
+            0.008173418621179816
+          ]
+        },
+        "both_attempted": {
+          "delta": -0.0030137502354492373,
+          "n": 5309,
+          "ci95": [
+            -0.01583969465648855,
+            0.008822977285526563
+          ]
+        }
+      }
+    },
+    "improved_irt_minus_coldstart_tuned": {
+      "baseline": {
+        "all_assigned": {
+          "delta": 0.0,
+          "n": 4790,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0,
+          "n": 3773,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "interim": {
+        "all_assigned": {
+          "delta": 0.008569647865378623,
+          "n": 6418,
+          "ci95": [
+            -0.002683080808080808,
+            0.020347003154574134
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.009373458312777503,
+          "n": 6081,
+          "ci95": [
+            -0.0022551546391752575,
+            0.02270450751252087
+          ]
+        }
+      },
+      "final": {
+        "all_assigned": {
+          "delta": 0.0018752344043005376,
+          "n": 7999,
+          "ci95": [
+            -0.009322560596643879,
+            0.012420785804816223
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0017710309930423782,
+          "n": 7905,
+          "ci95": [
+            -0.009576808593244467,
+            0.012547528517110267
+          ]
+        }
+      },
+      "delayed": {
+        "all_assigned": {
+          "delta": 0.0037168141592920354,
+          "n": 5650,
+          "ci95": [
+            -0.007220216606498195,
+            0.015646976090014066
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.003955547184027124,
+          "n": 5309,
+          "ci95": [
+            -0.0077198267746187155,
+            0.01680513595166163
+          ]
+        }
+      }
+    }
+  }
+}

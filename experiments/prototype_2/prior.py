@@ -29,6 +29,7 @@ class CourseGrade:
     course_id: str
     grade: float  # 0 to 1
     completed_at: datetime
+    minor_id: str | None = None
 
 
 @dataclass(frozen=True)

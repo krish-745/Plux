@@ -1,0 +1,335 @@
+[
+  {
+    "course_id": "CSX09",
+    "skill_id": "binomial_theorem",
+    "prerequisites": [
+      "permutations_combinations"
+    ],
+    "in_original_slice": true,
+    "name": "Binomial coefficients and identities"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "conditional_probability_bayes",
+    "prerequisites": [
+      "probability_axioms"
+    ],
+    "in_original_slice": false,
+    "name": "Conditional probability, independence and Bayes' theorem"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "connectives_truth_tables",
+    "prerequisites": [],
+    "in_original_slice": true,
+    "name": "Connectives and truth tables"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "cyclic_groups",
+    "prerequisites": [
+      "groups",
+      "modular_arithmetic_ops"
+    ],
+    "in_original_slice": false,
+    "name": "Cyclic groups"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "divisibility_gcd",
+    "prerequisites": [],
+    "in_original_slice": true,
+    "name": "Divisibility, primes and the Euclidean algorithm"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "functions_discrete",
+    "prerequisites": [
+      "set_operations"
+    ],
+    "in_original_slice": true,
+    "name": "Injective, surjective, bijective functions and composition"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "generating_functions",
+    "prerequisites": [
+      "binomial_theorem",
+      "linear_homogeneous_recurrences"
+    ],
+    "in_original_slice": false,
+    "name": "Generating functions"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "graph_terminology",
+    "prerequisites": [],
+    "in_original_slice": false,
+    "name": "Graph terminology: directed, weighted, degree, path, cycle, connectivity"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "groups",
+    "prerequisites": [
+      "semigroups_monoids"
+    ],
+    "in_original_slice": false,
+    "name": "Groups, subgroups and Lagrange's theorem"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "inclusion_exclusion",
+    "prerequisites": [
+      "permutations_combinations",
+      "set_operations"
+    ],
+    "in_original_slice": true,
+    "name": "Inclusion-exclusion"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "linear_homogeneous_recurrences",
+    "prerequisites": [
+      "modelling_with_recurrences"
+    ],
+    "in_original_slice": false,
+    "name": "Solving linear recurrences with the characteristic equation"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "logical_equivalence",
+    "prerequisites": [
+      "connectives_truth_tables"
+    ],
+    "in_original_slice": true,
+    "name": "Laws of logic and logical equivalence"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "modelling_with_recurrences",
+    "prerequisites": [
+      "permutations_combinations"
+    ],
+    "in_original_slice": false,
+    "name": "Modelling counting problems with recurrences"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "modular_arithmetic_ops",
+    "prerequisites": [
+      "divisibility_gcd"
+    ],
+    "in_original_slice": true,
+    "name": "Congruences and modular arithmetic"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "permutations_combinations",
+    "prerequisites": [
+      "sum_product_rules"
+    ],
+    "in_original_slice": true,
+    "name": "Permutations and combinations"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "pigeonhole_principle",
+    "prerequisites": [
+      "sum_product_rules"
+    ],
+    "in_original_slice": true,
+    "name": "Pigeonhole principle"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "probability_axioms",
+    "prerequisites": [],
+    "in_original_slice": false,
+    "name": "Sample spaces, events and probability axioms"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "semigroups_monoids",
+    "prerequisites": [
+      "functions_discrete"
+    ],
+    "in_original_slice": false,
+    "name": "Semigroups and monoids"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "set_operations",
+    "prerequisites": [],
+    "in_original_slice": true,
+    "name": "Sets, set operations and Venn diagrams"
+  },
+  {
+    "course_id": "CSX09",
+    "skill_id": "sum_product_rules",
+    "prerequisites": [],
+    "in_original_slice": true,
+    "name": "Sum and product rules"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "addressing_modes",
+    "prerequisites": [
+      "instruction_codes_formats"
+    ],
+    "in_original_slice": false,
+    "name": "Addressing modes"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "assembly_basics",
+    "prerequisites": [
+      "addressing_modes"
+    ],
+    "in_original_slice": false,
+    "name": "Assembly language programming basics"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "base_conversion",
+    "prerequisites": [],
+    "in_original_slice": false,
+    "name": "Binary, octal, hexadecimal and base conversion"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "boolean_algebra_laws",
+    "prerequisites": [],
+    "in_original_slice": false,
+    "name": "Boolean algebra laws and De Morgan's theorems"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "byte_ordering_endianness",
+    "prerequisites": [],
+    "in_original_slice": true,
+    "name": "Byte ordering: big- and little-endian"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "cache_memory",
+    "prerequisites": [
+      "memory_hierarchy"
+    ],
+    "in_original_slice": false,
+    "name": "Cache memory: mapping, hit ratio and multilevel caches"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "codes_bcd_gray_parity",
+    "prerequisites": [
+      "base_conversion"
+    ],
+    "in_original_slice": false,
+    "name": "BCD, Gray code and parity codes"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "counters",
+    "prerequisites": [
+      "latches_flipflops"
+    ],
+    "in_original_slice": false,
+    "name": "Synchronous and asynchronous counters"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "cpu_performance_power",
+    "prerequisites": [],
+    "in_original_slice": true,
+    "name": "CPU performance: execution time, CPI, benchmarks and power"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "instruction_codes_formats",
+    "prerequisites": [
+      "von_neumann_components"
+    ],
+    "in_original_slice": false,
+    "name": "Instruction codes and formats"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "latches_flipflops",
+    "prerequisites": [
+      "logic_gates"
+    ],
+    "in_original_slice": false,
+    "name": "Latches and SR, D, JK, T flip-flops"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "logic_gates",
+    "prerequisites": [
+      "boolean_algebra_laws"
+    ],
+    "in_original_slice": false,
+    "name": "Logic gates and universal gates"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "memory_hierarchy",
+    "prerequisites": [],
+    "in_original_slice": false,
+    "name": "Memory hierarchy and locality"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "moore_mealy",
+    "prerequisites": [
+      "latches_flipflops"
+    ],
+    "in_original_slice": false,
+    "name": "Moore and Mealy machines"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "registers_shift_registers",
+    "prerequisites": [
+      "latches_flipflops"
+    ],
+    "in_original_slice": false,
+    "name": "Registers and shift registers"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "signed_number_representation",
+    "prerequisites": [
+      "base_conversion"
+    ],
+    "in_original_slice": false,
+    "name": "Signed numbers: sign-magnitude, 1's and 2's complement"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "verilog_dataflow_behavioral",
+    "prerequisites": [],
+    "in_original_slice": true,
+    "name": "Dataflow (assign) and behavioural (always) modelling"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "verilog_modules_structural",
+    "prerequisites": [],
+    "in_original_slice": true,
+    "name": "Verilog modules, ports and structural (gate-level) modelling"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "verilog_sequential_fsm",
+    "prerequisites": [],
+    "in_original_slice": false,
+    "name": "Modelling flip-flops, registers and FSMs in Verilog"
+  },
+  {
+    "course_id": "CSX07",
+    "skill_id": "von_neumann_components",
+    "prerequisites": [],
+    "in_original_slice": false,
+    "name": "CPU, memory, I/O and the stored-program concept"
+  }
+]

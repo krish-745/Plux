@@ -22,7 +22,7 @@ from typing import Literal
 from experiments.prototype_2 import store
 from experiments.prototype_2.diagnostic import Diagnostic, Pick, Status
 from experiments.prototype_2.engine import Engine, View, utc
-from experiments.prototype_2.evidence import AnswerEvent
+from experiments.prototype_2.evidence import AnswerEvent, Hint
 from experiments.prototype_2.mastery import DUE, PROVEN
 from experiments.prototype_2.prior import CourseGrade
 
@@ -96,6 +96,32 @@ class Onboarding:
 
         return semester_plan(self, student, at, placements=placements)
 
+    def weekly_plan(self, student: str, at: datetime) -> dict:
+        """Build and save the current study week. Identical plans share one version."""
+        from experiments.prototype_2.weekly import plan_week
+
+        return plan_week(self, student, at)
+
+    def weekly_answer(self, answer: AnswerEvent) -> dict:
+        """Apply a graded weekly practice answer and rebuild the affected plan."""
+        from experiments.prototype_2.weekly import answer_week
+
+        return answer_week(self, answer)
+
+    def weekly_history(self, student: str, at: datetime) -> list[dict]:
+        """Read the saved versions for the calendar week containing at."""
+        from experiments.prototype_2.weekly import week_start
+
+        return store.week_history(self.eng.conn, student, week_start(at))
+
+    def transcripts(self, student: str, at: datetime) -> dict:
+        """Return separate major and minor transcript records."""
+        from experiments.prototype_2.semester import transcripts
+
+        at = utc(at)
+        profile = store.profile_at(self.eng.conn, student, at)
+        return transcripts(self.eng.conn, student, at, profile.programme)
+
     def record_repeat_result(self, student: str, at: datetime, *, course: str, term: int,
                              route: Literal["summer", "regular"], passed: bool, next_semester: int) -> dict:
         """Record a backlog result and immediately regenerate the semester plan."""
@@ -112,12 +138,14 @@ class Onboarding:
 
     def answer(self, student: str, question_id: str, correct: bool, at: datetime, *, time_spent_s: float | None = None,
                expected_time_s: float | None = None, hints: int = 0, not_covered: bool = False,
-               event_id: str | None = None):
+               event_id: str | None = None, attempt: int = 1, session_id: str | None = None,
+               hint_events: tuple[Hint, ...] = (), revealed_at: datetime | None = None):
         """One onboarding answer through the normal answer path, tagged `onboarding`."""
         eid = event_id or f"onb-{student}-{question_id}-{utc(at).isoformat()}"
         return self.eng.on_event(AnswerEvent(eid, student, question_id, correct and not not_covered, at, hints=hints,
                                              time_spent_s=time_spent_s, expected_time_s=expected_time_s,
-                                             not_covered=not_covered, context="onboarding"))
+                                             not_covered=not_covered, context="onboarding", attempt=attempt,
+                                             session_id=session_id, hint_events=hint_events, revealed_at=revealed_at))
 
     # -- the first plan's input (7.1) ------------------------------------------------------------------------------
 

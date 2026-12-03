@@ -1,0 +1,25 @@
+{
+  "cohort_files_sha256": {
+    "learner_truth.jsonl": "335ddb9b0a79bb6150d0ee533551ed300d2574f414611e9106cdac171397a432",
+    "learners.jsonl": "a661eeb1165666756aeeb0ba835ff409ba3d120504151e54bfb5f0d6bc9804d5"
+  },
+  "cohort_seed": 202612033,
+  "days": 168,
+  "learners_by_split": {
+    "development": 108,
+    "evaluation": 36
+  },
+  "question_bank_sha256": "04ae1bd7e8e0ae655fd338d8a2eeed76d4f6ca1da36c783422373b6c36cfcdc8",
+  "response_generator_sha256": "0bfff086e1ec1c2340681f2f84b0f9944177ecfd661e1c9a265e9b70643eadd5",
+  "response_seeds": [
+    719,
+    1447,
+    2129
+  ],
+  "skills_sha256": "3bb7c1a667109adc12adbd077efbff9c7290f0ffaab013081a2d43b1cd7e457d",
+  "version": 2,
+  "worlds": [
+    "steady_gain",
+    "checkpoint_gain"
+  ]
+}

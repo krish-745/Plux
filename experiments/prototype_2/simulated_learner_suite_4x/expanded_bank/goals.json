@@ -1,0 +1,57 @@
+[
+  {
+    "goal_id": "goal_software_engineer",
+    "level": "L0",
+    "title": "Software Systems & Backend Engineering",
+    "description": "Core programming, discrete math, data structures, algorithms, and OS foundations.",
+    "course_ids": [
+      "CSX02",
+      "CSX03",
+      "CSX06",
+      "CSX09",
+      "CSX19"
+    ]
+  },
+  {
+    "goal_id": "goal_ai_engineer",
+    "level": "L0",
+    "title": "AI, Formal Reasoning & Algorithms",
+    "description": "Discrete structures, computational theory, programming, and algorithmic problem solving.",
+    "course_ids": [
+      "CSX02",
+      "CSX03",
+      "CSX06",
+      "CSX09",
+      "CSX11"
+    ]
+  },
+  {
+    "goal_id": "goal_quant",
+    "level": "L0",
+    "title": "Quantitative & Low-Latency Computing",
+    "description": "Discrete probability, C mastery, performance-aware algorithms, and processor architecture.",
+    "course_ids": [
+      "CSX02",
+      "CSX03",
+      "CSX06",
+      "CSX09",
+      "CSX16"
+    ]
+  },
+  {
+    "goal_id": "goal_gate_cs",
+    "level": "L0",
+    "title": "Comprehensive CS Core Mastery (GATE Track)",
+    "description": "Full multi-course CS foundation from digital logic and C to theory, architecture, and OS.",
+    "course_ids": [
+      "CSX02",
+      "CSX03",
+      "CSX06",
+      "CSX07",
+      "CSX09",
+      "CSX11",
+      "CSX16",
+      "CSX19"
+    ]
+  }
+]

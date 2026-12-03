@@ -55,8 +55,12 @@ def verify_plan(
                 regular.update(options)
 
     def approved_extra(code, semester):
-        return overload_policy and code not in regular and code == overload_status(profile, semester)["approved_course"]
+        return overload_policy and code not in regular and (
+            code in profile.approved_minor_additions.get(semester, ())
+            or code == overload_status(profile, semester)["approved_course"]
+        )
 
+    minors = {profile.recorded_minor_id} if profile.recorded_minor_id else set()
     placed: dict[str, int] = {}
     for s, cs in sorted(sems.items()):
         if not profile.current_semester <= s <= profile.last_semester:
@@ -68,8 +72,13 @@ def verify_plan(
                 continue
             if c in placed:
                 v.append(f"{c} planned twice")
+            if c in profile.completed_minor_courses:
+                v.append(f"{c} is already completed on the minor transcript")
             placed[c] = s
             course = kg.courses[c]
+            minor = profile.approved_minor_additions.get(s, {}).get(c)
+            if minor and overload_policy:
+                minors.add(minor)
             if overload_policy and c not in regular and not approved_extra(c, s):
                 v.append(f"semester {s}: {c} requires overload eligibility and course-specific approval (8.4(c))")
             credits += 0 if c in own or approved_extra(c, s) else course.credits  # the programme's own courses do not use the extra headroom
@@ -92,12 +101,25 @@ def verify_plan(
         cap = profile.next_sem_credit_headroom if s == profile.current_semester else rules.get("max_credits_per_sem", 8)
         if cap is not None and credits > cap + 1e-9:
             v.append(f"semester {s}: {credits} credits over the cap of {cap}")
+    if len(minors) > 1:
+        v.append("a student may take only one minor")
+    for name, choice in profile.minor_choice_groups.items():
+        used = profile.recorded_minor_id == choice.minor_id and bool(
+            profile.completed_minor_courses.intersection(choice.courses)
+        )
+        selected = sum(
+            c in placed and profile.approved_minor_additions.get(placed[c], {}).get(c) == choice.minor_id
+            for c in choice.courses
+        )
+        if used + selected > 1:
+            v.append(f"minor choice group {name} allows only one course")
     tot_cap, hrs_cap = rules.get("max_total_credits_per_sem"), rules.get("max_contact_hours_per_sem")
     planned_anywhere = {c for cs in sems.values() for c in cs}  # a course moved to another term is not fixed load here
     for s, cs in sorted(sems.items()):
         fx_cr, fx_hr = (0, 0) if rules.get("planned_load_only") else fixed_load(
             kg, profile.completed_courses, s, planned_anywhere | recovery.affected.keys() | summer_repeats.keys())
-        known = [kg.courses[c] for c in cs if c in kg.courses and not approved_extra(c, s)]
+        exempt_repeats = recovery.pending.intersection(profile.approved_backlog_cap_exemptions.get(s, ()))
+        known = [kg.courses[c] for c in cs if c in kg.courses and c not in exempt_repeats and not approved_extra(c, s)]
         load_cr, load_hr = fx_cr + sum(c.credits for c in known), fx_hr + sum(c.weekly_workload_hrs for c in known)
         if tot_cap is not None and load_cr > tot_cap + 1e-9:
             v.append(f"semester {s}: {load_cr} credits in total over the cap of {tot_cap}")

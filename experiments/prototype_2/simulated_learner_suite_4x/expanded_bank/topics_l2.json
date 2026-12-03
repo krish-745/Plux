@@ -1,0 +1,907 @@
+[
+  {
+    "l2_id": "c_programming_basics",
+    "title": "Introduction and programming basics",
+    "course_id": "CSX02",
+    "course_title": "Foundations of Programming",
+    "level": "L2",
+    "skill_ids": [
+      "c_data_types",
+      "c_program_structure"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": []
+  },
+  {
+    "l2_id": "c_expressions",
+    "title": "Expressions",
+    "course_id": "CSX02",
+    "course_title": "Foundations of Programming",
+    "level": "L2",
+    "skill_ids": [
+      "c_arithmetic_operators",
+      "c_bitwise_operators",
+      "c_relational_logical_operators",
+      "c_type_conversion"
+    ],
+    "skill_count": 4,
+    "prerequisite_l2_ids": [
+      "c_programming_basics"
+    ]
+  },
+  {
+    "l2_id": "c_control_flow",
+    "title": "Control and iterative statements",
+    "course_id": "CSX02",
+    "course_title": "Foundations of Programming",
+    "level": "L2",
+    "skill_ids": [
+      "c_break_continue",
+      "c_for_loop",
+      "c_if_else",
+      "c_nested_loops",
+      "c_switch",
+      "c_while_do_while"
+    ],
+    "skill_count": 6,
+    "prerequisite_l2_ids": [
+      "c_expressions"
+    ]
+  },
+  {
+    "l2_id": "c_functions",
+    "title": "Functions",
+    "course_id": "CSX02",
+    "course_title": "Foundations of Programming",
+    "level": "L2",
+    "skill_ids": [
+      "c_function_definition_call",
+      "c_pass_by_value",
+      "c_scope_lifetime"
+    ],
+    "skill_count": 3,
+    "prerequisite_l2_ids": [
+      "c_programming_basics"
+    ]
+  },
+  {
+    "l2_id": "c_recursion",
+    "title": "Recursion vs. iteration",
+    "course_id": "CSX02",
+    "course_title": "Foundations of Programming",
+    "level": "L2",
+    "skill_ids": [
+      "recursion_base_and_recursive_case",
+      "recursion_call_stack",
+      "recursion_vs_iteration"
+    ],
+    "skill_count": 3,
+    "prerequisite_l2_ids": [
+      "c_control_flow",
+      "c_functions"
+    ]
+  },
+  {
+    "l2_id": "c_structures",
+    "title": "Structures",
+    "course_id": "CSX02",
+    "course_title": "Foundations of Programming",
+    "level": "L2",
+    "skill_ids": [
+      "c_struct_basics",
+      "c_unions"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": [
+      "c_programming_basics"
+    ]
+  },
+  {
+    "l2_id": "complexity_basics",
+    "title": "Time and space requirements, asymptotic notations",
+    "course_id": "CSX03",
+    "course_title": "Data Structure",
+    "level": "L2",
+    "skill_ids": [
+      "case_analysis",
+      "space_complexity",
+      "step_counting"
+    ],
+    "skill_count": 3,
+    "prerequisite_l2_ids": [
+      "c_control_flow",
+      "c_recursion"
+    ]
+  },
+  {
+    "l2_id": "abstract_data_types",
+    "title": "Data structures and abstract data types",
+    "course_id": "CSX03",
+    "course_title": "Data Structure",
+    "level": "L2",
+    "skill_ids": [
+      "adt_interface_vs_implementation",
+      "ds_classification"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": [
+      "c_functions",
+      "c_structures"
+    ]
+  },
+  {
+    "l2_id": "stacks",
+    "title": "Stacks",
+    "course_id": "CSX03",
+    "course_title": "Data Structure",
+    "level": "L2",
+    "skill_ids": [
+      "stack_applications",
+      "stack_operations"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": [
+      "abstract_data_types"
+    ]
+  },
+  {
+    "l2_id": "queues",
+    "title": "Queues",
+    "course_id": "CSX03",
+    "course_title": "Data Structure",
+    "level": "L2",
+    "skill_ids": [
+      "deque",
+      "queue_operations"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": [
+      "abstract_data_types"
+    ]
+  },
+  {
+    "l2_id": "recursion_unfolding",
+    "title": "Unfolding the recursion",
+    "course_id": "CSX03",
+    "course_title": "Data Structure",
+    "level": "L2",
+    "skill_ids": [
+      "recursion_tracing",
+      "recursion_with_explicit_stack"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": [
+      "c_recursion",
+      "stacks"
+    ]
+  },
+  {
+    "l2_id": "trees",
+    "title": "Tree, binary tree, traversal",
+    "course_id": "CSX03",
+    "course_title": "Data Structure",
+    "level": "L2",
+    "skill_ids": [
+      "priority_queue_adt",
+      "tree_terminology"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": []
+  },
+  {
+    "l2_id": "sorting",
+    "title": "Sorting",
+    "course_id": "CSX03",
+    "course_title": "Data Structure",
+    "level": "L2",
+    "skill_ids": [
+      "bubble_sort",
+      "insertion_sort",
+      "merge_sort",
+      "quick_sort",
+      "selection_sort",
+      "sort_properties"
+    ],
+    "skill_count": 6,
+    "prerequisite_l2_ids": [
+      "c_control_flow",
+      "complexity_basics",
+      "recursion_unfolding"
+    ]
+  },
+  {
+    "l2_id": "minimum_spanning_tree",
+    "title": "Minimum spanning tree",
+    "course_id": "CSX03",
+    "course_title": "Data Structure",
+    "level": "L2",
+    "skill_ids": [
+      "disjoint_set_union"
+    ],
+    "skill_count": 1,
+    "prerequisite_l2_ids": [
+      "trees"
+    ]
+  },
+  {
+    "l2_id": "analysis_framework",
+    "title": "Analysis framework: asymptotic notations, analysis and Master Theorem",
+    "course_id": "CSX06",
+    "course_title": "Algorithm",
+    "level": "L2",
+    "skill_ids": [
+      "algorithm_specification",
+      "amortized_analysis",
+      "loop_invariants"
+    ],
+    "skill_count": 3,
+    "prerequisite_l2_ids": [
+      "sorting"
+    ]
+  },
+  {
+    "l2_id": "recurrences",
+    "title": "Recurrence relations",
+    "course_id": "CSX06",
+    "course_title": "Algorithm",
+    "level": "L2",
+    "skill_ids": [
+      "recurrence_from_code"
+    ],
+    "skill_count": 1,
+    "prerequisite_l2_ids": [
+      "complexity_basics",
+      "recursion_unfolding"
+    ]
+  },
+  {
+    "l2_id": "recursion_applications",
+    "title": "Unfolding of recursion: sorting, searching, Huffman, string matching, hashing, trees, subset sum",
+    "course_id": "CSX06",
+    "course_title": "Algorithm",
+    "level": "L2",
+    "skill_ids": [
+      "linear_time_selection",
+      "subset_sum_recursive"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": [
+      "recurrences",
+      "recursion_unfolding"
+    ]
+  },
+  {
+    "l2_id": "linear_time_sorting",
+    "title": "Sorting in linear time",
+    "course_id": "CSX06",
+    "course_title": "Algorithm",
+    "level": "L2",
+    "skill_ids": [
+      "comparison_sort_lower_bound",
+      "counting_sort",
+      "radix_sort"
+    ],
+    "skill_count": 3,
+    "prerequisite_l2_ids": []
+  },
+  {
+    "l2_id": "design_paradigms",
+    "title": "Algorithm design paradigms",
+    "course_id": "CSX06",
+    "course_title": "Algorithm",
+    "level": "L2",
+    "skill_ids": [
+      "activity_selection",
+      "fractional_knapsack",
+      "greedy_choice_property"
+    ],
+    "skill_count": 3,
+    "prerequisite_l2_ids": [
+      "analysis_framework",
+      "sorting"
+    ]
+  },
+  {
+    "l2_id": "divide_and_conquer",
+    "title": "Divide and conquer",
+    "course_id": "CSX06",
+    "course_title": "Algorithm",
+    "level": "L2",
+    "skill_ids": [
+      "maximum_subarray",
+      "strassen_matrix_multiplication"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": []
+  },
+  {
+    "l2_id": "dynamic_programming",
+    "title": "Dynamic programming",
+    "course_id": "CSX06",
+    "course_title": "Algorithm",
+    "level": "L2",
+    "skill_ids": [
+      "dp_principles",
+      "longest_common_subsequence"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": [
+      "recurrences"
+    ]
+  },
+  {
+    "l2_id": "graph_algorithms",
+    "title": "Graph-based algorithms: MST, shortest distance, colouring, vertex cover, TSP",
+    "course_id": "CSX06",
+    "course_title": "Algorithm",
+    "level": "L2",
+    "skill_ids": [
+      "vertex_cover"
+    ],
+    "skill_count": 1,
+    "prerequisite_l2_ids": [
+      "discrete_graph_theory"
+    ]
+  },
+  {
+    "l2_id": "randomized_approximation",
+    "title": "Elements of randomized and approximation algorithms",
+    "course_id": "CSX06",
+    "course_title": "Algorithm",
+    "level": "L2",
+    "skill_ids": [
+      "primality_testing"
+    ],
+    "skill_count": 1,
+    "prerequisite_l2_ids": []
+  },
+  {
+    "l2_id": "number_systems_codes",
+    "title": "Number systems and codes",
+    "course_id": "CSX07",
+    "course_title": "Digital Logic and Computer Organization",
+    "level": "L2",
+    "skill_ids": [
+      "base_conversion",
+      "binary_arithmetic",
+      "codes_bcd_gray_parity",
+      "signed_number_representation"
+    ],
+    "skill_count": 4,
+    "prerequisite_l2_ids": []
+  },
+  {
+    "l2_id": "boolean_logic",
+    "title": "Boolean algebra and logic gates",
+    "course_id": "CSX07",
+    "course_title": "Digital Logic and Computer Organization",
+    "level": "L2",
+    "skill_ids": [
+      "boolean_algebra_laws",
+      "kmap_minimization",
+      "logic_gates",
+      "sop_pos_forms"
+    ],
+    "skill_count": 4,
+    "prerequisite_l2_ids": []
+  },
+  {
+    "l2_id": "combinational_circuits",
+    "title": "Combinational logic circuits",
+    "course_id": "CSX07",
+    "course_title": "Digital Logic and Computer Organization",
+    "level": "L2",
+    "skill_ids": [
+      "adders_subtractors"
+    ],
+    "skill_count": 1,
+    "prerequisite_l2_ids": [
+      "boolean_logic",
+      "number_systems_codes"
+    ]
+  },
+  {
+    "l2_id": "msi_components",
+    "title": "Multiplexers, decoders and programmable logic",
+    "course_id": "CSX07",
+    "course_title": "Digital Logic and Computer Organization",
+    "level": "L2",
+    "skill_ids": [
+      "mux_demux"
+    ],
+    "skill_count": 1,
+    "prerequisite_l2_ids": [
+      "boolean_logic"
+    ]
+  },
+  {
+    "l2_id": "sequential_circuits",
+    "title": "Sequential logic circuits",
+    "course_id": "CSX07",
+    "course_title": "Digital Logic and Computer Organization",
+    "level": "L2",
+    "skill_ids": [
+      "counters",
+      "latches_flipflops",
+      "registers_shift_registers"
+    ],
+    "skill_count": 3,
+    "prerequisite_l2_ids": [
+      "boolean_logic"
+    ]
+  },
+  {
+    "l2_id": "finite_state_machines",
+    "title": "Finite state machines",
+    "course_id": "CSX07",
+    "course_title": "Digital Logic and Computer Organization",
+    "level": "L2",
+    "skill_ids": [
+      "fsm_design",
+      "moore_mealy"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": [
+      "boolean_logic",
+      "sequential_circuits"
+    ]
+  },
+  {
+    "l2_id": "basic_computer_organization",
+    "title": "Basic computer organisation and design",
+    "course_id": "CSX07",
+    "course_title": "Digital Logic and Computer Organization",
+    "level": "L2",
+    "skill_ids": [
+      "byte_ordering_endianness",
+      "computer_registers",
+      "cpu_performance_power",
+      "instruction_codes_formats",
+      "instruction_cycle",
+      "von_neumann_components"
+    ],
+    "skill_count": 6,
+    "prerequisite_l2_ids": [
+      "sequential_circuits"
+    ]
+  },
+  {
+    "l2_id": "isa_assembly",
+    "title": "Instructions, addressing modes and assembly",
+    "course_id": "CSX07",
+    "course_title": "Digital Logic and Computer Organization",
+    "level": "L2",
+    "skill_ids": [
+      "addressing_modes",
+      "assembly_basics"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": [
+      "basic_computer_organization"
+    ]
+  },
+  {
+    "l2_id": "memory_organization",
+    "title": "Memory organisation",
+    "course_id": "CSX07",
+    "course_title": "Digital Logic and Computer Organization",
+    "level": "L2",
+    "skill_ids": [
+      "cache_memory",
+      "memory_hierarchy"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": []
+  },
+  {
+    "l2_id": "verilog_hdl",
+    "title": "Hardware description with Verilog",
+    "course_id": "CSX07",
+    "course_title": "Digital Logic and Computer Organization",
+    "level": "L2",
+    "skill_ids": [
+      "verilog_dataflow_behavioral",
+      "verilog_modules_structural",
+      "verilog_sequential_fsm"
+    ],
+    "skill_count": 3,
+    "prerequisite_l2_ids": []
+  },
+  {
+    "l2_id": "logic_and_proofs",
+    "title": "Logic and proofs",
+    "course_id": "CSX09",
+    "course_title": "Discrete Mathematics",
+    "level": "L2",
+    "skill_ids": [
+      "connectives_truth_tables",
+      "logical_equivalence"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": []
+  },
+  {
+    "l2_id": "sets_relations_functions",
+    "title": "Sets, relations and functions",
+    "course_id": "CSX09",
+    "course_title": "Discrete Mathematics",
+    "level": "L2",
+    "skill_ids": [
+      "functions_discrete",
+      "set_operations"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": []
+  },
+  {
+    "l2_id": "counting",
+    "title": "Counting and combinatorics",
+    "course_id": "CSX09",
+    "course_title": "Discrete Mathematics",
+    "level": "L2",
+    "skill_ids": [
+      "binomial_theorem",
+      "inclusion_exclusion",
+      "permutations_combinations",
+      "pigeonhole_principle",
+      "sum_product_rules"
+    ],
+    "skill_count": 5,
+    "prerequisite_l2_ids": [
+      "sets_relations_functions"
+    ]
+  },
+  {
+    "l2_id": "discrete_recurrences",
+    "title": "Recurrence relations",
+    "course_id": "CSX09",
+    "course_title": "Discrete Mathematics",
+    "level": "L2",
+    "skill_ids": [
+      "generating_functions",
+      "linear_homogeneous_recurrences",
+      "modelling_with_recurrences"
+    ],
+    "skill_count": 3,
+    "prerequisite_l2_ids": [
+      "counting"
+    ]
+  },
+  {
+    "l2_id": "number_theory",
+    "title": "Modular arithmetic",
+    "course_id": "CSX09",
+    "course_title": "Discrete Mathematics",
+    "level": "L2",
+    "skill_ids": [
+      "divisibility_gcd",
+      "modular_arithmetic_ops"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": []
+  },
+  {
+    "l2_id": "discrete_graph_theory",
+    "title": "Graph theory",
+    "course_id": "CSX09",
+    "course_title": "Discrete Mathematics",
+    "level": "L2",
+    "skill_ids": [
+      "graph_terminology"
+    ],
+    "skill_count": 1,
+    "prerequisite_l2_ids": []
+  },
+  {
+    "l2_id": "algebraic_structures",
+    "title": "Monoids and groups",
+    "course_id": "CSX09",
+    "course_title": "Discrete Mathematics",
+    "level": "L2",
+    "skill_ids": [
+      "cyclic_groups",
+      "groups",
+      "semigroups_monoids"
+    ],
+    "skill_count": 3,
+    "prerequisite_l2_ids": [
+      "number_theory",
+      "sets_relations_functions"
+    ]
+  },
+  {
+    "l2_id": "discrete_probability",
+    "title": "Elementary probability theory",
+    "course_id": "CSX09",
+    "course_title": "Discrete Mathematics",
+    "level": "L2",
+    "skill_ids": [
+      "conditional_probability_bayes",
+      "probability_axioms"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": []
+  },
+  {
+    "l2_id": "flat_introduction",
+    "title": "Alphabets, languages and grammars",
+    "course_id": "CSX11",
+    "course_title": "Formal Language and Automata Theory",
+    "level": "L2",
+    "skill_ids": [
+      "chomsky_hierarchy",
+      "grammars_derivations",
+      "strings_languages"
+    ],
+    "skill_count": 3,
+    "prerequisite_l2_ids": [
+      "sets_relations_functions"
+    ]
+  },
+  {
+    "l2_id": "regular_languages",
+    "title": "Regular languages and finite automata",
+    "course_id": "CSX11",
+    "course_title": "Formal Language and Automata Theory",
+    "level": "L2",
+    "skill_ids": [
+      "dfa",
+      "nfa_to_dfa",
+      "regex_automata_equivalence",
+      "regular_expressions",
+      "regular_grammars"
+    ],
+    "skill_count": 5,
+    "prerequisite_l2_ids": [
+      "flat_introduction",
+      "sets_relations_functions"
+    ]
+  },
+  {
+    "l2_id": "context_free_languages",
+    "title": "Context-free languages and pushdown automata",
+    "course_id": "CSX11",
+    "course_title": "Formal Language and Automata Theory",
+    "level": "L2",
+    "skill_ids": [
+      "cfg_design",
+      "parse_trees_ambiguity",
+      "pda",
+      "pda_cfg_equivalence"
+    ],
+    "skill_count": 4,
+    "prerequisite_l2_ids": [
+      "flat_introduction",
+      "regular_languages",
+      "stacks",
+      "trees"
+    ]
+  },
+  {
+    "l2_id": "turing_machines",
+    "title": "Turing machines",
+    "course_id": "CSX11",
+    "course_title": "Formal Language and Automata Theory",
+    "level": "L2",
+    "skill_ids": [
+      "primitive_recursive_functions",
+      "recognizable_decidable",
+      "tm_enumerators",
+      "tm_variants",
+      "turing_machine_basics"
+    ],
+    "skill_count": 5,
+    "prerequisite_l2_ids": [
+      "regular_languages"
+    ]
+  },
+  {
+    "l2_id": "undecidability",
+    "title": "Undecidability",
+    "course_id": "CSX11",
+    "course_title": "Formal Language and Automata Theory",
+    "level": "L2",
+    "skill_ids": [
+      "universal_tm"
+    ],
+    "skill_count": 1,
+    "prerequisite_l2_ids": [
+      "turing_machines"
+    ]
+  },
+  {
+    "l2_id": "arch_foundations",
+    "title": "Computer types, RISC and CISC, basic components",
+    "course_id": "CSX16",
+    "course_title": "Computer Architecture",
+    "level": "L2",
+    "skill_ids": [
+      "performance_metrics",
+      "risc_vs_cisc"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": [
+      "basic_computer_organization"
+    ]
+  },
+  {
+    "l2_id": "mips_isa",
+    "title": "MIPS assembly language programming",
+    "course_id": "CSX16",
+    "course_title": "Computer Architecture",
+    "level": "L2",
+    "skill_ids": [
+      "mips_arithmetic_memory",
+      "mips_branches_procedures",
+      "mips_instruction_formats"
+    ],
+    "skill_count": 3,
+    "prerequisite_l2_ids": [
+      "arch_foundations",
+      "c_recursion",
+      "isa_assembly"
+    ]
+  },
+  {
+    "l2_id": "cpu_design",
+    "title": "CPU datapath and control unit design",
+    "course_id": "CSX16",
+    "course_title": "Computer Architecture",
+    "level": "L2",
+    "skill_ids": [
+      "alu_design",
+      "hardwired_control",
+      "multi_cycle_datapath",
+      "single_cycle_datapath"
+    ],
+    "skill_count": 4,
+    "prerequisite_l2_ids": [
+      "combinational_circuits",
+      "finite_state_machines",
+      "mips_isa",
+      "msi_components"
+    ]
+  },
+  {
+    "l2_id": "pipelining",
+    "title": "Pipelining",
+    "course_id": "CSX16",
+    "course_title": "Computer Architecture",
+    "level": "L2",
+    "skill_ids": [
+      "control_hazards_branch_prediction",
+      "data_hazards_forwarding",
+      "pipeline_basics",
+      "structural_hazards"
+    ],
+    "skill_count": 4,
+    "prerequisite_l2_ids": [
+      "arch_foundations",
+      "cpu_design"
+    ]
+  },
+  {
+    "l2_id": "arch_memory",
+    "title": "Cache memory and I/O subsystems",
+    "course_id": "CSX16",
+    "course_title": "Computer Architecture",
+    "level": "L2",
+    "skill_ids": [
+      "amat",
+      "cache_basics",
+      "cache_mapping",
+      "cache_replacement"
+    ],
+    "skill_count": 4,
+    "prerequisite_l2_ids": [
+      "memory_organization",
+      "number_systems_codes"
+    ]
+  },
+  {
+    "l2_id": "advanced_architectures",
+    "title": "Advanced architectures",
+    "course_id": "CSX16",
+    "course_title": "Computer Architecture",
+    "level": "L2",
+    "skill_ids": [
+      "sparc_arm"
+    ],
+    "skill_count": 1,
+    "prerequisite_l2_ids": [
+      "arch_foundations"
+    ]
+  },
+  {
+    "l2_id": "os_basics",
+    "title": "Basics of operating systems",
+    "course_id": "CSX19",
+    "course_title": "Operating System",
+    "level": "L2",
+    "skill_ids": [
+      "os_objectives",
+      "os_types"
+    ],
+    "skill_count": 2,
+    "prerequisite_l2_ids": []
+  },
+  {
+    "l2_id": "processes",
+    "title": "Processes",
+    "course_id": "CSX19",
+    "course_title": "Operating System",
+    "level": "L2",
+    "skill_ids": [
+      "multilevel_queue_scheduling",
+      "priority_round_robin",
+      "process_concept",
+      "scheduling_criteria"
+    ],
+    "skill_count": 4,
+    "prerequisite_l2_ids": [
+      "os_basics"
+    ]
+  },
+  {
+    "l2_id": "memory_management",
+    "title": "Memory management",
+    "course_id": "CSX19",
+    "course_title": "Operating System",
+    "level": "L2",
+    "skill_ids": [
+      "contiguous_allocation",
+      "logical_physical_addresses",
+      "paging",
+      "segmentation",
+      "tlb"
+    ],
+    "skill_count": 5,
+    "prerequisite_l2_ids": [
+      "arch_memory",
+      "memory_organization",
+      "number_systems_codes"
+    ]
+  },
+  {
+    "l2_id": "virtual_memory",
+    "title": "Virtual memory",
+    "course_id": "CSX19",
+    "course_title": "Operating System",
+    "level": "L2",
+    "skill_ids": [
+      "demand_paging",
+      "frame_allocation_thrashing",
+      "page_replacement"
+    ],
+    "skill_count": 3,
+    "prerequisite_l2_ids": [
+      "memory_management"
+    ]
+  },
+  {
+    "l2_id": "file_systems",
+    "title": "File systems",
+    "course_id": "CSX19",
+    "course_title": "Operating System",
+    "level": "L2",
+    "skill_ids": [
+      "protection_access_matrix"
+    ],
+    "skill_count": 1,
+    "prerequisite_l2_ids": []
+  },
+  {
+    "l2_id": "disk_management",
+    "title": "Disk management",
+    "course_id": "CSX19",
+    "course_title": "Operating System",
+    "level": "L2",
+    "skill_ids": [
+      "disk_scheduling",
+      "disk_structure",
+      "raid"
+    ],
+    "skill_count": 3,
+    "prerequisite_l2_ids": []
+  }
+]

@@ -1,0 +1,117 @@
+"""Check the public weekly planner and answer path against Postgres."""
+
+import json
+from datetime import date, timedelta
+from pathlib import Path
+
+import pytest
+
+from experiments.prototype_2.engine import Engine
+from experiments.prototype_2.evidence import AnswerEvent
+from experiments.prototype_2.onboarding import Onboarding
+from experiments.prototype_2.tests.conftest import T0
+
+FIXTURE = Path(__file__).resolve().parents[3] / "evals/fixtures/adobe_case_1_study_load.json"
+
+
+@pytest.mark.parametrize("case_index", [0, 1])
+def test_hours_cut_preserves_required_work_and_reports_shortfall(pg, case_index):
+    fixture = json.loads(FIXTURE.read_text())
+    scenario = fixture["scenarios"][case_index]
+    at = T0.replace(month=12, day=7)
+    onboarding = Onboarding(Engine(pg))
+    onboarding.save_facts(
+        "student", at, programme="cse", semester=5, hours_per_week=fixture["initial_weekly_hours"],
+        session_minutes=25, constraints={"weekly_plan": {"items": scenario["items"]}},
+    )
+    initial = onboarding.weekly_plan("student", at)
+    changed_at = at + timedelta(minutes=1)
+    onboarding.save_facts("student", changed_at, hours_per_week=fixture["admin_patch"]["weekly_hours_available"])
+    record = onboarding.weekly_plan("student", changed_at)
+
+    assert record["version"] == initial["version"] + 1
+    assert record["plan"]["week_start"] == date.fromisoformat(fixture["week"]).isoformat()
+    assert record["plan"]["budget_minutes"] == record["plan"]["minutes"] == 300
+    for key, value in scenario["expected"].items():
+        assert record["plan"][key] == value
+    assert all(block["minutes"] <= 25 for block in record["plan"]["blocks"])
+    assert onboarding.weekly_plan("student", changed_at) == record
+    assert onboarding.weekly_history("student", changed_at) == [initial, record]
+
+
+def test_answer_saves_a_replan_and_does_not_change_semester_courses(pg):
+    onboarding = Onboarding(Engine(pg))
+    onboarding.save_facts(
+        "student", T0, programme="cse", semester=5, hours_per_week=1, session_minutes=5,
+        goals=[("goal_software_engineer", True)],
+    )
+    initial = onboarding.weekly_plan("student", T0)
+    action = initial["plan"]["next_action"]
+    assert action and action["source"] == "kg_questions"
+    answer = AnswerEvent("weekly-miss", "student", action["item_id"], False, T0 + timedelta(minutes=1),
+                         time_spent_s=60)
+    updated = onboarding.weekly_answer(answer)
+
+    assert updated["version"] == initial["version"] + 1
+    assert updated["change"]["reason"] == "weekly_check_missed"
+    assert updated["change"]["event_id"] == answer.event_id
+    assert updated["plan"]["course_ids"] == initial["plan"]["course_ids"]
+    assert updated["plan"]["spent_minutes"] == 1
+    assert updated["plan"]["minutes"] + updated["plan"]["spent_minutes"] <= 60
+    assert all(block["item_id"] != answer.question_id for block in updated["plan"]["blocks"])
+    assert onboarding.weekly_answer(answer) == updated
+    assert onboarding.weekly_history("student", T0) == [initial, updated]
+
+
+def test_weak_and_strong_answers_change_the_next_activity(pg, monkeypatch):
+    from experiments.prototype_2 import store
+    from experiments.prototype_2.engine import ENGINE_VERSION
+    from experiments.prototype_2.mastery import PRACTISING, SkillState
+
+    onboarding = Onboarding(Engine(pg))
+    engine = onboarding.eng
+    kg = engine.kg
+    # Pick actual released, keyed questions and isolate a two-skill path from the wider curriculum.
+    all_skills = tuple(row[0] for row in pg.execute("SELECT DISTINCT canonical FROM kg_skill_canonical"))
+    questions, _ = kg.study_material(all_skills)
+    parent, child = next(
+        (parent, child)
+        for child in sorted(questions)
+        for parent in kg.prereqs(child)
+        if len(questions.get(parent, [])) >= engine.cfg.proven_min_items + 1
+        and any(set(kg.tags(question)) == {parent} for question, _ in questions[parent])
+    )
+    question = next(question for question, _ in questions[parent] if set(kg.tags(question)) == {parent})
+    old_passes = tuple(q for q, _ in questions[parent] if q != question)[:engine.cfg.proven_min_items - 1]
+    ordered_questions = dict(questions)
+    ordered_questions[parent] = [(q, fmt) for q, fmt in questions[parent] if q == question or q not in old_passes]
+    monkeypatch.setattr(kg, "study_material",
+                        lambda skills: ({k: ordered_questions[k] for k in skills if k in ordered_questions}, {}))
+    monkeypatch.setattr(onboarding.diag, "_best_question",
+                        lambda student, theta, choices: next((pick for pick in choices if pick[0] == question), choices[0]))
+    monkeypatch.setattr(kg, "prereqs", lambda skill: (parent,) if skill == child else ())
+    monkeypatch.setattr(kg, "goal_needs", lambda goal: {child: 1.0})
+    monkeypatch.setattr(onboarding, "semester_plan", lambda student, at: {"semesters": {5: []}})
+
+    for student, correct in (("weak", False), ("strong", True)):
+        onboarding.save_facts(student, T0, programme="cse", semester=5, hours_per_week=1, session_minutes=5,
+                              goals=[("goal_software_engineer", True)])
+        store.save_state(
+            pg, SkillState(student, parent, theta=6, var=0.04, b_ref=0, passed_items=old_passes,
+                           status=PRACTISING, n_answers=len(old_passes), updated_at=T0),
+            ENGINE_VERSION, engine.config_version,
+        )
+        initial = onboarding.weekly_plan(student, T0)["plan"]
+        assert initial["next_action"]["item_id"] == question
+        assert initial["held"][child] == [parent]
+
+        answer = AnswerEvent(f"weekly-{student}", student, question, correct, T0 + timedelta(minutes=2),
+                             time_spent_s=60, expected_time_s=60)
+        revised = onboarding.weekly_answer(answer)["plan"]
+        if correct:
+            assert child not in revised["held"]
+            assert revised["next_action"]["skill_id"] == child
+        else:
+            assert revised["held"][child] == [parent]
+            assert revised["next_action"]["skill_id"] == parent
+            assert revised["next_action"]["kind"] == "repair"

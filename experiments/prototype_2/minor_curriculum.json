@@ -1,0 +1,259 @@
+{
+  "chemical-engineering": {
+    "title": "Chemical Engineering",
+    "credits": 17,
+    "minimum_cpi": 7.5,
+    "excluded_programmes": [
+      "chemical-engineering"
+    ],
+    "source_page": "C p. 5",
+    "required_courses": [
+      "CBX100",
+      "CBX101",
+      "CBX104",
+      "CBX102",
+      "CBX103"
+    ],
+    "choice_groups": [],
+    "offering_department": "Chemical Engineering"
+  },
+  "infrastructure-engineering": {
+    "title": "Infrastructure Engineering",
+    "credits": 16,
+    "minimum_cpi": 7.5,
+    "excluded_programmes": [
+      "civil-engineering"
+    ],
+    "source_page": "C p. 10",
+    "required_courses": [
+      "CEX100",
+      "CEX101",
+      "CEX102",
+      "CEX103"
+    ],
+    "choice_groups": [],
+    "offering_department": "Civil and Environmental Engineering"
+  },
+  "ai-and-data-science": {
+    "title": "Artificial Intelligence and Data Science",
+    "credits": 16,
+    "minimum_cpi": 7.5,
+    "excluded_programmes": [
+      "cse",
+      "aids"
+    ],
+    "source_page": "C p. 20",
+    "required_courses": [
+      "CSX08",
+      "CSX12",
+      "CSX21",
+      "CSX26"
+    ],
+    "choice_groups": [],
+    "offering_department": "Computer Science and Engineering"
+  },
+  "computer-science-and-engineering": {
+    "title": "Computer Science and Engineering",
+    "credits": 17,
+    "minimum_cpi": 7.5,
+    "excluded_programmes": [
+      "cse",
+      "aids"
+    ],
+    "source_page": "C p. 25",
+    "required_courses": [
+      "CSX06",
+      "CSX12",
+      "CSX19",
+      "CSX25"
+    ],
+    "choice_groups": [],
+    "offering_department": "Computer Science and Engineering"
+  },
+  "communication-engineering": {
+    "title": "Communication Engineering",
+    "credits": 16,
+    "minimum_cpi": 7.5,
+    "excluded_programmes": [
+      "ece",
+      "eee"
+    ],
+    "source_page": "C p. 30",
+    "required_courses": [
+      "ECX100",
+      "ECX101",
+      "ECX102",
+      "ECX103"
+    ],
+    "choice_groups": [],
+    "offering_department": "Electrical Engineering"
+  },
+  "business-studies": {
+    "title": "Business Studies",
+    "credits": 19,
+    "minimum_cpi": 7.5,
+    "excluded_programmes": [],
+    "source_page": "C p. 40",
+    "required_courses": [
+      "HSX35",
+      "HSX18",
+      "HSX45",
+      "HSX100",
+      "HSX61"
+    ],
+    "choice_groups": [],
+    "requires_mba_dual_degree": true,
+    "offering_department": "Humanities and Social Sciences"
+  },
+  "financial-analytics": {
+    "title": "Financial Analytics",
+    "credits": 17,
+    "minimum_cpi": 7.5,
+    "excluded_programmes": [
+      "econ"
+    ],
+    "source_page": "C p. 40",
+    "required_courses": [
+      "HSX43",
+      "HSX44",
+      "HSX51",
+      "HSX58"
+    ],
+    "choice_groups": [],
+    "offering_department": "Humanities and Social Sciences"
+  },
+  "thermal-engineering": {
+    "title": "Thermal Engineering",
+    "credits": 16.5,
+    "minimum_cpi": 7.5,
+    "excluded_programmes": [
+      "me"
+    ],
+    "source_page": "C p. 48-49",
+    "required_courses": [
+      "MEX12",
+      "MEX18",
+      "MEX25",
+      "MEX31"
+    ],
+    "choice_groups": [],
+    "offering_department": "Mechanical Engineering"
+  },
+  "material-science-and-engineering": {
+    "title": "Material Science and Engineering",
+    "credits": 16.5,
+    "minimum_cpi": 7.5,
+    "excluded_programmes": [
+      "metallurgical-and-materials-engineering"
+    ],
+    "source_page": "C p. 53",
+    "required_courses": [
+      "MMX100",
+      "MMX101",
+      "MMX102",
+      "MMX103",
+      "MMX104"
+    ],
+    "choice_groups": [],
+    "offering_department": "Metallurgical and Materials Engineering"
+  },
+  "physics": {
+    "title": "Physics",
+    "credits": 19,
+    "minimum_cpi": 7.5,
+    "excluded_programmes": [
+      "engineering-physics"
+    ],
+    "source_page": "C p. 58",
+    "required_courses": [
+      "EPX100",
+      "EPX102",
+      "EPX105"
+    ],
+    "choice_groups": [
+      [
+        "PHX101",
+        "PHX103",
+        "PHX106"
+      ],
+      [
+        "PHX107",
+        "PHX108",
+        "PHX109"
+      ]
+    ],
+    "offering_department": "Physics"
+  },
+  "nanoscience": {
+    "title": "Nanoscience",
+    "credits": 17,
+    "minimum_cpi": 7.5,
+    "excluded_programmes": [
+      "engineering-physics"
+    ],
+    "source_page": "C p. 59",
+    "required_courses": [
+      "EPX100",
+      "EPX102",
+      "EPX106",
+      "PHX104",
+      "PHX110"
+    ],
+    "choice_groups": [],
+    "offering_department": "Physics"
+  },
+  "optics": {
+    "title": "Optics",
+    "credits": 17.5,
+    "minimum_cpi": 7.5,
+    "excluded_programmes": [
+      "engineering-physics"
+    ],
+    "source_page": "C p. 59",
+    "required_courses": [
+      "EPX101",
+      "EPX102",
+      "EPX106",
+      "PHX101",
+      "PHX111"
+    ],
+    "choice_groups": [],
+    "offering_department": "Physics"
+  },
+  "energy-storage-technology": {
+    "title": "Energy Storage Technology",
+    "credits": 16,
+    "minimum_cpi": 7.5,
+    "excluded_programmes": [
+      "engineering-physics"
+    ],
+    "source_page": "C p. 59",
+    "required_courses": [
+      "PHX100",
+      "PHX05",
+      "PHX06",
+      "PHX102",
+      "PHX109"
+    ],
+    "choice_groups": [],
+    "offering_department": "Physics"
+  },
+  "quantum-technology": {
+    "title": "Quantum Technology",
+    "credits": 16.5,
+    "minimum_cpi": 7.5,
+    "excluded_programmes": [
+      "engineering-physics"
+    ],
+    "source_page": "C p. 60",
+    "required_courses": [
+      "EPX100",
+      "EPX103",
+      "EPX104",
+      "PHX105",
+      "PHX108"
+    ],
+    "choice_groups": [],
+    "offering_department": "Physics"
+  }
+}

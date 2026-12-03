@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import random
 from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
 
 import pytest
 
@@ -12,7 +13,8 @@ from engine.fsrs import DEFAULT_WEIGHTS, FsrsScheduler
 from engine.review import Review
 from experiments.prototype_2 import belief, evidence, memory, prior
 from experiments.prototype_2.config import Config
-from experiments.prototype_2.item_params import ItemParams, b_ref, guess_floor, to_b
+from experiments.prototype_2.diagnostic import Diagnostic
+from experiments.prototype_2.item_params import ItemParams, b_ref, guess_floor, item_params, to_b
 
 CFG = Config()
 T0 = datetime(2026, 7, 1, 9, tzinfo=UTC)
@@ -30,6 +32,23 @@ def test_guess_floor_by_format():
     assert guess_floor("mcq", None, CFG) == CFG.c_mcq_default
     assert guess_floor("msq", None, CFG) == CFG.c_msq
     assert guess_floor("numeric", None, CFG) == CFG.c_open
+
+
+def test_shared_item_parameters_apply_to_scoring_and_question_selection():
+    cfg = Config.from_json(Config(a_by_format={"mcq": 1.6}, guess_odds_by_format={"mcq": 0.5}).to_json())
+    mcq = item_params("choice", 5.5, "mcq", 4, cfg)
+    assert mcq.a == 1.6 and mcq.c == pytest.approx(1 / 7)
+    assert guess_floor("mcq", 5, cfg) == pytest.approx(1 / 9)
+    assert item_params("num", 5.5, "numeric", None, cfg) == item_params("num", 5.5, "numeric", None, CFG)
+
+    questions = {"choice": (5.5, "mcq", 4), "num": (5.5, "numeric", None)}
+    kg = SimpleNamespace(question=questions.__getitem__)
+    core = SimpleNamespace(items=SimpleNamespace(b=lambda q: 0.0))
+    candidates = [(q, metadata[1]) for q, metadata in questions.items()]
+    assert Diagnostic(SimpleNamespace(cfg=CFG, kg=kg, core=core))._best_question("s", 0.0, candidates)[0] == "num"
+    assert Diagnostic(SimpleNamespace(cfg=cfg, kg=kg, core=core))._best_question("s", 0.0, candidates)[0] == "choice"
+    with pytest.raises(ValueError):
+        Config(a_by_format={"mcq": float("nan")})
 
 
 def test_b_ref_falls_back_to_course_then_zero():
@@ -89,7 +108,9 @@ ITEM = ItemParams("q", 1.0, 0.0, 0.02, "numeric")
 def test_evidence_weights():
     assert evidence.answer_weight(_answer(), CFG) == (1.0, "")
     assert evidence.answer_weight(_answer(hints=2), CFG)[0] == pytest.approx(0.49)
-    assert evidence.answer_weight(_answer(attempt=2), CFG) == (0.0, "retry")
+    assert evidence.answer_weight(_answer(attempt=2), CFG) == (0.25, "retry")
+    legacy = Config.from_json({})
+    assert evidence.answer_weight(_answer(attempt=2), legacy) == (0.0, "retry")
     rapid = _answer(correct=False, time_spent_s=5, expected_time_s=100)
     assert evidence.answer_weight(rapid, CFG) == (0.0, "rapid guess")
     assert evidence.answer_weight(_answer(correct=True, time_spent_s=5, expected_time_s=100), CFG)[0] == 1.0
@@ -105,7 +126,22 @@ def test_tag_weights_split_one_answer_across_skills():
 
 def test_a_retry_is_logged_but_never_a_pass_or_a_review():
     (o,) = evidence.from_answer(_answer(attempt=3), ITEM, {"x": 1.0}, CFG)
-    assert o.w == 0 and not o.passed and not o.memory_event
+    assert o.w == 0.125 and o.assisted_success and not o.passed and not o.memory_event
+
+
+def test_choice_retry_and_timed_hint_weights():
+    nudge = evidence.Hint(T0, "nudge")
+    later_step = evidence.Hint(T0 + timedelta(seconds=1), "step")
+    first = _answer(hint_events=(nudge, later_step))
+    (assisted,) = evidence.from_answer(first, ITEM, {"x": 1.0}, CFG)
+    assert assisted.w == pytest.approx(0.7)
+    assert assisted.assisted_success and not assisted.passed and not assisted.memory_event
+    retry = _answer(attempt=2, hint_events=(nudge, later_step), at=T0 + timedelta(seconds=2))
+    assert evidence.answer_weight(retry, CFG, "numeric")[0] == pytest.approx(0.25 * 0.7 * 0.4)
+    assert evidence.answer_weight(retry, CFG, "mcq")[0] == pytest.approx(0.125 * 0.7 * 0.4)
+    revealed = _answer(revealed_at=T0)
+    (practice_only,) = evidence.from_answer(revealed, ITEM, {"x": 1.0}, CFG)
+    assert practice_only.w == 0 and practice_only.assisted_success and not practice_only.memory_event
 
 
 def test_aggregate_is_one_weighted_observation_per_skill():
@@ -116,7 +152,8 @@ def test_aggregate_is_one_weighted_observation_per_skill():
 
 
 def test_event_json_round_trip():
-    a = _answer(hints=1, time_spent_s=30.0, expected_time_s=60.0)
+    a = _answer(hints=1, time_spent_s=30.0, expected_time_s=60.0, session_id="session-a",
+                hint_events=(evidence.Hint(T0),), revealed_at=T0)
     assert evidence.event_from_json(a.to_json()) == a
     g = evidence.AggregateEvent("e", "s", T0, 0.5, {"x": 1.0}, 2.0, None)
     assert evidence.event_from_json(g.to_json()) == g

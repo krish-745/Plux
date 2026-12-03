@@ -56,6 +56,11 @@ class SkillKTState(BaseModel):
     next_review_day: float | None = None  # when a proven topic is next due a check
 
 
+class MinorChoiceGroup(BaseModel):
+    minor_id: str
+    courses: tuple[str, ...]
+
+
 class StudentProfile(BaseModel):
     student_id: str
     programme: str
@@ -64,6 +69,11 @@ class StudentProfile(BaseModel):
     cgpa_known: bool = True  # False when the student did not disclose it and cgpa is a placeholder
     consecutive_low_cpi_semesters: int = 0  # earlier semesters that ended with a CPI under 5.0 (12.1(a))
     approved_overloads: dict[int, str] = {}  # recorded academic approval: semester -> extra course code
+    approved_backlog_cap_exemptions: dict[int, set[str]] = Field(default_factory=dict)
+    approved_minor_additions: dict[int, dict[str, str]] = Field(default_factory=dict)
+    recorded_minor_id: str | None = None
+    completed_minor_courses: set[str] = Field(default_factory=set)
+    minor_choice_groups: dict[str, MinorChoiceGroup] = Field(default_factory=dict)
     failed_courses: dict[str, int] = {}  # course code -> most recent failed regular semester
     # Announced options by the regular semester immediately before summer.
     summer_recovery: dict[int, dict[str, Literal["repeat", "supplementary_exam"]]] = {}

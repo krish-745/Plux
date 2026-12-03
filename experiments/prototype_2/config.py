@@ -5,7 +5,8 @@ A run reads one version from `p2_config` (store.py), so every logged answer name
 
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass, fields
+import math
+from dataclasses import asdict, dataclass, field, fields
 
 
 @dataclass(frozen=True)
@@ -19,7 +20,13 @@ class Config:
     c_mcq_default: float = 0.25  # an MCQ with no stored options
 
     # evidence (5.2)
+    attempt_evidence: bool = True
+    retry_weight: float = 0.25
+    retry_decay: float = 0.5
+    choice_retry_factor: float = 0.5
     hint_factor: float = 0.7  # w *= hint_factor ** hints
+    step_hint_factor: float = 0.4
+    assisted_follow_up_hours: float = 24.0
     slow_ratio: float = 1.5  # time / expected above this starts to lower w
     slow_gamma: float = 0.10
     time_factor_floor: float = 0.3
@@ -85,19 +92,21 @@ class Config:
     prior_fit_min_gain: float = 0.002  # held-out log loss must improve by at least this
 
     # ability update (5.4)
-    process_noise: float = 0.045  # added to var before every answer
+    process_noise: float = 0.030  # added to var before every answer
     newton_steps: int = 3
-    max_step: float = 2.0  # largest theta change from one answer
+    max_step: float = 0.60  # largest theta change from one answer
 
     # memory (5.5)
-    forget_kappa: float = 1.0  # var_eff = var + forget_kappa * (1 - R)
-    desired_retention: float = 0.90
+    forget_kappa: float = 0.45  # var_eff = var + forget_kappa * (1 - R)
+    forget_theta_beta: float = 0.85  # theta attenuation under forgetting: theta - beta * (1 - R)
+    marginalize_var: bool = True  # probit-normal marginalization in predictive p_right & mastery
+    desired_retention: float = 0.86
 
     # status (5.6)
     a_ref: float = 1.0
     lcb_z: float = 0.674  # 75% one-sided
-    proven_bar: float = 0.80
-    proven_min_items: int = 2
+    proven_bar: float = 0.81
+    proven_min_items: int = 3
 
     # question calibration (12)
     item_var0: float = 1.0  # how unsure an AI-rated starting difficulty is
@@ -108,6 +117,16 @@ class Config:
     tune_min_reviews: int = 1000
     tune_held_out_share: float = 0.25
 
+    # Optional shared item parameters. Missing formats keep their original defaults.
+    a_by_format: dict[str, float] = field(default_factory=dict)
+    guess_odds_by_format: dict[str, float] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        for name in ("a_by_format", "guess_odds_by_format"):
+            for fmt, value in getattr(self, name).items():
+                if not fmt or not math.isfinite(value) or value <= 0.0:
+                    raise ValueError(f"{name} needs a positive finite value for each question format")
+
     def to_json(self) -> dict:
         return asdict(self)
 
@@ -117,4 +136,5 @@ class Config:
         unknown = set(data) - known
         if unknown:
             raise ValueError(f"unknown config keys: {sorted(unknown)}")
-        return cls(**data)
+        # Archived configs predate attempt-aware evidence. Keep their replay semantics.
+        return cls(**{"attempt_evidence": False, **data})

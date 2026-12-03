@@ -37,10 +37,18 @@ class SkillState:
     due_at: datetime | None = None
     prior_source: str = "none"
     updated_at: datetime | None = None
+    follow_up_at: datetime | None = None
+    review_session: str | None = None
+    missed_items: tuple[str, ...] = ()
+    memory_from_course: bool = False  # grade-seeded card still waiting for its first observed recall
+
+    @property
+    def next_check_at(self) -> datetime | None:
+        return self.follow_up_at or self.due_at
 
 
 def status_at(s: SkillState, now: datetime) -> str:
-    if s.status == PROVEN and s.due_at is not None and now >= s.due_at:
+    if s.status == PROVEN and any(at is not None and now >= at for at in (s.due_at, s.follow_up_at)):
         return DUE
     return s.status
 
@@ -51,7 +59,7 @@ def meets_proof(s: SkillState, var_now: float, cfg: Config) -> bool:
 
 
 def next_status(before: SkillState, after: SkillState, at: datetime, single_answer: bool, passed: bool,
-                counted: bool, var_now: float, cfg: Config) -> tuple[str, bool]:
+                counted: bool, var_now: float, cfg: Config, proof_eligible: bool = True) -> tuple[str, bool]:
     """The stored status after one observation, and whether passes must be cleared (a failed due review).
 
     `before` is the state before the observation and `after` the state with the new ability, memory and passes.
@@ -63,7 +71,7 @@ def next_status(before: SkillState, after: SkillState, at: datetime, single_answ
         return (PROVEN, False) if passed else (PRACTISING, True)
     if before.status == PROVEN:
         return PROVEN, False
-    if meets_proof(after, var_now, cfg):
+    if proof_eligible and meets_proof(after, var_now, cfg):
         return PROVEN, False
     return PRACTISING, False
 

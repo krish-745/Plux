@@ -31,15 +31,26 @@ def to_b(difficulty: float | None, cfg: Config) -> float:
 def guess_floor(fmt: str | None, n_options: int | None, cfg: Config) -> float:
     """The chance of a right answer with no knowledge at all."""
     if fmt == "mcq":
-        return 1.0 / n_options if n_options and n_options >= 2 else cfg.c_mcq_default
-    if fmt == "msq":
-        return cfg.c_msq
-    return cfg.c_open
+        base = 1.0 / n_options if n_options and n_options >= 2 else cfg.c_mcq_default
+    elif fmt == "msq":
+        base = cfg.c_msq
+    else:
+        base = cfg.c_open
+    return adjust_guess_floor(base, cfg.guess_odds_by_format.get(fmt or "", 1.0))
+
+
+def adjust_guess_floor(base: float, odds_multiplier: float) -> float:
+    """Apply a format multiplier to guessing odds, preserving the effect of option count."""
+    if odds_multiplier == 1.0 or base in (0.0, 1.0):
+        return base
+    scaled_odds = base * odds_multiplier
+    return scaled_odds / (1.0 - base + scaled_odds)
 
 
 def item_params(question_id: str, difficulty: float | None, fmt: str | None, n_options: int | None,
                 cfg: Config) -> ItemParams:
-    return ItemParams(question_id, cfg.a_default, to_b(difficulty, cfg), guess_floor(fmt, n_options, cfg), fmt or "")
+    a = cfg.a_by_format.get(fmt or "", cfg.a_default)
+    return ItemParams(question_id, a, to_b(difficulty, cfg), guess_floor(fmt, n_options, cfg), fmt or "")
 
 
 def b_ref(skill_bs: list[float], course_bs: list[float]) -> float:

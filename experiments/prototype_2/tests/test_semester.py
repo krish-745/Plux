@@ -1,11 +1,14 @@
 """Exercise the public planner API against the imported curriculum and real CP-SAT."""
 
 from datetime import timedelta
+from types import SimpleNamespace
 
 import pytest
 
 from experiments.prototype_2.engine import Engine
 from experiments.prototype_2.onboarding import Onboarding
+from experiments.prototype_2.prior import CourseGrade
+from experiments.prototype_2.semester import SemesterConstraints, recommend_minors
 from experiments.prototype_2.tests.conftest import T0
 
 
@@ -115,6 +118,126 @@ def test_approved_extra_ignores_legacy_contact_hours_cap(pg):
     student.save_facts("s", later, constraints={"semester_plan": options})
     capped = student.semester_plan("s", later, placements={"CSX39_AIDS": 5})
     assert capped["semesters"] == with_extra["semesters"]
+
+
+def test_minor_load_and_transcript_are_separate(pg):
+    student = Onboarding(Engine(pg))
+    major, minor = "CSX19", "CSX39_AIDS"
+    options = {
+        "approved_minor_additions": {5: {minor: "aids"}},
+        "offered_semesters": {minor: [5]},
+    }
+    student.save_facts("s", T0, programme="cse", semester=5, constraints={"semester_plan": options})
+    plan = student.semester_plan("s", T0, placements={minor: 5})
+    assert plan["minor_semesters"][5] == [minor]
+    assert major in plan["major_semesters"][5]
+    load = plan["load"][5]
+    assert load["credits"] == load["major_credits"] + load["minor_credits"]
+
+    later = T0 + timedelta(days=1)
+    student.save_facts("s", later, grades=[CourseGrade(major, 0.8, later), CourseGrade(minor, 0.9, later, "aids")])
+    records = student.transcripts("s", later)
+    assert [row["course_id"] for row in records["major"]["courses"]] == [major]
+    assert [row["course_id"] for row in records["minor"]["courses"]] == [minor]
+    assert records["major"]["earned_credits"] > 0
+    assert records["minor"]["earned_credits"] == load["minor_credits"]
+    assert minor not in student.semester_plan("s", later)["semesters"][5]
+    with pytest.raises(ValueError, match="different transcript"):
+        student.save_facts("s", later, grades=[CourseGrade(minor, 0.9, later)])
+
+
+@pytest.mark.parametrize(
+    "term, exception, offered, placed",
+    [(4, False, None, True), (5, False, None, False), (5, True, None, True), (5, True, False, False)],
+)
+def test_minor_semester_requires_an_approved_exception(pg, term, exception, offered, placed):
+    student = Onboarding(Engine(pg))
+    course = "HSX18"
+    options = {
+        "approved_minor_additions": {term: {course: "business-studies"}},
+        "approved_minor_semester_exceptions": {term: [course]} if exception else {},
+    }
+    if offered is not None:
+        options["offered_semesters"] = {course: [term] if offered else []}
+    student.save_facts("s", T0, programme="cse", semester=4, constraints={"semester_plan": options})
+    plan = student.semester_plan("s", T0, placements={course: term})
+    assert (course in plan["minor_semesters"][term]) == placed
+    assert bool(plan["minor_semester_conflicts"]) == (term != 4 and not exception)
+
+
+@pytest.mark.parametrize(
+    "rejected, selected", [([], ["PHX103"]), (["PHX103"], ["PHX101"]),
+                           (["PHX101", "PHX103"], [])],
+)
+def test_physics_minor_chooses_the_best_available_course(pg, monkeypatch, rejected, selected):
+    student = Onboarding(Engine(pg))
+    pg.execute(
+        """INSERT INTO p2_minor_course_goal_weight (course_id, goal_id, weight, skill_weights, source)
+           VALUES ('PHX101', 'goal', 0.25, '{"optics": 0.25}', 'curated'),
+                  ('PHX103', 'goal', 1.0, '{"lasers": 1.0}', 'curated')"""
+    )
+    monkeypatch.setattr(student, "skill_maps", lambda *_: [
+        SimpleNamespace(goal_id="goal", goal_name="Goal", entries=[
+            SimpleNamespace(skill_id="lasers", weight=1.0, group="ready"),
+            SimpleNamespace(skill_id="optics", weight=0.25, group="ready"),
+        ]),
+    ])
+    options = {
+        "admitted_minor_id": "physics",
+        "offered_semesters": {"PHX106": [], "PHX108": [], "PHX109": []},
+        "rejected_courses": rejected,
+    }
+    student.save_facts("s", T0, programme="cse", semester=3, constraints={"semester_plan": options})
+    plan = student.semester_plan("s", T0)
+    assert plan["minor_semesters"][3] == ["EPX100"]
+    assert plan["minor_semesters"][4] == ["EPX102"]
+    assert plan["minor_semesters"][5] == ["EPX105"]
+    assert plan["minor_semesters"][6] == selected
+    assert plan["minor_choices"]["physics_semester_6"]["selected"] == selected
+    assert plan["minor_semesters"][7] == ["PHX107"]
+    if not selected:
+        choice = plan["minor_choices"]["physics_semester_6"]
+        assert choice["status"] == "unfilled"
+        assert "cannot be filled" in choice["message"]
+
+
+def test_admitted_minor_preserves_completed_courses_and_reports_blocked_requirements(pg):
+    student = Onboarding(Engine(pg))
+    student.save_facts(
+        "s", T0, programme="cse", semester=4,
+        grades=[CourseGrade("CBX100", 0.8, T0, "chemical-engineering")],
+        constraints={"semester_plan": {
+            "admitted_minor_id": "chemical-engineering",
+            "approved_minor_semester_exceptions": {6: ["CBX102"]},
+            "offered_semesters": {"CBX102": [6]},
+            "rejected_courses": ["CBX103"],
+        }},
+    )
+    plan = student.semester_plan("s", T0)
+    assert plan["minor_required_courses"]["CBX100"]["status"] == "completed"
+    assert plan["minor_required_courses"]["CBX103"]["status"] == "unfilled"
+    assert plan["minor_semesters"][4] == ["CBX101"]
+    assert plan["minor_semesters"][5] == ["CBX104"]
+    assert plan["minor_semesters"][6] == ["CBX102"]
+    assert plan["load"][4]["minor_credits"] == 3.5
+    assert all(not set(codes).intersection(plan["major_semesters"][term])
+               for term, codes in plan["minor_semesters"].items())
+
+
+def test_minor_recommendations_use_goal_weights_without_assuming_admission(pg):
+    pg.execute(
+        """INSERT INTO p2_minor_course_goal_weight (course_id, goal_id, weight, skill_weights, source)
+           VALUES ('CSX06', 'goal', 1.0, '{"algorithms": 1.0}', 'curated'),
+                  ('CSX08', 'goal', 0.7, '{"ai": 0.7}', 'curated'),
+                  ('HSX43', 'goal', 0.25, '{"statistics": 0.25}', 'curated')"""
+    )
+    weights = {"algorithms": 1.0, "ai": 0.7, "statistics": 0.25}
+    options = SemesterConstraints(cpi=8)
+    ranked = recommend_minors(pg, "goal", "me", weights, options)
+    assert [row["minor_id"] for row in ranked] == [
+        "computer-science-and-engineering", "ai-and-data-science", "financial-analytics",
+    ]
+    assert recommend_minors(pg, "goal", "me", weights, SemesterConstraints(admitted_minor_id="physics")) == []
 
 
 
