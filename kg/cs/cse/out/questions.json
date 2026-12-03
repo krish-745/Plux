@@ -3125,7 +3125,7 @@
   {
     "question_id": "q_csx02_ese2024_cf66a9_39",
     "parent_node_id": "CSX02_M2",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "c_operator_precedence"
     ],
@@ -4704,7 +4704,7 @@
   {
     "question_id": "q_csx03_mse2025_512892_6",
     "parent_node_id": "CSX03_M4",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "stack_operations",
       "stack_implementations"
@@ -26549,7 +26549,7 @@
   {
     "question_id": "q_csx07_mse_bf2d6a_1_a",
     "parent_node_id": "CSX07_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "floating_point_ieee754"
     ],
@@ -30607,7 +30607,7 @@
   {
     "question_id": "q_csx09_mse2013_d80f30_4",
     "parent_node_id": "CSX09_M4",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "permutations_combinations",
       "sum_product_rules",
@@ -30843,7 +30843,7 @@
   {
     "question_id": "q_csx09_mse2015_90551b_6_e",
     "parent_node_id": "CSX09_M3",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "set_operations",
       "modelling_with_recurrences"
@@ -33226,7 +33226,7 @@
   {
     "question_id": "q_csx16_mse_2758d1_2_i_b",
     "parent_node_id": "CSX07_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "binary_arithmetic"
     ],
@@ -33688,7 +33688,7 @@
   {
     "question_id": "q_csx19_ese_fc7618_3",
     "parent_node_id": "CSX19_M7",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "demand_paging"
     ],
@@ -34140,7 +34140,7 @@
   {
     "question_id": "q_csx20_mse2016_bfb8cc_1_d",
     "parent_node_id": "CSX20_M1",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "delay_throughput"
     ],
@@ -34381,7 +34381,7 @@
   {
     "question_id": "q_csx20_other_3eb3fa_10",
     "parent_node_id": "CSX58_M5",
-    "question_type": "numeric",
+    "question_type": "short",
     "tested_micro_skills": [
       "rsa_details",
       "modular_arithmetic_ops"

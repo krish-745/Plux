@@ -161,7 +161,7 @@ def remember_plux(client, sid: str, word: str, **kw) -> dict:
 def live_plux_memory(sid: str, word: str) -> bool:
     from prototype.api.plux.ledger import DEFAULT
 
-    return word in json.dumps(DEFAULT.memories(sid)).lower()
+    return word in json.dumps(DEFAULT.memories(sid), default=str).lower()
 
 
 def plux_privacy(client, a: str, b: str) -> tuple[dict, dict]:

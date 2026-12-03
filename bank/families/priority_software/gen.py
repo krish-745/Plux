@@ -462,7 +462,7 @@ def generate(seed=0):
              for index, exercise in enumerate(builder(), start=1)]
     if problems := check_spread(items):
         raise ValueError(problems)
-    return items
+    return sorted(items, key=lambda item: item["id"])
 
 
 if __name__ == "__main__":

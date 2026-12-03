@@ -10,8 +10,12 @@ from typing import Any
 
 from prototype.api import memory  # the base's memory rules (N2): types, the gate
 
+import logging
+
 from . import kgdata, lanes, modality, progress_view, roleplay, switch
-from .ledger import recall as recall_memories
+
+log = logging.getLogger(__name__)
+NOTES_K = 4  # passages per search: the Professor's search tool asks for 4 too (prototype/api/tools.py)
 
 ERRORS = ("not_found", "blocked", "unsupported", "gated", "timeout", "refused")
 # llm_v2_c §10 plus the notebook kinds (Q-NB-TOOL)
@@ -141,8 +145,18 @@ class Ctx:
     session: Any = None                        # the live role play (roleplay.Session), for end_roleplay
     staged: list[dict] = field(default_factory=list)
     shows: list[dict] = field(default_factory=list)
-    cites: list[str] = field(default_factory=list)
     rehearsed: list[str] = field(default_factory=list)  # G-7: goals costed this turn, recorded once it commits
+    ledger: Any = None                         # T228: where memory lives (ledger.StoreLedger in the app)
+    passages: dict[str, dict] = field(default_factory=dict)  # T228: this turn's searched passages by id, for cites
+    _vectors: dict[str, Any] = field(default_factory=dict)   # one embedding per text per turn
+
+    def vector(self, text: str) -> list[float] | None:
+        """The text's embedding, made once per turn (None with vectors off): vectors.message_vector, never stored."""
+        if text not in self._vectors:
+            from prototype.api import vectors
+
+            self._vectors[text] = vectors.message_vector(self.student_id, text)[0]
+        return self._vectors[text]
 
 
 def run(name: str, args: dict, c: Ctx) -> dict:
@@ -203,32 +217,60 @@ def _start_check(a: dict, c: Ctx) -> dict:
     return {"check_id": f"chk-{len(c.staged)}", "n_items": 3, "unit": unit}
 
 
+def _profile(student_id: str) -> Any:
+    """The student's profile for the graph scope (retrieve.graphs_for); {} (the CS graph) when there is none."""
+    from prototype.api import engine
+
+    try:
+        return engine.world().profile(student_id) or {}
+    except Exception:  # noqa: BLE001 - an unknown student still gets the default graph
+        return {}
+
+
 def _search_notes(a: dict, c: Ctx) -> dict:
-    notes = kgdata.search_notes(a["query"], a["card"])
-    c.cites += [n["id"] for n in notes]
+    """T228: the decided retrieval, the Professor's: graph first, word and meaning search fused (RRF), floors, cite
+    the best page (retrieval_port.passages over kb). The port falls back to word match itself when vectors are off or
+    kb fails. Each passage carries its `sources` (page cites); the reply cites passages as [id]."""
+    from prototype.api import retrieval_port
+
+    try:
+        notes = retrieval_port.passages(_profile(c.student_id), a["query"], NOTES_K, qvec=c.vector(a["query"]))
+    except Exception:  # noqa: BLE001 - a failed search is said, not guessed around
+        log.warning("plux search_notes failed", exc_info=True)
+        return error("timeout", what="notes")
+    for n in notes:
+        c.passages.setdefault(str(n["id"]), n)
     return {"notes": notes, "untrusted": True}
 
 
 def _remember(a: dict, c: Ctx) -> dict:
     if c.lane == "offrecord":
         return error("refused", reason="this chat is off the record")
-    clean, why = memory.check(a["type"], a["name"], a["description"], a["body"] or "")
-    if not clean:
+    cand = {"type": a["type"], "name": a["name"], "description": a["description"], "body": a["body"] or ""}
+    clean, why = c.ledger.gate(c.student_id, cand) if c.ledger else memory.check(*cand.values())
+    if not clean:  # the base's gate: paused, health and secrets (T200), a forgotten fact (T154)
         return error("refused", reason=why)
     status = "proposed" if c.untrusted else "active"  # untrusted turns propose; the student taps to keep (04c §7)
-    _stage(c, "memory", status, **clean)
-    return {"status": status, "name": clean["name"]}
+    out = {"status": status, "name": clean["name"]}  # the commit adds the row's id
+    _stage(c, "memory", status, result=out, **clean)
+    return out
 
 
 def _recall(a: dict, c: Ctx) -> dict:
-    return {"memories": recall_memories(c.memories, a["query"] or "", a["ids"])[:3]}
+    query = a["query"] or ""
+    if c.ledger is None:
+        from .ledger import recall as recall_memories
+        return {"memories": recall_memories(c.memories, query, a["ids"])[:3]}
+    qvec = c.vector(query) if query.strip() and not a["ids"] else None
+    return {"memories": c.ledger.recall(c.student_id, query, a["ids"], qvec)[:3]}
 
 
 def _forget(a: dict, c: Ctx) -> dict:
     if not any(m["id"] == a["id"] for m in c.memories):
         return error("not_found", what="memory", id=a["id"])
-    _stage(c, "memory", "forgotten", id=a["id"])
-    return {"forgotten": a["id"]}
+    out = {"forgotten": a["id"]}
+    _stage(c, "memory", "forgotten", id=a["id"], result=out)
+    return out
 
 
 def _show_cards(a: dict, c: Ctx) -> dict:
