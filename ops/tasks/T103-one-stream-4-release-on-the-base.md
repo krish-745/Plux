@@ -37,3 +37,5 @@ updated: 2026-12-02
 **Replaces:** T030, T076, T071 (kept for history, marked superseded).
 
 3 Dec: product lead signed bank v51 (ed284d0d) as the one stream-4 release; merge at the tech lead window. ops/handoffs/2026-12-03-product-lead-stream4-signoff.md
+
+The [v38 verification handoff](../handoffs/2026-12-03-tech-1-t103.md) preserves the earlier comparison and links the branch audit.
