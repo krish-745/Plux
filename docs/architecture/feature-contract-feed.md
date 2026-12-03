@@ -1,6 +1,6 @@
 # Feature contract feed
 
-Base: `9deb8a30`
+Base: `9e518116`
 
 ## 1. Counts
 
@@ -426,6 +426,7 @@ Base: `9deb8a30`
 | POST | /api/onboarding/{draft_id}/check/skip | — | R-020 |
 | POST | /api/onboarding/{draft_id}/finish | — | — |
 | POST | /api/onboarding/{draft_id}/guide | request: GuideIn | — |
+| POST | /api/plux/turn | request: TurnBody | — |
 | POST | /api/professor/turn | request: TurnReq | R-107; R-188 |
 | POST | /api/professor/turn/stream | request: TurnReq | R-042 |
 | POST | /api/sim/{sid}/week | request: Sim | — |
@@ -554,6 +555,7 @@ Base: `9deb8a30`
 | POST | /api/onboarding/{draft_id}/ask |
 | POST | /api/onboarding/{draft_id}/finish |
 | POST | /api/onboarding/{draft_id}/guide |
+| POST | /api/plux/turn |
 | POST | /api/sim/{sid}/week |
 | POST | /api/students/{sid}/blocks/{topic}/answers |
 | POST | /api/students/{sid}/changes/{version}/feedback |
