@@ -21,4 +21,4 @@ Run by: ext_orch
 
 **Done when:** the test passes and the Quant journey's graph and bank steps in `evals/students/cards_deep_goals.yaml` pass.
 
-**Built (3 Dec, ext_orch):** Quant goal skills are connected and exact numeric keys served; 6 grading tests pass. The v56 recut over c96b348a's v55, and the live v46 → v56 upgrade that inserts the 3,349 restored CS IDs, wait on the DB. Branch `wbs/4.14-ext-combined` (52cce564) holds it, with question files identical to 5.27 `c96b348a`. DB checks pending: `/tmp/funda-orch-pl/DB-CHECKS-PENDING.txt`.
+**Built (3 Dec, ext_orch):** Quant goal skills are connected and exact numeric keys served; 6 grading tests pass. The v56 recut over c96b348a's v55, and the live v46 → v56 upgrade that inserts the 3,349 restored CS IDs, wait on the DB. Branch `wbs/4.14-ext-combined` (9faf86ee) holds it, with question files identical to 5.27 `c96b348a`. DB checks pending: `/tmp/funda-orch-pl/DB-CHECKS-PENDING.txt`.

@@ -21,4 +21,4 @@ Run by: ext_orch
 
 **Done when:** the test passes on all graphs, and T224 reports archive → held matched by sha256 instead of by name.
 
-**Built (3 Dec, ext_orch):** Registry fields are on every held source. 12,348 rows match the first zip by sha256; tech-1's 1,146 rows were recovered by hash. 13 tests pass. Branch `wbs/4.14-ext-combined` (52cce564) holds it, with question files identical to 5.27 `c96b348a`. DB checks pending: `/tmp/funda-orch-pl/DB-CHECKS-PENDING.txt`.
+**Built (3 Dec, ext_orch):** Registry fields are on every held source. 12,348 rows match the first zip by sha256; tech-1's 1,146 rows were recovered by hash. 13 tests pass. Branch `wbs/4.14-ext-combined` (9faf86ee) holds it, with question files identical to 5.27 `c96b348a`. DB checks pending: `/tmp/funda-orch-pl/DB-CHECKS-PENDING.txt`.

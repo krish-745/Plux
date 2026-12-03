@@ -23,4 +23,4 @@ Run by: ext_orch
 
 **Done when:** the test passes and T224 shows the Quant and UPSC rows with held, linked and licensed counts.
 
-**Built (3 Dec, ext_orch):** 12 Quant sources (135 files) loaded into CS. 177 of 240 goal_quant skills have external material; 63 are listed in `/tmp/funda-ext/out/B3/quant_skill_without_external_material.txt`. 582 UPSC sources staged in `kg/upsc/ext`, which nothing serves until a graph owns UPSC. Branch `wbs/4.14-ext-combined` (52cce564) holds it, with question files identical to 5.27 `c96b348a`. DB checks pending: `/tmp/funda-orch-pl/DB-CHECKS-PENDING.txt`.
+**Built (3 Dec, ext_orch):** 12 Quant sources (135 files) loaded into CS. 177 of 240 goal_quant skills have external material; 63 are listed in `/tmp/funda-ext/out/B3/quant_skill_without_external_material.txt`. 582 UPSC sources staged in `kg/upsc/ext`, which nothing serves until a graph owns UPSC. Branch `wbs/4.14-ext-combined` (9faf86ee) holds it, with question files identical to 5.27 `c96b348a`. DB checks pending: `/tmp/funda-orch-pl/DB-CHECKS-PENDING.txt`.
