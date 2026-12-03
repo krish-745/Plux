@@ -43,11 +43,11 @@ A plain re-export is not safe. The export's content guard (`kg/load_pg.py:433-49
 | Migrations | `020_project_note_sources` and `020_upload_queue` share a number but touch different tables and sort deterministically (`kb/src/kb/db.py:51` applies `sorted(*.sql)`, no tracking table). `021_student_items` widens the `origin` and `source` checks to supersets of the base's. No renumber needed. |
 | `evals.retrieval_port` | Not at the bar here. See section 6. |
 
-The continuation ran the wider suites against the pinned base. See section 10 for results and the API time limit.
+The continuation ran the wider suites against the pinned base. Section 10 records the initial results and section 11 gives the completed API comparison.
 
 ## 5. Review status
 
-Questions carry `trust` and the picker filters on it. Notes and goals do not carry status into Postgres. The analysis and the change that would close it are in `ARCHITECTURE.md` section 3, last rule. The tech lead reviews this seam.
+Questions carry `trust` and the picker filters on it. Notes and goals do not carry status into Postgres. The analysis and proposed change are in the review-status paragraph in `ARCHITECTURE.md`, under Engine and data. The tech lead reviews this seam.
 
 ## 6. Retrieval
 
@@ -62,10 +62,9 @@ The first comparison had intermittent embedding failures (R5 in `audit-2026-12-0
 
 ## 7. Open before merging
 
-- Retrieval scored 67/86 at the shipped floors, below T103's 72/86 bar. The tech lead and retrieval owner review the release gate and the existing `g032` crowding finding.
+- Retrieval scored 67/86 at the shipped floors, below T103's 72/86 bar. The tech lead and retrieval owner decide whether to require a passing rerun or approve a release exception. The branch's additional miss is `g032`.
 - The real regen reached the seed tests after completing graph, seed, vector, gate and release phases. The isolated seed checks confirmed graph parity and reproduced the pre-existing byte-for-byte round-trip failure (section 10).
-- The focused API comparison and failure replay are complete. Full API suite totals remain open after both runs hit the 12-minute per-suite limit.
-- A fresh fetch confirmed that `origin/wbs/6.4-unified-backend` still points to `9deb8a30`, already included via `25aa80e0`.
+- The API comparison covered every collected test ID on both trees. The failures that remain on the T103 branch all reproduced on the pinned base (section 11).
 - T104 (Codex v38) builds on this tree and starts after the merge.
 
 ## 8. Rollback
@@ -99,7 +98,7 @@ The comparison used the release worktree and the detached `pre-t103/base` at `a2
 | `kb/tests` | Initial run stopped after 86 passes. Split reruns completed the remaining ten ingest tests, 154 tests outside ingest, seed and trust, the isolated seed tests and both trust tests. Only the byte-for-byte seed round-trip failed. | 112 passed, 3 failed. The isolated reruns confirmed the two seed failures and both trust tests passed. |
 | Isolated `test_seed.py` | 13 passed, 1 failed | 12 passed, 2 failed |
 | Focused API checks for priority upgrades, course notes, graph adapter and retrieval port | 31 passed, 1 failed | 31 passed, 1 failed |
-| Full API suite | At 12 minutes, 48 passed, 3 failed, 1 skipped. All three failures reproduced on the pinned base. | Stopped at 12 minutes with no suite total. Failure replay reproduced all three errors. |
+| Initial monolithic API run | At 12 minutes, 48 passed, 3 failed, 1 skipped. All three failures reproduced on the pinned base. | Stopped at 12 minutes with no suite total. Failure replay reproduced all three errors. |
 
 The branch regression was in `_load_priority_items`. The v38 seed carries all 300 `priority_remaining` items, including 121 proposed items. The v37 upgrade treated all 300 as its 179-item batch and raised `ValueError: v37 additions differ from the packaged priority batch`. The fix selects the IDs in the pinned batch manifest. Both historical API upgrade tests and the family trust test passed. The 179 checked items and 121 proposed items retained their tiers and all rows stayed in the seed.
 
@@ -157,3 +156,17 @@ The first pinned-base retry group finished with five passes and three assessment
 The pinned-base flagging and tracing replay finished with 8 passes and 1 skip after creating the expected scratch database and loading its schema. Three pinned-base retry groups rejected their selected speech test IDs because the harness normalized backslashes inside the parameters. The harness now normalizes only the file path. A separate pinned-base speech replay covers those 24 missing IDs. Branch batch eighteen passed all 3 tests and collected 1,093 test IDs. The branch queued 46 IDs for serial retries and still needs its flagging and tracing replay.
 
 The integration base advanced again to `695cb3a9`. The detached merge preview resolved one conflict in `course_changes.py`. It uses the base's shared `refresh_readers()` for both course changes and reset, with T103's removal of the obsolete ingest cache call. The preview preserved the tracked bank, graph, KB and seed trees byte-for-byte. All 75 incoming Python files parsed. The refreshed reset and course-change checks remain pending.
+
+## 11. Completed API comparison
+
+Ran 18 scheduled branch batches and 17 pinned-base batches serially. The comparison used the T103 code at `a97bb2d0` and the unchanged `pre-t103/base` at `a25d2c3f`. Checked the final logs against independent pytest collections on each tree. Replays supplied terminal outcomes for every collected ID, including the remaining speech cases after the retry harness was corrected. Module-level skips excluded by pytest collection are outside these per-ID totals.
+
+| API result | T103 branch | Pinned base |
+| --- | ---: | ---: |
+| Collected and accounted for | 1,093 | 1,028 |
+| Passed | 1,050 | 986 |
+| Failed | 16 | 17 |
+| Expected failures | 18 | 18 |
+| Skipped | 9 | 7 |
+
+The 16 branch failures all failed on the pinned base. The additional pinned-base failure is the guide fallback `COVERED` error, which passed on the branch. All five flagging fixture errors cleared on both trees when replayed with the expected scratch database name. The tracing-off test passed on both trees after the test fixture prepared the scratch schema. The base speech replay passed all 35 tests. All three score-replay failures from the first retry group matched the `World.path` error on both trees.
