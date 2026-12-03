@@ -2,6 +2,8 @@
 
 import hashlib
 import json
+import os
+import pathlib
 import re
 import shutil
 import subprocess
@@ -65,14 +67,19 @@ def git(*args):
 
 
 def read_release(commit):
-    paths = git("ls-tree", "-r", "--name-only", commit, "seed_data/kg", "kg", "bank/out", "bank/receipts").splitlines()
+    paths = git("ls-tree", "-r", "--name-only", commit, "seed_data/kg", "kg", "bank/out", "bank/receipts",
+                "bank/mocks", "bank/scripts").splitlines()
     releases = {int(match[1]): path for path in paths if (match := re.fullmatch(r"kg/releases/bank_v(\d+)\.json", path))}
     if not releases:
         raise ValueError("The release ref has no packaged bank manifest")
     manifest = releases[max(releases)]
     needed = [path for path in paths if path in RECEIPTS or path in {manifest, "kg/release.py"} or re.fullmatch(
         r"seed_data/kg/[^/]+/[^/]+\.json|bank/out/[^/]+\.jsonl|kg/[^/]+/keys(?:_disputed)?\.json|"
-        r"kg/gates/[^/]+\.(?:py|json)|kg/[^/]+/[^/]+/(?:courses/[^/]+\.json|out/graph\.json)", path
+        r"kg/gates/[^/]+\.(?:py|json)|kg/[^/]+/[^/]+/(?:courses/[^/]+\.json|out/graph\.json)|"
+        # v55+: release.py hashes the Studio assessment files too (STUDIO_ASSESSMENTS)
+        r"bank/mocks/(?:blueprints/goal_designer\.json|build\.py)|"
+        r"bank/scripts/(?:design_ranges/(?:check\.py|schema\.json|tasks\.json)|flows/first_version/(?:harness\.py|schema\.json)|"
+        r"flows/first_version_briefs\.json|framing_cases/(?:check\.py|cases_[^/]+\.json))", path
     )]
     with TemporaryDirectory(prefix="t123-release-") as temp:
         root = Path(temp)
@@ -140,7 +147,17 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _posix_relative_paths():
+    """kg/release.py (v55+) hashes str(path.relative_to(ROOT)), so Windows backslashes change the hash.
+    Releases are cut with "/" paths; match them here until stream 4 uses as_posix() (T196 note)."""
+    if os.sep == "/":
+        return
+    original = pathlib.WindowsPath.relative_to
+    pathlib.WindowsPath.relative_to = lambda self, *a, **k: pathlib.PurePosixPath(original(self, *a, **k).as_posix())
+
+
 def measure(commit, manifest_path):
+    _posix_relative_paths()
     seed = dq.load_seed()
     judged = dq.judge_bank()
     evidence = dq.collect(seed, judged, include_human_audit=False)
