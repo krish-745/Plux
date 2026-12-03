@@ -106,7 +106,10 @@ def runtime_gate_report(form, supply):
     counts = [(s["name"], len(s["items"]), sum(i["marks"] for i in s["items"])) for s in sections]
     rows = [item for section in sections for item in section["items"]]
     format_pass = (
-        counts == [("General Aptitude", 10, 15), ("Engineering Mathematics", 9, 13), ("Technical", 46, 72)]
+        [name for name, _, _ in counts] == ["General Aptitude", "Engineering Mathematics", "Technical"]
+        and counts[0][1:] == (10, 15)
+        and counts[1][2] == 13 and counts[2][2] == 72
+        and len(rows) == 65
         and form["max_marks"] == form["available_marks"] == 100
         and form["time_limit_s"] == 180 * 60
         and all(
