@@ -6,11 +6,15 @@ refused with a plain message and changes nothing.
 
 Edits cover a student's profile, a score, a course, a question and an academic record.
 
-Edits made in the database viewer (Adminer) bypass this API, and the planner's graph lives in memory. So a trigger on
-kg_courses, kg_questions and kg_answers queues each changed value in `p1_edit_queue` (skipped for this module's own
-writes), and `sync()` reprocesses the queue on the next admin read: the same validation, the same re-plan, the same
-audit row. A value that fails validation is put back. The academic-record viewer uses the engine's
-academic_record_current view and a student-scoped queue, with the same validation and replan as the record API.
+Edits made in the database viewer (Adminer) bypass this API, and the planner's graph and the students' beliefs and
+plans are derived in memory. So triggers queue each changed value in `p1_edit_queue` (skipped for this module's and the
+engine's own writes, which set `funda.api_edit`): kg_courses (name, credits), kg_questions (text), kg_answers (key),
+and, since the engine store moved to Postgres (6.4), engine.students (profile_json) and engine.evidence_log
+(payload_json, a score). Every API request first checks the queue (`sync_pending`, one indexed query) and, when
+something is open, `sync()` reprocesses it before the request reads anything: the same validation, the same re-plan,
+the same audit row as the API path. A value that fails validation is put back (T186). Academic-record viewer edits use
+the `academic_record_current` view and a student-scoped queue, with the same validation and replan as the record API
+(T198).
 
 A reset (admin) restores the engine's own state. Edits written to the kg_* tables are undone by `sync()` too: it
 sees that the engine's log no longer holds the edit and writes the `before` value back.
@@ -91,6 +95,28 @@ DROP TRIGGER IF EXISTS p1_kg_answers_edit ON kg_answers;
 CREATE TRIGGER p1_kg_answers_edit AFTER UPDATE ON kg_answers FOR EACH ROW EXECUTE FUNCTION p1_kg_edit_queue('answer');
 """
 
+# T186: the engine's store (schema `engine`, 6.4) holds the profiles and the scores. The engine writes through pgshim,
+# whose connections set funda.api_edit, so only an outside write (the viewer) is queued. TG_ARGV: (key column, value
+# column); NEW is read as jsonb because PL/pgSQL can't name a column one of the two tables lacks. `SET search_path FROM
+# CURRENT` pins the queue's schema: Adminer sets its own search_path when you browse schema `engine`.
+ENGINE_TRIGGERS = """
+CREATE OR REPLACE FUNCTION p1_engine_edit_queue() RETURNS trigger SET search_path FROM CURRENT AS $f$
+DECLARE o jsonb := to_jsonb(OLD); n jsonb := to_jsonb(NEW);
+BEGIN
+  IF coalesce(current_setting('funda.api_edit', true), '') = 'on' THEN RETURN NEW; END IF;
+  INSERT INTO p1_edit_queue (table_name, row_id, col, old_value, new_value)
+  VALUES (TG_TABLE_SCHEMA || '.' || TG_TABLE_NAME, n->>TG_ARGV[0], TG_ARGV[1], o->>TG_ARGV[1], n->>TG_ARGV[1]);
+  RETURN NEW;
+END $f$ LANGUAGE plpgsql;
+DROP TRIGGER IF EXISTS p1_engine_students_edit ON engine.students;
+CREATE TRIGGER p1_engine_students_edit AFTER UPDATE OF profile_json ON engine.students FOR EACH ROW
+  WHEN (OLD.profile_json IS DISTINCT FROM NEW.profile_json) EXECUTE FUNCTION p1_engine_edit_queue('student_id', 'profile_json');
+DROP TRIGGER IF EXISTS p1_engine_evidence_edit ON engine.evidence_log;
+CREATE TRIGGER p1_engine_evidence_edit AFTER UPDATE OF payload_json ON engine.evidence_log FOR EACH ROW
+  WHEN (OLD.payload_json IS DISTINCT FROM NEW.payload_json) EXECUTE FUNCTION p1_engine_edit_queue('event_id', 'payload_json');
+"""
+ENGINE_TRIGGER_NAMES = ("p1_engine_students_edit", "p1_engine_evidence_edit")
+
 _lock = threading.RLock()
 _state = {"kg": None, "at": 0.0}
 SYNC_EVERY = 1.0  # seconds: how often an admin read looks at the queue
@@ -121,6 +147,39 @@ def _refresh_caches() -> None:
     kg_read._ROWS = None
     kg_read.course_names.cache_clear()
     onboarding._items_by_micro.cache_clear()
+
+
+def _ensure_engine_triggers() -> None:
+    """Install the engine-table triggers when they are missing: the engine schema appears after db.migrate, and a reset
+    drops and rebuilds its tables (and their triggers). One catalogue read when they are there."""
+    with db.cursor() as cur:
+        cur.execute("SELECT to_regclass('engine.students') IS NOT NULL AND to_regclass('engine.evidence_log') IS NOT NULL AS ok, "
+                    "(SELECT count(*) FROM pg_trigger WHERE NOT tgisinternal AND tgname = ANY(%s)) AS n",
+                    (list(ENGINE_TRIGGER_NAMES),))
+        r = cur.fetchone()
+    if r["ok"] and r["n"] < len(ENGINE_TRIGGER_NAMES):
+        with db.connect(autocommit=False) as conn:
+            conn.execute(ENGINE_TRIGGERS)
+            conn.commit()
+
+
+def sync_pending() -> None:
+    """Called before every API request (main.py): one indexed query; the full sync only when a viewer edit is waiting,
+    so the request reads the new value. Never raises."""
+    try:
+        with db.cursor() as cur:
+            cur.execute("SELECT EXISTS (SELECT 1 FROM p1_edit_queue WHERE processed_at IS NULL) AS pending, "
+                        "(SELECT count(*) FROM pg_trigger WHERE NOT tgisinternal AND tgname = ANY(%s)) AS n",
+                        (list(ENGINE_TRIGGER_NAMES),))
+            r = cur.fetchone()
+        if r["n"] < len(ENGINE_TRIGGER_NAMES):
+            _ensure_engine_triggers()
+        if r["pending"]:
+            sync(force=True)
+    except Exception:  # noqa: BLE001 - a request must not fail because the queue check did
+        import logging
+
+        logging.getLogger("funda.admin_edit").exception("sync_pending failed")
 
 
 # ---------------------------------------------------------------- the audit log
@@ -187,6 +246,42 @@ def _known(w: World, sid: str) -> None:
         raise HTTPException(404, f"unknown student {sid}")
 
 
+def _profile_problem(w: World, sid: str, changes: dict) -> str | None:
+    """Why a profile change can't be made, or None. Shared by the API and the database viewer (T186)."""
+    if not changes:
+        return "Nothing to change: send at least one of goal_id, weekly_hours_available, year, self_declared_skills."
+    hrs = changes.get("weekly_hours_available")
+    if hrs is not None and not (math.isfinite(hrs) and 0 < hrs <= 80):
+        return "Weekly hours must be above 0 and at most 80."
+    if "year" in changes and not 1 <= changes["year"] <= (w.profile(sid).last_semester + 1) // 2:
+        return f"Year must be between 1 and {(w.profile(sid).last_semester + 1) // 2}."
+    if "current_semester" in changes and not 1 <= changes["current_semester"] <= w.profile(sid).last_semester:
+        return f"Semester must be between 1 and {w.profile(sid).last_semester}."
+    if "remaining_open_electives" in changes and not 0 <= changes["remaining_open_electives"] <= 10:
+        return "Elective slots left must be between 0 and 10."
+    if "current_semester" in changes and "year" in changes:
+        return "Send a semester or a year, not both."
+    goals = w.buddy.kg.goals
+    if "goal_id" in changes and changes["goal_id"] not in goals:
+        return f"Unknown goal {changes['goal_id']!r}. Goals: {', '.join(sorted(goals))}."
+    sk = changes.get("self_declared_skills")
+    if sk is not None:
+        bad = sorted(k for k in sk if k not in w.buddy.kg.micro)
+        if bad:
+            return f"Not a topic in the catalogue: {', '.join(bad[:5])}."
+        if any(not 0 <= v <= 1 for v in sk.values()):
+            return "A claimed level is between 0 and 1."
+    old = w.profile(sid)
+    if all(getattr(old, k) == v for k, v in changes.items()):
+        return "That is already how the profile is. Nothing changed."
+    return None
+
+
+def _profile_what(sid: str, changes: dict, out: dict) -> str:
+    return "Profile of " + sid + ": " + "; ".join(
+        f"{k.replace('_', ' ')} {_short(out['before'][k])} to {_short(out['after'][k])}" for k in changes)
+
+
 @router.patch("/edit/student/{sid}")
 def edit_student(sid: str, body: ProfileEdit) -> dict:
     """Change a student's goal, weekly hours, year or claimed skills. She is re-planned with the admin-edit reason."""
@@ -195,40 +290,16 @@ def edit_student(sid: str, body: ProfileEdit) -> dict:
         sync(w)
         _known(w, sid)
         changes = body.model_dump(exclude_none=True)
-        if not changes:
-            _refuse("Nothing to change: send at least one of goal_id, weekly_hours_available, year, self_declared_skills.")
-        hrs = changes.get("weekly_hours_available")
-        if hrs is not None and not (math.isfinite(hrs) and 0 < hrs <= 80):
-            _refuse("Weekly hours must be above 0 and at most 80.")
-        if "year" in changes and not 1 <= changes["year"] <= (w.profile(sid).last_semester + 1) // 2:
-            _refuse(f"Year must be between 1 and {(w.profile(sid).last_semester + 1) // 2}.")
-        if "current_semester" in changes and not 1 <= changes["current_semester"] <= w.profile(sid).last_semester:
-            _refuse(f"Semester must be between 1 and {w.profile(sid).last_semester}.")
-        if "remaining_open_electives" in changes and not 0 <= changes["remaining_open_electives"] <= 10:
-            _refuse("Elective slots left must be between 0 and 10.")
-        if "current_semester" in changes and "year" in changes:
-            _refuse("Send a semester or a year, not both.")
-        goals = w.buddy.kg.goals
-        if "goal_id" in changes and changes["goal_id"] not in goals:
-            _refuse(f"Unknown goal {changes['goal_id']!r}. Goals: {', '.join(sorted(goals))}.")
-        sk = changes.get("self_declared_skills")
-        if sk is not None:
-            bad = sorted(k for k in sk if k not in w.buddy.kg.micro)
-            if bad:
-                _refuse(f"Not a topic in the catalogue: {', '.join(bad[:5])}.")
-            if any(not 0 <= v <= 1 for v in sk.values()):
-                _refuse("A claimed level is between 0 and 1.")
-        old = w.profile(sid)
-        if all(getattr(old, k) == v for k, v in changes.items()):
-            _refuse("That is already how the profile is. Nothing changed.")
+        problem = _profile_problem(w, sid, changes)
+        if problem:
+            _refuse(problem)
         try:
             out = w.admin_set_profile(sid, changes)
         except PlanInvalid as e:
             _refuse(f"Refused: with that change {sid} can't be planned ({str(e)[:160]}). The profile is as it was.")
         except Exception as e:  # noqa: BLE001
             _refuse(f"Refused: {str(e)[:200]}")
-        what = "Profile of " + sid + ": " + "; ".join(f"{k.replace('_', ' ')} {_short(out['before'][k])} to {_short(out['after'][k])}" for k in changes)
-        row = _audit(w, "admin", "student", sid, what, out["before"], out["after"], {sid: out["replan"]})
+        row = _audit(w, "admin", "student", sid, _profile_what(sid, changes, out), out["before"], out["after"], {sid: out["replan"]})
         return _result(row, {sid: out["replan"]})
 
 
@@ -570,6 +641,7 @@ def sync(w: World | None = None, force: bool = False) -> None:
         _state["at"] = now
         try:
             w = w or _world()
+            _ensure_engine_triggers()
             _revert_after_reset(w)
             _reapply_retired(w)
             _drain(w)
@@ -642,7 +714,8 @@ def _drain(w: World) -> None:
         try:
             _process(w, table, row_id, items)
         except Exception as e:  # noqa: BLE001
-            _audit(w, "database", "course" if table == "kg_courses" else "question", row_id,
+            kind = {"kg_courses": "course", "engine.students": "student", "engine.evidence_log": "score"}.get(table, "question")
+            _audit(w, "database", kind, row_id,
                    f"Edit in the database viewer to {table} {row_id}", None, None, {}, "refused",
                    f"Could not be applied: {type(e).__name__}: {str(e)[:160]}")
         with db.cursor() as cur:
@@ -652,6 +725,12 @@ def _drain(w: World) -> None:
 def _process(w: World, table: str, row_id: str, items: list[dict]) -> None:
     first = {i["col"]: i["old_value"] for i in reversed(items)}  # the oldest old value per column
     last = {i["col"]: i["new_value"] for i in items}  # the newest new value
+    if table == "engine.students":
+        _process_profile(w, row_id, first, last)
+        return
+    if table == "engine.evidence_log":
+        _process_score(w, row_id, first, last)
+        return
     if table == "kg_courses":
         row = next(iter(_course_rows(row_id)), None)
         if row is None:
@@ -705,3 +784,126 @@ def _process(w: World, table: str, row_id: str, items: list[dict]) -> None:
     replans = w.admin_replan(affected, f"admin edited question {qid}: " + ", ".join(parts) + " (made in the database viewer)")
     _audit(w, "database", "question", qid, f"Question {qid}: " + ", ".join(parts) + " (in the database viewer)",
            {c: first[c] for c in last}, {c: last[c] for c in last}, replans)
+
+
+# ---------------------------------------------------------------- T186: profiles and scores edited in the viewer
+
+PROFILE_FIELDS = set(ProfileEdit.model_fields)
+
+
+def _put_back(w: World, sql: str, args: tuple) -> None:
+    """Write the engine's table as the engine does (pgshim: the trigger stays quiet), on this thread's own connection,
+    so it can't wait on a write this thread hasn't committed."""
+    with w.lock:
+        w.store.db.rollback()
+        w.store.db.execute(sql, args)
+        w.store.db.commit()
+
+
+def _lower(msg: str) -> str:
+    m = msg.rstrip(".")
+    return m[:1].lower() + m[1:]
+
+
+def _process_profile(w: World, sid: str, first: dict, last: dict) -> None:
+    """The viewer changed engine.students.profile_json. Its own changes (oldest old value to newest new value) are
+    checked as edit_student checks them; the row is put back to the old values and the change is made through
+    World.admin_set_profile, so the re-plan, the reason and the audit row match the API path. A write the engine
+    made meanwhile (fields the viewer didn't touch) is kept."""
+    old_raw, new_raw = first["profile_json"], last["profile_json"]
+    old = json.loads(old_raw)  # written by the engine, so it parses
+    out: dict = {}
+    with w.lock:
+        row = w.store.db.execute("SELECT profile_json FROM students WHERE student_id=?", (sid,)).fetchone()
+        if row is None:
+            return  # the student is gone (a reset): nothing to apply
+        try:
+            new, cur = json.loads(new_raw), json.loads(row[0])
+            if not isinstance(new, dict) or not isinstance(cur, dict):
+                raise ValueError
+        except (TypeError, ValueError):
+            new = cur = None
+        touched = sorted(k for k in set(old) | set(new or {}) if new is None or old.get(k) != new.get(k))
+        if new is not None and not touched:
+            return  # the same values, written again (a reformatted save): nothing changed
+        restore = old_raw if cur is None else json.dumps(
+            {**{k: v for k, v in cur.items() if k in old}, **{k: old[k] for k in touched if k in old}})
+        problem, changes = None, {}
+        if new is None:
+            problem = "the profile must stay valid JSON"
+        elif [k for k in touched if k not in PROFILE_FIELDS]:
+            problem = ("only " + ", ".join(sorted(PROFILE_FIELDS)) + " can be changed here, not "
+                       + ", ".join(k for k in touched if k not in PROFILE_FIELDS))
+        elif [k for k in touched if new.get(k) is None]:
+            problem = "a profile field can't be emptied"
+        else:
+            try:
+                changes = ProfileEdit(**{k: new[k] for k in touched}).model_dump(exclude_none=True)
+            except Exception as e:  # noqa: BLE001 - a wrong type, as pydantic says it
+                problem = f"a value has the wrong type ({str(e).splitlines()[0][:120]})"
+        _put_back(w, "UPDATE students SET profile_json=? WHERE student_id=?", (restore, sid))
+        if problem is None:
+            p = _profile_problem(w, sid, changes)
+            problem = _lower(p) if p else None
+        if problem is None:
+            try:
+                out = w.admin_set_profile(sid, changes)  # on PlanInvalid it has put the old profile back itself
+            except PlanInvalid as e:
+                problem = f"with that change {sid} can't be planned ({str(e)[:160]})"
+            except Exception as e:  # noqa: BLE001
+                problem = str(e)[:200]
+    if problem:
+        _audit(w, "database", "student", sid, f"Edit to profile {sid} in the database viewer",
+               {k: old.get(k) for k in touched}, {k: new.get(k) for k in touched} if new is not None else new_raw,
+               {}, "refused", f"Put back: {problem}.")
+        return
+    _audit(w, "database", "student", sid, _profile_what(sid, changes, out) + " (in the database viewer)",
+           out["before"], out["after"], {sid: out["replan"]})
+
+
+def _process_score(w: World, event_id: str, first: dict, last: dict) -> None:
+    """The viewer changed engine.evidence_log.payload_json. Only raw_score may change, from 0 to 100, as edit_score
+    allows. The change goes through World.admin_edit_score: her beliefs are replayed and she is re-planned (T7)."""
+    old_raw, new_raw = first["payload_json"], last["payload_json"]
+    eid = int(event_id)
+    old = json.loads(old_raw)
+    sid, was = old["student_id"], float(old["raw_score"])
+    try:
+        new = json.loads(new_raw)
+        if not isinstance(new, dict):
+            raise ValueError
+    except (TypeError, ValueError):
+        new = None
+    problem, score, res = None, None, {}
+    if new is None:
+        problem = "the answer record must stay valid JSON"
+    elif {k: v for k, v in new.items() if k != "raw_score"} != {k: v for k, v in old.items() if k != "raw_score"}:
+        problem = "only raw_score can be changed here"
+    else:
+        try:
+            score = float(new.get("raw_score"))
+        except (TypeError, ValueError):
+            score = None
+        if score is None or not (math.isfinite(score) and 0 <= score <= 100):
+            problem = "a score is between 0 and 100"
+        elif score == was:
+            return  # the same score, written again
+    with w.lock:
+        if problem is None:
+            try:
+                res = w.admin_edit_score(sid, eid, score)
+            except Exception as e:  # noqa: BLE001 - PlanInvalid or another failure: put the score back, as edit_score does
+                problem = (f"with that score the plan can't be rebuilt ({str(e)[:160]})" if isinstance(e, PlanInvalid)
+                           else str(e)[:200])
+                w.store.db.rollback()
+                w.store.admin_edit_and_replay(sid, eid, was)
+        if problem:
+            _put_back(w, "UPDATE evidence_log SET payload_json=? WHERE event_id=?", (old_raw, eid))
+    if problem:
+        _audit(w, "database", "score", sid, f"Edit to score of answer {eid} in the database viewer",
+               {"event_id": eid, "score": was}, {"event_id": eid, "score": new.get("raw_score") if new else new_raw},
+               {}, "refused", f"Put back: {problem}.")
+        return
+    rp = {sid: {"status": "replanned" if res.get("changed") else "unchanged", "version": res.get("version")}}
+    _audit(w, "database", "score", sid, f"Score of answer {eid} for {sid}: {was:g} to {score:g} (in the database viewer)",
+           {"event_id": eid, "score": was}, {"event_id": eid, "score": score}, rp)
