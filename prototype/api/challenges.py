@@ -32,6 +32,7 @@ class Judgment(BaseModel):
 
 class DeckAnswer(Judgment):
     day: int = Field(ge=0)
+    hinted: StrictBool = False
 
 
 class GhostFinish(BaseModel):
@@ -205,6 +206,7 @@ def answer_daily(sid: str, body: DeckAnswer) -> dict:
             _reject(409, "card_not_in_deck")
         if qid not in row["results"]:
             result = row["results"][qid] = _grade(body, settings)
+            result["hinted"] = body.hinted
             _remember_judgments(row, [result])
             cur.execute(
                 "UPDATE p1_challenge_days SET results=%s, judgments=%s WHERE student_id=%s AND day=%s",

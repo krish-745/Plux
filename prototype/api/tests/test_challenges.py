@@ -144,6 +144,19 @@ def test_stop_preserves_results_and_holds_until_the_next_student_day(client, mon
     assert client.post(path, json=answer).json()["detail"]["reason"] == "day_changed"
 
 
+def test_daily_answer_persists_optional_hint_flag(client, monkeypatch):
+    enable(monkeypatch, "P1_DAILY_CHALLENGE")
+    deck = get_deck(client)
+    answer = {"day": deck["day"], "hinted": True, **correct_answer(deck["cards"][0])}
+    response = client.post(URL + "/daily/answers", json=answer)
+    assert response.status_code == 200, response.text
+    assert response.json()["result"]["hinted"] is True
+    with db.cursor() as cur:
+        cur.execute("SELECT results FROM p1_challenge_days WHERE student_id=%s AND day=0", (SID,))
+        results = cur.fetchone()["results"]
+    assert results[answer["question_id"]]["hinted"] is True
+
+
 def test_ghost_uses_server_time_and_only_prior_matching_completed_runs(client, monkeypatch):
     enable(monkeypatch, "P1_DAILY_CHALLENGE", "P1_GHOST_RUN")
     now = datetime(2026, 12, 3, tzinfo=timezone.utc)

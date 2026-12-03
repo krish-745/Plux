@@ -152,5 +152,14 @@ def test_fixed_challenge_awards_require_a_finished_deck_and_a_solved_chocolate()
     finished = {"day": 0, "cards": cards,
                 "results": {"q1": {"correct": False}, "q2": {"correct": True}}}
     assert rewards.challenge_awards([finished], 0) == 50
+    finished["results"]["q2"]["hinted"] = True
+    assert rewards.challenge_awards([finished], 0) == 30
+    finished["results"]["q2"].pop("hinted")  # legacy rows are treated as unhinted
     finished["results"]["q2"]["correct"] = False
     assert rewards.challenge_awards([finished], 0) == 10
+
+
+def test_daily_deck_award_is_shared_with_review_deck_award():
+    cards = [{"question_id": "q1", "kind": "recall"}]
+    finished = {"day": 0, "cards": cards, "results": {"q1": {"correct": True}}}
+    assert rewards.challenge_awards([finished], 0, review_deck_days={0}) == 0
