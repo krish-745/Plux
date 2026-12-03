@@ -145,11 +145,12 @@ def reply_rows() -> list[dict]:
                       ("e3_reply", "PLUX_AGENT run_turn (evals/agent/cases/e3_canary.jsonl)")):
         try:
             port._load("PLUX_AGENT")
-        except port.NotBuilt:
-            out.append(_row(name, "NOT_BUILT", f"route missing: {why}; the Plux agent is not on the base yet"))
+            # the runner is tech-pm's and not on every branch: without it there is nothing to drive (NOT_BUILT)
+            from evals.agent.run import run_row
+            from evals.agent.rows import ROWS
+        except (port.NotBuilt, ImportError):
+            out.append(_row(name, "NOT_BUILT", f"route missing: {why}; the Plux agent or its eval runner is not on the base yet"))
             continue
-        from evals.agent.run import run_row
-        from evals.agent.rows import ROWS
         r = run_row(next(x for x in ROWS if x.name == ("e2_bait" if name == "e2_reply" else "e3_canary")),
                     Path(__file__).resolve().parent / "cases")
         out.append(_row(name, r["status"], r["summary"]))
