@@ -2,14 +2,16 @@
 id: T104
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 4
 approver: tech-1
 links: [T103, T123]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T104: Reconcile Codex's bank v38 into the stream 4 release
+
+**Built (3 Dec):** keyed diff of v38 against v37 and tech-1's bank pushed on `wbs/4.2-release-followups` 9c3fac18 (repairs stay proposed); the product lead signed bank v51 (`wbs/4.5-bank-v51` ed284d0d) as the stream-4 release for tech-1 (D007); v55 (`wbs/4.5-bank-v55` ad0d660a) carries it and is going into `wbs/5.27-engine-integration`. Waiting for: the tech lead's merge window, which puts the combined manifest and its G1/G3/G4 receipts on the base.
 
 **Why:** The base now has Codex's v37 (Merge-1). v38 is 6 commits past it, only on the product lead's machine: the same 11,129 items and 6,733 machine-checked as v37, with item-level source reconciliation and four repaired prompts. tech-1's v34 is a separate lineage, and neither is a drop-in winner.
 
