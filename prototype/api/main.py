@@ -63,7 +63,7 @@ from prototype.api import (
 from prototype.api.engine import world
 from prototype.api.ground import router as ground_router
 from prototype.api.plux.router import router as plux_router
-from prototype.api.plux.agent import TurnIn, run_turn
+from prototype.api.plux.agent import TurnIn, TurnOut, run_turn
 from prototype.api.engine2 import events_v2, levels_router, levers_router, loop_router
 from prototype.api.engine2.router import router as engine2_router
 from prototype.api.llm import budget as llm_budget
@@ -229,17 +229,28 @@ def _plux_page(body: TurnReq) -> dict:
 def _plux_reply(body: TurnReq, sid: str) -> dict:
     page = _plux_page(body)
     lane = "side" if body.mode == "aside" or body.text.lstrip().lower().startswith("/btw") else "main"
-    out = run_turn(TurnIn(student_id=sid, text=body.text, context={"page": page, "btw": lane == "side",
-                                                                    "off_record": body.off_record},
-                           lane=lane, session_id=body.session_id))
+    from prototype.api.modeldoor.door import call_meta
+
+    ctx = {"page": page, "btw": lane == "side", "off_record": body.off_record,
+           "end": bool(page.get("end")) or body.text.strip().lower() == "/end"}
+    if "goal" in page:
+        ctx["goal"] = page["goal"]
+    try:
+        with call_meta(off_record=body.off_record):
+            out = run_turn(TurnIn(student_id=sid, text=body.text, context=ctx, lane=lane, session_id=body.session_id))
+    except Exception:  # noqa: BLE001 - the web app never gets an error for a turn
+        log.exception("plux cutover turn failed")
+        out = TurnOut(turn_id=uuid.uuid4().hex[:12], lane=lane, offered=[], fallback_used=True,
+                      sentences=["I'll have that in a moment. Ask me again."])
     thread_id = body.thread_id or body.session_id or uuid.uuid4().hex[:24]
     intent = "side_question" if out.lane == "side" else ("roleplay" if out.mode == "roleplay" else "open_question")
     return {"thread_id": thread_id, "turn_id": body.client_turn_id or out.turn_id, "kind": "words",
             "intent": intent, "text": " ".join(out.sentences), "actions": [], "cites": out.cites,
-            "sources": [], "resume": out.resume_beat, "done": True, "source": "agent",
+            "sources": out.sources, "resume": out.resume_beat, "done": True, "source": "agent",
             "detail": {"calls": out.calls, "shows": out.shows}, "fallback": out.fallback_used,
             "roleplay": out.roleplay, "latency_ms": out.ms, "auto_ok": True, "context": out.context,
-            "memory_saved": None, "proposal": None, "effort": None, "thinking": None}
+            "memory_saved": None, "proposal": None, "effort": None, "thinking": None, "route": None,
+            "row_id": None}
 
 
 # ---------------- students and plans ----------------
