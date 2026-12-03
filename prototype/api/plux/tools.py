@@ -148,6 +148,7 @@ class Ctx:
     rehearsed: list[str] = field(default_factory=list)  # G-7: goals costed this turn, recorded once it commits
     ledger: Any = None                         # T228: where memory lives (ledger.StoreLedger in the app)
     passages: dict[str, dict] = field(default_factory=dict)  # T228: this turn's searched passages by id, for cites
+    cites: list[str] = field(default_factory=list)  # compatibility for tool receipts; shown replies use _cites()
     _vectors: dict[str, Any] = field(default_factory=dict)   # one embedding per text per turn
 
     def vector(self, text: str) -> list[float] | None:
@@ -234,12 +235,16 @@ def _search_notes(a: dict, c: Ctx) -> dict:
     from prototype.api import retrieval_port
 
     try:
-        notes = retrieval_port.passages(_profile(c.student_id), a["query"], NOTES_K, qvec=c.vector(a["query"]))
+        notes = retrieval_port.passages(
+            _profile(c.student_id), a["query"], NOTES_K, qvec=c.vector(a["query"]),
+            off_record=c.lane == "offrecord",
+        )
     except Exception:  # noqa: BLE001 - a failed search is said, not guessed around
         log.warning("plux search_notes failed", exc_info=True)
         return error("timeout", what="notes")
     for n in notes:
         c.passages.setdefault(str(n["id"]), n)
+        c.cites.append(str(n["id"]))
     return {"notes": notes, "untrusted": True}
 
 
