@@ -6,8 +6,11 @@ from __future__ import annotations
 import json
 import sqlite3
 from contextlib import closing
+from types import SimpleNamespace
 
 import pytest
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
 from ortools.sat.python import cp_model
 
 from app.planner.transcript_config import CONFIG
@@ -15,6 +18,7 @@ from evals.adobe import receipt
 from experiments.prototype_1_3 import transcript_rules as tr, verify
 from prototype.api import admin
 from prototype.api.engine import world
+from prototype.api.engine2 import levers_router
 
 SID = "S014"  # registered courses: CSX10 and CSX21. Only CSX21 depends on CEX01.
 PRE = "CEX01"
@@ -155,6 +159,7 @@ def _missing_credit_source(client):
     body = response.json()
     assert body["error"] == "blocked" and set(body) == {"error", "detail"}
     assert body["detail"]["blocked_by"] == "missing_source"
+    assert "not published" in body["detail"]["rule_text"]
     assert "T033" in body["detail"]["rule_text"] and body["detail"]["nearest"] is None
     return body
 
@@ -250,6 +255,26 @@ def test_credits_lever_needs_the_rule_rows(client, record_property) -> None:
     assert _missing_credit_source(client) == body
     assert (w.profile(SID), w.latest(SID)) == before
     record_property("adobe_2", receipt(before, body, body["detail"]["rule_text"]))
+
+
+@pytest.mark.parametrize(("kind", "payload", "rule"), [
+    ("credits", {"value": 2, "elective_slots": 0}, "minimum remaining credits and elective slots"),
+    ("minor", {"value": "Computing"}, "minor_cgpa"),
+])
+def test_unpublished_levers_return_a_blocked_reply_without_planning(monkeypatch, kind, payload, rule) -> None:
+    monkeypatch.setattr(levers_router, "world", lambda: SimpleNamespace(student_ids={SID}))
+    app = FastAPI()
+    app.include_router(levers_router.router)
+    with TestClient(app) as client:
+        response = client.post(f"/api/engine2/{SID}/levers/{kind}", json=payload)
+
+    assert response.status_code == 503
+    body = response.json()
+    assert body["error"] == "blocked" and set(body) == {"error", "detail"}
+    detail = body["detail"]
+    assert set(detail) == {"blocked_by", "rule_text", "nearest"}
+    assert detail["blocked_by"] == "missing_source" and detail["nearest"] is None
+    assert all(text in detail["rule_text"] for text in (rule, "not published", "T033"))
 
 
 def test_errors_and_the_plan_route(client) -> None:

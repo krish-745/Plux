@@ -24,15 +24,15 @@ from prototype.api.engine import World, world
 
 router = APIRouter(prefix="/api/engine2", tags=["engine2"])
 
-KINDS = ("study_time", "credits", "offering", "skill_score", "goal")
-CREDITS_NOT_WIRED = ("the credits lever needs the minimum remaining credits and elective slots from the rule table "
-                     "(T033), which the prototype does not hold yet")
+KINDS = ("study_time", "credits", "minor", "offering", "skill_score", "goal")
+CREDITS_NOT_WIRED = "the rule table's minimum remaining credits and elective slots are not published (T033)"
+MINOR_NOT_WIRED = "the 'minor_cgpa' rule for minor eligibility is not published (T033)"
 STRONG_EVIDENCE = 3  # answers recorded when the source says "stronger evidence" (case 6); one answer otherwise
 
 
 class LeverBody(BaseModel):
     """`value` is the main number or list: study_time the scale (0.5 is half), offering the new semester,
-    skill_score the score (0 to 1), goal the goal id (or a list holding it). credits is not wired (503)."""
+    skill_score the score (0 to 1), goal the goal id (or a list holding it). credits and minor return 503."""
     value: float | int | str | list[str] | None = None
     elective_slots: int | None = None  # credits
     course: str | None = None  # offering
@@ -182,8 +182,9 @@ def pull_lever(sid: str, kind: str, body: LeverBody) -> Any:
     if kind not in KINDS:
         raise HTTPException(404, f"unknown lever {kind}; one of {', '.join(KINDS)}")
     w = _known(sid)
-    if kind == "credits":
-        return JSONResponse(status_code=503, content=blocked_answer("missing_source", CREDITS_NOT_WIRED, None))
+    if kind in ("credits", "minor"):
+        reason = CREDITS_NOT_WIRED if kind == "credits" else MINOR_NOT_WIRED
+        return JSONResponse(status_code=503, content=blocked_answer("missing_source", reason, None))
     with w.lock:
         before_v, before = w.latest(sid)
         cid = admin._copy(w, sid, "lv")

@@ -16,7 +16,7 @@ def test_case3_missing_minor_rule_returns_blocked(session: Session, graph: Graph
     assert not result.ok and result.plan is None and result.study is None
     assert "minor Computing" in result.card
     assert result.blocked["error"] == "blocked"
-    assert result.blocked["detail"]["blocked_by"] == "minor_min_cpi"
+    assert result.blocked["detail"]["blocked_by"] == "minor_cgpa"
     assert "not published" in result.blocked["detail"]["rule_text"]
     assert "T033" in result.blocked["detail"]["rule_text"]
     assert result.blocked["detail"]["nearest"] is None
@@ -25,7 +25,7 @@ def test_case3_missing_minor_rule_returns_blocked(session: Session, graph: Graph
 
 @pytest.mark.parametrize("minimum", [7.25, 8.75])
 def test_case3_reads_minimum_from_synthetic_rule_row(session: Session, graph: GraphStore, minimum: float) -> None:
-    session.add(Rule(id="T-MINOR-CPI", kind="minor_min_cpi", scope="institute",
+    session.add(Rule(id="T-MINOR-CPI", kind="minor_cgpa", scope="institute",
                      params={"value": minimum, "synthetic": True}, description="synthetic test row"))
 
     result = cases.apply_edit(session, graph, REQ, cases.Minor(name="Computing"))
