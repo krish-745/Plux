@@ -651,6 +651,24 @@ def sync(w: World | None = None, force: bool = False) -> None:
             logging.getLogger("funda.admin_edit").exception("sync failed")
 
 
+def catalogue_undo(r: dict) -> list[tuple[str, tuple]]:
+    """The kg_* writes that undo one applied course or question edit (its `before` value). Student and score edits
+    live in the engine's store and have none."""
+    b = r["before"] or {}
+    stmts: list[tuple[str, tuple]] = []
+    if r["kind"] == "course":
+        stmts.append(("UPDATE kg_courses SET name=%s, credits=%s WHERE course_code=%s OR id=%s",
+                      (b.get("name"), b.get("credits"), r["target"], r["target"])))
+    elif r["kind"] == "question":
+        if "question_text" in b:
+            stmts.append(("UPDATE kg_questions SET question_text=%s WHERE id=%s", (b["question_text"], r["target"])))
+        if "answer" in b:
+            stmts.append(("UPDATE kg_answers SET answer=%s WHERE question_id=%s", (b["answer"], r["target"])))
+        if b.get("retired") is False:
+            stmts.append(("DELETE FROM p1_retired_questions WHERE question_id=%s", (r["target"],)))
+    return stmts
+
+
 def _revert_after_reset(w: World) -> None:
     """The engine's log is emptied by a reset. An applied edit whose marker is gone was undone in the engine; undo it
     in kg_* too (the `before` value), and say so in the log."""
@@ -662,22 +680,15 @@ def _revert_after_reset(w: World) -> None:
         gone = [dict(r) for r in cur.fetchall() if r["id"] not in marks]
     for r in gone:
         b = r["before"] or {}
-        stmts: list[tuple[str, tuple]] = []
+        stmts = catalogue_undo(r)
         if r["kind"] == "course":
-            stmts.append(("UPDATE kg_courses SET name=%s, credits=%s WHERE course_code=%s OR id=%s",
-                          (b.get("name"), b.get("credits"), r["target"], r["target"])))
             if r["target"] in w.buddy.kg.courses and b:
                 w.admin_set_course(r["target"], b.get("name"), b.get("credits"))  # memory too; no re-plan, the engine reset
         elif r["kind"] == "question":
-            if "question_text" in b:
-                stmts.append(("UPDATE kg_questions SET question_text=%s WHERE id=%s", (b["question_text"], r["target"])))
-            if "answer" in b:
-                stmts.append(("UPDATE kg_answers SET answer=%s WHERE question_id=%s", (b["answer"], r["target"])))
             if b.get("retired") is False:
                 ret = _retired(r["target"])
                 if ret:
                     w.admin_retire_question(r["target"], False, ret["items"])
-                stmts.append(("DELETE FROM p1_retired_questions WHERE question_id=%s", (r["target"],)))
         if stmts:
             _pg_write(stmts)
             _refresh_caches()
