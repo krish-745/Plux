@@ -2,7 +2,8 @@
  * You → Stamps and chalk (`03d` §2, R-194): the chalk tier from the lifetime total (ECO-12), the stamp book (ECO-11)
  * and the shop with its limits (ECO-02). Rules in `economy.ts`.
  */
-import { useState, type CSSProperties } from 'react'
+import { type CSSProperties } from 'react'
+import { toast } from '@/base/glass'
 import Icon from '@/base/Icon'
 import { journey } from '@/base/journey'
 import { cx } from '@/base/cx'
@@ -13,7 +14,6 @@ import './rewards.css'
 
 export default function Rewards() {
   useTrack(economy, journey, log)
-  const [last, setLast] = useState('')
   const total = lifetime()
   const t = tierOf(total)
   const ink = CHALK[t.tier]!
@@ -71,15 +71,15 @@ export default function Rewards() {
                 </span>
                 <b>{item.t}</b>
                 {item.limit && <small>{item.id === 'freeze' ? `${item.limit}. You hold ${economy.freezes}` : item.limit}</small>}
-                <button type="button" className="pill small ghosted" disabled={!!why} onClick={() => buy(item, log.today) && setLast(item.t)}>
+                <button type="button" className="pill small ghosted" disabled={!!why} onClick={() => buy(item, log.today) && toast.success(`Bought: ${item.t.toLowerCase()}`, { description: 'Your tier stays where it was.' })}>
                   {why ?? `Buy for ${item.price}`}
                 </button>
               </li>
             )
           })}
         </ul>
-        <p className="rw-note" role="status">
-          {last ? `Bought: ${last.toLowerCase()}. Your tier stays where it was.` : 'Deeper cards are on your Plan’s branches. Nothing here is needed for your goal.'}
+        <p className="rw-note">
+          Deeper cards are on your Plan’s branches. Nothing here is needed for your goal.
         </p>
       </section>
     </div>

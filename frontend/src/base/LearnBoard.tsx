@@ -18,6 +18,7 @@ import { activeSkills, award as prove, journey } from './journey'
 import { CHAPTERS, EDGES, LADDER, NEW_EDGE, NEW_NODE, NODES, PATH_TO_NEW, SLOTS, type Slot, edgePath, wobble } from './lesson'
 import type { MoodId } from './moods'
 import { useMvp } from '@/mvp/edition'
+import { toast } from '@/base/glass'
 import ProvenReveal from '@/mvp/ProvenReveal'
 import { add, log, record } from '@/mvp/log'
 import { evidenceFor, meetsBar, record as recordEvidence } from '@/mvp/evidence'
@@ -1044,6 +1045,8 @@ function createBoard(mvp = false, showTour = true) {
     record('flags', `Flag: ${S.flagKind || 'Something else'}`, `Board, ${BEATS[S.beatAt] ?? 'lesson'}`)
     S.flagKind = ''
     face.current?.feel('sheepish')
+    // /mvp: the app's glass toast stack. The frozen prototype (/) keeps its own strip.
+    if (mvp) return void toast.success('Flagged', { description: 'This moment goes to review with the board attached.' })
     S.toast = 'Flagged. This moment goes to review with the board attached.'
     setTimeout(() => (S.toast = ''), 3000)
   }
