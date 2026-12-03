@@ -1,12 +1,13 @@
 ---
 id: T183
 type: task
-owner: product-lead
-status: open
+owner: tech-pm
+approver: product-lead
+status: done
 stream: 1
 replaces: [T036]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T183: Student survey and usefulness check
 
@@ -23,3 +24,7 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T036 (kept for history, marked superseded).
+
+**Note 2026-12-03 (product lead):** reassigned to tech-pm, with the product lead approving. People run the survey and the usefulness check. No interview answers go into an agent session. The adoption of subgroup minima and the wording of any usefulness claim stay with the product lead.
+
+**Note 2026-12-03 (tech-pm):** T183 meets its done criteria. The approved survey PDF cites the aggregate counts, and all eight real-use measures have confirmed owners, event sources and denominators. The work is on `wbs/1.21-t183-survey-summary` in commits `814e7aab` (counts), `c25fc009` (PDF, usefulness kit and measures) and `3bca6e05` (charts). People still need to run the usefulness check and bring back aggregate results for product lead approval. Merge into the integration base waits for the tech lead's window.

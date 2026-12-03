@@ -26,3 +26,13 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T063 (kept for history, marked superseded).
+
+## Added by the tech lead (3 Dec): adding or deleting rows in the database viewer
+T186 (merged into the base, `e85a3fbb`) makes **edits** made in the database viewer (Adminer, port 8080) reach the
+next request: a student's profile, a score, a course name. It does **not** handle **new rows** (a brand-new course)
+or **deleted rows** (a removed answer) made in the viewer. That part is yours to decide and, if needed, build here,
+since this ticket already brings new courses through the course pipeline (PS §6, R-379).
+- **Hint:** if you need to make calls on the admin side, ask tech-pm. They have worked a lot on the admin view in
+  this repo.
+- Where to look: `prototype/api/admin_edit.py` and T186's change-stamp check on the base (each request checks the
+  edit queue); the report is on branch `wbs/6.11-viewer-edit-loop`.
