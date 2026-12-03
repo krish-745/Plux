@@ -17,12 +17,18 @@ from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StringConstraints
 
 from bank.games.market_making.engine import Game
+from bank.mocks import build
 from prototype.api import db, mock_bank
 from prototype.api.config import ROOT
 from prototype.api.engine import world
+from prototype.api.plux import lanes, roleplay
+from prototype.api.teaching_sources import wrong_reviews
 
 router = APIRouter(prefix="/api/students/{sid}/mock/quant", tags=["quant mock"])
+interview_router = APIRouter(prefix="/api/students/{sid}/mock/quant-interview", tags=["quant interview"])
+arena_router = APIRouter(prefix="/api/students/{sid}/arena/mental-maths", tags=["arena"])
 FormId = Literal["1", "2", "3"]
+SPRINT_ID = "21"  # Independent persistence slot in p1_quant_mock.
 BANK = ROOT / "bank"
 # Public example from the two-sided quote note. The quote is independent of the private scenario.
 EXAMPLE_QUOTE = {"bid": 98, "ask": 102, "size": 1}
@@ -40,7 +46,8 @@ class Form:
 
     @cached_property
     def objective(self) -> tuple[dict, ...]:
-        return tuple(item for section in self.sections[:-1] for item in section["items"])
+        return tuple(item for section in self.sections if section["modality"] == "objective"
+                     for item in section["items"])
 
     @cached_property
     def fingerprint(self) -> str:
@@ -54,8 +61,15 @@ def _scenarios() -> dict[str, dict]:
     return {scenario["description"]: scenario for scenario in json.loads(path.read_text(encoding="utf-8"))}
 
 
-def _form(form_id: FormId) -> Form:
+def _form(form_id: str) -> Form:
     release = mock_bank.active_bank()
+    if form_id == SPRINT_ID:
+        raw = release.form("goal_quant", 0)
+        sprint = raw["sections"][0]
+        short = [slot for slot in raw["short_slots"] if slot["section"] == sprint["name"]]
+        built = {**raw, "sections": [sprint], "short_slots": short,
+                 "status": "short_slots" if short else "full"}
+        return Form(sprint["name"], "reported format", (sprint,), {}, release, built)
     raw = release.form("goal_quant", int(form_id) - 1)
     sections = tuple(raw["sections"])
     scenario = _scenarios().get(sections[-1].get("scenario_ref"), {})
@@ -99,11 +113,28 @@ def _student(sid: str):
         yield
 
 
+@interview_router.post("")
+def start_interview(sid: str) -> dict:
+    """Offer a seeded probability interview for the Plux role-play turn API."""
+    with _student(sid):
+        if not lanes.phase_l():
+            raise HTTPException(503, "probability interviews require PLUX_LANES_L")
+        brief = roleplay.pick_brief(sid, "M5")
+        if brief is None:
+            raise HTTPException(503, "no published probability interview briefs")
+        session = roleplay.STORE.create(sid, "M5", brief, None)
+        return {**session.public(), "time_limit_s": roleplay.MAX_SECONDS,
+                "evidence_status": "Practised", "turn_url": "/api/plux/turn",
+                "page": {"modality_session": session.id, "kind": session.kind}}
+
+
 def _section_summary(section: dict, scenario: dict) -> dict:
     summary = {"name": section["name"], "modality": section.get("modality"),
                "questions": len(section["items"]), "time_limit_s": section.get("time_limit_s")}
     if section.get("modality") == "market_game":
         summary.update(modality="M20", turns=scenario.get("turns", 0))
+    if section.get("navigation"):
+        summary["navigation"] = section["navigation"]
     return summary
 
 
@@ -144,12 +175,15 @@ def _grade(form: Form, actions: list[dict], *, full_market: bool):
     answers = {form.objective[entry["step"]]["id"]: entry["response"]
                for entry in actions if entry["type"] == "answer"}
     quotes = [(entry["bid"], entry["ask"], entry["size"]) for entry in actions if entry["type"] == "quote"]
-    return form.release.grade("goal_quant", form.built["seed"], answers, market_quotes=quotes if full_market else None)
+    return build.grade_built_form(form.built, form.release.supply, answers,
+                                  market_quotes=quotes if full_market else None)
 
 
 def _objective_score(form: Form, results: dict) -> list[dict]:
     result = []
-    for section in form.sections[:-1]:
+    for section in form.sections:
+        if section["modality"] != "objective":
+            continue
         points, right, wrong, skipped = Fraction(), 0, 0, 0
         for spec in section["items"]:
             correct = results[spec["id"]]
@@ -186,18 +220,22 @@ def _state(form: Form, attempt: dict | None, now: float) -> dict:
 
     _check_form(form, attempt)
     step, section_index, deadline = _current_round(form, attempt, now)
-    if section_index is not None and section_index < len(form.sections) - 1:
+    if section_index is not None and form.sections[section_index]["modality"] == "objective":
         item = form.release.question(form.objective[step]["id"])
         text = "\n\n".join(part for part in (item["stem"], item["text"]) if part)
         return {**public, "status": "question", "step": step, "section": section_index,
                 "position": step - sum(len(s["items"]) for s in form.sections[:section_index]) + 1,
                 "remaining_s": max(0, deadline - now),
                 "question": {"format": item["format"], "text": text, "options": item["options"]}}
-    game, fills = _game(form, attempt["actions"])
     if section_index is None:
-        grade = _grade(form, attempt["actions"], full_market=game.turn == form.scenario["turns"])
-        return {**public, "status": "complete", "objective_scores": _objective_score(form, grade["results"]),
-                "market_score": grade["market_metrics"]}
+        quotes = sum(action["type"] == "quote" for action in attempt["actions"])
+        grade = _grade(form, attempt["actions"], full_market=quotes == form.scenario.get("turns"))
+        result = {**public, "status": "complete", "objective_scores": _objective_score(form, grade["results"]),
+                  "market_score": grade["market_metrics"]}
+        if reviews := wrong_reviews(grade["results"]):
+            result["wrong_items"] = reviews
+        return result
+    game, fills = _game(form, attempt["actions"])
     return {**public, "status": "market", "step": step, "section": len(form.sections) - 1,
             "market": {"turn": game.turn + 1, "turns": form.scenario["turns"],
                        "inventory": game.inventory, "inventory_limit": form.scenario["limit"],
@@ -216,7 +254,7 @@ def _validate_action(form: Form, action: Step) -> dict:
         if isinstance(value, Fraction):
             value = str(Decimal(value.numerator) / Decimal(value.denominator))
         return {"response": value}
-    if len(objective) <= action.step < len(objective) + form.scenario["turns"] and isinstance(action, Quote):
+    if len(objective) <= action.step < len(objective) + form.scenario.get("turns", 0) and isinstance(action, Quote):
         if action.bid >= action.ask:
             raise ValueError("the bid must be below the ask")
         return {}
@@ -290,3 +328,21 @@ def submit(sid: str, form_id: FormId, action: Step) -> dict:
         conn.execute("UPDATE p1_quant_mock SET actions = %s WHERE student_id = %s AND form_id = %s",
                      (Jsonb(attempt["actions"]), *params))
         return _state(form, attempt, now)
+
+
+@arena_router.get("")
+def sprint_state(sid: str) -> dict:
+    """Read the standalone M21 pool or its current attempt without starting the 8-minute clock."""
+    return get_attempt(sid, SPRINT_ID)
+
+
+@arena_router.post("")
+def start_sprint(sid: str) -> dict:
+    """Start or resume the server-timed, forward-only 80-question Arena sprint."""
+    return start_attempt(sid, SPRINT_ID)
+
+
+@arena_router.post("/action")
+def sprint_answer(sid: str, action: Answer) -> dict:
+    """Answer or skip the current question. Right +1, wrong -1, skipped 0."""
+    return submit(sid, SPRINT_ID, action)

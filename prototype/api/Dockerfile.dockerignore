@@ -10,6 +10,9 @@
 !kb/src/**
 !bank/mocks/*.py
 !bank/mocks/blueprints/*.json
+!bank/common.py
+!bank/families/gre_quant/*.py
+!bank/scripts/roleplay/briefs.json
 !bank/out/*.jsonl
 !bank/games/market_making/engine.py
 !bank/games/market_making/scenarios.json

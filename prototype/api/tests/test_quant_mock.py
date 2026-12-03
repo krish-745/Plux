@@ -115,7 +115,9 @@ def test_quant_mock_plays_through_and_resumes(client, monkeypatch):
             assert client.post(f"{path}/action", json=quote).json() == state
             assert client.get(path).json() == state
     assert state["status"] == "complete"
-    assert set(state) == {"status", "name", "label", "sections", "objective_scores", "market_score"}
+    assert set(state) == {"status", "name", "label", "sections", "objective_scores", "market_score", "wrong_items"}
+    assert len(state["wrong_items"]) == wrong
+    assert all("teaching_sources" in review for review in state["wrong_items"])
     assert state["market_score"] == game.scores()
     sprint, probability, sequences = state["objective_scores"]
     assert (sprint["points"], sprint["right"], sprint["wrong"], sprint["skipped"]) == (

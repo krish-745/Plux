@@ -151,6 +151,8 @@ app.include_router(timemachine.router)  # p1.1 D1: /api/admin/time
 app.include_router(livesim.router)  # live journey: simulated weeks on the real student
 app.include_router(gate_mock.router)  # R-368: opt-in GATE draft session
 app.include_router(quant_mock.router)  # R-363: compound Quant practice test
+app.include_router(quant_mock.interview_router)
+app.include_router(quant_mock.arena_router)
 app.include_router(goal_mocks.router)
 app.include_router(loop_router.router)  # R-020 rapid fire, R-022 fit band
 app.include_router(digest.router)  # p1.1 C1: admin summaries, worded by a cheap model, checked by code
@@ -702,8 +704,16 @@ def mock_submit(sid: str, body: MockAnswers) -> dict:
             graded.append({"micro": topic, "item": it, "correct": correct, "attempts": 1 + a.hints,
                            "minutes": round(a.seconds / 60.0, 2)})
         events_v2.record_answer(sid, a, topic=topic, question_id=qid, correct=correct, modality="mock")  # R-030
-        results.append({"item_id": a.item_id, "topic": topic, "topic_name": explain.topic_name(topic),
-                        "correct": correct, **kg_read.item_reveal(a.item_id)})
+        result = {"item_id": a.item_id, "topic": topic, "topic_name": explain.topic_name(topic),
+                  "correct": correct, **kg_read.item_reveal(a.item_id)}
+        results.append(result)
+    from prototype.api.teaching_sources import wrong_reviews
+
+    reviews = {review["item_id"]: review["teaching_sources"] for review in wrong_reviews(
+        {kg_read.question_id(result["item_id"]): result["correct"] for result in results})}
+    for result in results:
+        if not result["correct"]:
+            result["teaching_sources"] = reviews[kg_read.question_id(result["item_id"])]
     within = body.seconds <= mock.MINUTES * 60 + 30
     out = w.submit_mock(sid, graded, exam=within)  # over time: ordinary practice weight
     planlog.record(w, sid, out, origin="evidence", kind="evidence", control="log_only")  # Part 4 §4.7.3

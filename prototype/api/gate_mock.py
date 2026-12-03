@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from prototype.api.teaching_sources import wrong_reviews
+
 import hashlib
 import json
 import os
@@ -43,6 +45,7 @@ class Question:
     key: grading.Key | Fraction
     min_decimals: int = 0
     max_decimals: int = 0
+    item_id: str = ""
 
     def public(self, position: int) -> dict:
         return {"position": position, "section": self.section, "format": self.format,
@@ -85,7 +88,7 @@ def _question(section: str, spec: dict, q: dict, a: dict, stem: dict | None) -> 
         key = grading.parse_key(fmt, answer, options)
         if not key.gradable:
             raise ValueError("ungradable key")
-        return Question(section, fmt, marks, text, tuple(options), key)
+        return Question(section, fmt, marks, text, tuple(options), key, item_id=spec["id"])
     if fmt != "numeric" or not isinstance(answer, str) or not (match := NUMBER.fullmatch(answer)):
         raise ValueError("invalid NAT key")
     # The released originals selected by the draft use integer keys. Some prompts also allow
@@ -95,7 +98,7 @@ def _question(section: str, spec: dict, q: dict, a: dict, stem: dict | None) -> 
     if decimals and (decimals != 3 or "to three decimal places" not in prompt):
         raise ValueError("unsupported NAT precision")
     max_decimals = 3 if "or round to 3 decimal places" in prompt else decimals
-    return Question(section, "nat", marks, text, None, Fraction(answer), decimals, max_decimals)
+    return Question(section, "nat", marks, text, None, Fraction(answer), decimals, max_decimals, spec["id"])
 
 
 def _read(path: Path) -> dict | list:
@@ -230,6 +233,7 @@ def _score(form: Form, responses: dict) -> dict:
     sections = {name: {"max_marks": max_marks, "correct": 0, "wrong": 0, "unanswered": 0}
                 for name, _, max_marks in SECTIONS}
     points = {name: Fraction(0) for name in sections}
+    wrong = {}
     for position, question in enumerate(form.questions, 1):
         summary = sections[question.section]
         response = responses.get(str(position))
@@ -243,9 +247,12 @@ def _score(form: Form, responses: dict) -> dict:
             points[question.section] += question.marks
         else:
             summary["wrong"] += 1
+            wrong[question.item_id] = False
             if question.format == "mcq":
                 points[question.section] -= Fraction(question.marks, 3)
+    reviews = wrong_reviews(wrong)
     return {"marks": _marks(sum(points.values())), "max_marks": 100,
+            **({"wrong_items": reviews} if reviews else {}),
             **{field: sum(section[field] for section in sections.values()) for field in ("correct", "wrong", "unanswered")},
             "sections": [{"name": name, "marks": _marks(points[name]), **summary} for name, summary in sections.items()]}
 

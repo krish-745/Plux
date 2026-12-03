@@ -48,20 +48,24 @@ def _pick_interleaved(rng: Random, pools: list[list[dict]], k: int) -> list[str]
     return picked
 
 
-def select(seed: int = 0) -> dict:
-    """Select 100 unique item IDs (25 per area, ~1/3 per difficulty band)."""
+def selected_bands(seed: int = 0) -> dict[str, dict[str, list[str]]]:
+    """Select the checked-format candidate IDs by area and source difficulty band."""
     rng = Random(seed)
     by_area = {}
-    all_items = []
     for area, families in AREAS.items():
         by_fam = {fam: _load_family(fam) for fam in families}
-        chosen = []
+        by_area[area] = {}
         for b, need in AREA_QUOTAS[area].items():
             pools = [[it for it in by_fam[fam] if band(it["difficulty_raw"]) == b] for fam in families]
-            chosen.extend(_pick_interleaved(rng, pools, need))
-        chosen = sorted(chosen)
-        by_area[area] = chosen
-        all_items.extend(chosen)
+            by_area[area][b] = _pick_interleaved(rng, pools, need)
+    return by_area
+
+
+def select(seed: int = 0) -> dict:
+    """Select 100 unique item IDs (25 per area, ~1/3 per difficulty band)."""
+    by_area = {area: sorted(qid for ids in bands.values() for qid in ids)
+               for area, bands in selected_bands(seed).items()}
+    all_items = [qid for ids in by_area.values() for qid in ids]
     assert len(all_items) == 100 and len(set(all_items)) == 100
     return {"items": all_items, "by_area": by_area}
 

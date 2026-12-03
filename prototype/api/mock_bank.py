@@ -8,7 +8,8 @@ from pathlib import Path
 
 from fastapi import HTTPException
 
-from bank.mocks import bands, build, supply
+from bank.families.gre_quant import select as gre_selector
+from bank.mocks import bands, build, gre, supply
 from kg import release as packaged
 from prototype.api import db, grading
 
@@ -47,7 +48,8 @@ class ActiveBank:
 @lru_cache(maxsize=1)
 def _policy_digest():
     # The active bank hash covers keys and prompts. Grader, blueprint and simulation changes also invalidate attempts.
-    files = (Path(build.__file__), Path(bands.__file__), Path(supply.__file__), Path(grading.__file__), build.MARKET_SCENARIOS,
+    files = (Path(build.__file__), Path(bands.__file__), Path(supply.__file__), Path(grading.__file__),
+             Path(gre.__file__), Path(gre_selector.__file__), build.MARKET_SCENARIOS,
              build.MARKET_SCENARIOS.with_name("engine.py"), *sorted(supply.BLUEPRINTS.glob("*.json")))
     return _digest([(path.name, hashlib.sha256(path.read_bytes()).hexdigest()) for path in files])
 

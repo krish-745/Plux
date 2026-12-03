@@ -187,6 +187,10 @@ def _grade_item(item, response):
 def grade_form(goal, seed, supply, responses, *, market_quotes=None):
     """Grade ID-keyed responses against a server rebuild. The client supplies no marks or keys."""
     form = build_form(goal, seed, supply)
+    return grade_built_form(form, supply, responses, market_quotes=market_quotes)
+
+
+def grade_built_form(form, supply, responses, *, market_quotes=None):
     accepted = {item["id"] for section in form["sections"] for item in section["items"]}
     if responses.keys() - accepted:
         raise ValueError("response refers to an item outside this form")

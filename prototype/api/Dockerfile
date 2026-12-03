@@ -26,8 +26,11 @@ COPY seed/dated/loader.py seed/dated/*.jsonl ./seed/dated/
 COPY kb/migrations ./kb/migrations
 COPY kb/src ./kb/src
 # Server-only release-backed forms and level policy.
-COPY bank/mocks/__init__.py bank/mocks/bands.py bank/mocks/build.py bank/mocks/supply.py ./bank/mocks/
+COPY bank/mocks/__init__.py bank/mocks/bands.py bank/mocks/build.py bank/mocks/gre.py bank/mocks/supply.py ./bank/mocks/
 COPY bank/mocks/blueprints ./bank/mocks/blueprints
+COPY bank/common.py ./bank/common.py
+COPY bank/families/gre_quant ./bank/families/gre_quant
+COPY bank/scripts/roleplay/briefs.json ./bank/scripts/roleplay/briefs.json
 COPY bank/out/*.jsonl ./bank/out/
 COPY bank/games/market_making/engine.py bank/games/market_making/scenarios.json ./bank/games/market_making/
 COPY prototype/__init__.py ./prototype/__init__.py

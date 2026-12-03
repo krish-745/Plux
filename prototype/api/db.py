@@ -104,6 +104,7 @@ CREATE TABLE IF NOT EXISTS p1_goal_mock (
   reason text,
   PRIMARY KEY (student_id, goal)
 );
+ALTER TABLE p1_goal_mock ADD COLUMN IF NOT EXISTS first_section_ended_at double precision;
 CREATE TABLE IF NOT EXISTS p1_flags (
   id bigserial PRIMARY KEY,
   student_id text,
