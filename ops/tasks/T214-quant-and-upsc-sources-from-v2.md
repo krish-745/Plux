@@ -15,6 +15,8 @@ updated: 2026-12-03
 
 **Do:** load F_Quant as resources on `goal_quant` skills in `kg/cs/ext` (and on Econ skills where a sub-area is econometrics); load G_UPSC for the off-catalogue UPSC track (02:84) on the graph the tech lead names for it. Map V6 micro-skills to graph skill ids with a reviewed table (`kg/ext/v6_skill_map.csv`); unmapped micro-skills are listed, not guessed. Carry licence per row (T211). No new collection (product lead, 3 Dec: the data we hold is complete).
 
+**Selection rule (product lead, 3 Dec):** add a file only if it passes the five tests in the gap report §7 (PRD need, fills a gap, best per skill, no near-duplicate, earns its place on the retrieval gold set and bank-linking eval before and after each batch). Skipped files stay in the zips.
+
 **Check first:** `kg/tests/test_v2_quant_upsc.py`: every F1-F11 and G1-G13 sub-area with files has ≥ 1 resource on a real skill; every Quant card in `evals/students/cards_deep_goals.yaml` has ≥ 1 linked source.
 
 **Done when:** the test passes and T210 shows the Quant and UPSC rows with held, linked and licensed counts.

@@ -15,6 +15,8 @@ updated: 2026-12-03
 
 **Do:** run them through the existing internal notes and bank pipelines (same OCR rules: exam and PYQ files never leave the machine). Skip ME3101's 8,600 Code_and_Data files and the 393 lab and code files (not teaching text). Hold the 23 `review=yes` files (listed in the gap report §4) until a person checks them in the T208 queue. Run the anonymity check on everything derived (institute and people's names).
 
+**Selection rule (product lead, 3 Dec):** add a file only if it passes the five tests in the gap report §7 (PRD need, fills a gap, best per skill, no near-duplicate, earns its place on the retrieval gold set and bank-linking eval before and after each batch). Skipped files stay in the zips.
+
 **Check first:** a test that the notes count per course rises for every course the zip covers, no `review=yes` file is loaded, and new PYQ items pass G1 and the served-completeness quarantine like any bank version.
 
 **Done when:** the test passes, T203 §3's notes-gap list shrinks (before/after counts in the ticket), and new PYQ items ship in a bank version through the release gates.

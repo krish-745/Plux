@@ -100,6 +100,60 @@ Only **86** scanned files are notes-like (books, chapters, guides, lecture notes
 - **Plux grounding rule** (notes only → notes plus external) is the tech lead's call. It goes as a decision packet; I won't build it before their yes.
 - **No-licence sources stay link-only** (OpenStax, NPTEL, per the V2 README). `ship_nc` (CC BY-NC-SA) files can be used in a non-commercial submission, cited.
 
+## 7. Selection: use the data selectively, not all of it
+
+Product lead, 3 Dec: "Just because I gave you data doesn't mean you use all of it." A file goes into a graph or the index only if it passes all five tests:
+
+1. **PRD need.** It maps to a skill on a goal we target (Deep or Strong in 02 §SCO, plus 03g) and to a surface that uses it. No skill and no surface means it's out.
+2. **Fills a gap.** Add only where a skill is short: aim for 2-3 teaching sources and enough questions for its quick check and mock (T192 supply numbers). A skill that already has good notes gets at most one outside source.
+3. **Best per skill.** Rank the candidates: worked solutions and answer keys first (they also fix bank items), then textbook chapters and lecture notes, then guides, slides and transcripts, and wiki pages and articles last. Prefer `ship` over `ship_nc` when two tie.
+4. **No near-duplicates.** Skip anything that repeats a held source (`also_in_data.csv`, sha256, same course).
+5. **Earns its place.** Run the retrieval gold set (`evals/retrieval_port/`) and the bank-linking eval (T216) before and after each batch. If a batch makes either worse or adds noise to the top results, cut it back.
+
+Skipped files stay in the zips. Nothing is deleted.
+
+**First pass, V2 zip, by index fields only (`/tmp/funda-ext/out/select_v2_items.py`).** This applies tests 1, 3 and 4 at source level: a course or book is one source, with up to 3 sources per V6 micro-skill. Tests 2 and 5 need the per-skill gap counts and the evals, so they run inside T212-T215 and will cut further. These numbers are an upper bound.
+
+| Field | Candidates (sources / files) | Kept so far (sources / files) | Why kept | Dropped and why |
+|---|---|---|---|---|
+| F_Quant | 36 / 1,526 | 30 / ≤ 1,392 | Chapters 463, lecture notes 256, solved psets and exams; 53% `ship` | 6 sources that are 4th or later for their skill (MIT 14.381, 14.382, 14.384; Wikibooks *Statistics Ground Zero* and *Financial Derivatives*; the F2 wiki glossary); 29 psets and exams with no solution |
+| G_UPSC | 30 / 721 | 25 / ≤ 618 | Lecture notes, guides, PRS and OWID articles; 51% `ship` | 5 lower-ranked sources (Wikibooks *Macroeconomics*, *Ethics for IT Professionals*, the *Civil Services Handbook*, World Bank CSVs, a G7 glossary); 11 unsolved psets and exams |
+| H_Core_Engg | 78 / 3,058 | 63 / ≤ 2,436 | Lecture notes 862, chapters 220, solved psets 144 + 271 practice files paired with solutions | 15 sources beyond the top 3 per skill (Kuphaldt Vol II, Wikibooks *Circuit Theory* and *Electronics*, wiki glossaries); 139 unsolved psets and exams. Wait for test 2: no core-branch graph exists yet (T213) |
+| C_Core_Mech ext | 6 / 49 | 6 / 49 | Only source per skill | None yet; test 2 decides against ME notes |
+| D_Core_CSE ext | 6 / 35 | 6 / 35 | Only source per skill | None yet; CS already holds 10,608 sources, so test 2 likely cuts most |
+| E_Design_UX (ACT rules) | 95 files | Pending | Designer accessibility skills | Test 2 against the existing 453 design sources |
+| Already held (`also_in_data.csv`) | 36 sources | 0 | Already in the first zip | Duplicates |
+| Internal More Data | 9,949 files | ≤ 674 teaching files | Notes, slides, books, tutorials, PYQs for courses with gaps (T203 §3) | ME3101's 8,600 Code_and_Data images and datasets, 393 lab and code files, 23 `review=yes` held |
+
+The micro-skill column in the V2 manifest is coarse (20-31 skills per field), so ranking within a book (which chapters) happens after T214 maps micro-skills to graph skill ids. The final kept counts replace this table when T212-T215 run.
+
+## 8. Crosswalk: every PRD v2 row this work touches, and its ticket
+
+Every new ticket has an owner (a handle), a stream from `ops/streams.yaml` and a "Done when" line. T210 adds these rows to T191's readiness crosswalk (`evals/readiness/`) rather than starting a new one.
+
+| PRD v2 row | What it needs | Ticket(s) | Owner | Stream |
+|---|---|---|---|---|
+| PS §6 (:229): cited data, completeness check | Zip → held → linked → indexed count, licence per file | T210, T211 | product-lead | 2, 4 |
+| KG-01 (04): graphs carry material for every goal | ext trees for ME, Econ, common, core branches | T213, T214 | product-lead | 4 |
+| KG-02 (04:72): readiness per goal | External coverage rows in the readiness crosswalk | T210 (extends T191), T217 | product-lead | 2, 4 |
+| SCO-15: GATE for core branches | H_Core_Engg material, selected | T213 | product-lead | 4 |
+| SCO-16 and off-catalogue track (02:84): UPSC | G_UPSC material, selected | T214 | product-lead | 4 |
+| SCO-17, PER-07 (02:63, :134): Quant | Goal at ~300 skills, items served, sources | T214, T217 | product-lead | 4 |
+| 03g:72, :91: Quant node and defaults | New nodes, defaults wired | T217, T218 | product-lead | 4, 5 |
+| 03g M20, M21, M22 | Market-making and proofs in Studio, sprint in Arena | T218 | product-lead | 5 |
+| 03:96 M4, MOCK-01: GRE quant mock, review links | Blueprint, route, "learn this" after a mock | T218, T216 | product-lead | 5, 4 |
+| 03g:69-76: worked learning for deep goals | Retrievable external text | T212, T220 | product-lead, tech-lead | 4, 6 |
+| 03e DSY-01 (:56): explanation and "learn this first" per item | Item → teaching source, both ways | T216, T221 | product-lead | 4, 6 |
+| 03e DAT-10 (:48), 04b TODO (:141-209), OUT-01..16 | Sourced Learn and practice to-dos | T219 | product-lead | 5 |
+| 03:232: resource-style preference | Respected in to-do choice | T219 | product-lead | 5 |
+| NB-09 (03:324): make me notes | Cited chunks into Notebook | T221 | product-lead | 6 |
+| 03b, 04d: Plux grounding | Notes plus external, cited | T220 (decision), T221 | tech-lead, product-lead | 6 |
+| T203 §3: courses with no notes | Internal More Data notes | T215 | product-lead | 4 |
+| T203 step 2 (P2): figures shown | Cited figures from sources | T223 | product-lead | 6 |
+| Frontend surfaces for all of the above | Reads the backend contract | T222 | product-lead | 1 |
+
+No row is left without a ticket.
+
 ## Receipts
 
 Lane reports: `/tmp/funda-ext/reports/L1`-`L7`, `S0-audit.md`. L8 measurement: `/tmp/funda-ext/out/L8/measure.csv`. Code refs at `origin/wbs/5.27-engine-integration` `7dbf34ca`; docs at `origin/main` `7485e496`; unified backend `efb2f428` (ext trees identical). New-zip summary: `/tmp/funda-ext/out/newdata_summary.py`.
