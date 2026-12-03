@@ -27,7 +27,7 @@ updated: 2026-12-03
 
 ## Status on 3 Dec
 
-The mapper runs through the base's preview, apply, revert and replay pipeline. New courses can reuse existing skills and topics. The lab shows why a topic stayed unmapped and lets an admin mark it reviewed. Apply refreshes search vectors and rechecks the affected plans. Reset replays applied changes before rebuilding student plans.
+The mapper runs through the base's preview, apply, revert and replay pipeline. New courses can reuse existing skills and topics. The lab shows why a topic stayed unmapped and lets an admin mark it reviewed. Apply refreshes search vectors and rechecks the affected plans. The judge reset restores the seed and clears the course-change log. Replay is a separate action after a graph reload.
 
 Removing or hiding a course preserves existing plans for students registered in it this semester. Other affected students are replanned. A reply already in progress finishes and carries `course_data_changed` in the API response.
 

@@ -10,6 +10,7 @@ minutes of each skill's cheapest resources. Readiness kept needs a student's lev
 """
 from __future__ import annotations
 
+import threading
 from collections.abc import Callable
 
 
@@ -62,3 +63,24 @@ def from_world(student_id: str, from_goal: str | None, to_goal: str, world=None,
     src = kg.goals[from_goal].targets if from_goal in kg.goals else {}
     out = rehearse(src, kg.goals[to_goal].targets, minutes_by_skill(kg), levels(student_id) if levels else None)
     return {"from": from_goal, "to": to_goal, "to_name": kg.goals[to_goal].name, **out}
+
+
+class Talks:
+    """G-7 (T201): a goal switch is always talked through first. rehearse_switch records the goal it costed here, with
+    its turn; propose_change(change_goal) is refused until a later turn, after the student has seen the cost and
+    answered. In process, like roleplay.STORE, until conversation state has a table (the tech lead's schema)."""
+
+    def __init__(self) -> None:
+        self.rows: dict[tuple[str, str], str] = {}
+        self._lock = threading.Lock()
+
+    def record(self, student_id: str, goal: str, turn_id: str) -> None:
+        with self._lock:
+            self.rows.setdefault((student_id, goal), turn_id)
+
+    def talked(self, student_id: str, goal: str, turn_id: str) -> bool:
+        t = self.rows.get((student_id, goal))
+        return t is not None and t != turn_id
+
+
+TALKS = Talks()

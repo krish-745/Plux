@@ -1223,12 +1223,10 @@ def sim_week(sid: str, body: Sim) -> dict:
 
 @app.post("/api/admin/reset")
 def reset() -> dict:
-    from prototype.api import memory_store
+    """Back to the initial seed, everything included (T153, DECISIONS Reset-1): prototype/api/reset.py."""
+    from prototype.api import reset as judge_reset
 
-    world().reset()
-    admin_edit.sync(world(), force=True)  # C1: a reset undoes catalogue edits in kg_* too (audit rows say "reverted")
-    memory_store.load_seed()  # Part 3 §3.8: the demo's memories and earlier session notes come back
-    return {"ok": True}
+    return judge_reset.run()
 
 
 class ScoreEdit(BaseModel):

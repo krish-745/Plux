@@ -23,16 +23,6 @@ def _revert(client, change_id):
     assert response.status_code == 200, response.text
 
 
-def _where(sid: str, code: str):
-    from prototype.api.engine import world
-
-    latest = world().store.latest_plan(sid)
-    if not latest:
-        return None
-    return next((int(semester) for semester, courses in latest[1].get("semesters", {}).items()
-                 if code in courses), None)
-
-
 def _new_course(client):
     response = client.get(API + "/examples")
     assert response.status_code == 200, response.text
@@ -95,20 +85,33 @@ def test_course_change_is_used_by_next_turn_in_the_same_thread(client, monkeypat
         client.post(f"/api/threads/{tid}/close", json={"reason": "lesson_done"})
 
 
-def test_reset_replays_course_change_before_regenerating_plans(client):
-    response = client.post(API + "/apply", json=_new_course(client))
-    assert response.status_code == 200, response.text
-    out = response.json()
+def test_reset_clears_course_changes_and_restores_the_catalogue(client):
+    before = _course_hashes()
+    change = _new_course(client)
+    change["ops"][0]["topics"].append({"id": "reset_unmapped", "name": "Unmatched reset example"})
+    change["ops"].extend([
+        {"op": "remove_course", "id": "CSX12"},
+        {"op": "set_available", "id": "CSX13", "available": False},
+    ])
+    applied = client.post(API + "/apply", json=change)
+    assert applied.status_code == 200, applied.text
+    change_id = applied.json()["id"]
     try:
-        placed = [sid for sid in (out["follow_up"].get("replans") or {}) if _where(sid, "CSX90")]
-        assert placed, out["follow_up"]
+        codes = _course_hashes()
+        assert "CSX90" in codes and "CSX12" not in codes and "CSX13" not in codes
+        assert _rows("SELECT 1 FROM p1_unmapped_topics WHERE topic_id = 'reset_unmapped'")
+        assert _rows("SELECT 1 FROM p1_course_availability WHERE course_id = 'CSX13' AND NOT available")
+
         reset = client.post("/api/admin/reset")
         assert reset.status_code == 200, reset.text
-        assert _rows("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX90'")
-        assert any(_where(sid, "CSX90") for sid in placed)
+        assert change_id in reset.json()["course_changes_undone"]
+        assert _course_hashes() == before
+        assert not _rows("SELECT 1 FROM p1_course_changes")
+        assert not _rows("SELECT 1 FROM p1_unmapped_topics")
+        assert not _rows("SELECT 1 FROM p1_course_availability")
     finally:
-        _revert(client, out["id"])
-    assert not _rows("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX90'")
+        if _rows("SELECT 1 FROM p1_course_changes WHERE id = %s AND status = 'applied'", (change_id,)):
+            _revert(client, change_id)
 
 
 def test_a_reply_that_started_before_a_course_change_finishes_and_says_so(client, monkeypatch):

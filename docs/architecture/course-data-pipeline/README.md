@@ -92,8 +92,8 @@ change set ──► checks (code) ──► preview (dry run) ──► apply �
 6. **Export.** This writes the log as change-set files, so the graph owner can fold them into the course JSON. The JSON
    stays the reviewed source of truth; replay is the stop-gap until then.
 
-A lab reset keeps the course-change log and replays applied changes before it rebuilds student plans.
-After a separate offline graph reload, use **Replay** to restore the runtime changes.
+A lab reset undoes course changes, clears the change log, and restores the seed catalogue and student plans.
+After an offline graph reload, use **Replay** to restore changes from the runtime log.
 
 If a course change reloads the planner during a professor reply, the reply finishes on the catalogue it
 started with. The API adds `course_data_changed: true` to the reply or final stream event. The next turn

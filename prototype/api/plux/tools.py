@@ -10,7 +10,7 @@ from typing import Any
 
 from prototype.api import memory  # the base's memory rules (N2): types, the gate
 
-from . import kgdata, lanes, modality, switch
+from . import kgdata, lanes, modality, roleplay, switch
 from .ledger import recall as recall_memories
 
 ERRORS = ("not_found", "blocked", "unsupported", "gated", "timeout", "refused")
@@ -63,7 +63,17 @@ TOOLS: list[dict] = [
        "Explain why a card is in the plan and what it leads to.", "explain_path"),
 ]
 NAMES = tuple(t["function"]["name"] for t in TOOLS)
-SCHEMAS = {t["function"]["name"]: t["function"]["parameters"] for t in TOOLS}
+
+# T201 (G-1, G-7): the one agent's two extra tools, kept out of TOOLS so the lanes path and AGT-02's twelve stay as
+# they are. Offered only with PLUX_AGENT_TOOLS on (lanes.agent_offered).
+AGENT_TOOLS: list[dict] = [
+    _o({"goal": {"type": S, "maxLength": 60}},
+       "Cost a goal switch before any change: what carries over and the hours needed. Changes nothing.",
+       "rehearse_switch"),
+    _o({}, "End the role play when the student asks to stop, in any words.", "end_roleplay"),
+]
+ALL_TOOLS = TOOLS + AGENT_TOOLS
+SCHEMAS = {t["function"]["name"]: t["function"]["parameters"] for t in ALL_TOOLS}
 
 
 def error(code: str, **detail: Any) -> dict:
@@ -127,9 +137,12 @@ class Ctx:
     memories: list[dict]                       # the student's active memories (ledger), read-only here
     text: str = ""                             # the student's words this turn: MOD-12 reads "asked by name" here
     goal: str | None = None                    # the student's goal id, when the page or profile gives it
+    turn_id: str = ""                          # G-7: a switch is proposed only in a later turn than its rehearsal
+    session: Any = None                        # the live role play (roleplay.Session), for end_roleplay
     staged: list[dict] = field(default_factory=list)
     shows: list[dict] = field(default_factory=list)
     cites: list[str] = field(default_factory=list)
+    rehearsed: list[str] = field(default_factory=list)  # G-7: goals costed this turn, recorded once it commits
 
 
 def run(name: str, args: dict, c: Ctx) -> dict:
@@ -149,7 +162,10 @@ def _stage(c: Ctx, kind: str, status: str, **row: Any) -> dict:
 
 
 def _update_profile(a: dict, c: Ctx) -> dict:
-    saved = [k for k, v in a.items() if v is not None]
+    if lanes.agent_tools() and a["goal"] and c.goal and a["goal"] != c.goal:  # G-7: no switch around the talk-through
+        return error("blocked", rule_text="a goal change is talked through and proposed: rehearse_switch, then "
+                     "propose_change", nearest="rehearse_switch")
+    saved =[k for k, v in a.items() if v is not None]
     if saved:
         _stage(c, "profile", "active", fields={k: a[k] for k in saved})
     return {"saved": saved, "missing": [k for k in ("goal", "programme", "semesters_done") if a[k] is None]}
@@ -160,10 +176,13 @@ def _propose_change(a: dict, c: Ctx) -> dict:
     if card and not kgdata.known(card):
         return error("not_found", what="card", id=card)
     cost = None
-    if a["kind"] == "change_goal" and lanes.phase_l():  # YAP-02: the student sees the cost before deciding
+    if a["kind"] == "change_goal" and lanes.phase_l_tools():  # YAP-02: the student sees the cost before deciding
         to = (a["args"] or {}).get("goal")
         if not to:
             return error("blocked", rule_text="change_goal needs args.goal", nearest=None)
+        if lanes.agent_tools() and not switch.TALKS.talked(c.student_id, to, c.turn_id):  # G-7
+            return error("blocked", rule_text="talk the switch through first: rehearse_switch, then the student's "
+                         "answer in a later turn", nearest="rehearse_switch")
         cost = switch.from_world(c.student_id, c.goal, to)
         if cost is None:
             return error("not_found", what="goal", id=to)
@@ -242,7 +261,7 @@ def _ask_choice(a: dict, c: Ctx) -> dict:
 def _start_modality(a: dict, c: Ctx) -> dict:
     if a["card"] and not kgdata.known(a["card"]):
         return error("not_found", what="card", id=a["card"])
-    if lanes.phase_l():  # MOD-11 and MOD-12 decide; a role play gets a code-picked brief (04c §2)
+    if lanes.phase_l_tools():  # MOD-11 and MOD-12 decide; a role play gets a code-picked brief (04c §2)
         r = modality.start(c.student_id, c.goal, a["kind"], a["card"], c.text)
         if "session_id" in r:
             _stage(c, "session", "pending", modality=a["kind"], card=a["card"], session_id=r["session_id"],
@@ -262,7 +281,24 @@ def _explain_path(a: dict, c: Ctx) -> dict:
             "hedge": False}
 
 
+def _rehearse_switch(a: dict, c: Ctx) -> dict:
+    """G-7: code costs the switch (switch.from_world); nothing is staged, so no record changes."""
+    cost = switch.from_world(c.student_id, c.goal, a["goal"])
+    if cost is None:
+        return error("not_found", what="goal", id=a["goal"])
+    c.rehearsed.append(a["goal"])  # agent.py records it only if the turn ends without a fallback
+    return {**cost, "next": "explain it and ask what draws the student to it; propose only after they answer"}
+
+
+def _end_roleplay(a: dict, c: Ctx) -> dict:
+    s = c.session
+    if s is None or s.status != "live":
+        return error("not_found", what="role play")
+    return {"ended": True, "grade": roleplay.STORE.end(s, "student")}
+
+
 _RUN = {"update_profile": _update_profile, "propose_change": _propose_change, "start_check": _start_check,
         "search_notes": _search_notes, "remember": _remember, "recall": _recall, "forget": _forget,
         "show_cards": _show_cards, "open_lesson": _open_lesson, "ask_choice": _ask_choice,
-        "start_modality": _start_modality, "explain_path": _explain_path}
+        "start_modality": _start_modality, "explain_path": _explain_path,
+        "rehearse_switch": _rehearse_switch, "end_roleplay": _end_roleplay}
