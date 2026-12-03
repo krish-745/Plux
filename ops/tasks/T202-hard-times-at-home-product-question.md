@@ -43,3 +43,16 @@ checked plan change; memory can hold a dated, expiring fact behind consent. What
 
 **Done when:** a decision row (or a PRD line in `03f`/`03b`) answers 1 to 5, and the tech lead turns it into a
 ticket for the memory gate and the plan.
+
+## Product lead's answers (3 Dec)
+1. **Yes, Funda responds.** PLX-06 (distress goes to human help) stays as it is; this adds a lighter path for a hard time that isn't distress.
+2. **The student says it; Plux offers.** No "rough week" button. When the student mentions a hard time, Plux offers a lighter week once, in that reply. It is never inferred (PLX-11).
+3. **What changes** (the product lead delegated the detail to DATA; the tech lead may refine it):
+   - A lighter week of 7 days: about half the daily minutes, reviews only, no new topics.
+   - Streak and points are frozen, never lost (`03d` comebacks).
+   - Plan dates shift through a checked plan change. The change card says "You asked for a lighter week", nothing more.
+   - Plux's tone is steadier and gentler for those 7 days.
+   - The student can end it any time, or extend it once by 7 days (14 at most). It ends on its own, shown on the plan card, not as a message about the event.
+4. **Remembered as a dated note that expires**, only with consent. Plux asks once ("Want me to remember this for the week?"). The note holds only "lighter week until <date>, student asked": never the event, the family member or any health detail. It is deleted when the lighter week ends. If the student says no, nothing is stored and the plan change still applies.
+5. **Never:** Plux bringing it up again unprompted; any effect on scores, mastery, proof or levels; telling anyone (there are no outbound calls, and the admin view shows only the plan change reason).
+6. **Support contacts (new):** with the offer, Plux also gives the campus counsellor or wellness centre and a national line (Tele-MANAS 14416), read from a seeded support-contacts table, never from the model. Emergencies show 112 and the ambulance number. The data request is T204.
