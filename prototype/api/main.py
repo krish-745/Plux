@@ -48,6 +48,7 @@ from prototype.api import (
     flags,
     jobs,
     nudges,
+    todos,
     planlog,
     proposals,
     professor,
@@ -122,6 +123,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Funda prototype 1.1", lifespan=lifespan)
 app.include_router(onboarding.router)
 app.include_router(outside.router)
+app.include_router(todos.router)
 app.include_router(behaviour.router)  # p1.1 C2
 app.include_router(strength.router)  # B3 S2
 app.include_router(feedback.router)  # B3 S5

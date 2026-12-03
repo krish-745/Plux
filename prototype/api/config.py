@@ -110,6 +110,15 @@ def _flag(name: str, default: str = "") -> bool:
     return os.environ.get(name, default).strip().lower() in ("1", "true", "yes", "on")
 
 
+def todos_mode() -> str:
+    """The release catalogue is opt-in. Demo data needs a separate, fake-mode opt-in."""
+    if _flag("P1_TODOS"):
+        return "release"
+    if os.environ.get("P1_TODOS") == "demo" and _flag("LLM_FAKE"):
+        return "demo"
+    return "off"
+
+
 @dataclass(frozen=True)
 class DoorSettings:
     llm_model: str

@@ -110,7 +110,8 @@ P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags",
              "p1_memory_log", "p1_memory_tombstones", "p1_instructions", "p1_vectors",  # memory version 2
              "p1_proposals", "p1_plan_meta", "p1_nudges", "p1_tool_calls",  # Part 4
              "p1_spoken", "p1_voice_pending",  # Part 5
-             "p1_degraded")  # 6.4 audit leaks: silent fallbacks, counted
+             "p1_degraded",  # 6.4 audit leaks: silent fallbacks, counted
+             "p1_todos", "p1_todo_visits")  # T171: retain the source catalogue on a lab reset
 
 
 def connect(autocommit: bool = True) -> psycopg.Connection:
@@ -169,6 +170,10 @@ def migrate() -> None:
 
         for mod in (proposals, planlog, nudges, tools):
             conn.execute(mod.SCHEMA)
+        from prototype.api import todos
+
+        conn.execute(todos.SCHEMA)
+        todos.seed(conn)
         from prototype.api.speech import spoken  # Part 5
         from prototype.api.voice import pending
 
