@@ -146,6 +146,10 @@ if config.board_runtime_enabled():
     from prototype.api.board.routes import mount_board
 
     mount_board(app)
+if os.environ.get("FUNDA_DEMO_BOARD", "").strip().lower() in ("1", "true", "yes", "on"):
+    from prototype.api.demo_board import mount_demo  # DEMO-BOARD: the one-page Board demo, off by default
+
+    mount_demo(app)
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 

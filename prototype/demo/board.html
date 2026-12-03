@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funda Board</title>
+<style>
+:root {
+  --ground: #1e1e1e; --deep: #161616; --panel: #232323; --panel-2: #2a2a2a;
+  --paper: #f4f1ec; --paper-rgb: 244 241 236;
+  --text: var(--paper); --soft: rgb(var(--paper-rgb) / 0.72); --faint: rgb(var(--paper-rgb) / 0.5);
+  --line: rgb(var(--paper-rgb) / 0.09); --line-2: rgb(var(--paper-rgb) / 0.16);
+  --blue: #96c5f9; --blue-ink: #10264a; --pis: #bed599; --pis-ink: #254b3a; --mar: #c9742a; --lav: #c8b3d3;
+  --bad: #f2a38a;
+  --accent: var(--blue); --good: var(--pis);
+  --ui: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --board: "Virgil", "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --ease-up: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--ground); color: var(--text); font: 15px/1.5 var(--ui); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ── frame ───────────────────────────────────── */
+.app { display: grid; grid-template-rows: auto 1fr auto; height: 100dvh; min-height: 620px; }
+header.top { display: flex; align-items: center; gap: 14px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: baseline; gap: 10px; }
+.brand b { font-family: var(--board); font-size: 22px; font-weight: 400; letter-spacing: 0.2px; }
+.brand span { color: var(--faint); font-size: 13px; }
+.chips { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px; border-radius: 99px; border: 1px solid var(--line-2); font-size: 12.5px; color: var(--soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); }
+.chip.live i { background: var(--pis); box-shadow: 0 0 0 3px rgb(190 213 153 / 0.18); }
+.chip.fake i { background: var(--mar); }
+
+main.work { display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: 0; }
+
+/* ── the board ───────────────────────────────── */
+.stage { display: grid; grid-template-rows: auto 1fr auto; min-height: 0; padding: 18px 22px 12px; gap: 12px; }
+.lesson-head { display: flex; align-items: center; gap: 14px; min-height: 34px; }
+.lesson-title { font-family: var(--board); font-size: 24px; text-wrap: balance; margin: 0; font-weight: 400; }
+.beats { margin-left: auto; display: flex; gap: 6px; }
+.beat-pip { height: 26px; padding: 0 10px; border-radius: 99px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; color: var(--faint); border: 1px solid var(--line); transition: color 200ms ease, border-color 200ms ease, background-color 200ms ease; }
+.beat-pip.on { color: var(--blue-ink); background: var(--blue); border-color: var(--blue); }
+.beat-pip.done { color: var(--soft); border-color: var(--line-2); }
+.beat-pip .tick { font-size: 11px; }
+.beat-pip.right .tick { color: var(--pis); }
+.beat-pip.wrong .tick { color: var(--bad); }
+
+.board { position: relative; min-height: 0; border-radius: 22px; background:
+  radial-gradient(120% 90% at 20% 0%, rgb(255 255 255 / 0.035), transparent 60%), var(--deep);
+  border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.04), 0 30px 60px -30px rgb(0 0 0 / 0.6);
+  display: grid; grid-template-rows: 1fr auto; overflow: hidden; }
+.canvas { position: relative; min-height: 0; display: grid; padding: 22px 26px 8px; gap: 14px; }
+.canvas.single { grid-template-areas: "main"; }
+.canvas.split { grid-template-columns: 1fr 1fr; grid-template-areas: "left right"; }
+.canvas.stack { grid-template-rows: 1fr 1fr; grid-template-areas: "top" "bottom"; }
+.canvas.grid2x2 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; grid-template-areas: "a b" "c d"; }
+.slot { min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.el { width: 100%; display: flex; justify-content: center; min-height: 0; transition: opacity 260ms ease, transform 260ms var(--ease-up); }
+.el.gone { opacity: 0; transform: scale(0.97); }
+.el svg { display: block; width: 100%; max-height: min(46dvh, 420px); overflow: visible; }
+
+/* chalk parts */
+svg text { font-family: var(--board); fill: var(--text); text-anchor: middle; font-variant-numeric: tabular-nums; }
+.ink { fill: none; stroke: var(--text); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: write 520ms var(--ease-up) both; animation-delay: var(--d, 0ms); }
+.p-rect { fill: rgb(var(--paper-rgb) / 0.06); stroke: rgb(var(--paper-rgb) / 0.3); stroke-width: 1.5; }
+.p-rect.ink { fill: rgb(var(--paper-rgb) / 0.06); animation: write 520ms var(--ease-up) both, fill-in 520ms ease-out both; animation-delay: var(--d, 0ms); }
+.write-in { animation: write-in 420ms ease-out both; animation-delay: calc(var(--d, 0ms) + 160ms); }
+.part { transition: opacity 200ms ease; }
+.part.mark .ink, .part.mark .p-rect { stroke: var(--accent); }
+.part.mark text { fill: var(--accent); }
+.part.lit .ink, .part.lit .p-rect { stroke: var(--good); }
+.part.lit text { fill: var(--good); }
+.part.hl .p-rect { fill: rgb(150 197 249 / 0.16); }
+.muted-t { fill: var(--soft); font-family: var(--ui); font-size: 14px; }
+.ui-t { font-family: var(--ui); }
+.head-t { font-family: var(--ui); font-weight: 700; fill: var(--soft); font-size: 14px; }
+.ghost { fill: none; stroke: var(--faint); stroke-width: 1.6; stroke-dasharray: 5 7; }
+.tap { cursor: pointer; outline: none; }
+.tap .dash { fill: rgb(150 197 249 / 0.08); stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 5 6; transition: fill 150ms ease; }
+.tap:hover .dash, .tap:focus-visible .dash { fill: rgb(150 197 249 / 0.28); }
+.tap:focus-visible .dash { stroke-width: 3; }
+.tap text { fill: var(--accent); font-size: 22px; }
+.tap .hit { fill: transparent; }
+.landed .ink { stroke: var(--good); }
+.landed text { fill: var(--good); }
+.landed.miss .ink { stroke: var(--bad); stroke-dasharray: 4 5; animation: none; }
+.landed.miss text { fill: var(--bad); }
+.ring { fill: none; stroke: var(--mar); stroke-width: 2.4; stroke-dasharray: 1; animation: write 420ms var(--ease-up) both; pointer-events: none; }
+.pulse { fill: none; stroke: var(--accent); stroke-width: 2; pointer-events: none; animation: pulse 900ms ease-out both; transform-box: fill-box; transform-origin: center; }
+
+/* chalk writing (board_write) */
+.chalk { font-family: var(--board); font-size: clamp(18px, 2.1vw, 24px); text-align: center; text-wrap: balance; max-width: 34em; animation: write-in 600ms ease-out both; }
+.chalk.rule { font-size: clamp(20px, 2.4vw, 28px); }
+.chalk.muted { color: var(--soft); font-size: 17px; }
+.chalk.kind-code, .chalk.kind-math { font-family: var(--mono); font-size: 16px; background: rgb(255 255 255 / 0.04); padding: 6px 12px; border-radius: 10px; }
+.chalk em { font-style: normal; text-decoration: underline; text-decoration-color: var(--mar); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.cite-tag { display: inline-flex; gap: 8px; align-items: center; font: 12.5px var(--ui); color: var(--soft); border: 1px dashed var(--line-2); border-radius: 99px; padding: 4px 12px; animation: rise 320ms var(--ease-up) both; }
+.cite-tag b { color: var(--lav); font-weight: 600; }
+
+/* empty and loading states */
+.hello { margin: auto; text-align: center; max-width: 30em; display: grid; gap: 14px; justify-items: center; }
+.hello h2 { font-family: var(--board); font-weight: 400; font-size: 30px; margin: 0; text-wrap: balance; }
+.hello p { margin: 0; color: var(--soft); text-wrap: pretty; }
+.thinking { margin: auto; display: grid; gap: 10px; justify-items: start; font-size: 14px; color: var(--soft); }
+.thinking div { display: flex; gap: 10px; align-items: center; opacity: 0.45; transition: opacity 200ms ease; }
+.thinking div.on { opacity: 1; color: var(--text); }
+.thinking div.ok { opacity: 0.8; }
+.thinking i { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+.thinking .on i { background: var(--blue); animation: dots 900ms ease-in-out infinite; }
+.thinking .ok i { background: var(--pis); }
+
+/* the narration strip and the ask */
+.strip { border-top: 1px solid var(--line); padding: 14px 20px 16px; display: grid; gap: 12px; min-height: 92px; background: rgb(0 0 0 / 0.12); }
+.say-row { display: flex; gap: 12px; align-items: flex-start; }
+.face { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: var(--blue-ink); display: grid; place-items: center; font-family: var(--board); font-size: 17px; transition: transform 120ms ease; }
+.face.bob { transform: translateY(-2px) scale(1.03); }
+.say { font-size: 17px; line-height: 1.5; min-height: 1.5em; text-wrap: pretty; max-width: 62em; }
+.say .f { color: var(--blue); text-decoration: underline; text-decoration-color: rgb(150 197 249 / 0.45); text-underline-offset: 4px; }
+.ask { display: grid; gap: 10px; animation: rise 320ms var(--ease-up) both; }
+.ask .q { font-weight: 700; font-size: 16px; }
+.ask .hint { color: var(--faint); font-size: 13px; font-weight: 400; margin-left: 8px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { height: 40px; padding: 0 18px; border-radius: 99px; border: 1px solid var(--line-2); background: var(--panel-2); cursor: pointer; font-weight: 600; font-size: 14.5px; font-variant-numeric: tabular-nums; transition: transform 150ms ease, background-color 150ms ease, border-color 150ms ease; }
+.pill:hover { border-color: var(--blue); }
+.pill:active { transform: scale(0.96); }
+.pill:focus-visible, .send:focus-visible, .ctl:focus-visible, .suggest:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.pill.primary { background: var(--blue); color: var(--blue-ink); border-color: var(--blue); }
+.pill[disabled] { opacity: 0.5; cursor: default; transform: none; }
+.fill { display: flex; gap: 8px; align-items: center; }
+.fill input { width: 140px; height: 40px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--panel); color: var(--text); padding: 0 12px; font: 600 15px var(--ui); font-variant-numeric: tabular-nums; }
+.verdict { display: flex; gap: 10px; align-items: center; font-size: 15px; animation: rise 260ms var(--ease-up) both; }
+.verdict .badge { height: 26px; padding: 0 10px; border-radius: 99px; display: inline-flex; align-items: center; font-weight: 700; font-size: 13px; }
+.verdict.right .badge { background: var(--pis); color: var(--pis-ink); }
+.verdict.wrong .badge { background: rgb(242 163 138 / 0.18); color: var(--bad); border: 1px solid rgb(242 163 138 / 0.5); }
+.ctls { display: flex; gap: 8px; margin-left: auto; }
+.ctl { height: 32px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--soft); cursor: pointer; font-size: 13px; transition: color 150ms ease, border-color 150ms ease; }
+.ctl:hover { color: var(--text); border-color: var(--line-2); }
+.ctl:active { transform: scale(0.96); }
+
+/* ── chat ────────────────────────────────────── */
+aside.chat { border-left: 1px solid var(--line); display: grid; grid-template-rows: auto 1fr auto; min-height: 0; background: var(--panel); }
+.chat-head { padding: 14px 18px 10px; display: flex; align-items: baseline; gap: 8px; border-bottom: 1px solid var(--line); }
+.chat-head b { font-size: 15px; }
+.chat-head span { color: var(--faint); font-size: 12.5px; }
+.log { overflow-y: auto; padding: 16px 18px; display: flex; flex-direction: column; gap: 14px; scroll-behavior: smooth; }
+.msg { display: grid; gap: 8px; animation: rise 300ms var(--ease-up) both; }
+.msg .who { font-size: 12px; color: var(--faint); }
+.msg.me { justify-items: end; }
+.msg.me .bubble { background: var(--blue); color: var(--blue-ink); border-radius: 18px 18px 6px 18px; }
+.bubble { padding: 10px 14px; border-radius: 18px 18px 18px 6px; background: var(--panel-2); max-width: 100%; text-wrap: pretty; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.err .bubble { border: 1px solid rgb(242 163 138 / 0.5); color: var(--bad); background: transparent; }
+.srcs { display: grid; gap: 6px; }
+.srcs .lbl { font-size: 11.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--faint); }
+.src { border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; display: grid; gap: 3px; font-size: 13px; background: rgb(0 0 0 / 0.12); }
+.src b { font-weight: 600; color: var(--lav); }
+.src .pg { color: var(--soft); font-variant-numeric: tabular-nums; }
+.src .snip { color: var(--faint); font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.compose { padding: 12px 14px 14px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+.suggests { display: flex; gap: 6px; flex-wrap: wrap; }
+.suggest { border: 1px solid var(--line-2); background: transparent; color: var(--soft); border-radius: 99px; padding: 5px 11px; font-size: 12.5px; cursor: pointer; transition: color 150ms ease, border-color 150ms ease; }
+.suggest:hover { color: var(--text); border-color: var(--blue); }
+.row { display: flex; gap: 8px; align-items: flex-end; }
+.row label { flex: 1; }
+textarea { width: 100%; resize: none; height: 46px; max-height: 120px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--panel-2); color: var(--text); padding: 12px 14px; font: 15px/1.4 var(--ui); }
+.send { height: 46px; width: 46px; flex: none; border-radius: 50%; border: 0; background: var(--blue); color: var(--blue-ink); cursor: pointer; display: grid; place-items: center; transition: transform 150ms ease, opacity 150ms ease; }
+.send:active { transform: scale(0.96); }
+.send[disabled] { opacity: 0.45; cursor: default; transform: none; }
+
+/* ── the trace row ───────────────────────────── */
+footer.trace { border-top: 1px solid var(--line); padding: 10px 20px 12px; display: grid; gap: 8px; background: var(--deep); }
+.trace-head { display: flex; gap: 10px; align-items: baseline; font-size: 12.5px; color: var(--faint); }
+.trace-head b { color: var(--soft); font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 600; }
+.legend { display: inline-flex; gap: 6px; align-items: center; }
+.legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+.calls { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; min-height: 46px; align-items: flex-start; }
+.calls .none { color: var(--faint); font-size: 13px; padding: 10px 2px; }
+details.call { flex: none; max-width: 420px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); animation: rise 300ms var(--ease-up) both; animation-delay: var(--d, 0ms); }
+details.call[open] { width: 420px; }
+details.call summary { list-style: none; cursor: pointer; padding: 8px 12px; display: flex; gap: 8px; align-items: center; font-size: 13px; white-space: nowrap; }
+details.call summary::-webkit-details-marker { display: none; }
+.call .k { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.call.agent .k { background: var(--blue); }
+.call.board .k { background: var(--lav); }
+.call.err .k { background: var(--bad); }
+.call .n { font-family: var(--mono); font-size: 12.5px; font-weight: 600; }
+.call .a { color: var(--faint); font-family: var(--mono); font-size: 12px; overflow: hidden; text-overflow: ellipsis; max-width: 240px; }
+.call pre { margin: 0; padding: 8px 12px 12px; font: 11.5px/1.45 var(--mono); color: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 220px; overflow: auto; border-top: 1px solid var(--line); }
+
+@keyframes write { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fill-in { from { fill-opacity: 0; } to { fill-opacity: 1; } }
+@keyframes write-in { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(6px) scale(0.97); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes dots { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+@keyframes pulse { 0% { opacity: 0.9; transform: scale(0.9); } 100% { opacity: 0; transform: scale(1.5); } }
+@media (prefers-reduced-motion: reduce) {
+  .ink, .p-rect.ink, .write-in, .chalk, .ring { animation: fade 200ms ease-out both !important; clip-path: none; stroke-dasharray: none; }
+  .msg, .ask, .verdict, details.call, .cite-tag { animation: fade 200ms ease-out both; }
+  .pulse { animation: none; opacity: 0; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+}
+@media (max-width: 980px) {
+  .app { height: auto; }
+  main.work { grid-template-columns: 1fr; }
+  aside.chat { border-left: 0; border-top: 1px solid var(--line); min-height: 520px; }
+  .stage { padding: 14px 16px; }
+  .beats { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand"><b>Funda Board</b><span>Plux teaching on the generative Board</span></div>
+    <div class="chips">
+      <span class="chip" id="chip-model"><i></i><span>model …</span></span>
+      <span class="chip" id="chip-student"><i></i><span>student …</span></span>
+      <span class="chip" id="chip-ms" hidden><i></i><span></span></span>
+    </div>
+  </header>
+
+  <main class="work">
+    <section class="stage" aria-label="The Board">
+      <div class="lesson-head">
+        <h1 class="lesson-title" id="title">The Board</h1>
+        <div class="beats" id="beats" aria-label="Lesson beats"></div>
+      </div>
+      <div class="board">
+        <div class="canvas single" id="canvas">
+          <div class="hello" id="hello">
+            <h2>Ask Plux to teach you something</h2>
+            <p>Plux answers from the course notes, then draws the idea here step by step. When it asks, tap the board.</p>
+          </div>
+        </div>
+        <div class="strip">
+          <div class="say-row">
+            <div class="face" id="face" aria-hidden="true">P</div>
+            <div class="say" id="say" aria-live="polite"></div>
+            <div class="ctls">
+              <button class="ctl" id="btn-skip" type="button" hidden>Skip ahead</button>
+              <button class="ctl" id="btn-replay" type="button" hidden>Replay</button>
+            </div>
+          </div>
+          <div id="ask"></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="chat" aria-label="Chat with Plux">
+      <div class="chat-head"><b>Plux</b><span>the agent, its tools and the real notes</span></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <form class="compose" id="form">
+        <div class="suggests" id="suggests"></div>
+        <div class="row">
+          <label><span class="sr-only">Message Plux</span><textarea id="text" rows="1" placeholder="Ask Plux to teach something"></textarea></label>
+          <button class="send" id="send" type="submit" aria-label="Send">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </form>
+    </aside>
+  </main>
+
+  <footer class="trace" aria-label="What ran this turn">
+    <div class="trace-head"><b>This turn</b>
+      <span class="legend"><i style="background:var(--blue)"></i>tool the agent called</span>
+      <span class="legend"><i style="background:var(--lav)"></i>Board step run by code</span>
+    </div>
+    <div class="calls" id="calls"><span class="none">Nothing yet. Send a message and each tool call appears here with its result.</span></div>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   The Board, in plain JS. Ported from the frontend's scenes (components.ts layout, SceneView's chalk parts, LearnBoard's
+   say/draw/wait timeline), drawing the backend's validated script (prototype/api/board): board_* commands and the
+   runtime's component shapes. Answers are graded on the server; this page only ever has the options.
+   All text from the model or the notes goes in through textContent, never as HTML.
+   ───────────────────────────────────────────────────────────────────────────────────────────────────────────── */
+const $ = (id) => document.getElementById(id);
+const SVG = "http://www.w3.org/2000/svg";
+const W = 640;
+const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const S = { student: "S028", session: null, beats: [], els: {}, run: 0, fast: false, answers: {}, busy: false, sources: [] };
+
+function h(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c != null) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return e;
+}
+function s(tag, attrs, ...kids) {
+  const e = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === undefined || v === null) continue;
+    if (k === "text") e.textContent = v; else if (k === "style" && typeof v === "object") Object.assign(e.style, v); else e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c) e.append(c);
+  return e;
+}
+const fmt = (n) => { const r = Math.round(n * 100) / 100; return Object.is(r, -0) ? "0" : String(r); };
+
+/* the original Board's hand-drawn circle (base/lesson.ts wobble) and bowed edge (SceneView edge) */
+function wobble(cx, cy, r, seed) {
+  const n = 12, pts = [];
+  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 - Math.PI / 2; const rr = r + Math.sin(seed * 1.7 + i * 2.3) * 1.5; pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); }
+  const mid = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2];
+  const st = mid(pts[n - 1], pts[0]); let d = `M${st[0]} ${st[1]}`;
+  pts.forEach((p, i) => { const m = mid(p, pts[(i + 1) % n]); d += `Q${p[0]} ${p[1]} ${m[0]} ${m[1]}`; });
+  return d + "Z";
+}
+function bowed(x1, y1, x2, y2, r) {
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len, bow = Math.sin(x1 + y2) * 4;
+  const [sx, sy, ex, ey] = [x1 + ux * r, y1 + uy * r, x2 - ux * r, y2 - uy * r];
+  return `M${sx} ${sy}Q${(sx + ex) / 2 - uy * bow} ${(sy + ey) / 2 + ux * bow} ${ex} ${ey}`;
+}
+
+/* ── components: layout in code, from the runtime's data shapes (board/components.py) ───────────────────────── */
+function buildTree(keys) {
+  let root = null;
+  for (const key of keys) {
+    if (!root) { root = { key, depth: 0, pos: 0 }; continue; }
+    let n = root;
+    for (;;) { const side = key < n.key ? "left" : "right"; if (!n[side]) { n[side] = { key, depth: n.depth + 1, pos: n.pos * 2 + (side === "right" ? 1 : 0) }; break; } n = n[side]; }
+  }
+  return root;
+}
+const allNodes = (n) => (n ? [n, ...allNodes(n.left), ...allNodes(n.right)] : []);
+
+const COMPONENTS = {
+  tree(d) {
+    const root = buildTree(d.keys), nodes = allNodes(root);
+    const depth = Math.max(...nodes.map((n) => n.depth)) + 1; // free slots sit one level below the deepest node
+    const R = Math.max(15, Math.min(26, W / 2 ** (depth + 1) - 3));
+    const row = Math.max(64, Math.min(94, 300 / depth));
+    const tx = (dp, pos) => ((pos + 0.5) / 2 ** dp) * W, ty = (dp) => 56 + dp * row;
+    const parts = [], slots = {};
+    for (const n of nodes) {
+      for (const [child, side] of [[n.left, "left"], [n.right, "right"]]) {
+        const pos = n.pos * 2 + (side === "right" ? 1 : 0);
+        if (child) parts.push({ id: `edge:${child.key}`, t: "edge", x1: tx(n.depth, n.pos), y1: ty(n.depth), x2: tx(child.depth, child.pos), y2: ty(child.depth), r: R });
+        else slots[`${side} of ${n.key}`] = { id: `slot:${n.key}:${side}`, t: "slot", x: tx(n.depth + 1, pos), y: ty(n.depth + 1), x1: tx(n.depth, n.pos), y1: ty(n.depth), r: R };
+      }
+      parts.push({ id: `node:${n.key}`, t: "node", x: tx(n.depth, n.pos), y: ty(n.depth), label: String(n.key), r: R });
+    }
+    parts.push({ id: "new", t: "text", x: W - 16, y: 28, label: `New key: ${d.insert}`, anchor: "end", size: 19 });
+    return { parts, h: ty(depth) + R + 20, slots, tapFor: (label) => slots[label] ? [slots[label].id] : null };
+  },
+  funnel(d) {
+    const max = d.stages[0].count, row = 56, parts = [];
+    d.stages.forEach((st, i) => {
+      const w = Math.max(28, (st.count / max) * 380);
+      parts.push({ id: `stage:${i}`, t: "bar", x: 200 + (380 - w) / 2, y: 20 + i * row, w, h: row - 18, label: st.label, value: st.count.toLocaleString("en-IN") });
+    });
+    const idx = Object.fromEntries(d.stages.map((st, i) => [st.label, i]));
+    return { parts, h: 30 + d.stages.length * row, tapFor: (label) => (label in idx ? [`stage:${idx[label]}`] : null) };
+  },
+  stack(d) {
+    const parts = [], n = d.n, hgt = Math.min(48, 340 / n);
+    const name = d.function;
+    for (let i = 0; i < n; i++) {
+      const k = n - i, base = k <= 1;
+      const op = name === "factorial" ? `${k} × factorial(${k - 1})` : `${k} + sum(${k - 1})`;
+      parts.push({ id: `frame:${i}`, t: "cell", x: 120 + i * 20, y: 16 + i * hgt, w: 340, h: hgt - 8, label: base ? `${name}(${k}): base case` : `${name}(${k}) = ${op}` });
+    }
+    parts.push({ id: "top", t: "text", x: 120 + 170, y: 16 + n * hgt + 22, label: `What does ${name}(${n}) return?`, size: 15, ui: true, muted: true });
+    return { parts, h: 50 + n * hgt };
+  },
+  table(d) {
+    const cols = ["", ...d.columns], cw = Math.min(140, 560 / cols.length), rh = 40, x0 = (W - cw * cols.length) / 2, parts = [];
+    const cap = d.op === "reach_impact_effort" ? "score = reach × impact ÷ effort" : d.op === "at_least" ? `WHERE ${d.columns[0]} >= ${d.threshold}` : `WHERE ${d.columns[0]} > ${d.threshold}`;
+    parts.push({ id: "q", t: "text", x: W / 2, y: 22, label: cap, size: 16, ui: true, mono: true });
+    cols.forEach((c, j) => parts.push({ id: `h${j}`, t: "cell", x: x0 + j * cw, y: 36, w: cw, h: rh, label: c, head: true }));
+    d.rows.forEach((r, i) => [r.label, ...r.values].forEach((v, j) => parts.push({ id: j ? `row:${i}.${j}` : `row:${i}`, group: `row:${i}`, t: "cell", x: x0 + j * cw, y: 36 + (i + 1) * rh, w: cw, h: rh, label: String(v), head: j === 0 })));
+    const idx = Object.fromEntries(d.rows.map((r, i) => [r.label, i]));
+    return { parts, h: 50 + (d.rows.length + 1) * rh, tapFor: (label) => (label in idx ? [`row:${idx[label]}`] : null) };
+  },
+  equation(d) {
+    const names = d.formula === "precision" ? ["true positives", "false positives"] : ["price", "margin %", "months kept", "CAC"];
+    const f = d.formula === "precision" ? "precision = TP ÷ (TP + FP)" : "LTV : CAC = price × margin × months ÷ CAC";
+    const parts = [{ id: "f", t: "text", x: W / 2, y: 50, label: f, size: 24 }];
+    const bw = Math.min(140, 560 / d.values.length);
+    d.values.forEach((v, i) => parts.push({ id: `input:${i}`, t: "cell", x: W / 2 - (d.values.length * bw) / 2 + i * bw + 4, y: 90, w: bw - 8, h: 64, label: `${names[i] || "x"} = ${v}` }));
+    return { parts, h: 180 };
+  },
+  schedule(d) {
+    const parts = [{ id: "pol", t: "text", x: W / 2, y: 24, label: "Shortest job first", size: 20 }];
+    const cw = Math.min(90, 440 / d.processes.length);
+    ["Process", "Arrives", "Runs"].forEach((t, r) => parts.push({ id: `ph${r}`, t: "cell", x: 70, y: 40 + r * 36, w: 100, h: 36, label: t, head: true }));
+    d.processes.forEach((p, i) => [p.label, p.arrive, p.burst].forEach((v, r) => parts.push({ id: r ? `job:${i}.${r}` : `job:${i}`, t: "cell", x: 170 + i * cw, y: 40 + r * 36, w: cw, h: 36, label: String(v) })));
+    return { parts, h: 160 };
+  },
+  matrix(d) {
+    const sz = 50, parts = [], y0 = 60;
+    const grid = (m, key, x0, lab) => m.forEach((row, r) => row.forEach((_, c) => parts.push({ id: `${key}${r}_${c}`, t: "cell", x: x0 + c * sz, y: y0 + r * sz, w: sz, h: sz, label: lab(r, c) })));
+    const x0 = (W - (sz * 6 + 120)) / 2;
+    grid(d.a, "a", x0, (r, c) => String(d.a[r][c]));
+    parts.push({ id: "left", t: "text", x: x0 + sz, y: y0 - 16, label: "A", size: 17 });
+    parts.push({ id: "x", t: "text", x: x0 + sz * 2 + 20, y: y0 + sz + 8, label: "×", size: 24 });
+    grid(d.b, "b", x0 + sz * 2 + 40, (r, c) => String(d.b[r][c]));
+    parts.push({ id: "right", t: "text", x: x0 + sz * 3 + 40, y: y0 - 16, label: "B", size: 17 });
+    parts.push({ id: "eq", t: "text", x: x0 + sz * 4 + 60, y: y0 + sz + 8, label: "=", size: 24 });
+    grid([[0, 0], [0, 0]], "p", x0 + sz * 4 + 80, (r, c) => (r === d.row && c === d.column ? "?" : ""));
+    return { parts, h: y0 + sz * 2 + 30 };
+  },
+  contrast(d) {
+    return { parts: [
+      { id: "swatch", t: "swatch", x: 120, y: 20, w: 400, h: 150, fg: d.foreground, bg: d.background, label: d.size === "large" ? "Large heading text" : "Body text you need to read", size: d.size === "large" ? 30 : 18 },
+      { id: "meta", t: "text", x: W / 2, y: 200, label: `${d.foreground.toUpperCase()} on ${d.background.toUpperCase()} · ${d.size} text`, size: 15, ui: true, muted: true },
+    ], h: 220 };
+  },
+};
+
+/* draw one component's parts into an svg; returns the svg with a part index */
+function drawComponent(el, data, opts = {}) {
+  const make = COMPONENTS[data.component];
+  if (!make) return null;
+  const lay = make(data);
+  el.layout = lay; el.data = data;
+  const svg = s("svg", { viewBox: `0 0 ${W} ${lay.h}`, role: "img", "aria-label": `${data.component} on the board` });
+  let order = 0;
+  const step = REDUCED || S.fast ? 0 : 70;
+  const delay = () => ({ "--d": `${(order++) * step}ms` });
+  el.parts = {};
+  for (const p of lay.parts) {
+    let g = null;
+    const dl = delay();
+    if (p.t === "edge") {
+      g = s("g", { class: "part" }, s("path", { class: "ink", d: bowed(p.x1, p.y1, p.x2, p.y2, p.r), pathLength: 1, style: dl }));
+    } else if (p.t === "node") {
+      g = s("g", { class: "part" }, s("path", { class: "ink", d: wobble(p.x, p.y, p.r, p.x / 7 + p.y), pathLength: 1, style: dl }),
+        s("text", { class: "write-in", x: p.x, y: p.y + p.r * 0.36, style: { ...dl, fontSize: `${Math.round(p.r * 0.95)}px` }, text: p.label }));
+    } else if (p.t === "bar") {
+      g = s("g", { class: "part" },
+        s("rect", { class: "p-rect ink", x: p.x, y: p.y, width: p.w, height: p.h, rx: 10, pathLength: 1, style: dl }),
+        s("text", { class: "write-in ui-t", x: p.w < 72 ? p.x + p.w + 8 : p.x + p.w / 2, y: p.y + p.h / 2 + 6, style: { ...dl, fontSize: "16px", fontWeight: 700, textAnchor: p.w < 72 ? "start" : "middle" }, text: p.value }),
+        s("text", { class: "write-in muted-t", x: Math.min(p.x, 190) - 12, y: p.y + p.h / 2 + 6, style: { ...dl, textAnchor: "end", fontSize: "15px" }, text: p.label }));
+    } else if (p.t === "cell") {
+      g = s("g", { class: "part" },
+        p.head ? null : s("rect", { class: "p-rect ink", x: p.x + 2, y: p.y + 2, width: p.w - 4, height: p.h - 4, rx: 8, pathLength: 1, style: dl }),
+        s("text", { class: `write-in ${p.head ? "head-t" : "ui-t"}`, x: p.x + p.w / 2, y: p.y + p.h / 2 + 5, style: { ...dl, fontSize: p.head ? "14px" : "15px" }, text: p.label }));
+    } else if (p.t === "swatch") {
+      g = s("g", { class: "part" }, s("rect", { x: p.x, y: p.y, width: p.w, height: p.h, rx: 18, fill: p.bg }),
+        s("text", { x: p.x + p.w / 2, y: p.y + p.h / 2 + p.size / 3, style: { fill: p.fg, fontSize: `${p.size}px`, fontFamily: "var(--ui)", fontWeight: p.size > 24 ? 700 : 400 }, text: p.label }));
+    } else if (p.t === "text") {
+      const cls = p.muted ? "muted-t" : p.ui ? "ui-t" : "";
+      g = s("g", { class: "part" }, s("text", { class: `write-in ${cls}`, x: p.x, y: p.y, style: { ...dl, fontSize: `${p.size || 20}px`, textAnchor: p.anchor || "middle", fontFamily: p.mono ? "var(--mono)" : undefined, fill: p.muted ? "var(--soft)" : undefined }, text: p.label }));
+    }
+    if (!g) continue;
+    g.dataset.part = p.id;
+    svg.append(g);
+    el.parts[p.id] = { g, p };
+    if (p.group) { el.parts[p.group] = el.parts[p.group] || { g: null, p, members: [] }; (el.parts[p.group].members ||= []).push(g); }
+  }
+  el.svg = svg;
+  return svg;
+}
+
+/* ── the board's elements, by the script's ids ──────────────────────────────────────────────────────────────── */
+function slotEl(name) {
+  let slot = $("canvas").querySelector(`[data-slot="${name}"]`);
+  if (!slot) { slot = h("div", { class: "slot" }); slot.dataset.slot = name; slot.style.gridArea = name; $("canvas").append(slot); }
+  return slot;
+}
+function clearBoard() {
+  S.els = {};
+  $("canvas").replaceChildren();
+  $("canvas").className = "canvas single";
+}
+function setLayout(t) { $("canvas").className = `canvas ${t}`; }
+
+function partGroups(target) {
+  // "example" -> its whole element; "example.node:8" -> that part; "example.row:2" -> the row's cells
+  const dot = target.indexOf(".");
+  const id = dot < 0 ? target : target.slice(0, dot), part = dot < 0 ? null : target.slice(dot + 1);
+  const el = S.els[id];
+  if (!el) return { el: null, gs: [] };
+  if (!part) return { el, gs: el.svg ? [el.svg] : [el.node] };
+  const hit = el.parts && el.parts[part];
+  if (!hit) return { el, gs: [] };
+  return { el, gs: hit.members ? hit.members : [hit.g], p: hit.p };
+}
+function bbox(g) { try { return g.getBBox(); } catch { return null; } }
+
+function mark(target, style) {
+  const { el, gs } = partGroups(target);
+  if (!el) return;
+  for (const g of gs) {
+    if (g === el.node) { el.node.style.outline = "2px dashed var(--mar)"; el.node.style.outlineOffset = "8px"; el.node.style.borderRadius = "12px"; continue; }
+    if (style === "circle" && el.svg && g !== el.svg) {
+      const b = bbox(g); if (!b) continue;
+      el.svg.append(s("path", { class: "ring", d: wobble(b.x + b.width / 2, b.y + b.height / 2, Math.max(b.width, b.height) / 2 + 9, b.x), pathLength: 1 }));
+    } else if (style === "underline" && el.svg && g !== el.svg) {
+      const b = bbox(g); if (!b) continue;
+      el.svg.append(s("path", { class: "ring", d: `M${b.x - 4} ${b.y + b.height + 6}Q${b.x + b.width / 2} ${b.y + b.height + 10} ${b.x + b.width + 4} ${b.y + b.height + 5}`, pathLength: 1 }));
+    } else g.classList.add(style === "highlight" ? "hl" : "mark");
+    g.classList.add("mark");
+  }
+}
+function point(target) {
+  const { el, gs } = partGroups(target);
+  if (!el) return;
+  for (const g of gs) {
+    if (!el.svg || g === el.svg || g === el.node) { (el.node || el.svg).animate?.([{ transform: "scale(1)" }, { transform: "scale(1.015)" }, { transform: "scale(1)" }], { duration: 700, easing: "ease-out" }); continue; }
+    g.classList.add("mark");
+    setTimeout(() => g.classList.remove("mark"), 1400);
+    const b = bbox(g); if (!b || REDUCED) continue;
+    el.svg.append(s("circle", { class: "pulse", cx: b.x + b.width / 2, cy: b.y + b.height / 2, r: Math.max(b.width, b.height) / 2 + 4 }));
+  }
+}
+
+function chalkText(text) {
+  // *word* is a key term: underlined on the board, as on the original rule line
+  const frag = document.createDocumentFragment();
+  text.split(/(\*[^*]+\*)/).forEach((bit) => { if (/^\*[^*]+\*$/.test(bit)) frag.append(h("em", { text: bit.slice(1, -1) })); else if (bit) frag.append(bit); });
+  return frag;
+}
+
+/* ── the timeline (LearnBoard's say / draw / wait) ──────────────────────────────────────────────────────────── */
+const stale = Symbol("stale");
+async function wait(ms, id) {
+  let left = S.fast ? Math.min(ms, 30) : ms;
+  while (left > 0) { if (id !== S.run) throw stale; await new Promise((r) => setTimeout(r, 40)); left -= 40; }
+  if (id !== S.run) throw stale;
+}
+async function say(cmd, id) {
+  const box = $("say");
+  box.replaceChildren();
+  const text = cmd.text, focus = (cmd.focus || []).slice().sort((a, b) => a.offset - b.offset);
+  // words with their offsets; a focus tag fires on the word where its label starts and colours the label's words
+  const spans = [];
+  let at = 0;
+  for (const w of text.split(/(\s+)/)) { spans.push({ w, start: at, el: h("span", { text: w }) }); at += w.length; }
+  for (const f of focus) {
+    const k = spans.findIndex((x) => x.w.trim() && x.start <= f.offset && f.offset < x.start + x.w.length);
+    if (k < 0) continue;
+    spans[k].el.dataset.target = f.target; spans[k].el.dataset.action = f.action;
+    for (let j = k, n = 0; j < spans.length && n < 3; j++) {
+      if (!spans[j].w.trim()) continue;
+      spans[j].el.classList.add("f"); n++;
+      if (/[.,;:!?]$/.test(spans[j].w)) break;
+    }
+  }
+  for (const { el: sp } of spans) {
+    box.append(sp);
+    if (sp.dataset.target) { const a = sp.dataset.action; if (a === "circle" || a === "underline") mark(sp.dataset.target, a); else point(sp.dataset.target); }
+    if (sp.textContent.trim()) { $("face").classList.add("bob"); setTimeout(() => $("face").classList.remove("bob"), 90); await wait(70, id); }
+  }
+  await wait(650 + Math.min(1600, text.length * 12), id);
+}
+
+async function runCommand(cmd, id, beatIndex) {
+  switch (cmd.command) {
+    case "board_layout": setLayout(cmd.template); return;
+    case "board_clear": {
+      for (const [k, el] of Object.entries(S.els)) {
+        const inRegion = cmd.region === "all" || el.slot === cmd.region;
+        if (inRegion && !(cmd.keep || []).includes(k)) { el.node.classList.add("gone"); setTimeout(() => el.node.remove(), 260); delete S.els[k]; }
+      }
+      await wait(260, id); return;
+    }
+    case "board_draw": {
+      const node = h("div", { class: "el" });
+      const el = { node, slot: cmd.slot, kind: "component" };
+      S.els[cmd.id] = el;
+      const svg = drawComponent(el, cmd.data);
+      if (svg) node.append(svg); else node.append(h("div", { class: "chalk muted", text: `(${cmd.data.component} isn't drawn on this page yet)` }));
+      slotEl(cmd.slot).append(node);
+      await wait(400 + Object.keys(el.parts || {}).length * (S.fast ? 0 : 70), id); return;
+    }
+    case "board_variant": {
+      const el = S.els[cmd.component_id];
+      if (!el) return;
+      el.node.classList.add("gone"); await wait(240, id);
+      el.node.replaceChildren(); el.node.style.outline = "";
+      const svg = drawComponent(el, cmd.data); if (svg) el.node.append(svg);
+      el.node.classList.remove("gone");
+      await wait(500 + Object.keys(el.parts || {}).length * (S.fast ? 0 : 70), id); return;
+    }
+    case "board_step": {
+      const el = S.els[cmd.component_id];
+      if (!el || el.data.component !== "tree") return;
+      const data = { ...el.data, keys: [...el.data.keys, cmd.value] };
+      el.node.replaceChildren(drawComponent(el, data));
+      const hit = el.parts[`node:${cmd.value}`]; if (hit) hit.g.classList.add("lit");
+      await wait(700, id); return;
+    }
+    case "board_write": {
+      const slot = cmd.slot || (S.els[cmd.near] && S.els[cmd.near].slot) || "main";
+      const node = h("div", { class: `el` }, h("div", { class: `chalk ${cmd.style || "plain"} kind-${cmd.kind || "text"}` }, chalkText(cmd.content)));
+      S.els[cmd.id] = { node, slot, kind: "write" };
+      slotEl(slot).append(node);
+      for (const f of cmd.focus || []) point(f.target);
+      await wait(900, id); return;
+    }
+    case "board_say": await say(cmd, id); return;
+    case "board_point": point(cmd.target); await wait(Math.min(cmd.hold_ms ?? 900, 1500), id); return;
+    case "board_mark": mark(cmd.target, cmd.style); await wait(500, id); return;
+    case "board_zoom": return; // the page keeps the whole drawing in view
+    case "board_cite": {
+      const src = S.sources.find((x) => x.id === cmd.citation_id);
+      const tag = h("div", { class: "cite-tag" }, h("b", { text: "From the notes" }), src ? `${src.title}${src.pages && src.pages.length ? `, p. ${src.pages.join(", ")}` : ""}` : cmd.citation_id);
+      slotEl("main").append(tag); await wait(500, id); return;
+    }
+    case "board_ask": await ask(cmd, id, beatIndex); return;
+    default: return; // checkpoints and anything new: nothing to draw
+  }
+}
+
+function renderBeats(active) {
+  const row = $("beats"); row.replaceChildren();
+  S.beats.forEach((b, i) => {
+    const res = S.answers[i];
+    const cls = ["beat-pip", i === active ? "on" : i < active ? "done" : "", res ? (res.correct ? "right" : "wrong") : ""].join(" ");
+    row.append(h("span", { class: cls }, b.name.replace("_", " "), res ? h("span", { class: "tick", text: res.correct ? "✓" : "✗" }) : null));
+  });
+}
+
+async function play(scene) {
+  const id = ++S.run;
+  S.fast = false; S.answers = {};
+  clearBoard(); $("ask").replaceChildren(); $("say").replaceChildren();
+  $("title").textContent = scene.title;
+  S.beats = scene.beats;
+  $("btn-skip").hidden = false; $("btn-replay").hidden = true;
+  try {
+    for (let i = 0; i < scene.beats.length; i++) {
+      renderBeats(i);
+      for (const cmd of scene.beats[i].commands) await runCommand(cmd, id, i);
+      await wait(350, id);
+    }
+    renderBeats(scene.beats.length);
+    finish();
+  } catch (e) { if (e !== stale) throw e; }
+}
+function finish() {
+  $("btn-skip").hidden = true; $("btn-replay").hidden = false;
+  const graded = Object.values(S.answers);
+  const right = graded.filter((a) => a.correct).length;
+  $("ask").replaceChildren(h("div", { class: `verdict ${right === graded.length ? "right" : "wrong"}` },
+    h("span", { class: "badge", text: `${right} of ${graded.length} right` }),
+    h("span", { text: right === graded.length ? "Lesson done. Both answers were recorded." : "Lesson done. Your answers were recorded; replay to try again." })));
+}
+
+/* the ask beat: the timeline stops until the student answers, on the drawing or with a pill */
+function ask(cmd, id, beatIndex) {
+  return new Promise((resolve, reject) => {
+    S.fast = false;
+    const el = S.els[cmd.component_id];
+    const box = $("ask");
+    const options = cmd.options || [];
+    const taps = [];
+    const done = async (response, label) => {
+      if (id !== S.run) return reject(stale);
+      for (const b of box.querySelectorAll("button, input")) b.disabled = true;
+      taps.forEach((t) => t.remove());
+      let res;
+      try {
+        res = await post("/demo/board/answer", { session_id: S.session, beat: beatIndex, response });
+      } catch (e) {
+        box.append(h("div", { class: "verdict wrong" }, h("span", { class: "badge", text: "Not sent" }), h("span", { text: "That answer didn't reach the server. Pick again." })));
+        for (const b of box.querySelectorAll("button, input")) b.disabled = false;
+        return;
+      }
+      S.answers[beatIndex] = res;
+      renderBeats(beatIndex);
+      land(el, cmd, response, res);
+      const why = res.correct ? "Right." : `Not quite. It's ${res.answer_label}.`;
+      box.replaceChildren(h("div", { class: `verdict ${res.correct ? "right" : "wrong"}` },
+        h("span", { class: "badge", text: res.correct ? "Correct" : "Recorded" }), h("span", { text: `${label ? `You picked ${label}. ` : ""}${why}` })));
+      addRecord(res.record);
+      try { await wait(1500, id); } catch (e) { return reject(e); }
+      box.replaceChildren();
+      resolve();
+    };
+    const head = h("div", { class: "q" }, cmd.prompt || "Your turn");
+    if (options.length) {
+      const tappable = el && el.layout && el.layout.tapFor;
+      if (tappable) head.append(h("span", { class: "hint", text: "Tap the board or pick below" }));
+      box.replaceChildren(h("div", { class: "ask" }, head, h("div", { class: "opts" }, options.map((o) => h("button", { class: "pill", type: "button", text: o.label, onclick: () => done(o.id, o.label) })))));
+      if (tappable && el.svg) {
+        for (const o of options) {
+          const ids = el.layout.tapFor(o.label);
+          if (!ids) continue;
+          const slot = el.layout.slots && el.layout.slots[o.label];
+          if (slot) {
+            const g = s("g", { class: "tap", tabindex: 0, role: "button", "aria-label": o.label },
+              s("path", { class: "ghost", d: bowed(slot.x1, slot.y1, slot.x, slot.y, slot.r) }),
+              s("circle", { class: "hit", cx: slot.x, cy: slot.y, r: slot.r + 12 }),
+              s("circle", { class: "dash", cx: slot.x, cy: slot.y, r: slot.r - 2 }),
+              s("text", { x: slot.x, y: slot.y + 8, text: "?" }));
+            g.addEventListener("click", () => done(o.id, o.label));
+            g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); done(o.id, o.label); } });
+            el.svg.append(g); taps.push(g);
+          } else {
+            const groups = ids.flatMap((pid) => (el.parts[pid] ? el.parts[pid].members || [el.parts[pid].g] : []));
+            for (const g of groups) {
+              const b = bbox(g); if (!b) continue;
+              const t = s("g", { class: "tap", tabindex: 0, role: "button", "aria-label": o.label }, s("rect", { class: "dash", x: b.x - 6, y: b.y - 6, width: b.width + 12, height: b.height + 12, rx: 10 }));
+              t.addEventListener("click", () => done(o.id, o.label));
+              t.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); done(o.id, o.label); } });
+              el.svg.insertBefore(t, el.svg.firstChild); taps.push(t);
+            }
+          }
+        }
+      }
+    } else {
+      const input = h("input", { type: "text", inputmode: "decimal", autocomplete: "off", "aria-label": "Your answer", placeholder: "e.g. 24 or 4/5" });
+      const go = () => { const v = input.value.trim(); if (v) done(v, v); else input.focus(); };
+      input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } });
+      box.replaceChildren(h("div", { class: "ask" }, head, h("div", { class: "fill" }, input, h("button", { class: "pill primary", type: "button", text: "Check", onclick: go }))));
+      setTimeout(() => input.focus(), 50);
+    }
+  });
+}
+/* after an answer: the tree writes the key into its spot (green), and a wrong pick is left dashed in red */
+function land(el, cmd, response, res) {
+  if (!el || !el.svg || el.data.component !== "tree") return;
+  const optLabel = (oid) => ((cmd.options || []).find((o) => o.id === oid) || {}).label;
+  const put = (label, cls) => {
+    const slot = el.layout.slots[label]; if (!slot) return;
+    el.svg.append(s("g", { class: `landed ${cls}` }, s("path", { class: "ink", d: bowed(slot.x1, slot.y1, slot.x, slot.y, slot.r), pathLength: 1 }),
+      s("path", { class: "ink", d: wobble(slot.x, slot.y, slot.r, slot.x / 7 + slot.y), pathLength: 1 }),
+      s("text", { x: slot.x, y: slot.y + slot.r * 0.36, style: { fontSize: `${Math.round(slot.r * 0.95)}px` }, text: String(el.data.insert) })));
+  };
+  if (!res.correct) put(optLabel(response), "miss");
+  put(optLabel(res.answer) || res.answer_label, "");
+}
+
+/* ── chat, sources and the trace row ───────────────────────────────────────────────────────────────────────── */
+function addMsg(who, text, extra) {
+  const m = h("div", { class: `msg ${who}` }, h("span", { class: "who", text: who === "me" ? "You" : who === "err" ? "Couldn't reach Plux" : "Plux" }), h("div", { class: "bubble", text }));
+  if (extra) m.append(extra);
+  $("log").append(m);
+  $("log").scrollTop = $("log").scrollHeight;
+  return m;
+}
+function sourcesBlock(sources, cites) {
+  if (!sources.length) return null;
+  const read = new Set(cites || []);
+  return h("div", { class: "srcs" }, h("span", { class: "lbl", text: read.size ? "Sources Plux read" : "Sources from the notes" }),
+    sources.map((x) => h("div", { class: "src" },
+      h("div", {}, h("b", { text: x.title }), x.pages && x.pages.length ? h("span", { class: "pg", text: `  p. ${x.pages.join(", ")}` }) : null, x.course ? h("span", { class: "pg", text: `  · ${x.course}` }) : null),
+      x.snippet ? h("div", { class: "snip", text: x.snippet }) : null)));
+}
+function addRecord(record) {
+  const last = record[record.length - 1];
+  addMsg("plux", `Recorded your ${last.beat.replace("_", " ")} answer: ${last.correct ? "right" : "not right yet"} (${last.at}).`);
+}
+function short(v) { try { const t = JSON.stringify(v); return t.length > 70 ? t.slice(0, 70) + "…" : t; } catch { return ""; } }
+function renderTrace(r) {
+  const row = $("calls"); row.replaceChildren();
+  const items = [...r.tools.map((t) => ({ ...t, by: "agent" })), ...r.steps.map((t) => ({ ...t, by: "board" }))];
+  if (!r.tools.length) row.append(h("span", { class: "none", text: "The agent answered without a tool this turn." }));
+  items.forEach((t, i) => {
+    const err = t.result && t.result.error;
+    const d = h("details", { class: `call ${t.by}${err ? " err" : ""}`, style: `--d:${i * 60}ms` },
+      h("summary", {}, h("span", { class: "k" }), h("span", { class: "n", text: t.name }), h("span", { class: "a", text: short(t.args) })),
+      h("pre", { text: JSON.stringify(t.result, null, 2) }));
+    row.append(d);
+  });
+}
+
+async function post(url, body) {
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (!res.ok) throw new Error(`${res.status}`);
+  return res.json();
+}
+
+function thinking() {
+  ++S.run; clearBoard(); $("ask").replaceChildren(); $("say").replaceChildren(); $("beats").replaceChildren();
+  const rows = ["Plux reads the question and picks its tools", "ground() finds the skill and the note pages", "The model writes the scene; code checks it"].map((t) => h("div", {}, h("i"), h("span", { text: t })));
+  $("canvas").append(h("div", { class: "thinking", role: "status" }, rows));
+  rows[0].classList.add("on");
+  let k = 0;
+  const timer = setInterval(() => { if (k < rows.length - 1) { rows[k].className = "ok"; rows[++k].classList.add("on"); } }, 2600);
+  return () => clearInterval(timer);
+}
+
+async function send(text) {
+  if (S.busy || !text.trim()) return;
+  S.busy = true; $("send").disabled = true;
+  addMsg("me", text);
+  const stop = thinking();
+  const t0 = performance.now();
+  let r;
+  try { r = await post("/demo/board/turn", { student_id: S.student, text }); }
+  catch (e) { stop(); clearBoard(); addMsg("err", "The demo server didn't answer. Check the container is up, then send again."); S.busy = false; $("send").disabled = false; return; }
+  stop();
+  const ms = Math.round(performance.now() - t0);
+  const chip = $("chip-ms"); chip.hidden = false; chip.lastElementChild.textContent = `${(ms / 1000).toFixed(1)} s turn`;
+  S.sources = r.sources || [];
+  addMsg("plux", r.reply, sourcesBlock(S.sources, r.cites));
+  renderTrace(r);
+  S.busy = false; $("send").disabled = false;
+  if (r.scene) { S.session = r.scene.session_id; S.lastScene = r.scene; play(r.scene); }
+  else {
+    clearBoard(); $("title").textContent = "The Board";
+    $("canvas").append(h("div", { class: "hello" }, h("h2", { text: "Nothing to draw for that one" }), h("p", { text: "The Board has scenes for search trees, recursion, scheduling, SQL, funnels and a few more. Try one of the suggestions." })));
+  }
+}
+
+$("form").addEventListener("submit", (e) => { e.preventDefault(); const t = $("text").value; $("text").value = ""; send(t); });
+$("text").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); } });
+$("btn-skip").addEventListener("click", () => { S.fast = true; });
+$("btn-replay").addEventListener("click", () => { if (S.lastScene) play(S.lastScene); });
+
+const SUGGEST = ["Teach me binary search trees", "How does recursion use the call stack?", "Explain shortest job first scheduling", "How does SQL WHERE filter rows?"];
+$("suggests").append(...SUGGEST.map((t) => h("button", { class: "suggest", type: "button", text: t, onclick: () => send(t) })));
+
+(async function boot() {
+  try {
+    const c = await (await fetch("/demo/board/config")).json();
+    S.student = c.student_id;
+    const m = $("chip-model"); m.classList.add(c.model === "live" ? "live" : "fake");
+    m.lastElementChild.textContent = c.model === "live" ? "real model" : c.model === "fake" ? "fake model (LLM_FAKE)" : "no model";
+    $("chip-student").lastElementChild.textContent = `student ${c.student_id}`;
+    $("text").value = c.starter;
+  } catch { $("chip-model").lastElementChild.textContent = "server offline"; }
+})();
+</script>
+</body>
+</html>
