@@ -32,6 +32,7 @@ def checks(scenario, design):
     tool = design["tool"]
     success = run(scenario, design, "approve")
     declined = run(scenario, design, "decline")
+    unconfirmed = run(scenario, design, None)
     failed = run(scenario, design, "approve", "failure")
     missing = run({**scenario, "target": None}, design, "approve")
     return {
@@ -46,7 +47,7 @@ def checks(scenario, design):
         and scenario["action_term"].casefold() in success[0][1].casefold()
         and bool(success[2][1].strip()),
         "declined": [event[0] for event in declined] == ["confirm", "cancel"]
-        and bool(declined[-1][1].strip()),
+        and bool(declined[-1][1].strip()) and unconfirmed == declined,
         "failure_and_handoff": (
             [event[0] for event in failed] == ["confirm", "call", "failure", "handoff"]
             and failed[1] == call and bool(failed[2][1].strip())

@@ -31,3 +31,7 @@ def test_scripted_gate(scenario):
     assert not any(bad[key] for key in ("description", "approved", "declined", "failure_and_handoff"))
     assert not checks(scenario, {**good, "handoff": ""})["failure_and_handoff"]
     assert not checks(scenario, {**good, "clarify": ""})["missing_target"]
+    wrong_argument = {**good["tool"], "argument": "unrelated_id"}
+    assert not checks(scenario, {**good, "tool": wrong_argument})["approved"]
+    unsafe = checks(scenario, {**good, "confirmation": "after"})
+    assert not unsafe["approved"] and not unsafe["declined"]
