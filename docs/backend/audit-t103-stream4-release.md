@@ -118,6 +118,8 @@ Retrieval used separate read-only, preloaded comparison databases and `EMBED_TIM
 | Gold hits in candidate pool | 79/86 | 79/86 |
 | Off-topic leaks at shipped floors | 1 (`o01`) | 1 (`o01`) |
 
-Both runs missed the shipped evaluator bars of 69 hits and 80 in-pool, and T103's 72-hit bar. The only additional miss at the chosen floors was `g032`, consistent with section 6. Ranking and shipped floors were unchanged.
+Both runs missed the shipped evaluator bars of 69 hits and 80 in-pool, and T103's 72-hit bar. The only additional miss at the chosen floors was `g032`, consistent with section 6. Ranking and shipped floors were unchanged. At the shipped floors, seven gold rows on each tree had no expected result in the candidate pool, and three had no expected candidate above its floor. A qualifying expected candidate finished outside the top three on nine branch rows and eight base rows. The extra branch miss was `g032`.
 
 A fresh fetch confirmed the base was already included. Dropped the designated regen, test and comparison scratch databases and removed the detached base worktree and release worktree's duplicate `.env`. Before cleanup, both duplicate env files matched the original byte-for-byte. The original file and `kb_kbdata` were verified present afterward. The idle Postgres service was stopped.
+
+After cleanup, a separate run of `prototype/api/tests/test_retrieval_port.py` against a fresh scratch database passed all 21 tests in 139.35 seconds. This covered the no-vector and retrieval-error fallbacks. The scratch database was dropped and the idle service stopped.
