@@ -8,6 +8,7 @@
  *   #arena/practice/<id>   practice with free hints (R-034, R-130), labelled by source
  * The voice is a script. Holding to talk plays the sample student's answer; nothing listens (VOX-06, PS §5).
  */
+import { toast } from '@/base/glass'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import type { Exchange } from './arena'
 import { add } from './log'
@@ -309,11 +310,11 @@ function MockRoom({ paper }: { paper?: string }) {
               <span>Before your {set.short}. Your plan moves only if you say yes.</span>
             </p>
             {added ? (
-              <span className="ui-status" data-state="done" role="status">
-                Proposed. It waits on Today for your yes.
+              <span className="ui-status" data-state="done">
+                Proposed
               </span>
             ) : (
-              <button type="button" className="pill small accent" onClick={() => (proposeSprint(sprint.skill, sprint.days), setAdded(true))}>
+              <button type="button" className="pill small accent" onClick={() => (proposeSprint(sprint.skill, sprint.days), setAdded(true), toast.success('Proposed', { description: 'It waits on Today for your yes.', action: { label: 'See it', onAction: () => (location.hash = 'today') } }))}>
                 Add to plan
               </button>
             )}

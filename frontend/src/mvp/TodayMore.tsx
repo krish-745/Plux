@@ -9,6 +9,7 @@
  *   Reckoning    OUT-13, KNW-25: last week as seven days, what changed, one pattern, "anything outside?".
  *   Weather      OUT-12: "Slammed this week" drops the day to 5 minutes and names what slips. Undo puts it back.
  */
+import { GlassTicker } from '@/base/glass'
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
@@ -133,11 +134,11 @@ export function ExamTile() {
   return (
     <span className="m-exam" tabIndex={0} data-req="EXM-02">
       <Icon name="flag" bold size={18} />
-      {days !== null ? <b>{days === 0 ? 'Today' : `${days}d`}</b> : <b>?</b>}
+      <b><GlassTicker value={days === null ? '?' : days === 0 ? 'Today' : `${days}d`} /></b>
       <span className="m-pop r-exam-pop">
         {next && (
           <>
-            <b>{countdown(next)}</b>
+            <b><GlassTicker value={countdown(next)} /></b>
             <small>
               {next.course} {next.t}, {dayLabel(next.day!)}
             </small>

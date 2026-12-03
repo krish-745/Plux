@@ -35,3 +35,6 @@
 
 /* GlassPills' slot: the glass's own box over the host's padding box, under the label, never in the way. */
 .glass-slot { position: absolute; inset: 0; z-index: -1; display: block; pointer-events: none; border-radius: inherit; }
+
+/* A segmented control sizes to its options, even as a grid child (Plan's paper picker, Notebook's views). */
+[role='radiogroup'][data-glass-host] { justify-self: start; max-width: 100%; }

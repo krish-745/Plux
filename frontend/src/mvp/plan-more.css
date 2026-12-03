@@ -55,7 +55,7 @@
 
 /* ---------- EXM-03 what this paper asks ---------- */
 .p-exam { display: grid; gap: 22px; width: min(760px, 100%); margin: 0; padding-bottom: 160px; }
-.p-exam-pick, .p-deep-pick { display: flex; flex-wrap: wrap; gap: 8px; }
+.p-deep-pick { display: flex; flex-wrap: wrap; gap: 8px; }
 .p-asks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .p-asks li { display: grid; grid-template-columns: minmax(0, 1fr) 160px auto; align-items: center; gap: 18px; padding: 14px 16px 14px 20px; border-radius: 18px; background: var(--row); border: 0.5px solid var(--row-line); animation: b-rise 260ms var(--ease-settle) both; animation-delay: calc(var(--i) * 50ms); }
 .p-ask-t { display: grid; gap: 2px; min-width: 0; }

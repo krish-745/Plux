@@ -411,13 +411,7 @@ export function Settings() {
       )}
       <div className="fa-lang" data-req="LANG-01">
         <h3 id="fa-lang-h">Plux talks in</h3>
-        <div className="chips-row" role="radiogroup" aria-labelledby="fa-lang-h">
-          {LANGS.map((l) => (
-            <button key={l} type="button" role="radio" aria-checked={settings.lang === l} className={cx('chip', { on: settings.lang === l })} onClick={() => (settings.lang = l)}>
-              {l}
-            </button>
-          ))}
-        </div>
+        <GlassTabs aria-label="Plux talks in" size="sm" options={LANGS.map((l) => ({ value: l, label: l }))} value={settings.lang} onValueChange={(l) => (settings.lang = l)} />
         <p className="fa-sub">Your Board, cards and checks stay in English, the language your exams are in. Technical words stay English in every language.</p>
       </div>
       <VoicePick />

@@ -9,6 +9,7 @@
 import { useState, type CSSProperties } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
+import { GlassTabs } from '@/base/glass'
 import { journey } from '@/base/journey'
 import { useTrack } from '@/base/store'
 import { ProtoPicker, useVariant, worstCase } from './ProtoPicker'
@@ -149,13 +150,7 @@ export function ExamPaper() {
   const top = Math.max(1, ...p.topics.map((t) => t.n))
   return (
     <div className={cx('p-exam', `v-${variant.toLowerCase()}`)} data-req="EXM-03 R-199">
-      <nav className="p-exam-pick" aria-label="Which paper">
-        {PAPERS.map((x) => (
-          <button key={x.id} type="button" className={cx('pill small', { accent: x.id === id })} aria-pressed={x.id === id} onClick={() => setId(x.id)}>
-            {x.short} {x.kind}
-          </button>
-        ))}
-      </nav>
+      <GlassTabs className="p-exam-pick" aria-label="Which paper" size="sm" options={PAPERS.map((x) => ({ value: x.id, label: `${x.short} ${x.kind}` }))} value={id} onValueChange={setId} />
       {asks.gated ? (
         <div className="p-exam-empty">
           <Icon name="checked-doc" size={28} />

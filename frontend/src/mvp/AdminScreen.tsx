@@ -6,7 +6,7 @@
 import { SEM_END } from './calendar'
 import { useEffect, useState } from 'react'
 import Icon from '@/base/Icon'
-import { toast } from '@/base/glass'
+import { GlassSelect, toast } from '@/base/glass'
 import { cx } from '@/base/cx'
 import { NAMES, PERSONAS, journey, readiness, setProof, type PersonaId } from '@/base/journey'
 import { useTrack } from '@/base/store'
@@ -80,6 +80,8 @@ const EVENTS = (): Event[] => {
     { id: 'moved', t: 'A moved course', run: () => add({ tier: 2, title: 'OS lab moved to Thursday', why: 'The institute moved the slot, so your Thursday session would clash. I’d move it to Friday.', source: 'Institute calendar', state: 'proposed', alt: { title: 'Fold Thursday’s session into Wednesday', why: 'One longer session instead of two short ones.' } }) }
   ]
 }
+
+const SEMS = [4, 5, 6, 7, 8].map((s) => ({ value: String(s), label: `Sem ${s}` }))
 
 export default function AdminScreen() {
   useTrack(journey, log)
@@ -230,13 +232,7 @@ export default function AdminScreen() {
                     <input type="number" min={1} max={6} value={edit.credits} aria-label="Credits" onChange={(e) => setEdit({ ...edit, credits: Number(e.target.value) || 1 })} />
                   </td>
                   <td>
-                    <select value={edit.sem} aria-label="Semester" onChange={(e) => setEdit({ ...edit, sem: Number(e.target.value) })}>
-                      {[4, 5, 6, 7, 8].map((s) => (
-                        <option key={s} value={s}>
-                          Sem {s}
-                        </option>
-                      ))}
-                    </select>
+                    <GlassSelect className="adm-sem" label={<span className="tw:sr-only">Semester</span>} options={SEMS} value={String(edit.sem)} onValueChange={(v) => v && setEdit({ ...edit, sem: Number(v) })} />
                   </td>
                   <td>{r.feeds}</td>
                   <td />

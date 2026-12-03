@@ -3,8 +3,8 @@
  * weak evidence ("you said so"). On return a two-minute check turns the tick into proof. A step with nothing to check
  * gets one question instead, and the answer is kept as a memory.
  */
-import { useState } from 'react'
-import Icon from '@/base/Icon'
+import { GlassCheckbox } from '@/base/glass'
+import { useRef, useState } from 'react'
 import { cx } from '@/base/cx'
 import { journey } from '@/base/journey'
 import { useTrack } from '@/base/store'
@@ -32,21 +32,22 @@ export default function OutsideStep() {
     : stage === 'proven' ? `Checked. ${step.card} counts as proven now.`
     : 'Kept as a memory. Thanks.'
 
+  const tick = useRef<HTMLSpanElement>(null)
   return (
     <div className={cx('row-card mv-out', stage)} data-req="OUT-01 OUT-02 OUT-03 OUT-04 OUT-05">
-      <button
-        className="mv-tick"
-        role="checkbox"
-        aria-checked={stage !== 'todo'}
-        aria-label={`Done: ${step.t}`}
-        disabled={stage !== 'todo'}
-        onClick={(e) => {
-          setStage('ticked')
-          feel('saved', e.currentTarget)
-        }}
-      >
-        {stage !== 'todo' && <Icon name="check" size={16} />}
-      </button>
+      {/* The glass checkbox, as everywhere a box is ticked. A tick stays ticked: the next step is the check below. */}
+      <span className="mv-tick" ref={tick}>
+        <GlassCheckbox
+          size="sm"
+          aria-label={`Done: ${step.t}`}
+          checked={stage !== 'todo'}
+          onChange={(on) => {
+            if (!on || stage !== 'todo') return
+            setStage('ticked')
+            if (tick.current) feel('saved', tick.current)
+          }}
+        />
+      </span>
       <span className="row-copy">
         <b>{step.t}</b>
         <small>{sub}</small>

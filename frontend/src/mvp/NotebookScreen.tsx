@@ -11,6 +11,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { BlockView, CheatSheet, Claim, DiffProposal, MasteryDot, NotebookEmpty, VersionHistory, type Block } from '@/base/ds/Notebook'
 import { cx } from '@/base/cx'
+import { GlassTabs } from '@/base/glass'
 import { useTrack } from '@/base/store'
 import { MascotIcon } from '@/base/Icon'
 import { MASTERY, NOTEBOOKS, SOURCES, SYLLABUS, accept, after, decline, file, makeNotes, notebook, notes, restore, undo, type NbBlock } from './notebook'
@@ -41,6 +42,12 @@ function toBlock(b: NbBlock): Block {
   const text: ReactNode = src ? <Claim src={src}>{b.text}</Claim> : b.text
   return { kind: 'text', by: b.by, text, from: b.from }
 }
+
+const NB_VIEWS = [
+  { value: 'page', label: 'Page' },
+  { value: 'history', label: 'History' },
+  { value: 'sheet', label: 'One page' }
+] as const
 
 export default function NotebookScreen() {
   useTrack(notebook, notes)
@@ -106,19 +113,7 @@ export default function NotebookScreen() {
             </button>
           )}
           {!empty && (
-            <div className="mv-views" role="tablist" aria-label="View">
-              {(
-                [
-                  ['page', 'Page'],
-                  ['history', 'History'],
-                  ['sheet', 'One page']
-                ] as const
-              ).map(([v, label]) => (
-                <a key={v} role="tab" aria-selected={view === v} href={v === 'page' ? base : `${base}/${v}`} className={cx('mv-view', { on: view === v })}>
-                  {label}
-                </a>
-              ))}
-            </div>
+            <GlassTabs className="mv-views" aria-label="View" size="sm" options={NB_VIEWS} value={view} onValueChange={(v) => (location.hash = v === 'page' ? base : `${base}/${v}`)} />
           )}
         </header>
 

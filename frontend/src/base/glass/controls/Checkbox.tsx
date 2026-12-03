@@ -17,6 +17,8 @@ export type CheckboxProps = {
   checked?: boolean
   onChange?: (checked: boolean) => void
   label?: string
+  /** Names the box when no visible label sits beside it. */
+  'aria-label'?: string
   description?: string
   theme?: Theme
   /** Colour of the box while checked: a hex, rgb() or named colour, not a CSS variable. Defaults to the kit's blue. */
@@ -125,6 +127,7 @@ export function Checkbox({
   disabled = false,
   name,
   swell = 1.18,
+  'aria-label': ariaLabel,
 }: CheckboxProps) {
   const id = useId()
   const [on, setOn] = useSyncedState(checked, onChange)
@@ -167,6 +170,7 @@ export function Checkbox({
     <div data-theme={theme} className="tw:inline-flex tw:items-start tw:gap-3">
       <CheckboxControl
         id={id}
+        aria-label={ariaLabel}
         checked={on}
         onCheckedChange={(next) => setOn(next === true)}
         disabled={disabled}

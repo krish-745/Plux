@@ -238,10 +238,6 @@
 
 /* View switch: a sunk track with a raised thumb (the look's segmented control) */
 .mv-views { display: inline-flex; gap: 2px; padding: 4px; border-radius: 80px; background: var(--an-well); box-shadow: var(--an-sunk); }
-.mv-view { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 80px; color: var(--soft); font-size: 14px; font-weight: 700; transition: color 150ms ease, background-color 150ms ease; }
-.mv-view.on { background: var(--an-surface-up); box-shadow: var(--an-raised), inset 0 1px 0 rgb(255 255 255 / 0.06); color: var(--text); }
-@media (hover: hover) and (pointer: fine) { .mv-view:not(.on):hover { color: var(--text); } }
-.mv-view:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
 
 .mv-nb-cols { display: grid; grid-template-columns: minmax(0, 760px); gap: 24px; align-items: start; }
 

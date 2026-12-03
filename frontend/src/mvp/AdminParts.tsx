@@ -5,7 +5,7 @@
  * Board look. Rules in `adminLab.ts` and `evalLab.ts`.
  */
 import { useState } from 'react'
-import { GlassCheckbox } from '@/base/glass'
+import { GlassCheckbox, GlassTabs } from '@/base/glass'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { NAMES, PERSONAS, journey, persona, setProof, type PersonaId } from '@/base/journey'
@@ -220,12 +220,21 @@ export function QuestionBank() {
     <>
       <section data-req="R-026 R-039">
         <h2>Question bank</h2>
-        <div className="mv-row" role="group" aria-label="Filter by trust">
-          {(['all', ...TRUSTS] as const).map((t) => (
-            <button key={t} type="button" className={cx('pill small', { accent: trust === t })} aria-pressed={trust === t} onClick={() => setTrust(t)}>
-              {t === 'all' ? 'All' : t} <small className="adm-jdg">{t === 'all' ? BANK.length : BANK.filter((i) => i.trust === t).length}</small>
-            </button>
-          ))}
+        <div className="mv-row">
+          <GlassTabs
+            aria-label="Filter by trust"
+            size="sm"
+            options={(['all', ...TRUSTS] as const).map((t) => ({
+              value: t,
+              label: (
+                <>
+                  {t === 'all' ? 'All' : t} <small className="adm-jdg">{t === 'all' ? BANK.length : BANK.filter((i) => i.trust === t).length}</small>
+                </>
+              )
+            }))}
+            value={trust}
+            onValueChange={setTrust}
+          />
           <span className="adm-check">
             <GlassCheckbox size="sm" label="Needs a figure only" checked={fig} onChange={setFig} />
           </span>
@@ -396,12 +405,8 @@ export function EvalLab() {
 
       <section data-req="EVL-04">
         <h2>Model grid</h2>
-        <div className="mv-row" role="group" aria-label="Call type">
-          {CALLS.map((x) => (
-            <button key={x.id} type="button" className={cx('pill small', { accent: call === x.id })} aria-pressed={call === x.id} onClick={() => setCall(x.id)}>
-              {x.t}
-            </button>
-          ))}
+        <div className="mv-row">
+          <GlassTabs aria-label="Call type" size="sm" options={CALLS.map((x) => ({ value: x.id, label: x.t }))} value={call} onValueChange={setCall} />
         </div>
         <table className="mv-table plain adm-grid">
           <thead>

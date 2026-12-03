@@ -11,6 +11,7 @@ import Icon from '@/base/Icon'
 import { ICON_SETS, LOOKS, look } from '@/base/look'
 import { useTrack } from '@/base/store'
 import { cx } from '@/base/cx'
+import { GlassTabs } from '@/base/glass'
 
 /** Concept, the UI word, and the picture each new set uses for it when it differs from the old one. */
 const CONCEPTS: [string, string, string?][] = [
@@ -51,6 +52,8 @@ const CONCEPTS: [string, string, string?][] = [
   ['chev', 'Open']
 ]
 
+const SIZES = [16, 20, 26].map((s) => ({ value: String(s), label: `${s}px` }))
+
 export default function DirectionLab() {
   useTrack(look)
   const [replay, setReplay] = useState(0)
@@ -61,17 +64,9 @@ export default function DirectionLab() {
         <h1>Direction</h1>
         <p className="ds-hint">Pick a look and an icon set here, or flip them on any screen from the switcher (A/B). Both are saved for your next visit.</p>
         <div className="dl-picks">
-          {LOOKS.map((l) => (
-            <button key={l.id} type="button" className={cx('pill small', { paper: look.look === l.id })} aria-pressed={look.look === l.id} onClick={() => (look.look = l.id)}>
-              {l.label}
-            </button>
-          ))}
+          <GlassTabs aria-label="Look" size="sm" options={LOOKS.map((l) => ({ value: l.id, label: l.label }))} value={look.look} onValueChange={(v) => (look.look = v)} />
           <span className="dl-sep" aria-hidden="true" />
-          {ICON_SETS.map((l) => (
-            <button key={l.id} type="button" className={cx('pill small', { paper: look.icons === l.id })} aria-pressed={look.icons === l.id} onClick={() => (look.icons = l.id)}>
-              {l.label}
-            </button>
-          ))}
+          <GlassTabs aria-label="Icon set" size="sm" options={ICON_SETS.map((l) => ({ value: l.id, label: l.label }))} value={look.icons} onValueChange={(v) => (look.icons = v)} />
         </div>
       </header>
 
@@ -109,13 +104,7 @@ export default function DirectionLab() {
         <article className="ds-sec dl-icons">
           <div className="dl-icons-head">
             <h2>Icons, three sets</h2>
-            <div className="dl-sizes" role="group" aria-label="Icon size">
-              {[16, 20, 26].map((s) => (
-                <button key={s} type="button" className={cx('pill small', { paper: size === s })} aria-pressed={size === s} onClick={() => setSize(s)}>
-                  {s}px
-                </button>
-              ))}
-            </div>
+            <GlassTabs className="dl-sizes" aria-label="Icon size" size="sm" options={SIZES} value={String(size)} onValueChange={(v) => setSize(Number(v))} />
           </div>
           <p className="ds-hint">Hover a Kubai icon to see its motion. Ours is drawn at Allo's label weight (stroke 2.5) with Allo-sized dots.</p>
           <table className="dl-grid">

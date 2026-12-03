@@ -3,6 +3,8 @@
  * Arena's parts (PRD v2 §3.3 M4 to M9, §3.4 VOX, §3.14; R-105, R-107; 03b line 98; 04 "graded 3 times").
  * Pure components: every state is a prop, so the Studio lab can show them all at once. Copy is sample copy.
  */
+import { GlassSwap } from '@/base/glass/glass-layer'
+import { GlassTicker } from '@/base/glass/glass-ticker'
 import type { ReactNode } from 'react'
 import Icon, { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
@@ -101,17 +103,17 @@ export function Timer({ left, total, look = 'digits', paused = false }: { left: 
             <circle className="an-ring-track" cx="32" cy="32" r="27" />
             <circle className="an-ring-fill" cx="32" cy="32" r="27" strokeDasharray={c} strokeDashoffset={c * (1 - share)} />
           </svg>
-          <b>{clock(left)}</b>
+          <b><GlassTicker value={clock(left)} /></b>
         </span>
-        <span className="an-timer-say" aria-live="polite">{say}</span>
+        <span className="an-timer-say" aria-live="polite"><GlassSwap>{say}</GlassSwap></span>
       </div>
     )
   }
   if (look === 'bar') {
     return (
       <div className="an an-timer is-bar" data-zone={zone} role="timer" aria-label={label}>
-        <span className="an-timer-say" aria-live="polite">{say}</span>
-        <span className="an-timer-face">{clock(left)}</span>
+        <span className="an-timer-say" aria-live="polite"><GlassSwap>{say}</GlassSwap></span>
+        <span className="an-timer-face"><GlassTicker value={clock(left)} /></span>
         <span className="an-bar an-sunk" aria-hidden="true">
           <i style={{ scale: `${share} 1` }} />
         </span>
@@ -120,8 +122,8 @@ export function Timer({ left, total, look = 'digits', paused = false }: { left: 
   }
   return (
     <div className="an an-timer is-digits" data-zone={zone} role="timer" aria-label={label}>
-      <span className="an-timer-face an-sunk">{clock(left)}</span>
-      <span className="an-timer-say" aria-live="polite">{say}</span>
+      <span className="an-timer-face an-sunk"><GlassTicker value={clock(left)} /></span>
+      <span className="an-timer-say" aria-live="polite"><GlassSwap>{say}</GlassSwap></span>
     </div>
   )
 }

@@ -23,6 +23,5 @@
   .nb-draft { animation: none; }
 }
 .nb-again { list-style: none; margin: -4px 0 8px; }
-.mv-nb-head .mv-view { white-space: nowrap; }
 .mv-nb-head .nb-make { align-self: center; white-space: nowrap; }
 .nb-again { padding-left: 32px; }
