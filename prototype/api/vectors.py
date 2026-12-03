@@ -80,6 +80,15 @@ def enabled() -> bool:
     return available()
 
 
+def _note_off(call_type: str) -> None:
+    """T156 (E7): hybrid search was asked for (MEMORY_RETRIEVAL=hybrid) but there is no embedding model, no door or no
+    pgvector, so word match stands in: counted. With MEMORY_RETRIEVAL=fts word match is the pick, not a fallback."""
+    if get_memory_settings().retrieval == "hybrid":
+        from prototype.api import degraded
+
+        degraded.note("embedding", f"off:{call_type}")
+
+
 def sim_floor() -> float:
     return get_memory_settings().sim_floor
 
@@ -157,6 +166,7 @@ CACHE_SIZE = 256
 def message_vector(sid: str, text: str) -> tuple[list[float] | None, str]:
     """The student's message, embedded with a timeout. Returns (vector or None, retrieval mode). Never persisted."""
     if not enabled():
+        _note_off("embed_query")
         return None, "fts_off"
     key = (model_key(), sid, sha(text))
     with _cache_lock:
@@ -165,12 +175,16 @@ def message_vector(sid: str, text: str) -> tuple[list[float] | None, str]:
             return _cache[key], "hybrid"
     door = _door()
     if door is None:
+        _note_off("embed_query")
         return None, "fts_off"
     ms = get_memory_settings()
     fut = _pool.submit(door.embed, [text], "embed_query", sid, ms.embed_timeout_ms / 1000.0)
     try:
         res = fut.result(timeout=ms.embed_timeout_ms / 1000.0)
     except concurrent.futures.TimeoutError:
+        from prototype.api import degraded
+
+        degraded.note("embedding", "timeout:embed_query")  # T156: word match answers this turn; counted
         return None, "fts_timeout"
     if res is None:
         return None, "fts_timeout"
@@ -199,10 +213,11 @@ def forget_cache(sid: str) -> None:
 
 def nominate(sid: str, clean: dict, live: list[dict]) -> dict | None:
     """The live row of the same type most similar to the candidate, if at or above MEMORY_DUP_COS."""
-    if not enabled() or not live:
+    if not live:
         return None
-    door = _door()
+    door = _door() if enabled() else None
     if door is None:
+        _note_off("embed_query")  # no duplicate check by meaning; the gate's word checks still run
         return None
     res = door.embed([memory_text(clean)], "embed_query", sid, get_memory_settings().embed_timeout_ms / 1000.0)
     if res is None:
@@ -232,6 +247,7 @@ def embed_rows(sid: str) -> int:
     key = model_key()
     door = _door()
     if not enabled() or not key or door is None:
+        _note_off("embed_rows")
         return 0
     todo = missing(sid, key)
     n = 0
@@ -255,6 +271,7 @@ def backfill() -> int:
     """At start (and after a model change): one embed_rows job per student with rows lacking a vector."""
     key = model_key()
     if not enabled() or not key:
+        _note_off("embed_backfill")
         return 0
     with db.cursor() as cur:
         cur.execute("SELECT DISTINCT student_id FROM p1_memory WHERE name IS NOT NULL UNION "
