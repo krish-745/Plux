@@ -194,7 +194,7 @@ def evaluate(
         if check.level_up:
             stamps["Level up"] += 1
             stamps["Called it"] += int(check.called_it)
-            total += (25, 60, 120)[level_ups % 3]
+            total += (25, 60, 120)[min(level_ups, 2)]
             level_ups += 1
 
     last_return = returns[-1] if returns else None

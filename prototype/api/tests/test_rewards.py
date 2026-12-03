@@ -128,12 +128,12 @@ def test_stamps_pay_nothing_and_a_wrapped_question_pays_once():
                                     + rewards.pass_points(3, 0.3, 1.0, 1.2) + 25)
 
 
-def test_level_up_awards_follow_the_beginner_intermediate_advanced_cycle():
+def test_level_up_awards_advance_to_advanced_and_do_not_cycle_down():
     checks = [rewards.Check(day, f"q{day}", "t", True, 0.5, 1.0, level_up=True)
-              for day in range(3)]
-    r = rewards.evaluate(checks, 2, {}, [])
+              for day in range(4)]
+    r = rewards.evaluate(checks, 3, {}, [])
     assert r["chalk"]["total"] == sum(rewards.pass_points(1, 0.5, 1.0, pace)
-                                       for pace in (1.0, 1.1, 1.2)) + 25 + 60 + 120
+                                       for pace in (1.0, 1.1, 1.2, 1.3)) + 25 + 60 + 120 + 120
 
 
 def test_review_deck_completion_pays_once_per_day():
