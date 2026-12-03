@@ -597,3 +597,14 @@ def test_whatever_the_page_says_a_live_role_play_offers_no_write_tool(on, page):
                                                                          {"text": "Go on."}), led)
     assert out.mode == "roleplay" and out.offered == ["end_roleplay"] and out.lane == "main"
     assert out.calls[0]["result"]["error"] == "not_found" and not led.rows
+
+
+def test_compose_and_env_example_ship_the_agent_on_and_lanes_off():
+    import pathlib
+
+    root = pathlib.Path(__file__).resolve().parents[3]
+    compose = (root / "compose.yaml").read_text()
+    env = (root / ".env.example").read_text()
+    assert "PLUX_AGENT_TOOLS: ${PLUX_AGENT_TOOLS:-1}" in compose
+    assert "PLUX_LANES_L: ${PLUX_LANES_L:-0}" in compose
+    assert "# PLUX_AGENT_TOOLS=1" in env and "# PLUX_LANES_L=0" in env
