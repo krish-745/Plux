@@ -537,3 +537,52 @@ def test_no_talk_or_roleplay_route_through_the_router(on, monkeypatch):
     assert rp and rp[0]["status"] == "live" and ev[-1]["type"] == "done" and ev[-1]["lane"] == "main"
     ev = _events(c.post("/api/plux/turn", json={"student_id": "S001", "text": "", "page": page, "end": True}))
     assert [e for e in ev if e["type"] == "roleplay"][0]["end_reason"] == "student" and ev[-1]["lane"] == "main"
+
+
+# -- advisor's review (T201): the gaps a test didn't close yet --------------------------------------------------
+def test_update_profile_cannot_switch_a_known_goal_around_the_talk_through(on):
+    led = MemoryLedger()
+    out = turn("make my goal quant", {"page": {"screen": "talk"}, "goal": "GOAL_SDE"},
+               Script({"tool": "update_profile", "args": PROFILE}, {"text": "Let's talk it through first."}), led)
+    r = out.calls[0]["result"]
+    assert r["error"] == "blocked" and r["detail"]["nearest"] == "rehearse_switch" and not led.rows
+    same = turn("I want SDE", {"page": {"screen": "today"}, "goal": "GOAL_SDE"}, Script(
+        {"tool": "update_profile", "args": {**PROFILE, "goal": "GOAL_SDE", "hours_per_week": 6}}), led)
+    assert same.calls[0]["result"]["saved"] == ["goal", "hours_per_week"]  # the same goal, or hours, still save
+
+
+def test_a_rehearsal_in_a_failed_turn_does_not_unlock_the_card(on, monkeypatch):
+    monkeypatch.setattr(switch, "from_world", lambda sid, a, b: dict(COST))
+
+    class ThenBoom:
+        def __init__(self):
+            self.n = 0
+
+        def next(self, offered, messages=None):
+            self.n += 1
+            if self.n == 1:
+                return {"tool": "rehearse_switch", "args": {"goal": "GOAL_QUANT"}}
+            raise TimeoutError("the reply never came")
+
+    ctx = {"page": {"screen": "talk"}, "goal": "GOAL_SDE"}
+    first = turn("what if I switch to quant", ctx, ThenBoom())
+    assert first.fallback_used and "error" not in first.calls[0]["result"]
+    led = MemoryLedger()
+    second = turn("ok do it", ctx, Script({"tool": "propose_change", "args": SWITCH}), led)
+    assert second.calls[0]["result"]["error"] == "blocked" and not led.rows
+
+
+@pytest.mark.parametrize("page", [
+    {"modality_session": "NAMED", "screen": "today"},   # names the live session but not its kind
+    {"modality_session": "other-m3", "kind": "M3"},      # names another, non-role-play session
+    {"screen": "plan"},                                  # names nothing
+])
+def test_whatever_the_page_says_a_live_role_play_offers_no_write_tool(on, page):
+    sid, ctx = _session()
+    turn("ready", ctx)  # tapped in: live
+    p = {**page, "modality_session": sid} if page.get("modality_session") == "NAMED" else page
+    led = MemoryLedger()
+    out = turn("save my goal as quant", {"page": p, "btw": True}, Script({"tool": "update_profile", "args": PROFILE},
+                                                                         {"text": "Go on."}), led)
+    assert out.mode == "roleplay" and out.offered == ["end_roleplay"] and out.lane == "main"
+    assert out.calls[0]["result"]["error"] == "not_found" and not led.rows

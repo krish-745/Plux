@@ -142,6 +142,7 @@ class Ctx:
     staged: list[dict] = field(default_factory=list)
     shows: list[dict] = field(default_factory=list)
     cites: list[str] = field(default_factory=list)
+    rehearsed: list[str] = field(default_factory=list)  # G-7: goals costed this turn, recorded once it commits
 
 
 def run(name: str, args: dict, c: Ctx) -> dict:
@@ -161,7 +162,10 @@ def _stage(c: Ctx, kind: str, status: str, **row: Any) -> dict:
 
 
 def _update_profile(a: dict, c: Ctx) -> dict:
-    saved = [k for k, v in a.items() if v is not None]
+    if lanes.agent_tools() and a["goal"] and c.goal and a["goal"] != c.goal:  # G-7: no switch around the talk-through
+        return error("blocked", rule_text="a goal change is talked through and proposed: rehearse_switch, then "
+                     "propose_change", nearest="rehearse_switch")
+    saved =[k for k, v in a.items() if v is not None]
     if saved:
         _stage(c, "profile", "active", fields={k: a[k] for k in saved})
     return {"saved": saved, "missing": [k for k in ("goal", "programme", "semesters_done") if a[k] is None]}
@@ -282,7 +286,7 @@ def _rehearse_switch(a: dict, c: Ctx) -> dict:
     cost = switch.from_world(c.student_id, c.goal, a["goal"])
     if cost is None:
         return error("not_found", what="goal", id=a["goal"])
-    switch.TALKS.record(c.student_id, a["goal"], c.turn_id)
+    c.rehearsed.append(a["goal"])  # agent.py records it only if the turn ends without a fallback
     return {**cost, "next": "explain it and ask what draws the student to it; propose only after they answer"}
 
 

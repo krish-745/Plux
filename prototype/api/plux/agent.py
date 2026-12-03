@@ -14,7 +14,7 @@ from typing import Any, Callable
 
 from prototype.api import memory  # the base's memory index (N2)
 
-from . import agent_context, calls, claims, guard, lanes, persona, prompt, roleplay, tools
+from . import agent_context, calls, claims, guard, lanes, persona, prompt, roleplay, switch, tools
 from .ledger import DEFAULT, MemoryLedger
 
 SENTENCE = re.compile(r"(?<=[.?!])\s+")
@@ -77,7 +77,7 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
     lane = lanes.choose(ctx, inp.text, inp.lane)
     untrusted = bool(inp.untrusted_text)
     agentic = lanes.agent_tools()
-    mode = _agent_mode(ctx, inp.student_id) if agentic and lane != "system" else None
+    mode, rp_session = _agent_mode(ctx, inp.student_id) if agentic and lane != "system" else (None, None)
     if mode == "roleplay":  # a role play outranks the side and off-record lanes, as its lane did (T172)
         lane = "main"
     rp = lane == "roleplay" or mode == "roleplay"
@@ -91,9 +91,7 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
 
     session = None
     if rp:
-        session = roleplay.STORE.get(page.get("modality_session"), inp.student_id)
-        if session is None and agentic and not page.get("modality_session"):
-            session = roleplay.STORE.live_for(inp.student_id)
+        session = rp_session if agentic else roleplay.STORE.get(page.get("modality_session"), inp.student_id)
         early = _roleplay_gate(session, ctx, inp.text, out)
         if early:
             out.ms = int((time.monotonic() - started) * 1000)
@@ -197,6 +195,9 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
                     out.sentences.append(claims.BACK_OFF)
             else:
                 out.sentences.append(s)
+        if any(s != claims.BACK_OFF for s in out.sentences):  # G-7: the student saw a reply, so the cost was told
+            for g in tc.rehearsed:
+                switch.TALKS.record(inp.student_id, g, out.turn_id)
         if not out.sentences:
             out.sentences = [NO_NOTES if lane == "side" else _fallback_line(lane, page)]
         out.writes = ledger.commit(tc.staged)
@@ -219,17 +220,22 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
 END_WORDS = {"/end", "end", "end it", "stop the role play", "end the role play"}
 
 
-def _agent_mode(ctx: dict, student_id: str) -> str | None:
-    """The one agent's add-on for this turn (T201), from state, never from the student's words: a role play the page
-    names or the student has live, else talk on the talk screen or with no goal yet."""
+def _agent_mode(ctx: dict, student_id: str) -> tuple[str | None, Any]:
+    """The one agent's add-on for this turn (T201), from state, never from the student's words, and its role-play
+    session. A role play the page names (by its kind, or the stored session's) comes first; else any role play the
+    student has live, whatever the page says, so no write tool is offered while one runs; else talk on the talk screen
+    or with no goal yet. A named role play that is missing or ended gives (roleplay, None): the gate says it ended."""
     page = ctx.get("page") or {}
-    if page.get("modality_session") and page.get("kind") in lanes.ROLEPLAY_KINDS:
-        return "roleplay"
-    if roleplay.STORE.live_for(student_id) and not page.get("modality_session"):
-        return "roleplay"
+    named_id = page.get("modality_session")
+    named = roleplay.STORE.get(named_id, student_id) if named_id else None
+    if named_id and (page.get("kind") in lanes.ROLEPLAY_KINDS or (named and named.kind in lanes.ROLEPLAY_KINDS)):
+        return "roleplay", named
+    live = roleplay.STORE.live_for(student_id)
+    if live:
+        return "roleplay", live
     if page.get("screen") == "talk" or lanes.no_goal(ctx):
-        return "talk"
-    return None
+        return "talk", None
+    return None, None
 
 
 def _roleplay_gate(session, ctx: dict, text: str, out: TurnOut) -> bool:
