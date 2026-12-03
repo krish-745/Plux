@@ -149,3 +149,7 @@ Serial batch twelve passed all 43 branch tests and all 38 pinned-base tests. Bat
 Batch fifteen reached its 12-minute limit on both trees. It logged 43 passes on the branch and 7 on the pinned base. Both runs hit the same five flagging fixture errors because their scratch database names lacked the `funda_test` prefix. The final replay uses fresh scratch databases with that prefix. Test IDs left without outcomes by the timeout go into the serial retry queue.
 
 Batch sixteen finished with 193 passes on each tree and the same two study-hours edit failures. Both tests still read the removed SQLite `World.path` attribute.
+
+Batch seventeen finished with 105 passes and 3 skips on the branch, and 99 passes and 1 skip on the pinned base. The tracing-off test failed on both trees because it ran before the first fixture created the scratch database. The tracing test is included in the final replay after loading the scratch schema. The pinned-base collection found 1,028 test IDs and queued 89 without recorded outcomes for serial retries.
+
+The first pinned-base retry group finished with five passes and three assessment-replay failures. All three accessed `World.path`. Their exact branch counterparts are still pending in the retry comparison.
