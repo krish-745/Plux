@@ -154,6 +154,8 @@ function renderSets() {
   }
 }
 async function openSet(id) {
+  const prev = state.session.sets.find(s => s.id === state.set);
+  if (prev) prev.done = done();
   state.set = id; state.i = 0;
   const data = await api("/api/items?set=" + encodeURIComponent(id));
   state.items = data.items; state.totals[id] = data.items.length;
