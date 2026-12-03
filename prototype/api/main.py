@@ -63,6 +63,7 @@ from prototype.api import (
 from prototype.api.engine import world
 from prototype.api.ground import router as ground_router
 from prototype.api.plux.router import router as plux_router
+from prototype.api.plux.agent import TurnIn, run_turn
 from prototype.api.engine2 import events_v2, levels_router, levers_router, loop_router
 from prototype.api.engine2.router import router as engine2_router
 from prototype.api.llm import budget as llm_budget
@@ -210,6 +211,35 @@ def _sid(sid: str) -> str:
     if sid not in world().student_ids:
         raise HTTPException(404, f"unknown student {sid}")
     return sid
+
+
+def _plux_cutover() -> bool:
+    return os.environ.get("PLUX_CUTOVER", "0").strip().lower() in ("1", "true", "on", "yes")
+
+
+def _plux_page(body: TurnReq) -> dict:
+    page = body.page.model_dump(exclude_none=True) if body.page else {}
+    for key in ("screen", "topic", "item_id"):
+        value = getattr(body, key)
+        if value is not None:
+            page[key] = value
+    return page
+
+
+def _plux_reply(body: TurnReq, sid: str) -> dict:
+    page = _plux_page(body)
+    lane = "side" if body.mode == "aside" or body.text.lstrip().lower().startswith("/btw") else "main"
+    out = run_turn(TurnIn(student_id=sid, text=body.text, context={"page": page, "btw": lane == "side",
+                                                                    "off_record": body.off_record},
+                           lane=lane, session_id=body.session_id))
+    thread_id = body.thread_id or body.session_id or uuid.uuid4().hex[:24]
+    intent = "side_question" if out.lane == "side" else ("roleplay" if out.mode == "roleplay" else "open_question")
+    return {"thread_id": thread_id, "turn_id": body.client_turn_id or out.turn_id, "kind": "words",
+            "intent": intent, "text": " ".join(out.sentences), "actions": [], "cites": out.cites,
+            "sources": [], "resume": out.resume_beat, "done": True, "source": "agent",
+            "detail": {"calls": out.calls, "shows": out.shows}, "fallback": out.fallback_used,
+            "roleplay": out.roleplay, "latency_ms": out.ms, "auto_ok": True, "context": out.context,
+            "memory_saved": None, "proposal": None, "effort": None, "thinking": None}
 
 
 # ---------------- students and plans ----------------
@@ -689,6 +719,8 @@ def professor_turn(body: TurnReq) -> dict:
         from prototype.api import offrecord
 
         return offrecord.turn(w, sid, body.text, body.off_record_id)
+    if _plux_cutover():
+        return _plux_reply(body, sid)
     try:
         with effort_override(body.effort):
             out = professor.turn(w, sid, body.text, body.session_id, body.screen, body.topic, body.item_id,
@@ -724,6 +756,24 @@ def professor_turn_stream(body: TurnReq) -> StreamingResponse:
             yield stream.sse("final", r, n + 1)
 
         return StreamingResponse(once(), media_type="text/event-stream",
+                                 headers={"cache-control": "no-cache", "x-accel-buffering": "no"})
+    if _plux_cutover():
+        def plux_events():
+            reply = _plux_reply(body, sid)
+            yield stream.sse("ack", {"turn_id": reply["turn_id"], "thread_id": reply["thread_id"],
+                                      "kind": reply["kind"], "intent": reply["intent"]}, 1)
+            yield stream.sse("status", {"code": "thinking"}, 2)
+            n = 2
+            for sentence in stream.split_all(reply["text"]):
+                n += 1
+                yield stream.sse("sentence", {"n": n, "text": sentence}, n)
+            if reply.get("resume"):
+                n += 1
+                yield stream.sse("resume", {"text": reply["resume"]}, n)
+            n += 1
+            yield stream.sse("final", reply, n)
+
+        return StreamingResponse(plux_events(), media_type="text/event-stream",
                                  headers={"cache-control": "no-cache", "x-accel-buffering": "no"})
     if body.thread_id:
         th = threads.get(body.thread_id)
