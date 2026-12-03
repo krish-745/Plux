@@ -17,7 +17,7 @@
 {"id": "third_law_absolute_zero", "requires": ["entropy_property_reversible"], "review": "proposed"}
 {"id": "zeroth_law_thermal_equilibrium", "requires": [], "review": "proposed"}
 {"id": "continuum_hypothesis", "requires": [], "review": "proposed"}
-{"id": "flow_lines_motion_features", "requires": [], "review": "proposed"}
+{"id": "flow_lines_motion_features", "requires": ["lagrangian_eulerian"], "review": "proposed"}
 {"id": "fluid_classification", "requires": [], "review": "proposed"}
 {"id": "fluid_density_specific_weight", "requires": [], "review": "proposed"}
 {"id": "integral_energy_equation", "requires": ["reynolds_transport_mass"], "review": "proposed"}
@@ -25,7 +25,7 @@
 {"id": "pascal_pressure_variation", "requires": ["fluid_density_specific_weight"], "review": "proposed"}
 {"id": "rigid_body_motion_pressure", "requires": ["pascal_pressure_variation"], "review": "proposed"}
 {"id": "similitude_geometric_kinematic_dynamic", "requires": ["buckingham_pi_count", "pi_groups_repeating_variables"], "review": "proposed"}
-{"id": "speed_of_sound_compressibility", "requires": [], "review": "proposed"}
+{"id": "speed_of_sound_compressibility", "requires": ["fluid_density_specific_weight"], "review": "proposed"}
 {"id": "turbulence_character", "requires": [], "review": "proposed"}
 {"id": "band_gap_electronic_2d_materials", "requires": ["bond_types_metallic_bonding"], "review": "proposed"}
 {"id": "bond_types_metallic_bonding", "requires": [], "review": "proposed"}
@@ -64,8 +64,8 @@
 {"id": "planck_spectral_emission", "requires": [], "review": "proposed"}
 {"id": "contact_surface_geometry", "requires": [], "review": "proposed"}
 {"id": "elasticity_solution_uniqueness", "requires": ["generalised_hookes_law_isotropic"], "review": "proposed"}
-{"id": "plane_stress_plane_strain", "requires": ["strain_tensor_components", "generalised_hookes_law_isotropic"], "review": "proposed"}
-{"id": "shear_flow_shear_centre", "requires": [], "review": "proposed"}
+{"id": "plane_stress_plane_strain", "requires": ["strain_tensor_components", "generalised_hookes_law_isotropic", "stress_tensor_cauchy"], "review": "proposed"}
+{"id": "shear_flow_shear_centre", "requires": ["flexure_composite_pure_bending"], "review": "proposed"}
 {"id": "strain_tensor_components", "requires": [], "review": "proposed"}
 {"id": "von_mises_distortion_energy", "requires": ["principal_stresses_strains"], "review": "proposed"}
 {"id": "analog_to_digital_conversion", "requires": [], "review": "proposed"}
@@ -84,7 +84,7 @@
 {"id": "measurement_system_elements", "requires": [], "review": "proposed"}
 {"id": "pressure_sensing_transducers", "requires": ["measurement_system_elements"], "review": "proposed"}
 {"id": "ramp_response_steady_error", "requires": ["instrument_transfer_function", "first_order_time_constant"], "review": "proposed"}
-{"id": "repeated_readings_statistics", "requires": [], "review": "proposed"}
+{"id": "repeated_readings_statistics", "requires": ["error_classification_systematic_random"], "review": "proposed"}
 {"id": "signal_types_analog_digital", "requires": [], "review": "proposed"}
 {"id": "static_accuracy_precision", "requires": [], "review": "proposed"}
 {"id": "static_resolution_range", "requires": [], "review": "proposed"}
@@ -108,13 +108,13 @@
 {"id": "supervised_learning_tasks", "requires": [], "review": "proposed"}
 {"id": "weibull_distribution", "requires": [], "review": "proposed"}
 {"id": "bolt_preload_joint_stiffness", "requires": [], "review": "proposed"}
-{"id": "brake_heat_generation", "requires": ["band_brake_torque"], "review": "proposed"}
+{"id": "brake_heat_generation", "requires": [], "review": "proposed"}
 {"id": "clutch_uniform_pressure_uniform_wear", "requires": [], "review": "proposed"}
 {"id": "cone_clutch_torque", "requires": ["clutch_uniform_pressure_uniform_wear"], "review": "proposed"}
 {"id": "fillet_weld_stress", "requires": [], "review": "proposed"}
 {"id": "fit_clearance_interference", "requires": ["limits_tolerance_grades"], "review": "proposed"}
 {"id": "hole_shaft_basis_systems", "requires": ["fit_clearance_interference", "limits_tolerance_grades"], "review": "proposed"}
-{"id": "internal_expanding_shoe_brake", "requires": ["band_brake_torque"], "review": "proposed"}
+{"id": "internal_expanding_shoe_brake", "requires": [], "review": "proposed"}
 {"id": "key_size_selection", "requires": ["key_shear_crushing_design"], "review": "proposed"}
 {"id": "keyway_stress_concentration", "requires": ["stress_concentration_factor_kt"], "review": "proposed"}
 {"id": "limits_tolerance_grades", "requires": [], "review": "proposed"}
@@ -128,7 +128,7 @@
 {"id": "casting_terminology_flask", "requires": [], "review": "proposed"}
 {"id": "die_casting_gravity_pressure", "requires": ["casting_terminology_flask"], "review": "proposed"}
 {"id": "diffusion_adhesive_welding", "requires": [], "review": "proposed"}
-{"id": "drawing_extrusion_processes", "requires": ["plastic_deformation_flow_stress", "bulk_forging_rolling_swaging"], "review": "proposed"}
+{"id": "drawing_extrusion_processes", "requires": ["plastic_deformation_flow_stress"], "review": "proposed"}
 {"id": "electron_beam_welding", "requires": [], "review": "proposed"}
 {"id": "electroslag_thermit_gas_welding", "requires": [], "review": "proposed"}
 {"id": "expendable_mould_casting", "requires": ["casting_terminology_flask", "moulding_sand_requirements"], "review": "proposed"}
@@ -157,11 +157,11 @@
 {"id": "cad_bezier_curves", "requires": [], "review": "proposed"}
 {"id": "fem_model_chunking", "requires": ["fem_solid_model_creation"], "review": "proposed"}
 {"id": "fem_solid_model_creation", "requires": ["cad_2d_3d_transformations"], "review": "proposed"}
-{"id": "cubic_spline_interpolation", "requires": ["newton_difference_interpolation"], "review": "proposed"}
-{"id": "error_propagation_arithmetic", "requires": ["round_off_error_binary", "truncation_error_series"], "review": "proposed"}
+{"id": "cubic_spline_interpolation", "requires": [], "review": "proposed"}
+{"id": "error_propagation_arithmetic", "requires": [], "review": "proposed"}
 {"id": "finite_difference_bvp", "requires": ["finite_difference_formulae", "gauss_elimination_pivoting"], "review": "proposed"}
 {"id": "fixed_point_iteration", "requires": [], "review": "proposed"}
-{"id": "newton_difference_interpolation", "requires": [], "review": "proposed"}
+{"id": "newton_difference_interpolation", "requires": ["finite_difference_formulae"], "review": "proposed"}
 {"id": "round_off_error_binary", "requires": [], "review": "proposed"}
 {"id": "secant_method", "requires": [], "review": "proposed"}
 {"id": "truncation_error_series", "requires": [], "review": "proposed"}
@@ -170,8 +170,8 @@
 {"id": "ic_engine_classification", "requires": [], "review": "proposed"}
 {"id": "refrigerant_properties", "requires": [], "review": "proposed"}
 {"id": "block_diagram_signal_flow", "requires": [], "review": "proposed"}
-{"id": "bode_diagram_construction", "requires": [], "review": "proposed"}
-{"id": "nyquist_stability_criterion", "requires": [], "review": "proposed"}
+{"id": "bode_diagram_construction", "requires": ["block_diagram_signal_flow"], "review": "proposed"}
+{"id": "nyquist_stability_criterion", "requires": ["block_diagram_signal_flow"], "review": "proposed"}
 {"id": "pid_controller_introduction", "requires": ["block_diagram_signal_flow"], "review": "proposed"}
 {"id": "plc_ladder_logic_sequencing", "requires": [], "review": "proposed"}
 {"id": "abrasive_jet_awj_machining", "requires": [], "review": "proposed"}
@@ -204,21 +204,21 @@
 {"id": "turning_forces_temperature_measurement", "requires": ["orthogonal_cutting_chip_formation", "tool_geometry_ors_asa", "cutting_temperature_causes_control"], "review": "proposed"}
 {"id": "usm_edm_parameter_experiments", "requires": ["usm_principle_parameters_mrr", "edm_principle_parameters_mrr"], "review": "proposed"}
 {"id": "usm_principle_parameters_mrr", "requires": [], "review": "proposed"}
-{"id": "wedm_surface_grinding_experiment", "requires": ["edm_principle_parameters_mrr", "grinding_setting_operations"], "review": "proposed"}
-{"id": "workpiece_location_321", "requires": ["clamping_principles"], "review": "proposed"}
+{"id": "wedm_surface_grinding_experiment", "requires": [], "review": "proposed"}
+{"id": "workpiece_location_321", "requires": [], "review": "proposed"}
 {"id": "aggregate_master_scheduling", "requires": ["forecast_smoothing_trend_seasonality"], "review": "proposed"}
 {"id": "break_even_elasticity", "requires": ["cost_elements_depreciation"], "review": "proposed"}
 {"id": "cost_elements_depreciation", "requires": [], "review": "proposed"}
 {"id": "ergonomics_objectives_types", "requires": [], "review": "proposed"}
 {"id": "facility_location_evaluation", "requires": [], "review": "proposed"}
-{"id": "forecast_causal_time_series", "requires": ["forecast_smoothing_trend_seasonality"], "review": "proposed"}
+{"id": "forecast_causal_time_series", "requires": [], "review": "proposed"}
 {"id": "forecast_smoothing_trend_seasonality", "requires": [], "review": "proposed"}
 {"id": "ie_history_scope", "requires": [], "review": "proposed"}
 {"id": "inventory_functions_costs_abc_ved", "requires": [], "review": "proposed"}
-{"id": "job_evaluation_wage_incentives", "requires": ["cost_elements_depreciation"], "review": "proposed"}
+{"id": "job_evaluation_wage_incentives", "requires": [], "review": "proposed"}
 {"id": "lp_formulation_graphical", "requires": [], "review": "proposed"}
-{"id": "maintenance_policies_tpm", "requires": ["reliability_availability_mtbf", "system_reliability_models"], "review": "proposed"}
-{"id": "method_study_motion_economy", "requires": ["taylor_gilbreth_scientific_management"], "review": "proposed"}
+{"id": "maintenance_policies_tpm", "requires": ["reliability_availability_mtbf"], "review": "proposed"}
+{"id": "method_study_motion_economy", "requires": [], "review": "proposed"}
 {"id": "mrp_mrp2_erp_cim", "requires": ["aggregate_master_scheduling", "inventory_functions_costs_abc_ved"], "review": "proposed"}
 {"id": "or_modelling_method", "requires": [], "review": "proposed"}
 {"id": "organisation_theory_structure", "requires": [], "review": "proposed"}
@@ -227,17 +227,17 @@
 {"id": "product_design_principles_tolerance", "requires": [], "review": "proposed"}
 {"id": "product_life_cycle", "requires": [], "review": "proposed"}
 {"id": "productivity_measurement", "requires": [], "review": "proposed"}
-{"id": "push_pull_lean_jit", "requires": ["mrp_mrp2_erp_cim"], "review": "proposed"}
+{"id": "push_pull_lean_jit", "requires": [], "review": "proposed"}
 {"id": "quality_dimensions_costs_loss", "requires": [], "review": "proposed"}
 {"id": "reliability_availability_mtbf", "requires": [], "review": "proposed"}
 {"id": "six_sigma_tqm_iso", "requires": ["control_charts_capability", "quality_dimensions_costs_loss"], "review": "proposed"}
 {"id": "standardisation_simplification", "requires": [], "review": "proposed"}
 {"id": "system_reliability_models", "requires": ["reliability_availability_mtbf"], "review": "proposed"}
 {"id": "taylor_gilbreth_scientific_management", "requires": [], "review": "proposed"}
-{"id": "time_study_standard_time", "requires": [], "review": "proposed"}
+{"id": "time_study_standard_time", "requires": ["method_study_motion_economy"], "review": "proposed"}
 {"id": "transportation_assignment", "requires": ["lp_formulation_graphical"], "review": "proposed"}
-{"id": "work_sampling_pmts", "requires": ["time_study_standard_time"], "review": "proposed"}
-{"id": "abstract_extended_formats_templates", "requires": ["technical_heading_organization"], "review": "proposed"}
+{"id": "work_sampling_pmts", "requires": [], "review": "proposed"}
+{"id": "abstract_extended_formats_templates", "requires": [], "review": "proposed"}
 {"id": "audience_analysis_technical", "requires": [], "review": "proposed"}
 {"id": "audience_engagement_strategies", "requires": ["audience_analysis_technical", "public_speaking_technical"], "review": "proposed"}
 {"id": "citation_referencing_standards", "requires": [], "review": "proposed"}
@@ -247,13 +247,13 @@
 {"id": "technical_draft_revision", "requires": ["clear_concise_writing_pitfalls", "technical_grammar_style_editing"], "review": "proposed"}
 {"id": "technical_heading_organization", "requires": [], "review": "proposed"}
 {"id": "technical_intro_conclusion_writing", "requires": [], "review": "proposed"}
-{"id": "technical_talk_structure", "requires": ["technical_intro_conclusion_writing", "technical_heading_organization"], "review": "proposed"}
+{"id": "technical_talk_structure", "requires": [], "review": "proposed"}
 {"id": "technical_title_writing", "requires": [], "review": "proposed"}
-{"id": "abrasive_wear_two_three_body", "requires": ["adhesion_abrasion_friction_theories", "surface_topography_roughness_origin"], "review": "proposed"}
+{"id": "abrasive_wear_two_three_body", "requires": ["adhesion_abrasion_friction_theories"], "review": "proposed"}
 {"id": "adhesive_wear_archard", "requires": ["real_contact_rough_surfaces", "adhesion_abrasion_friction_theories"], "review": "proposed"}
 {"id": "chemical_wear_corrosive_oxidative", "requires": [], "review": "proposed"}
-{"id": "delamination_wear_subsurface_cracks", "requires": ["rolling_contact_fatigue_pitting"], "review": "proposed"}
-{"id": "erosive_wear_particle_impact", "requires": ["abrasive_wear_two_three_body"], "review": "proposed"}
+{"id": "delamination_wear_subsurface_cracks", "requires": [], "review": "proposed"}
+{"id": "erosive_wear_particle_impact", "requires": [], "review": "proposed"}
 {"id": "fretting_wear_oscillatory_slip", "requires": ["dry_friction"], "review": "proposed"}
 {"id": "hard_coatings_wear_resistance", "requires": ["surface_engineering_need"], "review": "proposed"}
 {"id": "lubricant_additives", "requires": ["lubricant_types_properties"], "review": "proposed"}
@@ -261,12 +261,12 @@
 {"id": "sliding_contact_low_wear_design", "requires": ["lubricant_types_properties", "boundary_mixed_lubrication", "hydrodynamic_film_reynolds"], "review": "proposed"}
 {"id": "soft_coatings_solid_lubricants", "requires": ["lubricant_types_properties", "surface_engineering_need"], "review": "proposed"}
 {"id": "surface_engineering_need", "requires": [], "review": "proposed"}
-{"id": "surface_topography_roughness_origin", "requires": ["surface_roughness_measurement"], "review": "proposed"}
+{"id": "surface_topography_roughness_origin", "requires": [], "review": "proposed"}
 {"id": "tribology_economic_benefits", "requires": [], "review": "proposed"}
 {"id": "tribology_history_significance", "requires": [], "review": "proposed"}
 {"id": "cfd_boundary_conditions_flow", "requires": ["differential_mass_momentum", "navier_stokes_newtonian_flow"], "review": "proposed"}
 {"id": "cfd_method_criteria", "requires": ["difference_error_analysis"], "review": "proposed"}
-{"id": "cfd_solution_steps", "requires": [], "review": "proposed"}
+{"id": "cfd_solution_steps", "requires": ["navier_stokes_newtonian_flow"], "review": "proposed"}
 {"id": "cfd_solution_techniques_tradeoffs", "requires": [], "review": "proposed"}
 {"id": "pde_classification_elliptic_parabolic_hyperbolic", "requires": [], "review": "proposed"}
 {"id": "aero_drag_coefficient_frontal_area", "requires": ["aero_drag_force"], "review": "proposed"}
@@ -289,7 +289,7 @@
 {"id": "diesel_plant_layout", "requires": [], "review": "proposed"}
 {"id": "direct_indirect_energy_conversion", "requires": [], "review": "proposed"}
 {"id": "fission_chain_reaction", "requires": [], "review": "proposed"}
-{"id": "gas_turbine_plant_layout", "requires": ["brayton_cycle_efficiency"], "review": "proposed"}
+{"id": "gas_turbine_plant_layout", "requires": [], "review": "proposed"}
 {"id": "hydel_plant_layout", "requires": [], "review": "proposed"}
 {"id": "life_cycle_carbon_footprint", "requires": ["carbon_emissions_per_kwh"], "review": "proposed"}
 {"id": "load_capacity_factors", "requires": [], "review": "proposed"}
@@ -297,7 +297,7 @@
 {"id": "reactor_moderator_coolant_control", "requires": ["fission_chain_reaction"], "review": "proposed"}
 {"id": "reactor_types_water_cooled", "requires": ["reactor_moderator_coolant_control"], "review": "proposed"}
 {"id": "solar_radiation_daily_seasonal", "requires": [], "review": "proposed"}
-{"id": "steam_plant_layout", "requires": ["rankine_cycle_efficiency"], "review": "proposed"}
+{"id": "steam_plant_layout", "requires": [], "review": "proposed"}
 {"id": "asrs_stacker_crane_structure", "requires": [], "review": "proposed"}
 {"id": "automation_benefits_tradeoffs", "requires": ["automation_types_fixed_programmable_flexible"], "review": "proposed"}
 {"id": "automation_strategies_integration", "requires": ["automation_types_fixed_programmable_flexible"], "review": "proposed"}
@@ -307,10 +307,10 @@
 {"id": "flow_control_meter_in_out", "requires": ["fluid_power_basic_elements"], "review": "proposed"}
 {"id": "fluid_power_basic_elements", "requires": [], "review": "proposed"}
 {"id": "graphic_symbols_actuators_valves", "requires": ["fluid_power_basic_elements"], "review": "proposed"}
-{"id": "graphic_symbols_sensors_signals", "requires": ["limit_switch_position_feedback"], "review": "proposed"}
+{"id": "graphic_symbols_sensors_signals", "requires": [], "review": "proposed"}
 {"id": "group_technology_part_families", "requires": [], "review": "proposed"}
 {"id": "limit_switch_position_feedback", "requires": ["fluid_power_basic_elements", "cylinder_single_double_acting"], "review": "proposed"}
-{"id": "open_closed_loop_feedback", "requires": ["fluid_power_basic_elements", "limit_switch_position_feedback"], "review": "proposed"}
+{"id": "open_closed_loop_feedback", "requires": ["fluid_power_basic_elements"], "review": "proposed"}
 {"id": "part_orientation_gates_slots", "requires": [], "review": "proposed"}
 {"id": "pick_and_place_transfer", "requires": ["fluid_power_basic_elements", "cylinder_single_double_acting"], "review": "proposed"}
 {"id": "pressure_relief_reducing_valves", "requires": ["fluid_power_basic_elements"], "review": "proposed"}
@@ -323,42 +323,42 @@
 {"id": "capacity_cylinder_loading", "requires": ["vapour_compression_cop"], "review": "proposed"}
 {"id": "capacity_hot_gas_bypass", "requires": ["vapour_compression_cop"], "review": "proposed"}
 {"id": "capacity_suction_gas_throttling", "requires": ["vapour_compression_cop"], "review": "proposed"}
-{"id": "cryocooler_classification_applications", "requires": ["cryogenic_temperature_applications"], "review": "proposed"}
-{"id": "cryogen_properties_common_fluids", "requires": ["cryogenic_temperature_applications"], "review": "proposed"}
+{"id": "cryocooler_classification_applications", "requires": [], "review": "proposed"}
+{"id": "cryogen_properties_common_fluids", "requires": [], "review": "proposed"}
 {"id": "cryogen_storage_transport", "requires": ["cryogen_properties_common_fluids", "cryogenic_insulation_types"], "review": "proposed"}
 {"id": "cryogen_ts_diagram", "requires": ["cryogen_properties_common_fluids"], "review": "proposed"}
 {"id": "cryogenic_insulation_types", "requires": ["vacuum_technology_basics", "heat_leak_cryogenic_vessel"], "review": "proposed"}
 {"id": "cryogenic_temperature_applications", "requires": [], "review": "proposed"}
 {"id": "gas_separation_basics", "requires": [], "review": "proposed"}
 {"id": "gm_cryocooler", "requires": ["cryocooler_classification_applications"], "review": "proposed"}
-{"id": "helium_isotopes_superfluid", "requires": ["cryogenic_temperature_applications"], "review": "proposed"}
+{"id": "helium_isotopes_superfluid", "requires": [], "review": "proposed"}
 {"id": "ideal_liquefaction_cycle", "requires": ["liquefaction_low_temperature_production", "cryogen_ts_diagram"], "review": "proposed"}
-{"id": "liquefaction_low_temperature_production", "requires": ["cryogenic_temperature_applications"], "review": "proposed"}
+{"id": "liquefaction_low_temperature_production", "requires": [], "review": "proposed"}
 {"id": "pulse_tube_cryocooler", "requires": ["cryocooler_classification_applications"], "review": "proposed"}
 {"id": "refrigerant_classification_nomenclature", "requires": [], "review": "proposed"}
 {"id": "refrigerant_environmental_impact", "requires": ["refrigerant_classification_nomenclature", "common_refrigerant_families"], "review": "proposed"}
 {"id": "stirling_cryocooler", "requires": ["cryocooler_classification_applications"], "review": "proposed"}
 {"id": "thermoelectric_refrigeration_peltier", "requires": [], "review": "proposed"}
 {"id": "vacuum_technology_basics", "requires": [], "review": "proposed"}
-{"id": "vapour_absorption_refrigeration", "requires": ["vapour_compression_cop"], "review": "proposed"}
-{"id": "autoclave_curing_cycle", "requires": ["composite_definition_constituents", "fibre_reinforcement_materials", "hand_spray_wet_layup_bagging"], "review": "proposed"}
+{"id": "vapour_absorption_refrigeration", "requires": [], "review": "proposed"}
+{"id": "autoclave_curing_cycle", "requires": ["composite_definition_constituents", "fibre_reinforcement_materials"], "review": "proposed"}
 {"id": "composite_advantages_limitations", "requires": ["composite_definition_constituents"], "review": "proposed"}
 {"id": "composite_classification_matrix_reinforcement", "requires": ["composite_definition_constituents"], "review": "proposed"}
 {"id": "composite_definition_constituents", "requires": [], "review": "proposed"}
 {"id": "composite_recycling_methods", "requires": ["composite_classification_matrix_reinforcement"], "review": "proposed"}
-{"id": "dsc_cure_monitoring", "requires": ["autoclave_curing_cycle"], "review": "proposed"}
+{"id": "dsc_cure_monitoring", "requires": [], "review": "proposed"}
 {"id": "fibre_matrix_load_transfer_shear", "requires": ["matrix_fibre_property_roles"], "review": "proposed"}
 {"id": "fibre_reinforcement_materials", "requires": ["composite_definition_constituents"], "review": "proposed"}
 {"id": "filament_winding_hollow_parts", "requires": ["composite_definition_constituents", "fibre_reinforcement_materials"], "review": "proposed"}
 {"id": "hand_spray_wet_layup_bagging", "requires": ["composite_definition_constituents", "fibre_reinforcement_materials"], "review": "proposed"}
 {"id": "hybrid_composites_two_fibres", "requires": ["composite_classification_matrix_reinforcement", "fibre_reinforcement_materials"], "review": "proposed"}
-{"id": "lamina_behaviour_material_axes", "requires": ["lamina_laminate_layup_ply_orientation", "orthotropic_stress_strain_indicial"], "review": "proposed"}
+{"id": "lamina_behaviour_material_axes", "requires": ["orthotropic_stress_strain_indicial"], "review": "proposed"}
 {"id": "lamina_laminate_layup_ply_orientation", "requires": ["composite_definition_constituents", "fibre_reinforcement_materials"], "review": "proposed"}
 {"id": "matrix_fibre_property_roles", "requires": ["composite_definition_constituents", "fibre_reinforcement_materials"], "review": "proposed"}
 {"id": "max_strain_criterion_lamina", "requires": ["lamina_behaviour_material_axes", "orthotropic_stress_strain_indicial"], "review": "proposed"}
 {"id": "pultrusion_continuous_profiles", "requires": ["composite_definition_constituents", "fibre_reinforcement_materials"], "review": "proposed"}
 {"id": "rtm_compression_moulding", "requires": ["composite_definition_constituents", "fibre_reinforcement_materials"], "review": "proposed"}
-{"id": "tsai_hill_tsai_wu_interactive", "requires": ["max_stress_criterion_lamina", "max_strain_criterion_lamina"], "review": "proposed"}
+{"id": "tsai_hill_tsai_wu_interactive", "requires": [], "review": "proposed"}
 {"id": "basquin_coffin_manson_laws", "requires": ["fatigue_regimes_endurance_limit", "cyclic_stress_strain_hardening"], "review": "proposed"}
 {"id": "compression_torsional_shear_behaviour", "requires": ["elastic_plastic_deformation"], "review": "proposed"}
 {"id": "cyclic_stress_strain_hardening", "requires": ["elastic_plastic_deformation"], "review": "proposed"}
@@ -369,23 +369,23 @@
 {"id": "hydrogen_embrittlement_evaluation", "requires": ["stress_intensity_griffith_energy"], "review": "proposed"}
 {"id": "notch_bend_flexure_behaviour", "requires": ["elastic_plastic_deformation"], "review": "proposed"}
 {"id": "planar_anisotropy_r_ratio", "requires": ["elastic_plastic_deformation"], "review": "proposed"}
-{"id": "stress_intensity_griffith_energy", "requires": ["elastic_plastic_deformation"], "review": "proposed"}
-{"id": "alcohol_gaseous_alternative_fuels", "requires": ["petroleum_fuel_characteristics"], "review": "proposed"}
+{"id": "stress_intensity_griffith_energy", "requires": [], "review": "proposed"}
+{"id": "alcohol_gaseous_alternative_fuels", "requires": [], "review": "proposed"}
 {"id": "battery_ignition_systems", "requires": ["ic_engine_classification"], "review": "proposed"}
-{"id": "biofuels_vegetable_oil_emulsions", "requires": ["petroleum_fuel_characteristics"], "review": "proposed"}
-{"id": "ci_combustion_stages", "requires": ["diesel_injection_systems", "stoichiometric_adiabatic_flame_temp"], "review": "proposed"}
+{"id": "biofuels_vegetable_oil_emulsions", "requires": [], "review": "proposed"}
+{"id": "ci_combustion_stages", "requires": ["diesel_injection_systems", "stoichiometric_adiabatic_flame_temp", "ic_engine_classification"], "review": "proposed"}
 {"id": "combustion_chamber_design", "requires": ["si_flame_propagation_stages", "ci_combustion_stages"], "review": "proposed"}
 {"id": "diesel_injection_systems", "requires": ["ic_engine_classification"], "review": "proposed"}
-{"id": "efi_components_injectors", "requires": [], "review": "proposed"}
-{"id": "emission_measurement_standards", "requires": ["emission_formation_engine_parameters"], "review": "proposed"}
+{"id": "efi_components_injectors", "requires": ["ic_engine_classification"], "review": "proposed"}
+{"id": "emission_measurement_standards", "requires": [], "review": "proposed"}
 {"id": "energy_storage_battery_thermal", "requires": [], "review": "proposed"}
 {"id": "engine_friction_lubrication", "requires": [], "review": "proposed"}
-{"id": "engine_heat_transfer_parameters", "requires": ["stoichiometric_adiabatic_flame_temp"], "review": "proposed"}
+{"id": "engine_heat_transfer_parameters", "requires": [], "review": "proposed"}
 {"id": "hybrid_drivetrain_power_flow", "requires": ["vehicle_power_plant_transmission"], "review": "proposed"}
 {"id": "knock_si_ci_engines", "requires": ["si_flame_propagation_stages", "ci_combustion_stages", "petroleum_fuel_characteristics"], "review": "proposed"}
 {"id": "modern_ic_engine_developments", "requires": ["ic_engine_classification", "si_flame_propagation_stages", "ci_combustion_stages"], "review": "proposed"}
-{"id": "optical_engine_constant_volume_measurement", "requires": ["ci_combustion_stages"], "review": "proposed"}
-{"id": "optical_imaging_droplet_sizing", "requires": ["optical_engine_constant_volume_measurement"], "review": "proposed"}
+{"id": "optical_engine_constant_volume_measurement", "requires": [], "review": "proposed"}
+{"id": "optical_imaging_droplet_sizing", "requires": [], "review": "proposed"}
 {"id": "petroleum_fuel_characteristics", "requires": [], "review": "proposed"}
 {"id": "piv_plif_laser_diagnostics", "requires": [], "review": "proposed"}
 {"id": "si_flame_propagation_stages", "requires": ["battery_ignition_systems"], "review": "proposed"}
