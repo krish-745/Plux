@@ -284,7 +284,7 @@ def monitoring_items():
 def express_items():
     out = []
     methods_routes = [
-        ("use", "/", "next"), ("use", "/api", "next"), ("get", "/api/users", "end"), ("get", "/api/users/:id", "end"),
+        ("use", "/", "next"), ("use", "/api", "next"), ("get", "/api/accounts", "end"), ("get", "/api/accounts/:id", "end"),
         ("use", "/admin", "end"), ("get", "/health", "end"), ("use", "/static", "next"), ("get", "/static/:file", "end"),
         ("use", "/api", "end"),
     ]
@@ -300,7 +300,7 @@ def express_items():
         rng = Random(f"exp{n}")
         stack = [rng.choice(methods_routes) for _ in range(rng.randint(5, 7))]
         stack = list(dict.fromkeys(stack))
-        reqs = [rng.choice(["/api/users", "/api/users/7", "/api/orders", "/admin/panel", "/health", "/static/app.js", "/nothing"]) for _ in range(8)]
+        reqs = [rng.choice(["/api/accounts", "/api/accounts/7", "/api/orders", "/admin/panel", "/health", "/static/app.js", "/nothing"]) for _ in range(8)]
         key = 0
         for r in reqs:
             for kind, pat, beh in stack:
