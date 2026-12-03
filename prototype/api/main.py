@@ -104,6 +104,8 @@ async def lifespan(app: FastAPI):
     admin_edit.sync(world(), force=True)  # C1: re-apply retired questions and pick up Adminer edits made while down
     threading.Thread(target=preflight, daemon=True).start()  # the status page shows it; nothing waits on it
     threading.Thread(target=retrieve.embed_on_start, daemon=True).start()  # vectors seed + missing rows; search is word-only until then
+    from prototype.api import course_map
+    threading.Thread(target=course_map.warm, daemon=True).start()  # skill-name vectors, so the first course preview is not slow
     for line in config.warn_retired():
         log.warning(line)
     from prototype.api import memory_store, vectors
@@ -671,6 +673,14 @@ def _turn_kwargs(body: TurnReq) -> dict:
             "voice": voice}
 
 
+def _flag_course_change(reply: dict, w) -> dict:
+    """R-379: a reply that started before an admin course change finishes on the data it started with (nothing is
+    dropped); it says so, and the next turn reads the new catalogue (reload_planner replaces the world)."""
+    if isinstance(reply, dict) and world() is not w:
+        reply["course_data_changed"] = True
+    return reply
+
+
 @app.post("/api/professor/turn")
 def professor_turn(body: TurnReq) -> dict:
     w = world()
@@ -681,8 +691,9 @@ def professor_turn(body: TurnReq) -> dict:
         return offrecord.turn(w, sid, body.text, body.off_record_id)
     try:
         with effort_override(body.effort):
-            return professor.turn(w, sid, body.text, body.session_id, body.screen, body.topic, body.item_id,
-                                  **_turn_kwargs(body))
+            out = professor.turn(w, sid, body.text, body.session_id, body.screen, body.topic, body.item_id,
+                                 **_turn_kwargs(body))
+        return _flag_course_change(out, w)
     except threads.UnknownThread:
         raise HTTPException(404, "unknown thread")
 
@@ -725,6 +736,8 @@ def professor_turn_stream(body: TurnReq) -> StreamingResponse:
             with effort_override(body.effort):  # inside the thread: its context was copied before this is set
                 for ev in professor.turn_events(w, sid, body.text, body.session_id, body.screen, body.topic,
                                                 body.item_id, **_turn_kwargs(body)):
+                    if ev and ev[0] == "final" and isinstance(ev[1], dict):
+                        _flag_course_change(ev[1], w)
                     q.put(ev)
         except Exception as e:  # noqa: BLE001 - the student still gets a final event
             log.warning("stream turn failed: %s", type(e).__name__)
