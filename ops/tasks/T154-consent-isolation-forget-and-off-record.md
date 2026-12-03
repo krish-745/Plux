@@ -2,12 +2,12 @@
 id: T154
 type: task
 owner: tech-lead
-status: open
+status: done
 stream: 6
 approver: tech-3
 replaces: [T084, T086]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T154: Consent, isolation, forget and off the record
 
@@ -23,3 +23,6 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T084, T086 (kept for history, marked superseded).
+
+## Status note (3 Dec)
+- Forget reaches every copy; off the record stores nothing; isolation checked; evals/privacy. On the base as 7624ca5e (direct commit). Left: nothing.

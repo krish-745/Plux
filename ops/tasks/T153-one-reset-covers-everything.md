@@ -2,12 +2,12 @@
 id: T153
 type: task
 owner: tech-lead
-status: open
+status: done
 stream: 6
 plan: [B-1.5]
 replaces: [T062]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T153: One reset covers everything
 
@@ -26,3 +26,6 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T062 (kept for history, marked superseded).
+
+## Status note (3 Dec)
+- Reset returns everything to the seed (course changes, uploads, admin edit log, bank history, model log, caches) in one transaction. Merged 0af24366 on wbs/6.4-unified-backend. Left: nothing.

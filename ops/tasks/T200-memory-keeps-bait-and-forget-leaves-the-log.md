@@ -2,7 +2,7 @@
 id: T200
 type: task
 owner: tech-lead
-status: open
+status: done
 priority: high
 stream: 5
 feeds: [2]
@@ -25,3 +25,6 @@ updated: 2026-12-03
 - `python -m pytest evals/tests/test_noncreep_forget.py` passes.
 
 **Base:** `origin/wbs/6.4-unified-backend`. The eval is on `wbs/2.16-no-creep-forget` (pushed 3 Dec), waiting for the merge window.
+
+## Status note (3 Dec)
+- Memory gate refuses health, sleep and eating facts; Forget resets titles; noncreep eval reply rows report NOT_BUILT until the runner lands. Merged f8369ae2 (T200b 65815e94). Left: nothing.

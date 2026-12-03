@@ -2,13 +2,13 @@
 id: T101
 type: task
 owner: tech-lead
-status: open
+status: doing
 stream: 6
 approver: tech-pm
 plan: [B-1.1, B-1.6, B-1.7, B-1.8, B-1.9, B-1.11]
 replaces: [T061]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T101: Close the merge gate after Merge-1 (prototype 1.1 and Codex into the base)
 
@@ -30,3 +30,6 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T061 (kept for history, marked superseded).
+
+## Status note (3 Dec)
+- Done: merge-gate receipt (Q2, 1d3527bc), test triage (Q5, 88460c35), web type check 0 errors, seed-vector audit (SOL-D5, d8e4f57a). Open: T210 vectors (tech-1), the full suites.
