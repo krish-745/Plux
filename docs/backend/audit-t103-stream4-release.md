@@ -170,3 +170,9 @@ Ran 18 scheduled branch batches and 17 pinned-base batches serially. The compari
 | Skipped | 9 | 7 |
 
 The 16 branch failures all failed on the pinned base. The additional pinned-base failure is the guide fallback `COVERED` error, which passed on the branch. All five flagging fixture errors cleared on both trees when replayed with the expected scratch database name. The tracing-off test passed on both trees after the test fixture prepared the scratch schema. The base speech replay passed all 35 tests. All three score-replay failures from the first retry group matched the `World.path` error on both trees.
+
+## 12. Integration base refresh
+
+The next integration tip, `082b1d03`, added an architecture-document conflict to the course-change conflict from `695cb3a9`. The detached preview kept the base's architecture rewrite and moved the T103 review-status note into Engine and data. The course-change resolution kept the shared `refresh_readers()` and removed the stale `locate._index.clear()` call. The bank, graph, KB and seed trees matched the release branch byte-for-byte. The retrieval port and evaluator sources matched the prior preview.
+
+All 153 incoming Python files parsed. Five smoke checks passed, covering the v38 manifest, Plux defaults, show-cards startup and the model-effort override. The scratch database run passed 10 checks, including course apply/revert, course-change log reset, retrieval fallback and Postgres card progress. The full reset test reported `{'public.p1_degraded': (1, 0)}` in its before/after row-count comparison. The corresponding integration-base replay is running. The primary API comparison in section 11 remains pinned to `a25d2c3f`.
