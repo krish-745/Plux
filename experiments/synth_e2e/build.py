@@ -27,8 +27,8 @@ from pathlib import Path
 
 import yaml
 
-from experiments.prototype_1 import ordinance as O
-from experiments.prototype_1.realdata import (
+from experiments.prototype_1_3 import ordinance as O
+from experiments.prototype_1_3.realdata import (
     CLAIM_LEVEL,
     STUDENTS_DIR,
     UNKNOWN_GRADE,

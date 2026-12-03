@@ -270,8 +270,8 @@ class KtVariant(_State):
     WEIGHTS = {"diag": 1.2, "check": 1.2, "quiz": 1.2, "review": 1.2, "practice": 1.8}
 
     def __init__(self, ctx, card, variant="V7_floor_decay", weights=None):
-        from experiments.prototype_1 import kt_variants as kv
-        from experiments.prototype_1.schemas import Calibration
+        from experiments.prototype_1_3 import kt_variants as kv
+        from experiments.prototype_1_3.schemas import Calibration
         self.kv, self.cfg = kv, kv.VARIANTS[variant]
         self.name = f"kt_{variant.split('_')[0].lower()}"
         self.calib = Calibration()  # the prototype's defaults (cohort mean 0.75)

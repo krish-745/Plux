@@ -18,14 +18,14 @@ import statistics
 import time
 from pathlib import Path
 
-from experiments.prototype_1 import kt_variants as V
-from experiments.prototype_1 import realdata as R
-from experiments.prototype_1.event_store import Store
-from experiments.prototype_1.full_run import DEFAULT_STUDENTS, _versions
-from experiments.prototype_1.rules import REAL_RULES
-from experiments.prototype_1.orchestrator import Buddy
-from experiments.prototype_1.real_run import make_world, run_student, score
-from experiments.prototype_1.schemas import Calibration
+from experiments.prototype_1_3 import kt_variants as V
+from experiments.prototype_1_3 import realdata as R
+from experiments.prototype_1_3.event_store import Store
+from experiments.prototype_1_3.full_run import DEFAULT_STUDENTS, _versions
+from experiments.prototype_1_3.rules import REAL_RULES
+from experiments.prototype_1_3.orchestrator import Buddy
+from experiments.prototype_1_3.real_run import make_world, run_student, score
+from experiments.prototype_1_3.schemas import Calibration
 
 OUT = Path(__file__).resolve().parent / "out"
 

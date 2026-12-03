@@ -19,12 +19,12 @@ import time
 from collections import defaultdict
 from pathlib import Path
 
-from experiments.prototype_1 import macro, micro, orchestrator as O, realdata as R, settings
-from experiments.prototype_1 import kt_variants as V
-from experiments.prototype_1.event_store import Store
-from experiments.prototype_1.real_run import make_world, run_student
-from experiments.prototype_1.rules import REAL_RULES
-from experiments.prototype_1.schemas import Calibration
+from experiments.prototype_1_3 import macro, micro, orchestrator as O, realdata as R, settings
+from experiments.prototype_1_3 import kt_variants as V
+from experiments.prototype_1_3.event_store import Store
+from experiments.prototype_1_3.real_run import make_world, run_student
+from experiments.prototype_1_3.rules import REAL_RULES
+from experiments.prototype_1_3.schemas import Calibration
 
 OUT = Path(__file__).resolve().parent / "out"
 ROWS: list[dict] = []
