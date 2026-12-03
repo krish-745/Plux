@@ -1,7 +1,7 @@
 ---
 id: T209
 type: task
-owner: product-lead
+owner: tech-1
 status: open
 stream: 4
 approver: product-lead
