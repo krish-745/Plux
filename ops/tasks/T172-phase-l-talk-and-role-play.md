@@ -26,3 +26,12 @@ Outside the core, still built (N3, D022). It runs on its own branch behind a fla
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/3.8-talk-role-play`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T082 (kept for history, marked superseded).
+
+## Unblocked (tech lead, 3 Dec)
+- **Lanes accepted as built**, behind `PLUX_LANES_L` (off). Turning them into the agent's tools under G-1 moves to
+  [T201](T201-agent-redesign-lanes-become-tools.md) (tech lead). Nothing to rework here.
+- **Merge now, switch off:** approved; it doesn't wait for the core gate (F11), because nothing reaches students
+  while the switch is off. The base's merger tests and merges `wbs/3.8-talk-role-play`.
+- **Role-play cap (Q-ROLECAP) 12 turns or 15 minutes:** being checked on a small synthetic set
+  (`wbs/6.18-rolecap-check`, off this branch); accepted unless that check finds a problem.
+- Keep pushing to `wbs/3.8-talk-role-play`; later fixes go through the same merger.
