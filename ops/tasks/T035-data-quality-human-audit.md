@@ -2,14 +2,17 @@
 id: T035
 type: task
 owner: product-lead
-status: open
+status: superseded
+superseded_by: [T123]
 stream: 1
 feeds: [2, 4]
 assigned_by: product-lead
 links: [R-348, DQ-06, DQ-07, T034, T033]
-updated: 2026-11-29
+updated: 2026-12-01
 ---
 # T035: Human-verified sample for the data quality report
+
+> **Superseded on 2 Dec 2026 by [T123](T123-data-quality-hill-climb.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** the data quality report (`06` §6.10) reports accuracy from a sample a person checked, with confidence intervals. We have never checked any of it by hand.
 
@@ -26,6 +29,8 @@ Due before the submission push (6 Dec).
 
 ## PRD v2 delivery check
 
+**Delivery prerequisites and decisions** — [T033](T033-minors-rules-online-credit.md)/[T034](T034-kg-kb-endterm.md) versioned sources and seed
+
 **Human rule census and edge labelling**
 
 **Rows:** R-348. **Owner:** product-lead; tech-pm samples and records aggregates, tech-1/3 supply candidates.
@@ -33,7 +38,3 @@ Due before the submission push (6 Dec).
 - Paths/base: T035's approved label and report paths; inputs T033/T034 exact release seed; no identifiable student data or raw material in chat.
 - Check H→S: run DQ-06 census (all hard values checked) and script the DQ-07 stratified ≈150 edges plus anchors. Report Wilson lower bound ≥0.85 for edges, DQ-08 κ ≥0.6 for tagger; an intentionally bad edge/rule and missing label don't become passes. Keep source-role provenance of labels.
 - Handoff: Data. Masked records/aggregate report to T037; fallback lock strata and dual-review instructions before private inputs arrive.
-
-## v34 reviewer handoff
-
-The candidate has 150 sampled links and zero labels from either reviewer. The frozen-card input lacked graph IDs, so the sampler emitted zero frozen-card rows. Match the frozen card IDs to their graph evidence with T034 and check the sample lists those cards before review. Preserve the existing stratification and record the candidate SHA, primary and independent secondary labels, Wilson interval, tagger agreement and quoted rule evidence. The release-specific item review in T057 measures wrong keys, ambiguity and missing context.

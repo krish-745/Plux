@@ -1031,6 +1031,11 @@ _world: World | None = None
 _world_lock = threading.Lock()
 
 
+def current_world() -> World | None:
+    """Return the running engine without starting it or seeding its store."""
+    return _world
+
+
 def world() -> World:
     global _world
     with _world_lock:
