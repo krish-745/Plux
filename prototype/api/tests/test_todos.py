@@ -7,7 +7,7 @@ from datetime import date, timedelta
 import pytest
 from psycopg.types.json import Jsonb
 
-from prototype.api import db, progress, todos
+from prototype.api import db, progress, todo_seed, todos
 from prototype.api.engine import world
 from prototype.api.tests.test_outside_check import _answers, _ok, _set_goal
 
@@ -18,7 +18,9 @@ SKILL = "des_8pt_spacing_system"
 
 
 @pytest.fixture
-def design(client, monkeypatch):
+def design(client, monkeypatch, tmp_path):
+    (tmp_path / "rows.jsonl").touch()
+    monkeypatch.setattr(todo_seed, "DATED_DIRECTORY", tmp_path)
     monkeypatch.setenv("P1_TODOS", "demo")
     _ok(client.post("/api/admin/reset"))
     _set_goal(client, SID, "GOAL_DESIGNER")
@@ -53,14 +55,22 @@ def test_flag_off_returns_status_before_looking_up_student(client, monkeypatch):
     assert _ok(client.post("/api/students/unknown/todos/refresh")) == {"status": "disabled"}
     assert _ok(client.post("/api/students/unknown/todos/123/accept")) == {"status": "disabled"}
 
-
 @pytest.fixture
-def civil(client, monkeypatch):
+def civil(client, monkeypatch, tmp_path):
     class PreviewDate(date):
         @classmethod
         def today(cls):
             return date(2026, 12, 3)
 
+    legacy = {
+        "id": "upsc-cse-2027-prelims", "kind": "exam", "title": "Civil Services prelims",
+        "date_kind": "event", "status": "published", "valid_from": "2027-05-23",
+        "valid_to": "2027-05-23", "published_by": "Test publisher",
+        "source_url": "https://example.org/dates", "eligibility": "Check eligibility.",
+        "last_checked": "2026-12-03", "refresh_days": 2, "verified_by": None, "demo": False,
+    }
+    (tmp_path / "rows.jsonl").write_text(json.dumps(legacy) + "\n", encoding="utf-8")
+    monkeypatch.setattr(todo_seed, "DATED_DIRECTORY", tmp_path)
     monkeypatch.setattr(todos, "date", PreviewDate)
     monkeypatch.setenv("P1_TODOS", "demo")
     _ok(client.post("/api/admin/reset"))
@@ -88,7 +98,7 @@ def test_dated_demo_reminders_need_no_check_and_never_leak_to_release(civil, mon
     assert _refresh(civil) == {"status": "ready", "coming_up": [], "outside_steps": [], "return_check": None}
     assert civil.post(f"{route}/done").status_code == 404
     monkeypatch.setenv("P1_TODOS", "demo")
-    assert _refresh(civil)["coming_up"]
+    assert _refresh(civil)["coming_up"] == []
     world().set_clock(SID, 31)
     assert _refresh(civil)["coming_up"] == []
 

@@ -9,6 +9,17 @@ class GoalJoin:
     reason: str
 
 
+# Map dated catalog graph IDs to the planner's supported goal IDs.
+GRAPH_TO_ENGINE = {
+    "goal_ai_engineer": "GOAL_AI",
+    "goal_designer": "GOAL_DESIGNER",
+    "goal_founder": "GOAL_FOUNDER",
+    "goal_gate_cs": "GOAL_GATE_CS",
+    "goal_quant": "GOAL_QUANT",
+    "goal_software_engineer": "GOAL_SDE",
+}
+
+# Legacy rows without goal_ids use the row-specific mapping before kind fallback.
 GATE = GoalJoin(
     ("GOAL_GATE_CS", "GOAL_HIGHER_STUDIES"),
     "GATE dates help plan exam preparation or postgraduate applications.",
@@ -21,8 +32,6 @@ HIGHER_STUDIES_TEST = GoalJoin(
     ("GOAL_HIGHER_STUDIES",),
     "Admissions and qualifying test dates help plan postgraduate applications.",
 )
-
-# Exam relevance depends on the specific exam, so new exam IDs need review.
 BY_ID = {
     "gate-2027-week-1": GATE,
     "gate-2027-week-2": GATE,
