@@ -64,7 +64,9 @@ class ActiveBank:
 
     def fingerprint(self, form):
         policy = [self.version, _policy_digest(), form]
-        if any(section["modality"] == canvas_grading.MODALITY for section in form["sections"]):
+        if isinstance(form, dict) and any(
+            section["modality"] == canvas_grading.MODALITY for section in form.get("sections", ())
+        ):
             policy.append(canvas_grading.policy_digests())
         return _digest(policy)
 
