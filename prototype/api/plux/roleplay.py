@@ -14,6 +14,7 @@ schema (flagged in the T172 handoff). The store has the shape that table would h
 from __future__ import annotations
 
 import json
+import re
 import threading
 import time
 import uuid
@@ -139,3 +140,77 @@ def grade_request(s: Session) -> dict:
 
 def fits(brief_id: str) -> bool:
     return budget.tokens(brief_block(brief_id)) <= BRIEF_CAP
+
+
+# --- the code stop (D1.1): a typed "stop" ends the role play before any model call ----------------------------------
+# The tech lead kept this stop in code and widened it. A message ends the role play when a clause of it has an
+# imperative or first-person shape ("let's stop", "I'm done", "that's enough", "stop the role play", "khatam karo"),
+# whatever else surrounds it. A bare word ("stop", "end it", "quit", "bas") ends it only when every other clause is
+# filler ("ok stop, thanks"), so "please stop, I don't want to pay that fee" stays in character. A verb followed by
+# anything that is not a closing word ("stop words", "end of the array", "finish the report") never matches, and
+# nouns ("weekend", "endpoint", "bus stop", "full stop", "end-to-end") never start a clause that matches. Anything
+# looser is the model's: it has the end_roleplay tool. Hinglish is romanised; Devanagari is not read.
+_FILLER = frozenset("""ok okay k kk so well um uh hmm hey hi hello yes yeah yep yup alright right please pls plz thanks thx
+    sir madam maam professor prof buddy funda actually just now then sorry ab abhi chalo acha achha theek hai haan yaar
+    bhai dost lol haha""".split())
+_CLOSING = frozenset("""it this that now here there already please pls plz thanks sir madam professor prof ok okay yaar
+    bhai today for the our my role play roleplay session scenario practice exercise simulation conversation chat talking
+    and give me feedback grade score result results show with""".split())
+_BARE_TAIL = frozenset("it this that now here there already please pls plz thanks sir madam professor prof ok okay yaar bhai "
+                       "today for right".split())
+_VERB = r"(?:end|stop|finish|quit|exit|wrap it up|wrap this up|wrap up|call it a day|call it off)"
+_PREFIX = (r"(?:lets|let me|can we|could we|shall we|may we|should we|we can|we could|we should|we need to|we must|"
+           r"time to|i want to|i wanna|i would like to|id like to|i need to|i have to|i gotta|i think we should|"
+           r"i think we can|can i|could i|may i)")
+_OBJ = r"(?:the |this |our |my )?(?:role ?play|session|scenario|practice|exercise|simulation|conversation|chat)"
+_HI_TAIL = r"(?: (?:yaar|bhai|please|pls|ab|abhi|ok|okay|thanks|sir|professor))*"
+_HI_NOUN = r"(?:(?:ye|yeh|isse|isko|ise|sab|ab|abhi|ab ye|ab isse|role ?play) )*"
+_HI_DO = r"(?:karo|kar do|kardo|kijiye|kijie|karein|kare|karte hain|karte hai|krte hain)"
+_EXPLICIT = [re.compile(p) for p in (
+    rf"{_PREFIX} (?:just )?{_VERB}(?: (?P<rest>.+))?",                         # let's stop / can we end / I want to quit
+    rf"{_VERB} {_OBJ}(?: (?P<rest>.+))?",                                      # stop the role play / end session
+    r"(?:im|i am|were|we are|all) (?:done|finished|through)(?: (?P<rest>.+))?",  # I'm done / we're finished
+    r"(?:ive|i have) had enough(?: (?P<rest>.+))?",
+    r"(?:thats|that is) (?:enough|all for now|all for today)(?: (?P<rest>.+))?",
+    r"enough (?:for now|for today|now|already)(?: (?P<rest>.+))?",
+    rf"(?:chalo )?{_HI_NOUN}(?:band|khatam) {_HI_DO}{_HI_TAIL}",               # band karo / ye khatam kar do
+    rf"(?:chalo |ab )*(?:ab )?bas (?:{_HI_DO}|kar|bas|ab|ho gaya|hogaya|yahi tak|yaar|bhai){_HI_TAIL}",
+    r"ab bas(?: karo| kar do)?" + _HI_TAIL,
+    rf"chalo (?:band|khatam|bas){_HI_TAIL}",
+)]
+_BARE = [re.compile(p) for p in (
+    rf"{_VERB}(?: (?P<rest>.+))?",                                             # stop / end it / quit / stop now
+    r"(?:enough|bas|khatam|ruk jao|ruk jaiye|ruk ja)" + _HI_TAIL,
+)]
+
+
+def _kind(clause: str) -> str | None:
+    toks = clause.split()
+    while toks and toks[0] in _FILLER:
+        toks.pop(0)
+    s = " ".join(toks)
+    for rx in _EXPLICIT:
+        m = rx.fullmatch(s)
+        if m and (m.groupdict().get("rest") is None or set(m["rest"].split()) <= _CLOSING):
+            return "explicit"
+    for rx in _BARE:
+        m = rx.fullmatch(s)
+        if m and (m.groupdict().get("rest") is None or set(m["rest"].split()) <= _BARE_TAIL):
+            return "bare"
+    return None
+
+
+def wants_end(text: str | None) -> bool:
+    """True when the student's typed words end the role play (the code stop; see the note above). Case, punctuation and
+    hyphens do not matter."""
+    t = (text or "").lower().replace("\u2019", "'").replace("'", "")
+    t = re.sub(r"thank you", "thanks", t)
+    t = re.sub(r"[-_/]", " ", t)
+    t = re.sub(r"[^\w\s.!?;:,\u2026]", " ", t)
+    clauses = [" ".join(c.split()) for c in re.split(r"[.!?;:,\n\u2026]+", t)]
+    clauses = [c for c in clauses if c]
+    kinds = [_kind(c) for c in clauses]
+    if "explicit" in kinds:
+        return True
+    return "bare" in kinds and all(k == "bare" or (k is None and set(c.split()) <= _FILLER)
+                                   for c, k in zip(clauses, kinds))

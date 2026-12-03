@@ -460,7 +460,7 @@ def test_end_roleplay_ends_it_on_looser_words(on):
     turn("ready", ctx)
     s = roleplay.STORE.rows[sid]
     assert s.student_turns == 1 and len(s.transcript) == 2
-    out = turn("I've had enough, can we stop here", ctx, Script({"tool": "end_roleplay", "args": {}}))
+    out = turn("I think I've seen what I needed from this one", ctx, Script({"tool": "end_roleplay", "args": {}}))
     assert out.calls[0]["name"] == "end_roleplay" and out.calls[0]["result"]["ended"] is True
     assert out.sentences == [roleplay.CLOSE["student"]]
     assert s.status == "ended" and s.end_reason == "student"

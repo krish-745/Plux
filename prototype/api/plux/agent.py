@@ -217,9 +217,6 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
     return out
 
 
-END_WORDS = {"/end", "end", "end it", "stop the role play", "end the role play"}
-
-
 def _agent_mode(ctx: dict, student_id: str) -> tuple[str | None, Any]:
     """The one agent's add-on for this turn (T201), from state, never from the student's words, and its role-play
     session. A role play the page names (by its kind, or the stored session's) comes first; else any role play the
@@ -246,7 +243,7 @@ def _roleplay_gate(session, ctx: dict, text: str, out: TurnOut) -> bool:
     if session.status == "pending":  # the student tapped the card: the clock starts now
         session.status, session.started_at = "live", roleplay.STORE.clock()
     reason = None
-    if ctx.get("end") or text.strip().lower().rstrip(".!") in END_WORDS:
+    if ctx.get("end") or roleplay.wants_end(text):
         reason = "student"
     elif roleplay.over_time(session):
         reason = "time"
