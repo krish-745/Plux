@@ -68,8 +68,8 @@ def as_list(data) -> list:
     return [data]
 
 
-def record(title, fields, badges=(), links=()):
-    return {"kind": "record", "title": title, "badges": [b for b in badges if b],
+def record(title, fields, badges=(), links=(), image=None):
+    return {"kind": "record", "title": title, "badges": [b for b in badges if b], "image": image,
             "fields": [[k, fix_text(v)] for k, v in fields if v not in (None, "", [], {})],
             "links": [[t, u] for t, u in links if u]}
 
@@ -222,5 +222,43 @@ def blocked(repo: Path, entry: dict) -> list[dict]:
         entry["blocked_title"], [(k, v) for k, v in entry["blocked_fields"]], badges=["blocked"])}]
 
 
-LOADERS = {"dated": dated_rows, "studio": studio_assets, "repairs": key_repairs, "answer_keys": answer_keys,
+# ---------- 8. figure matches (crops) ----------
+
+IMAGE_TYPES = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
+
+
+def figures(repo: Path, entry: dict) -> list[dict]:
+    """Blocked until the product lead pushes the verdicts and crops (T231); then one card per crop."""
+    if not entry.get("ref"):
+        return blocked(repo, entry)
+    sha = resolve(repo, entry["ref"])
+    questions = _questions(repo, sha)
+    items = []
+    for row in jsonl(show(repo, sha, entry["verdicts"])):
+        qid = row.get("item_id") or row.get("question_id") or row.get("id")
+        crop = next((row[k] for k in ("crop", "crop_path", "image", "path", "file") if row.get(k)), None)
+        if crop and not crop.startswith(entry["images_dir"]):
+            crop = f"{entry['images_dir'].rstrip('/')}/{crop.split('/')[-1]}"
+        extra = [(k.replace("_", " ").capitalize(), v) for k, v in row.items()
+                 if k not in ("item_id", "question_id", "id", "crop", "crop_path", "image", "path", "file")]
+        items.append({"key": f"{qid}|{crop}", "type": "figure", "view": record(
+            str(qid), _question_fields(questions, qid) + extra, badges=["figure match"],
+            image=f"/img?set={entry['id']}&path={crop}" if crop else None)})
+    return items
+
+
+def image_bytes(repo: Path, entry: dict, path: str) -> tuple[bytes, str]:
+    """Only image files under the set's own images folder, read from the pinned branch."""
+    suffix = Path(path).suffix.lower()
+    if (entry.get("kind") != "figures" or not entry.get("ref") or ".." in path
+            or not path.startswith(entry["images_dir"]) or suffix not in IMAGE_TYPES):
+        raise ValueError("image not allowed")
+    sha = resolve(repo, entry["ref"])
+    out = subprocess.run(["git", "-C", str(repo), "show", f"{sha}:{path}"], capture_output=True, check=False)
+    if out.returncode:
+        raise ValueError("image missing on the branch")
+    return out.stdout, IMAGE_TYPES[suffix]
+
+
+LOADERS = {"figures": figures, "dated": dated_rows, "studio": studio_assets, "repairs": key_repairs, "answer_keys": answer_keys,
            "blocked": blocked}

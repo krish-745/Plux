@@ -22,7 +22,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-from evals.labels.review.sources import LOADERS
+from evals.labels.review.sources import LOADERS, image_bytes
 from evals.labels.schema import CORE, ROLES, VERSION, read_jsonl, text_policy, validate_rating
 
 HERE = Path(__file__).resolve().parent
@@ -280,7 +280,7 @@ def handler(app: App):
             self.send_header("Content-Type", kind)
             self.send_header("Cache-Control", "no-store")
             self.send_header("Content-Security-Policy", "default-src 'self'; style-src 'unsafe-inline'; "
-                             "script-src 'unsafe-inline'; connect-src 'self'; img-src 'none'")
+                             "script-src 'unsafe-inline'; connect-src 'self'; img-src 'self'")
             self.end_headers()
             self.wfile.write(body)
 
@@ -294,6 +294,15 @@ def handler(app: App):
             url = urlparse(self.path)
             if url.path == "/":
                 return self._send(200, page.encode(), "text/html; charset=utf-8")
+            query = parse_qs(url.query)
+            if url.path == "/img":
+                if not secrets.compare_digest(query.get("t", [""])[0], app.token):
+                    return self._json(HTTPStatus.FORBIDDEN, {"error": "bad token"})
+                try:
+                    body, kind = image_bytes(app.repo, app.entry(query["set"][0]), query["path"][0])
+                    return self._send(200, body, kind)
+                except (KeyError, ValueError, OSError) as exc:
+                    return self._json(HTTPStatus.NOT_FOUND, {"error": str(exc)})
             if not self._authorised():
                 return self._json(HTTPStatus.FORBIDDEN, {"error": "bad token"})
             try:

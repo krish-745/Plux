@@ -561,9 +561,30 @@
       "id": "t208-figures",
       "title": "8 · Figure matches (S5 round 5)",
       "task": "T208",
-      "kind": "blocked",
-      "choices": [],
-      "question": "Blocked: the data isn't in the repo.",
+      "kind": "figures",
+      "choices": [
+        {
+          "value": "accept",
+          "text": "Right figure, clean",
+          "key": "1"
+        },
+        {
+          "value": "reject",
+          "text": "Wrong figure",
+          "key": "2"
+        },
+        {
+          "value": "logo",
+          "text": "Has name or logo",
+          "key": "3"
+        },
+        {
+          "value": "unsure",
+          "text": "Unsure",
+          "key": "4"
+        }
+      ],
+      "question": "Is this the right figure for the question, with no institute name or logo? (Blocked until T231 lands.)",
       "blocked_title": "The 193 figure matches are only on the product lead's laptop",
       "blocked_fields": [
         [
@@ -572,14 +593,18 @@
         ],
         [
           "What's needed",
-          "Push the verdicts file and the 193 crops to a branch. They then show up here, one tab with Accept or Reject per crop (right figure, no institute name or logo)."
+          "Push the verdicts file and the 193 crops to a branch. Then set ref, verdicts and images_dir for this tab in sets.json, and each crop shows here beside its question."
         ],
         [
           "Raised with",
           "The product lead, as a task on main (see T208's note)."
         ]
       ],
-      "group": "T208 · review queue, one reviewer"
+      "group": "T208 · review queue, one reviewer",
+      "ref": null,
+      "verdicts": "",
+      "images_dir": "",
+      "note_placeholder": "What's wrong with it (optional)."
     }
   ]
 }

@@ -24,7 +24,8 @@ body { margin: 0; min-height: 100vh; font-size: 15px; line-height: 1.5; }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
 .app { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
-aside { padding: 24px 16px; border-right: 1px solid var(--g100); background: var(--n50); }
+aside { padding: 24px 16px; border-right: 1px solid var(--g100); background: var(--n50); position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain; }
+.crop { display: block; max-width: 100%; max-height: 520px; border: 1px solid var(--g100); border-radius: var(--r-md); background: var(--white); margin: 4px 0 12px; }
 .brand { font-weight: 650; letter-spacing: -.01em; margin: 0 8px 4px; }
 .who { margin: 0 8px 20px; color: var(--g600); font-size: 13px; }
 .who b { color: var(--black); }
@@ -100,7 +101,7 @@ textarea.ui-input { width: 100%; min-height: 56px; resize: vertical; margin-top:
 .empty code, .help code { background: var(--white); border: 1px solid var(--g100); border-radius: 5px; padding: 1px 6px; font-size: 13px; }
 .help { color: var(--g600); font-size: 12.5px; margin-top: 20px; }
 .sealed { color: var(--maroon); background: var(--butter); border-radius: var(--pill); padding: 1px 8px; font-size: 11px; font-weight: 600; }
-@media (max-width: 760px) { .app { grid-template-columns: 1fr; } aside { border-right: 0; border-bottom: 1px solid var(--g100); } main { padding: 20px 16px 120px; } .edge { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .app { grid-template-columns: 1fr; } aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--g100); } main { padding: 20px 16px 120px; } .edge { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
@@ -254,6 +255,8 @@ function viewTag(v) {
 function viewRecord(v) {
   const out = [$("div", { class: "field" }, $("div", { class: "rtitle" }, v.title), " ",
     ...v.badges.map(b => $("span", { class: "badge" }, b)))];
+  if (v.image) out.push($("div", { class: "field" }, $("div", { class: "label" }, "Figure crop"),
+    $("img", { class: "crop", src: v.image + "&t=" + encodeURIComponent(TOKEN), alt: "Figure crop for this question" })));
   for (const [label, value] of v.fields) {
     if (value !== null && typeof value === "object") {
       out.push($("div", { class: "field" }, $("div", { class: "label" }, label),

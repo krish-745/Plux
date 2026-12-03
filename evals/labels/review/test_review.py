@@ -133,3 +133,13 @@ def test_server_is_local_and_needs_the_page_token(setup):
         assert json.loads(urllib.request.urlopen(req).read())["rater"] == "tech-pm"
     finally:
         httpd.shutdown()
+
+
+def test_image_route_only_serves_crops_from_the_set_folder(tmp_path):
+    from evals.labels.review.sources import image_bytes
+    entry = {"id": "fig", "kind": "figures", "ref": "HEAD", "images_dir": "figures/crops"}
+    for bad in ("../secrets.png", "figures/crops/../../.env", "seed/course.csv", "figures/crops/x.txt"):
+        with pytest.raises(ValueError):
+            image_bytes(tmp_path, entry, bad)
+    with pytest.raises(ValueError):
+        image_bytes(tmp_path, {**entry, "ref": None}, "figures/crops/a.png")
