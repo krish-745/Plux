@@ -20,3 +20,8 @@ Run by: general_orch
 **Check first:** API tests for each format (blueprint shape, timing, grading), and the full Quant journey and cohort150 quant cards in `evals/students/` run end to end.
 
 **Done when:** those tests and cards pass on the integration branch.
+
+**Product lead's answers (3 Dec):**
+- M20 market-making results **count toward mastery**, like the other formats.
+- The GRE section-2 bands are accepted: easy under 5, medium 5 to 8, hard 9 and up (ours, not ETS's; label them as our estimate).
+- Built on `wbs/5.36-quant-formats` (local, 104 offline tests, then 258 after merging 5.27); DB checks are queued until Docker is back.

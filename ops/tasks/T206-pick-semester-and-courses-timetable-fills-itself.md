@@ -1,7 +1,7 @@
 ---
 id: T206
 type: task
-owner: product-lead
+owner: tech-pm
 status: open
 stream: 5
 approver: tech-lead
@@ -64,6 +64,7 @@ Assigned to the product lead by tech-pm on 3 Dec. Course-slot seed data sits in 
 
 **Open questions:**
 - Product lead: Is the timetable upload or `.ics` import in scope for the demo, or only pick-and-adjust?
+  - **Answered (product lead, 3 Dec):** tech-pm owns this ticket and makes the scope call. Pick-and-adjust means the student picks a semester and courses from the catalogue, the timetable fills from each course's slots, and the student edits any slot by hand. No file upload is needed for it.
 - tech-3: Which public source do we have for course-to-slot mapping? If none, we ship clearly marked sample slots and document the assumption.
 
 Streams: 3 (seed), 5 (planner and record), 1 (screens). Base: `origin/wbs/6.4-unified-backend`. Merges go through the tech lead's windows.

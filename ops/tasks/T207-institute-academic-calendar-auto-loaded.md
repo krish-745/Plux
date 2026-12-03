@@ -69,5 +69,6 @@ Assigned to the product lead by tech-pm on 3 Dec. The seed file sits in stream 3
 - Reset restores the original calendar.
 
 **Open question for the product lead:** use the real public calendar (anonymised) or a realistic sample? The real one helps the demo feel true. The sample one has zero anonymity risk.
+- **Answered (product lead, 3 Dec): the real public calendar.** Keep its dates and term structure, strip the institute's name, logo and URLs, and pass `scripts/anonymity-check.sh` before any push.
 
 Streams: 3 (seed), 5 (planner), 1 (screens). Base: `origin/wbs/6.4-unified-backend`. Merges go through the tech lead's windows.
