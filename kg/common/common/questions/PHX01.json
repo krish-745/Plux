@@ -581,7 +581,7 @@
    "number": "1",
    "marks": 4,
    "paper_marks": 50,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -679,7 +679,7 @@
    "number": "4",
    "marks": 5,
    "paper_marks": 50,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1085,7 +1085,7 @@
    "number": "4(a)",
    "marks": 3,
    "paper_marks": 30,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1107,7 +1107,7 @@
    "number": "4(b)",
    "marks": 3,
    "paper_marks": 30,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1133,7 +1133,7 @@
    "number": "5",
    "marks": 6,
    "paper_marks": 30,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1327,7 +1327,7 @@
    "number": "7",
    "marks": 3,
    "paper_marks": 50,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1349,7 +1349,7 @@
    "number": "8",
    "marks": 9,
    "paper_marks": 50,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1621,7 +1621,7 @@
    "number": "5(b)(i)",
    "marks": 2,
    "paper_marks": 50,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1643,7 +1643,7 @@
    "number": "5(b)(ii)",
    "marks": 2,
    "paper_marks": 50,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1757,7 +1757,7 @@
    "number": "7(b)",
    "marks": 3,
    "paper_marks": 50,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1827,7 +1827,7 @@
    "number": "3",
    "marks": 4,
    "paper_marks": 30,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
