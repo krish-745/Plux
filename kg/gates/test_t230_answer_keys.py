@@ -182,3 +182,33 @@ def test_equivalent_descriptive_key_uses_seeded_answer_and_records_model_wording
     assert proposed["answer"] == old["answer"]
     assert proposed["receipt"]["model_answer"] == "The sum is 42."
     assert proposed["receipt"]["comparison"] == "model_reported_equivalence"
+
+
+def test_legacy_receipts_distinguish_arithmetic_from_unverified_carry_forward(tmp_path, monkeypatch):
+    seed = tmp_path / "seed"
+    (seed / "me").mkdir(parents=True)
+    q = question("legacy")
+    answer = {"question_id": q["id"], "answer": "42", "solution": "Add the values: $20+22=42$."}
+    t230.write_json(seed / "me/kg_questions.json", [q])
+    t230.write_json(seed / "me/kg_answers.json", [answer])
+    t230.write_json(seed / "me/kg_hints.json", [{"question_id": q["id"], "nudge": "Add.", "step": "Start at 20."}])
+    inventory = [{"id": q["id"], "graph": "me", "key_sha256": t230.prompt_fingerprint(q, answer, None)}]
+    [row] = t230.legacy_receipts(release, seed, inventory)
+    assert row["receipt"]["checked_by"] == "independent second computation"
+    out = tmp_path / "labels"
+    assert t230.stage_legacy_grading(release, seed, [row], out) == []
+    [grade] = release.read("me", "kg_answer_grading", out / "seed_data/kg")
+    assert grade["checked_by"] == "independent second computation"
+    answer["solution"] = "Adding the numbers gives forty-two."
+    t230.write_json(seed / "me/kg_answers.json", [answer])
+    [row] = t230.legacy_receipts(release, seed, inventory)
+    assert row["receipt"] == {
+        "kind": "legacy_key_carry_forward", "checked_by": "luna single pass",
+        "verification": "unverified_existing_key",
+    }
+    q["source"] = "generated"
+    t230.write_json(seed / "me/kg_questions.json", [q])
+    monkeypatch.setattr(release, "g4_receipts", lambda: {q["id"]: row["key_sha256"]})
+    out = tmp_path / "protected-labels"
+    assert t230.stage_legacy_grading(release, seed, [row], out) == ["legacy"]
+    assert release.read("me", "kg_answer_grading", out / "seed_data/kg") == []

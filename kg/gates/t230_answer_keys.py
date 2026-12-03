@@ -255,6 +255,83 @@ def numeric_check(candidate):
     return "independent second computation", None
 
 
+def equality_formula(solution, key):
+    """Find an explicit substituted equality that reproduces the numeric key."""
+    if not nonempty(solution):
+        return None
+    for expression, result in re.findall(
+        r"(?m)(?:^|[=$`:])\s*([\d.eE+*/()×÷−^\- ]{3,120})\s*=\s*"
+        r"([+\-]?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+\-]?\d+)?)(?![\d.eE])",
+        solution,
+    ):
+        computed = arithmetic_value(expression)
+        if computed is not None and same("numeric", result, key) and same("numeric", str(computed), key):
+            return expression.strip()
+    return None
+
+
+def legacy_receipts(bank, seed, inventory):
+    """Bind metadata to existing complete keys without manufacturing solver provenance."""
+    by_graph = defaultdict(list)
+    for row in inventory:
+        by_graph[row["graph"]].append(row)
+    receipts = []
+    for graph, rows in sorted(by_graph.items()):
+        questions, answers, hints = load_graph(bank, seed, graph)
+        for row in rows:
+            item = row["id"]
+            q, answer, hint = questions[item], answers[item], hints[item]
+            key = answer.get("answer")
+            stem = questions.get(q.get("stem_id"))
+            fingerprint = prompt_fingerprint(q, answer, stem)
+            if (fingerprint != row["key_sha256"] or not answer_present(key)
+                    or not all(map(nonempty, [hint.get("nudge"), hint.get("step"), answer.get("solution")]))):
+                raise ValueError(f"receipt-only inventory is stale or incomplete for {item}")
+            formula = equality_formula(answer["solution"], key) if q["format"] == "numeric" else None
+            if formula:
+                evidence = {
+                    "kind": "independent_second_computation", "formula": formula,
+                    "computed": str(arithmetic_value(formula)), "checked_by": "independent second computation",
+                }
+            else:
+                evidence = {
+                    "kind": "legacy_key_carry_forward", "checked_by": "luna single pass",
+                    "verification": "unverified_existing_key",
+                }
+            receipts.append({
+                "graph": graph, "item_id": item, "source": q["source"],
+                "key_sha256": fingerprint, "receipt": evidence,
+            })
+    return receipts
+
+
+def stage_legacy_grading(bank, seed, receipts, out):
+    """Stage checked_by labels while preserving pre-existing proof eligibility."""
+    grouped = defaultdict(list)
+    for row in receipts:
+        grouped[row["graph"]].append(row)
+    g4 = bank.g4_receipts()
+    skipped = []
+    out.mkdir(parents=True, exist_ok=False)
+    for graph, rows in sorted(grouped.items()):
+        grading = index(bank.read(graph, "kg_answer_grading", seed), "question_id")
+        questions, _, _ = load_graph(bank, seed, graph)
+        for row in rows:
+            item = row["item_id"]
+            if questions[item]["source"] == "generated" and g4.get(item) == row["key_sha256"]:
+                skipped.append(item)
+                continue
+            grading[item] = {
+                "question_id": item, "tolerance": None, "log_tolerance": None,
+                "distractor_reasons": None, "source": None, "signals": None,
+                **grading.get(item, {}), "checked_by": row["receipt"]["checked_by"],
+            }
+        folder = out / "seed_data/kg" / graph
+        folder.mkdir(parents=True)
+        write_json(folder / "kg_answer_grading.json", list(grading.values()))
+    return skipped
+
+
 def from_swarm(graph, q, old_answer, stem, item_input, draft_record, blind_record, *, single_pass=False):
     if draft_record is None:
         return None, None
@@ -311,16 +388,7 @@ def from_swarm(graph, q, old_answer, stem, item_input, draft_record, blind_recor
     else:
         return None, draft
     if single_pass and fmt == "numeric" and receipt["kind"] in {"existing_answer", "model_single_pass"}:
-        formula = draft.get("formula")
-        if not formula and nonempty(draft.get("solution")):
-            # Inline equalities with a literal left side are the only free-text expressions supported.
-            for expression, result in re.findall(
-                r"(?m)(?:^|=)\s*([\d.eE+*/()×÷−^\- ]{3,120})\s*=\s*([+\-]?\d+(?:\.\d+)?)",
-                draft["solution"],
-            ):
-                if same("numeric", result, key) and arithmetic_value(expression) is not None:
-                    formula = expression
-                    break
+        formula = draft.get("formula") or equality_formula(draft.get("solution"), key)
         if nonempty(formula):
             receipt["formula"] = formula
     return {
@@ -466,8 +534,20 @@ def main():
     parser.add_argument("--blind", type=Path, help="directory of independent shardNN.jsonl outputs")
     parser.add_argument("--single-pass", action="store_true",
                         help="accept high/medium draft keys and open-ended rubrics per T230 authorization")
+    parser.add_argument("--legacy-inventory", type=Path, help="prompt-bound receipt-only audit inventory")
+    parser.add_argument("--legacy-receipts-out", type=Path, help="write a sidecar of existing-key evidence")
+    parser.add_argument("--legacy-grading-out", type=Path, help="stage replacement grading tables in a new directory")
     parser.add_argument("--out", type=Path, help="new staging directory, omit for a read-only audit")
     args = parser.parse_args()
+    if args.legacy_inventory:
+        if not args.legacy_receipts_out:
+            parser.error("--legacy-inventory requires --legacy-receipts-out")
+        rows = legacy_receipts(release, args.seed, read_jsonl(args.legacy_inventory))
+        write_jsonl(args.legacy_receipts_out, rows)
+        skipped = stage_legacy_grading(release, args.seed, rows, args.legacy_grading_out) if args.legacy_grading_out else []
+        print(json.dumps({"legacy_receipts": dict(Counter(row["receipt"]["kind"] for row in rows)),
+                          "grading_skipped_to_preserve_proof": skipped}))
+        return
     candidates = read_jsonl(args.overlay)
     if args.source_solutions:
         sources = read_jsonl(args.source_solutions)
