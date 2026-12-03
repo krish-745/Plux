@@ -5,8 +5,8 @@ from pathlib import Path
 from bank.common import check_item
 from bank.families.quick_band_c22.gen import FAMILY, generate
 
-EXPECTED = {'relation_properties', 'rules_of_inference', 'rice_theorem', 'reliable_data_transfer', 'relation_closures', 'risc_vs_cisc', 'relational_algebra', 'relational_calculus'}
-BANDS = {'relation_closures': 'hard', 'relation_properties': 'hard', 'relational_algebra': 'hard', 'relational_calculus': 'hard', 'reliable_data_transfer': 'hard', 'rice_theorem': 'hard', 'risc_vs_cisc': 'hard', 'rules_of_inference': 'hard'}
+EXPECTED = {'relation_properties', 'rules_of_inference', 'reliable_data_transfer', 'relation_closures', 'risc_vs_cisc', 'relational_algebra', 'relational_calculus'}
+BANDS = {'relation_closures': 'hard', 'relation_properties': 'hard', 'relational_algebra': 'hard', 'relational_calculus': 'hard', 'reliable_data_transfer': 'hard', 'risc_vs_cisc': 'hard', 'rules_of_inference': 'hard'}
 RAW = {"hard": (12, 3), "medium": (8, 2)}
 
 

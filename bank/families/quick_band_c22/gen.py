@@ -421,7 +421,7 @@ def generate(seed=0):
     if seed != 0:
         raise ValueError(f"{FAMILY} is deterministic and accepts seed=0 only")
     return [it for build in (relation_closures, relation_properties, relational_algebra, relational_calculus, reliable_data_transfer,
-                             rice_theorem, risc_cisc, rules_of_inference) for it in build()]
+                             risc_cisc, rules_of_inference) for it in build()]
 
 
 if __name__ == "__main__":
