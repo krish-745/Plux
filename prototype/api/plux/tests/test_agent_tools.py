@@ -100,8 +100,19 @@ def _user(messages) -> dict:
 
 
 # -- the flag ----------------------------------------------------------------------------------------------
-def test_flag_off_keeps_the_lanes_path(monkeypatch):
+def test_the_switch_is_on_when_unset_and_off_for_0(monkeypatch):
     monkeypatch.delenv(lanes.AGENT_FLAG, raising=False)
+    assert lanes.agent_tools() is True
+    for v in ("", "1", "true", "on"):
+        monkeypatch.setenv(lanes.AGENT_FLAG, v)
+        assert lanes.agent_tools() is True, v
+    for v in ("0", "false", "off", "OFF"):
+        monkeypatch.setenv(lanes.AGENT_FLAG, v)
+        assert lanes.agent_tools() is False, v
+
+
+def test_flag_off_keeps_the_lanes_path(monkeypatch):
+    monkeypatch.setenv(lanes.AGENT_FLAG, "0")
     monkeypatch.setenv(lanes.FLAG, "1")
     monkeypatch.setattr(roleplay, "STORE", roleplay.Store())
     assert lanes.choose({"page": {"screen": "talk"}}) == "talk"
@@ -112,8 +123,8 @@ def test_flag_off_keeps_the_lanes_path(monkeypatch):
 
 
 def test_with_no_flag_at_all_talk_and_roleplay_fall_back_to_main(monkeypatch):
-    for k in (lanes.AGENT_FLAG, lanes.FLAG):
-        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv(lanes.AGENT_FLAG, "0")
+    monkeypatch.delenv(lanes.FLAG, raising=False)
     assert lanes.choose({"page": {"screen": "talk"}}) == "main"
     assert lanes.choose({"page": {"modality_session": "x", "kind": "M5"}}) == "main"
     assert lanes.choose({"goal": None}) == "main"
