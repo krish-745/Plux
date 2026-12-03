@@ -285,7 +285,8 @@ class App:
             ready = entry["kind"] != "pack" or (self.repo / entry["items"]).exists()
             sets.append({k: entry.get(k) for k in ("id", "title", "task", "question", "choices", "hints", "build",
                                                     "note_placeholder", "group")}
-                        | {"ready": ready, "done": len(mine), "sealed": entry.get("split") == "held-out"})
+                        | {"ready": ready, "done": len(mine), "sealed": entry.get("split") == "held-out",
+                           "blocked": entry["kind"] == "blocked" or (entry["kind"] == "figures" and not entry.get("ref"))})
         return {"rater": self.rater, "sets": sets}
 
     def listing(self, set_id: str) -> dict:

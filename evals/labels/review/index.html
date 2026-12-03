@@ -85,6 +85,8 @@ h1 { font-size: 22px; letter-spacing: -.015em; margin: 0; }
 .opts2 { display: grid; gap: 8px; }
 .opt2 { border: 1px solid var(--g100); background: var(--n50); border-radius: var(--r-md); padding: 10px 14px; }
 .opt2.expert { border-color: var(--pine); background: var(--mint); }
+.m.blk { color: var(--marigold); font-weight: 560; }
+.ask.blk { background: var(--butter); color: var(--maroon); }
 .text.muted { color: var(--g500); font-style: italic; }
 .opts { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
 .opts li { border: 1px solid var(--g100); border-radius: var(--r-sm); padding: 8px 12px; background: var(--n50); }
@@ -184,7 +186,7 @@ function renderSets() {
     ul.append($("li", {}, $("button", { class: "set", "aria-current": s.id === state.set ? "true" : "false", disabled: !s.ready,
       onclick: () => openSet(s.id) },
       $("span", { class: "t" }, s.title, " ", s.sealed ? $("span", { class: "sealed" }, "sealed") : null),
-      $("span", { class: "m" }, s.ready ? `${n} of ${total ?? "…"} done · ${s.task}` : "Pack not built yet"),
+      $("span", { class: "m" + (s.blocked ? " blk" : "") }, s.blocked ? `Blocked: nothing to label yet · ${s.task}` : s.ready ? `${n} of ${total ?? "…"} done · ${s.task}` : "Pack not built yet"),
       $("div", { class: "groove" }, $("i", { style: `--p:${pct}` })))));
   }
 }
@@ -374,7 +376,7 @@ function renderMain() {
   if (!s) return main.append($("p", { class: "empty" }, "No set is ready yet."));
   const total = state.items.length;
   main.append($("div", { class: "top" }, $("h1", {}, s.title), $("span", { class: "count", "aria-live": "polite" },
-    total ? `${state.i + 1} of ${total} · ${done()} done · ${total - done()} left` : "")));
+    s.blocked ? "blocked" : total ? `${state.i + 1} of ${total} · ${done()} done · ${total - done()} left` : "")));
   if (!total) return main.append($("p", { class: "empty" }, "This set has no items. Build it first: ", $("code", {}, s.build || "")));
   const it = state.items[state.i];
   main.append($("div", { class: "tools" },
@@ -383,6 +385,11 @@ function renderMain() {
     $("span", {}, "· Go to "), $("input", { class: "ui-input", type: "number", min: 1, max: total, value: state.i + 1,
       onchange: e => go(Math.min(total, Math.max(1, +e.target.value)) - 1) })));
   if (state.batch && s.choices.length) return renderBatch(main, s);
+  if (s.blocked) {
+    main.append($("div", { class: "ask blk" }, s.question, " Nothing to do here: this tab can't be completed until the data exists."));
+    main.append($("div", { class: "card" }, itemView(it.view)));
+    return;
+  }
   const hint = (s.hints && s.hints[it.type]) || s.question;
   main.append($("div", { class: "ask" }, hint));
   const v = it.view;
