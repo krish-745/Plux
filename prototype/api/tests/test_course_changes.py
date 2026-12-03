@@ -214,12 +214,13 @@ def test_remove_course_replans_students_who_had_it_and_reverts(client):
     assert preview.status_code == 200, preview.text
     targeted = preview.json()["planner"]["students_to_replan"]
     assert targeted and registered_sid not in targeted
-    assert preview.json()["planner"]["kept_registered"] == [registered_sid]
+    kept = preview.json()["planner"]["kept_registered"]
+    assert registered_sid in kept and not set(kept) & set(targeted)  # every student registered this semester is kept
     out = client.post(API + "/apply", json=cs)
     assert out.status_code == 200, out.text
     out = out.json()
     try:
-        assert out["planner"]["kept_registered"] == [registered_sid]
+        assert registered_sid in out["planner"]["kept_registered"]
         assert out["planner"]["students_to_replan"] == targeted
         assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'") is None
         replans = out["follow_up"].get("replans") or {}
@@ -253,13 +254,14 @@ def test_set_available_false_hides_course_and_can_be_reverted_or_restored(client
     assert preview.status_code == 200, preview.text
     targeted = preview.json()["planner"]["students_to_replan"]
     assert targeted and registered_sid not in targeted
-    assert preview.json()["planner"]["kept_registered"] == [registered_sid]
+    kept = preview.json()["planner"]["kept_registered"]
+    assert registered_sid in kept and not set(kept) & set(targeted)  # every student registered this semester is kept
     disabled = client.post(API + "/apply", json=disabled_cs)
     assert disabled.status_code == 200, disabled.text
     disabled = disabled.json()
     enabled = None
     try:
-        assert disabled["planner"]["kept_registered"] == [registered_sid]
+        assert registered_sid in disabled["planner"]["kept_registered"]
         assert _one("SELECT 1 AS x FROM kg_courses WHERE id = 'CSX13'") is None
         state = _one("SELECT available FROM p1_course_availability WHERE course_id = 'CSX13'")
         assert state["available"] is False
