@@ -31,7 +31,9 @@ The mapper runs through the base's preview, apply, revert and replay pipeline. N
 
 Removing or hiding a course preserves existing plans for students registered in it this semester. Other affected students are replanned. A reply already in progress finishes and carries `course_data_changed` in the API response.
 
-The 59 course tests passed before the first base merge. The fresh comparison after the gateway fix found the same 15 failures on the base and T106. The same-thread test verifies that the next turn receives the new course in the planner's data. A live model reply still needs verification.
+The 59 course tests passed before the first base merge. After the gateway fix, the fresh comparison found the same 15 failures on the base and T106. The full API run on `7dff5928` had 1,089 passed, 16 failed, 4 skipped and 18 expected failures. The extra failure was `test_strong_beats_struggling`, which passed on both revisions in the targeted comparison.
+
+All 13 targeted checks passed after merging base `420052dc`. All nine course and reset checks passed on `329e4c6f` after adopting Reset-1 from base `efb2f428`. The same-thread test verifies that the next turn receives the new course in the planner's data. A live model reply still needs verification.
 
 The tech lead still needs to review how the mapper uses E15 and confirm the in-flight reply and registration policies. T103's semester move is covered. Moving graph nodes beyond a semester change remains open.
 
