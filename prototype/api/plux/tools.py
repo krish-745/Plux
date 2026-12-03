@@ -61,7 +61,7 @@ TOOLS: list[dict] = [
         "options": {"type": "array", "items": {"type": S, "maxLength": 40}, "minItems": 2, "maxItems": 4}},
        "Ask one multiple-choice question about the student's wishes.", "ask_choice"),
     _o({"kind": {"type": S, "enum": list(MODALITIES)}, "card": {"type": [S, N]}},
-       "Start a practice mode such as a mock interview.", "start_modality"),
+       "Start a practice mode.", "start_modality"),
     _o({"card": {"type": S}, "direction": {"type": S, "enum": ["forward", "back"]}},
        "Explain why a card is in the plan and what it leads to.", "explain_path"),
 ]
