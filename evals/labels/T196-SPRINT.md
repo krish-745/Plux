@@ -48,9 +48,9 @@ tech-pm and the product lead labelled every item together, one consensus answer 
 | Gate | Result |
 | --- | --- |
 | G-EDGE CSE | PASS, 45 of 50 sensible |
-| G-EDGE AI & DS | 48 of 50 sensible, 1 unsure, so BLOCKED until that one gets y or n |
+| G-EDGE AI & DS | PASS, 49 of 50 sensible |
 | G-EDGE Economics | FAIL, 41 of 50 (bar 45) |
 | G-EDGE Mechanical | FAIL, 38 of 50 (bar 45) |
 | G-TAG | PASS, 20 of 20 |
-| T190 ship | Waiting on 3 unlabelled drafts (491 of 494) |
+| T190 ship | 494 of 494 reviewed: 406 approved and ship as practice, 88 rejected |
 | T208 queue | Done on the page: 47 dated, 119 studio, 8 key fixes, 85 key clashes, 170 figures |

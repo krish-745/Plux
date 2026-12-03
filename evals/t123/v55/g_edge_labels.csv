@@ -3,7 +3,7 @@ ad0d660a587a8b9444e527128b79684c8a0afdf9,AI & DS,autocad_isometric,autocad_basic
 ad0d660a587a8b9444e527128b79684c8a0afdf9,AI & DS,bloch_sphere,dirac_notation,y,,
 ad0d660a587a8b9444e527128b79684c8a0afdf9,AI & DS,surface_development,sectional_views,y,,
 ad0d660a587a8b9444e527128b79684c8a0afdf9,AI & DS,hierarchical_document_clustering,kmeans_documents,y,,
-ad0d660a587a8b9444e527128b79684c8a0afdf9,AI & DS,kirchhoff_laws,circuit_elements,unsure,,
+ad0d660a587a8b9444e527128b79684c8a0afdf9,AI & DS,kirchhoff_laws,circuit_elements,y,,
 ad0d660a587a8b9444e527128b79684c8a0afdf9,AI & DS,overfitting_underfitting,train_test_split_cv,y,,
 ad0d660a587a8b9444e527128b79684c8a0afdf9,AI & DS,c_pass_by_reference,c_pass_by_value,y,,
 ad0d660a587a8b9444e527128b79684c8a0afdf9,AI & DS,thresholding_region_segmentation,histogram_enhancement,y,,

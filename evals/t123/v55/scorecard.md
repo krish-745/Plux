@@ -42,7 +42,7 @@ Historical audit `3cf6e9c01b7d7e34e9e15bb93f1c34ebdb8d57a8:docs/data-completenes
 
 | Gate | Stratum | Sample / target | Assessed | Sensible / bar | Wilson 95% | Paired | κ | Status |
 | --- | --- | ---: | ---: | ---: | --- | ---: | ---: | --- |
-| G-EDGE | AI & DS | 50/50 | 49 | 48/45 | 89.3%–99.6% | 0 | — | BLOCKED: awaiting human labels |
+| G-EDGE | AI & DS | 50/50 | 50 | 49/45 | 89.5%–99.6% | 0 | — | PASS |
 | G-EDGE | CSE | 50/50 | 50 | 45/45 | 78.6%–95.7% | 0 | — | PASS |
 | G-EDGE | Economics | 50/50 | 50 | 41/45 | 69.2%–90.2% | 0 | — | FAIL |
 | G-EDGE | Mechanical | 50/50 | 50 | 38/45 | 62.6%–85.7% | 0 | — | FAIL |

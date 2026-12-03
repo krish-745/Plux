@@ -386,8 +386,8 @@
         "gates": {
           "G-EDGE": {
             "AI & DS": {
-              "abstentions": 1,
-              "assessed": 49,
+              "abstentions": 0,
+              "assessed": 50,
               "bar": 45,
               "confusion": {
                 "n/n": 0,
@@ -395,17 +395,17 @@
                 "y/n": 0,
                 "y/y": 0
               },
-              "detail": "awaiting human labels",
+              "detail": "human sample assessed",
               "kappa": null,
               "paired": 0,
               "sampled": 50,
               "second_abstentions": 0,
-              "sensible": 48,
-              "status": "BLOCKED",
+              "sensible": 49,
+              "status": "PASS",
               "target": 50,
               "wilson95": [
-                0.893065,
-                0.996388
+                0.895046,
+                0.996461
               ]
             },
             "CSE": {
