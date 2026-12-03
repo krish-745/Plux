@@ -144,6 +144,11 @@ def studio_enabled() -> bool:
     return _flag("FUNDA_STUDIO")
 
 
+def sharing_enabled() -> bool:
+    """T178: sharing routes are absent unless explicitly enabled."""
+    return _flag("FUNDA_SHARING", "0")
+
+
 @dataclass(frozen=True)
 class DoorSettings:
     llm_model: str

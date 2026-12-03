@@ -155,6 +155,7 @@ def forget_all(sid: str, include_notebook: bool = False) -> int:
 
     with db.cursor() as cur:
         with cur.connection.transaction():
+            cur.execute("DELETE FROM p1_shares WHERE student_id=%s", (sid,))  # T178: Forget also revokes every share
             cur.execute("SELECT id, name, description, body, source_turn_id FROM p1_memory WHERE student_id=%s", (sid,))
             rows = [dict(r) for r in cur.fetchall()]
             words = distinctive(cur, sid, [f"{r['name']} {r['description']} {r['body']}" for r in rows])

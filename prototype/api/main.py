@@ -73,6 +73,7 @@ from prototype.api.engine2 import events_v2, levels_router, levers_router, loop_
 from prototype.api.engine2.router import router as engine2_router
 from prototype.api.llm import get_llm, preflight
 from prototype.api.modeldoor import effort_override
+from prototype.api import sharing
 
 log = logging.getLogger("funda.api")
 
@@ -156,6 +157,9 @@ if config.studio_enabled():
     from prototype.api.studio.routes import router as studio_router
 
     app.include_router(studio_router)
+
+if config.sharing_enabled():
+    app.include_router(sharing.router)  # T178: no share route unless explicitly enabled
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
