@@ -2,14 +2,14 @@
 id: T150
 type: task
 owner: tech-3
-status: open
+status: doing
 stream: 3
 approver: tech-lead
 plan: [B-2a.2, B-2a.3, B-2a.4, B-2a.5, B-2a.6, B-2a.7, B-2a.8, B-2a.9]
 replaces: [T032, T058]
 links: [T108, T120]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T150: Plux v2: paths, 12 tools, the validator and the ledger
 
@@ -26,3 +26,5 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/3.6-plux-on-base`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T032, T058 (kept for history, marked superseded).
+
+**Note 2026-12-03 (tech-3): built, waiting on the tech lead.** All of B-2a.2 to B-2a.9 is on `wbs/3.6-plux-on-base` (pushed, `09959c39`). The receipt has the five done-when numbers: 24/24 paths with 0 model calls, 12 schemas with their refusals, 96/100 prerequisite claims caught with 0/200 false blocks (141/145 and 0/245 across all four kinds), no write tools on untrusted turns, 0 rows after an injected failure. It also lists 11 drifts; the first is G-1 (paths label a message, they don't route it). Tech lead to do: sign O7 (the proposal has two questions), merge in a window (E18), then sign off T150. Receipt `docs/backend/plux-T150-receipt-2026-12-03.md`; O7 proposal `docs/backend/plux-O7-claim-lexicon-2026-12-03.md`, both on the branch.
