@@ -1,5 +1,4 @@
 """Deterministic objective checks for residual T192 leaves."""
-from collections import Counter
 
 from bank.common import PARTS, write_items
 from bank.families.quick_check import Case, numeric_key
@@ -8,7 +7,7 @@ FAMILY = "quick_rest_c03"
 
 # Pinned expectations are separate from the computations in each builder.
 PINNED = {
-    "db_architecture": [3, 3, 3],
+    "db_architecture": [2, 3, 1],
     "denormalization": [2, 4, 7],
     "dbms_vs_files": [2, 3, 2],
     "denotational_axiomatic_intro": [3, 1, 2],
@@ -20,39 +19,51 @@ PINNED = {
 
 
 def architecture_cases():
+    internal = ("rebuild an index with a different page size", "compress storage pages",
+                "move unchanged data files to a new disk", "change the on-disk record layout")
+    external = ("rename a column in a public view", "add a field to a logical table",
+                "drop a logical relationship")
     examples = (
-        ("physical-storage-only changes", ("P", "L", "P", "P", "L"), 3),
-        ("schema change labels", ("P", "P", "L", "P"), 3),
-        ("catalogued changes", ("L", "P", "P", "L", "P"), 3),
+        ((internal[0], external[0], external[1], internal[1]), (1, 4)),
+        ((internal[2], internal[1], external[2], internal[3]), (1, 2, 4)),
+        ((external[1], external[0], internal[2], external[2]), (3,)),
     )
-    for label, changes, _ in examples:
-        count = sum(change == "P" for change in changes)
-        independent = len([change for change in changes if change != "L"])
+    for changes, expected_positions in examples:
+        positions = [i for i, change in enumerate(changes, 1) if change in internal]
         yield Case(
-            f"A three-schema database keeps its conceptual and external schemas fixed when a listed change is physical-only (P); L changes the logical schema. For {label}, the change labels are {changes}. How many changes can be isolated by physical data independence?",
-            f"Physical-only changes are at positions {[i for i, value in enumerate(changes, 1) if value == 'P']}; count them to get {count}.",
-            count, independent, "physical-versus-logical schema change classification",
+            f"A three-schema database is considering these changes: {changes}. Assume no unlisted side effects. "
+            "How many alter only internal storage while preserving both the conceptual and external schemas?",
+            f"Changes at positions {positions} alter only physical storage; other entries alter the conceptual or external schema.",
+            len(positions), len(expected_positions), "physical-versus-logical schema change classification",
             "Physical data independence concerns internal storage changes with the logical schema preserved.",
-            "Count P entries; exclude each L entry.",
+            "Distinguish stored pages and files from table structure and the public view.",
         )
 
 
 def dbms_cases():
-    examples = (
-        (("repeated customer facts", "conflicting edits", "repeated customer facts", "conflicting edits"), 2),
-        (("simultaneous write collision", "unauthorized read", "lost update", "unauthorized read"), 3),
-        (("invalid value blocked", "restored after crash", "invalid value blocked", "restored after crash"), 2),
+    cases = (
+        ("save a lone user's draft under a new filename", False),
+        ("commit both halves of a funds transfer together despite a crash", True),
+        ("compress an independent archive for download", False),
+        ("reject an order that refers to a nonexistent customer", True),
+        ("prevent two concurrent reservations from taking the same numbered seat", True),
+        ("reject a duplicate invoice number on insertion", True),
     )
-    for evidence, _ in examples:
-        distinct = set(evidence)
-        count = len(distinct)
-        checked = len(Counter(evidence))
+    examples = (
+        ((0, 1, 2, 3), (2, 4)),
+        ((4, 2, 5, 3, 0), (1, 3, 4)),
+        ((5, 0, 4, 2), (1, 3)),
+    )
+    for selected, expected_positions in examples:
+        tasks = tuple(cases[i][0] for i in selected)
+        positions = [i for i, task in enumerate(selected, 1) if cases[task][1]]
         yield Case(
-            f"A DBMS case lists concrete problems addressed by DBMS facilities: {evidence}. How many distinct problems are listed?",
-            f"The distinct problems are {sorted(distinct)}; there are {count}.",
-            count, checked, "distinct DBMS problem enumeration",
-            "Repeated mentions of the same problem count once.",
-            "Group identical problem descriptions, then count the groups.",
+            f"A team compares a DBMS with independent files that have no application-level transaction or constraint code. "
+            f"How many of these requirements call for transaction isolation, all-or-nothing writes, or enforced database constraints? {tasks}",
+            f"Requirements at positions {positions} call for a transaction or enforced constraint.",
+            len(positions), len(expected_positions), "classify database transaction and constraint requirements",
+            "Identify operations that must preserve a rule across records or competing writes.",
+            "Count requirements for all-or-nothing changes, concurrency safeguards or referential and uniqueness checks.",
         )
 
 
