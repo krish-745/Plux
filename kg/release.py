@@ -26,6 +26,7 @@ BANK_FILES = ("kg_questions", "kg_answers", "kg_answer_grading", "kg_hints", "kg
 OBJECTIVE = ("mcq", "msq", "numeric")
 NOT_BUILT = ["G2", "G5", "G6", "G7", "G8", "G9"]
 G3_PINS = HERE / "gates" / "g3_legacy_pins.json"
+COMPLETENESS_QUARANTINE = HERE / "gates" / "served_completeness_quarantine.json"
 
 sys.path.insert(0, str(HERE / "gates"))
 from g1_shape import check as g1, context_review_matches  # noqa: E402
@@ -53,7 +54,8 @@ def bank_sha(graphs, seed=SEED):
     # Changes to structural checks or the rules that grant trust also change the release.
     for policy in ("gates/g1_shape.py", "gates/pyq_context_review.json",
                    "gates/pyq_source_metadata.json", "gates/pyq_key_normalizations.json", "gates/keygates.py",
-                   "gates/g3_legacy_pins.json", "gates/g3_serving_quarantine.json", "release.py"):
+                   "gates/g3_legacy_pins.json", "gates/g3_serving_quarantine.json",
+                   "gates/served_completeness_quarantine.json", "release.py"):
         h.update(f"{policy}\n".encode())
         h.update((HERE / policy).read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
@@ -72,13 +74,22 @@ def g3_serving_quarantine():
     return set(json.loads(path.read_text(encoding="utf-8"))["ids"])
 
 
+def completeness_quarantine():
+    groups = json.loads(COMPLETENESS_QUARANTINE.read_text(encoding="utf-8"))["groups"]
+    return {item for group in groups for item in group["ids"]}
+
+
+def serving_quarantine():
+    return g3_serving_quarantine() | completeness_quarantine()
+
+
 def judge(g, seed=SEED):
     """Every question of a graph with its gate results and trust tier, for the manifest and for load_pg.stamp."""
     qs, by_q = read(g, "kg_questions", seed), {a["question_id"]: a for a in read(g, "kg_answers", seed)}
     grading = {r["question_id"]: r for r in read(g, "kg_answer_grading", seed)}
     stems = {q["id"]: q for q in qs}
     receipts = g3_receipts(g)
-    quarantined = g3_serving_quarantine()
+    quarantined = serving_quarantine()
     historical_pins = json.loads(G3_PINS.read_text(encoding="utf-8"))["by_graph"].get(g, {})
     for q in sorted(qs, key=lambda x: x["id"]):
         if q["kind"] != "question":
@@ -164,6 +175,7 @@ def manifest(version):
         "gates": {k: dict(sorted(v.items())) for k, v in sorted(gates.items())} | {k: "not built" for k in NOT_BUILT},
         "g3_receipts": {**g3_evidence, "quarantined_item_ids": sorted(quarantined),
                         "prompt_bound_item_ids": sorted(prompt_bound)},
+        "served_completeness_quarantined_item_ids": sorted(completeness_quarantine()),
         "context_reviewed_item_ids": sorted(context_reviewed),
         "quality_sample": {"sheet": "kg/audit/sheet.csv", "report": "kg/audit/REPORT.md",
                            "note": "the 04f §4 quality table comes from a person's verdicts on this sample (R-047, KG-19)"},

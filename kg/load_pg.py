@@ -686,11 +686,11 @@ def _load_priority_items(conn, path, families, new_ids, version):
 
 
 def apply_g3_quarantine(conn):
-    """Disable current key disputes and retain the legacy v33-to-v34 trust upgrade."""
+    """Apply serving quarantines and retain the legacy v33-to-v34 trust upgrade."""
     import release
 
     # All ordinary serving paths already use needs_figure as their displayability guard.
-    serving = sorted(release.g3_serving_quarantine())
+    serving = sorted(release.serving_quarantine())
     conn.execute(
         """UPDATE kg_questions SET trust = 'proposed', needs_figure = true
            WHERE id = ANY(%s) AND (trust <> 'proposed' OR NOT needs_figure)""",
@@ -763,10 +763,11 @@ def apply_pyq_review(conn, path=SEED):
     verified = set(current["g3_receipts"]["prompt_bound_item_ids"])
     context = set(current["context_reviewed_item_ids"])
     review = verified | context
+    quarantined = release.serving_quarantine()
     changed = 0
     for graph in SEED_ORDER:
         questions = {q["id"]: q for q in release.read(graph, "kg_questions", path)}
-        ids = review & questions.keys()
+        ids = (review & questions.keys()) - quarantined
         if not ids:
             continue
         answers = {a["question_id"]: a for a in release.read(graph, "kg_answers", path)}
@@ -915,7 +916,7 @@ def apply_t123_pyq_repairs(conn, path=SEED):
            WHERE q.id = ANY(%s) AND q.bank_version <= 41 AND q.source = 'pyq'
              AND q.kind = 'question'
            ORDER BY q.id FOR UPDATE OF q, a""",
-        (sorted(repairs.keys() - release.g3_serving_quarantine()),),
+        (sorted(repairs.keys() - release.serving_quarantine()),),
     ).fetchall()
     if not rows or not path.is_dir():
         return
@@ -1032,7 +1033,7 @@ def stamp(conn, graphs, path=SEED):
         version = None
     raw = {it["id"]: it["difficulty_raw"] for p in sorted(BANK.glob("*.jsonl"))
            for it in map(json.loads, p.read_text(encoding="utf-8").splitlines())}
-    quarantined = release.g3_serving_quarantine()
+    quarantined = release.serving_quarantine()
     found = [(tier, "needs_figure" in fails or q["id"] in quarantined, version, raw.get(q["id"]), q["id"])
              for g in graphs for q, fails, _, _, tier in release.judge(g, path)]
     with conn.cursor() as cur:
