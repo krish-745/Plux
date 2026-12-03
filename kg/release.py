@@ -27,6 +27,7 @@ OBJECTIVE = ("mcq", "msq", "numeric")
 NOT_BUILT = ["G2", "G5", "G6", "G7", "G8", "G9"]
 G3_PINS = HERE / "gates" / "g3_legacy_pins.json"
 COMPLETENESS_QUARANTINE = HERE / "gates" / "served_completeness_quarantine.json"
+FAMILY_GATE_RECEIPTS = HERE / "gates" / "family_gate_receipts.json"
 
 sys.path.insert(0, str(HERE / "gates"))
 from g1_shape import check as g1, context_review_matches  # noqa: E402
@@ -55,7 +56,8 @@ def bank_sha(graphs, seed=SEED):
     for policy in ("gates/g1_shape.py", "gates/pyq_context_review.json",
                    "gates/pyq_source_metadata.json", "gates/pyq_key_normalizations.json", "gates/keygates.py",
                    "gates/g3_legacy_pins.json", "gates/g3_serving_quarantine.json",
-                   "gates/served_completeness_quarantine.json", "gates/g4_receipts.json", "release.py"):
+                   "gates/served_completeness_quarantine.json", "gates/g4_receipts.json",
+                   "gates/held_generated_items.json", "gates/family_gate_receipts.json", "release.py"):
         h.update(f"{policy}\n".encode())
         h.update((HERE / policy).read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()
@@ -178,6 +180,7 @@ def manifest(version):
         "g3_receipts": {**g3_evidence, "quarantined_item_ids": sorted(quarantined),
                         "prompt_bound_item_ids": sorted(prompt_bound)},
         "served_completeness_quarantined_item_ids": sorted(completeness_quarantine()),
+        "family_gate_receipts": json.loads(FAMILY_GATE_RECEIPTS.read_text(encoding="utf-8")),
         "context_reviewed_item_ids": sorted(context_reviewed),
         "quality_sample": {"sheet": "kg/audit/sheet.csv", "report": "kg/audit/REPORT.md",
                            "note": "the 04f §4 quality table comes from a person's verdicts on this sample (R-047, KG-19)"},

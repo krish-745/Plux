@@ -14,6 +14,27 @@ def test_manifest_is_stable_and_matches_the_latest_release():
     assert json.loads(last.read_text(encoding="utf-8"))["bank_sha"] == a["bank_sha"], "seeds changed: run build.py --release"
 
 
+def test_manifest_covers_released_families_and_preserves_the_priority_hold():
+    manifest = release.manifest(1)
+    receipts = manifest["family_gate_receipts"]
+    files = {p.stem: p for p in (release.ROOT / "bank" / "out").glob("*.jsonl")}
+    held_policy = json.loads((release.HERE / "gates" / "held_generated_items.json").read_text(encoding="utf-8"))
+    held_ids = set(held_policy["ids"])
+    shipped_ids = manifest["bands"].keys()
+    g4_ids = release.g4_receipts().keys()
+    assert receipts.keys() == files.keys()
+    assert held_ids.isdisjoint(shipped_ids)
+    for family, path in files.items():
+        pinned = {json.loads(line)["id"] for line in path.read_text(encoding="utf-8").splitlines() if line.strip()}
+        receipt = receipts[family]
+        assert receipt["commit"]
+        assert receipt["released_items"] == len(pinned & shipped_ids)
+        assert pinned - shipped_ids == (held_ids if family == held_policy["family"] else set())
+        assert receipt.get("held_items", 0) == len(pinned - shipped_ids)
+        if family.startswith("quick_"):
+            assert receipt["code_key_receipts"] == len(pinned & g4_ids)
+
+
 def test_source_metadata_changes_the_bank_sha(tmp_path):
     folder = tmp_path / "cs"
     folder.mkdir()
