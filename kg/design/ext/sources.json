@@ -8,6 +8,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_004e367ff62e",
+  "sha256": "004e367ff62e5c29c75659f2ec4fdf8ee39952d0e9b3ed0e56738602fdf4fca0",
+  "kind": "guide",
+  "course_id": null,
+  "label": "usability",
+  "pages": null
+ },
+ {
   "id": "xsrc_013e5ba7b54f",
   "sha256": "013e5ba7b54f21c2803532704c906b23089f38cfd860f0182715adaa569bb410",
   "kind": "guide",
@@ -112,6 +120,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_0613dec3b8ba",
+  "sha256": "0613dec3b8baec2b13125bbbc47672c36fb55126d296503dfecfadec1959e0aa",
+  "kind": "guide",
+  "course_id": null,
+  "label": "an introduction to trust",
+  "pages": null
+ },
+ {
   "id": "xsrc_073d40d33ee5",
   "sha256": "073d40d33ee5305d526d716391f53fffdde6c5e0211985537d809f26129d8467",
   "kind": "guide",
@@ -176,6 +192,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_0a658873b2b0",
+  "sha256": "0a658873b2b0d038601a9f28748f81f4cd09efd90dc59ee843fd25ed4d3a62ab",
+  "kind": "guide",
+  "course_id": null,
+  "label": "implementation",
+  "pages": null
+ },
+ {
   "id": "xsrc_0ac6ba11d818",
   "sha256": "0ac6ba11d81856bb7219234b6a158863371a53fbfdf2d009c6fe525facc70ff6",
   "kind": "guide",
@@ -200,11 +224,35 @@
   "pages": null
  },
  {
+  "id": "xsrc_0c7a03de616e",
+  "sha256": "0c7a03de616e57a77a4ed5e72b4440457319a19f41cb10b6d09f589ea5a077df",
+  "kind": "guide",
+  "course_id": null,
+  "label": "overview",
+  "pages": null
+ },
+ {
   "id": "xsrc_0ce0b6be5f45",
   "sha256": "0ce0b6be5f45f553396c32ef20b4a408ebbb0eb407cf53689e2e7072d81f9192",
   "kind": "guide",
   "course_id": null,
   "label": "name",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0daae6b2e15c",
+  "sha256": "0daae6b2e15c6139e3a48c8d4d670c1e31ca72370187b5ba28a47d832fa5701b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "government usability case studies",
+  "pages": null
+ },
+ {
+  "id": "xsrc_0e15a33a4e99",
+  "sha256": "0e15a33a4e997a651d12290f254769b03c3ae26177bfef48fb99f18a0da5b8a9",
+  "kind": "guide",
+  "course_id": null,
+  "label": "search",
   "pages": null
  },
  {
@@ -256,6 +304,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_101b3136a211",
+  "sha256": "101b3136a2119476cb1a2df812bc2fc9b323df00fea6a5b40065accc846f0b85",
+  "kind": "guide",
+  "course_id": null,
+  "label": "maturity model",
+  "pages": null
+ },
+ {
   "id": "xsrc_105c1032060c",
   "sha256": "105c1032060cd29305c597db14c39e36d2ac9c1a5c2b51f8dd216385cc17b9bc",
   "kind": "guide",
@@ -277,6 +333,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "usability",
+  "pages": null
+ },
+ {
+  "id": "xsrc_13c6c85b7a3b",
+  "sha256": "13c6c85b7a3bde237d37fe068d6f593e7058bb8f257787e74c074c2f796c092b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "overview",
+  "pages": null
+ },
+ {
+  "id": "xsrc_14987825919e",
+  "sha256": "14987825919ece0be47bbfab7eeb0279ff91d19bd9d87800e6f68bdb45596671",
+  "kind": "guide",
+  "course_id": null,
+  "label": "research",
   "pages": null
  },
  {
@@ -328,6 +400,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_16a90cca9a66",
+  "sha256": "16a90cca9a6630c9f6674bcacbe080c62e599f1fac5b097102ebfe2ca92b8b3b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "phone number",
+  "pages": null
+ },
+ {
   "id": "xsrc_16d543a79abf",
   "sha256": "16d543a79abfab432ff5731f1d25ff46dd46a2a0c1aba7fd9a7cdfbe2a1a2030",
   "kind": "guide",
@@ -368,6 +448,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_19b385c2aa86",
+  "sha256": "19b385c2aa86f12143124ab5f475514b46fbb47c58848f82b23c96d6681d72dc",
+  "kind": "guide",
+  "course_id": null,
+  "label": "an introduction to analytics",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1a1bb810e64f",
+  "sha256": "1a1bb810e64ff5d32b743481b4137a29fc8916841042885f708ef499c9fedb37",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_1a29df604f9a",
   "sha256": "1a29df604f9a564115a79355edd71a481ae55306a4d9a9532bb7fa7c41005695",
   "kind": "guide",
@@ -381,6 +477,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "when to use",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1a7f524a01c6",
+  "sha256": "1a7f524a01c66ee8eb7f410d5e350fe44051fd73b8d988015d9883e365324f55",
+  "kind": "guide",
+  "course_id": null,
+  "label": "federal plain language guidelines",
   "pages": null
  },
  {
@@ -445,6 +549,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "images",
+  "pages": null
+ },
+ {
+  "id": "xsrc_1e18261fd3b1",
+  "sha256": "1e18261fd3b168d63d0bf0887ffa2321fbd677d29dc7561b9f8cbe33ab3735a8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "should i use an accessibility overlay",
   "pages": null
  },
  {
@@ -520,6 +632,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_2173e4ffeb86",
+  "sha256": "2173e4ffeb86392578609a42de5ad017f2bd0b20b6cb94836ca3f5c184d14f75",
+  "kind": "guide",
+  "course_id": null,
+  "label": "validation",
+  "pages": null
+ },
+ {
+  "id": "xsrc_22ebfe469c65",
+  "sha256": "22ebfe469c657de58c2e9c8cc65202241e0f0bd5ff30f13b45c3f700783c8382",
+  "kind": "guide",
+  "course_id": null,
+  "label": "check comprehension level",
+  "pages": null
+ },
+ {
   "id": "xsrc_232335028820",
   "sha256": "2323350288205aae99127fbf59447527ceb1534e64a4ced84653cf4cbf59e0b4",
   "kind": "guide",
@@ -565,6 +693,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "when to use",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2527d7ded23d",
+  "sha256": "2527d7ded23d1de626aa6cdd9f3bb113c1d82ea90f4342146b983f5db35f000d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "overview",
   "pages": null
  },
  {
@@ -616,6 +752,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_26ec573a2b87",
+  "sha256": "26ec573a2b87270c26f5b6715687673d8b2d412d422a34f93c957373e054499f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "language preferences",
+  "pages": null
+ },
+ {
   "id": "xsrc_275fc13c901e",
   "sha256": "275fc13c901eafaca9369db941f675fe988cdc4235e0bab5a3552c80d7ede249",
   "kind": "guide",
@@ -653,6 +797,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "implementation",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2a5b83b844d0",
+  "sha256": "2a5b83b844d00d434d584942401b1ae63ffb1b2b69a52dee53fb82396fefa77c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "two languages",
   "pages": null
  },
  {
@@ -760,6 +912,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_2e079f7c05e9",
+  "sha256": "2e079f7c05e9f1539d0256e0538a0e310ec73551e522dbf36df815b9e32790bc",
+  "kind": "guide",
+  "course_id": null,
+  "label": "site alert",
+  "pages": null
+ },
+ {
   "id": "xsrc_2e4a62560ffc",
   "sha256": "2e4a62560ffc2bfd5e65eafd147b4897ee70f4c78f0453e5d460b18ad91c7a2c",
   "kind": "guide",
@@ -773,6 +933,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_2ed68eae2bba",
+  "sha256": "2ed68eae2bbac2ba1dda2d3f54e7db0c08c71f645a376a5389ca8bb0cf4ff461",
+  "kind": "guide",
+  "course_id": null,
+  "label": "product roadmap",
   "pages": null
  },
  {
@@ -797,6 +965,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "usability",
+  "pages": null
+ },
+ {
+  "id": "xsrc_30beeb9a67eb",
+  "sha256": "30beeb9a67eb33156cec47afc935f7c1814ae8a20cbb9bac5cafb233c55018d8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
   "pages": null
  },
  {
@@ -832,6 +1008,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_337c8d7d88a2",
+  "sha256": "337c8d7d88a23ff5679d8d3041898a4d8abbed6fa2eee3c696a56ed568f3d20a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "language selector",
+  "pages": null
+ },
+ {
   "id": "xsrc_33bfd520bfad",
   "sha256": "33bfd520bfad65078cf25c08126fbf8312d52c63028590d8d8a1146cfa289fe6",
   "kind": "guide",
@@ -845,6 +1029,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_34b587acbda1",
+  "sha256": "34b587acbda1b591a6579a54b545d9ac6c6396f2e72910d4cd6b50dce2eb92ae",
+  "kind": "guide",
+  "course_id": null,
+  "label": "accessibility seo",
   "pages": null
  },
  {
@@ -912,6 +1104,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_38c0c7f31d9e",
+  "sha256": "38c0c7f31d9e0041087990e69c79c2ac10baeca65028e020da0803098c674416",
+  "kind": "guide",
+  "course_id": null,
+  "label": "selected content",
+  "pages": null
+ },
+ {
   "id": "xsrc_39302f2b1acd",
   "sha256": "39302f2b1acdf3b218ffffc58f4eb882a94f0cb178f3b77e9cf40be56c4b2c4b",
   "kind": "guide",
@@ -936,6 +1136,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_3a5b1befe16d",
+  "sha256": "3a5b1befe16d0e687a8aabd74a4af9f18bf1c3125404bad52a5f1feba0a8808e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_3ac507b32f54",
   "sha256": "3ac507b32f54e23a0e5d06f4c45190cdd3576ca5971e0aab0c5e0a8ed9013a05",
   "kind": "guide",
@@ -949,6 +1157,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "interface audit",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3bb5a3f0a8de",
+  "sha256": "3bb5a3f0a8dec16a959dbbe9ef47dfe0ca6ba33fd00243a283824f3653469dc1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "service delivery transition plan",
   "pages": null
  },
  {
@@ -992,11 +1208,35 @@
   "pages": null
  },
  {
+  "id": "xsrc_3f6559a83530",
+  "sha256": "3f6559a8353075bdce98ca63e86193472b59f0de42cf3ccd45cb8f252c6dbd33",
+  "kind": "guide",
+  "course_id": null,
+  "label": "research findings",
+  "pages": null
+ },
+ {
+  "id": "xsrc_3f911e78618e",
+  "sha256": "3f911e78618e0b7cd4df7c9670589f8f8e62fbd5a96181909f13780ea601fd30",
+  "kind": "guide",
+  "course_id": null,
+  "label": "general fed",
+  "pages": null
+ },
+ {
   "id": "xsrc_400834a9cf7f",
   "sha256": "400834a9cf7f30cf5a52029e40bdc3237e7918e6a6cdc9c72b4ad17dfc20cc97",
   "kind": "guide",
   "course_id": null,
   "label": "accessible data tables",
+  "pages": null
+ },
+ {
+  "id": "xsrc_41c79a6aabe1",
+  "sha256": "41c79a6aabe13c155ff1afb558a1d568f5c47ca1c1d73f8cf59a4b6dfb8700c7",
+  "kind": "guide",
+  "course_id": null,
+  "label": "how to write accessible forms",
   "pages": null
  },
  {
@@ -1040,6 +1280,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_43858e59f100",
+  "sha256": "43858e59f100963d980bf1346436f3dc5d57d21b05aaa445376da64c20e8f961",
+  "kind": "guide",
+  "course_id": null,
+  "label": "an introduction to structured content",
+  "pages": null
+ },
+ {
+  "id": "xsrc_4423c578db0e",
+  "sha256": "4423c578db0e7c9dc7c94f2caf71ada7358e0bc9f24e59caeae95d38b5440e2b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "introduction to federal web standards",
+  "pages": null
+ },
+ {
   "id": "xsrc_449532097f05",
   "sha256": "449532097f050bb4d8213cbcb8ee72c22e758a6440db8bcccf627d3b349d3313",
   "kind": "guide",
@@ -1080,6 +1336,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_46ad2e54b7d6",
+  "sha256": "46ad2e54b7d6026872a8a732536fe84b588e806fb53535187e55b5aed1a58898",
+  "kind": "guide",
+  "course_id": null,
+  "label": "when to use",
+  "pages": null
+ },
+ {
   "id": "xsrc_46b36cf75c18",
   "sha256": "46b36cf75c18a314c4b390f4dbfab872ecb01d23cedac49a96caebfb2184d9f2",
   "kind": "guide",
@@ -1104,6 +1368,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_472e4fbf6720",
+  "sha256": "472e4fbf6720092d0c080c8cbfd45827015aa6609f0fff0300270f343840f241",
+  "kind": "guide",
+  "course_id": null,
+  "label": "when to consider something else",
+  "pages": null
+ },
+ {
+  "id": "xsrc_47369c69b0b2",
+  "sha256": "47369c69b0b2bf75ce02ea35824832b8de00bed37bc98ef7b93cb5f6f2c85b3f",
+  "kind": "guide",
+  "course_id": null,
+  "label": "how track performance",
+  "pages": null
+ },
+ {
   "id": "xsrc_4802858c157a",
   "sha256": "4802858c157ad752da60c4e948db17e4670c5ee8fd175be6bf97eb3fcd2843f6",
   "kind": "guide",
@@ -1125,6 +1405,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "reviewing a design for accessibility",
+  "pages": null
+ },
+ {
+  "id": "xsrc_485292b9800e",
+  "sha256": "485292b9800e915dc604ec418cb5174ce9f9b04ca92bb6be18ea75bf2696e225",
+  "kind": "guide",
+  "course_id": null,
+  "label": "digitalgov user experience resources",
+  "pages": null
+ },
+ {
+  "id": "xsrc_488ef9e4759f",
+  "sha256": "488ef9e4759f051923b6af2807d81366fc7308839ebfb10bdf37d518e559fd06",
+  "kind": "guide",
+  "course_id": null,
+  "label": "never use auto play",
   "pages": null
  },
  {
@@ -1200,6 +1496,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_4f676ea36705",
+  "sha256": "4f676ea367053f5752a1f859bfec2e1cd1fee21062a7d90b86ddd66cfebe4283",
+  "kind": "guide",
+  "course_id": null,
+  "label": "race and ethnicity",
+  "pages": null
+ },
+ {
   "id": "xsrc_4f963eb14374",
   "sha256": "4f963eb1437448dafde48e765c97b9726a9e315284fd57b5750eb22406c55023",
   "kind": "guide",
@@ -1229,6 +1533,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "18f methods",
+  "pages": null
+ },
+ {
+  "id": "xsrc_50f621465261",
+  "sha256": "50f621465261cd80ec0371b9640bf375e5f73e8b4569ddd5946e59d831950bb3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "address",
   "pages": null
  },
  {
@@ -1288,11 +1600,35 @@
   "pages": null
  },
  {
+  "id": "xsrc_584eb2bea2e9",
+  "sha256": "584eb2bea2e9507cba1523de6487f30b2523345a5f862d4fc03f6b13fbd96c76",
+  "kind": "guide",
+  "course_id": null,
+  "label": "implementation",
+  "pages": null
+ },
+ {
+  "id": "xsrc_585993e28de3",
+  "sha256": "585993e28de377372f78342729bd79952911a102a1583f2eb5cf39be0cf26b6c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "style guides by government agencies",
+  "pages": null
+ },
+ {
   "id": "xsrc_58e5ce4d5fe1",
   "sha256": "58e5ce4d5fe1e2d79f582dc7eb807e0f8922f1dafe0ddc757b85ee8f1d17d445",
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_590cc1e786f1",
+  "sha256": "590cc1e786f1e8709c46bef0ac2ad56f16e5aa70258bacb523be23f473646bfa",
+  "kind": "guide",
+  "course_id": null,
+  "label": "how to build an analytics strategy",
   "pages": null
  },
  {
@@ -1344,6 +1680,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_5c284e89c6b6",
+  "sha256": "5c284e89c6b6c6d7f0ff1fe06c82d79996ff593fcba0de182318c9d9b53b7992",
+  "kind": "guide",
+  "course_id": null,
+  "label": "when to consider something else",
+  "pages": null
+ },
+ {
   "id": "xsrc_5cc8a3651bd3",
   "sha256": "5cc8a3651bd3a740de3c6053c439d9f2a619d98f1fa9f6e07705c6e031f6724d",
   "kind": "guide",
@@ -1357,6 +1701,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "inclusive language",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5cf067d68233",
+  "sha256": "5cf067d682330f74a624106ab6a18bcffa7c1d2f9c5c537c0afc30961a800c46",
+  "kind": "guide",
+  "course_id": null,
+  "label": "when to consider something else",
+  "pages": null
+ },
+ {
+  "id": "xsrc_5cf81adf648f",
+  "sha256": "5cf81adf648fdaca39b499a008f1b009e71ab2005bb1d9ead7e502c33fd9a116",
+  "kind": "guide",
+  "course_id": null,
+  "label": "modal",
   "pages": null
  },
  {
@@ -1384,11 +1744,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_5e589f550e9d",
+  "sha256": "5e589f550e9dce8ec940e7036a649c998260b87405ae3901b52670cab69174d7",
+  "kind": "guide",
+  "course_id": null,
+  "label": "pagination",
+  "pages": null
+ },
+ {
   "id": "xsrc_5ed4f0fa085d",
   "sha256": "5ed4f0fa085d9e813c902b8953378a27bdeedd49ed5b9eb9da8b6a720fff1292",
   "kind": "guide",
   "course_id": null,
   "label": "how test websites for accessibility",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6040e1c0307d",
+  "sha256": "6040e1c0307d886bc351f61bfaf5299e066437b8a47c0ab25aeb6a49c01910fb",
+  "kind": "guide",
+  "course_id": null,
+  "label": "contact preferences",
   "pages": null
  },
  {
@@ -1472,6 +1848,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_62ed28506cd6",
+  "sha256": "62ed28506cd6a039baf90a75e512e356950bee1d522afa0474369db1076197cd",
+  "kind": "guide",
+  "course_id": null,
+  "label": "language selector  two languages",
+  "pages": null
+ },
+ {
   "id": "xsrc_6322f52893e9",
   "sha256": "6322f52893e984eca1f5406d14d8027a3e6718fe0f166e28decef1f22b519e16",
   "kind": "guide",
@@ -1506,6 +1890,22 @@
  {
   "id": "xsrc_64dee8c2621d",
   "sha256": "64dee8c2621d63d520d779b81d80b210380abc971738d450de820b7d1a8197eb",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_659f697ee786",
+  "sha256": "659f697ee78604b3c178f04989a330d6700c74951ae98101f6a4af2b406dd8e1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "18f research guidelines",
+  "pages": null
+ },
+ {
+  "id": "xsrc_661559fde650",
+  "sha256": "661559fde650c2d8b7b2f986ef020056ddbd9882938e082ed197a5e85a5f34ed",
   "kind": "guide",
   "course_id": null,
   "label": "index",
@@ -1552,6 +1952,30 @@
   "pages": null
  },
  {
+  "id": "xsrc_6abe2c60d238",
+  "sha256": "6abe2c60d238c9366f6140333dbd5f68f4d755c210485dfc7ac1a1334499032a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "omb circular a11 section 280",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6ad2e0963e70",
+  "sha256": "6ad2e0963e703f672fc1f184877b5bbad134bf811c85af0409153ea69bae8bd7",
+  "kind": "guide",
+  "course_id": null,
+  "label": "overview",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6b0a484f6c71",
+  "sha256": "6b0a484f6c719b44a130106cef0c50c16b44a7c10d23e93fba45f7f2ca8c71b8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "an introduction to search",
+  "pages": null
+ },
+ {
   "id": "xsrc_6b41ced3a2c9",
   "sha256": "6b41ced3a2c9e3e4b8ca4f120c1388ba1500bd3b7187b806251bedf523735138",
   "kind": "guide",
@@ -1568,6 +1992,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_6c5e6b783d42",
+  "sha256": "6c5e6b783d42d99b2ff27ff818de0deb4b7a71f6d0ce7f7e12ec4e2514b359c2",
+  "kind": "guide",
+  "course_id": null,
+  "label": "usability",
+  "pages": null
+ },
+ {
   "id": "xsrc_6cb82991947e",
   "sha256": "6cb82991947e347440861bd40364a742ed23499e112ea48596acf10b0a383f1d",
   "kind": "guide",
@@ -1581,6 +2013,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "kj method",
+  "pages": null
+ },
+ {
+  "id": "xsrc_6d813ce6e765",
+  "sha256": "6d813ce6e765a3a2ef3b82f3171da9279bb233072d44a3a1ddee88a62abbeb3e",
+  "kind": "guide",
+  "course_id": null,
+  "label": "usability",
   "pages": null
  },
  {
@@ -1669,6 +2109,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "Using moderated usability testing",
+  "pages": null
+ },
+ {
+  "id": "xsrc_741075e2ef05",
+  "sha256": "741075e2ef05cfc394eb1cd8a61ee20e6a61881e025459f1e40e2e93db4304f0",
+  "kind": "guide",
+  "course_id": null,
+  "label": "usability",
+  "pages": null
+ },
+ {
+  "id": "xsrc_744c9e430b29",
+  "sha256": "744c9e430b2972d743374262e9b69a7cce2c902b4dbc2776791aa04cdc2da87a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
   "pages": null
  },
  {
@@ -1768,6 +2224,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_7b644e42bb8d",
+  "sha256": "7b644e42bb8d1c65ac5c5e05f14b910ccd673a8d16c6f53e5dbd7760df45f666",
+  "kind": "guide",
+  "course_id": null,
+  "label": "step indicator",
+  "pages": null
+ },
+ {
   "id": "xsrc_7b6503c2e991",
   "sha256": "7b6503c2e99107da9eece2595004921dd99315ba5c02bbe9f7852a83381f9738",
   "kind": "guide",
@@ -1824,11 +2288,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_7d5e9795c8de",
+  "sha256": "7d5e9795c8de2e81e69e8df820474f538ad7c35433cfa9a9beef8f785d9273f4",
+  "kind": "guide",
+  "course_id": null,
+  "label": "usability",
+  "pages": null
+ },
+ {
   "id": "xsrc_7e08bda219a1",
   "sha256": "7e08bda219a15e01608c6ad79c84bdcf4691916423855c9806afca172925ef4a",
   "kind": "guide",
   "course_id": null,
   "label": "plain language web writing tips",
+  "pages": null
+ },
+ {
+  "id": "xsrc_7e91f5760d71",
+  "sha256": "7e91f5760d715aeb26464f0661b7dc2fc91b4a912c2ac9077e57c8371fd654a2",
+  "kind": "guide",
+  "course_id": null,
+  "label": "usability",
   "pages": null
  },
  {
@@ -1853,6 +2333,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "implementation",
+  "pages": null
+ },
+ {
+  "id": "xsrc_80388ab3551e",
+  "sha256": "80388ab3551e7cfbee5dd6a6024be2b3092492e865d1c2c863c008c89fa1c0f3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
   "pages": null
  },
  {
@@ -1904,6 +2392,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_82930e504799",
+  "sha256": "82930e504799431d0c832e9dcc1e112bc1dd742805f98c77de25877ef1e4a132",
+  "kind": "guide",
+  "course_id": null,
+  "label": "link",
+  "pages": null
+ },
+ {
   "id": "xsrc_82a798c88262",
   "sha256": "82a798c882627e7cda8dfd02ea8d1c5a2518c2f5f0919b26076edf2e06787f54",
   "kind": "guide",
@@ -1917,6 +2413,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "User research in beta",
+  "pages": null
+ },
+ {
+  "id": "xsrc_82c6e24c8679",
+  "sha256": "82c6e24c86791654cb4e0771da079dbb55504da41b7463504b56b5e7550f56c7",
+  "kind": "guide",
+  "course_id": null,
+  "label": "implementation",
+  "pages": null
+ },
+ {
+  "id": "xsrc_832051e94101",
+  "sha256": "832051e941010c5c0a258f0274ecf549d4214bf1d10dd5d5201ef60a7cd82346",
+  "kind": "guide",
+  "course_id": null,
+  "label": "input prefix suffix",
   "pages": null
  },
  {
@@ -1941,6 +2453,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_848ff46569ce",
+  "sha256": "848ff46569ce04dd006d1ffe3ea3a7bae9e71de5f9d3b1297edea55556d23b6d",
+  "kind": "guide",
+  "course_id": null,
+  "label": "when to consider something else",
   "pages": null
  },
  {
@@ -2008,6 +2528,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_8ca61c40eeac",
+  "sha256": "8ca61c40eeac9ee9981f764cec644b6219a706735a03103fec2ea7081ffc4614",
+  "kind": "guide",
+  "course_id": null,
+  "label": "language",
+  "pages": null
+ },
+ {
   "id": "xsrc_8cbee2f94cb0",
   "sha256": "8cbee2f94cb01c4363f645f965e4c73598802f2b3df1ad8c28a996b17ca78faf",
   "kind": "guide",
@@ -2029,6 +2557,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "affinity mapping",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8ed88fa9a4ab",
+  "sha256": "8ed88fa9a4abf7ad5763b6cd1987aacb6fd9adfa81cf46befae45b0faa7d10b4",
+  "kind": "guide",
+  "course_id": null,
+  "label": "an introduction to inclusion",
+  "pages": null
+ },
+ {
+  "id": "xsrc_8f04587fda35",
+  "sha256": "8f04587fda35d896f6510329560c79c7d7e281fbf53223d3ac48ca32804e48e4",
+  "kind": "guide",
+  "course_id": null,
+  "label": "federal it dashboard",
   "pages": null
  },
  {
@@ -2136,6 +2680,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_92fd914bab80",
+  "sha256": "92fd914bab804fb9fd1d0d1ff62fe9c29cfe4c179a33c47c4421a41733df34b5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "when to use",
+  "pages": null
+ },
+ {
   "id": "xsrc_9331adcde445",
   "sha256": "9331adcde445af3a59dace99e513267b155a83bb3dbac5878863e46bada24fb5",
   "kind": "guide",
@@ -2200,6 +2752,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_97b7cc6edda2",
+  "sha256": "97b7cc6edda22053bb0013f35d6e128f1e6836d8ecc3d89a89c69ea851b95941",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_9801ae82faca",
   "sha256": "9801ae82faca8af9c76fc1bb3efe1c8a3cbf006a38bd5b517dc9b1f3db5d3c57",
   "kind": "guide",
@@ -2237,6 +2797,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "settings",
+  "pages": null
+ },
+ {
+  "id": "xsrc_995d12cd0857",
+  "sha256": "995d12cd085764a92b5a9128fac6e857a4ba09661becfb273b37b785b3d903c8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "customer experience toolkit",
   "pages": null
  },
  {
@@ -2280,6 +2848,30 @@
   "pages": null
  },
  {
+  "id": "xsrc_9c80be73a19f",
+  "sha256": "9c80be73a19f8bc1cef239172c924bd6520cfe85c717f0a9bb5b700f70468168",
+  "kind": "guide",
+  "course_id": null,
+  "label": "overview",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9d26ff4534e8",
+  "sha256": "9d26ff4534e8eb4c7e682becae020899d148eb860f1067e04b697087a6600331",
+  "kind": "guide",
+  "course_id": null,
+  "label": "18f de risking guides",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9d456bf3fe4b",
+  "sha256": "9d456bf3fe4b5aa7432a6ff8b35718ba25d8bc8d8c33988d435efb97e402767c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "when to consider something else",
+  "pages": null
+ },
+ {
   "id": "xsrc_9d7aaccf526e",
   "sha256": "9d7aaccf526eb122a5b90c94969e2841eeb029605ceccda5b8784d34e850bf5d",
   "kind": "guide",
@@ -2296,11 +2888,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_9dc93dcd303e",
+  "sha256": "9dc93dcd303e9b898c327b4e554a0f35cc60fc6f5e4a7ba027bbbb6be9d834bc",
+  "kind": "guide",
+  "course_id": null,
+  "label": "an introduction to customer experience",
+  "pages": null
+ },
+ {
   "id": "xsrc_9e5b2333236a",
   "sha256": "9e5b2333236af1e17c02b383a6018ce1be56e033823a0542459ca016c83981d8",
   "kind": "guide",
   "course_id": null,
   "label": "hiddencontent",
+  "pages": null
+ },
+ {
+  "id": "xsrc_9e86b32f8e15",
+  "sha256": "9e86b32f8e15a547bae1e6ea98c0b3462f1212f4c0a422d8c175ed16fb870aa2",
+  "kind": "guide",
+  "course_id": null,
+  "label": "usability",
   "pages": null
  },
  {
@@ -2360,6 +2968,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_a36e0101f64d",
+  "sha256": "a36e0101f64d2a48ef15ba321c24f05be39f4bc68de5c36fea2b90277e0431a4",
+  "kind": "guide",
+  "course_id": null,
+  "label": "an introduction to plain language",
+  "pages": null
+ },
+ {
   "id": "xsrc_a3814d127b6a",
   "sha256": "a3814d127b6a16288b783989b5b111b0fa3bb3f19316a6781aaff8298996708e",
   "kind": "guide",
@@ -2368,11 +2984,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_a39da259f235",
+  "sha256": "a39da259f2352ee5b1c9702188a580caf39c8c8616fa1d48f01b6a18ff6db25c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "usability",
+  "pages": null
+ },
+ {
   "id": "xsrc_a47601b392c4",
   "sha256": "a47601b392c474f1ff84d6608a273b96e4f0c72a837b4783d67e234be29be92e",
   "kind": "guide",
   "course_id": null,
   "label": "how to accessible heading structure",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a486fd26b731",
+  "sha256": "a486fd26b73131862d0b61002c6da9dd8491440f2c01d96fac6d196ae3e22a93",
+  "kind": "guide",
+  "course_id": null,
+  "label": "overview",
   "pages": null
  },
  {
@@ -2405,6 +3037,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "interview checklist",
+  "pages": null
+ },
+ {
+  "id": "xsrc_a759995c89a9",
+  "sha256": "a759995c89a918e2428d713e82b7ffaa6f453613d3321e29ca97102065f62bb9",
+  "kind": "guide",
+  "course_id": null,
+  "label": "usability",
   "pages": null
  },
  {
@@ -2512,6 +3152,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_b012c06e17f3",
+  "sha256": "b012c06e17f3ac0c08a07c794a514055e90247288457b7bce3e1ad6b5546e0d2",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b03d0d1c5564",
+  "sha256": "b03d0d1c5564d05588484eaf761bb80e4770f93dcc65393673450e466ce56aff",
+  "kind": "guide",
+  "course_id": null,
+  "label": "introduction",
+  "pages": null
+ },
+ {
   "id": "xsrc_b06fc254fa52",
   "sha256": "b06fc254fa52eae69a3c52f2b698973b07d4595b6da1b08336e8534cbc087a04",
   "kind": "guide",
@@ -2536,6 +3192,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_b145c5d01714",
+  "sha256": "b145c5d017146b2f155add6d007d7410a6f76789a0118785532a64e24e4d88e1",
+  "kind": "guide",
+  "course_id": null,
+  "label": "radio buttons",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b1654ed6adcb",
+  "sha256": "b1654ed6adcbf1abf0e63f7616b9a54a192cff7e5acd95fffa4cb87421877389",
+  "kind": "guide",
+  "course_id": null,
+  "label": "using firefox for accessibility testing",
+  "pages": null
+ },
+ {
   "id": "xsrc_b182765a44be",
   "sha256": "b182765a44be1c4d6b9ed69bc60bcec6f4769e80df391b2346b1cda0e370a7bc",
   "kind": "guide",
@@ -2557,6 +3229,22 @@
   "kind": "guide",
   "course_id": null,
   "label": "site mapping",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b2501e9e820c",
+  "sha256": "b2501e9e820c0834266a9cee1ce039dc7aa643ccac10a22a3321f6a53ec3b0c5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "usability",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b33eaf98c54c",
+  "sha256": "b33eaf98c54cc9f79eae87887634ddfe175ce08cf74635b7a5326bd04907bb30",
+  "kind": "guide",
+  "course_id": null,
+  "label": "banner",
   "pages": null
  },
  {
@@ -2597,6 +3285,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "1. Understand users and their needs",
+  "pages": null
+ },
+ {
+  "id": "xsrc_b705875571f4",
+  "sha256": "b705875571f415d69e1a2bdb8e4eeb7e5e5e454afae733bfab60d0ba4a89e4a0",
+  "kind": "guide",
+  "course_id": null,
+  "label": "service delivery project reflection",
   "pages": null
  },
  {
@@ -2656,6 +3352,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_bbdd0354cdbe",
+  "sha256": "bbdd0354cdbeb33aeef992a65a0c469b029a0032443b5b569a17a0e5b062c9c9",
+  "kind": "guide",
+  "course_id": null,
+  "label": "cdc clear communication index",
+  "pages": null
+ },
+ {
   "id": "xsrc_bd96e8f104fe",
   "sha256": "bd96e8f104fe30ed9a774d09087002029f8a2440bf4abbe6afad048240a7bfd5",
   "kind": "guide",
@@ -2664,11 +3368,35 @@
   "pages": null
  },
  {
+  "id": "xsrc_bda4c14ecaec",
+  "sha256": "bda4c14ecaec87cb032e580bc1a20ab3b12aa3d034ad31c0ce7a15f5f42ea184",
+  "kind": "guide",
+  "course_id": null,
+  "label": "keep a record",
+  "pages": null
+ },
+ {
+  "id": "xsrc_bdfbed2b0dc0",
+  "sha256": "bdfbed2b0dc05dec0d75e231d3a69798e66422c0ab9cd1244e2871227dc2e610",
+  "kind": "guide",
+  "course_id": null,
+  "label": "language selector  three or more",
+  "pages": null
+ },
+ {
   "id": "xsrc_be7f2db2ff25",
   "sha256": "be7f2db2ff25e5e757e140ff06d0cb6ceb13b84240e87c71fc7f4ef6e9dd6bb0",
   "kind": "guide",
   "course_id": null,
   "label": "usability",
+  "pages": null
+ },
+ {
+  "id": "xsrc_be9ab90f1e3c",
+  "sha256": "be9ab90f1e3c2afbe6fc3b4883ae82088c03fd413b6b542e52fd969940e16a51",
+  "kind": "guide",
+  "course_id": null,
+  "label": "sex",
   "pages": null
  },
  {
@@ -2688,11 +3416,35 @@
   "pages": null
  },
  {
+  "id": "xsrc_bf799bf5ee21",
+  "sha256": "bf799bf5ee21fc54c08e09aa05a57e2710e7d670bf98e9d7368e3da27f4c6363",
+  "kind": "guide",
+  "course_id": null,
+  "label": "implementation",
+  "pages": null
+ },
+ {
   "id": "xsrc_c01f400db631",
   "sha256": "c01f400db63184f23bea1637490e1fe5c02c242baa52aa9d0f93ce58a8755e48",
   "kind": "guide",
   "course_id": null,
   "label": "interface audit",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c06010dc15db",
+  "sha256": "c06010dc15db3f00bc95fa3f902e15fb5dc9f75355baec2d269ef2d367131eb4",
+  "kind": "guide",
+  "course_id": null,
+  "label": "using caption services with html5 video",
+  "pages": null
+ },
+ {
+  "id": "xsrc_c132b07bee75",
+  "sha256": "c132b07bee75ee1ccb8d24f7ad1bfd3c6a966fa41cedaaa0e2ac966429f228ef",
+  "kind": "guide",
+  "course_id": null,
+  "label": "overview",
   "pages": null
  },
  {
@@ -2800,6 +3552,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_c7e1bf76e36b",
+  "sha256": "c7e1bf76e36b92a335b7027faf46b792499b52e8404568c08f456c994f9dc86a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_c8ca441be207",
   "sha256": "c8ca441be2071b4830fc5e41a8c2e89562a7e5e479177b982ddbb32e5e7f7cf5",
   "kind": "guide",
@@ -2856,6 +3616,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_ca149612f852",
+  "sha256": "ca149612f8525fe3378e2d81152c802ed465f50ba0a5e1ad000c1c351f2ea46a",
+  "kind": "guide",
+  "course_id": null,
+  "label": "date of birth",
+  "pages": null
+ },
+ {
   "id": "xsrc_cc15be89f78a",
   "sha256": "cc15be89f78acb82eb9033cd5c96ea91b407f23c500b0d85040055e42e4c39a0",
   "kind": "guide",
@@ -2877,6 +3645,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_cc96864c308d",
+  "sha256": "cc96864c308d82e1988fcd11ea3f7a43f381492305c9bfa9c4ca320b49aede48",
+  "kind": "guide",
+  "course_id": null,
+  "label": "data visualizations",
   "pages": null
  },
  {
@@ -3016,6 +3792,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_d626e5626eee",
+  "sha256": "d626e5626eee24b8fafce37a287f61a9701f3c8a66cff01a5a2d656ac647b478",
+  "kind": "guide",
+  "course_id": null,
+  "label": "when to use",
+  "pages": null
+ },
+ {
   "id": "xsrc_d670e51b12dd",
   "sha256": "d670e51b12dd030d128b6f7dbe62b954cabf700e3181d6b351f16f727543b026",
   "kind": "guide",
@@ -3037,6 +3821,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "tools",
+  "pages": null
+ },
+ {
+  "id": "xsrc_d797d89c95fa",
+  "sha256": "d797d89c95fa21f8081c3f78e44c4f400f19887892dbaccac96b6747ec8e80a3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "usability",
   "pages": null
  },
  {
@@ -3064,6 +3856,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_da1cfb2deae3",
+  "sha256": "da1cfb2deae3aff80dca210a720b7833ab3017f568bdc24e4ab7b5f497312ea8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "performance gov",
+  "pages": null
+ },
+ {
   "id": "xsrc_dc489d6c1e44",
   "sha256": "dc489d6c1e44a18e2aa7096a5e2123abf13406061369fb173e866374eae38136",
   "kind": "guide",
@@ -3080,6 +3880,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_dcc49bd9c621",
+  "sha256": "dcc49bd9c621ca115535c7cc2d8135ebb1a265ecc01f5f195749a278dc14110b",
+  "kind": "guide",
+  "course_id": null,
+  "label": "website standards",
+  "pages": null
+ },
+ {
   "id": "xsrc_dd12531334fe",
   "sha256": "dd12531334fe20bb08b633edeb5bdf134c72b22b08f86deaaece530a10818c3a",
   "kind": "guide",
@@ -3088,11 +3896,35 @@
   "pages": null
  },
  {
+  "id": "xsrc_de7bbf1753d5",
+  "sha256": "de7bbf1753d5ccc5bcd4a07ec0779478f42304e5245c90902577f994f2e3a2c5",
+  "kind": "guide",
+  "course_id": null,
+  "label": "establish trust",
+  "pages": null
+ },
+ {
+  "id": "xsrc_de834897d2ca",
+  "sha256": "de834897d2cae68fd7ccd3e54e275f03ac97409b516f450c7093795979fcfe51",
+  "kind": "guide",
+  "course_id": null,
+  "label": "how to conduct a project reflection",
+  "pages": null
+ },
+ {
   "id": "xsrc_df564730982f",
   "sha256": "df564730982fd15c4c3765d7d1ba9c409b9e10d0ebe209ec646e6e4bfd9a00c7",
   "kind": "guide",
   "course_id": null,
   "label": "when to use",
+  "pages": null
+ },
+ {
+  "id": "xsrc_dfedb121fb16",
+  "sha256": "dfedb121fb165e75368e940c61c09be69b081584fb506f6799793858800eafb8",
+  "kind": "guide",
+  "course_id": null,
+  "label": "managing research projects remotely",
   "pages": null
  },
  {
@@ -3133,6 +3965,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "color palette",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e1714a669de1",
+  "sha256": "e1714a669de122196c38690bc68620bb22536b6cc2bce5ce85ce3ba709ce9e90",
+  "kind": "guide",
+  "course_id": null,
+  "label": "range slider",
   "pages": null
  },
  {
@@ -3192,6 +4032,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_e56fc2d34353",
+  "sha256": "e56fc2d343536fe85b82ff5aa365e16e5dbc60b255dfa63ccd37678c606eed05",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_e6dd800f3930",
   "sha256": "e6dd800f3930db90a4d337d6160a21905005b5cd808c16eb7a74d6e48b3bd9bf",
   "kind": "guide",
@@ -3221,6 +4069,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "operating system and browser accessibility display modes",
+  "pages": null
+ },
+ {
+  "id": "xsrc_e886e7cb6fc6",
+  "sha256": "e886e7cb6fc695548808c1e9c30e7acece39b3e4664eef38c71a089f69a27684",
+  "kind": "guide",
+  "course_id": null,
+  "label": "overview",
   "pages": null
  },
  {
@@ -3256,6 +4112,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_ea723985f5ab",
+  "sha256": "ea723985f5abd001583129e8ac148a24388f86be64446877115d5032195fc595",
+  "kind": "guide",
+  "course_id": null,
+  "label": "general public",
+  "pages": null
+ },
+ {
   "id": "xsrc_eaa2b473c253",
   "sha256": "eaa2b473c25343abbeca0fcaa8926a5dbba8276d0b13beed1c7ecbcb30b09414",
   "kind": "guide",
@@ -3269,6 +4133,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "How the alpha phase works",
+  "pages": null
+ },
+ {
+  "id": "xsrc_ebfcee125453",
+  "sha256": "ebfcee125453f3d525bfe7662aec4ee5be93d97c78f17226997b9934d5327881",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
   "pages": null
  },
  {
@@ -3416,6 +4288,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_f597bd8e7334",
+  "sha256": "f597bd8e7334539ad3a9daefe3bf2c4cb521b83e63204dc19b82081395c262be",
+  "kind": "guide",
+  "course_id": null,
+  "label": "email address",
+  "pages": null
+ },
+ {
   "id": "xsrc_f5d507943983",
   "sha256": "f5d507943983536746a2efccb822d72fbe7e1e741a5ffd699732a9ca8a2f9689",
   "kind": "guide",
@@ -3456,6 +4336,22 @@
   "pages": null
  },
  {
+  "id": "xsrc_f72f6db64bb7",
+  "sha256": "f72f6db64bb74c247944f74699f8f4d3ee9a185aedce6d25beadf20c5b36d278",
+  "kind": "guide",
+  "course_id": null,
+  "label": "do dont table",
+  "pages": null
+ },
+ {
+  "id": "xsrc_f817a5d27a1b",
+  "sha256": "f817a5d27a1be09d1f19ba206be39850069b5f68c16a77f4fc127353616dc4e9",
+  "kind": "guide",
+  "course_id": null,
+  "label": "key benefits",
+  "pages": null
+ },
+ {
   "id": "xsrc_f88046f002d6",
   "sha256": "f88046f002d6d9a88f07b3da149b826488510631de63074f192d1b12d3605d53",
   "kind": "guide",
@@ -3485,6 +4381,14 @@
   "kind": "guide",
   "course_id": null,
   "label": "index",
+  "pages": null
+ },
+ {
+  "id": "xsrc_fa26b8069a90",
+  "sha256": "fa26b8069a904a8242967fa747bf3ee63f9a1e5ebc1891959a91a02980dcb9be",
+  "kind": "guide",
+  "course_id": null,
+  "label": "language selector  unstyled",
   "pages": null
  },
  {
@@ -3560,6 +4464,14 @@
   "pages": null
  },
  {
+  "id": "xsrc_fbea02c1daad",
+  "sha256": "fbea02c1daad61dda8ebd3b59729fe74ee2e9add8fcb5d734f7459bdc34bfdc9",
+  "kind": "guide",
+  "course_id": null,
+  "label": "three or more languages",
+  "pages": null
+ },
+ {
   "id": "xsrc_fc7d9488ff96",
   "sha256": "fc7d9488ff96bd18ed0a2c0a2c5a52e8c04c41c56d5fd212fe10a2cf522d8817",
   "kind": "guide",
@@ -3576,11 +4488,27 @@
   "pages": null
  },
  {
+  "id": "xsrc_fdbe9bde0d68",
+  "sha256": "fdbe9bde0d68d32f2c39c782aa79f43a30588134dd9dd8587c0c6e7d9cceea2c",
+  "kind": "guide",
+  "course_id": null,
+  "label": "index",
+  "pages": null
+ },
+ {
   "id": "xsrc_fe00cd616694",
   "sha256": "fe00cd6166940e22368cf81ba0be37c6425f909968ca33964e4df315e702bbe5",
   "kind": "guide",
   "course_id": null,
   "label": "crazy 8s",
+  "pages": null
+ },
+ {
+  "id": "xsrc_fe1cb996c4d5",
+  "sha256": "fe1cb996c4d5d77b03bcfe3b5166c3f007712d505bbd17b9f726c6f1d6e94ec3",
+  "kind": "guide",
+  "course_id": null,
+  "label": "an introduction to data visualization",
   "pages": null
  },
  {

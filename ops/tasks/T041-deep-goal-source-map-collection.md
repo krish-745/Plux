@@ -12,6 +12,8 @@ updated: 2026-11-29
 ---
 # T041: Collect the deep-goal sources from the map
 
+> **Product decision, 2026-12-03:** All data for the final product knowledge graph has already been obtained. No further data collection is planned. Do not block deep-goal work on T124, a new approved source list, or the collection and hand-off steps below. Use the data already available, retaining applicable source, licence and privacy restrictions. The original collection plan below is historical.
+
 **Why:** Quant, Designer, Founder, UPSC and higher studies need learn notes, graded proof and goal-format mocks (`docs/prd_v2/03g-studio-and-deep-goals.md` §4, `docs/prd_v2/02-scope-and-students.md` §2.3 depth rule). The map of what to collect, card by card, is `docs/sources/deep-goals/source-map.yaml`. Nothing in it has been downloaded yet. This task collects it, so that T034 can load it.
 
 **Read first:**

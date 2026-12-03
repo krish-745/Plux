@@ -42,5 +42,9 @@
 {"id":"HSX75","name":"Statistical Decision Theory","course_code":"HSX75","programmes":["econ"],"semester":8,"course_type":"DE","credits":4,"has_lab":false,"url":null,"licence":null,"ltpc":"3-1-0-4","summer":false},
 {"id":"HSX76","name":"Algorithm with Lab","course_code":"HSX76","programmes":["econ"],"semester":8,"course_type":"DE","credits":4,"has_lab":false,"url":null,"licence":null,"ltpc":"3-1-0-4","summer":false},
 {"id":"HSX77","name":"Machine Learning & DS","course_code":"HSX77","programmes":["econ"],"semester":8,"course_type":"DE","credits":4,"has_lab":false,"url":null,"licence":null,"ltpc":"3-1-0-4","summer":false},
-{"id":"HSX78","name":"Project - II","course_code":"HSX78","programmes":["econ"],"semester":8,"course_type":"Core","credits":8,"has_lab":true,"url":null,"licence":null,"ltpc":"0-0-16-8","summer":false}
+{"id":"HSX78","name":"Project - II","course_code":"HSX78","programmes":["econ"],"semester":8,"course_type":"Core","credits":8,"has_lab":true,"url":null,"licence":null,"ltpc":"0-0-16-8","summer":false},
+{"id":"econ_x_attributed_source_references","name":"Attributed source references","course_code":"econ_x_attributed_source_references","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false},
+{"id":"econ_x_reconciled_source_references","name":"Attributed source references","course_code":"econ_x_reconciled_source_references","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false},
+{"id":"econ_x_manual_source_references","name":"Attributed source references","course_code":"econ_x_manual_source_references","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false},
+{"id":"econ_x_more_v2_source_references","name":"Attributed source references","course_code":"econ_x_more_v2_source_references","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false}
 ]

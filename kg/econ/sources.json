@@ -1,5 +1,29 @@
 [
  {
+  "id": "src_00253c57618b",
+  "sha256": "00253c57618ba47ad7bad4098eb84e2239e6a053b72c92c83a370bba20ed7e29",
+  "kind": "notes",
+  "course_id": "HSX42",
+  "label": "HSX42 notes",
+  "pages": 8
+ },
+ {
+  "id": "src_005608d7b484",
+  "sha256": "005608d7b484780e84864a206d06bac8adf06734376453bd15986fcedc314ae3",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 2
+ },
+ {
+  "id": "src_00c466229cb4",
+  "sha256": "00c466229cb41227f7df391a9acbbda20be454a105f2829e920feb2c94f26b5f",
+  "kind": "notes",
+  "course_id": "HSX35",
+  "label": "HSX35 notes",
+  "pages": 3
+ },
+ {
   "id": "src_01724d7483ba",
   "sha256": "01724d7483ba3abe11f0e29a37c52720d8852ee4869ca1d34fa2ca163f8adcbc",
   "kind": "exam_paper",
@@ -14,6 +38,14 @@
   "course_id": "HSX38",
   "label": "HSX38 notes",
   "pages": 21
+ },
+ {
+  "id": "src_0434f1c9bc75",
+  "sha256": "0434f1c9bc753f3661599c383a6fd28287bb45c48ffa9d471caefdbff6f3ecea",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 74
  },
  {
   "id": "src_04c319bc25b0",
@@ -48,8 +80,40 @@
   "pages": 3
  },
  {
+  "id": "src_0d1ef9db367f",
+  "sha256": "0d1ef9db367f955d964bf58e29c94141c3edb91c016dcb059e0cac154518d434",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 8
+ },
+ {
+  "id": "src_0d39fadd348e",
+  "sha256": "0d39fadd348eae43b96320f92f53fba09f111fc4b7e7ad77f2110d25725f209c",
+  "kind": "notes",
+  "course_id": "HSX35",
+  "label": "HSX35 notes",
+  "pages": 2
+ },
+ {
   "id": "src_0db106d8612b",
   "sha256": "0db106d8612b5fbb6a6a05e9096e23873269bcfc4ba0ae613816787a782f2f75",
+  "kind": "notes",
+  "course_id": "HSX38",
+  "label": "HSX38 notes",
+  "pages": 21
+ },
+ {
+  "id": "src_106b6459e5fa",
+  "sha256": "106b6459e5fa723416425f612d38a1cfb38de72543dea3b3a23c235e673075aa",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 8
+ },
+ {
+  "id": "src_10cc6e20118e",
+  "sha256": "10cc6e20118ee9c72c14234cc1fe87c98f57d080d7fa1588bd1ffe082cd1afb5",
   "kind": "notes",
   "course_id": "HSX38",
   "label": "HSX38 notes",
@@ -112,12 +176,60 @@
   "pages": 21
  },
  {
+  "id": "src_1baa3d428b1b",
+  "sha256": "1baa3d428b1b49abf645c987459e7c284b522a512cf5dd348484c857d00845a6",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 13
+ },
+ {
+  "id": "src_1c15cd7674f9",
+  "sha256": "1c15cd7674f98ae4c577a94c132b595cb5cc2410b9b43f38afaf1bafebf162b1",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 2
+ },
+ {
   "id": "src_1d41f0588c1e",
   "sha256": "1d41f0588c1e525969e1f1f4945a373b4e4d9d05ea3574294ab09f06685c2698",
   "kind": "assignment",
   "course_id": "HSX42",
   "label": "HSX42 Assignment 2023",
   "pages": 8
+ },
+ {
+  "id": "src_1d6ee35829ea",
+  "sha256": "1d6ee35829eab6ba4fd4d01254f9721544b04c43683ba30d6dab47d72842038a",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 17
+ },
+ {
+  "id": "src_1e3e36ec3edd",
+  "sha256": "1e3e36ec3edd22707e8d2c26bdf2f64467d5fcc3a65cec1c82854e52834fe81c",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 7
+ },
+ {
+  "id": "src_1f2b6de14ca7",
+  "sha256": "1f2b6de14ca7a932f089b2a83dfa72d8b694ec3984f4f5322d0a710a8e40b901",
+  "kind": "notes",
+  "course_id": "HSX39",
+  "label": "HSX39 notes",
+  "pages": 2
+ },
+ {
+  "id": "src_20a93d812546",
+  "sha256": "20a93d8125463300794ce4b8a51bd9d9a80980c54ce3f8d3ce73a938f416ff1d",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 1
  },
  {
   "id": "src_215ffa1248cb",
@@ -136,6 +248,14 @@
   "pages": 1
  },
  {
+  "id": "src_24992d5efa75",
+  "sha256": "24992d5efa75390359b5ee6d61473fb339cc1a366e0230ef272ee157020b4f9a",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 25
+ },
+ {
   "id": "src_25bd6fd226b7",
   "sha256": "25bd6fd226b7f05013c66ce4de35d1dbe84c00f8558cb9c158012341fd215930",
   "kind": "assignment",
@@ -152,12 +272,36 @@
   "pages": 2
  },
  {
+  "id": "src_2868dd3171f6",
+  "sha256": "2868dd3171f64e435ed81f7c64cac11154275e628da430d67d278ef4598806fc",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 15
+ },
+ {
+  "id": "src_28af972365b4",
+  "sha256": "28af972365b4c264c580f1cd6d4f8e143933afbb1628fa9d6017a617406afe66",
+  "kind": "notes",
+  "course_id": "HSX38",
+  "label": "HSX38 notes",
+  "pages": 20
+ },
+ {
   "id": "src_2a5a2e08d2a9",
   "sha256": "2a5a2e08d2a98f59578347b64b5c1cd767d089fe9071750b47520306908a8216",
   "kind": "notes",
   "course_id": "HSX43",
   "label": "HSX43 notes",
   "pages": 17
+ },
+ {
+  "id": "src_2b1e1d3c65e7",
+  "sha256": "2b1e1d3c65e7197022fce13405d0ec42256ab53947c0b4eb7dd8535fd5f04ce0",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 5
  },
  {
   "id": "src_2be10401a516",
@@ -184,6 +328,22 @@
   "pages": 4
  },
  {
+  "id": "src_2f63a9df2f9d",
+  "sha256": "2f63a9df2f9d0cfda7a092e0992e4729a2998875d6f6d8c0cde6e8b662b0dbdb",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 41
+ },
+ {
+  "id": "src_2faafaf9c59f",
+  "sha256": "2faafaf9c59fa5a304760484f954dbfdb2fb39345f356ea807d9f39a3fc1c018",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 2
+ },
+ {
   "id": "src_3157e3aa037e",
   "sha256": "3157e3aa037eb575bf1eb40c5feef0dabf2d9577b63eab6d8da74e7e69f4bf4c",
   "kind": "exam_paper",
@@ -198,6 +358,14 @@
   "course_id": "HSX41",
   "label": "HSX41 Quiz",
   "pages": 4
+ },
+ {
+  "id": "src_32869f1cf3f0",
+  "sha256": "32869f1cf3f0c22f7f2293106ae7cdd1fe85818f4805bdb6fd5fbcc7115c4662",
+  "kind": "notes",
+  "course_id": "HSX39",
+  "label": "HSX39 notes",
+  "pages": 2
  },
  {
   "id": "src_3401e3575919",
@@ -240,6 +408,22 @@
   "pages": 1
  },
  {
+  "id": "src_3861f6d873ac",
+  "sha256": "3861f6d873ac0f0472d6b087195bf64275443c281854782ce1da998c64411acb",
+  "kind": "notes",
+  "course_id": "HSX38",
+  "label": "HSX38 notes",
+  "pages": 17
+ },
+ {
+  "id": "src_3896310d3bf1",
+  "sha256": "3896310d3bf12d2c0bbd1a2f5ed7d4b98646f52cf9153dd8e6bb434b9f1de7f5",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 78
+ },
+ {
   "id": "src_38cc9f00e06d",
   "sha256": "38cc9f00e06d450c620adc523115a80584d0af174bb1fcedd081a221d0cc642f",
   "kind": "assignment",
@@ -253,6 +437,30 @@
   "kind": "exam_paper",
   "course_id": "HSX43",
   "label": "HSX43 ESE 2026",
+  "pages": 1
+ },
+ {
+  "id": "src_3bb99d112cf8",
+  "sha256": "3bb99d112cf892e151d01642190913601e5214ff3a642d04cfb3b7c929f56036",
+  "kind": "notes",
+  "course_id": "HSX42",
+  "label": "HSX42 notes",
+  "pages": 7
+ },
+ {
+  "id": "src_3ed893c8ef95",
+  "sha256": "3ed893c8ef9572e8d357bb9e6aad2f10915a6220ecbf73a75512a99e2b67cea7",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 1
+ },
+ {
+  "id": "src_3fba8e4560e6",
+  "sha256": "3fba8e4560e6efc83757597d74f13f72503433aa7fadcb2afd4cfc55d26191be",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
   "pages": 1
  },
  {
@@ -270,6 +478,14 @@
   "course_id": "HSX38",
   "label": "HSX38 notes",
   "pages": 21
+ },
+ {
+  "id": "src_45ef8960f90f",
+  "sha256": "45ef8960f90f4561b2fdb3c7682d471450d87e7a556593a7d6e9de0a8c538f69",
+  "kind": "notes",
+  "course_id": "HSX39",
+  "label": "HSX39 notes",
+  "pages": 2
  },
  {
   "id": "src_47f10d73e745",
@@ -304,6 +520,14 @@
   "pages": 1
  },
  {
+  "id": "src_4e77fd3cc40f",
+  "sha256": "4e77fd3cc40f645bf49677ac44eb14163d6ef8c9e0bca36bd99a265bb517f24f",
+  "kind": "notes",
+  "course_id": "HSX36",
+  "label": "HSX36 notes",
+  "pages": 9
+ },
+ {
   "id": "src_4f79c1829115",
   "sha256": "4f79c1829115a9f7b47159483da44e456272f0d8291260b73ac5b6ac847a678e",
   "kind": "notes",
@@ -328,11 +552,59 @@
   "pages": 2
  },
  {
+  "id": "src_5431f7b8c315",
+  "sha256": "5431f7b8c3158225dce5fc7d845730507f7c722625b8e517a165bea6900fcd7e",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 21
+ },
+ {
+  "id": "src_546c81890b52",
+  "sha256": "546c81890b528666575ba97dc26bcb4edfe54f3341c04fdcdd677958bad094aa",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 11
+ },
+ {
   "id": "src_579e8fa84c29",
   "sha256": "579e8fa84c29879bd5239a8fba78c1fa84ae790c8d7619e334b9d68daf5fce0c",
   "kind": "exam_paper",
   "course_id": "HSX40",
   "label": "HSX40 ESE",
+  "pages": 2
+ },
+ {
+  "id": "src_585e0b13b577",
+  "sha256": "585e0b13b57728a42cdd3c28934710576ee41e54f6377cd378d5bc426f7b4555",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 7
+ },
+ {
+  "id": "src_58a1c410dce6",
+  "sha256": "58a1c410dce67e881f0f1dbb4f9e79e0e2f306f607edb6c06d1d2c9e4f3f42f7",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 1
+ },
+ {
+  "id": "src_58e60e40612e",
+  "sha256": "58e60e40612e19d7ae2ac9db2dae0b94bea55143fa5ebb6bfc60d26e985f8dbc",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 40
+ },
+ {
+  "id": "src_591ba154da96",
+  "sha256": "591ba154da968c7f46dab57d2892b295e67f3049f2a7940e547933a1b37b9af6",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
   "pages": 2
  },
  {
@@ -344,12 +616,68 @@
   "pages": 1
  },
  {
+  "id": "src_59aca12139b4",
+  "sha256": "59aca12139b47169b333990334bc6bd134ced67e931b0deaf6f791f788c87df7",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 3
+ },
+ {
+  "id": "src_59e17b570394",
+  "sha256": "59e17b57039434589b42789fb87c6126fbb48d5f92e7fb25e266029488b4f744",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 12
+ },
+ {
+  "id": "src_5a245436f7a5",
+  "sha256": "5a245436f7a51a4f6aeba8f05eb0abd4fbc7534cf0c3b806dafffdcb17b90314",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 15
+ },
+ {
+  "id": "src_5a6defe65e25",
+  "sha256": "5a6defe65e25d3090864963f177ad640e2b49de93b4c9044386015073c709646",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 42
+ },
+ {
+  "id": "src_5b0974b146fa",
+  "sha256": "5b0974b146faff34c972c589cb1cabb8d637deeeb4997dfdaf5c9762bbaf35fb",
+  "kind": "notes",
+  "course_id": "HSX35",
+  "label": "HSX35 notes",
+  "pages": 1
+ },
+ {
+  "id": "src_5bc4571526d7",
+  "sha256": "5bc4571526d709f4e239a242bae58f7586b9ef9a0f5932dc24f85d894c86152f",
+  "kind": "notes",
+  "course_id": "HSX35",
+  "label": "HSX35 notes",
+  "pages": 1
+ },
+ {
   "id": "src_5c0ac129c4f8",
   "sha256": "5c0ac129c4f87e37f97fbfc52ada70dffe855c6dd76a7b5f2ea55634008d1092",
   "kind": "exam_paper",
   "course_id": "HSX35",
   "label": "HSX35 ESE 2024",
   "pages": 3
+ },
+ {
+  "id": "src_5d082c570b77",
+  "sha256": "5d082c570b771be7f6c3613b3d3f08ea27824fc9f4e1827c71b8edcd592b487a",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 6
  },
  {
   "id": "src_5d5418ac9fd4",
@@ -376,6 +704,14 @@
   "pages": 20
  },
  {
+  "id": "src_5d6c59c8bdd9",
+  "sha256": "5d6c59c8bdd9b78260b04fc32832550c8328d960e2e47052a8337e1c2a65c2cf",
+  "kind": "notes",
+  "course_id": "HSX39",
+  "label": "HSX39 notes",
+  "pages": 2
+ },
+ {
   "id": "src_5e23824adfa5",
   "sha256": "5e23824adfa5704099ef54516c8ce5133b8b4c37ceecc2e925f68e562dbab3d6",
   "kind": "assignment",
@@ -384,12 +720,36 @@
   "pages": 7
  },
  {
+  "id": "src_6032164cb9e7",
+  "sha256": "6032164cb9e7abe1a7255a21cd855d45b6fd649b5918647208b1d6b6fdaab365",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 1
+ },
+ {
   "id": "src_63cf0a1d7901",
   "sha256": "63cf0a1d7901d268c81089fe661062649544a9904f755de49addb0dcd49c943f",
   "kind": "notes",
   "course_id": "HSX38",
   "label": "HSX38 notes",
   "pages": 19
+ },
+ {
+  "id": "src_64039022e5be",
+  "sha256": "64039022e5befbb3ed25151936ebee07329d08d2f922a450175259cb52732f2d",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 19
+ },
+ {
+  "id": "src_6671887a5c7a",
+  "sha256": "6671887a5c7ac561f0939c4fcf9eeef2154280abbddc36677b4cb01b0bf3c6b6",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 7
  },
  {
   "id": "src_6676639051e4",
@@ -414,6 +774,14 @@
   "course_id": "HSX38",
   "label": "HSX38 notes",
   "pages": 21
+ },
+ {
+  "id": "src_6720107c84aa",
+  "sha256": "6720107c84aae0718f7a9c97a96783a650b8d577630f80dbebae8bbeb047b978",
+  "kind": "notes",
+  "course_id": "HSX36",
+  "label": "HSX36 notes",
+  "pages": 8
  },
  {
   "id": "src_69bbd528e586",
@@ -456,6 +824,22 @@
   "pages": 12
  },
  {
+  "id": "src_6c913f7e71d7",
+  "sha256": "6c913f7e71d72d4775e9357b86feca4ebff8813be0af82b8fd88a21bd54ee83e",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 8
+ },
+ {
+  "id": "src_6ca2cd863a21",
+  "sha256": "6ca2cd863a213b2e3ed12cf00f52115e4b7ebe734062573c8d2072d86b794c9a",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 4
+ },
+ {
   "id": "src_6cafe25e3c11",
   "sha256": "6cafe25e3c1132398fa1354a5869a23b3a49015caa9ab5a1604744877d948b25",
   "kind": "notes",
@@ -464,12 +848,28 @@
   "pages": 17
  },
  {
+  "id": "src_6d74c5f56d46",
+  "sha256": "6d74c5f56d46c8761f9baf294a7ab24a7b2099efad1fa996122c6bbd0559e789",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 30
+ },
+ {
   "id": "src_6efb2cc9fb6a",
   "sha256": "6efb2cc9fb6a34c76fd70f2aaff3d180f7972d024ccab83d3d3dcd924c7d0743",
   "kind": "exam_paper",
   "course_id": "HSX36",
   "label": "HSX36 MSE 2025",
   "pages": 1
+ },
+ {
+  "id": "src_6f30b0acb8a8",
+  "sha256": "6f30b0acb8a8d2a776855e269a7ef884f4af4f2a95969529d7167cb226172946",
+  "kind": "notes",
+  "course_id": "HSX37",
+  "label": "HSX37 notes",
+  "pages": 8
  },
  {
   "id": "src_6fc4a11b67d6",
@@ -512,12 +912,36 @@
   "pages": 21
  },
  {
+  "id": "src_74a0b7c3a29a",
+  "sha256": "74a0b7c3a29a2b36d43dfc8bea3038e0e7306f735e833fa1389a900efa4df128",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 4
+ },
+ {
+  "id": "src_74b223211760",
+  "sha256": "74b223211760f856c705b9d3fc3d94d4f2797cc0d63abe8aabe722573f8f4f00",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 2
+ },
+ {
   "id": "src_7593586b7345",
   "sha256": "7593586b734541fd90a186bb04aa3696fcfbd6cc0efbed4ffbd923337677874c",
   "kind": "assignment",
   "course_id": "HSX53",
   "label": "HSX53 Assignment",
   "pages": 4
+ },
+ {
+  "id": "src_76713863cd84",
+  "sha256": "76713863cd84f3e7fd0cca241ddc7f610d006d95f1ad085c98f5684021aa0a8e",
+  "kind": "notes",
+  "course_id": "HSX38",
+  "label": "HSX38 notes",
+  "pages": 21
  },
  {
   "id": "src_77fd6413a58e",
@@ -528,12 +952,60 @@
   "pages": 2
  },
  {
+  "id": "src_787320633e8a",
+  "sha256": "787320633e8a942ad48cd62757083d9dda3b095855923c13401f3407c49e8479",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 18
+ },
+ {
+  "id": "src_789c2bf682d9",
+  "sha256": "789c2bf682d9fb959921c71b94fb9dbede7ff25e15a951296b92a98dca0fd977",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 32
+ },
+ {
+  "id": "src_79f92093df69",
+  "sha256": "79f92093df697d3611b91023e073a9f868113088d2e7ba071a88cf7f2113452e",
+  "kind": "notes",
+  "course_id": "HSX42",
+  "label": "HSX42 notes",
+  "pages": 432
+ },
+ {
+  "id": "src_7a3e8cebea57",
+  "sha256": "7a3e8cebea571839ebfa4d4ea6cd4020e8226a8cb672ce49c88601382ed9ac13",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 18
+ },
+ {
+  "id": "src_7a6c0292f159",
+  "sha256": "7a6c0292f159a562c8362358b9c1651894ae5b0049c30dce58ca9725c9c97765",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 7
+ },
+ {
   "id": "src_7b2130164cfb",
   "sha256": "7b2130164cfb50690839b85c045fbb46de1c0e8dbada55009a1f0d9db9db9e03",
   "kind": "exam_paper",
   "course_id": "HSX38",
   "label": "HSX38 Other",
   "pages": 1
+ },
+ {
+  "id": "src_7b3977126070",
+  "sha256": "7b3977126070ecdefb3908358f72a1264a72707816670dda4e63148d3914e8f3",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 11
  },
  {
   "id": "src_7bc4648ac67d",
@@ -552,6 +1024,14 @@
   "pages": 1
  },
  {
+  "id": "src_7d86dbffc29e",
+  "sha256": "7d86dbffc29edb6edb8bc890c820023e2f8797543d1d8b3dba77b2b4228a1f1f",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 16
+ },
+ {
   "id": "src_7e05d7dbf416",
   "sha256": "7e05d7dbf416a96f31fb4ad5b0134728cec632af313d5220e3beca014f1790d4",
   "kind": "notes",
@@ -566,6 +1046,14 @@
   "course_id": "HSX38",
   "label": "HSX38 notes",
   "pages": 20
+ },
+ {
+  "id": "src_8222c8084a56",
+  "sha256": "8222c8084a56499ffc89756b69674e73cc52110ea5ff8ed86987a7f408536fc1",
+  "kind": "notes",
+  "course_id": "HSX39",
+  "label": "HSX39 notes",
+  "pages": 1
  },
  {
   "id": "src_83962ba30309",
@@ -600,6 +1088,22 @@
   "pages": 52
  },
  {
+  "id": "src_8be8260e1b24",
+  "sha256": "8be8260e1b24871374d14680bd81a303587f601e341125fe2827377a1d56b4e6",
+  "kind": "notes",
+  "course_id": "HSX38",
+  "label": "HSX38 notes",
+  "pages": 19
+ },
+ {
+  "id": "src_8ede538e7a62",
+  "sha256": "8ede538e7a625d21b43c2e222137ffc948fbf0b815065ebe5fbfe9243e23f609",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 4
+ },
+ {
   "id": "src_8f70342edef7",
   "sha256": "8f70342edef76dbf40ff1d3a94fbf0ebdc6fe1f64fcb9313ddb314624b7b3cf8",
   "kind": "notes",
@@ -624,12 +1128,36 @@
   "pages": 42
  },
  {
+  "id": "src_92fe2e507d75",
+  "sha256": "92fe2e507d7598c07cb68f61be915cf7f8e2210d09f9fcc8ee5e47e6520f5a4d",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 24
+ },
+ {
   "id": "src_949baf4a836c",
   "sha256": "949baf4a836c1910ba61694db3efca0e2f171119b0a4be5a99862550e884325f",
   "kind": "assignment",
   "course_id": "HSX42",
   "label": "HSX42 Assignment 2023",
   "pages": 9
+ },
+ {
+  "id": "src_94b1a3a3c60f",
+  "sha256": "94b1a3a3c60fac8022c2922b31e471b2632ca55a2fba38463b9cfe1cd92be0e8",
+  "kind": "notes",
+  "course_id": "HSX35",
+  "label": "HSX35 notes",
+  "pages": 2
+ },
+ {
+  "id": "src_95680e196e4a",
+  "sha256": "95680e196e4a79bbbbd0fd65509f5f5409e5048a5560f47d33b65cc629fd9aed",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 11
  },
  {
   "id": "src_987ab870e523",
@@ -648,6 +1176,38 @@
   "pages": 2
  },
  {
+  "id": "src_9966df79e221",
+  "sha256": "9966df79e2210171cbe0d49b4ef795ca27591dd0238dffd0f4322872a990fc20",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 1
+ },
+ {
+  "id": "src_99c5a2703fcc",
+  "sha256": "99c5a2703fcccbe977c731f0b507732b670dace0146baeef46ae7153dea2cf73",
+  "kind": "notes",
+  "course_id": "HSX39",
+  "label": "HSX39 notes",
+  "pages": 1
+ },
+ {
+  "id": "src_9a66db85d2d7",
+  "sha256": "9a66db85d2d7b628f23b91272696369aae88996689bf8ed5af7fd91a25960d40",
+  "kind": "notes",
+  "course_id": "HSX38",
+  "label": "HSX38 notes",
+  "pages": 21
+ },
+ {
+  "id": "src_9aedcc3deb41",
+  "sha256": "9aedcc3deb41783ae550bcba9968c574286ca38f11c291214fe1dfe66d6be0e1",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 13
+ },
+ {
   "id": "src_9b24ca5be9d4",
   "sha256": "9b24ca5be9d4458601ed2214ed84a60b4c7905f8580f7d1faae63d541f741942",
   "kind": "notes",
@@ -656,12 +1216,44 @@
   "pages": 213
  },
  {
+  "id": "src_9b3472145af6",
+  "sha256": "9b3472145af64f92fe07a1607a7f3bdcc455aebe45bc44a843ae2d2f3b18c57b",
+  "kind": "notes",
+  "course_id": "HSX42",
+  "label": "HSX42 notes",
+  "pages": 9
+ },
+ {
   "id": "src_9b8692532ed0",
   "sha256": "9b8692532ed017d236e595d42c88ed65432d2c5294c38245cb83b4eb8badb826",
   "kind": "exam_paper",
   "course_id": "HSX35",
   "label": "HSX35 Quiz 2025",
   "pages": 1
+ },
+ {
+  "id": "src_9bf15886efb4",
+  "sha256": "9bf15886efb4c161a8f17a51ffeaa43bcbd3edb9196140aef6ec580314184a98",
+  "kind": "notes",
+  "course_id": "HSX39",
+  "label": "HSX39 notes",
+  "pages": 2
+ },
+ {
+  "id": "src_9f153aa1f184",
+  "sha256": "9f153aa1f184a97a6c7966e440186fb5e9a793821659864b91f535fc5ccab1eb",
+  "kind": "notes",
+  "course_id": "HSX35",
+  "label": "HSX35 notes",
+  "pages": 1
+ },
+ {
+  "id": "src_9f51057c60da",
+  "sha256": "9f51057c60daa96267021d03f46a8111cd5a06870441ca3ea8634af0b627f7a6",
+  "kind": "notes",
+  "course_id": "HSX39",
+  "label": "HSX39 notes",
+  "pages": 2
  },
  {
   "id": "src_9fc6d8cd6b02",
@@ -680,12 +1272,36 @@
   "pages": 1
  },
  {
+  "id": "src_a0fde2e143fc",
+  "sha256": "a0fde2e143fcfb66afd8dc8df059a827a577b6f7d86f840d41564026ae5072a2",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 9
+ },
+ {
   "id": "src_a2c1942f2820",
   "sha256": "a2c1942f28204367b365ff7060305b2bfed009f9da2eb3117f201d0ae4d3132c",
   "kind": "assignment",
   "course_id": "HSX41",
   "label": "HSX41 Assignment 2023",
   "pages": 8
+ },
+ {
+  "id": "src_a2d30c9e2db1",
+  "sha256": "a2d30c9e2db12c0bddf83701308ffd6e650e8a46536bfc27800938d5029834ee",
+  "kind": "notes",
+  "course_id": "HSX38",
+  "label": "HSX38 notes",
+  "pages": 21
+ },
+ {
+  "id": "src_a4176368ded1",
+  "sha256": "a4176368ded15a678a66f1fb87a2050db2992ceafbaf7b21634b9c0a3874d7d9",
+  "kind": "notes",
+  "course_id": "HSX37",
+  "label": "HSX37 notes",
+  "pages": 2
  },
  {
   "id": "src_a4d6012eecd1",
@@ -702,6 +1318,14 @@
   "course_id": "HSX38",
   "label": "HSX38 notes",
   "pages": 17
+ },
+ {
+  "id": "src_a7fa6ba41aa4",
+  "sha256": "a7fa6ba41aa4e646f776601e264daab1887feecf47ccf5c39f1df7feb8df9853",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 1
  },
  {
   "id": "src_a9a651f7e0af",
@@ -734,6 +1358,22 @@
   "course_id": "HSX41",
   "label": "HSX41 Assignment 2005",
   "pages": 2
+ },
+ {
+  "id": "src_ad51af14607e",
+  "sha256": "ad51af14607ef548a71879678b350a1982b6bf6a90b6daa600b76e663c1ea097",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 1
+ },
+ {
+  "id": "src_ae5a30f1243c",
+  "sha256": "ae5a30f1243c7f87ce83c2fd88580b33330b5bd38bbd5523220c8864bda0642c",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 12
  },
  {
   "id": "src_b01eb8d1ac9f",
@@ -776,6 +1416,14 @@
   "pages": 35
  },
  {
+  "id": "src_ba8e930cf70a",
+  "sha256": "ba8e930cf70a086effc65932eec3e84708a722236e7ff31a21469e77b62f2062",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 20
+ },
+ {
   "id": "src_be2b6a3c16bb",
   "sha256": "be2b6a3c16bbd79611bd2dae00afc29838214a872119316c5be01a77321b75a5",
   "kind": "assignment",
@@ -790,6 +1438,14 @@
   "course_id": "HSX42",
   "label": "HSX42 Assignment 2023",
   "pages": 5
+ },
+ {
+  "id": "src_bea420cbc200",
+  "sha256": "bea420cbc200e67923698646cf3718bc5a849fa51763ffcd27a6431dff6d30cf",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 6
  },
  {
   "id": "src_beab11f85d0c",
@@ -808,12 +1464,28 @@
   "pages": 1
  },
  {
+  "id": "src_c1e2718b6bce",
+  "sha256": "c1e2718b6bce4097186abf0bb81d0a101e6385aa98049ad373ea8d67aeb12124",
+  "kind": "notes",
+  "course_id": "HSX42",
+  "label": "HSX42 notes",
+  "pages": 7
+ },
+ {
   "id": "src_c56263ea38b8",
   "sha256": "c56263ea38b8a2fb59142a81f2436242393e7c59e772d1a7b07fc8da8391b649",
   "kind": "assignment",
   "course_id": "HSX53",
   "label": "HSX53 Assignment",
   "pages": 4
+ },
+ {
+  "id": "src_c66641886c7b",
+  "sha256": "c66641886c7bb0c25ea982950fe0cc3c55ada4f2fe32d7babf59171c856ba536",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 901
  },
  {
   "id": "src_c8b7ed158457",
@@ -856,12 +1528,28 @@
   "pages": 10
  },
  {
+  "id": "src_cc57a0783e70",
+  "sha256": "cc57a0783e70d1bfee6935d68cc76bd9d523294120d46f6e3c800384ea43a079",
+  "kind": "notes",
+  "course_id": "HSX39",
+  "label": "HSX39 notes",
+  "pages": 1
+ },
+ {
   "id": "src_cc8fca0f7503",
   "sha256": "cc8fca0f7503c61d627a91252bb2acb7db7aec94814c2f722c8d6a44235af86f",
   "kind": "exam_paper",
   "course_id": "HSX37",
   "label": "HSX37 ESE 2025",
   "pages": 3
+ },
+ {
+  "id": "src_cca1c30799dc",
+  "sha256": "cca1c30799dc78d293d21f7f44b71efdf852dada70ec42b685ba4875abbfcc0b",
+  "kind": "notes",
+  "course_id": "HSX37",
+  "label": "HSX37 notes",
+  "pages": 13
  },
  {
   "id": "src_cd6085347d1c",
@@ -896,12 +1584,28 @@
   "pages": 7
  },
  {
+  "id": "src_d038985c5288",
+  "sha256": "d038985c528883ba61d20df4fc15426f588ab7c8592db80d39c487970daf2748",
+  "kind": "notes",
+  "course_id": "HSX38",
+  "label": "HSX38 notes",
+  "pages": 21
+ },
+ {
   "id": "src_d0ac9fcc9575",
   "sha256": "d0ac9fcc95753f46750234f4e8383b049e44aa744cc00e43dd50d5cd6a494194",
   "kind": "tutorial",
   "course_id": "HSX35",
   "label": "HSX35 Tutorial",
   "pages": 1
+ },
+ {
+  "id": "src_d1d4682c2c7d",
+  "sha256": "d1d4682c2c7dd35593514374401060be1c4c7cb2cb82abb94e85c8c50bb62c4f",
+  "kind": "notes",
+  "course_id": "HSX42",
+  "label": "HSX42 notes",
+  "pages": 5
  },
  {
   "id": "src_d2484e23e1e5",
@@ -928,6 +1632,14 @@
   "pages": 1
  },
  {
+  "id": "src_d66378e2445f",
+  "sha256": "d66378e2445fe3b90e72cf7b607c13d32d0c1d0c955c3eed7b1a513dcadd5856",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 2
+ },
+ {
   "id": "src_d6a1984c752a",
   "sha256": "d6a1984c752a42c5982d7f025bf70c4e2a025bb4f7a0915a199f8716c166601b",
   "kind": "assignment",
@@ -936,12 +1648,44 @@
   "pages": 2
  },
  {
+  "id": "src_d92ce136e66b",
+  "sha256": "d92ce136e66bb9f5e3b433229f83284c78a454fcc4ea40491f13509661f27a2e",
+  "kind": "notes",
+  "course_id": "HSX42",
+  "label": "HSX42 notes",
+  "pages": 6
+ },
+ {
   "id": "src_d9be2a4ea0de",
   "sha256": "d9be2a4ea0de836952c2a7cac2af374f3f222730defad228c28d89eb7c68a906",
   "kind": "tutorial",
   "course_id": "HSX35",
   "label": "HSX35 Tutorial",
   "pages": 3
+ },
+ {
+  "id": "src_d9c59ab16150",
+  "sha256": "d9c59ab16150c894f31e744438d9f21a14e520cf8d5bf5d327ad75cce4a874e1",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 2
+ },
+ {
+  "id": "src_daf3d9831697",
+  "sha256": "daf3d9831697dabc977fd7805d2839ce0d6080d5dcfbd5393e75ac5be1c9352f",
+  "kind": "notes",
+  "course_id": "HSX38",
+  "label": "HSX38 notes",
+  "pages": 20
+ },
+ {
+  "id": "src_db4aa36f66c3",
+  "sha256": "db4aa36f66c3598f68f71a7489af5a25165e58ba070b514673a0ee6ddbc7fad4",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 1
  },
  {
   "id": "src_dd1ed5dae6d0",
@@ -976,6 +1720,22 @@
   "pages": 2
  },
  {
+  "id": "src_e3f0d7110d7e",
+  "sha256": "e3f0d7110d7efee86831c6be3c7fd33ac9dfc1ea9eaf4efce0ea4669e1356cbe",
+  "kind": "notes",
+  "course_id": "HSX42",
+  "label": "HSX42 notes",
+  "pages": 9
+ },
+ {
+  "id": "src_e4716197277a",
+  "sha256": "e4716197277a741a615ad9713ad828080127dbad84f8b11e92dd0dc98e68e4ef",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 11
+ },
+ {
   "id": "src_e5b55b098d86",
   "sha256": "e5b55b098d86e65132dbc860d72008d1e994579997dac8445374b76b619d0d8e",
   "kind": "notes",
@@ -998,6 +1758,54 @@
   "course_id": "HSX41",
   "label": "HSX41 notes",
   "pages": 74
+ },
+ {
+  "id": "src_e83674d6fb91",
+  "sha256": "e83674d6fb91851c20539112e53377a487be8d55ff15b671f33e0e0804f9a4e2",
+  "kind": "notes",
+  "course_id": "HSX39",
+  "label": "HSX39 notes",
+  "pages": 1
+ },
+ {
+  "id": "src_e9df7c05d581",
+  "sha256": "e9df7c05d5810e2698019660391c134894ea5ac475f826de3e41a9e719f15e67",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 2
+ },
+ {
+  "id": "src_eb5298ab0c9a",
+  "sha256": "eb5298ab0c9a9e2f7acb04f1a5cb322b24d3c7828601a593d7d307115f5d0b2a",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 16
+ },
+ {
+  "id": "src_ee1539f65f2f",
+  "sha256": "ee1539f65f2fdd9d2726952a879f52d18eca35a71d33dceab6d09be7e466f10d",
+  "kind": "notes",
+  "course_id": "HSX35",
+  "label": "HSX35 notes",
+  "pages": 1
+ },
+ {
+  "id": "src_ef223056299e",
+  "sha256": "ef223056299e5747d8fc7680f89abe3e3851260015576badf16d4792417a4364",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 15
+ },
+ {
+  "id": "src_efea09bd8ac8",
+  "sha256": "efea09bd8ac822146275a447caf86f9b33add1ccd1d9e0da6d630d7c5529e90c",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 5
  },
  {
   "id": "src_f1702fe485dc",
@@ -1040,6 +1848,38 @@
   "pages": 2
  },
  {
+  "id": "src_f81f826db6fc",
+  "sha256": "f81f826db6fc74e937dea66e9186ed13d6038ec01a605651dc3c5dc094d83c39",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 4
+ },
+ {
+  "id": "src_f9da9f4ff652",
+  "sha256": "f9da9f4ff652198cc43bf86d7f469600a9256bf017a7e04510701655a2030d1b",
+  "kind": "notes",
+  "course_id": "HSX43",
+  "label": "HSX43 notes",
+  "pages": 8
+ },
+ {
+  "id": "src_fa055dbf9ebb",
+  "sha256": "fa055dbf9ebbe4cc24459d5ab179fe13efbc315f0d5ed83ea0752480cc868ce9",
+  "kind": "notes",
+  "course_id": "HSX37",
+  "label": "HSX37 notes",
+  "pages": 12
+ },
+ {
+  "id": "src_fc718bf8f6bb",
+  "sha256": "fc718bf8f6bb5b316b30c33dbe3923900f72d62c149c60fd615c04adc5949032",
+  "kind": "notes",
+  "course_id": "HSX41",
+  "label": "HSX41 notes",
+  "pages": 6
+ },
+ {
   "id": "src_fcd6f5798732",
   "sha256": "fcd6f5798732663b5a02f03527efaa988d8b733eac82454635603468f45510b6",
   "kind": "exam_paper",
@@ -1054,5 +1894,21 @@
   "course_id": "HSX38",
   "label": "HSX38 notes",
   "pages": 21
+ },
+ {
+  "id": "src_fde376171f09",
+  "sha256": "fde376171f099e74ed5a4ef53a6493193890a8a75e464a4a93d06da5e403dc85",
+  "kind": "notes",
+  "course_id": "HSX42",
+  "label": "HSX42 notes",
+  "pages": 7
+ },
+ {
+  "id": "src_fefb287016a4",
+  "sha256": "fefb287016a4da0ddf866447dc7e902f42995e6e634378b4b5e423ad94d9bccf",
+  "kind": "notes",
+  "course_id": "HSX36",
+  "label": "HSX36 notes",
+  "pages": 8
  }
 ]

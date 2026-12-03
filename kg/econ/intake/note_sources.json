@@ -1,0 +1,26 @@
+[
+ {
+  "id": "src_20d413ecbdf2",
+  "sha256": "20d413ecbdf2bed95bd44f2f1ee93d0cd754227c14aac9aae6d0de378d5d7cbb",
+  "kind": "notes",
+  "course_id": "HSX05",
+  "label": "HSX05 notes",
+  "pages": 74
+ },
+ {
+  "id": "src_5808f71f380d",
+  "sha256": "5808f71f380d69d74d1d3105c77c32cbe61c53de5bf3c03f5294b94ba7a809eb",
+  "kind": "notes",
+  "course_id": "HSX40",
+  "label": "HSX40 notes",
+  "pages": 10
+ },
+ {
+  "id": "src_839cf1685e55",
+  "sha256": "839cf1685e55d223fe2cb462213251aad00ebfe546f919850d553940b38ef914",
+  "kind": "notes",
+  "course_id": "HSX18",
+  "label": "HSX18 notes",
+  "pages": 20
+ }
+]

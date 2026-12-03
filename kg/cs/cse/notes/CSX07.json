@@ -7556,5 +7556,852 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_csx07_3e7768_d70682eb",
+  "course_id": "CSX07",
+  "from_source": "src_3e7768abb6c0",
+  "title": "Software layers and levels of program code",
+  "pages": [
+   21,
+   22
+  ],
+  "covers": [
+   {
+    "skill": "assembly_basics",
+    "w": 0.4
+   },
+   {
+    "skill": "instruction_codes_formats",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_3e7768_dade9431",
+  "course_id": "CSX07",
+  "from_source": "src_3e7768abb6c0",
+  "title": "Hardware components inside a computer",
+  "pages": [
+   23,
+   24,
+   25,
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "von_neumann_components",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_3e7768_ce1786cf",
+  "course_id": "CSX07",
+  "from_source": "src_3e7768abb6c0",
+  "title": "Volatile and non-volatile storage",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "memory_hierarchy",
+    "w": 0.5
+   },
+   {
+    "skill": "ram_rom_types",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_3e7768_b98b8fdf",
+  "course_id": "CSX07",
+  "from_source": "src_3e7768abb6c0",
+  "title": "Defining and measuring performance",
+  "pages": [
+   37,
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "cpu_performance_power",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_5864d17f",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Locality and the memory hierarchy",
+  "pages": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "covers": [
+   {
+    "skill": "memory_hierarchy",
+    "w": 0.6
+   },
+   {
+    "skill": "cache_memory",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_68c2b96d",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "DRAM technology and generations",
+  "pages": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "covers": [
+   {
+    "skill": "ram_rom_types",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_6d3115ac",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Flash and disk storage characteristics",
+  "pages": [
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "covers": [
+   {
+    "skill": "memory_hierarchy",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_a216ecd3",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Cache lookup and direct mapping",
+  "pages": [
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "cache_mapping",
+    "w": 0.5
+   },
+   {
+    "skill": "cache_basics",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_6ea86ee9",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Address fields and block size",
+  "pages": [
+   26,
+   27,
+   28
+  ],
+  "covers": [
+   {
+    "skill": "cache_basics",
+    "w": 0.5
+   },
+   {
+    "skill": "cache_mapping",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_f6af15be",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Intrinsity FastMATH cache example",
+  "pages": [
+   33,
+   34
+  ],
+  "covers": [
+   {
+    "skill": "cache_memory",
+    "w": 0.5
+   },
+   {
+    "skill": "cache_mapping",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_0363cd40",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Cache performance, stalls and AMAT",
+  "pages": [
+   35,
+   36,
+   37,
+   38,
+   39
+  ],
+  "covers": [
+   {
+    "skill": "amat",
+    "w": 0.5
+   },
+   {
+    "skill": "cache_memory",
+    "w": 0.2
+   },
+   {
+    "skill": "cpu_performance_power",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_92fdf087",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Associative caches and set search",
+  "pages": [
+   40,
+   41
+  ],
+  "covers": [
+   {
+    "skill": "cache_mapping",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_a462acdd",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Associativity spectrum and worked example",
+  "pages": [
+   42,
+   43,
+   44
+  ],
+  "covers": [
+   {
+    "skill": "cache_mapping",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_abdb9893",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Associativity tradeoffs and replacement policy",
+  "pages": [
+   45,
+   46,
+   47
+  ],
+  "covers": [
+   {
+    "skill": "cache_replacement",
+    "w": 0.6
+   },
+   {
+    "skill": "cache_mapping",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_f604510c",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "CPU datapath overview and multiplexers",
+  "pages": [
+   52,
+   53,
+   54,
+   55,
+   56,
+   57
+  ],
+  "covers": [
+   {
+    "skill": "single_cycle_datapath",
+    "w": 0.6
+   },
+   {
+    "skill": "mux_demux",
+    "w": 0.2
+   },
+   {
+    "skill": "performance_metrics",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_83856988",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Logic design basics and combinational elements",
+  "pages": [
+   58,
+   59
+  ],
+  "covers": [
+   {
+    "skill": "logic_gates",
+    "w": 0.5
+   },
+   {
+    "skill": "mux_demux",
+    "w": 0.3
+   },
+   {
+    "skill": "adders_subtractors",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_f7290724",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Sequential elements and clocking methodology",
+  "pages": [
+   60,
+   61,
+   62
+  ],
+  "covers": [
+   {
+    "skill": "latches_flipflops",
+    "w": 0.4
+   },
+   {
+    "skill": "registers_shift_registers",
+    "w": 0.3
+   },
+   {
+    "skill": "sequential_timing",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_e75f98ab",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Building the single-cycle datapath",
+  "pages": [
+   63,
+   64,
+   65,
+   66
+  ],
+  "covers": [
+   {
+    "skill": "single_cycle_datapath",
+    "w": 0.6
+   },
+   {
+    "skill": "mips_arithmetic_memory",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_51551259",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Branch datapath and full single-cycle datapath",
+  "pages": [
+   67,
+   68,
+   69,
+   70,
+   71
+  ],
+  "covers": [
+   {
+    "skill": "single_cycle_datapath",
+    "w": 0.6
+   },
+   {
+    "skill": "mips_branches_procedures",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_bb9caba5",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "ALU control and main control unit",
+  "pages": [
+   72,
+   73,
+   74,
+   75
+  ],
+  "covers": [
+   {
+    "skill": "hardwired_control",
+    "w": 0.6
+   },
+   {
+    "skill": "alu_design",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_9c9c0eb8",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Control signals for R, load and branch",
+  "pages": [
+   76,
+   77,
+   78
+  ],
+  "covers": [
+   {
+    "skill": "single_cycle_datapath",
+    "w": 0.6
+   },
+   {
+    "skill": "mips_arithmetic_memory",
+    "w": 0.2
+   },
+   {
+    "skill": "mips_branches_procedures",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_9d90eaab",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Implementing jump instructions",
+  "pages": [
+   79,
+   80
+  ],
+  "covers": [
+   {
+    "skill": "mips_instruction_formats",
+    "w": 0.6
+   },
+   {
+    "skill": "single_cycle_datapath",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_dae3a833",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Pipelining basics, speedup and ISA design",
+  "pages": [
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87
+  ],
+  "covers": [
+   {
+    "skill": "pipeline_basics",
+    "w": 0.8
+   },
+   {
+    "skill": "performance_metrics",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_51a1b5ac",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Hazard types and structural hazards",
+  "pages": [
+   88,
+   89
+  ],
+  "covers": [
+   {
+    "skill": "structural_hazards",
+    "w": 0.4
+   },
+   {
+    "skill": "data_hazards_forwarding",
+    "w": 0.3
+   },
+   {
+    "skill": "control_hazards_branch_prediction",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_4a49094c",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Data hazards, forwarding and code scheduling",
+  "pages": [
+   90,
+   91,
+   92,
+   93
+  ],
+  "covers": [
+   {
+    "skill": "data_hazards_forwarding",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_afc8a9_a8f89ace",
+  "course_id": "CSX07",
+  "from_source": "src_afc8a9d9cbf8",
+  "title": "Control hazards and branch prediction",
+  "pages": [
+   94,
+   95,
+   96,
+   97,
+   98,
+   99
+  ],
+  "covers": [
+   {
+    "skill": "control_hazards_branch_prediction",
+    "w": 0.8
+   },
+   {
+    "skill": "pipeline_basics",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_264584_f0793cd5",
+  "course_id": "CSX07",
+  "from_source": "src_26458487b007",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "hamming_code",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_495b27_1d8cfc3b",
+  "course_id": "CSX07",
+  "from_source": "src_495b273e2817",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "counters",
+    "w": 0.5
+   },
+   {
+    "skill": "addressing_modes",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_695a74_d7c7435b",
+  "course_id": "CSX07",
+  "from_source": "src_695a74fa68af",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cpu_performance_power",
+    "w": 0.5
+   },
+   {
+    "skill": "signed_number_representation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_94b8f7_77e69491",
+  "course_id": "CSX07",
+  "from_source": "src_94b8f795104d",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "counters",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_d79923_cc1f1fc0",
+  "course_id": "CSX07",
+  "from_source": "src_d7992377a7c7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "espresso_heuristic",
+    "w": 0.5
+   },
+   {
+    "skill": "quine_mccluskey",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_debdee_83b0134e",
+  "course_id": "CSX07",
+  "from_source": "src_debdeea6ad99",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "comparators",
+    "w": 0.5
+   },
+   {
+    "skill": "cache_memory",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx07_fb0e5c_e756033b",
+  "course_id": "CSX07",
+  "from_source": "src_fb0e5c7920b1",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "quine_mccluskey",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

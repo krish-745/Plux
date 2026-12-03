@@ -222,6 +222,19 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
                 progs[c].add(p["program_id"])
     qtext, ntext, answers = _text("questions"), _text("notes"), _text("answers")
     ntext.update(bank_notes()[2])
+    recovered = {note["id"] for path, notes in nfiles.items() if path.startswith("intake/notes/")
+                 for note in notes}
+    if recovered:
+        for graph_name in (GRAPH, "common") if GRAPH in ("cs", "me", "econ") else (GRAPH,):
+            seed_notes = HERE.parent / "seed_data" / "kg" / graph_name / "kg_notes.json"
+            with seed_notes.open(encoding="utf-8") as stream:
+                for line in stream:
+                    if line.startswith("{"):
+                        row = json.loads(line.rstrip().rstrip(","))
+                        if row["id"] in recovered:
+                            ntext[row["id"]] = row["note_text"]
+        if not recovered <= ntext.keys():
+            raise ValueError("Recovered note text is missing from the seed")
     # The raw CS build includes common; load() filters rows already loaded there.
     bank = bank_items(include_common=GRAPH == "cs")
     hint = hints()
@@ -315,7 +328,8 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
         for r in f["resources"]:
             nodes.append((r["id"], "resource", "external"))
             resources_r.append((r["id"], r["title"], r["role"], r.get("ord"), r.get("url"), r.get("licence"),
-                                sha_of.get(r.get("from_source")), r.get("solution_sha256"), rtext.get(r["id"]), r.get("duration_s")))
+                                sha_of.get(r.get("from_source")), r.get("solution_sha256"), rtext.get(r["id"]), r.get("duration_s"),
+                                r.get("nc"), r.get("attribution")))
             edges[(r["id"], c["id"], "part_of")] = None
             for cv in r["covers"]:
                 edges[(r["id"], cv["skill"], "covers")] = cv["w"]
@@ -400,7 +414,7 @@ def load(conn, data, sources, reset=False, *, commit=True):
     copy("kg_hints", ("question_id", "nudge", "step"), data.get("hints", []))
     copy("kg_notes", ("id", "name", "document_id", "pages", "note_text"), [(r[0], r[1], doc_of[r[2]], *r[3:]) for r in data["notes"]])
     by_sha = {s["sha256"]: doc[s["sha256"]] for s in sources}
-    copy("kg_resources", ("id", "name", "role", "ord", "url", "licence", "document_id", "solution_sha256", "summary", "duration_s"),
+    copy("kg_resources", ("id", "name", "role", "ord", "url", "licence", "document_id", "solution_sha256", "summary", "duration_s", "nc", "attribution"),
          [(*r[:6], by_sha.get(r[6]), *r[7:]) for r in data.get("resources", [])])
     copy("kg_edges", ("src", "dst", "type", "w"), data["edges"])
     if WORK.parent.is_dir():  # page-level parts of grouped notes (kg/note_parts.py), from the pipeline's chunk folders
@@ -461,10 +475,10 @@ SEED_TABLES = [  # (table, export query, columns on import); order respects the 
     ("kg_note_parts", 'SELECT note_id, ord, pages, part_text FROM kg_note_parts WHERE note_id IN {own}'
                       ' ORDER BY note_id COLLATE "C", ord',
      "note_id, ord, pages, part_text"),
-    ("kg_resources", "SELECT r.id, r.name, d.sha256, r.role, r.ord, r.url, r.licence, r.solution_sha256, r.summary, r.duration_s"
+    ("kg_resources", "SELECT r.id, r.name, d.sha256, r.role, r.ord, r.url, r.licence, r.solution_sha256, r.summary, r.duration_s, r.nc, r.attribution"
                      ' FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id'
                      ' WHERE r.id IN {own} ORDER BY r.id COLLATE "C"',
-     "id, name, sha256, role, ord, url, licence, solution_sha256, summary, duration_s"),
+     "id, name, sha256, role, ord, url, licence, solution_sha256, summary, duration_s, nc, attribution"),
     ("kg_edges", "SELECT src, dst, type, w FROM kg_edges WHERE graph = '{g}' AND src NOT IN (SELECT id FROM kg_nodes"
                  " WHERE origin = 'upload')"
                  ' ORDER BY type COLLATE "C", src COLLATE "C", dst COLLATE "C"', "src, dst, type, w"),
@@ -555,9 +569,9 @@ def load_seed(conn, path=SEED, reset=False, only=None, *, commit=True):
     blocks = read_seed(path)
     graphs = [g for g in SEED_ORDER if g in blocks and (only is None or g in only)]
     if reset:
+        _clear_uploads(conn, graphs)  # first: it finds the uploads by their notes' graphs, which _clear deletes
         for g in reversed(graphs):  # cs and me go before the common they sit on
             _clear(conn, True, g)
-        _clear_uploads(conn, graphs)
     counts = {}
     for g in graphs:
         _clear(conn, False, g)
@@ -1095,18 +1109,38 @@ def stamp(conn, graphs, path=SEED):
 
 
 def _clear_uploads(conn, graphs):
-    """A reset gives back exactly the seed (PS section 6): live uploads into these graphs go with their nodes (_clear),
-    and so do their upload rows and documents. A reset of every graph also empties the upload log and the model cache."""
+    """A reset gives back exactly the seed (PS section 6). Every live upload that wrote into one of these graphs is
+    undone whole, in every graph it touched (all or nothing per upload), then its row goes. An upload document is
+    deleted only when nothing references it: kg_question_sources and kg_resources point at documents with no ON DELETE,
+    so deleting a cited one would abort the reset. A reset of every graph also empties the upload log and the model
+    cache."""
     if not conn.execute("SELECT to_regclass('kg_uploads') IS NOT NULL").fetchone()[0]:
         return  # a database from before migration 015
-    if set(graphs) >= set(SEED_ORDER):
-        conn.execute("DELETE FROM kg_uploads")
-        conn.execute("DELETE FROM kg_llm_cache")
+    full = set(graphs) >= set(SEED_ORDER)
+    has_graphs = conn.execute("SELECT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_name = 'kg_uploads'"
+                              " AND column_name = 'graphs')").fetchone()[0]
+    if full:
+        ups = conn.execute("SELECT id, document_id FROM kg_uploads").fetchall()
     else:
-        conn.execute("DELETE FROM kg_uploads WHERE graph = ANY(%s)", (list(graphs),))
+        by_graphs = "OR u.graphs && %(g)s::text[]" if has_graphs else ""
+        ups = conn.execute(f"""SELECT u.id, u.document_id FROM kg_uploads u WHERE u.graph = ANY(%(g)s)
+                               {by_graphs}
+                               OR EXISTS (SELECT 1 FROM kg_notes n JOIN kg_nodes k ON k.id = n.id
+                                          WHERE n.document_id = u.document_id AND k.graph = ANY(%(g)s))""",
+                           {"g": list(graphs)}).fetchall()
+    docs = [d for _, d in ups if d]
+    if docs:
+        conn.execute("""DELETE FROM kg_nodes WHERE origin = 'upload'
+                        AND id IN (SELECT id FROM kg_notes WHERE document_id = ANY(%s))""", (docs,))
+    if ups:
+        conn.execute("DELETE FROM kg_uploads WHERE id = ANY(%s)", ([u for u, _ in ups],))
+    if full:
+        conn.execute("DELETE FROM kg_llm_cache")
     conn.execute("""DELETE FROM documents d WHERE d.bucket = 'admin_upload'
                     AND NOT EXISTS (SELECT 1 FROM kg_notes WHERE document_id = d.id)
-                    AND NOT EXISTS (SELECT 1 FROM kg_uploads WHERE document_id = d.id)""")
+                    AND NOT EXISTS (SELECT 1 FROM kg_uploads WHERE document_id = d.id)
+                    AND NOT EXISTS (SELECT 1 FROM kg_question_sources WHERE document_id = d.id)
+                    AND NOT EXISTS (SELECT 1 FROM kg_resources WHERE document_id = d.id)""")
 
 
 def _load_block(conn, sections):

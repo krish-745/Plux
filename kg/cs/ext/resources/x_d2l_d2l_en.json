@@ -2832,6 +2832,375 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_02b59c319786",
+   "title": "probability",
+   "role": "teach",
+   "ord": 164,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_preliminaries/probability.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_02b59c319786",
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.35
+    },
+    {
+     "skill": "bayes_decision_theory",
+     "w": 0.3
+    },
+    {
+     "skill": "probabilistic_graphical_models",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_081422a2ae56",
+   "title": "sequence",
+   "role": "teach",
+   "ord": 191,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recurrent-neural-networks/sequence.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_081422a2ae56",
+   "covers": [
+    {
+     "skill": "rnn_nlp_applications",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c3375a1d08e",
+   "title": "kaggle dog",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_computer-vision/kaggle-dog.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0c3375a1d08e",
+   "covers": [
+    {
+     "skill": "transfer_learning_vision",
+     "w": 0.6
+    },
+    {
+     "skill": "cnn_architectures",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17890a444930",
+   "title": "index",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_optimization/index.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_17890a444930",
+   "covers": [
+    {
+     "skill": "adaptive_lr_methods",
+     "w": 0.5
+    },
+    {
+     "skill": "stochastic_gradient_descent",
+     "w": 0.3
+    },
+    {
+     "skill": "momentum_nag",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a20e3df0b12",
+   "title": "key value",
+   "role": "teach",
+   "ord": 204,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/contrib/key-value.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3a20e3df0b12",
+   "covers": [
+    {
+     "skill": "attention_in_generative_models",
+     "w": 0.6
+    },
+    {
+     "skill": "transformer_blocks",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6de8c8124497",
+   "title": "bi rnn",
+   "role": "teach",
+   "ord": 177,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recurrent-modern/bi-rnn.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6de8c8124497",
+   "covers": [
+    {
+     "skill": "gru",
+     "w": 0.5
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77647fac8fb8",
+   "title": "rnn concise",
+   "role": "teach",
+   "ord": 188,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recurrent-neural-networks/rnn-concise.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_77647fac8fb8",
+   "covers": [
+    {
+     "skill": "rnn_nlp_applications",
+     "w": 0.4
+    },
+    {
+     "skill": "lstm",
+     "w": 0.3
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8aef74ffb42b",
+   "title": "kaggle cifar10",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_computer-vision/kaggle-cifar10.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8aef74ffb42b",
+   "covers": [
+    {
+     "skill": "cnn_architectures",
+     "w": 0.5
+    },
+    {
+     "skill": "data_augmentation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8e4a4c470f04",
+   "title": "bahdanau attention",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_attention-mechanisms-and-transformers/bahdanau-attention.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8e4a4c470f04",
+   "covers": [
+    {
+     "skill": "x_encoder_decoder",
+     "w": 0.5
+    },
+    {
+     "skill": "rnn_nlp_applications",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b71d99c04c00",
+   "title": "beam search",
+   "role": "teach",
+   "ord": 176,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recurrent-modern/beam-search.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b71d99c04c00",
+   "covers": [
+    {
+     "skill": "natural_language_generation",
+     "w": 0.6
+    },
+    {
+     "skill": "x_decoding_greedy_top_k_top_p_temperature",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0351749ef23",
+   "title": "index",
+   "role": "teach",
+   "ord": 159,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_preliminaries/index.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c0351749ef23",
+   "covers": [
+    {
+     "skill": "tensors_vectorization",
+     "w": 0.25
+    },
+    {
+     "skill": "data_transformation_normalization",
+     "w": 0.2
+    },
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.15
+    },
+    {
+     "skill": "second_order_taylor_view",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c276cadb3d8f",
+   "title": "index",
+   "role": "teach",
+   "ord": 207,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/index.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c276cadb3d8f",
+   "covers": [
+    {
+     "skill": "backpropagation",
+     "w": 0.3333333333333333
+    },
+    {
+     "skill": "loss_functions",
+     "w": 0.3333333333333333
+    },
+    {
+     "skill": "x_neural_network_basics_perceptron",
+     "w": 0.3333333333333333
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd97e55d12bf",
+   "title": "kaggle house price",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_multilayer-perceptrons/kaggle-house-price.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_cd97e55d12bf",
+   "covers": [
+    {
+     "skill": "dm_prediction_regression",
+     "w": 0.4
+    },
+    {
+     "skill": "regularization_l1_l2",
+     "w": 0.3
+    },
+    {
+     "skill": "model_selection_criteria",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eac7791ce477",
+   "title": "deep rnn",
+   "role": "teach",
+   "ord": 178,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recurrent-modern/deep-rnn.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_eac7791ce477",
+   "covers": [
+    {
+     "skill": "lstm",
+     "w": 0.4
+    },
+    {
+     "skill": "rnn_bptt",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_efc5b49c9af5",
+   "title": "rnn scratch",
+   "role": "teach",
+   "ord": 189,
+   "url": "https://github.com/d2l-ai/d2l-en/blob/23d7a5aecceee57d1292c56e90cce307f183bb0a/chapter_recurrent-neural-networks/rnn-scratch.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_efc5b49c9af5",
+   "covers": [
+    {
+     "skill": "rnn_bptt",
+     "w": 0.5
+    },
+    {
+     "skill": "rnn_nlp_applications",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

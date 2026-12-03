@@ -1,0 +1,128 @@
+{
+ "course": {
+  "id": "me_x_reconciled_source_references",
+  "name": "Attributed source references"
+ },
+ "resources": [
+  {
+   "id": "me_r_80720b51e46d",
+   "title": "2 Linear Regression",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 15.071 The Analytics Edge, Spring 2017. CC BY-NC-SA 4.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dav_multiple_regression",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_8872c0bc4020",
+   "title": "Graph traversal",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/Graph_traversal",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "level_order_traversal",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_b24d8773268f",
+   "title": "Statistical inference",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://en.wikipedia.org/wiki/Statistical_inference",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "descriptive_statistics",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_adf28419ecd0",
+   "title": "missing data",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/pandas-dev/pandas/blob/2f8a5c46573458a94accaaed8f533b53b49bf4d3/doc/source/user_guide/missing_data.rst",
+   "licence": "BSD-3-Clause",
+   "nc": false,
+   "attribution": "pandas User Guide (repo) (github.com/pandas-dev/pandas), BSD-3-Clause.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "dav_missing_values",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_791d6ceb4313",
+   "title": "Waveguide",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Waveguide",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "waves_2d_3d",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "me_r_e5ab6c0515de",
+   "title": "Data visualization",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikipedia.org/wiki/Data_visualization",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "descriptive_statistics",
+     "w": 1.0
+    }
+   ]
+  }
+ ]
+}

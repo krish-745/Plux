@@ -52,7 +52,8 @@ def test_seed_is_anonymous(graph):
 
 
 def json_counts():
-    from build import build, graph_files, load_items
+    from build import build, graph_files, load_items, prune_shared
+    from ext import load_resources
     from load_pg import rows
     kg = REPO / "kg" / "cs"
     courses = [json.loads(p.read_text(encoding="utf-8")) for p in graph_files("*/courses/*.json", kg).values()]  # with kg/common
@@ -60,10 +61,19 @@ def json_counts():
     assert not errors
     programs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(kg.glob("*/program.json"))]
     sources, qfiles, nfiles = load_items()
+    common_intake = {note["id"] for path, notes in nfiles.items()
+                     if path.startswith("intake/notes/common_") for note in notes}
+    prune_shared(qfiles, nfiles, {n["id"] for n in graph["nodes"] if n["is_leaf"]})
     goals = json.loads((kg / "goals.json").read_text(encoding="utf-8")) if (kg / "goals.json").exists() else []
     d = rows(courses, graph, programs, sources, qfiles, nfiles, goals)
-    return {"kg_nodes": len(d["nodes"]), "kg_edges": len(d["edges"]), "kg_skills": len(d["skills"]),
-            "kg_questions": len(d["questions"]), "kg_notes": len(d["notes"]), "kg_goals": len(d["goals"]),
+    other_common_notes = common_intake - {row[0] for row in d["notes"]}
+    shared_catalogues = load_resources(kg.parent / "common")
+    shared_resources = [r for catalogue in shared_catalogues.values() for r in catalogue["resources"]]
+    shared_nodes = len(shared_catalogues) + len(shared_resources)
+    shared_edges = sum(1 + len(r["covers"]) for r in shared_resources)
+    return {"kg_nodes": len(d["nodes"]) + len(other_common_notes) + shared_nodes,
+            "kg_edges": len(d["edges"]) + shared_edges, "kg_skills": len(d["skills"]),
+            "kg_questions": len(d["questions"]), "kg_notes": len(d["notes"]) + len(other_common_notes), "kg_goals": len(d["goals"]),
             "kg_programme_slots": len(d["slots"])}
 
 
@@ -88,8 +98,9 @@ def test_seed_has_slots_and_ltpc():
     want = {(p["program_id"], s, c) for p in every for s, cs in p["electives"].items() for c in cs}
     assert slots | slot_set("me") | slot_set("econ") == want
     assert not section("common", "kg_programme_slots")
-    ltpc = {r["id"]: r["ltpc"] for g in ("cs", "me", "econ", "common") for r in section(g, "kg_courses")}
-    assert ltpc["CSX29"] == "3-0-0-3" and all(v is not None for k, v in ltpc.items() if not k.startswith(("x_", "des_", "fnd_")))
+    ltpc = {r["id"]: r["ltpc"] for g in ("cs", "me", "econ", "common") for r in section(g, "kg_courses")
+            if r["course_type"] != "External"}
+    assert ltpc["CSX29"] == "3-0-0-3" and all(v is not None for v in ltpc.values())
 
 
 def test_seeds_share_a_database(test_dsn):

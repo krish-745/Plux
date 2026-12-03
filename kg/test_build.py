@@ -302,7 +302,9 @@ class RealItems(unittest.TestCase):
         graph, _, _, _ = build(courses)
         leaf_ids = {n["id"] for n in graph["nodes"] if n["is_leaf"]}
         sources, qfiles, nfiles = load_items()
-        self.assertEqual(check_items(sources, qfiles, nfiles, leaf_ids, {"tech-lead", "product-lead", "tech-1"}), [])
+        from build import prune_shared
+        _, partial = prune_shared(qfiles, nfiles, leaf_ids)
+        self.assertEqual(check_items(sources, qfiles, nfiles, leaf_ids, {"tech-lead", "product-lead", "tech-1"}, partial), [])
 
 
 if __name__ == "__main__":

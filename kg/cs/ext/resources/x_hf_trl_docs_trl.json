@@ -796,6 +796,37 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_a7967c9395d5",
+   "title": "index",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/huggingface/trl/blob/8ad18ec1b6493b85cf9fffbd87d376767ceb8611/docs/source/index.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_a7967c9395d5",
+   "covers": [
+    {
+     "skill": "llm_finetuning",
+     "w": 0.4
+    },
+    {
+     "skill": "x_fine_tuning_sft",
+     "w": 0.2
+    },
+    {
+     "skill": "x_fine_tuning_dpo",
+     "w": 0.2
+    },
+    {
+     "skill": "x_fine_tuning_rlhf",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

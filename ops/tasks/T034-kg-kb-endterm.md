@@ -11,6 +11,8 @@ updated: 2026-11-30
 ---
 # T034: The knowledge graph and base for six deep goals
 
+> **Product decision, 2026-12-03:** The available data is the complete data set for the final product knowledge graph. Proceed with it; do not wait for T124, a new approved source list, T041 collection or any additional data. References below to collecting new sources or campus data are superseded. Preserve applicable source, licence and privacy restrictions.
+
 **Why:**
 - The knowledge base is 15% of the score: accurate, complete, consistent, current, traceable.
 - The product lead raised Quant, Designer (UX, UI, AX), Founder and the GATE route to Deep, and UPSC and MS abroad to Strong (`02` §2.3, `03g`).
@@ -32,7 +34,7 @@ updated: 2026-11-30
 
 **B. Goal graphs for the deep goals:**
 
-**Inputs.** The card-by-card source map is `docs/sources/deep-goals/source-map.yaml`. It lists, for each card, its learn, prove and mock sources, its proof type, and the generation specs (`gen:`) for gaps. T041 (stream 3) collects the outside sources and hands over the manifest and coverage.md. This task:
+**Inputs.** The card-by-card source map is `docs/sources/deep-goals/source-map.yaml`. It lists, for each card, its learn, prove and mock sources, its proof type, and the generation specs (`gen:`) for gaps. Use the sources already available; T041 collection and its hand-off are not prerequisites. This task:
 - loads them;
 - builds every `gen:` spec in `bank/families/`, each with a code-checked key or a planted list (STU-01);
 - adds the 16 `proposed` cards once the product lead freezes them.

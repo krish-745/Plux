@@ -34,5 +34,9 @@
 {"id":"MEX59","name":"Summer Internship","course_code":"MEX59","programmes":["me"],"semester":7,"course_type":"Core","credits":3,"has_lab":true,"url":null,"licence":null,"ltpc":"0-0-12-3","summer":true},
 {"id":"MEX60","name":"Project - I","course_code":"MEX60","programmes":["me"],"semester":7,"course_type":"Core","credits":6,"has_lab":true,"url":null,"licence":null,"ltpc":"0-0-12-6","summer":false},
 {"id":"MEX61","name":"Project - II","course_code":"MEX61","programmes":["me"],"semester":8,"course_type":"Core","credits":8,"has_lab":true,"url":null,"licence":null,"ltpc":"0-0-16-8","summer":false},
-{"id":"MEX62","name":"Industrial Automation","course_code":"MEX62","programmes":["me"],"semester":7,"course_type":"DE","credits":3,"has_lab":false,"url":null,"licence":null,"ltpc":"3-0-0-3","summer":false}
+{"id":"MEX62","name":"Industrial Automation","course_code":"MEX62","programmes":["me"],"semester":7,"course_type":"DE","credits":3,"has_lab":false,"url":null,"licence":null,"ltpc":"3-0-0-3","summer":false},
+{"id":"me_x_attributed_source_references","name":"Attributed source references","course_code":"me_x_attributed_source_references","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false},
+{"id":"me_x_reconciled_source_references","name":"Attributed source references","course_code":"me_x_reconciled_source_references","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false},
+{"id":"me_x_manual_source_references","name":"Attributed source references","course_code":"me_x_manual_source_references","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false},
+{"id":"me_x_more_v2_source_references","name":"Attributed source references","course_code":"me_x_more_v2_source_references","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false}
 ]

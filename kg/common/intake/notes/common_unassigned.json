@@ -1,0 +1,124 @@
+[
+ {
+  "id": "n_common_unassigned_049e61_81683c07",
+  "course_id": null,
+  "from_source": "src_049e61795313",
+  "title": "SDE Skills",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "x_sequence_diagrams",
+    "w": 0.333333
+   },
+   {
+    "skill": "x_space_time_trade_offs",
+    "w": 0.333333
+   },
+   {
+    "skill": "x_trees_and_bst_serialization",
+    "w": 0.333333
+   }
+  ],
+  "review": {
+   "status": "proposed"
+  }
+ },
+ {
+  "id": "n_common_unassigned_049e61_1498b846",
+  "course_id": null,
+  "from_source": "src_049e61795313",
+  "title": "AI-ML Engineering",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "x_eigenvalues_eigenvectors",
+    "w": 0.333333
+   },
+   {
+    "skill": "x_matrix_multiplication",
+    "w": 0.333333
+   },
+   {
+    "skill": "x_vectors_and_matrices",
+    "w": 0.333333
+   }
+  ],
+  "review": {
+   "status": "proposed"
+  }
+ },
+ {
+  "id": "n_common_unassigned_8aaa0f_e893c6f4",
+  "course_id": null,
+  "from_source": "src_8aaa0fde9b08",
+  "title": "untitled",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "political_economy_corruption",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed"
+  }
+ },
+ {
+  "id": "n_common_unassigned_a7d4c7_81683c07",
+  "course_id": null,
+  "from_source": "src_a7d4c7b7f1db",
+  "title": "SDE Skills",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "x_sequence_diagrams",
+    "w": 0.333333
+   },
+   {
+    "skill": "x_space_time_trade_offs",
+    "w": 0.333333
+   },
+   {
+    "skill": "x_trees_and_bst_serialization",
+    "w": 0.333333
+   }
+  ],
+  "review": {
+   "status": "proposed"
+  }
+ },
+ {
+  "id": "n_common_unassigned_a7d4c7_569a9dfe",
+  "course_id": null,
+  "from_source": "src_a7d4c7b7f1db",
+  "title": "AI-ML Engineering",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "x_eigenvalues_eigenvectors",
+    "w": 0.333333
+   },
+   {
+    "skill": "x_matrix_multiplication",
+    "w": 0.333333
+   },
+   {
+    "skill": "x_vectors_and_matrices",
+    "w": 0.333333
+   }
+  ],
+  "review": {
+   "status": "proposed"
+  }
+ }
+]

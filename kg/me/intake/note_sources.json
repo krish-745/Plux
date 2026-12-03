@@ -1,0 +1,18 @@
+[
+ {
+  "id": "src_6434e338efef",
+  "sha256": "6434e338efef84c3ac92a6035ba25be6216f5a6ca50d5b5200c0bd513b04924b",
+  "kind": "notes",
+  "course_id": null,
+  "label": "Course notes",
+  "pages": 11
+ },
+ {
+  "id": "src_931cf4739ae3",
+  "sha256": "931cf4739ae3c16cdac37d1937799d39547594c3d0f6b9eff789de9f3e7268bd",
+  "kind": "notes",
+  "course_id": null,
+  "label": "Course notes",
+  "pages": 54
+ }
+]

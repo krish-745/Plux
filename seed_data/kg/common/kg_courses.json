@@ -76,5 +76,6 @@
 {"id":"PHX05","name":"Fuel Cell Fundamentals","course_code":"PHX05","programmes":["aids","cse","econ","me"],"semester":4,"course_type":"IDE","credits":3,"has_lab":false,"url":null,"licence":null,"ltpc":"3-0-0-3","summer":false},
 {"id":"PHX06","name":"Energy Materials Processing","course_code":"PHX06","programmes":["aids","cse","econ","me"],"semester":5,"course_type":"IDE","credits":3,"has_lab":false,"url":null,"licence":null,"ltpc":"3-0-0-3","summer":false},
 {"id":"PHX07","name":"Mechanics in Physics","course_code":"PHX07","programmes":["aids","cse","econ","me"],"semester":5,"course_type":"IDE","credits":3,"has_lab":false,"url":null,"licence":null,"ltpc":"3-0-0-3","summer":false},
-{"id":"PHX08","name":"Photovoltaics and Fuel Cell Technology","course_code":"PHX08","programmes":["aids","cse","econ","me"],"semester":7,"course_type":"IDE","credits":3,"has_lab":false,"url":null,"licence":null,"ltpc":"3-0-0-3","summer":false}
+{"id":"PHX08","name":"Photovoltaics and Fuel Cell Technology","course_code":"PHX08","programmes":["aids","cse","econ","me"],"semester":7,"course_type":"IDE","credits":3,"has_lab":false,"url":null,"licence":null,"ltpc":"3-0-0-3","summer":false},
+{"id":"common_x_more_v2_source_references","name":"Attributed source references","course_code":"common_x_more_v2_source_references","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false}
 ]

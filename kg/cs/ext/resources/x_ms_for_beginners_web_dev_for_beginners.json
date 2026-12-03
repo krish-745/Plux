@@ -638,6 +638,363 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_139d84987d6b",
+   "title": "README",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/93b9967af14efd43246c713217dad40d7c27c2f5/7-bank-project/api/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_139d84987d6b",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.3
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_27052b4757d3",
+   "title": "README",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/93b9967af14efd43246c713217dad40d7c27c2f5/3-terrarium/solution/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_27052b4757d3",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.3
+    },
+    {
+     "skill": "x_css_flexbox_grid",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34d0c307de46",
+   "title": "README",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/93b9967af14efd43246c713217dad40d7c27c2f5/5-browser-extension/solution/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_34d0c307de46",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_css_flexbox_grid",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b93014e3bc9",
+   "title": "README",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/93b9967af14efd43246c713217dad40d7c27c2f5/7-bank-project/4-state-management/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_3b93014e3bc9",
+   "covers": [
+    {
+     "skill": "x_state_management_redux",
+     "w": 0.5
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6dccbf0be69e",
+   "title": "README",
+   "role": "teach",
+   "ord": 67,
+   "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/93b9967af14efd43246c713217dad40d7c27c2f5/6-space-game/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_6dccbf0be69e",
+   "covers": [
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.4
+    },
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7726db788b99",
+   "title": "README",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/93b9967af14efd43246c713217dad40d7c27c2f5/5-browser-extension/start/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7726db788b99",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.45
+    },
+    {
+     "skill": "x_code_splitting",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7763498fbf8b",
+   "title": "README",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/93b9967af14efd43246c713217dad40d7c27c2f5/7-bank-project/solution/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_7763498fbf8b",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.3
+    },
+    {
+     "skill": "x_node_js_express",
+     "w": 0.25
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_912c335217cc",
+   "title": "README",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/93b9967af14efd43246c713217dad40d7c27c2f5/7-bank-project/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_912c335217cc",
+   "covers": [
+    {
+     "skill": "x_node_js_express",
+     "w": 0.35
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.25
+    },
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9b83a08a4f93",
+   "title": "README",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/93b9967af14efd43246c713217dad40d7c27c2f5/9-chat-project/solution/backend/python/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_9b83a08a4f93",
+   "covers": [
+    {
+     "skill": "x_django_fastapi",
+     "w": 0.4
+    },
+    {
+     "skill": "x_apis_rest",
+     "w": 0.25
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.15
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6233fc55f39",
+   "title": "README",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/93b9967af14efd43246c713217dad40d7c27c2f5/5-browser-extension/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_b6233fc55f39",
+   "covers": [
+    {
+     "skill": "x_html_semantics",
+     "w": 0.35
+    },
+    {
+     "skill": "x_css_flexbox_grid",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc859d042a3a",
+   "title": "README",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/93b9967af14efd43246c713217dad40d7c27c2f5/8-code-editor/1-using-a-code-editor/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bc859d042a3a",
+   "covers": [
+    {
+     "skill": "x_browser_rendering",
+     "w": 0.4
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf42ff5052f9",
+   "title": "SECURITY",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/93b9967af14efd43246c713217dad40d7c27c2f5/SECURITY.md",
+   "licence": "MIT",
+   "from_source": "xsrc_bf42ff5052f9",
+   "covers": [
+    {
+     "skill": "software_reliability",
+     "w": 0.4
+    },
+    {
+     "skill": "unix_filesystem_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de1f8b9f06f4",
+   "title": "README",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/93b9967af14efd43246c713217dad40d7c27c2f5/quiz-app/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_de1f8b9f06f4",
+   "covers": [
+    {
+     "skill": "testing_levels",
+     "w": 0.35
+    },
+    {
+     "skill": "x_html_semantics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e54d573f7071",
+   "title": "README",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/93b9967af14efd43246c713217dad40d7c27c2f5/memory-game/README.md",
+   "licence": "MIT",
+   "from_source": "xsrc_e54d573f7071",
+   "covers": [
+    {
+     "skill": "x_react_next_js_hooks",
+     "w": 0.45
+    },
+    {
+     "skill": "x_code_splitting",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f340cbf7c82c",
+   "title": "assignment",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/microsoft/Web-Dev-For-Beginners/blob/93b9967af14efd43246c713217dad40d7c27c2f5/1-getting-started-lessons/1-intro-to-programming-languages/assignment.md",
+   "licence": "MIT",
+   "from_source": "xsrc_f340cbf7c82c",
+   "covers": [
+    {
+     "skill": "data_design",
+     "w": 0.35
+    },
+    {
+     "skill": "x_javascript_and_dom_events",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

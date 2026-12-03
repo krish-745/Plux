@@ -889,6 +889,646 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "des_r_0613dec3b8ba",
+   "title": "an introduction to trust",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/an-introduction-to-trust.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_0613dec3b8ba",
+   "covers": [
+    {
+     "skill": "des_typography_readability",
+     "w": 0.2
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_0daae6b2e15c",
+   "title": "government usability case studies",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/government-usability-case-studies.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_0daae6b2e15c",
+   "covers": [
+    {
+     "skill": "des_user_flows",
+     "w": 0.3
+    },
+    {
+     "skill": "des_research_planning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_19b385c2aa86",
+   "title": "an introduction to analytics",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/an-introduction-to-analytics.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_19b385c2aa86",
+   "covers": [
+    {
+     "skill": "des_task_success_rate",
+     "w": 0.3
+    },
+    {
+     "skill": "des_research_planning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_1a7f524a01c6",
+   "title": "federal plain language guidelines",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/federal-plain-language-guidelines.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_1a7f524a01c6",
+   "covers": [
+    {
+     "skill": "des_typography_readability",
+     "w": 0.3
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_3bb5a3f0a8de",
+   "title": "service delivery transition plan",
+   "role": "teach",
+   "ord": 208,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/service-delivery-transition-plan.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_3bb5a3f0a8de",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_43858e59f100",
+   "title": "an introduction to structured content",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/an-introduction-to-structured-content.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_43858e59f100",
+   "covers": [
+    {
+     "skill": "des_information_architecture",
+     "w": 0.3
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_4423c578db0e",
+   "title": "introduction to federal web standards",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/introduction-to-federal-web-standards.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_4423c578db0e",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.3
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_47369c69b0b2",
+   "title": "how track performance",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/how-track-performance.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_47369c69b0b2",
+   "covers": [
+    {
+     "skill": "des_task_success_rate",
+     "w": 0.3
+    },
+    {
+     "skill": "des_research_planning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_485292b9800e",
+   "title": "digitalgov user experience resources",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/digitalgov-user-experience-resources.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_485292b9800e",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.3
+    },
+    {
+     "skill": "des_research_planning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_585993e28de3",
+   "title": "style guides by government agencies",
+   "role": "teach",
+   "ord": 217,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/style-guides-by-government-agencies.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_585993e28de3",
+   "covers": [
+    {
+     "skill": "des_typography_readability",
+     "w": 0.3
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_590cc1e786f1",
+   "title": "how to build an analytics strategy",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/how-to-build-an-analytics-strategy.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_590cc1e786f1",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.3
+    },
+    {
+     "skill": "des_task_success_rate",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_659f697ee786",
+   "title": "18f research guidelines",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/18f-research-guidelines.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_659f697ee786",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.3
+    },
+    {
+     "skill": "des_recruiting_and_sampling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_6abe2c60d238",
+   "title": "omb circular a11 section 280",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/omb-circular-a11-section-280.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_6abe2c60d238",
+   "covers": [
+    {
+     "skill": "des_task_success_rate",
+     "w": 0.3
+    },
+    {
+     "skill": "des_research_planning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_6b0a484f6c71",
+   "title": "an introduction to search",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/an-introduction-to-search.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_6b0a484f6c71",
+   "covers": [
+    {
+     "skill": "des_information_architecture",
+     "w": 0.3
+    },
+    {
+     "skill": "des_user_flows",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_8ed88fa9a4ab",
+   "title": "an introduction to inclusion",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/an-introduction-to-inclusion.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_8ed88fa9a4ab",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_8f04587fda35",
+   "title": "federal it dashboard",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/federal-it-dashboard.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_8f04587fda35",
+   "covers": [
+    {
+     "skill": "des_task_success_rate",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_995d12cd0857",
+   "title": "customer experience toolkit",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/customer-experience-toolkit.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_995d12cd0857",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.3
+    },
+    {
+     "skill": "des_recruiting_and_sampling",
+     "w": 0.2
+    },
+    {
+     "skill": "des_synthesising_findings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_9d26ff4534e8",
+   "title": "18f de risking guides",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/18f-de-risking-guides.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_9d26ff4534e8",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.2
+    },
+    {
+     "skill": "des_decisions_and_trade_offs",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_9dc93dcd303e",
+   "title": "an introduction to customer experience",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/an-introduction-to-customer-experience.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_9dc93dcd303e",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.3
+    },
+    {
+     "skill": "des_recruiting_and_sampling",
+     "w": 0.2
+    },
+    {
+     "skill": "des_synthesising_findings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_a36e0101f64d",
+   "title": "an introduction to plain language",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/an-introduction-to-plain-language.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_a36e0101f64d",
+   "covers": [
+    {
+     "skill": "des_typography_readability",
+     "w": 0.3
+    },
+    {
+     "skill": "des_content_first_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_b705875571f4",
+   "title": "service delivery project reflection",
+   "role": "teach",
+   "ord": 207,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/service-delivery-project-reflection.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_b705875571f4",
+   "covers": [
+    {
+     "skill": "des_synthesis_and_affinity_mapping",
+     "w": 0.3
+    },
+    {
+     "skill": "des_synthesising_findings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_bbdd0354cdbe",
+   "title": "cdc clear communication index",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/cdc-clear-communication-index.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_bbdd0354cdbe",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.3
+    },
+    {
+     "skill": "des_synthesising_findings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_da1cfb2deae3",
+   "title": "performance gov",
+   "role": "teach",
+   "ord": 188,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/performance-gov.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_da1cfb2deae3",
+   "covers": [
+    {
+     "skill": "des_task_success_rate",
+     "w": 0.3
+    },
+    {
+     "skill": "des_research_planning",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_dcc49bd9c621",
+   "title": "website standards",
+   "role": "teach",
+   "ord": 228,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/website-standards.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_dcc49bd9c621",
+   "covers": [
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.3
+    },
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_de834897d2ca",
+   "title": "how to conduct a project reflection",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/how-to-conduct-a-project-reflection.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_de834897d2ca",
+   "covers": [
+    {
+     "skill": "des_synthesis_and_affinity_mapping",
+     "w": 0.3
+    },
+    {
+     "skill": "des_synthesising_findings",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_dfedb121fb16",
+   "title": "managing research projects remotely",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/managing-research-projects-remotely.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_dfedb121fb16",
+   "covers": [
+    {
+     "skill": "des_research_planning",
+     "w": 0.3
+    },
+    {
+     "skill": "des_research_ops",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_f72f6db64bb7",
+   "title": "do dont table",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/do-dont-table.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_f72f6db64bb7",
+   "covers": [
+    {
+     "skill": "des_inclusive_design",
+     "w": 0.2
+    },
+    {
+     "skill": "des_wcag_guidelines",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "des_r_fe1cb996c4d5",
+   "title": "an introduction to data visualization",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://github.com/GSA/digitalgov.gov/blob/4979583206d90ff1707b097454a9b169ca9e95e4/content/resources/an-introduction-to-data-visualization.md",
+   "licence": "CC0-1.0",
+   "from_source": "xsrc_fe1cb996c4d5",
+   "covers": [
+    {
+     "skill": "des_visual_hierarchy_contrast",
+     "w": 0.3
+    },
+    {
+     "skill": "des_a_case_study_storytelling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }
