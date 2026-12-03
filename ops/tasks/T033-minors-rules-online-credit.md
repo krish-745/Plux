@@ -8,7 +8,7 @@ feeds: [4, 5, 2]
 assigned_by: product-lead
 priority: top
 links: [R-349, R-350, KG-08, Q-HOST]
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 # T033: Minors, open electives, academic rules and online credit as sourced tables
 
@@ -27,7 +27,6 @@ Their output isn't in git.
    - `minor`: minor_id, title, offering_dept, eligible_programmes, excluded_programmes, cgpa_min, min_credits, slots (required and choose-k), earliest_start_sem, max_seats if stated, source, page, as_of.
    - `open_elective` (IDE, HSS, OE): course_code, offering_dept, open_to, excluded_for (own department), slot, semester parity, credits, mode, prerequisites, seats if stated, syllabus_text, learning_objectives.
    - `rule`: rule_id; kind, which is one of credit_min_sem, credit_max_sem, overload_cgpa, minor_cgpa, online_credit_cap, online_credit_allowed_slots, backlog_repeat, graduation_total or attendance; value, unit, applies_to, clause_ref (page and clause), quoted_text, as_of, verified_by.
-   - `online_course`: NPTEL or SWAYAM id, title, weeks, credits recognised (if any), mapped skills, licence, as_of. Fetch it during development and save static files only, with no runtime fetch.
    - On `course`, add mode, course_type (core, DE, IDE or OE, HSS, minor), semester_offered (odd, even, both), the masked source locator and as_of.
 3. **Needs a person, not a script:** check every `rule` value against its quoted clause (about 30) and fill in `verified_by`. If the institute publishes no minor CGPA cut-off, write `not published`. Never guess one. The student or admin then enters it.
 4. Write `sources.csv` under the agreed citation rule (brain `constraints.data.institute`): title, section or page, retrieval date, the snapshot's SHA-256, and the locator with its host masked (`<institute-host>/…`). Real URLs go in the private manifest only. `scripts/anonymity-check.sh` must pass.
@@ -39,7 +38,7 @@ Their output isn't in git.
 - The minor-eligibility twin and PER-01 read the cut-off from a row.
 - DQ-01, DQ-02 and DQ-14 pass on the new tables.
 
-**Not in scope:** new-course processing (on hold), and the data quality suite itself (stream 2, R-347).
+**Not in scope:** new-course processing (on hold), the data quality suite itself (stream 2, R-347), and the `online_course` list (NPTEL or SWAYAM courses), which T041 covers. The online-credit rules stay here, in `rule`.
 
 ## PRD v2 delivery check
 
@@ -63,3 +62,5 @@ Steps 1 to 4 and the hand check are done on `wbs/3.6-rules-tables` (pushed): 14 
 - On the base: `wbs/3.6-rules-on-base` (4e0b313f, from base 420052dc) carries `seed/rules` and `docs/rules/BTech_Ordinance.md`. The sample seed files are untouched.
 - The minor CPI rule type is covered by T199: its loader reads all 14 minors and the 7.5 cut-off from these tables as verified. Once T199 and this branch merge, the twin and PER-01 read the cut-off from a row. That's the last Done-when line.
 - 2026-12-04 (tech-3): the new `course` columns are built as `seed/rules/course_columns.jsonl` (782 rows, 10 hand-checked), pushed on `wbs/3.6-rules-tables` 74d6881e and `wbs/3.6-rules-on-base` 3bc24b17. The kg load is T233 (tech-1).
+- 2026-12-04 (tech-3): elective syllabi are built as `seed/rules/elective_syllabus.jsonl` (objectives, outline, outcomes, prerequisites, mode, assessment and reading). 228 of 279 elective codes have a course page; the other 51 are marked `not published`. 105 rows are flagged for a person to check; they don't block the release. Pushed on `wbs/3.6-rules-tables` a32f8bdf and `wbs/3.6-rules-on-base` 02b9c72e.
+- Left: T199 and this branch merging (the tech lead's yes), then the twin and PER-01 read the cut-off from a row. The kg load is T233 (tech-1).
