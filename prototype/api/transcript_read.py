@@ -135,14 +135,16 @@ def check_rows(raw_rows: list[dict], catalogue: dict[str, dict]) -> list[Row]:
         code, how = match_code(str(r.get("course_code", "")), catalogue)
         credits = r.get("credits")
         name = str(r.get("course_name") or "")
-        if code:
+        if code and how != "near":
             cat = catalogue[code]
             name, credits = cat["title"], float(cat["credits"])
             if how != "exact":
-                notes.append(f"Code read as {r.get('course_code')!r}, matched to {code} ({how}); please check")
+                notes.append(f"Code read as {r.get('course_code')!r}, matched to {code}; please check")
         else:
-            code = str(r.get("course_code", "")).strip().upper()
-            notes.append("Not in our catalogue, please check")
+            # A near code is only a suggestion: keep what was read, never swap in another course's data.
+            suggestion = f" Did you mean {code}?" if code else ""
+            code, how = str(r.get("course_code", "")).strip().upper(), "none"
+            notes.append("Not in our catalogue, please check." + suggestion)
         grade_raw = str(r.get("grade", "")).strip()
         points = grade_to_points(grade_raw)
         if points is None:

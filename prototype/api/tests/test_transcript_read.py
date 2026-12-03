@@ -80,7 +80,7 @@ def test_vision_rows_checked_against_catalogue(monkeypatch):
     cs101, ma101, unknown = r.rows
     assert cs101.credits == 4 and cs101.confidence == "high"  # credits from the catalogue, not the model's 9
     assert ma101.course_code == "MA101" and ma101.confidence == "low" and ma101.result == "pass"
-    assert not unknown.in_catalogue and "Not in our catalogue, please check" in unknown.notes
+    assert not unknown.in_catalogue and unknown.notes[0].startswith("Not in our catalogue")
     assert r.terms_found == [1, 2] and r.missing_terms == [3]
     assert r.prompt_tokens == 1000 and r.cost_usd == pytest.approx(0.002)
 
@@ -128,3 +128,10 @@ def test_garbage_file_falls_back(monkeypatch):
     monkeypatch.delenv("LLM_MODEL", raising=False)
     r = tr.read_transcript(b"not a file", None)
     assert r.route == "type"
+
+
+def test_near_code_is_suggested_not_swapped():
+    (row,) = tr.check_rows([{"term": 1, "course_code": "CS1011", "course_name": "Read Name", "credits": 3,
+                             "grade": "A", "result": "pass"}], {"CS101": {"title": "Other", "credits": "4"}})
+    assert row.course_code == "CS1011" and row.course_name == "Read Name" and row.credits == 3
+    assert not row.in_catalogue and "Did you mean CS101?" in row.notes[0]
