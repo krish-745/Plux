@@ -17,6 +17,8 @@ Run by: ext_orch
 
 **Do:** run them through the existing internal notes and bank pipelines (same OCR rules: exam and PYQ files never leave the machine). Skip ME3101's 8,600 Code_and_Data files and the 393 lab and code files (not teaching text). Hold the 23 `review=yes` files (listed in the gap report §4) until a person checks them in the T208 queue. Run the anonymity check on everything derived (institute and people's names).
 
+**Text and licence (product lead, 3 Dec, later):** no OCR for these files. Use free local text extraction for notes, slides and books, and flag true scans only. The internal zips hold copyrighted textbooks (for example CLRS and two Silberschatz copies under CS Books): every internal Books file gets licence `internal_only`. They never ship in the PS §6 data list and are never quoted at length; if used at all, only as short cited passages, and only once T220 allows it.
+
 **Selection rule (product lead, 3 Dec):** add a file only if it passes the five tests in the gap report §7 (PRD need, fills a gap, best per skill, no near-duplicate, earns its place on the retrieval gold set and bank-linking eval before and after each batch). Skipped files stay in the zips.
 
 **Check first:** a test that the notes count per course rises for every course the zip covers, no `review=yes` file is loaded, and new PYQ items pass G1 and the served-completeness quarantine like any bank version.
