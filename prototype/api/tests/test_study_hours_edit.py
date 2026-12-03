@@ -1,8 +1,6 @@
 """Adobe case 1: a persisted study-hours-only edit at the engine and HTTP boundaries."""
 
 import json
-import sqlite3
-from contextlib import closing
 
 from evals.adobe import receipt
 from experiments.prototype_1_3 import verify
@@ -41,9 +39,8 @@ def test_reducing_study_time_replans_only_the_week(monkeypatch, tmp_path):
                 "replan": {"status": "replanned", "version": version + 1},
             }
 
-            with closing(sqlite3.connect(w.path)) as persisted:
-                row = persisted.execute("SELECT profile_json FROM students WHERE student_id=?", (sid,)).fetchone()
-                profile_json = row[0]
+            row = w.store.db.execute("SELECT profile_json FROM students WHERE student_id=?", (sid,)).fetchone()
+            profile_json = row[0]
             profile = StudentProfile.model_validate_json(profile_json)
             assert profile == original.model_copy(update={"weekly_hours_available": 2.0})
 
@@ -73,17 +70,17 @@ def test_study_hours_only_admin_edit_is_visible_in_the_plan_and_change_card(clie
     sid = "S026"
 
     def persisted(w):
-        with closing(sqlite3.connect(w.path)) as conn:
-            (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id=?", (sid,)).fetchone()
-            ledger = conn.execute(
-                "SELECT payload_json FROM evidence_log WHERE student_id=? ORDER BY event_id", (sid,),
-            ).fetchall()
-            states = conn.execute(
-                "SELECT state_json FROM student_skill_state WHERE student_id=? ORDER BY skill_id", (sid,),
-            ).fetchall()
-            version, plan = conn.execute(
-                "SELECT version, plan_json FROM plan_versions WHERE student_id=? ORDER BY version DESC LIMIT 1", (sid,),
-            ).fetchone()
+        conn = w.store.db  # the engine store is Postgres behind pgshim (6.4), which takes these queries as written
+        (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id=?", (sid,)).fetchone()
+        ledger = conn.execute(
+            "SELECT payload_json FROM evidence_log WHERE student_id=? ORDER BY event_id", (sid,),
+        ).fetchall()
+        states = conn.execute(
+            "SELECT state_json FROM student_skill_state WHERE student_id=? ORDER BY skill_id", (sid,),
+        ).fetchall()
+        version, plan = conn.execute(
+            "SELECT version, plan_json FROM plan_versions WHERE student_id=? ORDER BY version DESC LIMIT 1", (sid,),
+        ).fetchone()
         return StudentProfile.model_validate_json(profile), ledger, states, version, json.loads(plan)
 
     def replay():
