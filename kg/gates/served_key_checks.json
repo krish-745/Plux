@@ -1,0 +1,4823 @@
+{
+  "method": "independent re-solve",
+  "proof_trust": false,
+  "checks": {
+    "n_cex01_b7b3b1_0f63e256_d1": {
+      "id": "n_cex01_b7b3b1_0f63e256_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Two-stage method begins with plane perpendicular to VP.",
+        "Set it edge-on in VP, then rotate to target inclination."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "The same unsupported construction assumption appears twice.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_cex01_b7b3b1_ef30c098_d1": {
+      "id": "n_cex01_b7b3b1_ef30c098_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The front-view minor axis is the diameter foreshortened by cos(30\u00b0): 50*0.866025=43.30 mm.",
+        "Resolve the diameter perpendicular to the plane/VP intersection: 50*cos(30\u00b0)=43.30 mm."
+      ],
+      "answers": [
+        "43.30",
+        "43.30"
+      ],
+      "reason": "Both methods apply the same cosine projection.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_cex01_b7b3b1_f0be7b54_d1": {
+      "id": "n_cex01_b7b3b1_f0be7b54_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Projection onto HP foreshortens a plane tilted 45 degrees.",
+        "Lengths perpendicular to tilt axis contract by cos(45); axis edge remains true."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_cex01_b7b3b1_f3e41672_d1": {
+      "id": "n_cex01_b7b3b1_f3e41672_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Start with the surface parallel to HP to obtain true shape.",
+        "Keep its edge parallel to VP to establish orientation before tilt."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "The descriptions say the edge is parallel to VP, which maps to C, not the supplied B.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_cex01_c43db4_3cd8c402_d1": {
+      "id": "n_cex01_c43db4_3cd8c402_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Tilting about the HP-parallel edge makes the plane edge-on in top view.",
+        "The plane's projection onto HP collapses to a line while the tilt axis stays fixed."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "Both methods assume collapse of the horizontal projection without showing the plane is vertical.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_cex01_c43db4_a82e211d_d1": {
+      "id": "n_cex01_c43db4_a82e211d_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The corner-to-centre radius is the line held parallel to VP in this construction.",
+        "Orient the hexagonal face using its radius from the given corner to centre."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "Both methods repeat the radius construction.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_cex01_e018cb_705e3b84_d1": {
+      "id": "n_cex01_e018cb_705e3b84_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "An object has six principal orthographic directions: top, bottom, front, rear, left, and right.",
+        "Project along the normals to the six faces of the enclosing principal planes."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_cex01_e018cb_71922da2_d1": {
+      "id": "n_cex01_e018cb_71922da2_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The referenced six-point diagram/problem defining A-G is not present in the supplied item.",
+        null
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_cex01_e29502_68fb3fc7_d1": {
+      "id": "n_cex01_e29502_68fb3fc7_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A plane's inclination to HP is shown in elevation when its edge is parallel to VP.",
+        "Front projection preserves the angle to HP in the standard orthographic construction."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "Both methods restate the same orthographic convention.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_cex01_f27422_1eb6eeab_d1": {
+      "id": "n_cex01_f27422_1eb6eeab_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Pentagon apothem OM=30/(2 tan36\u00b0)=20.646; kite area=15*OM and semiperimeter=15+OM, so r=area/s=8.6879 mm.",
+        "Each right triangle OMB has legs OM=20.646 and MB=15. The two triangles give area 2*(OM*15/2); dividing by total side length 2*(OM+15) gives inradius 8.6879 mm."
+      ],
+      "answers": [
+        "8.69",
+        "8.69"
+      ],
+      "reason": "Both methods use the same area divided by semiperimeter identity.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_chx02_020170_262c8bfc_d1": {
+      "id": "n_chx02_020170_262c8bfc_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Total volume=sum n_i Vbar_i=2(54)+3(17)=159 cm^3.",
+        "Ethanol contributes 108 and water 51; together they give 159."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "Both methods use the same weighted volume sum.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_chx02_020170_2dfe3d3c_d1": {
+      "id": "n_chx02_020170_2dfe3d3c_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "With alpha dissociated, pB=8a/(1+a), pA=4(1-a)/(1+a) bar; Kp=(pB/1)^2/(pA/1)=16a\u00b2/(1-a\u00b2)=1, giving a=1/sqrt(17)=0.2425.",
+        "The dimensionless equilibrium expression simplifies to 16a\u00b2/(1-a\u00b2); solving 16a\u00b2=1-a\u00b2 yields a\u00b2=1/17 and a=0.2425."
+      ],
+      "answers": [
+        "0.24",
+        "0.24"
+      ],
+      "reason": "Both methods solve the same pressure quotient by the same substitution.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_chx02_020170_4d4c0c20_d1": {
+      "id": "n_chx02_020170_4d4c0c20_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Mole fractions are 3/4 and 1/4, so \u0394mixG=RT[3 ln(3/4)+ln(1/4)]=-5.576 kJ at 298.15 K.",
+        "For ideal mixing \u0394G=RT sum(n_i ln y_i); substituting 3 mol at y=.75 and 1 mol at y=.25 gives -5.576 kJ."
+      ],
+      "answers": [
+        "-5.6",
+        "-5.6"
+      ],
+      "reason": "Both methods assume premixing pressures match and use the same expression.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_chx02_020170_bfdf7be2_d1": {
+      "id": "n_chx02_020170_bfdf7be2_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Reversible entropy balance transfers 1000/500=2 J/K from the hot reservoir; the cold reservoir receives 2*300=600 J.",
+        "Carnot efficiency is 1-300/500=.4, so work is 400 J and energy conservation leaves 600 J delivered to the cold reservoir."
+      ],
+      "answers": [
+        "600",
+        "600"
+      ],
+      "reason": "Reported positive heat is the reservoir gain. The signed working-fluid convention gives the stored negative value.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_chx02_020170_f0d94bd0_d1": {
+      "id": "n_chx02_020170_f0d94bd0_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Each listed critical-point claim is inconsistent with the definition; above Tc pressure alone cannot liquefy a gas.",
+        null
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx02_6b7373_3a61629d_d1": {
+      "id": "n_csx02_6b7373_3a61629d_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Worst unsuccessful binary search uses ceil(log2(1000+1))=10 probes.",
+        "A binary decision tree of depth 9 distinguishes at most 2^9=512 gaps; 1000 elements require depth 10, and ceil(log2(1001))=10."
+      ],
+      "answers": [
+        "10",
+        "10"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx02_6b7373_7bc7f22d_d1": {
+      "id": "n_csx02_6b7373_7bc7f22d_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Midpoints visited are 4, 2, and 1 before l=r, hence three iterations.",
+        "Trace interval [0,8] -> [0,4] -> [0,2] -> [2,2]."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "The second trace does not produce the claimed midpoint sequence.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx02_e3d848_308cc64d_d1": {
+      "id": "n_csx02_e3d848_308cc64d_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Weighted points total 60 and credits total 18; 60/18=3.333..., hence 3.33.",
+        "Grouping terms: (12+12+6+8+6+16)/(3+4+3+2+2+4)=60/18=3.33 rounded."
+      ],
+      "answers": [
+        "3.33",
+        "3.33"
+      ],
+      "reason": "Both methods compute the same weighted sum.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx03_0667db_7acab0c2_d1": {
+      "id": "n_csx03_0667db_7acab0c2_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A\u2192D\u2192C\u2192F has cost 1+2+5=8; competing direct D\u2192F gives 9, and paths via E/G are at least 10.",
+        "Relaxing outgoing edges from A gives D=1, B=2; from D gives C=3 and E=3; C then gives F=8, which is minimal against D\u2192F=9 and E\u2192G\u2192F=10."
+      ],
+      "answers": [
+        "8",
+        "8"
+      ],
+      "reason": "The omitted path A-D-G-F costs 1+4+1=6, agreeing with the stored key.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx03_0667db_8d12f532_d1": {
+      "id": "n_csx03_0667db_8d12f532_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Tentative distances: C=3, E=5, B=7, D=9, so settle in that order after A.",
+        "Dijkstra selects smallest unsettled distance each round: A,C,E,B,D."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "Both methods trace Dijkstra's algorithm.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx03_09eb9e_0c7cec80_d1": {
+      "id": "n_csx03_09eb9e_0c7cec80_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "In standard traversal, ptr advances to the final node and that node is freed.",
+        "preptr links around the last node; ptr denotes the removed last node."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "Both methods trace the same pointer traversal.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx03_cf525a_4c5b322e_d1": {
+      "id": "n_csx03_cf525a_4c5b322e_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Prefix puts multiplication first, then A and the addition subtree: *A+BC.",
+        "Convert B+C to +BC, then place * above A and that subtree, giving *A+BC."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "Both describe the same prefix tree walk.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx03_e4233f_95bad55a_d1": {
+      "id": "n_csx03_e4233f_95bad55a_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Empty-list creation assigns both Head and temp to Ptr; its links remain NULL.",
+        "The new node becomes the first node and the temporary traversal pointer references it too."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "Both methods state the same empty-list invariant.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_3030cc_b5938948_d1": {
+      "id": "n_csx06_3030cc_b5938948_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Dynamic-programming LCS table gives length 3.",
+        "Checking common subsequences yields a three-symbol sequence; no four-symbol subsequence survives the ordered matches."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_3030cc_d8a3e781_d1": {
+      "id": "n_csx06_3030cc_d8a3e781_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Add exit costs: totals are 38 and 39, so the second line is faster.",
+        "Compare final-state costs independently: 35+3 versus 37+2; 38<39."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "The methods compute 38 for line 1 and 39 for line 2, contradicting the returned line 2 letter.",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_3030cc_f0e4aef0_d1": {
+      "id": "n_csx06_3030cc_f0e4aef0_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The candidate's letters occur in order in each source string.",
+        "Direct subsequence scan accepts only the first listed candidate; the others fail ordered matching."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_18088421_d1": {
+      "id": "n_csx06_36ffa4_18088421_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "At most V extract-min operations and O(E) heap updates each cost O(log V), yielding O(E log V) for connected graphs.",
+        "Summing heap work gives O((V+E)log V); for a connected graph E>=V-1, this is O(E log V)."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_24fbd201_d1": {
+      "id": "n_csx06_36ffa4_24fbd201_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Each dependency has a smaller i or the same i with smaller j; ascending i then ascending j respects both.",
+        "The dependency graph is topologically ordered by lexicographic (i,j) increase."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_2875c4e5_d1": {
+      "id": "n_csx06_36ffa4_2875c4e5_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Follow the given split indices recursively: left is A1(A2A3), right is (A4A5)A6.",
+        "The root split is after A3; child split 1 yields A1 with (A2,A3), child split 5 yields (A4,A5) with A6."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_31a2e708_d1": {
+      "id": "n_csx06_36ffa4_31a2e708_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Repeatedly merge the two minima; the last merge tree has maximum leaf depth 7.",
+        "Merge sums are 2, 4, 7, 12, 20, 33, 54; the earliest leaves accrue seven edges to the root."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_35e909b8_d1": {
+      "id": "n_csx06_36ffa4_35e909b8_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Pairwise prefix check finds no codeword beginning another in the second set.",
+        "A trie for the second set has no terminal node with descendants; each other set has a prefix collision."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_4944105c_d1": {
+      "id": "n_csx06_36ffa4_4944105c_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A spanning tree has V-1 edges and every edge is a bridge; adding a non-tree edge closes a cycle.",
+        "By tree definition it is connected and acyclic: edge count is V-1, deleting an edge disconnects, and the unique existing path plus a new edge forms a cycle."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_4eeffb8e_d1": {
+      "id": "n_csx06_36ffa4_4eeffb8e_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Stable least-significant-digit radix sorting processes columns from least to most significant.",
+        "After each stable pass, the processed suffix is ordered; bin concatenation preserves that invariant without recursion."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "The blind text does not distinguish least-significant from most-significant radix sorting.",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_507c121b_d1": {
+      "id": "n_csx06_36ffa4_507c121b_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A plain-array minimum extraction scans up to V entries V times, giving O(V^2).",
+        "Relaxation is O(E), but the V full queue scans dominate at O(V^2)."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_592d0696_d1": {
+      "id": "n_csx06_36ffa4_592d0696_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "LIFO trace: visit 5, then 1; pushing its ready neighbors in listed order leaves 3 on top for visit three.",
+        "Explicit stack order after processing 5 is [2,1]; after processing 1, pushing 2 then 3 makes 3 the next pop."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "Both methods omit neighbor 4 from the stack and produce an incorrect next pop.",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_5bb19dd0_d1": {
+      "id": "n_csx06_36ffa4_5bb19dd0_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Sorting yields two zeros, two twos, then three threes at one-based positions 5 through 7.",
+        "Cumulative counts place the value-3 interval at indices 4..6 zero-based, i.e. 5, 6, 7 one-based."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_6c55236c_d1": {
+      "id": "n_csx06_36ffa4_6c55236c_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Removing the positive-weight cycle preserves endpoints and strictly lowers the walk's weight.",
+        "If the path contains a repeated-vertex cycle of weight >0, excising it yields a cheaper route, contradicting shortestness."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_71744e8e_d1": {
+      "id": "n_csx06_36ffa4_71744e8e_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Greedy optimality relies on the greedy-choice property and optimal substructure.",
+        "An optimal solution must be transformable to include the local greedy choice, with the remainder itself optimal; these are the two stated properties."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_79a5d8ff_d1": {
+      "id": "n_csx06_36ffa4_79a5d8ff_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "LCS dynamic programming gives length 4.",
+        "An ordered common subsequence of length four exists; an exhaustive ordered-match check finds no length-five subsequence."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_92020b24_d1": {
+      "id": "n_csx06_36ffa4_92020b24_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Appending a yields a suffix matching the pattern's longest proper prefix only at length one.",
+        "For the extended string aaaba, its suffixes matching a prefix of aaabb have maximum length 1, so the state is Q1."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_9e0275de_d1": {
+      "id": "n_csx06_36ffa4_9e0275de_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Matrix-chain dynamic programming over dimensions [15,5,10,20,25] gives minimum 5375.",
+        "The split (A3((A4A5)A6)) costs 1000+2500+1875=5375; competing root splits cost at least 9500."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_a3d202d6_d1": {
+      "id": "n_csx06_36ffa4_a3d202d6_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "BFS from 5 reaches 2 and 1, then 4, then 3; node 3 is last processed.",
+        "Queue layering gives distances 0:5, 1:{2,1}, 2:{4}, 3:{3}; thus 3 is last."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_ac4e027e_d1": {
+      "id": "n_csx06_36ffa4_ac4e027e_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Forward residual is capacity minus flow (=2); reverse residual equals flow (=8).",
+        "Residual-network construction permits 2 additional units forward and cancels up to 8 units backward."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_bd808631_d1": {
+      "id": "n_csx06_36ffa4_bd808631_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Net flow out of the source is 9+6=15.",
+        "Flow conservation is consistent: sink inflow 8+7=15; internal 1-unit transfer cancels in the cut value."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_d14fb31c_d1": {
+      "id": "n_csx06_36ffa4_d14fb31c_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "DP traceback yields BCBA, an LCS of length 4.",
+        "Enumerating common subsequences finds maximum length 4; BCBA matches."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_d6d41828_d1": {
+      "id": "n_csx06_36ffa4_d6d41828_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Contraction makes internal u-v edges self-loops, which are discarded; external parallel edges remain.",
+        "Distinct external incident edges retain identity in the merged multigraph."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "The methods describe internal edges being discarded, which agrees with the stored B rather than the reported A.",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_e6e56b15_d1": {
+      "id": "n_csx06_36ffa4_e6e56b15_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Source net flow is 11+8=19.",
+        "Outgoing flow minus incoming flow is 19-0=19."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_98a654_1549b440_d1": {
+      "id": "n_csx06_98a654_1549b440_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Sorting gives 1,2,5,10,20,50,100,500,2000; rank 4 is 10.",
+        "Exactly three entries are less than 10, so it is fourth."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_a379d0_1b10918e_d1": {
+      "id": "n_csx06_a379d0_1b10918e_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The key is in the left child's right subtree: rotate left at 30, then right at 44; root becomes 37.",
+        "This is the AVL left-right case; the inner grandchild 37 rises to the top."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "After rotating left at 30 then right at 44 the root is 39, not 37. The insertion does not make 37 the inner grandchild.",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_a379d0_33a7f512_d1": {
+      "id": "n_csx06_a379d0_33a7f512_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Insertion path from 110 goes left through 98 to 85; 110 is first with balance +2, and LL requires a right rotation.",
+        "Replaying the insertions gives first imbalance 110; inserted key is in its left child's left subtree."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_a379d0_b3dcdf4d_d1": {
+      "id": "n_csx06_a379d0_b3dcdf4d_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A=+2 and B=+1 require a single right rotation; B_R transfers to A's left and both balance to 0.",
+        "Right-rotation height check matches the R1 deletion case and option C."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_a379d0_cb675306_d1": {
+      "id": "n_csx06_a379d0_cb675306_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A is left-heavy and B right-heavy, so use left-right; inner grandchild C becomes root.",
+        "The ordered keys are B<C<A, placing the middle key C at the balanced root."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_f0c467_761f001f_d1": {
+      "id": "n_csx06_f0c467_761f001f_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Huffman merge weights 14+25+30+55+100 sum to 224.",
+        "Weighted path cost equals sum of internal-node weights: 224."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_f0c467_79bba1b7_d1": {
+      "id": "n_csx06_f0c467_79bba1b7_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "ceil(log2 5)=3 bits per symbol; 12\u00d73=36.",
+        "Two bits encode at most four symbols, so 3\u00d712 bits are needed."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_f0c467_c8b8b836_d1": {
+      "id": "n_csx06_f0c467_c8b8b836_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Merges are 15+25=40, then 40+40=80, then 50+75=125; e=75 reaches root in 2 edges.",
+        "After merging the two smallest twice, the remaining top merge is 80 with 125; e is depth 2."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_f0c467_f13f7466_d1": {
+      "id": "n_csx06_f0c467_f13f7466_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Huffman merge weights 2,4,7,12,20,33,54 sum to 132.",
+        "Summing internal-parent weights in the generated tree gives 132."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_3314a5_85580818_d1": {
+      "id": "n_csx07_3314a5_85580818_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Instance override WIDTH=8 makes count[7:0], eight bits.",
+        "Inclusive indices 7 through 0 comprise eight bits."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_0cee83bd_d1": {
+      "id": "n_csx07_46eb6c_0cee83bd_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "No transition table or cycle order is supplied; three edges do not determine state.",
+        "Controllers can share reset RED but differ in their next-state functions; logic is needed."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_2a9e07c9_d1": {
+      "id": "n_csx07_46eb6c_2a9e07c9_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Grouping from right gives 011 010 001 = octal 321.",
+        "Binary is decimal 209; division by 8 gives remainders 1,2,3, hence 321."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_3059288a_d1": {
+      "id": "n_csx07_46eb6c_3059288a_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A costs 250\u00d72=500 ps/instruction; B costs 500\u00d71.2=600, so A is 1.2\u00d7 faster.",
+        "B/A time ratio is (500\u00b71.2)/(250\u00b72)=1.2."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_50c952ea_d1": {
+      "id": "n_csx07_46eb6c_50c952ea_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Three counts from 7 are 8,9, then rollover to 0.",
+        "BCD count is decimal modulo 10: (7+3) mod 10=0."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_5bacbe18_d1": {
+      "id": "n_csx07_46eb6c_5bacbe18_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Under the standard active-high disable convention, gating off yields zero.",
+        "Enabled mux expression is gated by complement E; E=1 forces outputs low."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_66729510_d1": {
+      "id": "n_csx07_46eb6c_66729510_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "AB contributes two assignments; AB'C and A'BC add one each, total four.",
+        "Enumerating satisfying rows 110,111,101,011 gives four minterms."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_73d693d7_d1": {
+      "id": "n_csx07_46eb6c_73d693d7_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Verilog four-state bitwise 1 AND x evaluates to x.",
+        "Unknown input can resolve to either 0 or 1, so result is unresolved x."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_7b384041_d1": {
+      "id": "n_csx07_46eb6c_7b384041_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "When x=1 all four y,z rows work; for x=0 only y=0,z=1 works: five total.",
+        "Count complement: x=0 gives four rows, three fail y'z; thus 8-3=5."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_911bf110_d1": {
+      "id": "n_csx07_46eb6c_911bf110_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Assuming conventional priority Clear>Load>Count, asserted Clear forces 0000.",
+        "Synchronous clear normally takes precedence over load and count, yielding zero."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "Both methods assume the same priority convention without independent evidence.",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_9671f767_d1": {
+      "id": "n_csx07_46eb6c_9671f767_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Load=0 holds 0110 twice; Load=1 captures 1001 on edge three.",
+        "Register recurrence is hold, hold, then replace with input 1001."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_a2e32f1a_d1": {
+      "id": "n_csx07_46eb6c_a2e32f1a_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "At ABC=010, indices 4 and 5 correspond to D=0 and 1; only 4 is listed, so input is D-bar.",
+        "Cofactors are F(D=0)=1 and F(D=1)=0, the truth table for complement D."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_bbc8c6ab_d1": {
+      "id": "n_csx07_46eb6c_bbc8c6ab_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "One 1-bit module per bus bit means four instances.",
+        "Replicating over width 4 yields four instantiated modules."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_bce32291_d1": {
+      "id": "n_csx07_46eb6c_bce32291_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Before the edge bin=aout+1=4; the nonblocking assignment samples it.",
+        "RHS is evaluated from pre-edge state: 3+1=4."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_df61f78d_d1": {
+      "id": "n_csx07_46eb6c_df61f78d_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Unsigned 111010 is 58; signed 6-bit value is 58-64=-6.",
+        "Invert and add one gives magnitude 000110=6; sign is negative."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_5f082b_2df72c7f_d1": {
+      "id": "n_csx07_5f082b_2df72c7f_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Code-B is not defined by the chunk; one example does not determine the full code table.",
+        "Different 4-bit mappings can satisfy the described example; a code definition is needed."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_6d1b3e_d6ee962e_d1": {
+      "id": "n_csx07_6d1b3e_d6ee962e_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Continuous assign statements are concurrent, so swapping source order changes nothing.",
+        "Each wire is independently driven by its combinational expression; no last-line override."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_6d1b3e_ef7b19b1_d1": {
+      "id": "n_csx07_6d1b3e_ef7b19b1_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "All listed strings are valid ordinary Verilog identifiers; no forbidden name criterion is provided.",
+        "The chunk gives no synthesis restriction that distinguishes these four signal names."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_de11ed_9b4a7fca_d1": {
+      "id": "n_csx07_de11ed_9b4a7fca_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Reading from serial input end outward records applied bits 1,0,1,1.",
+        "First input remains at stage 1; later bits occupy subsequent stages, giving 1011."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "The most recent serial bit is at the input end. The output should reverse entry order, which the methods did not do.",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_fbd9fc_72b5e165_d1": {
+      "id": "n_csx07_fbd9fc_72b5e165_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Feedback alone does not say which input is selected for S=0; logic or diagram is missing.",
+        "A feedback mux can hold or change depending on input mapping, which is unspecified."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_eex02_1b13df_3eec8cc4_d1": {
+      "id": "n_eex02_1b13df_3eec8cc4_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Feedback impedance is 1/(sC), so inverting gain is -1/(sRC).",
+        "KCL gives vin/R=-C dvout/dt; integration yields the negative integral over RC."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_eex02_72c102_500b55a6_d1": {
+      "id": "n_eex02_72c102_500b55a6_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "\u03c9r=1/sqrt(LC)=1/sqrt(10^-3*10^-6)=31622.78 rad/s=31.62 krad/s.",
+        "LC=10^-9 s\u00b2, so sqrt(LC)=3.1623e-5 s and its reciprocal is 31.6228 krad/s."
+      ],
+      "answers": [
+        "31.62",
+        "31.62"
+      ],
+      "reason": "Both use the same LC resonance identity without a second derivation.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_eex02_72c102_5164cd4a_d1": {
+      "id": "n_eex02_72c102_5164cd4a_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The admittance imaginary part is 0.1\u03c9-2\u03c9/(4+4\u03c9\u00b2); setting it to zero for \u03c9>0 gives 0.1=1/[2(1+\u03c9\u00b2)], hence \u03c9=2 rad/s.",
+        "Rewrite 1/(2+j2\u03c9)=(2-j2\u03c9)/(4+4\u03c9\u00b2); its susceptance cancels j0.1\u03c9 when 0.1=1/(2+2\u03c9\u00b2), yielding \u03c9\u00b2=4."
+      ],
+      "answers": [
+        "2",
+        "2"
+      ],
+      "reason": "Both methods calculate the same imaginary admittance using its conjugate.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_eex02_72c102_acdcc2ab_d1": {
+      "id": "n_eex02_72c102_acdcc2ab_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "At resonance XL=\u03c9L=30 \u03a9 from \u03c9\u00b2=(L/C-R\u00b2)/L\u00b2=9e8; the series RL branch conductance is R/(R\u00b2+XL\u00b2)=10/1000=.01 S, equal to total conductance.",
+        "The capacitor cancels branch susceptance at \u03c9=30000 rad/s. The remaining real admittance of the 10+j30 \u03a9 branch is 10/(10\u00b2+30\u00b2)=0.010 S."
+      ],
+      "answers": [
+        "0.01",
+        "0.01"
+      ],
+      "reason": "Both reduce to the same complex admittance calculation.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_eex02_831f46_94a4f175_d1": {
+      "id": "n_eex02_831f46_94a4f175_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Output in diode-off interval depends on capacitor bias and circuit orientation, which are absent.",
+        null
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_eex02_831f46_cae29647_d1": {
+      "id": "n_eex02_831f46_cae29647_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The instant when VC=Vi is not specified; an ideal clamper's held capacitor voltage depends on its charging state, so VC at 270\u00b0 is not determined.",
+        "Without the phase/time of equality or diode/clamping polarity and initial condition, the capacitor's stored voltage cannot be uniquely propagated to 270\u00b0."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_eex02_831f46_e632e527_d1": {
+      "id": "n_eex02_831f46_e632e527_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The NPN base is thin and lightly doped to limit recombination.",
+        "Emitter doping is highest and collector is moderate for voltage handling, leaving base least doped."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "Both use the same assumption about transistor doping and do not justify base versus collector.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_eex02_9c01b4_3690c056_d1": {
+      "id": "n_eex02_9c01b4_3690c056_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "An ideal 10 V source is directly in parallel with the short circuit; its short-circuit current is unbounded/undefined in the ideal model, so Norton current is not defined.",
+        "The short enforces zero terminal voltage while the ideal parallel voltage source enforces 10 V; the inconsistent ideal constraints make the source current indeterminate."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_max02_341848_89c43287_d1": {
+      "id": "n_max02_341848_89c43287_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "z=8/(25/sqrt(50))=2.26274, which is 2.26.",
+        "Standard error is 25/\u221a50=3.5355; the 8 kg difference divided by it is 2.2627."
+      ],
+      "answers": [
+        "2.26",
+        "2.26"
+      ],
+      "reason": "Both apply the same standardized mean formula.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_max02_7ef4bb_6bbee674_d1": {
+      "id": "n_max02_7ef4bb_6bbee674_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Characteristic polynomial factors as (r-1)^2(r+1)^3.",
+        "Root multiplicities give e^x degree 1 and e^-x degree 2 polynomials."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "The factorization in the methods gives option C, which is the stored key. The reported D swaps the multiplicities.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_max02_f8f489_16848296_d1": {
+      "id": "n_max02_f8f489_16848296_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "P(A^c\u2229B)=P(B)-P(A\u2229B)=0.5-0.3=0.2.",
+        "The B-only region has probability P(B) less the shared region: .5-.3=.2."
+      ],
+      "answers": [
+        "0.2",
+        "0.2"
+      ],
+      "reason": "Both apply the same difference of event probabilities.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_max02_f8f489_1adc1af7_d1": {
+      "id": "n_max02_f8f489_1adc1af7_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Poisson mean \u03bb=np=20*.1=2; P(X\u22653)=1-e^-2(1+2+2)=0.3233236.",
+        "Sum the first three Poisson masses e^-2(1+2+2)=0.6766764 and subtract from 1, giving .3233236."
+      ],
+      "answers": [
+        "0.3233",
+        "0.3233"
+      ],
+      "reason": "Both use the same complement of the Poisson sum.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_mex04_699a1f_ef15ada2_d1": {
+      "id": "n_mex04_699a1f_ef15ada2_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Fy=250; horizontal magnitude=sqrt(500^2-250^2)=433; Fx=433cos30=375.",
+        "Direction cosines give Fx=500 sin60 cos30=375."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "Both methods apply the same trigonometric decomposition and assume the vertical axis.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_phx01_81c621_9c79de5b_d1": {
+      "id": "n_phx01_81c621_9c79de5b_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Energy conservation gives mgh=mv\u00b2/2, so h=10\u00b2/(2*10)=5 m.",
+        "At the apex v=0; the initial kinetic energy per mass 50 J/kg equals gh, thus h=5 m."
+      ],
+      "answers": [
+        "5",
+        "5"
+      ],
+      "reason": "Both use conservation of energy.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_phx01_81c621_d76d737e_d1": {
+      "id": "n_phx01_81c621_d76d737e_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "\u03c9=\u221a(k/M)=\u221a(8/2)=2 rad/s.",
+        "The oscillator equation divided by mass has \u03c9\u00b2=k/M=4 s^-2, hence \u03c9=2 rad/s."
+      ],
+      "answers": [
+        "2",
+        "2"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_phx01_caf286_7fdad074_d1": {
+      "id": "n_phx01_caf286_7fdad074_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "First-order Doppler fractional shift has sign depending on approach versus recession; direction is unspecified, so a signed shift cannot be determined.",
+        "The first-order magnitude is v/c=0.1, but the sign is positive for approach and negative for recession; the prompt gives neither direction."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_phx01_caf286_96f94ad1_d1": {
+      "id": "n_phx01_caf286_96f94ad1_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Right end B approaches the rightward light pulse; A recedes from the leftward pulse.",
+        "Closing speeds are c+v toward B and c-v toward A, so B is first."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "Both describe the same closing-speed argument without resolving the reference frame.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_phx01_d22f0c_4a69a520_d1": {
+      "id": "n_phx01_d22f0c_4a69a520_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Cross-product magnitude is omega*r*sin(phi), and a cross product is orthogonal to each factor.",
+        "Right-hand-rule geometry places v normal to the omega-r plane; its magnitude is the parallelogram area omega*r*sin(phi), so only statements A and B hold."
+      ],
+      "answers": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_phx01_e5667a_07f06994_d1": {
+      "id": "n_phx01_e5667a_07f06994_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "\u03c94/\u03c91=sin(4\u03c0/12)/sin(\u03c0/12)=sin60\u00b0/sin15\u00b0=3.3461, hence 3.35.",
+        "Using sin60=.866025 and sin15=.258819 gives ratio .866025/.258819=3.3461, rounded to 3.35."
+      ],
+      "answers": [
+        "3.35",
+        "3.35"
+      ],
+      "reason": "Both substitute the same sine ratio.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_phx01_e5667a_082d6bd9_d1": {
+      "id": "n_phx01_e5667a_082d6bd9_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "For n=4, sin(2p\u03c0/3)=0 among p=1..5 only at p=3, so one mass is at rest.",
+        "Evaluate p=1..5: sine values are \u221a3/2, -\u221a3/2, 0, \u221a3/2, -\u221a3/2; exactly one is zero."
+      ],
+      "answers": [
+        "1",
+        "1"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_phx01_e5667a_1c4e0259_d1": {
+      "id": "n_phx01_e5667a_1c4e0259_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "For n=1..100 the sine argument is between 0 and pi/2; frequency is between 0 and 2omega0.",
+        "Sine is positive and strictly below 1 for all listed mode indices."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "Both methods bound frequency with the same inequality for sine.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_phx01_e5667a_2bcba370_d1": {
+      "id": "n_phx01_e5667a_2bcba370_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "\u03c95/\u03c90=2 sin(5\u03c0/12)=1.93185, rounded to 1.93.",
+        "5\u03c0/12=75\u00b0 and 2 sin75\u00b0=1.93185, so the requested multiple is 1.93."
+      ],
+      "answers": [
+        "1.93",
+        "1.93"
+      ],
+      "reason": "Both substitute and round the same sine expression.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_phx01_e5667a_5c833e43_d1": {
+      "id": "n_phx01_e5667a_5c833e43_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Constant phase gives positive direction and speed omega/k=2.5.",
+        "Solving kx-omega t=constant gives x(t) slope omega/k>0."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "Both methods solve the same phase condition.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_phx01_e5667a_885362c6_d1": {
+      "id": "n_phx01_e5667a_885362c6_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Equal opposite displacements give center of mass (psi + -psi)/2=0.",
+        "The two equal masses' contributions cancel by symmetry."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "Both methods use the same cancellation by symmetry.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_phx01_e5667a_e1c4af0f_d1": {
+      "id": "n_phx01_e5667a_e1c4af0f_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "sqrt(E/rho)=sqrt((k dx)/(m/dx))=dx sqrt(k/m).",
+        "Substituting the fixed continuum parameters simplifies to length/time as dx sqrt(k/m)."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_phx01_e5667a_e49d949f_d1": {
+      "id": "n_phx01_e5667a_e49d949f_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Wave speed is \u221a(T/\u03bc)=\u221a(.9/.01)=\u221a90=9.4868 m/s.",
+        "Squaring the speed gives T/\u03bc=90 m\u00b2/s\u00b2; positive square root is 9.4868 m/s, or 9.49."
+      ],
+      "answers": [
+        "9.49",
+        "9.49"
+      ],
+      "reason": "Both take the same square root of tension over density.",
+      "source": "derived",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_chx02_other_0d9bf9_p1": {
+      "id": "q_chx02_other_0d9bf9_p1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "For reversible isothermal ideal gas expansion W=nRT ln(Vf/Vi)=2*8.314*300*ln4=6909.6 J, or 6.91 kJ.",
+        "Integrate P dV with P=nRT/V: nRT[ln V] from 5 to 20 L = 2*8.314*300*ln(20/5)=6909.6 J, or 6.91 kJ."
+      ],
+      "answers": [
+        "6910",
+        "6910"
+      ],
+      "reason": "The seeded prompt includes a worked answer. The worker also used joules where the stored value is in kilojoules.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_chx02_quiz2026_831852_5_b": {
+      "id": "q_chx02_quiz2026_831852_5_b",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "At equilibrium pHI=.228 bar; equal initial H2/I2 each start at .5 bar, and extent x=.114 gives pH2=pI2=.386 bar. Kp=.228\u00b2/(.386\u00b2)=.3489.",
+        "Because H2+I2\u21922HI has no net gas-mole change, total pressure stays 1 bar. Product partial pressure .228 means each reactant falls by .114 from .5 to .386; the dimensionless pressure quotient is .3489."
+      ],
+      "answers": [
+        "0.349",
+        "0.349"
+      ],
+      "reason": "Both use the same extent and pressure quotient.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_a": {
+      "id": "q_csx02_ese2018_9bc2fd_1_a",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "With head-only circular singly linked list, front insertion and deletion can use data-swap tricks in O(1).",
+        "End insertion needs the tail and end deletion its predecessor, requiring traversal; only i and iii qualify."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_b": {
+      "id": "q_csx02_ese2018_9bc2fd_1_b",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Allocate sizeof(NODE) bytes for one complete node.",
+        "sizeof(NODE*) is only pointer size, while NODE itself is not a size argument."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_c": {
+      "id": "q_csx02_ese2018_9bc2fd_1_c",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The routine swaps adjacent pairs, then advances two links each iteration.",
+        "Tracing pairs (1,2),(3,4),(5,6) yields 2,1,4,3,6,5,7."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_d": {
+      "id": "q_csx02_ese2018_9bc2fd_1_d",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "As transcribed the code refers to uppercase P, not the lowercase parameter p; C is case-sensitive.",
+        null
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_e": {
+      "id": "q_csx02_ese2018_9bc2fd_1_e",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Postfix stack evaluation is (10+5)*(60/6)-8=142.",
+        "Evaluate tokens: 15, 10, 150, then subtract 8 to get 142."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_f": {
+      "id": "q_csx02_ese2018_9bc2fd_1_f",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Grouped conversions are AB+ and CD*E-, then multiply, multiply F, divide G.",
+        "Expression-tree postorder is AB+ CD*E- * F * G /."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_g": {
+      "id": "q_csx02_ese2018_9bc2fd_1_g",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Queue starts 0,1 and each pass prints first then appends the next Fibonacci term.",
+        "By induction, dequeueing a consecutive pair and appending its sum advances the Fibonacci pair."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_h": {
+      "id": "q_csx02_ese2018_9bc2fd_1_h",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Structure assignment copies the pointer, so both members refer to the same string literal.",
+        "Memberwise copy retains identical char* values and prints that string twice."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_i": {
+      "id": "q_csx02_ese2018_9bc2fd_1_i",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The member initialization is not valid in this C structure declaration.",
+        "Also, ptr is uninitialized before dereference, so the shown program is invalid."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_j": {
+      "id": "q_csx02_ese2018_9bc2fd_1_j",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Execution begins at case 5: a becomes 6 then case 1 subtracts one, leaving 5.",
+        "Switch fall-through applies +1 and -1 to the initial 5, so final value is 5."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_k": {
+      "id": "q_csx02_ese2018_9bc2fd_1_k",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The nested ternary selects the maximum; only choice iv has maximum 4.",
+        "Maxima of the four triples are 5, 6, 6, and 4."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_l": {
+      "id": "q_csx02_ese2018_9bc2fd_1_l",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Body decrement and for-update decrement make n pass from 1 to -1, never zero.",
+        "Printed values continue 9,7,5,3,1,-1,-3,..., so the loop is infinite."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_m": {
+      "id": "q_csx02_ese2018_9bc2fd_1_m",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Circular doubly linked lists allow concatenation by changing boundary links only.",
+        "Both endpoints are accessible, so a fixed number of pointer updates splice the lists."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_n": {
+      "id": "q_csx02_ese2018_9bc2fd_1_n",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Array identifiers are not modifiable lvalues; arr++ violates a C constraint.",
+        "Pointer arithmetic works on pointer variables, but an array cannot be incremented."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_o": {
+      "id": "q_csx02_ese2018_9bc2fd_1_o",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Read outward from p: pointer to array of five int.",
+        "Parentheses bind *p before [5], making the pointed-to object a five-element array."
+      ],
+      "answers": [
+        "E",
+        "E"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_p": {
+      "id": "q_csx02_ese2018_9bc2fd_1_p",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "For distinct keys, a BST is reconstructible from preorder alone or postorder alone.",
+        "Key comparisons partition either traversal recursively into left and right subtrees."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_q": {
+      "id": "q_csx02_ese2018_9bc2fd_1_q",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Reconstruct BST subtrees from preorder, then emit left, right, root.",
+        "Subtree postorders are 15,10,23,25,20 and 35,42,39; append root 30."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_s": {
+      "id": "q_csx02_ese2018_9bc2fd_1_s",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "At least three listed arrays satisfy max-heap order; choices i and ii are also duplicates.",
+        null
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_t": {
+      "id": "q_csx02_ese2018_9bc2fd_1_t",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "In 1-based heap indexing parent(i)=floor(i/2).",
+        "Children of p are 2p and 2p+1, hence parent index floor(i/2)."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_u": {
+      "id": "q_csx02_ese2018_9bc2fd_1_u",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Insert at index 10 and bubble 35 past 15 then 30, stopping below 40.",
+        "Repeated parent comparison yields the array in choice ii."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_v": {
+      "id": "q_csx02_ese2018_9bc2fd_1_v",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "C does not allow static storage class on a function parameter.",
+        "Parameters are created per call and cannot be declared static; locals and globals can be static."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2018_9bc2fd_1_w": {
+      "id": "q_csx02_ese2018_9bc2fd_1_w",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "In for, continue executes increment then condition; while and do-while go to condition.",
+        "The loop control paths differ and continue is legal in all three; none of i-iii holds."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_1": {
+      "id": "q_csx02_ese2024_cf66a9_1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "With 8-byte alignment for the given 8-byte float, offsets are 0,8,16 and size rounds to 24.",
+        "Natural alignment produces 24 bytes; the prompt's sizes alone do not formally specify ABI alignment."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_10": {
+      "id": "q_csx02_ese2024_cf66a9_10",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Pointer multiplication by either an integer or another pointer is invalid C arithmetic.",
+        "Multiplication requires arithmetic operands; pointer types are not arithmetic types."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_11": {
+      "id": "q_csx02_ese2024_cf66a9_11",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The arrow operator is equivalent to (*sptr).mem.",
+        "Dereference the pointer to select the struct, then access member with dot."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_12": {
+      "id": "q_csx02_ese2024_cf66a9_12",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "For n=20, x=12 and output is C; n=40 gives x=4 and output AC.",
+        "Conditional assignment branches on n/2>15; dangling else binds inward, producing 20C and 40AC."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_14": {
+      "id": "q_csx02_ese2024_cf66a9_14",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Worst-case sorted insertion scans k nodes each time; summing k gives quadratic work.",
+        "Reverse-sorted input forces a full current-list scan on each insertion, totaling Theta(n^2)."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_16": {
+      "id": "q_csx02_ese2024_cf66a9_16",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A perfect 15-node BST has height 3; a chain has height 14.",
+        "Height 2 supports at most 7 nodes; maximum height is the 14 edges in a 15-node chain."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_17": {
+      "id": "q_csx02_ese2024_cf66a9_17",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "First loop assignment copies a[5] NUL into a[0], so printing yields empty string.",
+        "The loop modifies later characters too, but printf begins at the newly written terminator."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_18": {
+      "id": "q_csx02_ese2024_cf66a9_18",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Calls visit nodes 1,3,5; each prints before recursion and again while unwinding.",
+        "Descent output is 1,3,5 and return output is 5,3,1."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_2": {
+      "id": "q_csx02_ese2024_cf66a9_2",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Compare corresponding members; C has no built-in whole-struct equality operator.",
+        "Aggregate assignment is supported but == is not defined for struct operands."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_20": {
+      "id": "q_csx02_ese2024_cf66a9_20",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Sequential linked-list search may visit all n nodes, giving O(n).",
+        "There is no random indexing; worst-case traversal length is proportional to n."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_21": {
+      "id": "q_csx02_ese2024_cf66a9_21",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A stack is a linear structure with a single ordered sequence of elements.",
+        "A tree branches hierarchically, while a stack is the only listed linear structure."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_22": {
+      "id": "q_csx02_ese2024_cf66a9_22",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Only sequence B respects BST lower/upper bounds during preorder reconstruction.",
+        "Build root 5, left subtree 3,1,2 and right subtree 6,4,8,7; all subtree bounds hold."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_23": {
+      "id": "q_csx02_ese2024_cf66a9_23",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Iteration count is sum floor((n-1)/i), a harmonic sum of order n log n.",
+        "Bounding the reciprocal sum above and below by harmonic series gives Theta(n log n)."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_24": {
+      "id": "q_csx02_ese2024_cf66a9_24",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "linear visit and relink each node",
+        "each node must be processed once"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_25": {
+      "id": "q_csx02_ese2024_cf66a9_25",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "compare per-element storage overhead",
+        "count one link field per node versus none in array"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "The solves use the same pointer-overhead argument and the answer depends on array occupancy.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_26": {
+      "id": "q_csx02_ese2024_cf66a9_26",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "C file API failure return",
+        "file pointer result uses null sentinel"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_28": {
+      "id": "q_csx02_ese2024_cf66a9_28",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "trace switch fallthrough from zero",
+        "simulate loop increments after switch"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_29": {
+      "id": "q_csx02_ese2024_cf66a9_29",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "printf returns characters written",
+        "five is not less than five, so else executes"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_3": {
+      "id": "q_csx02_ese2024_cf66a9_3",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "recurrence T(n)=T(n/3)+constant",
+        "repeatedly divide problem size by three"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_30": {
+      "id": "q_csx02_ese2024_cf66a9_30",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "evaluate array index algebraically",
+        "trace each initializer and index"
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_4": {
+      "id": "q_csx02_ese2024_cf66a9_4",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "test early termination invariant",
+        "an unchanged bubble pass means no inversion remains"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_5": {
+      "id": "q_csx02_ese2024_cf66a9_5",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "selection scans remaining suffix each pass",
+        "insertion shifts zero items on sorted input"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_7": {
+      "id": "q_csx02_ese2024_cf66a9_7",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "strcmp returns zero for identical byte strings",
+        "same arrays compare equal character by character"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese2024_cf66a9_9": {
+      "id": "q_csx02_ese2024_cf66a9_9",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "both uses are legal with proper pointer types",
+        "array expressions decay and const-qualified targets are allowed"
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese_311ef0_11": {
+      "id": "q_csx02_ese_311ef0_11",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "snippet lacks the remainder of the program",
+        "cannot determine requested completion from truncated source"
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese_311ef0_1_a": {
+      "id": "q_csx02_ese_311ef0_1_a",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "count characters directly",
+        "3 letters plus space plus 4 digits"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese_311ef0_1_b": {
+      "id": "q_csx02_ese_311ef0_1_b",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "recursion swaps symmetric endpoints",
+        "reverse the sequence of eight characters"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese_311ef0_1_c": {
+      "id": "q_csx02_ese_311ef0_1_c",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "track LIFO stack top after each operation",
+        "enumerate removals in reverse insertion order"
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese_311ef0_1_d": {
+      "id": "q_csx02_ese_311ef0_1_d",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "follow recursive string lengths",
+        "11,10,5,4,2,1,0 gives seven invocations"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese_311ef0_1_e": {
+      "id": "q_csx02_ese_311ef0_1_e",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "multiply allocated dimensions",
+        "10 row pointers each address five doubles"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_ese_311ef0_1_f": {
+      "id": "q_csx02_ese_311ef0_1_f",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "reconstruct subtrees from preorder root and inorder split",
+        "postorder left, right, root"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_mse2011_880be0_1": {
+      "id": "q_csx02_mse2011_880be0_1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "C has no overloads but can declare distinct prototypes",
+        "return type alone cannot distinguish functions"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_mse2011_880be0_10": {
+      "id": "q_csx02_mse2011_880be0_10",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "convert signed -1 to unsigned for comparison",
+        "both sides represent all one bits in unsigned comparison"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_mse2011_880be0_11": {
+      "id": "q_csx02_mse2011_880be0_11",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "both copies target same static buffer",
+        "second strcpy overwrites that buffer"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_mse2011_880be0_2": {
+      "id": "q_csx02_mse2011_880be0_2",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "array parameters permit element mutation",
+        "const-qualified array parameter prevents element writes"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_mse2011_880be0_29": {
+      "id": "q_csx02_mse2011_880be0_29",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "macro-expand assignment left operand",
+        "integer literal cannot be assigned"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_mse2011_880be0_30": {
+      "id": "q_csx02_mse2011_880be0_30",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "inspect identifiers during translation",
+        "n is undeclared in function body"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_mse2011_880be0_7": {
+      "id": "q_csx02_mse2011_880be0_7",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "trace switch cases and fallthrough",
+        "loop update yields next tested value after each print"
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_mse2011_880be0_8": {
+      "id": "q_csx02_mse2011_880be0_8",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "inspect lexical and syntax errors",
+        "malformed strings and incomplete statements prevent listed normal outputs"
+      ],
+      "answers": [
+        "E",
+        "E"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_mse2011_880be0_9": {
+      "id": "q_csx02_mse2011_880be0_9",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "array object is not assignable",
+        "the malloc assignment to a is invalid for an array"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx02_mse_e20239_16": {
+      "id": "q_csx02_mse_e20239_16",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "parse for-loop header separators",
+        "two clauses are present where C requires three"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "Both methods count the same missing for-loop separator.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_mse2025_512892_1": {
+      "id": "q_csx03_mse2025_512892_1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "An unsuccessful search in 1,000,000 sorted elements takes at most ceil(log2(1,000,001))=20 array probes; 100 searches take 2000.",
+        "Each comparison halves the remaining interval; 19 probes cannot cover a million-item search (2^19<1,000,001), while 20 suffice, so 100 runs access 2000 elements total."
+      ],
+      "answers": [
+        "2000",
+        "2000"
+      ],
+      "reason": "Both use the same logarithmic halving argument.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_mse2025_512892_20": {
+      "id": "q_csx03_mse2025_512892_20",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The supplied prefix sequence has unmatched/missing operands under prefix parsing, so it has no unique value.",
+        "Parsing operators from the front leaves a division operator without enough operands; the additional infix/postfix text does not resolve the prefix expression."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a1": {
+      "id": "q_csx03_quiz2011_434010_a1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "check each stated B-tree invariant",
+        "all four are consistent with order 2M convention"
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a10": {
+      "id": "q_csx03_quiz2011_434010_a10",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "recursive termination condition",
+        "removing the base case leaves no stopping case"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a15": {
+      "id": "q_csx03_quiz2011_434010_a15",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "compare AVL height guarantees",
+        "search benefits from tighter AVL height bound"
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a17": {
+      "id": "q_csx03_quiz2011_434010_a17",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "use splay tree worst-case chain",
+        "a sequence can produce linear height"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a19": {
+      "id": "q_csx03_quiz2011_434010_a19",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "insert using upward heap repair",
+        "7 rises above 5 while 1 stays below 5"
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "Both methods are the same upward heap repair.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a20": {
+      "id": "q_csx03_quiz2011_434010_a20",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "rebuild traversals recursively",
+        "preorder ABDECF matches postorder DEBFCA"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a24": {
+      "id": "q_csx03_quiz2011_434010_a24",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "BST inorder order fixes labels by position",
+        "each shape admits one inorder labeling"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a27": {
+      "id": "q_csx03_quiz2011_434010_a27",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "compare asymptotic bounds",
+        "each listed operation is logarithmic order on a balanced tree"
+      ],
+      "answers": [
+        "E",
+        "E"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a31": {
+      "id": "q_csx03_quiz2011_434010_a31",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "complete-array parent index rule",
+        "integer division of i by two"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a32": {
+      "id": "q_csx03_quiz2011_434010_a32",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "apply heap parent-child ordering",
+        "only min-heap permits child key 10 above parent 8"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a34": {
+      "id": "q_csx03_quiz2011_434010_a34",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "standard splay operations include these updates and searches",
+        "each named operation splays an accessed node"
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a35": {
+      "id": "q_csx03_quiz2011_434010_a35",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "check each listed red-black invariant",
+        "all listed statements are standard properties"
+      ],
+      "answers": [
+        "E",
+        "E"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a38": {
+      "id": "q_csx03_quiz2011_434010_a38",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "follow depth-first left-first backtracking",
+        "visit a branch deeply before returning across siblings"
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a4": {
+      "id": "q_csx03_quiz2011_434010_a4",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "assign keys in inorder sequence",
+        "sorted distinct keys produce one valid assignment"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a5": {
+      "id": "q_csx03_quiz2011_434010_a5",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "check pointer links before and after insertion",
+        "splice the new node between current and successor"
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a7": {
+      "id": "q_csx03_quiz2011_434010_a7",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "use Catalan recurrence for root splits",
+        "sum left-subtree and right-subtree counts over root positions"
+      ],
+      "answers": [
+        "E",
+        "E"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a8": {
+      "id": "q_csx03_quiz2011_434010_a8",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "compare growth rates pairwise",
+        "n log n < n^(3/2) < n^log n < 2^n"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2011_434010_a9": {
+      "id": "q_csx03_quiz2011_434010_a9",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "count merge levels until one run remains",
+        "ceil(log2(14)) is four merge passes"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2026_3fbfab_i_1": {
+      "id": "q_csx03_quiz2026_3fbfab_i_1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "ADT abstraction consists of values and operations",
+        "separate interface from representation and algorithms"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2026_3fbfab_i_10": {
+      "id": "q_csx03_quiz2026_3fbfab_i_10",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "full-level count for height h",
+        "sum internal levels 0 through h-1"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2026_3fbfab_i_2": {
+      "id": "q_csx03_quiz2026_3fbfab_i_2",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "track operand stack before first reduction",
+        "four operands accumulate before operators consume them"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2026_3fbfab_i_3": {
+      "id": "q_csx03_quiz2026_3fbfab_i_3",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "count n pushes and two pops plus one push per operator",
+        "total is 3n-2, absent from supplied choices"
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2026_3fbfab_i_4": {
+      "id": "q_csx03_quiz2026_3fbfab_i_4",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "net pushes minus pops",
+        "50-30+40-20 equals 40"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2026_3fbfab_i_5": {
+      "id": "q_csx03_quiz2026_3fbfab_i_5",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "reserve one circular slot to distinguish full from empty",
+        "next rear position equals front when full"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2026_3fbfab_i_6": {
+      "id": "q_csx03_quiz2026_3fbfab_i_6",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "input-restricted means insertion at only one end",
+        "front insertion is disallowed under rear-insertion convention"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "Both methods apply the same queue-end convention.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2026_3fbfab_i_7": {
+      "id": "q_csx03_quiz2026_3fbfab_i_7",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "count three per-node pointer updates in common iterative reversal",
+        "reverse each next link and advance previous/current references"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2026_3fbfab_i_8": {
+      "id": "q_csx03_quiz2026_3fbfab_i_8",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "retain tail reference for constant-time append",
+        "link the old tail to the new node and move the tail pointer"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2026_3fbfab_i_9": {
+      "id": "q_csx03_quiz2026_3fbfab_i_9",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "splice predecessor, new node, and target",
+        "four neighbor links are updated"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx03_quiz2026_3fbfab_ii_2": {
+      "id": "q_csx03_quiz2026_3fbfab_ii_2",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Postfix stack: 5*2=10; 9+10=19; 9-6=3; integer 19/3=6; 6*3=18; 6+18=24.",
+        "The parse tree is ((9+(5*2))/(9-6))+(6*3); truncating 19/3 to 6 and then adding 18 gives 24."
+      ],
+      "answers": [
+        "24",
+        "24"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx17_mse2024_8bff22_15": {
+      "id": "q_csx17_mse2024_8bff22_15",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "median resists extreme observations",
+        "middle rank is unchanged by magnitude outliers"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "The methods identify the median, but the worker's C maps to mode. The supplied median is B.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx17_mse2024_b1f467_12": {
+      "id": "q_csx17_mse2024_b1f467_12",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "evaluate slice endpoints",
+        "indices 3 through 22 produce a result absent from listed choices"
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx17_mse2024_b1f467_16": {
+      "id": "q_csx17_mse2024_b1f467_16",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "shallow copy preserves nested list identity",
+        "mutating the shared inner list is visible through lst2"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx17_other_1dda4d_19": {
+      "id": "q_csx17_other_1dda4d_19",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "sampling distribution centers at population mean",
+        "CLT describes the sample mean distribution becoming normal around its center"
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "The methods explain where the sampling distribution is centered. They do not resolve the ambiguity about the theorem's name.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx17_other_1dda4d_22": {
+      "id": "q_csx17_other_1dda4d_22",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Compare range sensitivity to extremes",
+        "Compare robust IQR with endpoint-based spread"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "Range and variance do not have directly comparable scales. The solve also does not exclude all choices by two independent methods.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx24_ese2017_c682f0_1_b": {
+      "id": "q_csx24_ese2017_c682f0_1_b",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Frame period is 1/72 s; 7% vertical retrace is .07/72 s=0.00097222 s.",
+        "A 72 Hz display has 13.8889 ms per frame; taking 7% gives 0.9722 ms = 0.0009722 s."
+      ],
+      "answers": [
+        "0.0009722",
+        "0.0009722"
+      ],
+      "reason": "Stored units are milliseconds and the worker expressed the same result in seconds.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx24_ese2017_c682f0_1_c": {
+      "id": "q_csx24_ese2017_c682f0_1_c",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Available scan time is 0.93/72 s; divide by 1280 active lines.",
+        "Line frequency is 1280*72/0.93; its reciprocal is the full line period."
+      ],
+      "answers": [
+        "1.00911458333e-05",
+        "1.00911458333e-05"
+      ],
+      "reason": "The key is in microseconds and the solves are in seconds. They agree after conversion.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx24_ese2017_c682f0_1_d": {
+      "id": "q_csx24_ese2017_c682f0_1_d",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A line has 92% active video, so pixel period is line_period*0.92/1600.",
+        "Pixel clock is 1600*1280*72/(0.93*0.92); reciprocal gives the pixel interval."
+      ],
+      "answers": [
+        "5.80240885417e-09",
+        "5.80240885417e-09"
+      ],
+      "reason": "The key is in nanoseconds and the solves are in seconds. They agree after conversion.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx24_ese2017_c682f0_8_c": {
+      "id": "q_csx24_ese2017_c682f0_8_c",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The intensity model is underspecified (specular exponent and exact position-dependent view/light vectors are not provided in the chunk).",
+        "No independent second solve is supported without the missing input."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_assignment_2ee655_3": {
+      "id": "q_eex02_assignment_2ee655_3",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Circuit topology and node connections are not recoverable from the text description alone.",
+        "No independent second solve is supported without the missing input."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "assignment",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_assignment_2ee655_7": {
+      "id": "q_eex02_assignment_2ee655_7",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Circuit topology and source polarities/connections are incomplete in the supplied text description.",
+        "No independent second solve is supported without the missing input."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "assignment",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_assignment_2ee655_8": {
+      "id": "q_eex02_assignment_2ee655_8",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The branch topology, current-source placement, and reference polarities needed for mesh equations are incomplete.",
+        "No independent second solve is supported without the missing input."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "assignment",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_416bc1_10": {
+      "id": "q_eex02_ese2025_416bc1_10",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Decode both 8-bit two's-complement values",
+        "Compare the signed values -23 and -24"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the seed prompt visibly marks a possible answer",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_416bc1_11": {
+      "id": "q_eex02_ese2025_416bc1_11",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Find the sole zero minterm and negate it",
+        "Check the complement of the 110 minterm against choices"
+      ],
+      "answers": [
+        "E",
+        "E"
+      ],
+      "reason": "the seed prompt visibly marks a possible answer",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_416bc1_12": {
+      "id": "q_eex02_ese2025_416bc1_12",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Evaluate the selected XYZ=101 cofactors",
+        "Check minterms 5 and 13 against the specified set"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "the seed prompt visibly marks a possible answer",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_416bc1_13": {
+      "id": "q_eex02_ese2025_416bc1_13",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Circuit image/topology is not fully recoverable from text",
+        "Independent circuit solve unavailable"
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "the seed prompt visibly marks a possible answer",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_416bc1_17": {
+      "id": "q_eex02_ese2025_416bc1_17",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Collector drop is 20-8=12 V; RC=12 V/1 mA=12 kOhm.",
+        "KVL from Vcc to collector gives the same 12 V resistor drop; divide by Ic."
+      ],
+      "answers": [
+        "12",
+        "12"
+      ],
+      "reason": "Both methods are the same KVL and Ohm's law calculation.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_416bc1_18": {
+      "id": "q_eex02_ese2025_416bc1_18",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Apply inverting summing amplifier gain ratios",
+        "Sum the weighted input currents and feedback response"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_416bc1_19": {
+      "id": "q_eex02_ese2025_416bc1_19",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Gate diagram description conflicts with gate labels",
+        "Independent truth-table reconstruction unsupported"
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_416bc1_20": {
+      "id": "q_eex02_ese2025_416bc1_20",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Group adjacent 1-cells with don't-cares",
+        "Check candidate SOP against required 1-cells and zeros"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_416bc1_8": {
+      "id": "q_eex02_ese2025_416bc1_8",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Compute alpha=Ic/(Ic+Ib)",
+        "Compute beta=Ic/Ib then alpha=beta/(beta+1)"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "the seed prompt visibly marks a possible answer",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_416bc1_9": {
+      "id": "q_eex02_ese2025_416bc1_9",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Add the three full-adder input bits",
+        "Use XOR for sum and majority for carry"
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "the seed prompt visibly marks a possible answer",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_784b41_1_ii": {
+      "id": "q_eex02_ese2025_784b41_1_ii",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Maximum transfer occurs at RL=Rs=2.5 Ohm; P=10^2/(4*2.5)=10 W.",
+        "At match, 5 V appears across 2.5 Ohm and P=V^2/R=10 W."
+      ],
+      "answers": [
+        "10",
+        "10"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_784b41_1_iv": {
+      "id": "q_eex02_ese2025_784b41_1_iv",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Two 2 H inductors in parallel give 1 H; tau=L/R=1/2=0.5 s.",
+        "Parallel inductance follows reciprocal addition; natural RL decay rate R/L=2 s^-1, so tau=0.5 s."
+      ],
+      "answers": [
+        "0.5",
+        "0.5"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_784b41_1_viii": {
+      "id": "q_eex02_ese2025_784b41_1_viii",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Assuming standard RMS phasors, P=|I|^2 R; R=10 cos(60)=5 Ohm, so 400*5=2000 W.",
+        "S=I*conjugate(I Z)=400*10 angle(-60); its real part is 2000 W."
+      ],
+      "answers": [
+        "2000",
+        "2000"
+      ],
+      "reason": "The answer depends on whether the phasor magnitude is peak or RMS. Peak gives the stored value.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_784b41_1_xi": {
+      "id": "q_eex02_ese2025_784b41_1_xi",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "beta=alpha/(1-alpha)=0.98/0.02=49.",
+        "With alpha=Ic/Ie=0.98, Ib/Ie=0.02; beta=Ic/Ib=0.98/0.02=49."
+      ],
+      "answers": [
+        "49",
+        "49"
+      ],
+      "reason": "Both methods use the same transistor current identity.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_784b41_1_xiii": {
+      "id": "q_eex02_ese2025_784b41_1_xiii",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "For bypassed CE, |Av|=gm*RC; gm=100/2000=0.05 S, so Ic\u2248gm*25 mV=1.25 mA.",
+        "The small-signal relation |Av|=RC*Ic/VT gives Ic=100*0.025/2000=1.25 mA."
+      ],
+      "answers": [
+        "1.25",
+        "1.25"
+      ],
+      "reason": "Both methods use 25 mV and compute collector current. The prompt asks for emitter current at 300 K.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_784b41_1_xix": {
+      "id": "q_eex02_ese2025_784b41_1_xix",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Bitwise invert 10011100 to 01100011, then add one.",
+        "The 8-bit additive inverse is 256-156=100 decimal, whose 8-bit binary representation is 01100100."
+      ],
+      "answers": [
+        "01100100",
+        "01100100"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_ese2025_784b41_1_xv": {
+      "id": "q_eex02_ese2025_784b41_1_xv",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "153=2*64+3*8+1, hence octal 231.",
+        "Repeated division: 153/8=19 r1, 19/8=2 r3, 2/8=0 r2; read remainders backward."
+      ],
+      "answers": [
+        "231",
+        "231"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse2025_7ad569_4_a": {
+      "id": "q_eex02_mse2025_7ad569_4_a",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "For a sine wave, Vrms=Vpeak/sqrt(2)=141.4/sqrt(2)\u2248100 V.",
+        "Mean-square of a sinusoid is half its squared peak; sqrt(141.4^2/2)\u2248100 V."
+      ],
+      "answers": [
+        "100",
+        "100"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse2025_7ad569_4_b": {
+      "id": "q_eex02_mse2025_7ad569_4_b",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "f=omega/(2*pi)=377/(2*pi)\u224860 Hz.",
+        "T=2*pi/377\u22480.01667 s, so 1/T\u224860 Hz."
+      ],
+      "answers": [
+        "60",
+        "60"
+      ],
+      "reason": "Both methods use the same angular-frequency conversion.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse2025_7ad569_4_c": {
+      "id": "q_eex02_mse2025_7ad569_4_c",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Substitute t=0.003 s: 141.4*sin(377*0.003).",
+        "The phase is 1.131 rad (about 64.8 degrees); peak times its sine is the instantaneous voltage."
+      ],
+      "answers": [
+        "127.944149323",
+        "127.944149323"
+      ],
+      "reason": "Both methods substitute the same time in the sinusoid.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse2025_7ad569_5_a": {
+      "id": "q_eex02_mse2025_7ad569_5_a",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "XL=2*pi*60*0.03; |Z|=sqrt(6^2+XL^2), hence I=50/|Z|.",
+        "Impedance triangle gives |Z|\u224812.8035 Ohm; source voltage divided by that gives current."
+      ],
+      "answers": [
+        "3.90541493215",
+        "3.90541493215"
+      ],
+      "reason": "Both methods use impedance magnitude from the same triangle.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse2025_7ad569_5_b": {
+      "id": "q_eex02_mse2025_7ad569_5_b",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Inductive lag is atan(XL/R)=atan((2*pi*60*0.03)/6).",
+        "Power factor is R/|Z|; arccos(6/sqrt(6^2+XL^2)) gives the same lag angle."
+      ],
+      "answers": [
+        "62.0533127545",
+        "62.0533127545"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse2025_c467f3_1": {
+      "id": "q_eex02_mse2025_c467f3_1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The circuit topology cannot be determined reliably from the supplied text description.",
+        "No independent second solve is supported without the missing input."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse2025_c467f3_2_ii": {
+      "id": "q_eex02_mse2025_c467f3_2_ii",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The load-network topology and terminal connections are ambiguous without the circuit image.",
+        "No independent second solve is supported without the missing input."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse_66247f_1": {
+      "id": "q_eex02_mse_66247f_1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Forward diode current is (2.58-0.65)/900=0.00214444 A, or 2.14444 mA.",
+        "KVL leaves 1.93 V across R; Ohm law in mA with kOhm gives 1.93/0.9=2.14444 mA."
+      ],
+      "answers": [
+        "2.14444444444",
+        "2.14444444444"
+      ],
+      "reason": "Both methods use the same single-loop resistor voltage and Ohm's law.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse_66247f_10": {
+      "id": "q_eex02_mse_66247f_10",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Compute half-wave average with diode drop",
+        "Compare (Vm-VT)/pi to the listed value"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse_66247f_11": {
+      "id": "q_eex02_mse_66247f_11",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Count the two pull-up and two pull-down CMOS transistors",
+        "Construct a two-input NOR from complementary CMOS networks"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse_66247f_12": {
+      "id": "q_eex02_mse_66247f_12",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Evaluate NAND for each listed non-111 input",
+        "Use NAND truth table: output is low only for 111"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse_66247f_2": {
+      "id": "q_eex02_mse_66247f_2",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Identify the N-type base majority carriers in PNP",
+        "Use the base-region semiconductor type and carrier charge"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse_66247f_3": {
+      "id": "q_eex02_mse_66247f_3",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Apply the low-level injection concentration definition",
+        "Compare minority and majority carrier concentrations"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse_66247f_4": {
+      "id": "q_eex02_mse_66247f_4",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Use V_T ln(I2/I1) for the junction voltage change",
+        "Compute the current ratio and add its logarithmic thermal increment"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse_66247f_6": {
+      "id": "q_eex02_mse_66247f_6",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Use the usual temperature dependence of BJT beta",
+        "Check beta trend as carrier transport improves with temperature"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse_66247f_7": {
+      "id": "q_eex02_mse_66247f_7",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Use bridge-rectifier diode PIV relation",
+        "Compare each reverse diode's peak stress to Vm"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_mse_66247f_9": {
+      "id": "q_eex02_mse_66247f_9",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "IB=(5-0.6)/440k=10 uA; beta gives Ic=1 mA; Vout=10-(1mA)(2k)=8 V.",
+        "Collector branch drop is beta*(4.4/440k)*2k=2 V, leaving 8 V from the 10 V supply."
+      ],
+      "answers": [
+        "8",
+        "8"
+      ],
+      "reason": "Both methods substitute the same base current and beta in the collector drop.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_a1": {
+      "id": "q_eex02_quiz2025_350efa_a1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Recall saturation has both junctions forward biased",
+        "Check the BJT operating-region bias conditions"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_a10": {
+      "id": "q_eex02_quiz2025_350efa_a10",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Current direction and complete circuit topology are unclear in text",
+        "Independent circuit solve unavailable"
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_a2": {
+      "id": "q_eex02_quiz2025_350efa_a2",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Each full-wave bridge diode conducts on one half-cycle",
+        "Trace alternate conducting diode pairs"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_a3": {
+      "id": "q_eex02_quiz2025_350efa_a3",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Double the input frequency for full-wave output",
+        "Count two output pulses per input period"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_a4": {
+      "id": "q_eex02_quiz2025_350efa_a4",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Recall ideal op-amp low output impedance and high gain",
+        "Apply the standard ideal op-amp characteristics"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_a5": {
+      "id": "q_eex02_quiz2025_350efa_a5",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Compute the inverting sum: -330k*(-0.2/33k)=+2.0 V",
+        "Check the single active input gain against all options"
+      ],
+      "answers": [
+        "E",
+        "E"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_a6": {
+      "id": "q_eex02_quiz2025_350efa_a6",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "No design conditions or circuit values are supplied to derive R1.",
+        "No independent second solve is supported without the missing input."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_a7": {
+      "id": "q_eex02_quiz2025_350efa_a7",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "No design conditions or circuit values are supplied to derive R2.",
+        "No independent second solve is supported without the missing input."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_a8": {
+      "id": "q_eex02_quiz2025_350efa_a8",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "No design conditions or circuit values are supplied to derive RE.",
+        "No independent second solve is supported without the missing input."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_a9": {
+      "id": "q_eex02_quiz2025_350efa_a9",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "No collector current or operating point is supplied to derive RC.",
+        "No independent second solve is supported without the missing input."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_b1": {
+      "id": "q_eex02_quiz2025_350efa_b1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Active-region bias is EB forward and CB reverse",
+        "Check common-emitter amplifier junction biases"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_b10": {
+      "id": "q_eex02_quiz2025_350efa_b10",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Compute -330k*(0.2/33k-0.1/10k)=+1.3 V",
+        "Sum the two weighted currents at the virtual ground"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_b2": {
+      "id": "q_eex02_quiz2025_350efa_b2",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A half-wave diode conducts for one half-cycle",
+        "Trace its forward-biased input half-cycle"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_b3": {
+      "id": "q_eex02_quiz2025_350efa_b3",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Double 50 Hz for full-wave ripple frequency",
+        "Count two output peaks per input cycle"
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_b4": {
+      "id": "q_eex02_quiz2025_350efa_b4",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Ideal op-amp has high input impedance and high gain; absent option",
+        "Compare ideal characteristics with the listed choices"
+      ],
+      "answers": [
+        "E",
+        "E"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_b6": {
+      "id": "q_eex02_quiz2025_350efa_b6",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "No design conditions or circuit values are supplied to derive R1.",
+        "No independent second solve is supported without the missing input."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_b7": {
+      "id": "q_eex02_quiz2025_350efa_b7",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "No design conditions or circuit values are supplied to derive R2.",
+        "No independent second solve is supported without the missing input."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_b8": {
+      "id": "q_eex02_quiz2025_350efa_b8",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "No design conditions or circuit values are supplied to derive RE.",
+        "No independent second solve is supported without the missing input."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz2025_350efa_b9": {
+      "id": "q_eex02_quiz2025_350efa_b9",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "No collector current or operating point is supplied to derive RC.",
+        "No independent second solve is supported without the missing input."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_eex02_quiz_857198_1": {
+      "id": "q_eex02_quiz_857198_1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Treating the adjustable 10 kOhm pot as shunted by the fixed 10 kOhm: effective load spans 0..5 kOhm; divider output spans 0..12 V, a 12 V range.",
+        "At wiper endpoints, equivalent shunt is 0 and 10k||10k=5k; source divider 24*R/(5k+R) gives endpoints 0 and 12 V."
+      ],
+      "answers": [
+        "12",
+        "12"
+      ],
+      "reason": "Both methods assume the same tap topology. The seeded description does not establish the tap wiring.",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_max01_quiz2025_cfe22b_1_1": {
+      "id": "q_max01_quiz2025_cfe22b_1_1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Require 1-x^2-y^2>0 for the denominator",
+        "Exclude the unit-circle boundary where the denominator vanishes"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_max01_quiz2025_cfe22b_1_2": {
+      "id": "q_max01_quiz2025_cfe22b_1_2",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Factor x^2-y^2 and cancel along the punctured domain",
+        "Take the limit of x+y at (1,1)"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_max01_quiz2025_cfe22b_1_3": {
+      "id": "q_max01_quiz2025_cfe22b_1_3",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Compare paths y=x and y=0",
+        "The first path gives 1/2 and the second gives 0"
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_max01_quiz2025_cfe22b_1_4": {
+      "id": "q_max01_quiz2025_cfe22b_1_4",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Substitute z=2u^2+2v^2 then differentiate",
+        "Apply the chain rule at u=1"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_max01_quiz2025_cfe22b_1_5": {
+      "id": "q_max01_quiz2025_cfe22b_1_5",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Compute grad f=(y+2x,x)=(4,1) and dot with u",
+        "Use the unit directional derivative formula"
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_max01_quiz2025_cfe22b_1_6": {
+      "id": "q_max01_quiz2025_cfe22b_1_6",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Gradient is perpendicular to a regular level surface",
+        "Use the implicit level-set tangent condition"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_max01_quiz2025_cfe22b_1_7": {
+      "id": "q_max01_quiz2025_cfe22b_1_7",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Compute axis partials and diagonal continuity path",
+        "Partials are zero, while y=x gives limit 1/2"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_max01_quiz2025_cfe22b_1_8": {
+      "id": "q_max01_quiz2025_cfe22b_1_8",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Directional derivative quotient is zero in every direction; test y=x^2",
+        "Check directional lines then use a path to disprove differentiability"
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_mex04_ese_67a548_4_d": {
+      "id": "q_mex04_ese_67a548_4_d",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        null,
+        null
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_mex04_mse_489910_2_f": {
+      "id": "q_mex04_mse_489910_2_f",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        null,
+        null
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_mex04_other_63b958_3_c": {
+      "id": "q_mex04_other_63b958_3_c",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        null,
+        null
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_mex04_quiz2026_f1566d_2_g": {
+      "id": "q_mex04_quiz2026_f1566d_2_g",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        null,
+        null
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_mex04_tutorial_7f0d61_1_a": {
+      "id": "q_mex04_tutorial_7f0d61_1_a",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        null,
+        null
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "tutorial",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_mex04_tutorial_7f0d61_1_b": {
+      "id": "q_mex04_tutorial_7f0d61_1_b",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        null,
+        null
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "tutorial",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_phx01_ese2010_e44831_3": {
+      "id": "q_phx01_ese2010_e44831_3",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Reception condition gives emission time 30/(1+0.8)=16.667 s; divide by gamma=5/3 for the rocket clock.",
+        "The receding-clock Doppler factor is sqrt((1-0.8)/(1+0.8))=1/3; apply it to 30 s."
+      ],
+      "answers": [
+        "10",
+        "10"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_phx01_ese2024_31de94_1": {
+      "id": "q_phx01_ese2024_31de94_1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Two proper lifetimes elapse: distance=beta*c*gamma*(2*tau)=19.986 m, about 20 m.",
+        "Decay-length scale is gamma*beta*c*tau=9.993 m; the requested e^-2 level is twice that, about 20 m."
+      ],
+      "answers": [
+        "20",
+        "20"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_phx01_ese2024_31de94_5_a": {
+      "id": "q_phx01_ese2024_31de94_5_a",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Energy decay gives beta_damping/m=1/50 s^-1, so beta_damping=0.002; Q=m*sqrt(k/m)/beta_damping=500.",
+        "Amplitude decay time is 100 s; Q=omega*tau_amplitude/2 with omega=10 rad/s gives 500."
+      ],
+      "answers": [
+        "500",
+        "500"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "pyq",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_phx01_tutorial2025_e6a978_2": {
+      "id": "q_phx01_tutorial2025_e6a978_2",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Dynamics and energy give z=3R, but no numerical R is supplied and the contract requires a decimal string.",
+        "Top contact condition gives v^2=2gR; energy then gives z=2R+v^2/(2g)=3R, still symbolic."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "tutorial",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_phx01_tutorial_aba711_1": {
+      "id": "q_phx01_tutorial_aba711_1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Divergence is 2-8xy; symmetry cancels xy. The enclosed volume is 9pi, giving flux 18pi=56.5487.",
+        "Directly integrate top flux over the disk; odd terms vanish and the remaining polynomial integral is 18pi=56.5487. Bottom flux is zero."
+      ],
+      "answers": [
+        "56.5487",
+        "56.5487"
+      ],
+      "reason": "The computed decimal agrees with the stored expression 18*pi. The app numeric parser reads the coefficient alone.",
+      "source": "tutorial",
+      "graph": "common",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    }
+  }
+}
