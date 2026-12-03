@@ -98,7 +98,9 @@
         "bank/scripts/pitch/panel.json",
         "bank/scripts/roleplay/briefs.json",
         "bank/scripts/viva/briefs.json",
-        "bank/scripts/sop/prompts.json"
+        "bank/scripts/sop/prompts.json",
+        "bank/scripts/mains_writing/prompts.json",
+        "bank/scripts/sop_structure/prompts.json"
       ],
       "unmapped": {
         "bank/scripts/pitch/panel.json:investor_01": "Panel character context, not a learner assessment asset; pitch remains Practised under STU-03.",

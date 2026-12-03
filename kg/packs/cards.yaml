@@ -151,9 +151,10 @@ upsc:
     units: [reading_comprehension, summarisation_precis]
     candidate: dated open technical-writing course plus reviewed original mains prompts
     links: [upsc_question_papers]
-    studio_assets: [mains_writing]
-    assessment_scope: M23 word limit, structure and prompted coverage. Full mains writing remains Practised.
-    human_gate: STU-03 human-labelled M23 content rubric.
+    studio_practice_assets: [mains_writing]
+    assessment_scope: M23 word limit, structure and prompted coverage.
+    prove_defer: M23 remains Practised pending agreement with human ratings of content.
+    human_gate: STU-03 κ-gated human-labelled M23 content rubric.
   u_interview:
     notes: [notes_upsc_interview]
     candidate: official Civil Services Examination notification as a link and original UPSC board scenarios
@@ -170,9 +171,10 @@ ms:
     notes: [h_research_and_sop]
     practice: sop
     candidate: open paper-reading and technical-writing course
-    studio_assets: [sop_structure]
+    studio_practice_assets: [sop_structure]
     assessment_scope: SOP and paper-summary word limits, section structure and prompted coverage.
-    human_gate: STU-03 human-labelled rubric for interpretation, research fit and writing quality.
+    prove_defer: Proving research interpretation, faculty fit and writing quality requires agreement with human ratings.
+    human_gate: STU-03 κ-gated human-labelled rubric for interpretation, research fit and writing quality.
 gate:
   h_gate_cs:
     all_goal_units: true

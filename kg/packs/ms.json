@@ -128,16 +128,15 @@
       ],
       "prove": {
         "assessment_scope": "SOP and paper-summary word limits, section structure and prompted coverage.",
-        "evidence": "code_graded_studio_asset",
-        "human_gate": "STU-03 human-labelled rubric for interpretation, research fit and writing quality.",
+        "candidate": "sop_prompts, roleplay_briefs",
+        "human_gate": "STU-03 κ-gated human-labelled rubric for interpretation, research fit and writing quality.",
         "practice_sources": [
-          "local:sop"
-        ],
-        "sources": [
+          "local:sop",
           "studio:sop_structure:sop_structure_paper",
           "studio:sop_structure:sop_structure_transit"
         ],
-        "status": "covered"
+        "reason": "Proving research interpretation, faculty fit and writing quality requires agreement with human ratings.",
+        "status": "deferred"
       },
       "units": {
         "reading_comprehension": [
@@ -428,7 +427,7 @@
       "access_date": "2026-12-03",
       "asset_group": "sop_structure",
       "asset_id": "sop_structure_paper",
-      "kind": "studio_code_asset",
+      "kind": "studio_practice_asset",
       "licence": "project-original",
       "path": "bank/scripts/sop_structure/prompts.json",
       "skill_ids": [
@@ -441,7 +440,7 @@
       "access_date": "2026-12-03",
       "asset_group": "sop_structure",
       "asset_id": "sop_structure_transit",
-      "kind": "studio_code_asset",
+      "kind": "studio_practice_asset",
       "licence": "project-original",
       "path": "bank/scripts/sop_structure/prompts.json",
       "skill_ids": [

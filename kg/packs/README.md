@@ -10,14 +10,14 @@ Each card has `learn` and `prove` outcomes. A `covered` outcome references dated
 
 The Designer color-contrast card can point to planted screens, and the Founder problem-framing card can point to known-answer decision cases. Each pointer records the source path and asset ID; eligible assets' `skill_ids` must collectively cover every skill on the card. The mapping rules and unmapped reasons live in `bank/scripts/skill_map.json`, with source skill IDs checked against authored and seeded KG skills. AX scenarios use the same metadata contract. Rubric-only pitch, role-play, viva, and SOP assets remain practice sources under PRD 03g STU-03.
 
-T179 adds evidence-grounded design framing cases, original GS prelims items for polity, public finance and environment, M23 answer checks, and SOP and paper-summary checks. The writing checks measure the word limit, section structure and explicit prompt coverage. Content quality remains gated by STU-03. A card with a code-check source records its `assessment_scope`, and `human_gate` records any pending judgement or outside-work viva. The counts track pack coverage by usable assessment sources.
+T179 adds evidence-grounded design framing cases and original GS prelims items for polity, public finance and environment. The M23, SOP and paper-summary checks measure the word limit, section structure and explicit prompt coverage. They appear under `practice_sources` while proof awaits the STU-03 κ gate. The counts track cards with eligible prove sources.
 
 | Goal | Prove-covered cards at 8b17dd2b | After |
 | --- | ---: | ---: |
 | Designer | 12/15 | 13/15 |
 | Founder | 9/12 | 9/12 |
-| UPSC | 1/4 | 3/4 |
-| MS | 1/2 | 2/2 |
+| UPSC | 1/4 | 2/4 |
+| MS | 1/2 | 1/2 |
 
 The source catalogue preserves licence and access date for dated external records. Dates for existing project-original assets are the v51 snapshot date. External entries are metadata pointers to existing KG records, pending the T124 approved manifest. The `project-original` marker identifies local authored material. New T179 notes carry CC BY 4.0 in their own front matter. Permitted noncommercial resources retain that restriction. Link-only references are kept in `links` with no redistributed material. Null URLs preserve masked or unavailable source-map links. Human-label slots stay empty for T196.
 

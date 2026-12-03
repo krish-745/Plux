@@ -221,14 +221,15 @@
         "upsc_question_papers"
       ],
       "prove": {
-        "assessment_scope": "M23 word limit, structure and prompted coverage. Full mains writing remains Practised.",
-        "evidence": "code_graded_studio_asset",
-        "human_gate": "STU-03 human-labelled M23 content rubric.",
-        "sources": [
+        "assessment_scope": "M23 word limit, structure and prompted coverage.",
+        "candidate": "mains_prompts",
+        "human_gate": "STU-03 κ-gated human-labelled M23 content rubric.",
+        "practice_sources": [
           "studio:mains_writing:mains_grant_recusal",
           "studio:mains_writing:mains_water_alert"
         ],
-        "status": "covered"
+        "reason": "M23 remains Practised pending agreement with human ratings of content.",
+        "status": "deferred"
       },
       "units": {
         "reading_comprehension": [
@@ -558,7 +559,7 @@
       "access_date": "2026-12-03",
       "asset_group": "mains_writing",
       "asset_id": "mains_grant_recusal",
-      "kind": "studio_code_asset",
+      "kind": "studio_practice_asset",
       "licence": "project-original",
       "path": "bank/scripts/mains_writing/prompts.json",
       "skill_ids": [
@@ -571,7 +572,7 @@
       "access_date": "2026-12-03",
       "asset_group": "mains_writing",
       "asset_id": "mains_water_alert",
-      "kind": "studio_code_asset",
+      "kind": "studio_practice_asset",
       "licence": "project-original",
       "path": "bank/scripts/mains_writing/prompts.json",
       "skill_ids": [

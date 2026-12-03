@@ -40,8 +40,14 @@ STUDIO_CODE_ASSETS = {
     "founder_cases": ("bank/scripts/founder_cases", "bank/scripts/founder_cases/check.py"),
     "design_framing": ("bank/scripts/design_framing", "bank/scripts/design_framing/check.py"),
     "gs_prelims": ("bank/scripts/gs_prelims", "bank/scripts/gs_prelims/check.py"),
+}
+STUDIO_PRACTICE_ASSETS = {
     "mains_writing": ("bank/scripts/mains_writing", "bank/scripts/mains_writing/check.py"),
     "sop_structure": ("bank/scripts/sop_structure", "bank/scripts/sop_structure/check.py"),
+}
+STUDIO_ASSETS_BY_KIND = {
+    "studio_code_asset": STUDIO_CODE_ASSETS,
+    "studio_practice_asset": STUDIO_PRACTICE_ASSETS,
 }
 RUBRIC_ONLY_ASSET_PATHS = set(json.loads((ROOT / "bank/scripts/skill_map.json").read_text(encoding="utf-8"))[
     "rules"]["rubric_only"]["never_prove_paths"]
@@ -167,10 +173,7 @@ def local_asset(key, sources, supply, units=(), card_id=None):
     return asset
 
 
-def studio_asset_rows(group):
-    if group not in STUDIO_CODE_ASSETS:
-        raise ValueError(f"unknown code-graded studio asset group: {group}")
-    folder, verifier = STUDIO_CODE_ASSETS[group]
+def studio_asset_rows(folder, verifier):
     rows = []
     for path in sorted((ROOT / folder).glob("*.json")):
         document = read_json(path)
@@ -180,21 +183,24 @@ def studio_asset_rows(group):
     return rows
 
 
-def studio_sources_for_units(group, units):
+def studio_sources_for_units(group, units, kind):
     """Return metadata-only pointers whose combined skill IDs cover the card."""
+    registry = STUDIO_ASSETS_BY_KIND[kind]
+    if group not in registry:
+        raise ValueError(f"unknown {kind} group: {group}")
     selected, covered_units = [], set()
-    for path, row, verifier in studio_asset_rows(group):
+    for path, row, verifier in studio_asset_rows(*registry[group]):
         skill_ids = set(row.get("skill_ids", ()))
         if skill_ids.intersection(units):
             source_id = f"studio:{group}:{row['id']}"
             selected.append((source_id, original(
-                path, "studio_code_asset", asset_group=group, asset_id=row["id"],
+                path, kind, asset_group=group, asset_id=row["id"],
                 skill_ids=sorted(skill_ids), verifier=relative(ROOT / verifier),
             )))
             covered_units.update(skill_ids)
     if not set(units) <= covered_units:
-        return [], set()
-    return selected, covered_units
+        return []
+    return selected
 
 
 def link_records(source_map, keys):
@@ -279,15 +285,22 @@ def make_card(goal, card_id, config, mapped, catalogue, notes, families, bank_un
     studio_candidates = [
         candidate
         for group in config.get("studio_assets", ())
-        for candidate in studio_sources_for_units(group, units)[0]
+        for candidate in studio_sources_for_units(group, units, "studio_code_asset")
     ]
     studio_skill_ids = {
         skill_id for candidate in studio_candidates for skill_id in candidate[1]["skill_ids"]
     }
     studio_prove = bool(studio_candidates) and set(units) <= studio_skill_ids
     assessment = {key: config[key] for key in ("assessment_scope", "human_gate") if key in config}
+    practice_ids = []
     if practice:
-        assessment["practice_sources"] = [practice]
+        practice_ids.append(practice)
+    for group in config.get("studio_practice_assets", ()):
+        for source_id, source in studio_sources_for_units(group, units, "studio_practice_asset"):
+            sources[source_id] = source
+            practice_ids.append(source_id)
+    if practice_ids:
+        assessment["practice_sources"] = sorted(set(practice_ids))
     if studio_prove:
         sources.update(dict(studio_candidates))
         prove = covered([source_id for source_id, _ in studio_candidates], evidence="code_graded_studio_asset",
@@ -386,16 +399,17 @@ def validate_pack(pack, source_map):
                 raise ValueError(f"{key}: external metadata differs from the KG record")
             if source["noncommercial"] != ("NC" in source["licence"]):
                 raise ValueError(f"{key}: mismatched noncommercial restriction")
-        elif source["kind"] == "studio_code_asset":
+        elif source["kind"] in STUDIO_ASSETS_BY_KIND:
             allowed = {"kind", "path", "licence", "access_date", "asset_group", "asset_id", "skill_ids", "verifier"}
             group = source.get("asset_group")
-            if set(source) != allowed or group not in STUDIO_CODE_ASSETS:
-                raise ValueError(f"{key}: malformed code-graded studio asset metadata")
-            folder, verifier = STUDIO_CODE_ASSETS[group]
+            registry = STUDIO_ASSETS_BY_KIND[source["kind"]]
+            if set(source) != allowed or group not in registry:
+                raise ValueError(f"{key}: malformed studio asset metadata")
+            folder, verifier = registry[group]
             if not path.is_relative_to((ROOT / folder).resolve()) or source["verifier"] != verifier:
                 raise ValueError(f"{key}: unapproved studio asset path or verifier")
             if not (ROOT / verifier).is_file() or key != f"studio:{group}:{source['asset_id']}" or not source["skill_ids"]:
-                raise ValueError(f"{key}: invalid code-graded studio asset pointer")
+                raise ValueError(f"{key}: invalid studio asset pointer")
             if path not in documents:
                 documents[path] = {row["id"]: row for row in read_json(path)}
             row = documents[path].get(source["asset_id"])
@@ -421,7 +435,11 @@ def validate_pack(pack, source_map):
         if outcome["status"] == "covered":
             if not outcome["sources"] or not set(outcome["sources"]) <= sources.keys():
                 raise ValueError("coverage requires a usable source")
-            if any(sources[source_id]["path"] in RUBRIC_ONLY_ASSET_PATHS for source_id in outcome["sources"]):
+            if any(
+                sources[source_id]["kind"] == "studio_practice_asset"
+                or sources[source_id]["path"] in RUBRIC_ONLY_ASSET_PATHS
+                for source_id in outcome["sources"]
+            ):
                 raise ValueError("rubric-only asset cannot be a prove source")
         elif outcome["status"] != "deferred" or not outcome["reason"] or not outcome["candidate"]:
             raise ValueError("missing coverage needs an explicit defer")

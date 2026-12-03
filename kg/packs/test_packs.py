@@ -100,8 +100,6 @@ def test_rubric_only_asset_is_never_a_prove_source(packs, source_map):
 @pytest.mark.parametrize(("goal", "card", "group", "gate"), [
     ("designer", "framing_a_problem", "design_framing", "STU-03"),
     ("upsc", "u_gs_prelims", "gs_prelims", None),
-    ("upsc", "u_mains_writing", "mains_writing", "STU-03"),
-    ("ms", "h_research_and_sop", "sop_structure", "STU-03"),
 ])
 def test_t179_code_checks_are_scoped_to_the_assessed_skills(packs, goal, card, group, gate):
     pack = packs[goal]
@@ -111,6 +109,39 @@ def test_t179_code_checks_are_scoped_to_the_assessed_skills(packs, goal, card, g
     assert {pack["sources"][source]["asset_group"] for source in prove["sources"]} == {group}
     if gate:
         assert prove["human_gate"].startswith(gate)
+
+
+@pytest.mark.parametrize(("goal", "card", "group"), [
+    ("upsc", "u_mains_writing", "mains_writing"),
+    ("ms", "h_research_and_sop", "sop_structure"),
+])
+def test_rubric_gated_writing_assets_are_practice_only(packs, source_map, goal, card, group):
+    pack = deepcopy(packs[goal])
+    prove = pack["cards"][card]["prove"]
+    assert prove["status"] == "deferred"
+    assert prove["human_gate"].startswith("STU-03 κ-gated")
+    assert prove["assessment_scope"]
+    writing_sources = [
+        source_id for source_id in prove["practice_sources"]
+        if pack["sources"][source_id].get("asset_group") == group
+    ]
+    assert len(writing_sources) == 2
+    for source_id in writing_sources:
+        assert pack["sources"][source_id]["kind"] == "studio_practice_asset"
+        pack["cards"][card]["prove"] = {"status": "covered", "sources": [source_id]}
+        with pytest.raises(ValueError, match="rubric-only asset cannot be a prove source"):
+            validate_pack(pack, source_map)
+
+    source_id = writing_sources[0]
+    pack["cards"][card]["prove"] = {"status": "covered", "sources": [source_id]}
+    source = pack["sources"][source_id]
+    source["kind"] = "practice_asset"
+    with pytest.raises(ValueError, match="rubric-only asset cannot be a prove source"):
+        validate_pack(pack, source_map)
+
+    source["kind"] = "studio_code_asset"
+    with pytest.raises(ValueError, match="malformed studio asset metadata"):
+        validate_pack(pack, source_map)
 
 
 @pytest.mark.parametrize(("goal", "card", "gate"), [
