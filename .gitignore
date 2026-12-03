@@ -24,3 +24,6 @@ docs/sources/private/
 
 # Local voice test audio (generated with macOS say; never commit audio)
 prototype/web/e2e/*.wav
+
+# interview transcripts and recordings: never commit (CLAUDE.md never-list)
+transcripts/
