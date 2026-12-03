@@ -14,7 +14,7 @@ from typing import Any, Callable
 
 from prototype.api import memory  # the base's memory index (N2)
 
-from . import calls, guard, lanes, paths, persona, prompt, tools, validate
+from . import calls, explain, guard, lanes, paths, persona, prompt, tools, validate
 from .stores import SeedStores, Stores, is_yes
 from .ledger import DEFAULT, DbLedger, MemoryLedger
 
@@ -170,9 +170,10 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | DbLedger | N
         if not reply:
             failed = True
 
+    said_blocked = explain.sentences(results)  # B-2a.9: a blocked change names its rule and best valid option
     if failed:
         out.fallback_used = True
-        out.sentences = [fixed["template"] if fixed else _fallback_line(lane, page)]
+        out.sentences = said_blocked or [fixed["template"] if fixed else _fallback_line(lane, page)]
         try:  # the exchange is kept; the turn's staged writes are dropped (R08)
             ledger.commit([], turn=_turn_row(inp, out, "template"))
         except Exception:  # noqa: BLE001
@@ -191,6 +192,8 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | DbLedger | N
             out.blocked.append({"validator": r["rule"], "sentence": s, "detail": r["detail"]})
             if r["rule"] in CLAIM_RULES and validate.BACK_OFF not in out.sentences:
                 out.sentences.append(validate.BACK_OFF)
+        if said_blocked:  # code's words first; the model's checked sentences after, minus repeats
+            out.sentences = said_blocked + [s for s in out.sentences if s not in said_blocked]
         if not out.sentences:
             out.sentences = [NO_NOTES if lane == "side" else _fallback_line(lane, page)]
         try:  # B-2a.7: the turn's rows and writes in one transaction; a failure leaves none of them

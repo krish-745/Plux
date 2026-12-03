@@ -142,7 +142,12 @@ def run(name: str, args: dict, c: Ctx) -> dict:
     if bad:
         return bad
     a = {k: args.get(k) for k in SCHEMAS[name]["properties"]}
-    return _RUN[name](a, c)
+    try:
+        return _RUN[name](a, c)
+    except Exception as e:  # noqa: BLE001 - a tool that breaks never breaks the turn; the model hears it plainly
+        from prototype.api import degraded
+        degraded.note("job", f"plux_tool:{name}:{type(e).__name__}")
+        return error("unsupported", tool=name, why="that didn't work just now; nothing changed")
 
 
 def _st(c: Ctx):

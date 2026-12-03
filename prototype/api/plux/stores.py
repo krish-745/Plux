@@ -150,7 +150,13 @@ class BaseStores:
             payload = self._goal(kind, payload)
         if any(v is None for v in payload.values()):
             return {"valid": False, "payload": payload, "blocked_by": f"{kind} needs {', '.join(payload)}"}
-        pv = self.w.preview(sid, kind, payload)
+        try:
+            pv = self.w.preview(sid, kind, payload)
+        except RuntimeError as e:  # RulesInfeasible, PlanInvalid: no plan exists with that (Adobe case 8)
+            from prototype.api.engine import infeasible_groups
+            groups = infeasible_groups(e)
+            return {"valid": False, "payload": payload, "nearest": None,
+                    "blocked_by": f"rules alone are infeasible: {groups!r}" if groups else str(e)[:200]}
         return {"valid": pv["valid"], "payload": payload, "blocked_by": pv.get("blocked_by"),
                 "nearest": pv.get("nearest")}
 
