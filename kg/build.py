@@ -579,6 +579,12 @@ def db_conn():
 
 def main(argv):
     global ROOT
+    if argv == ["--teaching-links"]:
+        sys.path.insert(0, str(HERE.parent))
+        from kg.teaching_links import rebuild
+
+        print("Teaching links:", rebuild())
+        return 0
     if "--release" in argv:  # a frozen bank version from seed_data/kg (kg/release.py, PRD v2 04f §5)
         from release import write
         return write()

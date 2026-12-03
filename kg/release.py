@@ -22,7 +22,7 @@ ROOT = HERE.parent
 SEED = ROOT / "seed_data" / "kg"
 OUT = HERE / "releases"
 # hints are part of a version, so a replay uses the hints a student saw (T048)
-BANK_FILES = ("kg_questions", "kg_answers", "kg_answer_grading", "kg_hints", "kg_question_sources")
+BANK_FILES = ("kg_questions", "kg_answers", "kg_answer_grading", "kg_hints", "kg_question_sources", "teaching_sources")
 OBJECTIVE = ("mcq", "msq", "numeric")
 NOT_BUILT = ["G2", "G5", "G6", "G7", "G8", "G9"]
 G3_PINS = HERE / "gates" / "g3_legacy_pins.json"
@@ -41,7 +41,8 @@ def bank_sha(graphs, seed=SEED):
     h = hashlib.sha256()
     for g in graphs:
         for name in BANK_FILES:
-            p = seed / g / f"{name}.json"
+            suffix = ".jsonl" if name == "teaching_sources" else ".json"
+            p = seed / g / f"{name}{suffix}"
             if p.exists():
                 h.update(f"{g}/{name}\n".encode())
                 h.update(p.read_bytes().replace(b"\r\n", b"\n"))
