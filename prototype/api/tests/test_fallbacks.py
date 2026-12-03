@@ -81,6 +81,12 @@ def _fell_back(door, call_type: str) -> bool:
     return any(k.startswith(call_type + ":") for k in door.fallbacks)
 
 
+def _tag() -> str:
+    """A unique word for a memory's text. Letters only: a hex tag such as 34f567 can look like a roll number, and the
+    memory gate then refuses the save (found 3 Dec: remember() returned None once in the merger's run)."""
+    return "".join("ghjkmnpqrstvwxyz"[int(c, 16)] for c in uuid.uuid4().hex[:8])
+
+
 def _sid(i: int = 0) -> str:
     from prototype.api.engine import world
 
@@ -184,7 +190,7 @@ def off_onboard_fill(counts, monkeypatch):
 def off_memory_extract(counts, monkeypatch):
     from prototype.api import memory_store
 
-    row, reply = memory_store.remember(_sid(5), f"remember that I revise on the metro {uuid.uuid4().hex[:6]}")
+    row, reply = memory_store.remember(_sid(5), f"remember that I revise on the metro {_tag()}")
     assert row is not None, reply  # saved as said
     assert _off(counts, "memory_extract") == 1
 
@@ -329,7 +335,7 @@ def test_failing_explain_and_side_question_use_templates(failing):
 def test_failing_memory_and_summary_fall_back_to_code(failing):
     from prototype.api import context, memory_store
 
-    row, _ = memory_store.remember(_sid(6), f"remember that I like flashcards {uuid.uuid4().hex[:6]}")
+    row, _ = memory_store.remember(_sid(6), f"remember that I like flashcards {_tag()}")
     assert row is not None
     fold = [{"id": i, "role": "student", "kind": "words", "text": f"line {i}"} for i in range(1, 6)]
     assert context.summarise("", fold, closing=False)["by"] == "code"
