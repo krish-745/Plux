@@ -186,6 +186,9 @@
 .fa-mem-row .know-edit { grid-column: 1 / -1; }
 .fa-mem-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 14px; font-size: 14px; color: var(--soft); }
 .pill.small.fa-danger { background: color-mix(in srgb, #d8644a 85%, var(--ground)); color: #fff; border-color: transparent; }
+/* Forget everything: a slide of glass, filled brick red as it goes (glass-slide-to-confirm). */
+.fa-mem-foot .fa-slide { width: 260px; max-width: 100%; color: var(--text); }
+.fa-slide-fill { background: color-mix(in srgb, #d8644a 85%, var(--ground)); color: #fff; }
 
 /* Settings: three choices as objects, each with its speed. */
 .fa-efforts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }

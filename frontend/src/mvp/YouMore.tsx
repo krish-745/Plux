@@ -2,6 +2,7 @@
  * What You adds on /mvp: observations (YOU-03), the proof heatmap (YOU-02) and contest on any card (YOU-04).
  * Observations state behaviour, never a label or a condition (YOU-06), and the student can dismiss or correct each.
  */
+import { GlassSlideToConfirm } from '@/base/glass/glass-slide-to-confirm'
 import { useState, type CSSProperties } from 'react'
 import Drift from '@/base/Drift'
 import Icon from '@/base/Icon'
@@ -374,9 +375,10 @@ export function Memory() {
           {confirm ? (
             <>
               <span>Forget all {memory.rows.length}? This can’t be undone.</span>
-              <button type="button" className="pill small fa-danger" onClick={() => (forgetEverything(), setConfirm(false))}>
-                Forget everything
-              </button>
+              {/* High stakes, can't be undone: hold and drag the glass to the end, so it never happens by a stray tap. */}
+              <GlassSlideToConfirm size="sm" className="fa-slide" fillClassName="fa-slide-fill" successLabel="Forgotten" onConfirm={() => (forgetEverything(), new Promise((r) => setTimeout(r, 700))).then(() => setConfirm(false))}>
+                Slide to forget all
+              </GlassSlideToConfirm>
               <button type="button" className="pill small ghosted" onClick={() => setConfirm(false)}>
                 Keep them
               </button>
