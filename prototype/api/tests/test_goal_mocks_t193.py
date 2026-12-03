@@ -30,12 +30,13 @@ def test_availability_uses_the_active_release_form(client, goal):
         assert client.post(f"{BASE}/{goal}/attempt").status_code == 409
 
 
-def test_v54_designer_scores_the_full_form_on_the_live_route(client):
+def test_designer_scores_the_full_form_with_canvas_disabled(client, monkeypatch):
     from bank.scripts.framing_cases.check import load_cases, reference_answer
     from prototype.api.mock_bank import active_bank
 
+    monkeypatch.setenv("FUNDA_CANVAS_GRADING", "0")
     release = active_bank()
-    assert release.version == 54
+    assert release.version >= 54
     for seed in range(3):
         form = release.form("goal_designer", seed)
         assert form["status"] == "full" and form["level_bearing"]

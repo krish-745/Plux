@@ -7,7 +7,7 @@
   "time_limit_s": {
     "value": 2700,
     "source": "docs/prd_v2/03g-studio-and-deep-goals.md:73",
-    "chosen_because": "Keep the Designer assessment window."
+    "chosen_because": "Share the 45-minute assessment window across quick checks, structured framing and Canvas."
   },
   "level_bearing": {
     "value": true,
@@ -20,7 +20,7 @@
         "name": {
           "value": "Designer quick checks",
           "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
-          "chosen_because": "Separate the two response types for scoring."
+          "chosen_because": "Group the selected-response questions for scoring."
         },
         "modality": {
           "value": "objective",
@@ -75,7 +75,7 @@
         "name": {
           "value": "Structured problem framing",
           "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
-          "chosen_because": "Separate the two response types for scoring."
+          "chosen_because": "Group the linked framing steps for scoring."
         },
         "modality": {
           "value": "framing",
@@ -138,7 +138,16 @@
       }
     ],
     "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-29,59,73",
-    "chosen_because": "Combine checked bank questions and the three objective framing steps."
+    "chosen_because": "Define the bank questions and objective framing steps that accompany the Canvas practical."
+  },
+  "canvas_range_checks": {
+    "value": [
+      {"id": "design_reusable_control", "marks": 4},
+      {"id": "design_repair_supply_card", "marks": 2},
+      {"id": "design_build_form", "marks": 2}
+    ],
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:26-27,37,55,73",
+    "chosen_because": "Assess measurable Canvas work through reusable variants, grid alignment and token use, and accessible form controls. Weight the multi-screen component task at twice either single-screen task."
   },
   "practice": {
     "value": [

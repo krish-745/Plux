@@ -2,6 +2,7 @@ from collections import Counter
 from dataclasses import replace
 from fractions import Fraction
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -75,6 +76,22 @@ def test_release_forms(supply):
                 rule = slots[row["slot"] - 1]
                 assert row["format"] in rule["formats"] and row["marks"] == rule["marks"]
                 assert Fraction(row["negative"]) == Fraction(rule["negative_fraction_by_format"][row["format"]]) * row["marks"]
+
+
+def test_canvas_blueprints_reference_goal_linked_tasks():
+    registry = Path(__file__).resolve().parents[1] / "scripts" / "design_ranges" / "tasks.json"
+    tasks = {task["id"]: task for task in json.loads(registry.read_text(encoding="utf-8"))}
+    for path in sorted(BLUEPRINTS.glob("goal_*.json")):
+        declarations = load_blueprint(path.stem).get("canvas_range_checks", [])
+        if path.stem == "goal_designer":
+            assert declarations
+        seen = set()
+        for entry in declarations:
+            task_id = entry["id"]
+            assert task_id in tasks and task_id not in seen
+            assert tasks[task_id]["skill_ids"] and path.stem in tasks[task_id]["goal_ids"]
+            assert type(entry["marks"]) is int and entry["marks"] > 0
+            seen.add(task_id)
 
 
 @pytest.mark.parametrize("seed", range(3))
