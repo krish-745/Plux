@@ -192,7 +192,10 @@ def save(sid: str, cand: dict, *, origin: str = "stated", actor: str = "student"
     if clean is None:
         return None, why
     with db.cursor() as cur:
-        cur.execute("SELECT 1 FROM p1_memory_tombstones WHERE student_id=%s AND name=%s", (sid, clean["name"]))
+        from prototype.api.forget import tomb  # T154: tombstones hold a hash; older rows may hold the plain name
+
+        cur.execute("SELECT 1 FROM p1_memory_tombstones WHERE student_id=%s AND name IN (%s, %s)",
+                    (sid, tomb(clean["name"]), clean["name"]))
         if cur.fetchone():
             return None, "you asked me to forget that, so I won't learn it again"
     live = rows(sid)
