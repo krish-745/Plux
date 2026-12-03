@@ -2,7 +2,7 @@
  * What You adds on /mvp: observations (YOU-03), the proof heatmap (YOU-02) and contest on any card (YOU-04).
  * Observations state behaviour, never a label or a condition (YOU-06), and the student can dismiss or correct each.
  */
-import { GlassSlideToConfirm } from '@/base/glass/glass-slide-to-confirm'
+import { GlassDialog, GlassDialogClose, GlassDialogContent, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle, GlassSelect, GlassSlideToConfirm, GlassSwitch, GlassTabs, toast } from '@/base/glass'
 import { useState, type CSSProperties } from 'react'
 import Drift from '@/base/Drift'
 import Icon from '@/base/Icon'
@@ -286,6 +286,14 @@ function Ring({ label, ready, n, of, line }: { label: string; ready: boolean; n:
   )
 }
 
+const PICKUPS = (['On', 'Fewer', 'Off'] as PickUps[]).map((p) => ({ value: p, label: p }))
+
+/** Forgetting is confirmed in a toast: the row has gone, so the word can't sit where it was. */
+function forgetOne(id: string) {
+  forget(id)
+  toast('Forgotten', { description: 'Out of every chat, summary and plan.' })
+}
+
 /** KNW-33: what Plux keeps about you, by section, each row with where it came from. Forget really forgets (KNW-34). */
 export function Memory() {
   useTrack(memory)
@@ -298,30 +306,16 @@ export function Memory() {
       <div className="fa-mem-head">
         <h3 id="fa-mem-h">What I keep</h3>
         <div className="fa-switches">
-          <div className="fa-switch" role="radiogroup" aria-label="Pick-ups">
+          <div className="fa-set">
             <small>Pick-ups</small>
-            {(['On', 'Fewer', 'Off'] as PickUps[]).map((p) => (
-              <button key={p} type="button" role="radio" aria-checked={memory.pickUps === p} className={cx({ on: memory.pickUps === p })} onClick={() => (memory.pickUps = p)}>
-                {p}
-              </button>
-            ))}
+            <GlassTabs aria-label="Pick-ups" size="sm" options={PICKUPS} value={memory.pickUps} onValueChange={(p) => (memory.pickUps = p)} />
           </div>
-          <div className="fa-switch" role="radiogroup" aria-label="Memory">
-            <small>Memory</small>
-            {[false, true].map((p) => (
-              <button key={String(p)} type="button" role="radio" aria-checked={memory.paused === p} className={cx({ on: memory.paused === p })} onClick={() => (memory.paused = p)}>
-                {p ? 'Paused' : 'On'}
-              </button>
-            ))}
+          <div className="fa-set">
+            <GlassSwitch size="sm" label="Memory" checked={!memory.paused} onChange={(on) => (memory.paused = !on)} />
           </div>
         </div>
       </div>
       {memory.paused && <p className="fa-sub">Paused. Nothing new is kept; what’s here stays.</p>}
-      {memory.forgot && (
-        <p className="fa-forgot" role="status">
-          {memory.forgot === 'everything' ? 'Forgotten, all of it. Out of every chat, summary and plan.' : 'Forgotten. Out of every chat, summary and plan.'}
-        </p>
-      )}
       {groups.length === 0 ? (
         <p className="fa-empty">Nothing kept yet. Pin a deadline and I’ll plan around it.</p>
       ) : (
@@ -357,7 +351,7 @@ export function Memory() {
                           <button type="button" className="pill small ghosted" onClick={() => (setEditing(r.id), setDraft(r.fact))}>
                             <Icon name="pen" size={13} /> Edit
                           </button>
-                          <button type="button" className="pill small ghosted" onClick={() => forget(r.id)}>
+                          <button type="button" className="pill small ghosted" onClick={() => (r.state === 'proposed' ? forget(r.id) : forgetOne(r.id))}>
                             {r.state === 'proposed' ? 'Not now' : 'Forget'}
                           </button>
                         </span>
@@ -372,22 +366,22 @@ export function Memory() {
       )}
       {groups.length > 0 && (
         <div className="fa-mem-foot">
-          {confirm ? (
-            <>
-              <span>Forget all {memory.rows.length}? This can’t be undone.</span>
-              {/* High stakes, can't be undone: hold and drag the glass to the end, so it never happens by a stray tap. */}
-              <GlassSlideToConfirm size="sm" className="fa-slide" fillClassName="fa-slide-fill" successLabel="Forgotten" onConfirm={() => (forgetEverything(), new Promise((r) => setTimeout(r, 700))).then(() => setConfirm(false))}>
+          <button type="button" className="fa-link" onClick={() => setConfirm(true)}>
+            Forget everything
+          </button>
+          {/* Can't be undone, so it asks in an alert dialog, and the yes is a hold-and-drag, never a stray tap. */}
+          <GlassDialog alert open={confirm} onOpenChange={setConfirm}>
+            <GlassDialogContent className="fa-forget-all">
+              <GlassDialogTitle>Forget all {memory.rows.length}?</GlassDialogTitle>
+              <GlassDialogDescription>Out of every chat, summary and plan. This can’t be undone.</GlassDialogDescription>
+              <GlassSlideToConfirm size="sm" className="fa-slide" fillClassName="fa-slide-fill" successLabel="Forgotten" onConfirm={() => (forgetEverything(), new Promise((r) => setTimeout(r, 700))).then(() => (setConfirm(false), toast('Forgotten, all of it', { description: 'Out of every chat, summary and plan.' })))}>
                 Slide to forget all
               </GlassSlideToConfirm>
-              <button type="button" className="pill small ghosted" onClick={() => setConfirm(false)}>
-                Keep them
-              </button>
-            </>
-          ) : (
-            <button type="button" className="fa-link" onClick={() => setConfirm(true)}>
-              Forget everything
-            </button>
-          )}
+              <GlassDialogFooter>
+                <GlassDialogClose>Keep them</GlassDialogClose>
+              </GlassDialogFooter>
+            </GlassDialogContent>
+          </GlassDialog>
         </div>
       )}
     </section>
@@ -413,14 +407,7 @@ export function Settings() {
       </div>
       <p className="fa-sub">This changes chat only. Checks, grading and plan changes always get a careful pass.</p>
       {models.length > 1 && (
-        <label className="fa-model">
-          <span>Model</span>
-          <select value={settings.model} onChange={(e) => (settings.model = e.target.value)}>
-            {models.map((m) => (
-              <option key={m}>{m}</option>
-            ))}
-          </select>
-        </label>
+        <GlassSelect className="fa-model" label="Model" options={models.map((m) => ({ value: m, label: m }))} value={settings.model} onValueChange={(m) => m && (settings.model = m)} />
       )}
       <div className="fa-lang" data-req="LANG-01">
         <h3 id="fa-lang-h">Plux talks in</h3>

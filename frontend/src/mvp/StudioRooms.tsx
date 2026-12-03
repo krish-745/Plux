@@ -8,6 +8,7 @@
  * Talk is the Arena's existing rooms.
  */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { GlassSlider } from '@/base/glass'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
@@ -398,7 +399,9 @@ function Canvas() {
           </fieldset>
           <fieldset>
             <legend>Button height</legend>
-            <input type="range" min={16} max={56} step={2} value={s.buttonH} disabled={done} aria-label="Button height in pixels" onChange={(e) => setS({ ...s, buttonH: Number(e.target.value) })} />
+            <div className="ws-slider" data-off={done || undefined}>
+              <GlassSlider size="sm" min={16} max={56} step={2} value={s.buttonH} startIcon="none" endIcon="none" showValue label="Button height in pixels" onChange={(v) => !done && setS({ ...s, buttonH: v })} />
+            </div>
             <small data-pass={live('target').pass || undefined}>{live('target').note}</small>
           </fieldset>
           <fieldset>

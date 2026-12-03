@@ -78,7 +78,8 @@
 .ws-ink i { width: 12px; height: 12px; border-radius: 50%; }
 .ws-controls small { color: var(--brand-amber, #d8a25e); font-size: 13px; font-variant-numeric: tabular-nums; }
 .ws-controls small[data-pass] { color: var(--soft); }
-.ws-controls input[type='range'] { width: 100%; accent-color: var(--paper); }
+.ws-controls .ws-slider { width: 100%; }
+.ws-controls .ws-slider[data-off] { opacity: 0.5; pointer-events: none; }
 
 /* ---------- Pad ---------- */
 .ws-pad { display: grid; gap: 8px; }

@@ -4,6 +4,7 @@
  * Riya's two journeys here are the prototype's two sample journeys. The numbers are sample data.
  */
 import { useEffect, useState } from 'react'
+import { GlassBadge, sweepInto } from '@/base/glass'
 import Dim from '@/base/Dim'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
@@ -152,7 +153,7 @@ export default function ForkScreen() {
                 <b>{p.t}</b>
                 <small>{p.s}</small>
                 <small className="mv-f">{p.f}</small>
-                {p.pick && <span className="mv-badge">I’d pick this</span>}
+                {p.pick && <GlassBadge className="mv-pick">I’d pick this</GlassBadge>}
               </li>
             ))}
           </ul>
@@ -178,7 +179,15 @@ export default function ForkScreen() {
               <b>Done. It’s on Home as a change you can undo.</b>
               <small>{done} I’ve also proposed Sem 6 electives to match.</small>
             </div>
-            <a className="pill small" href="#today">
+            {/* Picking your path is one of the few big moments, so Home arrives with the sweep, out of this button. */}
+            <a
+              className="pill small"
+              href="#today"
+              onClick={(e) => {
+                e.preventDefault()
+                sweepInto(() => (location.hash = 'today'), { from: e.currentTarget })
+              }}
+            >
               See it on Home
             </a>
           </div>
