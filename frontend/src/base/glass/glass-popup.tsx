@@ -168,7 +168,7 @@ function fitIn(g: { hx: number; hy: number; r: number }, ox: number, oy: number,
 
 const CSS = `
 [data-glass-popup]{isolation:isolate;overflow:visible!important;background:transparent}
-[data-glass-popup][data-glass-off]{background:rgb(255 255 255 / .86);border:1px solid rgb(0 0 0 / .1);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+[data-glass-popup][data-glass-off]{background:rgb(var(--ground-rgb) / .86);border:1px solid rgb(var(--paper-rgb) / .14);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 :is(.dark,[data-theme=dark]) [data-glass-popup][data-glass-off]{background:rgb(23 23 23 / .86);border-color:rgb(255 255 255 / .14)}
 [data-glass-popup] :is([role=option],[role=menuitem],[data-glass-item]){transition:background-color .12s ease}
 [data-glass-popup]:not([data-glass-off]) :is([role=listbox],[role=menu],[data-glass-list]){opacity:var(--glass-out,0)}
@@ -1600,7 +1600,7 @@ export type GlassPopupFrom = 'top' | 'bottom'
  * margin it would take for its own error and undo the moment the control moves (a hover's swell).
  */
 export const OVER_CENTER =
-  '[position-try-fallbacks:none]! data-[side=bottom]:-translate-y-1/2 data-[side=top]:translate-y-1/2 data-[side=bottom]:[transform:translateY(calc(var(--anchor-height)*-0.5))] data-[side=top]:[transform:translateY(calc(var(--anchor-height)*0.5))]'
+  'tw:[position-try-fallbacks:none]! tw:data-[side=bottom]:-translate-y-1/2 tw:data-[side=top]:translate-y-1/2 tw:data-[side=bottom]:[transform:translateY(calc(var(--anchor-height)*-0.5))] tw:data-[side=top]:[transform:translateY(calc(var(--anchor-height)*0.5))]'
 
 /**
  * The popup a control inside may anchor: GlassDropdownMenu provides it, and a GlassButtonGroup
@@ -1610,7 +1610,7 @@ export const OVER_CENTER =
  * And classes that lay a popup edge on edge with its control, growing away from it: pulled back
  * by the control's whole height, from whichever side it landed on.
  */
-export const OVER_EDGE = 'data-[side=bottom]:[transform:translateY(calc(var(--anchor-height)*-1))] data-[side=top]:[transform:translateY(var(--anchor-height))]'
+export const OVER_EDGE = 'tw:data-[side=bottom]:[transform:translateY(calc(var(--anchor-height)*-1))] tw:data-[side=top]:[transform:translateY(var(--anchor-height))]'
 
 export const GlassPopupContext = createContext<GlassPopup | null>(null)
 
@@ -1653,7 +1653,7 @@ export function GlassPopupAnchor({ popup }: { popup: GlassPopup }) {
 export function GlassPopupText({ children, delay = 0, className }: { children: string; delay?: number; className?: string }) {
   return (
     <span className={className}>
-      <span className="sr-only">{children}</span>
+      <span className="tw:sr-only">{children}</span>
       <span aria-hidden style={{ '--glass-at': `${delay}s` } as CSSProperties}>
         {Array.from(children, (char, i) => (
           <span key={i} data-glass-char="" style={{ '--glass-c': i } as CSSProperties}>

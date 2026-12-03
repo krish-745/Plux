@@ -83,12 +83,12 @@ export function GlassPopoverTrigger({ children, className = '', ...rest }: Glass
   return (
     <PopoverTrigger
       data-glass-host=""
-      className={`inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/60 px-5 text-[15px] font-medium whitespace-nowrap text-neutral-900 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 [&_svg]:size-4 [&_svg]:shrink-0 ${className}`}
+      className={`tw:inline-flex tw:h-12 tw:shrink-0 tw:cursor-pointer tw:items-center tw:justify-center tw:gap-2 tw:rounded-full tw:border tw:border-black/10 tw:bg-white/60 tw:px-5 tw:text-[15px] tw:font-medium tw:whitespace-nowrap tw:text-neutral-900 tw:outline-none tw:select-none tw:focus-visible:ring-2 tw:focus-visible:ring-(--accent) tw:focus-visible:ring-offset-2 tw:disabled:cursor-not-allowed tw:disabled:opacity-40 tw:dark:border-white/15 tw:dark:bg-white/10 tw:dark:text-white tw:data-[glass-tone=dark]:text-white tw:data-[glass-tone=light]:text-neutral-900 tw:[&_svg]:size-4 tw:[&_svg]:shrink-0 ${className}`}
       {...rest}
     >
       {popup && <GlassPopupAnchor popup={popup} />}
       {/* One element: the label goes as the glass leaves, and its text comes back letter by letter. */}
-      <span className="inline-flex items-center gap-[inherit]">{spellLabel(children)}</span>
+      <span className="tw:inline-flex tw:items-center tw:gap-[inherit]">{spellLabel(children)}</span>
     </PopoverTrigger>
   )
 }
@@ -103,13 +103,13 @@ export function GlassPopoverContent({ children, className = '', over = 'center',
       side={over === 'center' ? 'bottom' : side}
       align={align}
       sideOffset={sideOffset ?? 0}
-      className={`group/glass w-72 max-w-[calc(100vw-1rem)] rounded-[26px] p-4 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900 ${sideOffset === undefined ? OVER[over] : ''} ${className}`}
+      className={`tw:group/glass tw:w-72 tw:max-w-[calc(100vw-1rem)] tw:rounded-[26px] tw:p-4 tw:text-[15px] tw:text-neutral-900 tw:outline-none tw:data-[glass-tone=dark]:text-white tw:data-[glass-tone=light]:text-neutral-900 ${sideOffset === undefined ? OVER[over] : ''} ${className}`}
       {...rest}
     >
       {popup && <GlassPopupSurface popup={popup} />}
       {/* A group or a menu of your own inside the popover is not this popover's anchor. */}
       <GlassPopupContext.Provider value={null}>
-        <div data-glass-list="" className="flex flex-col gap-3">
+        <div data-glass-list="" className="tw:flex tw:flex-col tw:gap-3">
           {children}
         </div>
       </GlassPopupContext.Provider>
@@ -119,25 +119,25 @@ export function GlassPopoverContent({ children, className = '', over = 'center',
 
 /** Names the popover (an `h2`). */
 export function GlassPopoverTitle({ className = '', ...rest }: { className?: string } & Omit<ComponentProps<typeof PopoverTitle>, 'className' | 'render'>) {
-  return <PopoverTitle className={`px-1 text-base font-semibold tracking-tight ${className}`} {...rest} />
+  return <PopoverTitle className={`tw:px-1 tw:text-base tw:font-semibold tw:tracking-tight ${className}`} {...rest} />
 }
 
 /** Says what the popover is for (a `p`). */
 export function GlassPopoverDescription({ className = '', ...rest }: { className?: string } & Omit<ComponentProps<typeof PopoverDescription>, 'className' | 'render'>) {
-  return <PopoverDescription className={`-mt-2 px-1 text-sm leading-relaxed opacity-70 ${className}`} {...rest} />
+  return <PopoverDescription className={`tw:-mt-2 tw:px-1 tw:text-sm tw:leading-relaxed tw:opacity-70 ${className}`} {...rest} />
 }
 
 /** A button that closes the popover; `onClick` runs as it does. */
 export function GlassPopoverClose({ variant = 'quiet', className = '', ...rest }: GlassPopoverCloseProps) {
   const look =
     variant === 'solid'
-      ? 'bg-neutral-900 text-white hover:bg-neutral-800 group-data-[glass-tone=dark]/glass:bg-white group-data-[glass-tone=dark]/glass:text-neutral-900 group-data-[glass-tone=dark]/glass:hover:bg-neutral-200'
-      : 'bg-current/10 hover:bg-current/15'
+      ? 'tw:bg-neutral-900 tw:text-white tw:hover:bg-neutral-800 tw:group-data-[glass-tone=dark]/glass:bg-white tw:group-data-[glass-tone=dark]/glass:text-neutral-900 tw:group-data-[glass-tone=dark]/glass:hover:bg-neutral-200'
+      : 'tw:bg-current/10 tw:hover:bg-current/15'
   return (
     <PopoverClose
       // A press lights the surface where it lands, as a choice in a menu does.
       data-glass-pick=""
-      className={`inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-5 text-sm font-semibold whitespace-nowrap outline-none transition-[background-color,scale] duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] active:scale-[0.97] [&_svg]:size-4 [&_svg]:shrink-0 ${look} ${className}`}
+      className={`tw:inline-flex tw:h-10 tw:shrink-0 tw:cursor-pointer tw:items-center tw:justify-center tw:gap-2 tw:rounded-full tw:px-5 tw:text-sm tw:font-semibold tw:whitespace-nowrap tw:outline-none tw:transition-[background-color,scale] tw:duration-150 tw:select-none tw:focus-visible:outline-2 tw:focus-visible:outline-offset-2 tw:focus-visible:outline-(--accent) tw:active:scale-[0.97] tw:[&_svg]:size-4 tw:[&_svg]:shrink-0 ${look} ${className}`}
       {...rest}
     />
   )

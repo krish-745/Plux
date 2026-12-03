@@ -11,6 +11,7 @@
 // kit's engine owns the material. Needs @ui-sdk/core and @ui-sdk/react.
 // Without WebGL2 it is a plain frosted list.
 
+import Icon from '../Icon'
 import { Select, SelectContent, SelectItem, SelectLabel, SelectList, SelectTrigger, SelectValue } from '@ui-sdk/react/select'
 import type { CSSProperties, ReactNode } from 'react'
 
@@ -44,34 +45,32 @@ export function GlassSelect({ label, options, value, defaultValue, onValueChange
       disabled={disabled}
       name={name}
     >
-      <div className={`flex w-64 flex-col gap-2 ${className}`}>
-        <SelectLabel className="text-sm font-medium text-neutral-900 dark:text-white">{label}</SelectLabel>
+      <div className={`tw:flex tw:w-64 tw:flex-col tw:gap-2 ${className}`}>
+        <SelectLabel className="tw:text-sm tw:font-medium tw:text-neutral-900 tw:dark:text-white">{label}</SelectLabel>
         <SelectTrigger
           data-glass-host=""
-          className="flex h-12 w-full cursor-pointer items-center justify-between rounded-full border border-black/10 bg-white/60 pr-4 pl-5 text-[15px] font-medium text-neutral-900 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
+          className="tw:flex tw:h-12 tw:w-full tw:cursor-pointer tw:items-center tw:justify-between tw:rounded-full tw:border tw:border-black/10 tw:bg-white/60 tw:pr-4 tw:pl-5 tw:text-[15px] tw:font-medium tw:text-neutral-900 tw:outline-none tw:select-none tw:focus-visible:ring-2 tw:focus-visible:ring-(--accent) tw:focus-visible:ring-offset-2 tw:disabled:cursor-not-allowed tw:disabled:opacity-40 tw:dark:border-white/15 tw:dark:bg-white/10 tw:dark:text-white tw:data-[glass-tone=dark]:text-white tw:data-[glass-tone=light]:text-neutral-900"
         >
           <GlassPopupAnchor popup={popup} />
           <SelectValue />
-          <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-4 shrink-0 opacity-60">
-            <path d="m6 9 6 6 6-6" />
-          </svg>
+          <Icon name="chev" size={16} className="tw:shrink-0 tw:opacity-60" style={{ rotate: '90deg' }} />
         </SelectTrigger>
       </div>
       <SelectContent
         data-glass-popup=""
         data-glass-skip=""
         sideOffset={12}
-        className="rounded-3xl p-1.5 text-[15px] text-neutral-900 outline-none data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900"
+        className="tw:rounded-3xl tw:p-1.5 tw:text-[15px] tw:text-neutral-900 tw:outline-none tw:data-[glass-tone=dark]:text-white tw:data-[glass-tone=light]:text-neutral-900"
       >
         <GlassPopupSurface popup={popup} />
-        <SelectList className="max-h-72 overflow-y-auto rounded-[18px] outline-none">
+        <SelectList className="tw:max-h-72 tw:overflow-y-auto tw:rounded-[18px] tw:outline-none">
           {options.map((o, i) => (
             <SelectItem
               key={o.value}
               value={o.value}
               disabled={o.disabled}
               style={{ '--glass-i': i } as CSSProperties}
-              className="relative flex h-10 cursor-pointer items-center rounded-2xl px-3.5 font-medium outline-none select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40 data-[highlighted]:bg-black/8 data-[selected]:font-semibold dark:data-[highlighted]:bg-white/12"
+              className="tw:relative tw:flex tw:h-10 tw:cursor-pointer tw:items-center tw:rounded-2xl tw:px-3.5 tw:font-medium tw:outline-none tw:select-none tw:data-[disabled]:cursor-not-allowed tw:data-[disabled]:opacity-40 tw:data-[highlighted]:bg-black/8 tw:data-[selected]:font-semibold tw:dark:data-[highlighted]:bg-white/12"
             >
               {o.label}
             </SelectItem>

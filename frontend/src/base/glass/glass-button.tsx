@@ -45,17 +45,17 @@ export type GlassButtonProps = {
 } & Omit<ComponentProps<typeof Button>, 'children' | 'className' | 'render'>
 
 const sizes: Record<GlassButtonSize, string> = {
-  sm: 'h-8 gap-1.5 px-4 text-[13px] [&_svg]:size-3.5',
-  md: 'h-10 gap-2 px-5 text-sm [&_svg]:size-4',
-  lg: 'h-12 gap-2 px-6 text-[15px] [&_svg]:size-[18px]',
-  xl: 'h-16 gap-2.5 px-8 text-lg [&_svg]:size-5',
+  sm: 'tw:h-8 tw:gap-1.5 tw:px-4 tw:text-[13px] tw:[&_svg]:size-3.5',
+  md: 'tw:h-10 tw:gap-2 tw:px-5 tw:text-sm tw:[&_svg]:size-4',
+  lg: 'tw:h-12 tw:gap-2 tw:px-6 tw:text-[15px] tw:[&_svg]:size-[18px]',
+  xl: 'tw:h-16 tw:gap-2.5 tw:px-8 tw:text-lg tw:[&_svg]:size-5',
 }
 
 // The look before the glass draws (first paint, and the permanent look without WebGL2).
 const fallback: Record<GlassMaterial, string> = {
   // Text follows the glass's own tone once it draws, so it reads on any backdrop.
   clear:
-    'border border-black/10 bg-white/60 text-neutral-900 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900',
+    'tw:border tw:border-black/10 tw:bg-white/60 tw:text-neutral-900 tw:shadow-sm tw:[backdrop-filter:var(--glass-blur)] tw:dark:border-white/15 tw:dark:bg-white/10 tw:dark:text-white tw:data-[glass-tone=dark]:text-white tw:data-[glass-tone=light]:text-neutral-900',
   tinted: '',
 }
 
@@ -75,8 +75,8 @@ export function GlassButton({
   // A pill unless you bring your own corners: any `rounded-*` class replaces `rounded-full`
   // (the stylesheet's order, not the class order, would otherwise decide which one wins).
   const own = asChild ? `${(Children.only(children) as ReactElement<{ className?: string }>).props.className ?? ''} ${className}` : className
-  const corners = /(^|\s)!?rounded-/.test(own) ? '' : 'rounded-full'
-  const classes = `inline-flex shrink-0 cursor-pointer items-center justify-center ${corners} font-semibold whitespace-nowrap select-none outline-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:opacity-40 [&_svg]:shrink-0 ${sizes[size]} ${fallback[material]}`
+  const corners = /(^|\s)!?rounded-/.test(own) ? '' : 'tw:rounded-full'
+  const classes = `tw:inline-flex tw:shrink-0 tw:cursor-pointer tw:items-center tw:justify-center ${corners} tw:font-semibold tw:whitespace-nowrap tw:select-none tw:outline-none tw:focus-visible:ring-2 tw:focus-visible:ring-(--accent) tw:focus-visible:ring-offset-2 tw:disabled:cursor-not-allowed tw:disabled:opacity-40 tw:aria-disabled:opacity-40 tw:[&_svg]:shrink-0 ${sizes[size]} ${fallback[material]}`
   // The glass layer must be the host's first child.
   const content = (label: ReactNode) => (
     <>

@@ -41,6 +41,7 @@ import { Toast, ToastAction, ToastClose, ToastDescription, ToastRegion, ToastTit
 import { createContext, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ComponentProps, type CSSProperties, type FocusEvent, type MouseEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 
+import Icon from '../Icon'
 import { getGlassEngine } from './engine'
 import { GlassButton } from './glass-button'
 import { GATHER, canGather, gatherPage } from './glass-gather'
@@ -199,7 +200,7 @@ function springEasing({ mass, stiffness, damping }: { mass: number; stiffness: n
 // The look before the glass draws (first paint, and the permanent look without WebGL2).
 // Text follows the glass's own tone once it draws, so it reads on any backdrop.
 const FALLBACK =
-  'border border-black/8 bg-white/(--glass-toast-tint) text-neutral-900 backdrop-blur-(--glass-toast-blur) backdrop-saturate-150 dark:border-white/8 dark:bg-black/(--glass-toast-tint) dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900'
+  'tw:border tw:border-black/8 tw:bg-white/(--glass-toast-tint) tw:text-neutral-900 tw:[backdrop-filter:var(--glass-blur)] tw:dark:border-white/8 tw:dark:bg-black/(--glass-toast-tint) tw:dark:text-white tw:data-[glass-tone=dark]:text-white tw:data-[glass-tone=light]:text-neutral-900'
 /**
  * A toast's place in the stack, from what UI SDK measures (`--toast-index`, `--toast-offset`,
  * `--toast-height`, `--toast-front-height`, and the region's `--toast-count` and
@@ -218,18 +219,18 @@ const FALLBACK =
  */
 // (One literal: Tailwind reads class names from the source as they are written.)
 const PLACE =
-  'absolute inset-x-0 origin-bottom z-[calc(100-var(--glass-toast-index,var(--toast-index)))] h-[calc(var(--glass-toast-open)*var(--toast-height)+(1-var(--glass-toast-open))*var(--toast-front-height))] data-[front]:h-(--toast-height) [translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] [scale:calc(1-(1-var(--glass-toast-open))*var(--glass-toast-index,var(--toast-index))*0.05)]'
+  'tw:absolute tw:inset-x-0 tw:origin-bottom tw:z-[calc(100-var(--glass-toast-index,var(--toast-index)))] tw:h-[calc(var(--glass-toast-open)*var(--toast-height)+(1-var(--glass-toast-open))*var(--toast-front-height))] tw:data-[front]:h-(--toast-height) tw:[translate:var(--toast-swipe-x,0px)_calc(var(--y)+var(--toast-swipe-y,0px))] tw:[scale:calc(1-(1-var(--glass-toast-open))*var(--glass-toast-index,var(--toast-index))*0.05)]'
 /** From the top of the region, downwards: by the toasts before it and the header (a list), or 10 px for each (a pile). */
 const FROM_TOP =
-  'top-0 [--y:calc(var(--glass-toast-open)*(var(--glass-toast-offset,var(--toast-offset))+var(--glass-toast-index,var(--toast-index))*var(--glass-toast-gap)+var(--glass-toast-head))+(1-var(--glass-toast-open))*var(--glass-toast-index,var(--toast-index))*10px)]'
+  'tw:top-0 tw:[--y:calc(var(--glass-toast-open)*(var(--glass-toast-offset,var(--toast-offset))+var(--glass-toast-index,var(--toast-index))*var(--glass-toast-gap)+var(--glass-toast-head))+(1-var(--glass-toast-open))*var(--glass-toast-index,var(--toast-index))*10px)]'
 /** From the bottom of the region, upwards: by the toasts after it (`--glass-toast-after` is how many), which is the stack less itself and those before it (a list), or 10 px for each (a pile). */
 const FROM_BOTTOM =
-  'bottom-0 [--glass-toast-after:max(0,var(--glass-toast-count,var(--toast-count))-1-var(--glass-toast-index,var(--toast-index)))] [--y:calc(-1*(var(--glass-toast-open)*(var(--glass-toast-stack,var(--toast-stack-height))-var(--glass-toast-offset,var(--toast-offset))-var(--toast-height,0px)+var(--glass-toast-after)*var(--glass-toast-gap))+(1-var(--glass-toast-open))*var(--glass-toast-after)*10px))]'
+  'tw:bottom-0 tw:[--glass-toast-after:max(0,var(--glass-toast-count,var(--toast-count))-1-var(--glass-toast-index,var(--toast-index)))] tw:[--y:calc(-1*(var(--glass-toast-open)*(var(--glass-toast-stack,var(--toast-stack-height))-var(--glass-toast-offset,var(--toast-offset))-var(--toast-height,0px)+var(--glass-toast-after)*var(--glass-toast-gap))+(1-var(--glass-toast-open))*var(--glass-toast-after)*10px))]'
 const MOTION =
-  '[transition:translate_.45s_cubic-bezier(.22,1,.36,1),scale_.45s_cubic-bezier(.22,1,.36,1),height_.45s_cubic-bezier(.22,1,.36,1),opacity_.25s_ease-out] data-[arriving]:[transition:opacity_.2s_ease-out_var(--glass-toast-wait),scale_var(--glass-toast-time,.6s)_var(--glass-toast-spring,linear(0,0.094,0.303,0.54,0.752,0.914,1.02,1.076,1.094,1.089,1.07,1.048,1.027,1.011,1,0.993,0.991,0.991,0.993,0.995,1))_var(--glass-toast-wait),translate_.45s_cubic-bezier(.22,1,.36,1),height_.45s_cubic-bezier(.22,1,.36,1)] data-[starting-style]:opacity-0 data-[starting-style]:[transition:none] data-[starting-style]:data-[front]:[scale:var(--glass-toast-from,0.8)] data-[ending-style]:opacity-0 motion-safe:data-[ending-style]:[scale:calc((1-(1-var(--glass-toast-open))*var(--glass-toast-index,var(--toast-index))*0.05)*var(--glass-toast-leave-scale,1.03))] data-[ending-style]:[transition:opacity_var(--glass-toast-leave,.15s)_ease-out,scale_var(--glass-toast-leave,.15s)_ease-out,translate_.3s_ease-in] data-[ending-style]:data-[swipe-direction=left]:[translate:-110%_var(--y)] data-[ending-style]:data-[swipe-direction=right]:[translate:110%_var(--y)] data-[ending-style]:data-[swipe-direction=up]:[translate:0_calc(var(--y)-100%)] data-[ending-style]:data-[swipe-direction=down]:[translate:0_calc(var(--y)+100%)] data-[swiping]:[transition:none] motion-reduce:[transition-property:opacity]! motion-reduce:[transition-delay:0s]!'
+  'tw:[transition:translate_.45s_cubic-bezier(.22,1,.36,1),scale_.45s_cubic-bezier(.22,1,.36,1),height_.45s_cubic-bezier(.22,1,.36,1),opacity_.25s_ease-out] tw:data-[arriving]:[transition:opacity_.2s_ease-out_var(--glass-toast-wait),scale_var(--glass-toast-time,.6s)_var(--glass-toast-spring,linear(0,0.094,0.303,0.54,0.752,0.914,1.02,1.076,1.094,1.089,1.07,1.048,1.027,1.011,1,0.993,0.991,0.991,0.993,0.995,1))_var(--glass-toast-wait),translate_.45s_cubic-bezier(.22,1,.36,1),height_.45s_cubic-bezier(.22,1,.36,1)] tw:data-[starting-style]:opacity-0 tw:data-[starting-style]:[transition:none] tw:data-[starting-style]:data-[front]:[scale:var(--glass-toast-from,0.8)] tw:data-[ending-style]:opacity-0 tw:motion-safe:data-[ending-style]:[scale:calc((1-(1-var(--glass-toast-open))*var(--glass-toast-index,var(--toast-index))*0.05)*var(--glass-toast-leave-scale,1.03))] tw:data-[ending-style]:[transition:opacity_var(--glass-toast-leave,.15s)_ease-out,scale_var(--glass-toast-leave,.15s)_ease-out,translate_.3s_ease-in] tw:data-[ending-style]:data-[swipe-direction=left]:[translate:-110%_var(--y)] tw:data-[ending-style]:data-[swipe-direction=right]:[translate:110%_var(--y)] tw:data-[ending-style]:data-[swipe-direction=up]:[translate:0_calc(var(--y)-100%)] tw:data-[ending-style]:data-[swipe-direction=down]:[translate:0_calc(var(--y)+100%)] tw:data-[swiping]:[transition:none] tw:motion-reduce:[transition-property:opacity]! tw:motion-reduce:[transition-delay:0s]!'
 /** The buttons on a toast: the action is a soft pill in the toast's own tone, the cancel plain text. */
 const BUTTON =
-  'inline-flex h-8 shrink-0 cursor-pointer items-center justify-center rounded-full px-3.5 text-[13px] font-semibold whitespace-nowrap outline-none transition-[background-color,scale,opacity] duration-150 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] active:scale-[0.97] data-[pending]:opacity-60'
+  'tw:inline-flex tw:h-8 tw:shrink-0 tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-full tw:px-3.5 tw:text-[13px] tw:font-semibold tw:whitespace-nowrap tw:outline-none tw:transition-[background-color,scale,opacity] tw:duration-150 tw:select-none tw:focus-visible:outline-2 tw:focus-visible:outline-offset-2 tw:focus-visible:outline-(--accent) tw:active:scale-[0.97] tw:data-[pending]:opacity-60'
 
 type Glass = { tint: number; blur: number; optics: GlassOptics; side: 'top' | 'bottom'; gather: boolean; moved: (host: HTMLElement | null) => void; seen: (region: HTMLElement) => void }
 const GlassContext = createContext<Glass | null>(null)
@@ -390,13 +391,13 @@ export function GlassToaster({ children, gather = true, offset = 16, title, labe
         onFocus={focus}
         // (`contain: layout`: what reaches past the region, a toast as it lands a little larger than its size or one swiped off to the side, is paint and no part of the page's width. iOS would otherwise let the page be dragged sideways for as long as it does.)
         // (`interpolate-size: numeric-only`: UI SDK measures a toast by setting its height to `auto` for a moment and reading it. On a page that sets `interpolate-size: allow-keywords`, the toast's height transition would run towards `auto` from the height it has, and what is read is where it starts: a toast behind the newest, which is as tall as the newest in a pile, was measured as tall as the newest, and stood cut to that height in the open list.)
-        className={`group/toaster m-0 h-(--toast-front-height) [contain:layout] [interpolate-size:numeric-only] w-[min(22.5rem,calc(100vw-2rem))] overflow-visible border-0 bg-transparent p-0 text-inherit data-[listed]:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*var(--glass-toast-gap)+var(--glass-toast-head))] ${className}`}
+        className={`tw:group/toaster tw:m-0 tw:h-(--toast-front-height) tw:[contain:layout] tw:[interpolate-size:numeric-only] tw:w-[min(22.5rem,calc(100vw-2rem))] tw:overflow-visible tw:border-0 tw:bg-transparent tw:p-0 tw:text-inherit tw:data-[listed]:h-[calc(var(--toast-stack-height)+(var(--toast-count)-1)*var(--glass-toast-gap)+var(--glass-toast-head))] ${className}`}
         {...rest}
       >
         {children ??
           ((item) => (
             <GlassToast>
-              <div className="flex min-w-0 flex-1 flex-col gap-0.5 py-0.5">
+              <div className="tw:flex tw:min-w-0 tw:flex-1 tw:flex-col tw:gap-0.5 tw:py-0.5">
                 <GlassToastTitle />
                 <GlassToastDescription />
               </div>
@@ -430,8 +431,8 @@ export function GlassToaster({ children, gather = true, offset = 16, title, labe
 /** The words of a header button, opening and closing sideways: the button is as wide as what it shows. */
 function Reveal({ shown, children }: { shown: boolean; children: ReactNode }) {
   return (
-    <span aria-hidden={!shown} className="grid transition-[grid-template-columns,opacity] duration-300 ease-out motion-reduce:transition-none" style={{ gridTemplateColumns: shown ? '1fr' : '0fr', opacity: shown ? 1 : 0 }}>
-      <span className="min-w-0 overflow-hidden">{children}</span>
+    <span aria-hidden={!shown} className="tw:grid tw:transition-[grid-template-columns,opacity] tw:duration-300 tw:ease-out tw:motion-reduce:transition-none" style={{ gridTemplateColumns: shown ? '1fr' : '0fr', opacity: shown ? 1 : 0 }}>
+      <span className="tw:min-w-0 tw:overflow-hidden">{children}</span>
     </span>
   )
 }
@@ -482,33 +483,30 @@ function ToastHead({ shown, side, lift, title, less, clear, moved, onLess, onCle
   useEffect(() => {
     if (!shown) setClearing(false)
   }, [shown])
-  const icon = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.5, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, className: 'pointer-events-none size-3' } as const
-  const pill = 'gap-0! transition-[padding] duration-300 ease-out motion-reduce:transition-none'
-  const fade = `transition-opacity duration-300 ease-out ${shown ? 'opacity-100' : 'opacity-0'}`
+  const pill = 'tw:gap-0! tw:transition-[padding] tw:duration-300 tw:ease-out tw:motion-reduce:transition-none'
+  const fade = `tw:transition-opacity tw:duration-300 tw:ease-out ${shown ? 'tw:opacity-100' : 'tw:opacity-0'}`
   return (
     <div
       ref={row}
       inert={!shown}
-      className={`absolute inset-x-0 h-11 transition-[translate] duration-300 ease-out motion-reduce:transition-none ${side === 'top' ? 'top-0' : 'bottom-0'} ${shown ? '' : `pointer-events-none ${lift ? '' : 'translate-y-2'}`}`}
+      className={`tw:absolute tw:inset-x-0 tw:h-11 tw:transition-[translate] tw:duration-300 tw:ease-out tw:motion-reduce:transition-none ${side === 'top' ? 'tw:top-0' : 'tw:bottom-0'} ${shown ? '' : `tw:pointer-events-none ${lift ? '' : 'tw:translate-y-2'}`}`}
       // (Hidden, it waits 8 px nearer the list, as it does at the top.)
       style={lift ? { translate: `0 calc(${lift} + ${shown ? 0 : 8}px)` } : undefined}
     >
-      <span aria-hidden className="pointer-events-none absolute" style={{ top: -HAZE.top, bottom: -HAZE.bottom, left: cut.left - reach, right: cut.right - reach }}>
+      <span aria-hidden className="tw:pointer-events-none tw:absolute" style={{ top: -HAZE.top, bottom: -HAZE.bottom, left: cut.left - reach, right: cut.right - reach }}>
         {haze.map((layer, i) => (
-          <span key={i} className={`absolute inset-0 ${fade}`} style={{ backdropFilter: layer.blur, WebkitBackdropFilter: layer.blur, maskImage: layer.mask, WebkitMaskImage: layer.mask, maskComposite: 'intersect', WebkitMaskComposite: 'source-in' }} />
+          <span key={i} className={`tw:absolute tw:inset-0 ${fade}`} style={{ backdropFilter: layer.blur, WebkitBackdropFilter: layer.blur, maskImage: layer.mask, WebkitMaskImage: layer.mask, maskComposite: 'intersect', WebkitMaskComposite: 'source-in' }} />
         ))}
       </span>
       {/* The name in the tone of the toasts' glass (the page's own colour before it draws, and without WebGL2). */}
-      <div className={`relative flex h-full items-center gap-2 pr-1.5 pl-4 group-has-[[data-glass-toast][data-glass-tone=dark]]/toaster:text-white group-has-[[data-glass-toast][data-glass-tone=light]]/toaster:text-neutral-900 ${fade}`}>
-        <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">{title}</span>
+      <div className={`tw:relative tw:flex tw:h-full tw:items-center tw:gap-2 tw:pr-1.5 tw:pl-4 tw:group-has-[[data-glass-toast][data-glass-tone=dark]]/toaster:text-white tw:group-has-[[data-glass-toast][data-glass-tone=light]]/toaster:text-neutral-900 ${fade}`}>
+        <span className="tw:min-w-0 tw:flex-1 tw:truncate tw:text-[15px] tw:font-semibold">{title}</span>
         {less !== undefined && (
-          <GlassButton size="sm" tint={1} pull={false} aria-label={less} onClick={onLess} className={`${pill} ${clearing ? 'px-2.5!' : 'px-3.5!'}`}>
+          <GlassButton size="sm" tint={1} pull={false} aria-label={less} onClick={onLess} className={`${pill} ${clearing ? 'tw:px-2.5!' : 'tw:px-3.5!'}`}>
             <Reveal shown={!clearing}>{less}</Reveal>
             <Reveal shown={clearing}>
-              <svg {...icon}>
-                {/* Towards the pile: the list folds up at the top of the screen, down at the bottom. */}
-                <path d={side === 'top' ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'} />
-              </svg>
+              {/* Towards the pile: the list folds up at the top of the screen, down at the bottom. */}
+              <Icon name="chev" size={12} className="tw:pointer-events-none" style={{ rotate: side === 'top' ? '-90deg' : '90deg' }} />
             </Reveal>
           </GlassButton>
         )}
@@ -522,12 +520,10 @@ function ToastHead({ shown, side, lift, title, less, clear, moved, onLess, onCle
           onPointerLeave={() => setClearing(false)}
           onFocus={(event: FocusEvent<HTMLElement>) => event.target.matches(':focus-visible') && setClearing(true)}
           onBlur={() => setClearing(false)}
-          className={`${pill} ${clearing ? 'px-3.5!' : 'px-2.5!'}`}
+          className={`${pill} ${clearing ? 'tw:px-3.5!' : 'tw:px-2.5!'}`}
         >
           <Reveal shown={!clearing}>
-            <svg {...icon}>
-              <path d="M6 6l12 12M18 6L6 18" />
-            </svg>
+            <Icon name="close" size={12} className="tw:pointer-events-none" />
           </Reveal>
           <Reveal shown={clearing}>{clear}</Reveal>
         </GlassButton>
@@ -621,23 +617,23 @@ export function GlassToast({ children, icon, className = '', ...rest }: GlassToa
   }, [])
 
   // Rounded unless you bring your own corners (the stylesheet's order, not the class order, would otherwise decide which one wins).
-  const corners = /(^|\s)!?rounded-/.test(className) ? '' : 'rounded-[22px]'
+  const corners = /(^|\s)!?rounded-/.test(className) ? '' : 'tw:rounded-[22px]'
   return (
     <Toast
       data-glass-host=""
       data-glass-toast=""
       data-arriving={arriving ? '' : undefined}
-      className={`group/toast ${side === 'top' ? FROM_TOP : FROM_BOTTOM} ${PLACE} ${MOTION} ${corners} ${FALLBACK} text-sm outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] ${className}`}
+      className={`tw:group/toast ${side === 'top' ? FROM_TOP : FROM_BOTTOM} ${PLACE} ${MOTION} ${corners} ${FALLBACK} tw:text-sm tw:outline-none tw:select-none tw:focus-visible:outline-2 tw:focus-visible:outline-offset-2 tw:focus-visible:outline-(--accent) ${className}`}
       {...rest}
     >
       {/* The glass layer must be the host's first child. */}
       <GlassLayer material="clear" tint={glass.tint} blur={glass.blur} swell={false} slack={SLACK} optics={glass.optics} />
       {/* A soft shadow under the glass: the toast stands off the page. An outer box-shadow never paints inside its own box. */}
-      <span aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[0_10px_30px_rgb(0_0_0/0.1)]" style={{ zIndex: -2 }} />
+      <span aria-hidden className="tw:pointer-events-none tw:absolute tw:inset-0 tw:rounded-[inherit] tw:shadow-[0_10px_30px_rgb(0_0_0/0.1)]" style={{ zIndex: -2 }} />
       {/* What the toast says. It is cut to the toast's height: a toast behind the newest is as tall as the newest, and says nothing until the pile is opened into a list. (It goes quiet a moment late: by then the newer toast has come up over it.) As the toast goes it blurs away, and the blur begins a fifth of the way in: one that grew from nothing would be under a pixel on its first frame, which WebKit draws badly on an element that is also cut. */}
       <div
         ref={inner}
-        className="flex h-full items-center gap-3 overflow-hidden rounded-[inherit] py-3 pr-3 pl-4 transition-opacity duration-200 group-[:not([data-front])]/toast:opacity-(--glass-toast-open) group-[:not([data-front])]/toast:[transition-delay:calc((1-var(--glass-toast-open))*300ms)] motion-safe:group-data-[ending-style]/toast:[filter:blur(var(--glass-toast-leave-blur,10px))] motion-safe:group-data-[ending-style]/toast:[transition:filter_var(--glass-toast-leave,.15s)_linear(0.2,0.55,0.8,0.93,1)]"
+        className="tw:flex tw:h-full tw:items-center tw:gap-3 tw:overflow-hidden tw:rounded-[inherit] tw:py-3 tw:pr-3 tw:pl-4 tw:transition-opacity tw:duration-200 tw:group-[:not([data-front])]/toast:opacity-(--glass-toast-open) tw:group-[:not([data-front])]/toast:[transition-delay:calc((1-var(--glass-toast-open))*300ms)] tw:motion-safe:group-data-[ending-style]/toast:[filter:blur(var(--glass-toast-leave-blur,10px))] tw:motion-safe:group-data-[ending-style]/toast:[transition:filter_var(--glass-toast-leave,.15s)_linear(0.2,0.55,0.8,0.93,1)]"
       >
         <ToastContent icon={icon}>{children}</ToastContent>
       </div>
@@ -653,7 +649,7 @@ function ToastContent({ icon, children }: { icon: ReactNode; children: ReactNode
       {icon === undefined ? <TypeIcon /> : icon}
       {children ?? (
         <>
-          <div className="flex min-w-0 flex-1 flex-col gap-0.5 py-0.5">
+          <div className="tw:flex tw:min-w-0 tw:flex-1 tw:flex-col tw:gap-0.5 tw:py-0.5">
             <GlassToastTitle />
             <GlassToastDescription />
           </div>
@@ -666,12 +662,12 @@ function ToastContent({ icon, children }: { icon: ReactNode; children: ReactNode
 
 /** The toast's title (a `div`); its `title` when it has no children. Put it in a column with the description. */
 export function GlassToastTitle({ className = '', ...rest }: { className?: string } & Omit<ComponentProps<typeof ToastTitle>, 'className' | 'render'>) {
-  return <ToastTitle className={`leading-snug font-semibold ${className}`} {...rest} />
+  return <ToastTitle className={`tw:leading-snug tw:font-semibold ${className}`} {...rest} />
 }
 
 /** More detail under the title (a `div`); the toast's `description` when it has no children. */
 export function GlassToastDescription({ className = '', ...rest }: { className?: string } & Omit<ComponentProps<typeof ToastDescription>, 'className' | 'render'>) {
-  return <ToastDescription className={`leading-snug opacity-70 ${className}`} {...rest} />
+  return <ToastDescription className={`tw:leading-snug tw:opacity-70 ${className}`} {...rest} />
 }
 
 /**
@@ -680,12 +676,12 @@ export function GlassToastDescription({ className = '', ...rest }: { className?:
  * handler keeps the toast open and the button pending. A press lights the toast where it lands.
  */
 export function GlassToastAction({ className = '', ...rest }: { className?: string } & Omit<ComponentProps<typeof ToastAction>, 'className' | 'render'>) {
-  return <ToastAction data-glass-pick="" className={`${BUTTON} bg-current/10 hover:bg-current/15 ${className}`} {...rest} />
+  return <ToastAction data-glass-pick="" className={`${BUTTON} tw:bg-current/10 tw:hover:bg-current/15 ${className}`} {...rest} />
 }
 
 /** A button that closes the toast, as plain text beside the action (Dismiss, Got it). Its `action` runs first; a Promise from it keeps the toast open until it settles. */
 export function GlassToastClose({ className = '', ...rest }: { className?: string } & Omit<ComponentProps<typeof ToastClose>, 'className' | 'render'>) {
-  return <ToastClose data-glass-pick="" className={`${BUTTON} -mx-1.5 px-2.5 opacity-70 hover:opacity-100 ${className}`} {...rest} />
+  return <ToastClose data-glass-pick="" className={`${BUTTON} tw:-mx-1.5 tw:px-2.5 tw:opacity-70 tw:hover:opacity-100 ${className}`} {...rest} />
 }
 
 /**
@@ -697,41 +693,24 @@ function ToastCorner() {
   return (
     <ToastClose
       aria-label="Close"
-      className="absolute -top-1.5 -left-1.5 z-[1] grid size-5.5 cursor-pointer place-items-center rounded-full bg-white text-neutral-600 opacity-0 shadow-[0_0_0_0.5px_rgb(0_0_0/0.12),0_2px_6px_rgb(0_0_0/0.12)] outline-none transition-[opacity,scale] duration-150 group-hover/toast:opacity-100 group-focus-visible/toast:opacity-100 group-has-[:focus-visible]/toast:opacity-100 hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3291FF] active:scale-[0.92] group-[:not([data-front])]/toast:[visibility:var(--glass-toast-behind)] group-data-[ending-style]/toast:invisible! group-data-[glass-tone=dark]/toast:bg-neutral-800 group-data-[glass-tone=dark]/toast:text-neutral-300 group-data-[glass-tone=dark]/toast:shadow-[0_0_0_0.5px_rgb(255_255_255/0.2),0_2px_6px_rgb(0_0_0/0.3)] group-data-[glass-tone=dark]/toast:hover:text-white [@media(hover:none)]:opacity-100"
+      className="tw:absolute tw:-top-1.5 tw:-left-1.5 tw:z-[1] tw:grid tw:size-5.5 tw:cursor-pointer tw:place-items-center tw:rounded-full tw:bg-white tw:text-neutral-600 tw:opacity-0 tw:shadow-[0_0_0_0.5px_rgb(0_0_0/0.12),0_2px_6px_rgb(0_0_0/0.12)] tw:outline-none tw:transition-[opacity,scale] tw:duration-150 tw:group-hover/toast:opacity-100 tw:group-focus-visible/toast:opacity-100 tw:group-has-[:focus-visible]/toast:opacity-100 tw:hover:text-neutral-900 tw:focus-visible:outline-2 tw:focus-visible:outline-offset-2 tw:focus-visible:outline-(--accent) tw:active:scale-[0.92] tw:group-[:not([data-front])]/toast:[visibility:var(--glass-toast-behind)] tw:group-data-[ending-style]/toast:invisible! tw:group-data-[glass-tone=dark]/toast:bg-neutral-800 tw:group-data-[glass-tone=dark]/toast:text-neutral-300 tw:group-data-[glass-tone=dark]/toast:shadow-[0_0_0_0.5px_rgb(255_255_255/0.2),0_2px_6px_rgb(0_0_0/0.3)] tw:group-data-[glass-tone=dark]/toast:hover:text-white tw:[@media(hover:none)]:opacity-100"
     >
-      <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.75} strokeLinecap="round" className="pointer-events-none size-2.5">
-        <path d="M6 6l12 12M18 6L6 18" />
-      </svg>
+      <Icon name="close" size={10} className="tw:pointer-events-none" />
     </ToastClose>
   )
 }
 
 /** The icon of the toast's type: only the one that matches `data-type` shows. A plain toast has none. */
 function TypeIcon() {
-  const show = 'hidden size-5 shrink-0'
-  const stroke = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
+  // Funda: the type icons are the Plux set, through <Icon>.
+  const show = 'tw:hidden tw:size-5 tw:shrink-0'
   return (
     <>
-      <svg {...stroke} className={`${show} group-data-[type=success]/toast:block`}>
-        <circle cx="12" cy="12" r="9" opacity="0.35" />
-        <path data-glass-draw="" d="M8 12.5l2.75 2.75L16 9.5" />
-      </svg>
-      <svg {...stroke} className={`${show} group-data-[type=info]/toast:block`}>
-        <circle cx="12" cy="12" r="9" opacity="0.35" />
-        <path d="M12 11v5.5M12 7.75v.01" />
-      </svg>
-      <svg {...stroke} className={`${show} group-data-[type=warning]/toast:block`}>
-        <path d="M12 4.5l8.5 14.5h-17z" opacity="0.35" />
-        <path d="M12 10.5v3.75M12 16.9v.01" />
-      </svg>
-      <svg {...stroke} className={`${show} group-data-[type=error]/toast:block`}>
-        <circle cx="12" cy="12" r="9" opacity="0.35" />
-        <path d="M9 9l6 6M15 9l-6 6" />
-      </svg>
-      <svg {...stroke} data-glass-spin="" className={`${show} group-data-[type=loading]/toast:block`}>
-        <circle cx="12" cy="12" r="9" opacity="0.2" />
-        <path d="M21 12a9 9 0 0 0-9-9" />
-      </svg>
+      <span aria-hidden className={`${show} tw:group-data-[type=success]/toast:block`}><Icon name="check" size={20} /></span>
+      <span aria-hidden className={`${show} tw:group-data-[type=info]/toast:block`}><Icon name="bulb" size={20} /></span>
+      <span aria-hidden className={`${show} tw:group-data-[type=warning]/toast:block`}><Icon name="alert" size={20} /></span>
+      <span aria-hidden className={`${show} tw:group-data-[type=error]/toast:block`}><Icon name="close" size={20} /></span>
+      <span aria-hidden data-glass-spin="" className={`${show} tw:group-data-[type=loading]/toast:block`}><Icon name="cycle" size={20} /></span>
     </>
   )
 }

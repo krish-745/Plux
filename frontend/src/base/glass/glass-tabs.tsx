@@ -37,9 +37,9 @@ export type GlassTabsProps<T extends string> = {
 }
 
 const sizes = {
-  sm: 'h-7 px-3 text-xs gap-1.5 [&_svg]:size-3.5',
-  md: 'h-8 px-3.5 text-[13px] gap-1.5 [&_svg]:size-4',
-  lg: 'h-10 px-4 text-sm gap-2 [&_svg]:size-4',
+  sm: 'tw:h-7 tw:px-3 tw:text-xs tw:gap-1.5 tw:[&_svg]:size-3.5',
+  md: 'tw:h-8 tw:px-3.5 tw:text-[13px] tw:gap-1.5 tw:[&_svg]:size-4',
+  lg: 'tw:h-10 tw:px-4 tw:text-sm tw:gap-2 tw:[&_svg]:size-4',
 }
 
 export function GlassTabs<T extends string>({
@@ -48,7 +48,7 @@ export function GlassTabs<T extends string>({
   onValueChange,
   name,
   size = 'md',
-  highlightClassName = 'bg-white dark:bg-neutral-700',
+  highlightClassName = 'tw:bg-white tw:dark:bg-neutral-700',
   className = '',
   ...aria
 }: GlassTabsProps<T>) {
@@ -61,7 +61,7 @@ export function GlassTabs<T extends string>({
       }}
       name={name}
       data-glass-host=""
-      className={`relative isolate inline-flex items-center gap-1 rounded-full bg-black/[0.05] p-1 dark:bg-white/[0.08] ${className}`}
+      className={`tw:relative tw:isolate tw:inline-flex tw:items-center tw:gap-1 tw:rounded-full tw:bg-black/[0.05] tw:p-1 tw:dark:bg-white/[0.08] ${className}`}
     >
       <GlassLens value={value} />
       {options.map((o) => {
@@ -71,21 +71,21 @@ export function GlassTabs<T extends string>({
             key={o.value}
             value={o.value}
             aria-label={o['aria-label']}
-            className={`relative inline-flex cursor-pointer items-center justify-center rounded-full font-semibold whitespace-nowrap transition-colors duration-200 outline-none [[data-glass-moving]_&]:transition-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] [&_svg]:shrink-0 ${sizes[size]} ${
+            className={`tw:relative tw:inline-flex tw:cursor-pointer tw:items-center tw:justify-center tw:rounded-full tw:font-semibold tw:whitespace-nowrap tw:transition-colors tw:duration-200 tw:outline-none tw:[[data-glass-moving]_&]:transition-none tw:select-none tw:focus-visible:ring-2 tw:focus-visible:ring-(--accent) tw:[&_svg]:shrink-0 ${sizes[size]} ${
               selected
-                ? 'text-neutral-900 dark:text-white [[data-glass-traveling]_&]:text-neutral-500 dark:[[data-glass-traveling]_&]:text-neutral-400'
-                : 'text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white'
+                ? 'tw:text-neutral-900 tw:dark:text-white tw:[[data-glass-traveling]_&]:text-neutral-500 tw:dark:[[data-glass-traveling]_&]:text-neutral-400'
+                : 'tw:text-neutral-500 tw:hover:text-neutral-900 tw:dark:text-neutral-400 tw:dark:hover:text-white'
             }`}
           >
             {selected && (
               <span
                 aria-hidden
                 data-glass-highlight=""
-                className={`absolute inset-0 rounded-full [[data-glass-moving]_&]:opacity-0 ${highlightClassName}`}
+                className={`tw:absolute tw:inset-0 tw:rounded-full tw:[[data-glass-moving]_&]:opacity-0 ${highlightClassName}`}
               />
             )}
-            {o.icon && <span className="relative z-20 flex">{o.icon}</span>}
-            {o.label !== undefined && o.label !== null && o.label !== '' && <span className="relative z-20">{o.label}</span>}
+            {o.icon && <span className="tw:relative tw:z-20 tw:flex">{o.icon}</span>}
+            {o.label !== undefined && o.label !== null && o.label !== '' && <span className="tw:relative tw:z-20">{o.label}</span>}
           </SegmentedControlItem>
         )
       })}

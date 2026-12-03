@@ -52,6 +52,7 @@
 
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from 'react'
 import { flushSync } from 'react-dom'
+import Icon from '../Icon'
 
 import { GlassLayer, type GlassMaterial } from './glass-layer'
 import { sweepFrom, sweepPage, type SweepFrom, type SweepLook } from './glass-sweep'
@@ -110,9 +111,9 @@ export type GlassActionButtonProps = {
 // (droplet + gap); merged, just the icon's slot (below). The difference is a spacer that springs
 // closed (a child, so the glass re-reading the host's colours never cuts its transition).
 const sizes = {
-  sm: { host: 'h-8 pl-4 text-[13px]', drop: 'size-8 [&_svg]:size-3.5', apart: 52, merged: 30, cap: 32 },
-  md: { host: 'h-10 pl-5 text-sm', drop: 'size-10 [&_svg]:size-4', apart: 65, merged: 36, cap: 40 },
-  lg: { host: 'h-12 pl-6 text-[15px]', drop: 'size-12 [&_svg]:size-[18px]', apart: 78, merged: 42, cap: 48 },
+  sm: { host: 'tw:h-8 tw:pl-4 tw:text-[13px]', drop: 'tw:size-8 tw:[&_svg]:size-3.5', apart: 52, merged: 30, cap: 32 },
+  md: { host: 'tw:h-10 tw:pl-5 tw:text-sm', drop: 'tw:size-10 tw:[&_svg]:size-4', apart: 65, merged: 36, cap: 40 },
+  lg: { host: 'tw:h-12 tw:pl-6 tw:text-[15px]', drop: 'tw:size-12 tw:[&_svg]:size-[18px]', apart: 78, merged: 42, cap: 48 },
 }
 // Merged, the icon is no longer a droplet of its own: it sits by the label as an icon in a
 // button does. What is drawn of it ends 5/6 of the left padding from the edge (16 → 13,
@@ -124,7 +125,7 @@ const MERGED_SHIFT = 3
 const fallback: Record<GlassMaterial, string> = {
   // Text follows the glass's own tone once it draws, so it reads on any backdrop.
   clear:
-    'border border-black/10 bg-white/60 text-neutral-900 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-white/10 dark:text-white data-[glass-tone=dark]:text-white data-[glass-tone=light]:text-neutral-900',
+    'tw:border tw:border-black/10 tw:bg-white/60 tw:text-neutral-900 tw:shadow-sm tw:[backdrop-filter:var(--glass-blur)] tw:dark:border-white/15 tw:dark:bg-white/10 tw:dark:text-white tw:data-[glass-tone=dark]:text-white tw:data-[glass-tone=light]:text-neutral-900',
   tinted: '',
 }
 
@@ -153,26 +154,19 @@ const LABEL_MASK: CSSProperties = {
 // When the action succeeds the glass swells once (GlassLayer's `pulse`): the label and the icon stretch with it.
 const BEND: CSSProperties = { scale: 'var(--glass-bend, 1)' }
 
-const ease = 'duration-300 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none'
+const ease = 'tw:duration-300 tw:ease-[cubic-bezier(.2,.8,.2,1)] tw:motion-reduce:transition-none'
 
-const svg = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
-// Optically centred: the head carries the weight, so the arrow sits one unit left of the
-// box centre and reads as centred in the droplet.
-const Arrow = () => (
-  <svg {...svg} strokeWidth="2">
-    <path d="M4 12h14" />
-    <path d="m11 5 7 7-7 7" />
-  </svg>
-)
+// Funda: the arrow, the spinner and the check are the Plux set, through <Icon>.
+const Arrow = () => <Icon name="arrow" size={18} />
 const Spinner = () => (
-  <svg {...svg} strokeWidth="2.5" data-glass-spin="">
-    <path d="M21 12a9 9 0 1 1-6.22-8.56" />
-  </svg>
+  <span data-glass-spin="" style={{ display: 'inline-flex' }}>
+    <Icon name="cycle" size={18} />
+  </span>
 )
 const Check = () => (
-  <svg {...svg} strokeWidth="2.5">
-    <path data-glass-draw="" d="M4.5 12.75l6 6 9-13.5" />
-  </svg>
+  <span data-glass-in="" style={{ display: 'inline-flex' }}>
+    <Icon name="check" size={18} />
+  </span>
 )
 
 export function GlassActionButton({
@@ -289,7 +283,7 @@ export function GlassActionButton({
       disabled={disabled}
       onClick={(event) => run(event.currentTarget)}
       style={{ paddingRight: s.merged }}
-      className={`inline-flex shrink-0 cursor-pointer items-center rounded-full font-semibold whitespace-nowrap outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40 aria-disabled:cursor-default ${s.host} ${fallback[material]} ${className}`}
+      className={`tw:inline-flex tw:shrink-0 tw:cursor-pointer tw:items-center tw:rounded-full tw:font-semibold tw:whitespace-nowrap tw:outline-none tw:select-none tw:focus-visible:ring-2 tw:focus-visible:ring-(--accent) tw:focus-visible:ring-offset-2 tw:disabled:cursor-not-allowed tw:disabled:opacity-40 tw:aria-disabled:cursor-default ${s.host} ${fallback[material]} ${className}`}
       {...rest}
     >
       <GlassLayer material={material} tint={tint} droplet={state === 'idle' ? 'apart' : 'merged'} pulse={landed} pulseHold={swollen} />
@@ -298,8 +292,8 @@ export function GlassActionButton({
       </style>
       {/* The label's box is 16px larger than the text on every side and fades out over its outer
           8px: a letter's blur has room, and is never cut off at a hard edge. */}
-      <span aria-hidden className={`relative -m-4 box-content inline-flex overflow-hidden p-4 transition-[width] ${ease}`} style={{ width: labelWidth, ...LABEL_MASK, ...BEND }}>
-        <span ref={sizer} className="invisible absolute">
+      <span aria-hidden className={`tw:relative tw:-m-4 tw:box-content tw:inline-flex tw:overflow-hidden tw:p-4 tw:transition-[width] ${ease}`} style={{ width: labelWidth, ...LABEL_MASK, ...BEND }}>
+        <span ref={sizer} className="tw:invisible tw:absolute">
           {label}
         </span>
         {spelled ? (
@@ -316,18 +310,18 @@ export function GlassActionButton({
           </span>
         )}
       </span>
-      <span aria-hidden className={`shrink-0 transition-[width] ${ease}`} style={{ width: state === 'idle' ? s.apart - s.merged : 0 }} />
+      <span aria-hidden className={`tw:shrink-0 tw:transition-[width] ${ease}`} style={{ width: state === 'idle' ? s.apart - s.merged : 0 }} />
       {/* Divider for the plain CSS look; hidden once the glass draws the droplet itself. */}
       {state === 'idle' && (
-        <span aria-hidden data-glass-fallback="" className="pointer-events-none absolute inset-y-2 w-px bg-current opacity-20" style={{ right: s.cap }} />
+        <span aria-hidden data-glass-fallback="" className="tw:pointer-events-none tw:absolute tw:inset-y-2 tw:w-px tw:bg-current tw:opacity-20" style={{ right: s.cap }} />
       )}
-      <span aria-hidden data-glass-drop="" className={`pointer-events-none absolute top-0 right-0 flex items-center justify-center transition-[translate] [&_svg]:shrink-0 ${ease} ${s.drop}`} style={{ ...BEND, translate: state === 'idle' ? undefined : `${-MERGED_SHIFT}px` }}>
-        <span key={state} className="flex" {...swap}>
+      <span aria-hidden data-glass-drop="" className={`tw:pointer-events-none tw:absolute tw:top-0 tw:right-0 tw:flex tw:items-center tw:justify-center tw:transition-[translate] tw:[&_svg]:shrink-0 ${ease} ${s.drop}`} style={{ ...BEND, translate: state === 'idle' ? undefined : `${-MERGED_SHIFT}px` }}>
+        <span key={state} className="tw:flex" {...swap}>
           {state === 'pending' ? <Spinner /> : state === 'success' ? <Check /> : (icon ?? <Arrow />)}
         </span>
       </span>
-      <span className="sr-only">{children}</span>
-      <span role="status" className="sr-only">
+      <span className="tw:sr-only">{children}</span>
+      <span role="status" className="tw:sr-only">
         {state === 'pending' ? (pendingLabel ?? '') : state === 'success' ? (successLabel ?? '') : ''}
       </span>
     </button>

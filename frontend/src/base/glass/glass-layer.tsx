@@ -201,6 +201,8 @@ export type GlassLayerProps = {
   restHeight?: number
   /** Fine-tuning: tint colour, a rim line, frost mix, bend, light and shadow (see GlassOptics). */
   optics?: GlassOptics
+  /** Funda: the host, when the canvas sits in a wrapper of its own inside it (GlassPills). Default: the canvas's parent. */
+  host?: HTMLElement
 }
 
 /** Size of the hover/press response. Matches the kit's Button. */
@@ -347,7 +349,7 @@ export function GlassSwap({ children }: { children?: ReactNode }) {
             </span>
           ))}
         </span>
-        <span className="sr-only">{text}</span>
+        <span className="tw:sr-only">{text}</span>
       </>
     )
   }
@@ -384,6 +386,7 @@ export function GlassLayer({
   pull = true,
   restHeight,
   optics,
+  host: hostProp,
 }: GlassLayerProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   // The droplet mode changes without rebuilding the glass, so the change itself animates.
@@ -419,7 +422,7 @@ export function GlassLayer({
 
   useEffect(() => {
     const canvas = canvasRef.current
-    const host = canvas?.parentElement
+    const host = hostProp ?? canvas?.parentElement
     const ctx = canvas?.getContext('2d')
     const engine = disabled ? null : getGlassEngine()
     if (!canvas || !host || !ctx || !engine) return
@@ -1152,7 +1155,7 @@ export function GlassLayer({
       pulseRef.current = null
       nodRef.current = null
     }
-  }, [material, backdrop, live, roomX, roomY, fixedWidth, except, trigger, disabled, swell, pull])
+  }, [material, backdrop, live, roomX, roomY, fixedWidth, except, trigger, disabled, swell, pull, hostProp])
 
   return (
     <>

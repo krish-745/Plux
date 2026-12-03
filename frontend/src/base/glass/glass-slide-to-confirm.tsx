@@ -109,7 +109,7 @@ const SQUASH_RATE = 1.15
 const SQUASH = 0.2
 const SQUASH_TALL = 0.6
 /** With `mirror`, the thumb's mark glows while the glass is clear: a faint white light, just around itself. */
-const MARK_GLOW = 'transition-[filter] duration-200 [[data-glass-traveling]_&]:[filter:drop-shadow(0_0_5px_rgb(255_255_255/0.35))]'
+const MARK_GLOW = 'tw:transition-[filter] tw:duration-200 tw:[[data-glass-traveling]_&]:[filter:drop-shadow(0_0_5px_rgb(255_255_255/0.35))]'
 /** The fill swells with the track, by this share of the track's bell. */
 const FILL_BULGE = 0.8
 /** Reaching this far (px) out from under the thumb, the fill is fully shown. */
@@ -169,10 +169,10 @@ const HOME = { omega: 22, zeta: 0.75 }
 // Track height, thumb (inset 4 px), the fill's box (8 px taller on both sides than the thumb),
 // and the boxes that keep both copies of the label aligned.
 const sizes: Record<GlassSlideSize, { host: string; thumb: string; fill: string; label: string; copy: string }> = {
-  sm: { host: 'h-10 text-[13px] [&_svg]:size-4', thumb: 'size-8', fill: 'h-12 w-8', label: 'left-10', copy: 'left-9 h-10' },
-  md: { host: 'h-12 text-sm [&_svg]:size-[18px]', thumb: 'size-10', fill: 'h-14 w-10', label: 'left-12', copy: 'left-11 h-12' },
-  lg: { host: 'h-14 text-[15px] [&_svg]:size-5', thumb: 'size-12', fill: 'h-16 w-12', label: 'left-14', copy: 'left-[52px] h-14' },
-  xl: { host: 'h-24 text-[20px] [&_svg]:size-8', thumb: 'size-[88px]', fill: 'h-[104px] w-[88px]', label: 'left-24', copy: 'left-[92px] h-24' },
+  sm: { host: 'tw:h-10 tw:text-[13px] tw:[&_svg]:size-4', thumb: 'tw:size-8', fill: 'tw:h-12 tw:w-8', label: 'tw:left-10', copy: 'tw:left-9 tw:h-10' },
+  md: { host: 'tw:h-12 tw:text-sm tw:[&_svg]:size-[18px]', thumb: 'tw:size-10', fill: 'tw:h-14 tw:w-10', label: 'tw:left-12', copy: 'tw:left-11 tw:h-12' },
+  lg: { host: 'tw:h-14 tw:text-[15px] tw:[&_svg]:size-5', thumb: 'tw:size-12', fill: 'tw:h-16 tw:w-12', label: 'tw:left-14', copy: 'tw:left-[52px] tw:h-14' },
+  xl: { host: 'tw:h-24 tw:text-[20px] tw:[&_svg]:size-8', thumb: 'tw:size-[88px]', fill: 'tw:h-[104px] tw:w-[88px]', label: 'tw:left-24', copy: 'tw:left-[92px] tw:h-24' },
 }
 
 const svg = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round' } as const
@@ -204,7 +204,7 @@ export function GlassSlideToConfirm({
   shimmer = true,
   icon,
   size = 'md',
-  fillClassName = 'bg-[#3291FF] text-white',
+  fillClassName = 'tw:bg-(--primary) tw:text-(--primary-ink)',
   fill = true,
   mirror = false,
   disabled = false,
@@ -942,8 +942,8 @@ export function GlassSlideToConfirm({
   const statusText = state === 'pending' ? (pendingLabel ?? '') : state === 'success' ? (successLabel ?? '') : ''
   // The last status stays written while the track opens again, so it leaves with the track's edge.
   if (statusText) lastStatus.current = statusText
-  const centered = 'absolute flex items-center justify-center overflow-hidden px-2'
-  const stacked = 'absolute inset-0 flex items-center justify-center opacity-0'
+  const centered = 'tw:absolute tw:flex tw:items-center tw:justify-center tw:overflow-hidden tw:px-2'
+  const stacked = 'tw:absolute tw:inset-0 tw:flex tw:items-center tw:justify-center tw:opacity-0'
 
   return (
     <div
@@ -960,29 +960,29 @@ export function GlassSlideToConfirm({
       data-glass-host=""
       data-state={state}
       data-disabled={disabled ? '' : undefined}
-      className={`relative isolate block w-full cursor-grab touch-pan-y rounded-full font-medium whitespace-nowrap text-neutral-600 outline-none select-none focus-visible:ring-2 focus-visible:ring-[#3291FF] focus-visible:ring-offset-2 aria-disabled:cursor-default data-[disabled]:cursor-not-allowed data-[disabled]:opacity-40 dark:text-neutral-300 ${s.host} ${className}`}
+      className={`tw:relative tw:isolate tw:block tw:w-full tw:cursor-grab tw:touch-pan-y tw:rounded-full tw:font-medium tw:whitespace-nowrap tw:text-neutral-600 tw:outline-none tw:select-none tw:focus-visible:ring-2 tw:focus-visible:ring-(--accent) tw:focus-visible:ring-offset-2 tw:aria-disabled:cursor-default tw:data-[disabled]:cursor-not-allowed tw:data-[disabled]:opacity-40 tw:dark:text-neutral-300 ${s.host} ${className}`}
     >
       <GlassStyles />
       <canvas ref={canvasRef} aria-hidden style={{ position: 'absolute', zIndex: 30, maxWidth: 'none', pointerEvents: 'none', width: 0, height: 0 }} />
       {/* The track. Once confirmed its left edge retreats into the thumb, carrying the status text. */}
-      <span aria-hidden data-glass-slide="track" className="absolute inset-y-0 right-0 left-0">
-        <span data-glass-slide="bed" className="absolute inset-x-0 -inset-y-2 rounded-full bg-black/[0.06] dark:bg-white/[0.1]" style={{ clipPath: REST }} />
+      <span aria-hidden data-glass-slide="track" className="tw:absolute tw:inset-y-0 tw:right-0 tw:left-0">
+        <span data-glass-slide="bed" className="tw:absolute tw:inset-x-0 tw:-inset-y-2 tw:rounded-full tw:bg-black/[0.06] tw:dark:bg-white/[0.1]" style={{ clipPath: REST }} />
         {/* The success disc is rounded, not clipped: a clip-path leaves a dark seam on its edge. */}
-        <span data-glass-slide="done" className={`absolute inset-0 rounded-full opacity-0 ${fillClassName}`} />
-        <span data-glass-slide="status" className="absolute top-0 right-full flex h-full items-center pr-3 text-neutral-900 opacity-0 dark:text-white">
+        <span data-glass-slide="done" className={`tw:absolute tw:inset-0 tw:rounded-full tw:opacity-0 ${fillClassName}`} />
+        <span data-glass-slide="status" className="tw:absolute tw:top-0 tw:right-full tw:flex tw:h-full tw:items-center tw:pr-3 tw:text-neutral-900 tw:opacity-0 tw:dark:text-white">
           <span key={lastStatus.current} {...swap}>
             {lastStatus.current}
           </span>
         </span>
       </span>
-      <span aria-hidden data-glass-slide="label" className={`${centered} inset-y-0 right-0 ${s.label} ${failed ? 'text-red-600 dark:text-red-400' : ''}`}>
+      <span aria-hidden data-glass-slide="label" className={`${centered} tw:inset-y-0 tw:right-0 ${s.label} ${failed ? 'tw:text-red-600 tw:dark:text-red-400' : ''}`}>
         {shimmers ? (
           // The label dim, and over it the same label lit, under a mask shaped like the band of light.
           // Both wait a band's way off to the left until the shimmer runs (and stay there with reduced motion, where the label is plain).
-          <span className="relative">
-            <span className="motion-safe:text-neutral-400 dark:motion-safe:text-neutral-500">{text}</span>
-            <span data-glass-slide="band" className="absolute inset-0 [transform:translateX(-75%)] text-black motion-reduce:hidden dark:text-white" style={bandOf(text.length)}>
-              <span className="absolute inset-0 [transform:translateX(75%)]">{text}</span>
+          <span className="tw:relative">
+            <span className="tw:motion-safe:text-neutral-400 tw:dark:motion-safe:text-neutral-500">{text}</span>
+            <span data-glass-slide="band" className="tw:absolute tw:inset-0 tw:[transform:translateX(-75%)] tw:text-black tw:motion-reduce:hidden tw:dark:text-white" style={bandOf(text.length)}>
+              <span className="tw:absolute tw:inset-0 tw:[transform:translateX(75%)]">{text}</span>
             </span>
           </span>
         ) : (
@@ -990,8 +990,8 @@ export function GlassSlideToConfirm({
         )}
       </span>
       {/* The fill the thumb pulls behind it, with its own copy of the label. */}
-      <span aria-hidden data-glass-slide="fill" className={`absolute -top-1 left-1 overflow-hidden rounded-full ${s.fill} ${fillClassName}`} style={{ clipPath: REST }}>
-        <span data-glass-slide="copy" className={`${centered} top-1 ${s.copy}`}>
+      <span aria-hidden data-glass-slide="fill" className={`tw:absolute tw:-top-1 tw:left-1 tw:overflow-hidden tw:rounded-full ${s.fill} ${fillClassName}`} style={{ clipPath: REST }}>
+        <span data-glass-slide="copy" className={`${centered} tw:top-1 ${s.copy}`}>
           {text}
         </span>
       </span>
@@ -1002,14 +1002,14 @@ export function GlassSlideToConfirm({
       <span
         aria-hidden
         data-glass-slide="thumb"
-        className={`absolute top-1 left-1 z-40 flex items-center justify-center text-neutral-900 transition-colors duration-150 ${fill ? '[[data-glass-traveling]_&]:text-[color:var(--glass-slide-ink)]' : 'dark:[[data-glass-traveling]_&]:text-white'} [&_svg]:shrink-0 ${s.thumb}`}
+        className={`tw:absolute tw:top-1 tw:left-1 tw:z-40 tw:flex tw:items-center tw:justify-center tw:text-neutral-900 tw:transition-colors tw:duration-150 ${fill ? 'tw:[[data-glass-traveling]_&]:text-[color:var(--glass-slide-ink)]' : 'tw:dark:[[data-glass-traveling]_&]:text-white'} tw:[&_svg]:shrink-0 ${s.thumb}`}
       >
         <span
           data-glass-slide="disc"
-          className={`absolute inset-0 rounded-full bg-white shadow-[0_1px_2px_rgb(0_0_0/0.14),0_3px_8px_rgb(0_0_0/0.12)] [[data-glass-moving]_&]:opacity-0`}
+          className={`tw:absolute tw:inset-0 tw:rounded-full tw:bg-white tw:shadow-[0_1px_2px_rgb(0_0_0/0.14),0_3px_8px_rgb(0_0_0/0.12)] tw:[[data-glass-moving]_&]:opacity-0`}
         />
-        <span data-glass-slide="mark" className={`relative flex ${mirror ? MARK_GLOW : ''}`}>
-          <span data-glass-slide="glyph" className="flex">
+        <span data-glass-slide="mark" className={`tw:relative tw:flex ${mirror ? MARK_GLOW : ''}`}>
+          <span data-glass-slide="glyph" className="tw:flex">
             {icon ?? (
               <svg {...svg} strokeWidth="2.25">
                 <path data-glass-slide="ink" d={markPath(0)} />
@@ -1020,13 +1020,13 @@ export function GlassSlideToConfirm({
         <span data-glass-slide="spinner" className={stacked}>
           <Spinner />
         </span>
-        <span data-glass-slide="check" className={`${stacked} text-[color:var(--glass-slide-ink)]`}>
+        <span data-glass-slide="check" className={`${stacked} tw:text-[color:var(--glass-slide-ink)]`}>
           <svg {...svg} strokeWidth={icon ? 2.5 : 2.25}>
             <path d={markPath(1)} />
           </svg>
         </span>
       </span>
-      <span role="status" className="sr-only">
+      <span role="status" className="tw:sr-only">
         {statusText || (failed ? (errorLabel ?? '') : '')}
       </span>
     </div>
