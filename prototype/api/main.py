@@ -16,7 +16,7 @@ import uuid
 from contextlib import asynccontextmanager
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
@@ -48,6 +48,7 @@ from prototype.api import (
     feedback,
     flags,
     jobs,
+    notebook,
     nudges,
     planlog,
     proposals,
@@ -205,6 +206,9 @@ def _sid(sid: str) -> str:
     if sid not in world().student_ids:
         raise HTTPException(404, f"unknown student {sid}")
     return sid
+
+
+app.include_router(notebook.router, dependencies=[Depends(_sid)])
 
 
 # ---------------- students and plans ----------------
@@ -889,10 +893,10 @@ def forget(sid: str, memory_id: int) -> dict:
 
 
 @app.post("/api/students/{sid}/memory/forget-all")
-def forget_all(sid: str) -> dict:
+def forget_all(sid: str, include_notebook: bool = False) -> dict:
     from prototype.api import forget as F
 
-    return {"forgotten": F.forget_all(_sid(sid))}
+    return {"forgotten": F.forget_all(_sid(sid), include_notebook=include_notebook)}
 
 
 @app.post("/api/students/{sid}/memory/{memory_id}/confirm")
