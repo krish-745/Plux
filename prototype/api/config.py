@@ -140,6 +140,10 @@ def get_challenge_settings() -> ChallengeSettings:
     )
 
 
+def studio_enabled() -> bool:
+    return _flag("FUNDA_STUDIO")
+
+
 @dataclass(frozen=True)
 class DoorSettings:
     llm_model: str

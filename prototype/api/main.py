@@ -152,6 +152,10 @@ app.include_router(admin_lab.router)
 app.include_router(levers_router.router)  # T056: the Adobe-case levers and the blocked answer
 app.include_router(rewards.router)
 app.include_router(challenges.router)
+if config.studio_enabled():
+    from prototype.api.studio.routes import router as studio_router
+
+    app.include_router(studio_router)
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
