@@ -850,6 +850,10 @@ def summarise(previous: str, fold: list[dict], *, closing: bool, focus: str | No
     system = SUMMARY_SYSTEM + (MEMORY_ASK if want_memories else NO_MEMORY_ASK)
     out = {"summary": "", "session_note": "", "memories": [], "by": "code"}
     llm = get_llm()
+    if llm is None:
+        from prototype.api.llm import note_off
+
+        note_off("chat_summarize")
     if llm is not None and not llm.ds.llm_fake:
         try:
             raw = llm.json("chat_summarize", system=system, user=source, schema=SUMMARY_SCHEMA,

@@ -24,7 +24,7 @@ from prototype.api import db, kg_read, rag, retrieve, views  # retrieve: R3/L6-L
 from prototype.api import context, jobs, page, retrieval_port, sources, stream, threads  # Part 2: conversation layer
 from prototype.api.engine import World
 from prototype.api.explain import humanize, template_for, topic_name
-from prototype.api.llm import get_llm
+from prototype.api.llm import get_llm, note_off
 from prototype.api.modeldoor.door import call_meta
 
 PROMPT_VERSION = "prof-v1"
@@ -281,7 +281,10 @@ def guard_classify(text: str) -> tuple[str, float] | None:
     """The guard's classifier step: one small structured call, only for a message the rules are unsure of. None when
     there is no model or it fails (the rules' decision stands, and the fallback is counted)."""
     llm = get_llm()
-    if llm is None or llm.ds.llm_fake:
+    if llm is None:
+        note_off("guard")
+        return None
+    if llm.ds.llm_fake:
         return None
     try:
         got = json.loads(llm.json("guard", system=GUARD_SYSTEM, user=json.dumps({"message": text}),
@@ -369,7 +372,9 @@ def route(t: Turn) -> None:
         t.intent, t.route_source = broad, "rules"
         return
     llm = get_llm()
-    if llm is not None:
+    if llm is None:
+        note_off("route")
+    else:
         try:
             raw = llm.json("route", system=ROUTE_SYSTEM,
                            user=json.dumps({"student_message": t.text, **route_context(t)}, ensure_ascii=False),
@@ -1162,6 +1167,8 @@ def words_events(w: World, t: Turn):
     checkable = {**facts, "plan_shown": _plan_shown(w, t)}  # 6.4: the checker accepts what the model was shown
     template = reply("words", humanize(tmpl), intent=t.intent, source="template", actions=actions)
     llm = get_llm()
+    if llm is None and t.intent not in TEMPLATE_ONLY and t.thread is not None:
+        note_off("reply")
     if llm is None or t.intent in TEMPLATE_ONLY or t.thread is None:
         for s in stream.split_all(template["text"]):
             yield ("sentence", s)
@@ -1522,6 +1529,8 @@ def side_answer(student, question: str, k: int = 5, practise: bool = False, item
                 "sources": sources.flatten([s for p in used for s in p["sources"]])}
 
     llm = get_llm()
+    if llm is None:
+        note_off("side_question")
     if llm is None or llm.ds.llm_fake:
         return done(rag.template(ps), "template", ps[:1])
     user = json.dumps({"question": question[:500],
@@ -1655,6 +1664,8 @@ def aside(w: World, t: Turn) -> dict:
         ps = retrieval_port.item_passages(w.profile(t.sid), t.item_id, 3)
         fallback = "item_notes" if ps else None
     llm = get_llm()
+    if llm is None:
+        note_off("side_question")
     live = llm is not None and not llm.ds.llm_fake
     if not ps and not live:  # no notes and no model to answer from the records: say so
         return {**base, "kind": "words", "source": "rules", "cites": [], "sources": [],
