@@ -1,0 +1,411 @@
+{
+  "ai_numeric": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 120,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "ai_numeric2": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 120,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "ai_units1": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 66,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "ai_units2": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 78,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "cs_automata": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 48,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "cs_core2": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 48,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "cs_gate_ds": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 72,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "cs_gate_math": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 42,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "cs_logic": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 24,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "cs_numeric": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 117,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "cs_systems": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 60,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "design_cases": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 65,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "design_mcq": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 234,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "design_numeric": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 144,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "econ_numeric": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 117,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "econ_numeric2": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 144,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "estimation": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 40,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "founder_mcq": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 48,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "founder_numeric": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 81,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "founder_numeric2": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 168,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "gate_numeric": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 126,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "gate_numeric2": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 125,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "gate_numeric3": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 126,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "gate_numeric4": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 48,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "gate_numeric5": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 96,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "gate_numeric6": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 120,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "gate_verbal": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 40,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "gre_algebra": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 68,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "gre_geometry": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 59,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "me_numeric": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 126,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "me_numeric2": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 144,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "mental_maths": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 120,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "mental_maths_sprint": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "gate_test": "bank/mocks/test_mocks.py::test_quant_mocks_and_sprint",
+    "no_network": "not_applicable",
+    "released_items": 240,
+    "seed_zero": "pass",
+    "seeds_1000": "not_applicable",
+    "seeds_20": "not_applicable"
+  },
+  "numbers_cases": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 74,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "options_kelly": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 104,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "priority_ai": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 60,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "priority_remaining": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 300,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "priority_software": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 60,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "probability": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 150,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "proof_problems": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 30,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "quant_numeric": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 153,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "quant_numeric2": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 189,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "quant_numeric3": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 120,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "quant_units1": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 144,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "quant_units2": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 144,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "quant_units3": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 120,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "sequences": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 60,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "statistics": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 90,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "swe_ai_numeric": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 162,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "swe_ai_numeric2": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 54,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  },
+  "swe_numeric3": {
+    "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+    "no_network": "pass",
+    "released_items": 54,
+    "seed_zero": "pass",
+    "seeds_1000": "pass",
+    "seeds_20": "pass"
+  }
+}

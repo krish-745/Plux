@@ -3,6 +3,9 @@ import json
 
 import release
 
+from bank.common import OUT as FAMILY_OUT
+from bank.test_families import FAMS
+
 
 def test_manifest_is_stable_and_matches_the_latest_release():
     a, b = release.manifest(1), release.manifest(1)
@@ -10,6 +13,23 @@ def test_manifest_is_stable_and_matches_the_latest_release():
     n, last = release.latest()
     assert last, "run build.py --release after exporting the seeds"
     assert json.loads(last.read_text(encoding="utf-8"))["bank_sha"] == a["bank_sha"], "seeds changed: run build.py --release"
+
+
+def test_manifest_covers_released_family_items_and_gate_receipts():
+    m = release.manifest(1)
+    receipts = m["family_gate_receipts"]
+    files = {path.stem: path for path in FAMILY_OUT.glob("*.jsonl")}
+    generator_families = {family for family, _ in FAMS}
+    assert generator_families <= receipts.keys()
+    assert files.keys() == receipts.keys()
+    for family, path in files.items():
+        ids = {json.loads(line)["id"] for line in path.read_text(encoding="utf-8").splitlines()}
+        receipt = receipts[family]
+        assert ids <= m["bands"].keys()
+        assert receipt["released_items"] == len(ids)
+        assert receipt["commit"]
+        if family in generator_families:
+            assert all(receipt[gate] == "pass" for gate in ("seeds_20", "seed_zero", "seeds_1000", "no_network"))
 
 
 def test_tiers_follow_the_gates():
