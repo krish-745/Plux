@@ -78,23 +78,6 @@ def test_goal_skills_for_a_cs_goal():
     assert retrieve.goal_skills("cs", "goal_ai_engineer")
 
 
-def test_shared_goal_only_returns_skills_visible_to_the_requested_graph():
-    goal = "test_shared_goal"
-    with db.cursor() as cur, cur.connection.transaction(force_rollback=True):
-        cur.execute("INSERT INTO kg_nodes (id, kind, graph) VALUES (%s, 'goal', 'common')", (goal,))
-        cur.execute("INSERT INTO kg_goals (id, name) VALUES (%s, 'Shared goal')", (goal,))
-        cur.execute(
-            """INSERT INTO kg_edges (src, dst, type, w)
-               SELECT %s, min(id), 'needs', 1 FROM kg_nodes
-               WHERE kind = 'skill' AND graph IN ('cs', 'common', 'econ') GROUP BY graph""",
-            (goal,),
-        )
-
-        assert {r["graph"] for r in retrieve.goal_skills("cs", goal)} == {"cs", "common"}
-        assert {r["graph"] for r in retrieve.goal_skills("econ", goal)} == {"econ", "common"}
-        assert {r["graph"] for r in retrieve.goal_skills("common", goal)} == {"common"}
-
-
 def test_graph_has_no_default():
     with pytest.raises(TypeError):
         retrieve.questions_for(skill="dfs")  # type: ignore[call-arg]
@@ -463,3 +446,20 @@ def test_use_cursor_routes_reads_through_an_app_cursor():
         assert retrieve.skills_under(["cs"], "insertion_sort") == ["insertion_sort"] and calls
     finally:
         db.use_cursor(None)
+
+
+def test_shared_goal_only_returns_skills_visible_to_the_requested_graph():
+    goal = "test_shared_goal"
+    with db.cursor() as cur, cur.connection.transaction(force_rollback=True):
+        cur.execute("INSERT INTO kg_nodes (id, kind, graph) VALUES (%s, 'goal', 'common')", (goal,))
+        cur.execute("INSERT INTO kg_goals (id, name) VALUES (%s, 'Shared goal')", (goal,))
+        cur.execute(
+            """INSERT INTO kg_edges (src, dst, type, w)
+               SELECT %s, min(id), 'needs', 1 FROM kg_nodes
+               WHERE kind = 'skill' AND graph IN ('cs', 'common', 'econ') GROUP BY graph""",
+            (goal,),
+        )
+
+        assert {r["graph"] for r in retrieve.goal_skills("cs", goal)} == {"cs", "common"}
+        assert {r["graph"] for r in retrieve.goal_skills("econ", goal)} == {"econ", "common"}
+        assert {r["graph"] for r in retrieve.goal_skills("common", goal)} == {"common"}
