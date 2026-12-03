@@ -92,7 +92,12 @@ change set ──► checks (code) ──► preview (dry run) ──► apply �
 6. **Export.** This writes the log as change-set files, so the graph owner can fold them into the course JSON. The JSON
    stays the reviewed source of truth; replay is the stop-gap until then.
 
-`p1_course_changes` is not in `db.P1_TABLES`. A lab reset wipes student data, not the catalogue's change log.
+A lab reset keeps the course-change log and replays applied changes before it rebuilds student plans.
+After a separate offline graph reload, use **Replay** to restore the runtime changes.
+
+If a course change reloads the planner during a professor reply, the reply finishes on the catalogue it
+started with. The API adds `course_data_changed: true` to the reply or final stream event. The next turn
+in the same thread reads the updated catalogue.
 
 ## The ops
 
@@ -123,7 +128,8 @@ that it has nothing to teach yet.
 
 1. The 30 skills nearest to "course name: topic name" by embedding, from the graph and `common`.
 2. A topic whose best cosine is under 0.45 stops here.
-3. One model call per course picks up to 5 of each topic's candidates; code keeps only listed ids with score 3.
+3. The mapper sends the shortlisted topics together through the model gateway. It retries missing topic answers
+   once. Code keeps up to five listed skills per topic at score 3 or higher.
 4. The picks become `ref` entries in the change set, so the log, replay and export need no model.
 5. What fits nothing is saved and reported: each `mapping` entry has `course`, `topic`, `skills`, `how` and `why`;
    unmapped topics also get a warning. The lab says “not linked to any skill yet” and escapes the reason.
@@ -207,6 +213,7 @@ Adminer bypasses the checks and the log. **Prefer change sets.**
 | `prototype/api/course_changes_lab.html` | The lab page |
 | `prototype/api/course_change_examples/*.json` | Example change sets |
 | `prototype/api/tests/test_course_changes.py` | Contract tests (need the compose `db`, like the others) |
+| `prototype/api/tests/test_course_lifecycle.py` | Same-thread catalogue reload, untouched course rows, reset, and in-flight reply flag |
 | `prototype/api/db.py`, `admin.py` | Two lines: the table's schema, and the router mounted under `/api/admin` |
 
 ## What was tested, and what wasn't
