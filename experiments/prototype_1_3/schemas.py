@@ -77,6 +77,7 @@ class StudentProfile(BaseModel):
     cgpa_known: bool = True  # False when the student did not disclose it and cgpa is a placeholder
     consecutive_low_cpi_semesters: int = 0  # earlier semesters that ended with a CPI under 5.0 (12.1(a))
     goal_id: str
+    declared_goal_raw: str | None = None  # preserved when the declared goal has no published planner mapping
     completed_courses: dict[str, float] = {}  # course code -> grade in [0, 1]
     self_declared_skills: dict[str, float] = {}  # micro id -> claimed level in [0, 1]
     remaining_open_electives: int = 2

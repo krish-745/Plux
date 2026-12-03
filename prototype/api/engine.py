@@ -787,8 +787,7 @@ class World:
 
 def _read_profile(root: Path, sid: str) -> dict:
     """The visible profile only (realdata.read_student also opens the hidden truth, which the app must not read)."""
-    sub = "named" if sid.startswith("N") else "profiles"
-    return R.load_yaml(root / sub / f"{sid}.yaml")
+    return R.read_visible_student(sid, root)
 
 
 def _log_admin(w: "World", sid: str, out: dict) -> None:

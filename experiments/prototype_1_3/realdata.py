@@ -432,13 +432,39 @@ def load_yaml(path: Path) -> dict:
 
 
 def student_ids(root: Path = STUDENTS_DIR) -> list[str]:
-    return sorted(p.stem for sub in ("profiles", "named") for p in (root / sub).glob("*.yaml"))
+    roots = (root, root / "cohort150")
+    return sorted(
+        {
+            p.stem
+            for cohort_root in roots
+            for sub in ("profiles", "named")
+            for p in (cohort_root / sub).glob("*.yaml")
+        }
+    )
+
+
+def _visible_student_path(sid: str, root: Path) -> tuple[Path, Path]:
+    """Return the app-visible profile and its scoring-only hidden truth, if the id is published."""
+    if sid not in student_ids(root):
+        raise ValueError(f"unknown visible student id: {sid}")
+    for cohort_root in (root, root / "cohort150"):
+        for sub in (("named", "profiles") if sid.startswith("N") else ("profiles", "named")):
+            profile = cohort_root / sub / f"{sid}.yaml"
+            if profile.is_file():
+                return profile, cohort_root / "hidden" / f"{sid}.yaml"
+    raise ValueError(f"unknown visible student id: {sid}")
+
+
+def read_visible_student(sid: str, root: Path = STUDENTS_DIR) -> dict:
+    """Read only a published visible profile; hidden and held-out paths are never app-readable."""
+    profile_path, _ = _visible_student_path(sid, root)
+    return load_yaml(profile_path)
 
 
 def read_student(sid: str, root: Path = STUDENTS_DIR) -> tuple[dict, dict]:
     """(visible profile, hidden truth). The profile is what the app may read; the truth is for scoring only."""
-    sub = "named" if sid.startswith("N") else "profiles"
-    return load_yaml(root / sub / f"{sid}.yaml"), load_yaml(root / "hidden" / f"{sid}.yaml")
+    profile_path, hidden_path = _visible_student_path(sid, root)
+    return load_yaml(profile_path), load_yaml(hidden_path)
 
 
 def load_aliases(path: Path = ALIAS_FILE) -> dict[str, str]:
@@ -467,18 +493,21 @@ def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases
         for lf in c2l.get(cl["card"], []):
             claims[lf] = max(claims.get(lf, 0.0), CLAIM_LEVEL[cl["level"]])
     cg = p["cgpa"]["value"]
+    raw_goal = p["goal"].get("type")
+    hours = c["hours_per_week"]["value"]
     return dict(
         student_id=p["id"],
         programme=p["programme"]["name"],
         year=p["year"],
         cgpa=float(cg) if cg is not None else 0.0,  # not disclosed
         cgpa_known=cg is not None,
-        goal_id=TYPE_GOAL[p["goal"]["type"]],
+        goal_id=TYPE_GOAL.get(raw_goal, ""),
+        declared_goal_raw=raw_goal if raw_goal not in (None, "undecided") else None,
         completed_courses=done,
         self_declared_skills=claims,
         remaining_open_electives=int(c["open_elective_slots_left"]["value"]),
         next_sem_credit_headroom=int(c["credit_headroom_next_sem"]["value"]),
-        weekly_hours_available=float(c["hours_per_week"]["value"]),
+        weekly_hours_available=float(hours) if hours is not None else 8.0,
         current_semester=p["semester"],
         last_semester=8,
     )
