@@ -53,6 +53,9 @@ class Stores(Protocol):
     def memories(self, sid: str) -> list[dict] | None: ...
     def recall(self, sid: str, query: str, ids: list[int] | None) -> list[dict] | None: ...
     def open_card(self, sid: str) -> Any: ...
+    def on_file(self, sid: str) -> dict: ...
+    def check(self, sid: str, kind: str, unit: str | None) -> dict: ...
+    def modality(self, sid: str, kind: str, card: str | None) -> dict: ...
     def answer_card(self, sid: str, proposal_id: Any, yes: bool) -> dict: ...
     def fixed(self, sid: str, text: str, page: dict) -> dict: ...
     def ground(self, sid: str, text: str, topic: str | None, k: int = 5) -> list[dict]: ...
@@ -78,6 +81,15 @@ class SeedStores:
 
     def recall(self, sid: str, query: str, ids: list[int] | None) -> list[dict] | None:
         return None
+
+    def on_file(self, sid: str) -> dict:
+        return {}  # no record here: update_profile stages what the student said
+
+    def check(self, sid: str, kind: str, unit: str | None) -> dict:
+        return {"staged": True}  # update_profile and start_check keep the skeleton's staged writes in process
+
+    def modality(self, sid: str, kind: str, card: str | None) -> dict:
+        return {"staged": True}
 
     def open_card(self, sid: str) -> Any:
         return None  # no proposals table here: only the page can say a card is open
@@ -127,6 +139,11 @@ class BaseStores:
         if kind not in BASE_KINDS:
             return {"unsupported": True, "can": sorted(BASE_KINDS)}
         payload = BASE_KINDS[kind](args)
+        lim = self._limits(sid, kind, payload)
+        if lim:
+            return {"valid": False, "payload": payload, **lim}
+        if kind == "change_goal":
+            payload = self._goal(kind, payload)
         if any(v is None for v in payload.values()):
             return {"valid": False, "payload": payload, "blocked_by": f"{kind} needs {', '.join(payload)}"}
         pv = self.w.preview(sid, kind, payload)
@@ -135,6 +152,54 @@ class BaseStores:
 
     def notes(self, sid: str, query: str, card: str | None, k: int = 3) -> list[dict]:
         return self.ground(sid, query, card, k)
+
+    def _ns(self, sid: str) -> Any:
+        from types import SimpleNamespace
+        return SimpleNamespace(w=self.w, sid=sid)
+
+    def _limits(self, sid: str, kind: str, payload: dict) -> dict | None:
+        """The base's own checks with their reason and best valid option (prototype/api/tools.py, as a library):
+        hours outside 1 to 40, a goal not on file (after the goal's name is turned into its id)."""
+        from prototype.api import tools as base_tools
+        if kind not in ("set_hours", "change_goal"):
+            return None
+        return base_tools._limits_check(self._ns(sid), kind, self._goal(kind, payload))
+
+    def _goal(self, kind: str, payload: dict) -> dict:
+        from prototype.api import tools as base_tools
+        try:
+            return base_tools._goal_payload(self._ns(""), kind, payload)
+        except Exception:  # noqa: BLE001 - a name that matches nothing stays as sent; the check refuses it
+            return payload
+
+    def on_file(self, sid: str) -> dict:
+        p = self.w.profile(sid)
+        return {"goal": p.goal_id, "programme": (p.programme or "").lower() or None,
+                "semesters_done": max(int(p.current_semester or 1) - 1, 0),
+                "hours_per_week": p.weekly_hours_available}
+
+    def check(self, sid: str, kind: str, unit: str | None) -> dict:
+        """A check is this week's question block for a topic (GET /api/students/{sid}/blocks/{topic}): showing it
+        writes nothing; answers go through the block's own route (a tap). Placement is onboarding's, not chat's."""
+        from prototype.api import kg_read, views
+        if kind == "placement":
+            return {"unsupported": True, "why": "placement runs in onboarding"}
+        wk = views.week(self.w, sid)
+        topics = [b["topic"] for b in wk["blocks"]]
+        b = next((b for b in wk["blocks"] if b["topic"] == unit), None) if unit else (wk["blocks"] or [None])[0]
+        if b is None:
+            return {"blocked": "that topic isn't in this week's plan", "nearest": topics[:3]}
+        for it in b["items"]:
+            if it["activity"] in views.ASSESSED and (pub := kg_read.item_public(it["id"])):
+                return {"topic": b["topic"], "name": b["topic_name"], "question": pub}
+        return {"blocked": "that topic has no question to check this week", "nearest": topics[:3]}
+
+    def modality(self, sid: str, kind: str, card: str | None) -> dict:
+        """Mock only (B-2a.5): M4 is the timed mock test across this week's topics (mock.py). Others come in phase L."""
+        if kind != "M4":
+            return {"unsupported": True, "why": "only the mock test (M4) runs today"}
+        from prototype.api import mock
+        return {"mock": mock.public(mock.build(self.w, sid))}
 
     def memories(self, sid: str) -> list[dict] | None:
         from prototype.api import memory_store

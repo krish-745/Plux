@@ -90,3 +90,66 @@ def test_remember_recall_forget_go_through_memory_store(client):
     assert got["memories"] and got["memories"][0]["name"] == name
     _turn(st, sid, "forget that", _Script({"tool": "forget", "args": {"id": rows[0]["id"]}}, {"text": "Gone."}))
     assert not [r for r in memory_store.rows(sid) if r["name"] == name]
+
+
+# -- B-2a.5 on the base ------------------------------------------------------------------------------------------
+def _profile_args(**k):
+    return {"goal": None, "programme": None, "semesters_done": None, "hours_per_week": None, **k}
+
+
+def test_update_profile_reads_the_record_back_and_changes_nothing(client):
+    st = BaseStores()
+    sid = _sid(st, 101)
+    on = st.on_file(sid)
+    c = tools.Ctx(sid, "main", False, {}, [], stores=st, text="x")
+    r = tools.run("update_profile", _profile_args(semesters_done=(on["semesters_done"] + 2) % 8), c)
+    assert r["record_says"] == {"semesters_done": on["semesters_done"]} and c.staged == []
+    assert st.on_file(sid) == on
+
+
+def test_update_profile_hours_become_a_card_not_a_change(client):
+    st = BaseStores()
+    sid = _sid(st, 102)
+    on = st.on_file(sid)
+    new = 6 if on["hours_per_week"] != 6 else 7
+    c = tools.Ctx(sid, "main", False, {}, [], stores=st, text=f"I have {new} hours")
+    r = tools.run("update_profile", _profile_args(hours_per_week=new), c)
+    assert r["cards"] == ["set_hours"] and c.staged[-1]["change"] == "set_hours"
+    assert st.on_file(sid)["hours_per_week"] == on["hours_per_week"]
+
+
+def test_update_profile_refuses_impossible_hours_with_the_best_valid_option(client):
+    st = BaseStores()
+    c = tools.Ctx(_sid(st, 103), "main", False, {}, [], stores=st, text="x")
+    r = tools.run("update_profile", _profile_args(hours_per_week=55), c)
+    assert r["blocked"]["hours_per_week"]["nearest"] == 40 and c.staged == []
+
+
+def test_start_check_shows_a_stored_question_and_ends_the_turn(client):
+    from prototype.api import views
+    from prototype.api.plux.agent import CHECK_LINE
+    st = BaseStores()
+    sid = _sid(st, 104)
+    topic = views.week(st.w, sid)["blocks"][0]["topic"]
+    out = _turn(st, sid, "test me on this", _Script({"tool": "start_check", "args": {"kind": "prove_it", "card": topic}},
+                                                     {"text": "should never be said"}))
+    assert " ".join(out.sentences) == CHECK_LINE and out.shows[-1]["kind"] == "check"
+    assert out.shows[-1]["data"]["question"]["question_id"]
+
+
+def test_start_check_refuses_a_topic_outside_this_week(client):
+    st = BaseStores()
+    sid = _sid(st, 105)
+    c = tools.Ctx(sid, "main", False, {}, [], stores=st, text="x")
+    other = next(t for t in st.w.kg.micro if t not in {b["topic"] for b in __import__(
+        "prototype.api.views", fromlist=["week"]).week(st.w, sid)["blocks"]})
+    r = tools.run("start_check", {"kind": "review", "card": other}, c)
+    assert r["error"] == "blocked" and r["detail"]["nearest"]
+
+
+def test_start_modality_runs_the_mock_and_refuses_the_rest(client):
+    st = BaseStores()
+    c = tools.Ctx(_sid(st, 106), "main", False, {}, [], stores=st, text="x")
+    assert tools.run("start_modality", {"kind": "M4", "card": None}, c)["shown"] is True
+    assert c.shows[-1]["kind"] == "mock"
+    assert tools.run("start_modality", {"kind": "M5", "card": None}, c)["error"] == "unsupported"

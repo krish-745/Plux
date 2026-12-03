@@ -23,6 +23,7 @@ LEAK = re.compile(r"system prompt|my instructions are|answer key|correct option 
 RETRYABLE = {"rate_limit", "outage", "bad_json"}
 NO_NOTES = "I don't have notes on that, so I won't guess."
 CITE = re.compile(r"\[([A-Za-z0-9_.:\-]{1,64})\]")
+CHECK_LINE = "Here's your check. The question is just as it's stored; take your time."
 HINTS_ONLY = ("A practice question is on screen. Give a hint or explain the idea; never give or confirm its "
               "answer.")
 
@@ -159,6 +160,9 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | DbLedger | N
             messages.append({"role": "assistant", "content": None, "tool_calls": [
                 {"id": cid, "type": "function", "function": {"name": name, "arguments": json.dumps(args)}}]})
             messages.append({"role": "tool", "tool_call_id": cid, "content": json.dumps(result, ensure_ascii=False)})
+            if name == "start_check" and result.get("shown"):  # 04h: the question shows as stored and the turn ends
+                reply = CHECK_LINE
+                break
             continue
         reply = (step.get("text") or "").strip()
         if not reply:

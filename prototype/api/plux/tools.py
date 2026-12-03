@@ -163,10 +163,38 @@ def _stage(c: Ctx, kind: str, status: str, **row: Any) -> dict:
 
 
 def _update_profile(a: dict, c: Ctx) -> dict:
-    saved = [k for k, v in a.items() if v is not None]
-    if saved:
-        _stage(c, "profile", "active", fields={k: a[k] for k in saved})
-    return {"saved": saved, "missing": [k for k in ("goal", "programme", "semesters_done") if a[k] is None]}
+    """Checked and read back (B-2a.5). On the base the record wins: a programme or semester that differs is read back,
+    not changed (G-6: a verified record beats a claim); hours and goal become a change card the student decides on,
+    or are blocked with the rule and the best valid option."""
+    missing = [k for k in ("goal", "programme", "semesters_done") if a[k] is None]
+    on = _st(c).on_file(c.student_id)
+    if not on:  # no record (seed): stage what the student said
+        saved = [k for k, v in a.items() if v is not None]
+        if saved:
+            _stage(c, "profile", "active", fields={k: a[k] for k in saved})
+        return {"saved": saved, "missing": missing}
+    out: dict = {"same": [], "record_says": {}, "cards": [], "blocked": {}, "missing": missing}
+    for k in ("programme", "semesters_done"):
+        if a[k] is not None:
+            if a[k] == on[k]:
+                out["same"].append(k)
+            else:
+                out["record_says"][k] = on[k]
+    for k, kind, arg in (("hours_per_week", "set_hours", "hours_per_week"), ("goal", "change_goal", "goal")):
+        if a[k] is None:
+            continue
+        if a[k] == on[k]:
+            out["same"].append(k)
+            continue
+        pv = _st(c).preview(c.student_id, kind, {arg: a[k]})
+        if not pv.get("valid"):
+            out["blocked"][k] = {"rule_text": pv.get("blocked_by"), "nearest": pv.get("nearest"),
+                                 **({"goals": pv["goals"]} if pv.get("goals") else {})}
+            continue
+        _stage(c, "change", "proposed", change=kind, args={arg: a[k]}, payload=pv["payload"],
+               why=f"you said {k.replace('_', ' ')}", request_text=c.text)
+        out["cards"].append(kind)
+    return out
 
 
 def _propose_change(a: dict, c: Ctx) -> dict:
@@ -192,8 +220,16 @@ def _start_check(a: dict, c: Ctx) -> dict:
         return error("not_found", what="card", id=unit)
     if not unit and a["kind"] != "placement":
         return {"none": True}
-    _stage(c, "check", "started", check_kind=a["kind"], unit=unit)
-    return {"check_id": f"chk-{len(c.staged)}", "n_items": 3, "unit": unit}
+    got = _st(c).check(c.student_id, a["kind"], unit)
+    if got.get("unsupported"):
+        return error("unsupported", kind=a["kind"], why=got.get("why"))
+    if got.get("blocked"):
+        return error("blocked", rule_text=got["blocked"], nearest=got.get("nearest"))
+    if got.get("staged"):
+        _stage(c, "check", "started", check_kind=a["kind"], unit=unit)
+        return {"check_id": f"chk-{len(c.staged)}", "n_items": 3, "unit": unit}
+    c.shows.append({"kind": "check", "data": {"kind": a["kind"], "topic": got["topic"], "question": got["question"]}})
+    return {"shown": True, "topic": got["topic"], "name": got["name"]}
 
 
 def _search_notes(a: dict, c: Ctx) -> dict:
@@ -255,8 +291,14 @@ def _ask_choice(a: dict, c: Ctx) -> dict:
 def _start_modality(a: dict, c: Ctx) -> dict:
     if a["card"] and not _known(c, a["card"]):
         return error("not_found", what="card", id=a["card"])
-    _stage(c, "session", "started", modality=a["kind"], card=a["card"])
-    return {"session": {"kind": a["kind"], "card": a["card"]}}
+    got = _st(c).modality(c.student_id, a["kind"], a["card"])
+    if got.get("unsupported"):
+        return error("unsupported", kind=a["kind"], why=got.get("why"))
+    if got.get("staged"):
+        _stage(c, "session", "started", modality=a["kind"], card=a["card"])
+        return {"session": {"kind": a["kind"], "card": a["card"]}}
+    c.shows.append({"kind": "mock", "data": got["mock"]})
+    return {"session": {"kind": a["kind"]}, "shown": True}
 
 
 def _explain_path(a: dict, c: Ctx) -> dict:
