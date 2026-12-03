@@ -129,13 +129,13 @@ The micro-skill column in the V2 manifest is coarse (20-31 skills per field), so
 
 ## 8. Crosswalk: every PRD v2 row this work touches, and its ticket
 
-Every new ticket has an owner (a handle), a stream from `ops/streams.yaml` and a "Done when" line. T210 adds these rows to T191's readiness crosswalk (`evals/readiness/`) rather than starting a new one.
+Every new ticket has an owner (a handle), a stream from `ops/streams.yaml` and a "Done when" line. T224 adds these rows to T191's readiness crosswalk (`evals/readiness/`) rather than starting a new one.
 
 | PRD v2 row | What it needs | Ticket(s) | Owner | Stream |
 |---|---|---|---|---|
-| PS §6 (:229): cited data, completeness check | Zip → held → linked → indexed count, licence per file | T210, T211 | product-lead | 2, 4 |
+| PS §6 (:229): cited data, completeness check | Zip → held → linked → indexed count, licence per file | T224, T211 | product-lead | 2, 4 |
 | KG-01 (04): graphs carry material for every goal | ext trees for ME, Econ, common, core branches | T213, T214 | product-lead | 4 |
-| KG-02 (04:72): readiness per goal | External coverage rows in the readiness crosswalk | T210 (extends T191), T217 | product-lead | 2, 4 |
+| KG-02 (04:72): readiness per goal | External coverage rows in the readiness crosswalk | T224 (extends T191), T217 | product-lead | 2, 4 |
 | SCO-15: GATE for core branches | H_Core_Engg material, selected | T213 | product-lead | 4 |
 | SCO-16 and off-catalogue track (02:84): UPSC | G_UPSC material, selected | T214 | product-lead | 4 |
 | SCO-17, PER-07 (02:63, :134): Quant | Goal at ~300 skills, items served, sources | T214, T217 | product-lead | 4 |

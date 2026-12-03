@@ -5,7 +5,7 @@ owner: product-lead
 status: open
 stream: 4
 approver: tech-lead
-links: [T124, T210, T212, D016]
+links: [T124, T224, T212, D016]
 assigned_by: product-lead
 updated: 2026-12-03
 ---
@@ -19,4 +19,4 @@ Run by: ext_orch
 
 **Check first:** `kg/tests/test_ext_registry.py`: every row in `kg/*/ext/sources.json` has a sha256, an archive path that exists in the zip index, and a licence; `ship_nc` rows carry `nc: true`; `link` rows have no stored text.
 
-**Done when:** the test passes on all graphs, and T210 reports archive → held matched by sha256 instead of by name.
+**Done when:** the test passes on all graphs, and T224 reports archive → held matched by sha256 instead of by name.

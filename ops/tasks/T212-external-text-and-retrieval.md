@@ -26,4 +26,4 @@ Run by: ext_orch
 
 **Check first:** add external cases to `evals/retrieval_port/gold_v2.jsonl` (≥ 10 each for Founder, Designer, Quant, UPSC), each naming the expected source and page; `evals/retrieval_port/check_gold.py` passes them.
 
-**Done when:** retrieval returns external chunks with a (file, page) citation for a no-notes goal, the new gold cases pass, and T210 shows "text indexed" per graph. Whether Plux may *answer* from them is T220.
+**Done when:** retrieval returns external chunks with a (file, page) citation for a no-notes goal, the new gold cases pass, and T224 shows "text indexed" per graph. Whether Plux may *answer* from them is T220.

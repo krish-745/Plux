@@ -21,4 +21,4 @@ Run by: ext_orch
 
 **Check first:** `kg/tests/test_v2_quant_upsc.py`: every F1-F11 and G1-G13 sub-area with files has ≥ 1 resource on a real skill; every Quant card in `evals/students/cards_deep_goals.yaml` has ≥ 1 linked source.
 
-**Done when:** the test passes and T210 shows the Quant and UPSC rows with held, linked and licensed counts.
+**Done when:** the test passes and T224 shows the Quant and UPSC rows with held, linked and licensed counts.

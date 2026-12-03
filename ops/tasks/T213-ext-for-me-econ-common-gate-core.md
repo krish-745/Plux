@@ -21,4 +21,4 @@ Run by: ext_orch
 
 **Check first:** `kg/tests/test_ext_trees.py`: each of me, econ, common has `ext/sources.json` and resources whose `covers` point to real skill ids in that graph; every row passes T211's registry test.
 
-**Done when:** the test passes, T210 shows non-zero held and linked counts for me, econ and common, and the share of their items with no teaching source drops (before: common 564, econ 225, me 161).
+**Done when:** the test passes, T224 shows non-zero held and linked counts for me, econ and common, and the share of their items with no teaching source drops (before: common 564, econ 225, me 161).

@@ -1,5 +1,5 @@
 ---
-id: T210
+id: T224
 type: task
 owner: product-lead
 status: open
@@ -9,7 +9,7 @@ links: [T093, T124, T211, T216, KG-02, PS-6]
 assigned_by: product-lead
 updated: 2026-12-03
 ---
-# T210: External-coverage gate (PS §6 completeness number)
+# T224: External-coverage gate (PS §6 completeness number)
 
 Run by: general_orch
 
