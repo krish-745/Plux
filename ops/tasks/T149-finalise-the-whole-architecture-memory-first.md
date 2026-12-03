@@ -2,14 +2,14 @@
 id: T149
 type: task
 owner: tech-lead
-status: open
+status: done
 stream: 6
 priority: highest
 approver: product-lead
 plan: [B-0.3, B-2d.*]
 links: [D021, D022, T161, T182]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T149: Finalise the architecture of the whole project, memory first
 
@@ -75,3 +75,6 @@ updated: 2026-12-02
 ## Notes
 
 - 2026-12-03 tech-3 (from T108, Plux on the base, branch `wbs/3.6-plux-on-base`): three things for the register. (1) A6: 04g names the side call `side`; the base registry names it `side_question`. Plux uses `side_question` so the door accepts it. Pick one and have the PRD or the registry follow. (2) M4 and M8: 04h's `memory.TYPES` is 8 types; the base's `prototype/api/memory.py` has 4, so Plux's `remember` offers only those 4 until you decide. No eval case needs the other 4 yet. (3) `prototype/api/tests/test_egress.py` fails on the untouched base (`a25d2c3f`), along with 16 other tests in the engine and levers files. Same list with and without the Plux branch.
+
+## Status note (3 Dec)
+- Architecture v1.1 final. Merged 58c7ae9a (wbs/6.25-architecture-final). Left: nothing.

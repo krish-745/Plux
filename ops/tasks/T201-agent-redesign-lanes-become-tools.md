@@ -2,7 +2,7 @@
 id: T201
 type: task
 owner: tech-lead
-status: open
+status: done
 stream: 6
 approver: tech-lead
 plan: [G-1, G-3, G-8, L.3]
@@ -30,3 +30,6 @@ redesign here.
 
 **Base:** `origin/wbs/6.4-unified-backend`. `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat
 any line here.
+
+## Status note (3 Dec)
+- One agent with 14 tools; no talk or role-play route; G-3 context via context.gather; ON by default via D2 (695cb3a9). Merged efb2f428. Left: nothing.

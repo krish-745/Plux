@@ -38,3 +38,6 @@ Outside the core, still built (N3, D022). It runs on its own branch behind a fla
 
 ## Done (tech-3, 3 Dec)
 - Merged into the base by the tech lead (420052dc), switch off. Lane redesign continues in T201; the role-play cap check runs on `wbs/6.18-rolecap-check`.
+
+## Status note (3 Dec)
+- Talk and role-play lanes merged behind PLUX_LANES_L (off) as 420052dc; since D2 the lanes are the fallback and T201's agent is the default. Owner's status kept.

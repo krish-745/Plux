@@ -2,12 +2,12 @@
 id: T152
 type: task
 owner: tech-lead
-status: open
+status: doing
 stream: 6
 plan: [B-2d.2e, B-2d.3, B-2d.4, B-2d.5, B-2d.6]
 replaces: [T008, T016]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T152: Memory, context and the model door: the open rows
 
@@ -23,3 +23,6 @@ updated: 2026-12-02
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 **Replaces:** T008, T016 (kept for history, marked superseded).
+
+## Status note (3 Dec)
+- Done: memory search, context blocks 6 and 7, session goal, why-answers cite notes, call tracing (58c6f93d, 1f4e97bf, 79f62686), tuning (Q4, 3f970abe), Hindi set (Q3, 9deb8a30). Open: a harder test after the product lead's tricky turns.
