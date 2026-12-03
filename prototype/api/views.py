@@ -196,6 +196,7 @@ def semester(w: World, sid: str) -> dict:
         "version": v,
         "goal_id": plan.get("goal_id"),
         "goal": goal_name(plan.get("goal_id", "")),
+        **({"notes": plan["notes"]} if plan.get("notes") else {}),
         "semesters": sems,
         "goal_scope": goal_graphs.plan_scope(w.kg, p.goal_id),
         "completed": sorted(p.completed_courses),
