@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react'
 import { skyDials } from './skyDials'
 import { skyTones } from './theme'
 import { look } from './look'
+import { useMvp } from '@/mvp/edition'
 
 /** Light to dense, set in Allo: the ramp the ASCII glow picks from (look 'ascii'). */
 const RAMP = ' .·:-=+*#%'
@@ -24,7 +25,7 @@ function glyphAtlas() {
 const VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'
 const FS = `precision highp float;
 uniform vec2 R;uniform float T,S,W,G,B;uniform vec2 D;uniform vec3 C0,C1,C2,C3;
-uniform float AS;uniform sampler2D A;uniform float N;uniform vec2 CELL;uniform vec2 P;uniform float E;uniform float TH;uniform float RT;
+uniform float AS;uniform float MV;uniform sampler2D A;uniform float N;uniform vec2 CELL;uniform vec2 P;uniform float E;uniform float TH;uniform float RT;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.52,s=0.;mat2 m=mat2(.8,.6,-.6,.8);for(int i=0;i<4;i++){s+=a*n(p);p=m*p*1.92+11.;a*=.47;}return s*1.08;}
@@ -40,15 +41,27 @@ if(AS>0.){
      The smooth sky stays underneath, dimmed, so the glow still glows and the type carries its bright parts. */
   vec2 id=floor(gl_FragCoord.xy/CELL);vec2 uv=fract(gl_FragCoord.xy/CELL);
   float fc=field((id+.5)*CELL);
-  float pd=length((id+.5)*CELL-P);
+  vec2 cc=(id+.5)*CELL;
   float d=smoothstep(TH,.92,fc);
-  d+=E*.6*exp(-pd/130.)*(.55+.45*sin(pd*.08-RT*6.));   /* the pointer stirs the type near it */
+  /* The pointer raises a soft column of type from the bottom edge, under where the hand is: widest and brightest at
+     the floor, thinning as it rises, taller the more the hand moves. Wisps of noise drift up through it, so it reads
+     as the glow lifting, not a shape. Only the hand's x matters; nothing rings out from it. */
+  float dx=(cc.x-P.x)/(110.+70.*E);
+  float lift=smoothstep(0.,.4,E);
+  float rise=exp(-cc.y/(R.y*(.12+.36*lift)));
+  float wisp=.55+.45*n(vec2(cc.x*.018,cc.y*.012-RT*.9));
+  float pd=length(cc-P);
+  /* The frozen prototype (/) keeps its ring around the hand; /mvp has the column. */
+  float col=MV>.5?lift*exp(-dx*dx)*rise*wisp:0.;
+  d+=MV>.5?col:E*.6*exp(-pd/130.)*(.55+.45*sin(pd*.08-RT*6.));
   d=clamp(d,0.,.999);
   /* Twinkle: now and then a cell steps one glyph up or down the ramp, so the glow reads as live type, not a texture. */
   float tw=h(id+floor(RT*2.5+h(id)*7.));
   float g=clamp(floor(d*N+(tw-.5)*1.4*step(.04,d)),0.,N-1.);
   float a=texture2D(A,vec2((g+uv.x)/N,1.-uv.y)).a;
   vec3 lit=tone(fc)*1.9+vec3(.06,.045,.03);
+  /* The column is lit in the sky's crest, warm, so it glows even over the dark floor of the sky. */
+  lit=mix(lit,C3*1.5+vec3(.08,.06,.04),clamp(col*1.6,0.,1.));
   c=mix(c,c*(.92-.2*d),AS);
   c=mix(c,lit,a*AS*d*(.4+.6*d));
 }
@@ -60,8 +73,9 @@ const DIR: Record<string, [number, number]> = { Up: [0, -1], Right: [-1, 0], Dow
 export default function Sky({ tones, still }: { tones?: string[]; still?: boolean }) {
   const el = useRef<HTMLCanvasElement>(null)
   // The frame loop reads the latest props without restarting.
-  const live_ = useRef({ tones, still })
-  live_.current = { tones, still }
+  const mvp = useMvp()
+  const live_ = useRef({ tones, still, mvp })
+  live_.current = { tones, still, mvp }
 
   useEffect(() => {
     let raf = 0
@@ -92,14 +106,14 @@ export default function Sky({ tones, still }: { tones?: string[]; still?: boolea
     g.enableVertexAttribArray(0)
     g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0)
     const u = (name: string) => g.getUniformLocation(pr, name)
-    const U = { R: u('R'), T: u('T'), S: u('S'), W: u('W'), G: u('G'), B: u('B'), D: u('D'), C: [u('C0'), u('C1'), u('C2'), u('C3')], AS: u('AS'), A: u('A'), N: u('N'), CELL: u('CELL'), P: u('P'), E: u('E'), TH: u('TH'), RT: u('RT') }
+    const U = { R: u('R'), T: u('T'), S: u('S'), W: u('W'), G: u('G'), B: u('B'), D: u('D'), C: [u('C0'), u('C1'), u('C2'), u('C3')], AS: u('AS'), MV: u('MV'), A: u('A'), N: u('N'), CELL: u('CELL'), P: u('P'), E: u('E'), TH: u('TH'), RT: u('RT') }
     /* The pointer, in canvas pixels (bottom-left origin), and how much it moved lately. */
-    const ptr = { x: -9999, y: -9999, e: 0 }
+    const ptr = { x: -9999, y: -9999, e: 0, gx: -9999 }
     const onMove = (e: PointerEvent) => {
       const b = c.getBoundingClientRect()
       const nx = e.clientX - b.left
       const ny = b.height - (e.clientY - b.top)
-      ptr.e = Math.min(1, ptr.e + Math.min(60, Math.hypot(nx - ptr.x, ny - ptr.y)) / 260)
+      ptr.e = Math.min(1, ptr.e + Math.min(60, Math.hypot(nx - ptr.x, ny - ptr.y)) / (live_.current.mvp ? 420 : 260))
       ptr.x = nx
       ptr.y = ny
     }
@@ -155,8 +169,10 @@ export default function Sky({ tones, still }: { tones?: string[]; still?: boolea
       g.uniform1f(U.G, skyDials.noise)
       g.uniform1f(U.B, skyDials.crest)
       g.uniform1f(U.AS, ascii ? 1 : 0)
-      ptr.e *= Math.pow(0.2, dt)
-      g.uniform2f(U.P, ptr.x, ptr.y)
+      g.uniform1f(U.MV, live_.current.mvp ? 1 : 0)
+      ptr.e *= Math.pow(live_.current.mvp ? 0.35 : 0.2, dt)
+      ptr.gx = ptr.gx < -999 ? ptr.x : ptr.gx + (ptr.x - ptr.gx) * Math.min(1, dt * 6)
+      g.uniform2f(U.P, live_.current.mvp ? ptr.gx : ptr.x, ptr.y)
       g.uniform1f(U.RT, reduced ? 0 : ms / 1000)
       g.uniform1f(U.E, ptr.e)
       /* Today stays calm (the type only in the brightest clouds); elsewhere the glow carries more type. */

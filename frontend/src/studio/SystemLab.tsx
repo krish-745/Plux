@@ -5,23 +5,35 @@
  */
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { Button } from '@ui-sdk/react/button'
-import { Checkbox, CheckboxIndicator } from '@ui-sdk/react/checkbox'
-import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@ui-sdk/react/dialog'
 import { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from '@ui-sdk/react/field'
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@ui-sdk/react/progress'
-import { Menu, MenuContent, MenuItem, MenuSeparator, MenuTrigger } from '@ui-sdk/react/menu'
-import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
-import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@ui-sdk/react/select'
-import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack, SliderValue } from '@ui-sdk/react/slider'
-import { Switch, SwitchThumb } from '@ui-sdk/react/switch'
-import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs'
-import { toast } from '@/base/glass'
+import {
+  GlassCheckbox,
+  GlassDialog,
+  GlassDialogClose,
+  GlassDialogContent,
+  GlassDialogDescription,
+  GlassDialogFooter,
+  GlassDialogTitle,
+  GlassDialogTrigger,
+  GlassDropdownMenu,
+  GlassDropdownMenuContent,
+  GlassDropdownMenuItem,
+  GlassDropdownMenuSeparator,
+  GlassDropdownMenuTrigger,
+  GlassSelect,
+  GlassSlider,
+  GlassSwitch,
+  GlassTabs,
+  toast
+} from '@/base/glass'
 import GlassLab from './GlassLab'
 import ChatLab from './ChatLab'
 import { Toggle } from '@ui-sdk/react/toggle'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@ui-sdk/react/tooltip'
 import { HandWrite } from '../base/HandWrite'
 import Count from '@/base/Count'
+import SwapText from '@/base/SwapText'
 import Icon from '@/base/Icon'
 import ArenaNotebookLab from './ArenaNotebookLab'
 import LustreLab from './LustreLab'
@@ -83,39 +95,39 @@ const PORT = [
   { where: 'Dev strip, Studio', now: 'Done', to: 'Menu (switcher)', note: 'Studio tabs stay links: they navigate' }
 ]
 
-function Tick() {
-  return <Icon name="check" size={14} />
-}
-
 function Arrow() {
   return <Icon name="arrow" size={18} />
 }
 
-function Dial({ label, value, min, max, step, unit = '', onChange }: { label: string; value: number; min: number; max: number; step: number; unit?: string; onChange: (v: number) => void }) {
+function Dial({ label, value, min, max, step, onChange }: { label: string; value: number; min: number; max: number; step: number; unit?: string; onChange: (v: number) => void }) {
   return (
-    <Slider className="ui-slider" value={value} min={min} max={max} step={step} onValueChange={(v) => onChange(v as number)}>
-      <span className="ui-slider-label">{label}</span>
-      <SliderValue className="ui-slider-value">{() => `${value}${unit}`}</SliderValue>
-      <SliderControl className="ui-slider-control">
-        <SliderTrack className="ui-slider-track">
-          <SliderIndicator className="ui-slider-ind" />
-          <SliderThumb className="ui-slider-thumb" aria-label={label} />
-        </SliderTrack>
-      </SliderControl>
-    </Slider>
+    <div className="ds-dial">
+      <GlassSlider size="sm" label={label} min={min} max={max} step={step} value={value} onChange={onChange} startIcon="none" endIcon="none" showValue />
+    </div>
   )
 }
 
-function Seg({ label, items, value, disabled }: { label: string; items: string[]; value: string; disabled?: string }) {
+function Seg({ label, items, value }: { label: string; items: string[]; value: string }) {
+  const [on, setOn] = useState(value)
+  return <GlassTabs aria-label={label} size="sm" options={items.map((m) => ({ value: m, label: m }))} value={on} onValueChange={setOn} />
+}
+
+const VIEWS = [
+  { value: 'today', label: 'Today', say: 'One card is about to fade.' },
+  { value: 'week', label: 'This week', say: 'Four sessions, 2 h 10 min.' },
+  { value: 'all', label: 'All cards', say: '29 cards, 2 proven.' }
+]
+
+/** Tabs over a panel: the panel's words re-form in the glass letter motion. */
+function TabsDemo() {
+  const [v, setV] = useState('today')
   return (
-    <SegmentedControl className="ui-seg" aria-label={label} defaultValue={value}>
-      <SegmentedControlIndicator className="ui-seg-ind" />
-      {items.map((m) => (
-        <SegmentedControlItem key={m} value={m} className="ui-seg-item" disabled={m === disabled}>
-          {m}
-        </SegmentedControlItem>
-      ))}
-    </SegmentedControl>
+    <div className="ds-tabs">
+      <GlassTabs aria-label="Example" size="sm" options={VIEWS} value={v} onValueChange={setV} />
+      <p className="ui-tabs-panel">
+        <SwapText text={VIEWS.find((x) => x.value === v)!.say} />
+      </p>
+    </div>
   )
 }
 
@@ -172,7 +184,7 @@ export default function SystemLab() {
   return (
     <div className="ds" style={vars}>
       <h1>Design system</h1>
-      <p className="st-lede">Plux&rsquo;s tokens and parts. The parts are ui-sdk (behaviour, keyboard, focus, ARIA) in our own look. Tweak on the left; it changes this page only.</p>
+      <p className="st-lede">Plux&rsquo;s tokens and parts. Controls are Liquid Glass on our tokens; fields, progress and tooltips are ui-sdk in our matte look. Tweak on the left; it changes this page only.</p>
 
       <div className="ds-cols">
         <aside className="ds-tweaks" aria-label="Tweaks">
@@ -180,19 +192,7 @@ export default function SystemLab() {
           <Dial label="Card radius" value={radius} min={8} max={40} step={1} unit="px" onChange={setRadius} />
           <Dial label="Press scale" value={press} min={0.9} max={1} step={0.01} onChange={setPress} />
           <Dial label="Motion speed" value={speed} min={0.25} max={2} step={0.25} unit="×" onChange={setSpeed} />
-          <Select value={ease} onValueChange={(v) => setEase(v as Ease)}>
-            <SelectLabel className="ui-slider-label">Curve</SelectLabel>
-            <SelectTrigger className="ds-select">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="ui-pop">
-              {(Object.keys(EASES) as Ease[]).map((e) => (
-                <SelectItem key={e} value={e} className="ui-menu-item">
-                  {e === 'settle' || e === 'pop' ? `--ease-${e}` : `--m-${e}`}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <GlassSelect label="Curve" options={(Object.keys(EASES) as Ease[]).map((e) => ({ value: e, label: e === 'settle' || e === 'pop' ? `--ease-${e}` : `--m-${e}` }))} value={ease} onValueChange={(v) => v && setEase(v as Ease)} />
           <button className="pill small" onClick={() => (setRadius(24), setPress(0.97), setSpeed(1), setEase('out'))}>
             Reset
           </button>
@@ -290,82 +290,34 @@ export default function SystemLab() {
 
           <section className="ds-sec">
             <h2>Controls</h2>
-            <p className="ds-note">Sunk slots, raised thumbs. The switch springs across and squashes toward where it&rsquo;s going while you hold it.</p>
+            <p className="ds-note">The glass parts with their states. Glass on the control, the page under it matte; each part lifts into glass only while it is held.</p>
             <div className="ds-cells">
               <Cell name="Switch">
-                <Switch className="ui-switch" checked={notify} onCheckedChange={(v) => setNotify(v as boolean)} aria-label="Nudges">
-                  <SwitchThumb className="ui-switch-thumb" />
-                </Switch>
+                <GlassSwitch size="sm" checked={notify} onChange={setNotify} label="Nudges" />
               </Cell>
               <Cell name="Off, disabled">
-                <Switch className="ui-switch" disabled aria-label="Off, disabled">
-                  <SwitchThumb className="ui-switch-thumb" />
-                </Switch>
+                <GlassSwitch size="sm" disabled label="Off" />
               </Cell>
               <Cell name="On, disabled">
-                <Switch className="ui-switch" disabled defaultChecked aria-label="On, disabled">
-                  <SwitchThumb className="ui-switch-thumb" />
-                </Switch>
+                <GlassSwitch size="sm" disabled checked label="On" />
               </Cell>
               <Cell name="Checkbox">
-                <Checkbox className="ui-check" defaultChecked aria-label="Done before">
-                  <CheckboxIndicator className="ui-check-ind">
-                    <Tick />
-                  </CheckboxIndicator>
-                </Checkbox>
+                <GlassCheckbox size="sm" checked label="Done before" />
               </Cell>
               <Cell name="Unchecked">
-                <Checkbox className="ui-check" aria-label="Unchecked">
-                  <CheckboxIndicator className="ui-check-ind">
-                    <Tick />
-                  </CheckboxIndicator>
-                </Checkbox>
+                <GlassCheckbox size="sm" label="Not yet" />
               </Cell>
               <Cell name="Disabled">
-                <Checkbox className="ui-check" disabled aria-label="Disabled">
-                  <CheckboxIndicator className="ui-check-ind">
-                    <Tick />
-                  </CheckboxIndicator>
-                </Checkbox>
-              </Cell>
-              <Cell name="Error">
-                <Checkbox className="ui-check" aria-invalid="true" aria-label="Error">
-                  <CheckboxIndicator className="ui-check-ind">
-                    <Tick />
-                  </CheckboxIndicator>
-                </Checkbox>
+                <GlassCheckbox size="sm" disabled label="Locked" />
               </Cell>
             </div>
             <div className="ds-row">
               <Seg label="Session length" items={['5 min', '10 min', '30 min', 'Other']} value="10 min" />
-              <Seg label="With a disabled item" items={['Day', 'Week', 'Term']} value="Week" disabled="Term" />
+              <Seg label="Range" items={['Day', 'Week', 'Term']} value="Week" />
             </div>
-            <Tabs defaultValue="today" className="ds-tabs">
-              <TabsList aria-label="Example" className="ui-tabs-list">
-                <TabsTab value="today" className="ui-tab">Today</TabsTab>
-                <TabsTab value="week" className="ui-tab">This week</TabsTab>
-                <TabsTab value="all" className="ui-tab">All cards</TabsTab>
-                <TabsTab value="later" className="ui-tab" disabled>
-                  Later
-                </TabsTab>
-                <TabsIndicator className="ui-tabs-ind" />
-              </TabsList>
-              <TabsPanel value="today" className="ui-tabs-panel">One card is about to fade.</TabsPanel>
-              <TabsPanel value="week" className="ui-tabs-panel">Four sessions, 2 h 10 min.</TabsPanel>
-              <TabsPanel value="all" className="ui-tabs-panel">29 cards, 2 proven.</TabsPanel>
-            </Tabs>
+            <TabsDemo />
             <div className="ds-grid2">
-              <Dial label="Daily goal" value={made} min={0} max={100} step={1} unit=" min" onChange={setMade} />
-              <Slider className="ui-slider" defaultValue={30} disabled>
-                <span className="ui-slider-label">Disabled</span>
-                <SliderValue className="ui-slider-value" />
-                <SliderControl className="ui-slider-control">
-                  <SliderTrack className="ui-slider-track">
-                    <SliderIndicator className="ui-slider-ind" />
-                    <SliderThumb className="ui-slider-thumb" aria-label="Disabled" />
-                  </SliderTrack>
-                </SliderControl>
-              </Slider>
+              <Dial label="Daily goal, minutes" value={made} min={0} max={100} step={1} onChange={setMade} />
             </div>
           </section>
 
@@ -398,7 +350,7 @@ export default function SystemLab() {
 
           <section className="ds-sec">
             <h2>Progress, loading, status</h2>
-            <p className="ds-note">A paper fill revealed by clip-path. Loading is a band of the sky&rsquo;s light crossing a sunk shape. Counts pop digit by digit.</p>
+            <p className="ds-note">A paper fill revealed by clip-path. Loading is a band of the sky&rsquo;s light crossing a sunk shape. A changing number moves only the digits that changed, each out of a blur (GlassTicker).</p>
             <div className="ds-grid2">
               <Progress className="ui-progress" value={made}>
                 <ProgressLabel className="ui-progress-label">Making your lesson</ProgressLabel>
@@ -466,38 +418,33 @@ export default function SystemLab() {
 
           <section className="ds-sec">
             <h2>Overlays</h2>
-            <p className="ds-note">Popups grow from their trigger and rise 4 px out of the side they open on. Tooltips wait 400 ms for the first; sweep along the row and the next ones open at once. Toasts stack; hover spreads them.</p>
+            <p className="ds-note">The menu and dialog are glass, grown from their trigger. Tooltips are labels, so they stay matte, and wait 400 ms for the first; sweep along the row and the next ones open at once. Toasts stack; hover spreads them.</p>
             <div className="ds-row">
-              <Menu>
-                <MenuTrigger className="pill">Menu</MenuTrigger>
-                <MenuContent className="ui-menu" sideOffset={6}>
-                  <MenuItem className="ui-menu-item" value="swap">
-                    Swap this card
-                  </MenuItem>
-                  <MenuItem className="ui-menu-item" value="later">
-                    Later today
-                  </MenuItem>
-                  <MenuItem className="ui-menu-item" value="never" disabled>
-                    Never (locked by your plan)
-                  </MenuItem>
-                  <MenuSeparator className="ui-menu-sep" />
-                  <MenuItem className="ui-menu-item" value="skip">
+              <GlassDropdownMenu>
+                <GlassDropdownMenuTrigger>Menu</GlassDropdownMenuTrigger>
+                <GlassDropdownMenuContent>
+                  <GlassDropdownMenuItem onSelect={() => toast('Swapped')}>Swap this card</GlassDropdownMenuItem>
+                  <GlassDropdownMenuItem onSelect={() => toast('Moved to later today')}>Later today</GlassDropdownMenuItem>
+                  <GlassDropdownMenuItem disabled>Never (locked by your plan)</GlassDropdownMenuItem>
+                  <GlassDropdownMenuSeparator />
+                  <GlassDropdownMenuItem destructive onSelect={() => toast('Skipped')}>
                     Skip
-                  </MenuItem>
-                </MenuContent>
-              </Menu>
-              <Dialog>
-                <DialogTrigger className="pill">Dialog</DialogTrigger>
-                <DialogBackdrop className="ui-backdrop" />
-                <DialogContent className="ui-dialog">
-                  <DialogTitle render={<h2 />}>Move the OS sprint?</DialogTitle>
-                  <DialogDescription render={<p />}>It shifts to Monday. Your mid-sem is in 19 days, so the plan still fits.</DialogDescription>
-                  <div className="ui-dialog-foot">
-                    <DialogClose className="pill small ghosted">Not this</DialogClose>
-                    <DialogClose className="pill small accent">Approve</DialogClose>
-                  </div>
-                </DialogContent>
-              </Dialog>
+                  </GlassDropdownMenuItem>
+                </GlassDropdownMenuContent>
+              </GlassDropdownMenu>
+              <GlassDialog>
+                <GlassDialogTrigger>Dialog</GlassDialogTrigger>
+                <GlassDialogContent>
+                  <GlassDialogTitle>Move the OS sprint?</GlassDialogTitle>
+                  <GlassDialogDescription>It shifts to Monday. Your mid-sem is in 19 days, so the plan still fits.</GlassDialogDescription>
+                  <GlassDialogFooter>
+                    <GlassDialogClose>Not this</GlassDialogClose>
+                    <GlassDialogClose variant="solid" onClick={() => toast('Moved to Monday')}>
+                      Approve
+                    </GlassDialogClose>
+                  </GlassDialogFooter>
+                </GlassDialogContent>
+              </GlassDialog>
               <span className="ds-tips" role="toolbar" aria-label="Tooltip group">
                 {(
                   [
