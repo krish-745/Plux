@@ -7,6 +7,10 @@ updated: 2026-11-17
 
 The one live snapshot of where we are. Agents update it in place when a number or a stage changes; history lives in Git.
 
+## Knowledge graph data decision
+
+On 2026-12-03, the product lead confirmed that all data for the final product knowledge graph has already been obtained and no more data will be collected. Continue knowledge graph and deep-goal work with the available data; do not wait for T124, a new approved source list, or further collection. Existing source, licence and privacy restrictions still apply. See T034 and T041.
+
 ## Phase
 
 ```yaml
