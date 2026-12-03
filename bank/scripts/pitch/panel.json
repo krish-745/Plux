@@ -44,6 +44,27 @@
       ],
       "skills": [
         "fnd_pitching_to_a_panel"
+      ],
+      "skill_ids": [
+        "fnd_pitching_to_a_panel"
+      ],
+      "gold_rubric": [
+        {
+          "criterion": "Problem, customer and evidence",
+          "anchors": {
+            "0": "Provides only a solution claim.",
+            "1": "Names a customer or a problem but gives no evidence of the customer's behavior.",
+            "2": "Grounds the problem and customer in the brief, distinguishes observed behavior from estimates, and answers: What did each shop use before the pilot?"
+          }
+        },
+        {
+          "criterion": "Business model and ask",
+          "anchors": {
+            "0": "Gives neither a business model nor an ask.",
+            "1": "Names a possible revenue source or ask without explaining what it buys.",
+            "2": "Explains a credible path to revenue, addresses the last panel probe (What would make a shop pay?), and ties a specific ask to a measurable next milestone."
+          }
+        }
       ]
     },
     {
@@ -56,6 +77,27 @@
       ],
       "skills": [
         "fnd_pitching_to_a_panel"
+      ],
+      "skill_ids": [
+        "fnd_pitching_to_a_panel"
+      ],
+      "gold_rubric": [
+        {
+          "criterion": "Problem, customer and evidence",
+          "anchors": {
+            "0": "Provides only a solution claim.",
+            "1": "Names a customer or a problem but gives no evidence of the customer's behavior.",
+            "2": "Grounds the problem and customer in the brief, distinguishes observed behavior from estimates, and answers: How were waitlist members recruited?"
+          }
+        },
+        {
+          "criterion": "Business model and ask",
+          "anchors": {
+            "0": "Gives neither a business model nor an ask.",
+            "1": "Names a possible revenue source or ask without explaining what it buys.",
+            "2": "Explains a credible path to revenue, addresses the last panel probe (What is the smallest test of repeat use?), and ties a specific ask to a measurable next milestone."
+          }
+        }
       ]
     },
     {
@@ -68,6 +110,27 @@
       ],
       "skills": [
         "fnd_pitching_to_a_panel"
+      ],
+      "skill_ids": [
+        "fnd_pitching_to_a_panel"
+      ],
+      "gold_rubric": [
+        {
+          "criterion": "Problem, customer and evidence",
+          "anchors": {
+            "0": "Provides only a solution claim.",
+            "1": "Names a customer or a problem but gives no evidence of the customer's behavior.",
+            "2": "Grounds the problem and customer in the brief, distinguishes observed behavior from estimates, and answers: Who decides whether to buy?"
+          }
+        },
+        {
+          "criterion": "Business model and ask",
+          "anchors": {
+            "0": "Gives neither a business model nor an ask.",
+            "1": "Names a possible revenue source or ask without explaining what it buys.",
+            "2": "Explains a credible path to revenue, addresses the last panel probe (What does the installer earn per sale?), and ties a specific ask to a measurable next milestone."
+          }
+        }
       ]
     },
     {
@@ -80,6 +143,27 @@
       ],
       "skills": [
         "fnd_pitching_to_a_panel"
+      ],
+      "skill_ids": [
+        "fnd_pitching_to_a_panel"
+      ],
+      "gold_rubric": [
+        {
+          "criterion": "Problem, customer and evidence",
+          "anchors": {
+            "0": "Provides only a solution claim.",
+            "1": "Names a customer or a problem but gives no evidence of the customer's behavior.",
+            "2": "Grounds the problem and customer in the brief, distinguishes observed behavior from estimates, and answers: How is weekly use measured?"
+          }
+        },
+        {
+          "criterion": "Business model and ask",
+          "anchors": {
+            "0": "Gives neither a business model nor an ask.",
+            "1": "Names a possible revenue source or ask without explaining what it buys.",
+            "2": "Explains a credible path to revenue, addresses the last panel probe (What have you learned about willingness to pay?), and ties a specific ask to a measurable next milestone."
+          }
+        }
       ]
     },
     {
@@ -92,6 +176,27 @@
       ],
       "skills": [
         "fnd_pitching_to_a_panel"
+      ],
+      "skill_ids": [
+        "fnd_pitching_to_a_panel"
+      ],
+      "gold_rubric": [
+        {
+          "criterion": "Problem, customer and evidence",
+          "anchors": {
+            "0": "Provides only a solution claim.",
+            "1": "Names a customer or a problem but gives no evidence of the customer's behavior.",
+            "2": "Grounds the problem and customer in the brief, distinguishes observed behavior from estimates, and answers: How much time does each match take?"
+          }
+        },
+        {
+          "criterion": "Business model and ask",
+          "anchors": {
+            "0": "Gives neither a business model nor an ask.",
+            "1": "Names a possible revenue source or ask without explaining what it buys.",
+            "2": "Explains a credible path to revenue, addresses the last panel probe (How does the cost per job compare with revenue?), and ties a specific ask to a measurable next milestone."
+          }
+        }
       ]
     },
     {
@@ -104,6 +209,27 @@
       ],
       "skills": [
         "fnd_pitching_to_a_panel"
+      ],
+      "skill_ids": [
+        "fnd_pitching_to_a_panel"
+      ],
+      "gold_rubric": [
+        {
+          "criterion": "Problem, customer and evidence",
+          "anchors": {
+            "0": "Provides only a solution claim.",
+            "1": "Names a customer or a problem but gives no evidence of the customer's behavior.",
+            "2": "Grounds the problem and customer in the brief, distinguishes observed behavior from estimates, and answers: How was the baseline measured?"
+          }
+        },
+        {
+          "criterion": "Business model and ask",
+          "anchors": {
+            "0": "Gives neither a business model nor an ask.",
+            "1": "Names a possible revenue source or ask without explaining what it buys.",
+            "2": "Explains a credible path to revenue, addresses the last panel probe (Who approves a purchase at the clinic?), and ties a specific ask to a measurable next milestone."
+          }
+        }
       ]
     },
     {
@@ -116,6 +242,27 @@
       ],
       "skills": [
         "fnd_pitching_to_a_panel"
+      ],
+      "skill_ids": [
+        "fnd_pitching_to_a_panel"
+      ],
+      "gold_rubric": [
+        {
+          "criterion": "Problem, customer and evidence",
+          "anchors": {
+            "0": "Provides only a solution claim.",
+            "1": "Names a customer or a problem but gives no evidence of the customer's behavior.",
+            "2": "Grounds the problem and customer in the brief, distinguishes observed behavior from estimates, and answers: Who will collect used packaging?"
+          }
+        },
+        {
+          "criterion": "Business model and ask",
+          "anchors": {
+            "0": "Gives neither a business model nor an ask.",
+            "1": "Names a possible revenue source or ask without explaining what it buys.",
+            "2": "Explains a credible path to revenue, addresses the last panel probe (How will you test that rate?), and ties a specific ask to a measurable next milestone."
+          }
+        }
       ]
     },
     {
@@ -128,6 +275,27 @@
       ],
       "skills": [
         "fnd_pitching_to_a_panel"
+      ],
+      "skill_ids": [
+        "fnd_pitching_to_a_panel"
+      ],
+      "gold_rubric": [
+        {
+          "criterion": "Problem, customer and evidence",
+          "anchors": {
+            "0": "Provides only a solution claim.",
+            "1": "Names a customer or a problem but gives no evidence of the customer's behavior.",
+            "2": "Grounds the problem and customer in the brief, distinguishes observed behavior from estimates, and answers: How were those customers acquired?"
+          }
+        },
+        {
+          "criterion": "Business model and ask",
+          "anchors": {
+            "0": "Gives neither a business model nor an ask.",
+            "1": "Names a possible revenue source or ask without explaining what it buys.",
+            "2": "Explains a credible path to revenue, addresses the last panel probe (How much revenue depends on the largest customer?), and ties a specific ask to a measurable next milestone."
+          }
+        }
       ]
     },
     {
@@ -140,6 +308,27 @@
       ],
       "skills": [
         "fnd_pitching_to_a_panel"
+      ],
+      "skill_ids": [
+        "fnd_pitching_to_a_panel"
+      ],
+      "gold_rubric": [
+        {
+          "criterion": "Problem, customer and evidence",
+          "anchors": {
+            "0": "Provides only a solution claim.",
+            "1": "Names a customer or a problem but gives no evidence of the customer's behavior.",
+            "2": "Grounds the problem and customer in the brief, distinguishes observed behavior from estimates, and answers: Why do learners stop returning?"
+          }
+        },
+        {
+          "criterion": "Business model and ask",
+          "anchors": {
+            "0": "Gives neither a business model nor an ask.",
+            "1": "Names a possible revenue source or ask without explaining what it buys.",
+            "2": "Explains a credible path to revenue, addresses the last panel probe (Which change will you test first?), and ties a specific ask to a measurable next milestone."
+          }
+        }
       ]
     },
     {
@@ -152,6 +341,27 @@
       ],
       "skills": [
         "fnd_pitching_to_a_panel"
+      ],
+      "skill_ids": [
+        "fnd_pitching_to_a_panel"
+      ],
+      "gold_rubric": [
+        {
+          "criterion": "Problem, customer and evidence",
+          "anchors": {
+            "0": "Provides only a solution claim.",
+            "1": "Names a customer or a problem but gives no evidence of the customer's behavior.",
+            "2": "Grounds the problem and customer in the brief, distinguishes observed behavior from estimates, and answers: What did it cost to acquire current customers?"
+          }
+        },
+        {
+          "criterion": "Business model and ask",
+          "anchors": {
+            "0": "Gives neither a business model nor an ask.",
+            "1": "Names a possible revenue source or ask without explaining what it buys.",
+            "2": "Explains a credible path to revenue, addresses the last panel probe (Which milestone will the requested funding reach?), and ties a specific ask to a measurable next milestone."
+          }
+        }
       ]
     }
   ]
