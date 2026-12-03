@@ -141,14 +141,15 @@ def prereqs(graph: str, skill: str, depth: int = 3) -> list[dict]:
 
 
 def goal_skills(graph: str, goal: str) -> list[dict]:
-    """The skills a goal `needs`, with their weights."""
+    """The visible skills a goal `needs`, with their weights."""
     with db.cursor() as cur:
         cur.execute(
             """SELECT e.dst AS id, k.name, ns.graph, e.w AS weight FROM kg_edges e
-               JOIN kg_nodes ng ON ng.id = e.src AND ng.kind = 'goal' AND ng.graph = ANY(%s)
+               JOIN kg_nodes ng ON ng.id = e.src AND ng.kind = 'goal' AND ng.graph = ANY(%(graphs)s)
                JOIN kg_skills k ON k.id = e.dst JOIN kg_nodes ns ON ns.id = e.dst AND ns.kind = 'skill'
-               WHERE e.src = %s AND e.type = 'needs' ORDER BY e.w DESC NULLS LAST, e.dst""",
-            (list(visible(graph)), goal),
+               WHERE e.src = %(goal)s AND e.type = 'needs' AND ns.graph = ANY(%(graphs)s)
+               ORDER BY e.w DESC NULLS LAST, e.dst""",
+            {"graphs": list(visible(graph)), "goal": goal},
         )
         return [{**dict(r), "weight": float(r["weight"] or 0.0), "rank": float(r["weight"] or 0.0)} for r in cur.fetchall()]
 
