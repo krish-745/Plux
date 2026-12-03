@@ -981,7 +981,7 @@ def guide(draft_id: str, body: GuideIn) -> dict:
     import json as _json
 
     from prototype.api import threads
-    from prototype.api.llm import get_llm
+    from prototype.api.llm import get_llm, note_off
 
     d = _open(draft_id)
     w = world()
@@ -989,6 +989,8 @@ def guide(draft_id: str, body: GuideIn) -> dict:
     owner = _guide_owner(draft_id)
     threads.note(th["id"], f"{body.step}: the student answered in their own words", owner)
     llm = get_llm()
+    if llm is None:
+        note_off("onboard_fill")
     if llm is None or llm.ds.llm_fake:
         return {"mode": "form_only", "step": body.step}
     try:
@@ -1037,7 +1039,8 @@ def guide_ask(draft_id: str, body: GuideAsk) -> dict:
     facts = d["facts"] or {}
     bg = (facts.get("background") or {}).get("value") or {}
     gl = (facts.get("goals") or {}).get("value") or {}
-    stand_in = {"programme": bg.get("programme") or COVERED[0], "goal_id": gl.get("lead") if gl.get("lead") not in
+    # the merge (4acbef08) retired COVERED for pg_graph.PROGRAMMES; the stand-in is the main programme
+    stand_in = {"programme": bg.get("programme") or pg_graph.PROGRAMMES[programmes.MAIN][0], "goal_id": gl.get("lead") if gl.get("lead") not in
                 (None, "not_sure") else None}
     ps = retrieval_port.passages(stand_in, body.text, 3)
     text = rag.template(ps) if ps else (rag.NO_NOTES + " Ask me again once your plan is ready, or carry on here.")

@@ -1,0 +1,5222 @@
+[
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "x_fine_tuning_rlhf",
+  "b": "mdp_basics",
+  "text": "RLHF builds on MDPs, rewards, policies and value functions.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "cloud_latency_rtt_limits",
+  "b": "delay_throughput",
+  "text": "Why the cloud struggles with low latency and round-trip time builds on Delay, loss and throughput.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "stan_programming",
+  "b": "hamiltonian_monte_carlo",
+  "text": "Writing Stan models and running them from R is built on Efficient simulation.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "mean_vector_sampling",
+  "b": "mvn_linear_functions",
+  "text": "Today let's practise Sampling distribution of the mean vector.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "probabilistic_data_models",
+  "b": "acquisition_challenges",
+  "text": "Probability models of data and noise depends on Acquisition drawbacks.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "csp_backtracking",
+  "b": "csp_formulation",
+  "text": "Backtracking search with variable and value ordering builds on Variables, domains and constraints, with examples.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "lr0_slr",
+  "b": "shift_reduce",
+  "text": "LR relies on Shift-reduce parsing and handles.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "naive_bayes_text",
+  "b": "naive_bayes_ai",
+  "text": "Naive Bayes for requires bayesian learning.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "relations_keys",
+  "b": "set_operations",
+  "text": "Relations, tuples, super, candidate, primary and foreign keys and Sets, set operations and Venn diagrams are both in your syllabus.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "reflection_metadata",
+  "b": "exceptions",
+  "text": "Throwing, catching and defining exceptions opens Reflection and metadata up.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "wpa_wpa2_psk",
+  "b": "heuristic_design",
+  "text": "Know that WPA, WPA2 and PSK authentication needs Designing and evaluating heuristics first.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "data_communication_basics",
+  "b": "spread_spectrum",
+  "text": "Do FHSS and DSSS before you start Signals, bandwidth, Nyquist and Shannon capacity.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "x_llm_evaluation_benchmarks",
+  "b": "prompt_engineering",
+  "text": "benchmarks is based on ideas from prompt engineering.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "risc_vs_cisc",
+  "b": "instruction_codes_formats",
+  "text": "RISC vs. CISC instruction sets depends on Instruction codes and formats.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "prolog_unification_backtracking",
+  "b": "prolog_facts_rules",
+  "text": "To learn Unification and backtracking in you first need to know Prolog facts, rules and.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "parallel_prefix",
+  "b": "balanced_trees_parallel",
+  "text": "How are you finding Parallel prefix computation so far?",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "hashes_macs_signatures",
+  "b": "ipsec",
+  "text": "Hash functions, MACs and digital signatures relies on IPsec.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "x_data_structures",
+  "b": "x_pointers_and_memory",
+  "text": "Data structures depends on Pointers & memory.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "aco_variants_applications",
+  "b": "travelling_salesman",
+  "text": "Getting Travelling salesman problem first makes ACO variants and applications in routing and scheduling much easier.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "process_models",
+  "b": "sdlc_phases",
+  "text": "How are you finding Process models so far?",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "photogrammetry_basics",
+  "b": "area_study_route_design",
+  "text": "Photogrammetry leans on Studying area maps and designing flight routes.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "bigdata_applications",
+  "b": "spark_mllib",
+  "text": "Big data in healthcare, finance, marketing and IoT and Classification, regression and clustering with MLlib are both in your syllabus.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "model_checking_intro",
+  "b": "binary_independence_model",
+  "text": "Model checking and temporal logic relies on Binary independence model.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "spread_spectrum",
+  "b": "data_communication_basics",
+  "text": "FHSS and DSSS builds on Signals, bandwidth, Nyquist and Shannon capacity.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "single_cycle_datapath",
+  "b": "alu_design",
+  "text": "Single-cycle MIPS relies on alu design.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "memory_hierarchy",
+  "b": "x_memory_management",
+  "text": "Memory hierarchy and locality requires Memory management.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "carry_lookahead_adder",
+  "b": "adders_subtractors",
+  "text": "Carry-lookahead adder is based on ideas from Half and full adders, ripple-carry adder and subtractor.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "loose",
+  "a": "edge_security_privacy",
+  "b": "compiler_phases",
+  "text": "Phases of a compiler, front end and back comes before Security, privacy and resource management at the.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "drone_flight_dynamics",
+  "b": "uas_history_components",
+  "text": "UAS history and components feeds Airframes, propulsion and flight control basics.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "bayesian_case_studies",
+  "b": "grid_approximation",
+  "text": "Bayesian workflow on a real problem builds on Grid approximation and direct sampling.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "mapreduce",
+  "b": "distributed_caching",
+  "text": "MapReduce is built on Caching strategies.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "structural_pr",
+  "b": "grammars_derivations",
+  "text": "Today let's practise Structural and syntactic pattern recognition.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "random_graph_applications",
+  "b": "x_analytical_reasoning",
+  "text": "Random-graph models of real networks and epidemic spread requires Analytical reasoning.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "lasso_sparse_recovery",
+  "b": "regularization_l1_l2",
+  "text": "How are you finding Lasso, sparse recovery and coordinate descent so far?",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "bigdata_stack_components",
+  "b": "bigdata_vs_traditional",
+  "text": "Components of a big data architecture relies on Big data vs. traditional data and industry applications.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "deadlock_detection_recovery",
+  "b": "deadlock_conditions",
+  "text": "Necessary conditions and resource-allocation graphs feeds Deadlock detection and recovery.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "intents_data_passing",
+  "b": "activity_lifecycle_events",
+  "text": "To learn Intents and passing data between activities you first need to know Activity lifecycle and event handling.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "scrum_artifacts",
+  "b": "x_node_js_express",
+  "text": "Getting Node.js/Express first makes Scrum artifacts much easier.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "x_testing_unit",
+  "b": "x_debugging_debuggers",
+  "text": "To learn Unit you first need to know Debuggers.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "x_gradient_descent",
+  "b": "x_eigenvalues_eigenvectors",
+  "text": "Getting Eigenvalues/eigenvectors first makes Gradient descent much easier.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "sql_indexing",
+  "b": "query_optimization",
+  "text": "Creating indexes and B+ tree indexing needs Performance tuning and query plans.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "x_html_semantics",
+  "b": "x_performance_and_a11y_aria",
+  "text": "HTML semantics leans on ARIA.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "exploration_exploitation",
+  "b": "nia_engineering_applications",
+  "text": "Exploration vs. exploitation relies on Engineering and real-world applications.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "scoring_matrices",
+  "b": "molecular_biology_basics",
+  "text": "Scoring matrices requires DNA, RNA, proteins and the central dogma.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "dapp_tooling",
+  "b": "smart_contracts_solidity",
+  "text": "Writing smart contracts in Solidity comes before dApp tooling.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "kernel_density_estimation",
+  "b": "parametric_vs_nonparametric",
+  "text": "Parametric vs. non-parametric methods is needed for Kernel density estimation.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "normal_forms_1nf_3nf",
+  "b": "functional_dependencies",
+  "text": "1NF, 2NF and 3NF and Functional dependencies, closure and Armstrong's axioms are both in your syllabus.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "interfaces",
+  "b": "generics_templates",
+  "text": "You'll want Generic programming and templates under your belt before Interfaces and implementing them.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "kerberos",
+  "b": "password_authentication",
+  "text": "To learn Kerberos you first need to know Passwords, salting and multi-factor authentication.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "ea_benchmarks_metrics",
+  "b": "pso_performance",
+  "text": "Benchmarks, metrics and comparing algorithm variants and Performance analysis of PSO are both in your syllabus.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "superposition",
+  "b": "orthonormal_states",
+  "text": "Let's look at Orthogonality and orthonormality of states and then Superposition in the lab.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "object_detection_cv",
+  "b": "feature_detection",
+  "text": "Feature detection and matching comes before Object detection.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "bgp",
+  "b": "distance_vector_routing",
+  "text": "Inter-domain routing with BGP is based on ideas from Distance-vector routing and RIP.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "x_javascript_typescript_closures",
+  "b": "x_javascript_and_dom_events",
+  "text": "Events is a prerequisite for Closures.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "spatial_temporal_mining",
+  "b": "dm_tasks_overview",
+  "text": "Spatial and temporal data mining and Data mining tasks and the KDD process are both in your syllabus.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "graph_kernels_classification",
+  "b": "x_multi_armed_bandits",
+  "text": "Graph kernels and graph classification builds on Multi-armed bandits.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "branch_and_bound",
+  "b": "state_space_tree",
+  "text": "Know that Branch-and-bound needs State-space trees and pruning first.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "hive",
+  "b": "sql_select_where",
+  "text": "Today let's practise Data warehousing on Hadoop with Hive.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "laplacian_properties",
+  "b": "graph_eigenvalues",
+  "text": "Laplacian matrix and its leans on Eigenvalues and eigenvectors of.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "multivariate_regression",
+  "b": "mvn_joint_marginal_conditional",
+  "text": "You'll want Joint, marginal and conditional multivariate normal distributions under your belt before Multivariate linear regression.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "loose",
+  "a": "pr_normalization_noise",
+  "b": "gmm_em",
+  "text": "Normalisation and noise relies on Gaussian mixture models and the EM.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "public_key_basics",
+  "b": "symmetric_crypto_basics",
+  "text": "Public-key encryption and RSA at a high level depends on Symmetric encryption.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "church_turing_thesis",
+  "b": "data_governance_quality",
+  "text": "Church-Turing thesis builds on Data governance and data quality.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "feature_detection",
+  "b": "edge_detection",
+  "text": "Feature detection and matching relies on Edge detection.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "bitcoin_network_mining",
+  "b": "proof_of_work",
+  "text": "Bitcoin network, mining incentives and forks is based on ideas from Proof of work and mining.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "x_image_classification",
+  "b": "x_cnns_convolutions",
+  "text": "Know that image classification needs convolutions first.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "l1_l2_regularized_inversion",
+  "b": "regularization_l1_l2",
+  "text": "You'll want Regularisation under your belt before L1 and L2 regularisers and their minimisers.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "graph_colouring",
+  "b": "matrix_chain_multiplication",
+  "text": "Matrix chain multiplication is a prerequisite for Graph colouring.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "android_testing_debugging",
+  "b": "activity_lifecycle_events",
+  "text": "Today let's practise Testing and debugging Android apps.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "lagrangian_duality",
+  "b": "x_implement_ml_from_scratch_linear_regression_k_means_attention",
+  "text": "To learn Lagrangian duality you first need to know Implement ML from scratch.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "kuratowski_wagner",
+  "b": "planar_graphs",
+  "text": "Kuratowski's and Wagner's theorems is built on Planar graphs and Euler's formula.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "lean_principles",
+  "b": "kanban_boards_wip",
+  "text": "To learn Lean principles and eliminating waste you first need to know Kanban boards, WIP limits and flow.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "x_relational_dbs_postgresql",
+  "b": "x_er_modelling",
+  "text": "PostgreSQL is based on ideas from ER modelling.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "scalability_patterns",
+  "b": "clock_synchronization",
+  "text": "Do Physical clock synchronisation before you start Scalability patterns.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "cuckoo_firefly",
+  "b": "swarm_principles",
+  "text": "Cuckoo search and the firefly algorithm builds on Principles and examples of swarm intelligence.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "wlan_topologies",
+  "b": "wlan_components",
+  "text": "Ad hoc and infrastructure topologies, BSS and ESS is based on ideas from Wireless LAN physical components.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "edge_architecture_models",
+  "b": "edge_innovation_waves",
+  "text": "To learn Hierarchical, decentralised and hybrid edge architectures you first need to know From cloud to edge.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "hyperledger_fabric",
+  "b": "blocks_chaining",
+  "text": "Hyperledger Fabric and chaincode leans on Blocks, headers and hash chaining.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "complexity_metrics",
+  "b": "modular_design",
+  "text": "modular design is needed for Software complexity.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "process_creation",
+  "b": "system_calls_dual_mode",
+  "text": "Getting System calls and user vs. kernel mode first makes Process creation and termination much easier.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "conjugate_priors",
+  "b": "beta_binomial_model",
+  "text": "conjugate priors requires beta-binomial model.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "object_detection_cv",
+  "b": "cnn_intro",
+  "text": "Object detection relies on CNNs for image analysis.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "getters_setters_invariants",
+  "b": "factory_pattern",
+  "text": "Getters, setters and keeping data valid depends on Factory.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "hoare_logic",
+  "b": "rules_of_inference",
+  "text": "Rules of inference feeds Hoare logic and weakest preconditions.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "x_requirement_gathering",
+  "b": "mv_probability_inequalities",
+  "text": "Requirement gathering needs Multivariate probability inequalities.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "da_logistic_classification",
+  "b": "classification_metrics",
+  "text": "Accuracy, precision, recall, F1 and the confusion matrix comes before Logistic regression for classification.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "symmetric_crypto_basics",
+  "b": "cia_triad",
+  "text": "To learn Symmetric encryption you first need to know Basic concepts.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "content_based_retrieval",
+  "b": "image_representation",
+  "text": "You'll want Pixel-based images under your belt before Content-based image and video retrieval.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "defining_classes",
+  "b": "classes_objects_methods",
+  "text": "Defining classes relies on Classes, objects and methods.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "acquisition_validation_hashing",
+  "b": "hashes_macs_signatures",
+  "text": "Hash functions, MACs and digital signatures is needed for Validating acquisitions with hashes.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "process_concept",
+  "b": "os_objectives",
+  "text": "Today let's practise Process, PCB and state transitions.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "model_checking_intro",
+  "b": "rules_of_inference",
+  "text": "You'll want Rules of inference under your belt before Model checking and temporal logic.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "countability",
+  "b": "direct_contrapositive_proof",
+  "text": "Countable and uncountable sets leans on Direct proof and proof by contrapositive.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "bigdata_time_series_text",
+  "b": "spark_mllib",
+  "text": "Today let's practise Time-series forecasting and sentiment analysis at scale.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "mv_probability_inequalities",
+  "b": "random_vectors_covariance",
+  "text": "Multivariate probability inequalities leans on Random vectors, mean vectors and covariance matrices.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "dual_simplex",
+  "b": "simplex_algorithm",
+  "text": "Know that Dual simplex method needs Simplex algorithm and the tableau first.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "x_testing_mocking",
+  "b": "x_testing_unit",
+  "text": "mocking is built on unit.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "loose",
+  "a": "video_compression_mpeg",
+  "b": "split_criteria",
+  "text": "Getting split criteria first makes Motion compensation and much easier.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "public_key_basics",
+  "b": "fermat_euler",
+  "text": "Fermat's little theorem and Euler's feeds Public-key encryption and RSA at a high.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "block_structure_scope",
+  "b": "static_dynamic_scoping",
+  "text": "Block structure and scope leans on Static vs. dynamic scoping.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "informative_noninformative_priors",
+  "b": "conjugate_priors",
+  "text": "Informative, weakly informative and non-informative requires conjugate priors.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "relational_algebra",
+  "b": "relations_keys",
+  "text": "Relations, tuples, super, candidate, primary and foreign keys feeds Relational algebra.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "pso_performance",
+  "b": "ea_benchmarks_metrics",
+  "text": "Do Benchmarks, metrics and comparing algorithm variants before you start Performance analysis of PSO.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "grammars_derivations",
+  "b": "object_lifecycle_memory",
+  "text": "Object lifecycle, heap allocation and garbage collection is needed for Grammars, productions and derivations.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "bag_of_words_ngrams",
+  "b": "stemming_lemmatization",
+  "text": "Bag-of-words and builds on Stemming and.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "x_react_next_js_routing",
+  "b": "x_component_lifecycle",
+  "text": "How are you finding Routing so far?",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "gan_architecture",
+  "b": "vae_variants",
+  "text": "Advanced VAE variants opens Generator and discriminator architecture up.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "x_policy_gradients",
+  "b": "sparc_arm",
+  "text": "Policy gradients requires SPARC and ARM processors.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "ap_configuration",
+  "b": "wlan_topologies",
+  "text": "Let's look at Ad hoc and infrastructure topologies, BSS and ESS and then Configuring and installing adapters and access points in the lab.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "reliable_data_transfer",
+  "b": "multiplexing_ports",
+  "text": "Let's look at Multiplexing and port numbers and then Reliable data transfer in the lab.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "crypto_hash_properties",
+  "b": "blocks_chaining",
+  "text": "Cryptographic hash properties for blockchains builds on Blocks, headers and hash chaining.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "cdma_ofdm",
+  "b": "spread_spectrum",
+  "text": "CDMA and OFDM and FHSS and DSSS are both in your syllabus.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "logical_clocks",
+  "b": "olap_operations",
+  "text": "Getting OLAP cubes first makes Time ordering much easier.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "nonparametric_density_estimation",
+  "b": "uniform_cost_search",
+  "text": "Uniform-cost search feeds Parzen windows and kNN density estimation.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "manova",
+  "b": "sum_of_squares_partition",
+  "text": "manova is built on Partitioning sums of.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "graph_kernels_classification",
+  "b": "sn_as_graphs",
+  "text": "Graph kernels and graph classification is built on Social networks as graphs.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "exploration_exploitation",
+  "b": "aco_variants_applications",
+  "text": "Exploration vs. exploitation requires ACO variants and applications in routing and scheduling.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "getters_setters_invariants",
+  "b": "exceptions",
+  "text": "Getters, setters and keeping data valid leans on Throwing, catching and defining exceptions.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "small_world",
+  "b": "erdos_renyi",
+  "text": "Small-world networks is based on ideas from Erdős-Rényi random graphs.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "train_test_split_cv",
+  "b": "model_selection_criteria",
+  "text": "Model selection comes before Train/validation/test splits and cross-validation.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "nonparametric_density_estimation",
+  "b": "knn",
+  "text": "Let's look at k-nearest neighbours and then Parzen windows and kNN density estimation in the lab.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "cda_lossless",
+  "b": "cda_lossy_jpeg",
+  "text": "Lossless compression techniques needs Lossy compression and JPEG.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "sctp",
+  "b": "tcp_connection_management",
+  "text": "You'll want TCP segments and the three-way handshake under your belt before SCTP.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "vanishing_exploding_gradients",
+  "b": "activation_functions",
+  "text": "Let's look at Activation functions and then Vanishing and exploding gradients, weight initialisation in the lab.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "web_architecture",
+  "b": "email_protocols",
+  "text": "Email is needed for Client-server and web architecture.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "relation_extraction",
+  "b": "x_instruction_tuning",
+  "text": "Instruction tuning comes before Relationship extraction.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "loose",
+  "a": "ip_branch_and_bound",
+  "b": "transportation_problem",
+  "text": "Know that Branch-and-bound for integer needs transportation problem first.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "ipsec",
+  "b": "ip_forwarding_datagram",
+  "text": "IPsec and IPv4 datagram format, forwarding and fragmentation are both in your syllabus.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "correlation_sampling",
+  "b": "shell_commands_utilities",
+  "text": "Getting Basic shell commands, pipes and redirection first makes Sampling distributions of correlation coefficients much easier.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "loose",
+  "a": "louvain_girvan_newman",
+  "b": "preferential_attachment",
+  "text": "Getting Preferential attachment and scale-free first makes Louvain and Girvan-Newman much easier.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "x_operating_systems_scheduling",
+  "b": "x_race_conditions",
+  "text": "Race conditions feeds Scheduling.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "agricultural_iot",
+  "b": "mqtt",
+  "text": "Today let's practise Agricultural IoT and smart irrigation.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "public_key_basics",
+  "b": "web_vulnerabilities",
+  "text": "Public-key encryption and RSA at a high level leans on XSS and CSRF.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "cheeger_inequality",
+  "b": "laplacian_properties",
+  "text": "Today let's practise Cheeger's inequality and spectral clustering.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "cfl_closure_properties",
+  "b": "cfg_design",
+  "text": "Closure properties of CFLs needs Writing context-free grammars.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "latches_flipflops",
+  "b": "registers_shift_registers",
+  "text": "Know that Latches and SR, D, JK, T flip-flops needs Registers and shift registers first.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "cloud_bigdata_services",
+  "b": "hdfs_yarn",
+  "text": "HDFS and is a prerequisite for Cloud big data services and.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "tokens_lexemes_patterns",
+  "b": "compiler_phases",
+  "text": "Today let's practise Tokens, lexemes and patterns.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "da_acf_pacf",
+  "b": "da_ts_components",
+  "text": "Autocorrelation and partial autocorrelation needs Trend, seasonality and stationarity.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "needleman_wunsch",
+  "b": "tcp_congestion_control",
+  "text": "Congestion control feeds Global alignment.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "problem_formulation",
+  "b": "mvn_linear_functions",
+  "text": "Distributions of linear functions of MVN variables opens States, actions, goal test and path cost up.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "interfaces",
+  "b": "observer_pattern",
+  "text": "Interfaces and implementing them depends on Observer.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "dcf_pcf",
+  "b": "hidden_terminal_rts_cts",
+  "text": "Hidden and exposed terminals, RTS/CTS is a prerequisite for 802.11 CSMA/CA.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "pointer_alias_analysis",
+  "b": "dataflow_framework",
+  "text": "Today let's practise Pointer and alias analysis.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "ssa_form",
+  "b": "lex_flex",
+  "text": "To learn Static single assignment form you first need to know Using Lex/Flex.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "instruction_cycle",
+  "b": "computer_registers",
+  "text": "computer registers is needed for fetch-decode-execute.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "page_replacement",
+  "b": "wlan_components",
+  "text": "Page replacement needs Wireless LAN physical components.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "x_hypothesis_testing",
+  "b": "prior_likelihood_posterior",
+  "text": "Hypothesis testing and Prior, likelihood and posterior are both in your syllabus.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "x_bash_scripting",
+  "b": "first_shell_script",
+  "text": "Writing and running a shell script opens Bash scripting up.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "mips_arithmetic_memory",
+  "b": "assembly_basics",
+  "text": "How are you finding Arithmetic, load and store instructions so far?",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "online_learning",
+  "b": "stochastic_gradient_descent",
+  "text": "To learn Online learning and regret you first need to know Stochastic and mini-batch gradient descent.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "x_instruction_tuning",
+  "b": "llm_finetuning",
+  "text": "Instruction tuning relies on Fine-tuning, instruction tuning and parameter-efficient methods.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "structural_hazards",
+  "b": "data_hazards_forwarding",
+  "text": "Structural hazards depends on Data hazards, forwarding and stalls.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "x_1d_2d_dp",
+  "b": "x_memoization_vs_tabulation",
+  "text": "Let's look at Memoization vs tabulation and then 1D/2D DP in the lab.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "np_complete",
+  "b": "vertex_cover",
+  "text": "Getting Vertex cover first makes NP-completeness and proving a problem NP-complete much easier.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "linear_regression_intro",
+  "b": "supervised_vs_unsupervised",
+  "text": "Today let's practise Linear regression.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "ip_forwarding_datagram",
+  "b": "ipv4_subnetting_cidr",
+  "text": "Today let's practise IPv4 datagram format, forwarding and fragmentation.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "software_architecture_styles",
+  "b": "coupling_cohesion",
+  "text": "Coupling and cohesion is a prerequisite for Software architecture styles.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "http",
+  "b": "web_architecture",
+  "text": "Know that HTTP needs Client-server and web architecture first.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "blast_heuristics",
+  "b": "hash_functions",
+  "text": "Today let's practise Heuristic search with BLAST.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "mvn_joint_marginal_conditional",
+  "b": "random_vectors_covariance",
+  "text": "Let's look at Random vectors, mean vectors and covariance matrices and then Joint, marginal and conditional multivariate normal distributions in the lab.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "x_password_hashing",
+  "b": "x_owasp_top_10",
+  "text": "OWASP Top opens password hashing up.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "interfaces",
+  "b": "abstract_classes",
+  "text": "Interfaces and implementing them is based on ideas from Abstract classes and methods.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "x_tensorflow_keras",
+  "b": "backpropagation",
+  "text": "Backpropagation is needed for TensorFlow/Keras.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "max_flow_min_cut",
+  "b": "las_vegas_monte_carlo",
+  "text": "Know that Max-flow min-cut theorem needs Las Vegas vs. Monte Carlo algorithms first.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "needleman_wunsch",
+  "b": "memoization_vs_tabulation",
+  "text": "Top-down memoisation vs. bottom-up tabulation is a prerequisite for Global alignment.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "vertex_cover_2_approx",
+  "b": "vertex_cover",
+  "text": "Vertex cover comes before 2-approximation for vertex cover.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "stacking_voting",
+  "b": "colouring_applications",
+  "text": "Voting and stacking is based on ideas from Colouring applications.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "loose",
+  "a": "class_np",
+  "b": "polynomial_reductions",
+  "text": "Getting polynomial-time reductions first makes The class NP and polynomial-time much easier.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "loose",
+  "a": "informative_noninformative_priors",
+  "b": "exploratory_data_analysis",
+  "text": "Informative, weakly informative and non-informative is based on ideas from Exploratory data.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "x_testing_e2e",
+  "b": "x_testing_unit",
+  "text": "unit comes before e2e.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "x_collaborative_filtering",
+  "b": "matrix_factorization_embeddings",
+  "text": "Today let's practise Collaborative filtering.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "inverted_index",
+  "b": "blockchain_types",
+  "text": "Public, private and consortium blockchains opens Inverted index construction up.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "area_study_route_design",
+  "b": "photogrammetry_basics",
+  "text": "Studying area maps and designing flight routes builds on Photogrammetry.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "password_recovery",
+  "b": "x_fine_tuning_rlhf",
+  "text": "Password protection and recovery tools requires RLHF.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "sql_select_where",
+  "b": "data_governance_quality",
+  "text": "Data governance and data quality feeds SELECT with WHERE, ORDER BY and DISTINCT.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "ts_imputation",
+  "b": "model_selection_criteria",
+  "text": "To learn Imputing missing values in time series you first need to know Model selection.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "protein_structure_levels",
+  "b": "ms_basics",
+  "text": "You'll want Mass spectrometry basics and peptide identification under your belt before Primary, secondary, tertiary and quaternary structure.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "discrete_log_elgamal",
+  "b": "cyclic_groups",
+  "text": "Let's look at Cyclic groups and then Discrete logarithm problem and ElGamal in the lab.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "pos_tagging",
+  "b": "nlp_text_processing",
+  "text": "Tokenisation, normalisation and stemming with NLTK and feeds part-of-speech tagging.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "mlp_architecture",
+  "b": "q_learning",
+  "text": "Know that Multilayer perceptron architecture needs Q-learning first.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "da_sentiment_analysis",
+  "b": "da_text_mining",
+  "text": "You'll want Text mining under your belt before Sentiment analysis.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "smt_solvers",
+  "b": "np_complete",
+  "text": "NP-completeness and proving a problem NP-complete opens SAT/SMT-based verification up.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "mixed_strategies",
+  "b": "stochastic_gradient_descent",
+  "text": "Stochastic and mini-batch gradient descent comes before Mixed strategies.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "lifecycle_data_preparation",
+  "b": "da_ts_components",
+  "text": "Know that Data preparation needs Trend, seasonality and stationarity first.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "project_scheduling",
+  "b": "pooling",
+  "text": "Scheduling is based on ideas from Pooling layers.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "alu_design",
+  "b": "adders_subtractors",
+  "text": "alu design depends on Half and full adders, ripple-carry adder and.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "mdp_basics",
+  "b": "x_fine_tuning_rlhf",
+  "text": "RLHF opens MDPs, rewards, policies and value functions up.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "addressing_modes",
+  "b": "instruction_codes_formats",
+  "text": "Let's look at Instruction codes and formats and then Addressing modes in the lab.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "lfsr",
+  "b": "registers_shift_registers",
+  "text": "Linear feedback shift registers depends on Registers and shift registers.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "fact_dimension_tables",
+  "b": "sql_select_where",
+  "text": "Fact and dimension tables requires SELECT with WHERE, ORDER BY and DISTINCT.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "smart_contracts_solidity",
+  "b": "ethereum_evm_gas",
+  "text": "Let's look at Ethereum accounts, the EVM and gas and then Writing smart contracts in Solidity in the lab.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "cloud_bigdata_services",
+  "b": "cloud_service_models",
+  "text": "Cloud big data services and deployment is built on Cloud models.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "unification",
+  "b": "fol_representation",
+  "text": "Representing knowledge in first-order logic feeds Unification.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "lp_standard_form",
+  "b": "x_iac_cloudformation",
+  "text": "Standard form, slack and surplus variables depends on CloudFormation.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "fol_inference",
+  "b": "decision_tree_id3",
+  "text": "You'll want Decision trees with ID3 and information gain under your belt before Inference in first-order logic.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "sql_select_where",
+  "b": "relational_algebra",
+  "text": "To learn SELECT with WHERE, ORDER BY and DISTINCT you first need to know Relational algebra.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "sn_as_graphs",
+  "b": "modularity",
+  "text": "Social networks as graphs relies on Modularity.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "parallel_performance_metrics",
+  "b": "performance_metrics",
+  "text": "Speedup, efficiency, cost, work and Amdahl's/Gustafson's laws is built on Performance.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "swarm_principles",
+  "b": "bat_dolphin",
+  "text": "Principles and examples of swarm intelligence relies on Bat algorithm and dolphin echolocation.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "black_white_box_testing",
+  "b": "use_case_modeling",
+  "text": "To learn Black-box and white-box test design you first need to know Use cases and system analysis tools.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "basic_blocks_cfg",
+  "b": "three_address_code",
+  "text": "Basic blocks and control-flow graphs relies on Three-address code.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "quantum_measurement",
+  "b": "dirac_notation",
+  "text": "Let's look at Dirac bra-ket notation and then Measurement and the Born rule in the lab.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "turing_machine_basics",
+  "b": "tm_variants",
+  "text": "TM variants comes before The basic Turing machine model and designing TMs.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "denotational_axiomatic_intro",
+  "b": "operational_semantics",
+  "text": "Know that Denotational and axiomatic semantics needs Operational semantics of a WHILE language first.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "hmac",
+  "b": "md5_sha",
+  "text": "MD5 and the SHA family is a prerequisite for HMAC.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "loose",
+  "a": "classic_sync_problems",
+  "b": "free_space_management",
+  "text": "Producer-consumer, readers-writers and dining needs free-space management.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "dw_architecture",
+  "b": "oltp_vs_olap",
+  "text": "Data warehouse vs. operational opens Data warehouse architecture and data up.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "cluster_evaluation",
+  "b": "kmeans_algorithm",
+  "text": "Evaluating clusters is based on ideas from Lloyd's algorithm and the k-means objective.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "bitcoin_network_mining",
+  "b": "full_light_nodes_explorers",
+  "text": "Bitcoin network, mining incentives and forks requires Full vs. light nodes and reading a block explorer.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "balanced_trees_parallel",
+  "b": "pram_model",
+  "text": "Balancing with binary-tree reductions and PRAM model and its variants are both in your syllabus.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "loose",
+  "a": "coap",
+  "b": "mips_instruction_formats",
+  "text": "You'll want MIPS R, I and J instruction under your belt before coap.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "fsm_design",
+  "b": "moore_mealy",
+  "text": "To learn Designing an FSM you first need to know Moore and Mealy machines.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "data_mining_overview",
+  "b": "association_rules_intro",
+  "text": "What data mining is is built on Frequent itemsets and association rules.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "mips_arithmetic_memory",
+  "b": "sparc_arm",
+  "text": "Arithmetic, load and store instructions relies on SPARC and ARM processors.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "android_studio_first_app",
+  "b": "android_os_overview",
+  "text": "Setting up Android Studio and building a first app depends on Android OS architecture and the development environment.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "agile_testing_quadrants",
+  "b": "agile_manifesto",
+  "text": "Agile testing quadrants and the test pyramid builds on Agile manifesto and principles.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "compiler_phases",
+  "b": "shift_reduce",
+  "text": "Phases of a compiler, front end and back end relies on Shift-reduce parsing and handles.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "hierarchical_normal_model",
+  "b": "gibbs_sampling",
+  "text": "Hierarchical normal model and hyperpriors needs Gibbs sampling.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "sql_joins",
+  "b": "sql_select_where",
+  "text": "Today let's practise Inner, outer, self and cross joins.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "loose",
+  "a": "pumping_lemma_regular",
+  "b": "church_turing_thesis",
+  "text": "Pumping lemma for regular leans on church-turing thesis.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "drone_application_domains",
+  "b": "x_fraud_detection",
+  "text": "Drones in agriculture, construction, environment and disaster response leans on Fraud detection.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "loose",
+  "a": "addressing_modes",
+  "b": "assembly_basics",
+  "text": "addressing modes builds on Assembly language programming.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "relation_closures",
+  "b": "relation_properties",
+  "text": "Closures of relations and Warshall's algorithm and Reflexive, symmetric, antisymmetric and transitive relations are both in your syllabus.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "cyber_law",
+  "b": "cybercrime_types",
+  "text": "Let's look at Types of cybercrime and then Legal issues and cyber law in the lab.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "blocks_chaining",
+  "b": "crypto_hash_properties",
+  "text": "To learn Blocks, headers and hash chaining you first need to know Cryptographic hash properties for blockchains.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "chromatic_polynomial",
+  "b": "inclusion_exclusion",
+  "text": "chromatic polynomial relies on inclusion-exclusion.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "loose",
+  "a": "feature_scaling_encoding",
+  "b": "ai_applications",
+  "text": "AI subfields and is needed for Feature scaling and categorical.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "greedy_best_first",
+  "b": "heuristic_design",
+  "text": "Greedy best-first search is based on ideas from Designing and evaluating heuristics.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "tokens_lexemes_patterns",
+  "b": "lexer_from_automata",
+  "text": "Building a lexer from regular expressions via automata is a prerequisite for Tokens, lexemes and patterns.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "bayesian_case_studies",
+  "b": "hierarchical_normal_model",
+  "text": "How are you finding Bayesian workflow on a real problem so far?",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "ec_principles_types",
+  "b": "hill_climbing",
+  "text": "Evolutionary computation builds on Local search.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "nonmalicious_program_errors",
+  "b": "critical_section_problem",
+  "text": "Let's look at Race conditions and the critical-section problem and then Non-malicious program errors in the lab.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "svm_text",
+  "b": "tf_idf",
+  "text": "How are you finding SVM for text so far?",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "dcgan",
+  "b": "gan_minimax_loss",
+  "text": "DCGAN implementation and applications and Minimax objective, training dynamics and loss functions are both in your syllabus.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "loose",
+  "a": "kernel_density_estimation",
+  "b": "risk_loss_decision",
+  "text": "To learn Kernel density you first need to know Loss, risk and statistical decision.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "transportation_problem",
+  "b": "lp_formulation",
+  "text": "Transportation problem depends on Formulating a linear programme.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "loose",
+  "a": "ip_formulation",
+  "b": "ip_branch_and_bound",
+  "text": "Integer and mixed-integer requires Branch-and-bound for integer.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "cassandra",
+  "b": "cnf_gnf",
+  "text": "Wide-column stores depends on Chomsky and Greibach normal forms.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "data_reduction_sampling",
+  "b": "dimensionality_reduction_intro",
+  "text": "Data reduction relies on Dimensionality reduction with PCA.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "graph_pooling_readout",
+  "b": "gcn",
+  "text": "How are you finding Graph-level readout and pooling so far?",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "x_stemming_lemmatization",
+  "b": "da_text_mining",
+  "text": "You'll want text mining under your belt before stemming/lemmatization.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "x_dl_frameworks_pytorch",
+  "b": "computational_graphs",
+  "text": "How are you finding PyTorch so far?",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "feature_selection",
+  "b": "exploratory_data_analysis",
+  "text": "Feature selection relies on Exploratory data analysis.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "deutsch_jozsa",
+  "b": "grover_search",
+  "text": "Deutsch-Jozsa and quantum parallelism relies on Grover's search algorithm.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "logical_physical_addresses",
+  "b": "memory_hierarchy",
+  "text": "Logical and physical addresses, address binding needs Memory hierarchy and locality.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "sql_joins",
+  "b": "sql_select_where",
+  "text": "Know that Inner, outer, self and cross joins needs SELECT with WHERE, ORDER BY and DISTINCT first.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "x_hyperparameter_tuning_grid_random_bayesian",
+  "b": "early_stopping",
+  "text": "Hyperparameter tuning and Early stopping are both in your syllabus.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "class_nc",
+  "b": "clustering_segmentation",
+  "text": "The class NC is based on ideas from Segmentation by clustering.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "multivariate_regression",
+  "b": "random_vectors_covariance",
+  "text": "Multivariate linear leans on Random vectors, mean vectors and covariance.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "nosql_data_models",
+  "b": "structure_databases",
+  "text": "NoSQL databases relies on Structure databases.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "dm_prediction_regression",
+  "b": "x_neural_network_basics_perceptron",
+  "text": "Numeric prediction depends on Perceptron.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "loose",
+  "a": "cosine_similarity_ranking",
+  "b": "knn_text",
+  "text": "To learn Cosine similarity you first need to know kNN for.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "fact_dimension_tables",
+  "b": "relations_keys",
+  "text": "To learn Fact and dimension tables you first need to know Relations, tuples, super, candidate, primary and foreign keys.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "hidden_markov_models",
+  "b": "structured_prediction",
+  "text": "Hidden Markov models is based on ideas from Structured prediction and CRFs.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "da_regression_diagnostics",
+  "b": "da_simple_multiple_regression",
+  "text": "Regression diagnostics is built on Simple and multiple linear regression.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "x_dom_manipulation",
+  "b": "x_react_next_js_routing",
+  "text": "To learn DOM manipulation you first need to know Routing.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "text_mining_intro",
+  "b": "dm_tasks_overview",
+  "text": "Text mining tasks and the text-mining pipeline builds on Data mining tasks and the KDD process.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "superpipelining",
+  "b": "pipeline_basics",
+  "text": "Pipeline stages, throughput and speedup comes before Superpipelined architecture.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "word_embeddings",
+  "b": "stochastic_gradient_descent",
+  "text": "Today let's practise Word embeddings.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "diagonalization_halting",
+  "b": "mapping_reductions",
+  "text": "Diagonalisation and the halting problem is based on ideas from Reductions between languages.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "loose",
+  "a": "elliptic_curves_finite_fields",
+  "b": "ecc_encryption",
+  "text": "Elliptic curves over finite fields and point depends on elliptic-curve encryption.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "multinomial_dirichlet",
+  "b": "conjugate_priors",
+  "text": "How are you finding Multinomial-Dirichlet model so far?",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "dpda",
+  "b": "universal_tm",
+  "text": "Deterministic pushdown automata builds on Universal Turing machine.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "x_llm_evaluation_benchmarks",
+  "b": "x_hypothesis_testing",
+  "text": "Let's look at Hypothesis testing and then Benchmarks in the lab.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "loose",
+  "a": "ngram_language_models",
+  "b": "machine_translation",
+  "text": "N-gram language models and depends on Statistical and neural machine.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "rsa_details",
+  "b": "modular_inverse_crt",
+  "text": "Modular inverses and the Chinese remainder theorem opens RSA key generation, encryption and attacks up.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "transportation_problem",
+  "b": "primal_dual",
+  "text": "Writing the dual and the duality theorems opens Transportation problem up.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "x_policy_gradients",
+  "b": "x_data_distribution_partitioning",
+  "text": "Know that Policy gradients needs Partitioning first.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "normal_unknown_mean_variance",
+  "b": "conjugate_priors",
+  "text": "Conjugate priors comes before Normal model with unknown mean and variance.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "deadlock_conditions",
+  "b": "bankers_algorithm",
+  "text": "Deadlock avoidance with the banker's algorithm comes before Necessary conditions and resource-allocation graphs.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "parallel_divide_conquer",
+  "b": "constrained_optimization_kkt",
+  "text": "Parallel divide and conquer depends on Constrained optimisation.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "x_oop_principles_inheritance",
+  "b": "x_oop_principles_encapsulation",
+  "text": "Encapsulation is a prerequisite for Inheritance.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "spark_mllib",
+  "b": "ingestion_tools",
+  "text": "Classification, regression and clustering with MLlib needs Ingestion with Flume, Kafka and Sqoop.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "dsge_simulated_moments",
+  "b": "var_models",
+  "text": "DSGE model estimation by simulated method of is based on ideas from Multivariate time series and VAR.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "osi_tcpip_layers",
+  "b": "multiplexing_ports",
+  "text": "Multiplexing and port numbers is a prerequisite for OSI and TCP/IP layer models.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "list_ranking",
+  "b": "pointer_jumping",
+  "text": "Know that List ranking needs Pointer jumping first.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "prolog_facts_rules",
+  "b": "prolog_unification_backtracking",
+  "text": "Prolog facts, rules and queries leans on Unification and backtracking in Prolog.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "online_randomized_lp",
+  "b": "weak_strong_duality",
+  "text": "You'll want Weak and strong under your belt before Randomised and online algorithms for.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "deadlock_prevention",
+  "b": "deadlock_conditions",
+  "text": "How are you finding Deadlock prevention so far?",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "er_relationships_cardinality",
+  "b": "er_weak_entities_specialization",
+  "text": "Relationships, cardinality and participation is based on ideas from Weak entities, specialisation and generalisation.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "x_string_matching_kmp",
+  "b": "kmp",
+  "text": "String matching requires Knuth-Morris-Pratt and the prefix function.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "peterson_hardware_sync",
+  "b": "critical_section_problem",
+  "text": "Let's look at Race conditions and the critical-section problem and then Peterson's solution and hardware atomic instructions in the lab.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "loose",
+  "a": "self_attention",
+  "b": "x_consensus_raft_paxos",
+  "text": "Scaled dot-product and multi-head needs consensus.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "np_complete",
+  "b": "smt_solvers",
+  "text": "SAT/SMT-based verification comes before NP-completeness and proving a problem NP-complete.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "observer_pattern",
+  "b": "interfaces",
+  "text": "observer needs Interfaces and implementing.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "lazy_evaluation",
+  "b": "lambda_calculus",
+  "text": "Today let's practise Lazy vs. eager evaluation.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "vanishing_exploding_gradients",
+  "b": "backpropagation",
+  "text": "Backpropagation is needed for Vanishing and exploding gradients, weight initialisation.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "loose",
+  "a": "minimax",
+  "b": "alpha_beta_pruning",
+  "text": "alpha-beta pruning comes before minimax.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "x_css_flexbox_grid",
+  "b": "x_html_semantics",
+  "text": "Know that CSS Flexbox/Grid needs HTML semantics first.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "minimax",
+  "b": "dfs_iterative_deepening",
+  "text": "Today let's practise Minimax.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "bga_simulation",
+  "b": "bga_representation",
+  "text": "Binary encoding of solutions is needed for Simulating a BGA and its applications.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "molecular_dynamics",
+  "b": "protein_docking",
+  "text": "Do Protein-protein and protein-ligand docking before you start Molecular dynamics simulation.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "pl_memory_management",
+  "b": "binding_lifetime",
+  "text": "Binding times and variable lifetime comes before Memory management.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "constrained_optimization_kkt",
+  "b": "osi_tcpip_layers",
+  "text": "Constrained optimisation is built on OSI and TCP/IP layer models.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "quantum_teleportation",
+  "b": "bell_states",
+  "text": "Getting Entanglement and Bell states first makes Quantum teleportation much easier.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "alu_design",
+  "b": "single_cycle_datapath",
+  "text": "Single-cycle MIPS datapath opens ALU design up.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "moore_mealy",
+  "b": "latches_flipflops",
+  "text": "Moore and Mealy leans on Latches and SR, D, JK, T.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "handcrafted_graph_features",
+  "b": "graph_ml_tasks",
+  "text": "Hand-crafted node and graph features requires Node, edge and graph-level prediction tasks.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "structural_pr",
+  "b": "grammars_derivations",
+  "text": "Structural and syntactic pattern recognition and Grammars, productions and derivations are both in your syllabus.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "spark_mllib",
+  "b": "kmeans_algorithm",
+  "text": "Getting Lloyd's algorithm and the k-means objective first makes Classification, regression and clustering with MLlib much easier.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "trees_properties",
+  "b": "mathematical_induction",
+  "text": "Properties of trees is built on Mathematical and strong induction.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "loose",
+  "a": "object_detection_cv",
+  "b": "clustering_segmentation",
+  "text": "Know that object detection needs Segmentation by first.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "spark_sql_dataframes",
+  "b": "sql_aggregation",
+  "text": "To learn SQL and DataFrames over distributed you first need to know Aggregates with GROUP BY and.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "semi_supervised_learning",
+  "b": "ml_definition_tasks",
+  "text": "Semi-supervised learning relies on Definition and tasks.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "da_text_mining",
+  "b": "lifecycle_data_preparation",
+  "text": "Today let's practise Text mining.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "tm_variants",
+  "b": "turing_machine_basics",
+  "text": "Getting The basic Turing machine model and designing first makes tm variants much easier.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "hypermedia_interactive",
+  "b": "mm_system_components",
+  "text": "Components of a multimedia system is a prerequisite for Hypermedia and interactive applications.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "superscalar",
+  "b": "control_hazards_branch_prediction",
+  "text": "Getting Control hazards and branch prediction first makes Superscalar architecture much easier.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "longest_common_subsequence",
+  "b": "dp_principles",
+  "text": "How are you finding Longest common subsequence so far?",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "natural_language_generation",
+  "b": "machine_translation",
+  "text": "Statistical and neural machine opens Natural language up.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "x_concurrency_multithreading",
+  "b": "pipeline_basics",
+  "text": "multithreading leans on Pipeline stages, throughput and.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "beta_binomial_model",
+  "b": "da_ts_components",
+  "text": "Beta-binomial model needs Trend, seasonality and stationarity.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "run_length_lzw",
+  "b": "oop_paradigm_pl",
+  "text": "Run-length and LZW coding needs Object-oriented languages.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "multiplexing_ports",
+  "b": "osi_tcpip_layers",
+  "text": "Let's look at OSI and TCP/IP layer models and then Multiplexing and port numbers in the lab.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "edge_storage_kv",
+  "b": "learned_compression",
+  "text": "Machine-learning-based compression comes before Designing edge key-value storage.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "edge_architecture_models",
+  "b": "instruction_codes_formats",
+  "text": "Instruction codes and formats is a prerequisite for Hierarchical, decentralised and hybrid edge architectures.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "multivariate_regression",
+  "b": "least_squares_normal_equation",
+  "text": "Multivariate linear depends on Least squares and the normal.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "logical_clocks",
+  "b": "replication_consistency_models",
+  "text": "Do Replication and consistency models before you start Time ordering.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "phylogenetic_trees",
+  "b": "multiple_sequence_alignment",
+  "text": "Phylogenetic trees leans on Multiple sequence alignment.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "loose",
+  "a": "coap",
+  "b": "lpwan",
+  "text": "Know that coap needs lpwan first.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "object_detection_cv",
+  "b": "cnn_intro",
+  "text": "How are you finding Object detection so far?",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "state_space_kalman",
+  "b": "forecast_evaluation",
+  "text": "State-space models and the Kalman filter leans on Forecast evaluation and backtesting.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "diagonalization_halting",
+  "b": "universal_tm",
+  "text": "Diagonalisation and the halting problem is built on Universal Turing machine.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "flink_storm_overview",
+  "b": "bigdata_stack_components",
+  "text": "Components of a big data is needed for other platforms.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "image_convolution",
+  "b": "feature_detection",
+  "text": "Feature detection and matching comes before Convolution and linear filters.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "loose",
+  "a": "data_collection_scope",
+  "b": "handwriting_signature_analysis",
+  "text": "Deciding what data to collect and builds on Handwriting and signature.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "distributed_transactions_2pc",
+  "b": "acid_properties",
+  "text": "Do ACID properties before you start Distributed transactions.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "loose",
+  "a": "hill_climbing",
+  "b": "memetic_algorithms",
+  "text": "local search needs memetic algorithms.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "dataflow_framework",
+  "b": "available_expressions",
+  "text": "available expressions is a prerequisite for Monotone data-flow frameworks and worklist.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "spark_sql_dataframes",
+  "b": "spark_core_rdds",
+  "text": "SQL and DataFrames over distributed data builds on RDDs.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "x_responsive_design",
+  "b": "x_html_semantics",
+  "text": "Do HTML semantics before you start Responsive design.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "flynn_taxonomy",
+  "b": "superscalar",
+  "text": "Flynn's taxonomy and Superscalar architecture are both in your syllabus.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "loose",
+  "a": "menger_theorem",
+  "b": "x_dl_frameworks_pytorch",
+  "text": "pytorch is a prerequisite for menger's theorem.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "spark_mllib",
+  "b": "least_squares_normal_equation",
+  "text": "Classification, regression and clustering with is built on Least squares and the normal.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "parallel_pipelining_cascading",
+  "b": "parallel_prefix",
+  "text": "Pipelining and accelerated cascading needs Parallel prefix computation.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "hamiltonian_monte_carlo",
+  "b": "gradient_descent",
+  "text": "Efficient simulation needs Gradient descent and learning rate.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "tls_handshake_detail",
+  "b": "tls_vpn",
+  "text": "TLS and VPNs is needed for TLS handshake and record protocol.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "universal_tm",
+  "b": "diagonalization_halting",
+  "text": "Know that Universal Turing machine needs Diagonalisation and the halting problem first.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "five_vs",
+  "b": "bigdata_vs_traditional",
+  "text": "Big data vs. traditional data and industry applications opens Volume, velocity, variety, veracity and value up.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "ipc",
+  "b": "process_creation",
+  "text": "Process creation and is needed for inter-process communication.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "contextual_embeddings",
+  "b": "word2vec",
+  "text": "Advanced representations for language models builds on word2vec.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "proof_by_contradiction",
+  "b": "rules_of_inference",
+  "text": "Proof by contradiction builds on Rules of inference.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "area_study_route_design",
+  "b": "photogrammetry_basics",
+  "text": "How are you finding Studying area maps and designing flight routes so far?",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "hashes_macs_signatures",
+  "b": "crypto_hash_properties",
+  "text": "Cryptographic hash properties for blockchains is needed for Hash functions, MACs and digital signatures.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "multiple_sequence_alignment",
+  "b": "needleman_wunsch",
+  "text": "Global alignment comes before Multiple sequence alignment.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "registers_shift_registers",
+  "b": "latches_flipflops",
+  "text": "Registers and shift registers requires Latches and SR, D, JK, T flip-flops.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "ml_imputation",
+  "b": "knn_classifier",
+  "text": "Do k-nearest neighbours before you start Machine-learning-based imputation.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "dimensionality_reduction_intro",
+  "b": "data_reduction_sampling",
+  "text": "Dimensionality reduction with PCA builds on Data reduction.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "bga_crossover_mutation",
+  "b": "udp",
+  "text": "UDP is a prerequisite for Crossover and mutation for binary genes.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "lexer_from_automata",
+  "b": "liveness_analysis",
+  "text": "Building a lexer from regular expressions via automata needs Liveness analysis.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "relevance_feedback",
+  "b": "rocchio_classification",
+  "text": "Rocchio classification is needed for Relevance feedback and pseudo-relevance feedback.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "ts_outliers_anomalies",
+  "b": "arima",
+  "text": "Outlier and anomaly detection in time is based on ideas from ARIMA and.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "substitution_method",
+  "b": "recurrence_from_code",
+  "text": "Let's look at Writing the recurrence for a recursive algorithm and then Solving recurrences by substitution in the lab.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "cyclic_groups",
+  "b": "groups",
+  "text": "Cyclic groups relies on Groups, subgroups and Lagrange's theorem.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "stopword_removal",
+  "b": "word_embeddings",
+  "text": "Getting Word embeddings first makes Stop-word removal much easier.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "x_sessions_and_cookies",
+  "b": "x_auth_security_rbac",
+  "text": "RBAC is a prerequisite for Sessions & cookies.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "x_process_documentation",
+  "b": "sqa",
+  "text": "Documentation relies on Software quality assurance and standards.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "cnn_architectures",
+  "b": "pooling",
+  "text": "Today let's practise CNN architectures.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "x_llm_evaluation_benchmarks",
+  "b": "llm_finetuning",
+  "text": "Benchmarks depends on Fine-tuning, instruction tuning and parameter-efficient methods.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "x_bash_scripting",
+  "b": "shell_commands_utilities",
+  "text": "Basic shell commands, pipes and redirection is needed for Bash scripting.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "x_python_for_ml_pandas",
+  "b": "da_numpy_pandas",
+  "text": "Getting Data handling with NumPy and first makes pandas much easier.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "text_frequent_patterns",
+  "b": "stopword_removal",
+  "text": "How are you finding Frequent pattern and association rule basics for text so far?",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "x_fine_tuning_rlhf",
+  "b": "llm_finetuning",
+  "text": "RLHF depends on Fine-tuning, instruction tuning and parameter-efficient methods.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "agile_manifesto",
+  "b": "scrum_roles",
+  "text": "Scrum roles is a prerequisite for Agile manifesto and principles.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "loose",
+  "a": "heuristic_design",
+  "b": "graph_minors_wqo",
+  "text": "Graph minors, the minor theorem and is needed for Designing and evaluating.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "knn",
+  "b": "knn_classifier",
+  "text": "k-nearest neighbours and k-nearest neighbours are both in your syllabus.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "graphs_in_ml",
+  "b": "cheeger_inequality",
+  "text": "Today let's practise Graphs in machine learning and data mining.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "blocks_chaining",
+  "b": "pos_tagging",
+  "text": "Getting Part-of-speech tagging first makes Blocks, headers and hash chaining much easier.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "lp_standard_form",
+  "b": "lp_formulation",
+  "text": "Standard form, slack and surplus variables and Formulating a linear programme are both in your syllabus.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "cascades_threshold_models",
+  "b": "epidemic_models",
+  "text": "Epidemic models comes before Cascading behaviour.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "reflection_metadata",
+  "b": "constructors_destructors",
+  "text": "Constructors and destructors comes before Reflection and metadata.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "x_event_loop",
+  "b": "dfa_minimization",
+  "text": "Know that Event loop needs Minimising a DFA first.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "key_value_stores",
+  "b": "database_models",
+  "text": "key-value stores leans on Types of databases and data.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "containers_docker",
+  "b": "black_white_box_testing",
+  "text": "Containers with Docker is based on ideas from Black-box and white-box test design.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "nfa_to_dfa",
+  "b": "set_operations",
+  "text": "NFAs, epsilon-moves and the subset construction relies on Sets, set operations and Venn diagrams.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "loose",
+  "a": "cnn_architectures",
+  "b": "on_device_inference",
+  "text": "On-device deep learning opens cnn architectures up.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "io_subsystem_design",
+  "b": "mips_arithmetic_memory",
+  "text": "Getting Arithmetic, load and store instructions first makes I/O subsystems and device characteristics much easier.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "ddpm_training_sampling",
+  "b": "forward_reverse_diffusion",
+  "text": "Training and sampling a DDPM depends on Forward noising and reverse denoising processes.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "vae_applications",
+  "b": "public_cloud_services",
+  "text": "Deploying on AWS, Azure and Google Cloud feeds VAEs for image and data generation.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "pipeline_basics",
+  "b": "multi_cycle_datapath",
+  "text": "Pipeline stages, throughput and speedup relies on Multi-cycle MIPS processor.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "metropolis_hastings",
+  "b": "markov_chains_basics",
+  "text": "Metropolis-Hastings relies on Markov chains and stationary distributions.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "mapreduce",
+  "b": "distributed_file_systems",
+  "text": "MapReduce is built on Distributed file systems.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "loose",
+  "a": "modular_design",
+  "b": "coding_standards_reviews",
+  "text": "To learn modular design you first need to know Coding standards and code.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "singleton_pattern",
+  "b": "exceptions",
+  "text": "Know that Singleton needs Throwing, catching and defining exceptions first.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "dsge_simulated_moments",
+  "b": "population_vs_sample",
+  "text": "DSGE model estimation by simulated method of moments is built on Population vs. sample.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "stochastic_gradient_descent",
+  "b": "gradient_descent",
+  "text": "You'll want Gradient descent and learning rate under your belt before Stochastic and mini-batch gradient descent.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "exploration_exploitation",
+  "b": "abc_algorithm",
+  "text": "Getting Artificial bee colony first makes Exploration vs. exploitation much easier.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "loose",
+  "a": "binary_arithmetic",
+  "b": "adders_subtractors",
+  "text": "Half and full adders, ripple-carry adder and comes before Binary addition and subtraction with.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "cascades_threshold_models",
+  "b": "sn_as_graphs",
+  "text": "Let's look at Social networks as graphs and then Cascading behaviour in the lab.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "flynn_taxonomy",
+  "b": "symmetry_breaking",
+  "text": "Do Symmetry breaking and deterministic coin tossing before you start Flynn's taxonomy.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "x_segmentation_u_net_mask_r_cnn",
+  "b": "x_image_classification",
+  "text": "Know that Segmentation needs Image classification first.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "reflection_metadata",
+  "b": "defining_classes",
+  "text": "Defining classes is a prerequisite for Reflection and metadata.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "bayes_in_r",
+  "b": "grid_approximation",
+  "text": "Programming Bayesian models in R is based on ideas from Grid approximation and direct sampling.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "error_detection",
+  "b": "codes_bcd_gray_parity",
+  "text": "How are you finding Error detection so far?",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "sigmoid_log_loss",
+  "b": "logistic_regression_intro",
+  "text": "Sigmoid, log-loss and maximum likelihood and Logistic regression are both in your syllabus.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "linear_regression_intro",
+  "b": "da_simple_multiple_regression",
+  "text": "Linear regression relies on Simple and multiple linear regression.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "x_er_modelling",
+  "b": "x_nosql_dynamodb",
+  "text": "ER modelling is built on DynamoDB.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "graph_embedding_surfaces",
+  "b": "planar_graphs",
+  "text": "How are you finding Graph embedding and applications in maps and circuits so far?",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "random_graph_applications",
+  "b": "random_graph_properties",
+  "text": "Do Connectivity, diameter and phase transitions in random graphs before you start Random-graph models of real networks and epidemic spread.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "x_hugging_face_transformers",
+  "b": "transformer_blocks",
+  "text": "Hugging Face depends on Encoder and decoder.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "cache_mapping",
+  "b": "cache_basics",
+  "text": "Direct-mapped, set-associative and fully associative mapping builds on Cache hits, misses, block size and cache size.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "replication_consistency_models",
+  "b": "logical_clocks",
+  "text": "Replication and consistency models is built on Time ordering.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "mapping_reductions",
+  "b": "diagonalization_halting",
+  "text": "Reductions between languages depends on Diagonalisation and the halting problem.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "recognizable_decidable",
+  "b": "turing_machine_basics",
+  "text": "The basic Turing machine model and designing TMs comes before Turing-recognisable vs. decidable languages and their closure.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "p_completeness",
+  "b": "mac_protocols",
+  "text": "Multiple access feeds P-completeness.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "performance_metrics",
+  "b": "x_train_val_test_split",
+  "text": "Getting Train/val/test split first makes Performance much easier.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "missing_values_outliers",
+  "b": "feature_selection",
+  "text": "Getting Feature selection first makes Handling missing values and outliers much easier.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "hdfs_yarn",
+  "b": "bigdata_applications",
+  "text": "HDFS and YARN leans on Big data in healthcare, finance, marketing and IoT.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "metaheuristic_characteristics",
+  "b": "hill_climbing",
+  "text": "To learn Basics and characteristics of meta-heuristics you first need to know Local search.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "cyclic_groups",
+  "b": "modular_arithmetic_ops",
+  "text": "Congruences and modular arithmetic comes before Cyclic groups.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "memory_forensics",
+  "b": "software_hardware_tools",
+  "text": "Memory forensics requires Software and hardware forensics tools.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "lda_fisher",
+  "b": "pca",
+  "text": "Today let's practise Fisher's linear discriminant analysis.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "coding_standards_reviews",
+  "b": "modular_design",
+  "text": "Getting Modular design first makes Coding standards and code reviews much easier.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "drone_risk_assessment",
+  "b": "flight_operations",
+  "text": "Operational risk assessment is built on Operational fundamentals of flight execution.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "edge_user_applications",
+  "b": "mobile_edge_computing",
+  "text": "How are you finding Edge for user applications so far?",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "activity_lifecycle_events",
+  "b": "kotlin_java_basics",
+  "text": "Know that Activity lifecycle and event handling needs Java/Kotlin basics for Android first.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "bias_fairness_accountability",
+  "b": "ai_ethics_societal",
+  "text": "Bias, fairness and accountability in generative models and Ethics, societal impact and responsible AI are both in your syllabus.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "loose",
+  "a": "flight_operations",
+  "b": "story_points_estimation",
+  "text": "Story points and planning comes before Operational fundamentals of flight.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "loose",
+  "a": "proof_of_stake",
+  "b": "vr_ar_basics",
+  "text": "You'll want Virtual and augmented reality under your belt before Proof of.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "loose",
+  "a": "lifecycle_communicate_operationalize",
+  "b": "agent_types",
+  "text": "Know that Communicating results and needs agent types first.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "graphics_recovery_copyright",
+  "b": "forensic_data_validation",
+  "text": "Recovering graphics files and copyright issues builds on Validating forensic data.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "modularity",
+  "b": "sn_as_graphs",
+  "text": "Social networks as graphs is a prerequisite for Modularity.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "loose",
+  "a": "acf_pacf",
+  "b": "x_pr_auc",
+  "text": "pr-auc is needed for Autocorrelation and partial.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "da_logistic_classification",
+  "b": "classification_metrics",
+  "text": "Logistic regression for classification and Accuracy, precision, recall, F1 and the confusion matrix are both in your syllabus.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "er_relationships_cardinality",
+  "b": "er_entities_attributes",
+  "text": "Entities, attributes and keys opens Relationships, cardinality and participation up.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "page_replacement",
+  "b": "demand_paging",
+  "text": "Know that Page replacement needs Demand paging and page faults first.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "missing_values_outliers",
+  "b": "lifecycle_data_preparation",
+  "text": "Data preparation is needed for Handling missing values and outliers.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "srs_specification",
+  "b": "requirements_elicitation",
+  "text": "Requirement analysis comes before Writing an SRS and specification languages.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "bio_big_data_algorithms",
+  "b": "ml_definition_tasks",
+  "text": "How are you finding Algorithms for big biological data so far?",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "x_hugging_face_transformers",
+  "b": "transformer_blocks",
+  "text": "Today let's practise Hugging Face Transformers.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "k_core_degeneracy",
+  "b": "handshaking_degree",
+  "text": "How are you finding Degeneracy and k-cores for outliers and centrality so far?",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "phishing",
+  "b": "risk_analysis",
+  "text": "Phishing and social engineering is built on Risk analysis and security management.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "loose",
+  "a": "train_test_split_cv",
+  "b": "servant_leadership",
+  "text": "Train/validation/test splits and requires Servant leadership and self-organising.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "loose",
+  "a": "android_ui_xml_layouts",
+  "b": "drone_application_domains",
+  "text": "UI design with XML layouts and builds on Drones in agriculture, construction, environment and disaster.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "pthreads",
+  "b": "threads_vs_processes",
+  "text": "Getting Threads vs. processes, user and kernel threads first makes Thread libraries much easier.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "logical_clocks",
+  "b": "partial_orders",
+  "text": "How are you finding Time ordering so far?",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "shell_commands_utilities",
+  "b": "first_shell_script",
+  "text": "Writing and running a shell script is needed for Basic shell commands, pipes and redirection.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "x_fairness_metrics",
+  "b": "x_precision_recall",
+  "text": "Do Precision/Recall before you start Fairness metrics.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "vertex_edge_connectivity",
+  "b": "menger_theorem",
+  "text": "To learn Vertex and edge connectivity, cut vertices and bridges you first need to know Menger's theorem.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "mvn_quadratic_forms",
+  "b": "mvn_linear_functions",
+  "text": "Distributions of linear functions of MVN variables feeds Quadratic forms of MVN variables and chi-square.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "public_cloud_services",
+  "b": "cloud_deployment_models",
+  "text": "Deploying on AWS, Azure and Google Cloud is based on ideas from Public, private, hybrid and community clouds.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "lifecycle_communicate_operationalize",
+  "b": "lifecycle_model_planning_building",
+  "text": "Getting Model planning and model building first makes Communicating results and operationalising much easier.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "peterson_hardware_sync",
+  "b": "critical_section_problem",
+  "text": "Peterson's solution and hardware atomic instructions needs Race conditions and the critical-section problem.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "olap_operations",
+  "b": "sql_aggregation",
+  "text": "Know that OLAP cubes needs Aggregates with GROUP BY and HAVING first.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "parse_trees_ambiguity",
+  "b": "tls_vpn",
+  "text": "Parse trees and ambiguity needs TLS and VPNs.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "diffie_hellman",
+  "b": "discrete_log_elgamal",
+  "text": "Today let's practise Diffie-Hellman key exchange and man-in-the-middle.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "lifecycle_data_preparation",
+  "b": "da_etl",
+  "text": "Data preparation depends on Extraction, transformation and loading for analytics.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "structural_pr",
+  "b": "x_chain_of_thought",
+  "text": "Structural and syntactic pattern recognition depends on Chain-of-thought.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "da_arma_arima",
+  "b": "da_acf_pacf",
+  "text": "ARMA and ARIMA models and Autocorrelation and partial autocorrelation are both in your syllabus.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "zookeeper",
+  "b": "leader_election",
+  "text": "Distributed coordination service requires Leader election.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "push_relabel",
+  "b": "flow_networks",
+  "text": "Push-relabel is based on ideas from Flow networks, residual graphs and augmenting paths.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "shor_factoring",
+  "b": "quantum_phase_estimation",
+  "text": "To learn Shor's factoring algorithm you first need to know Quantum phase estimation.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "forensics_lab_requirements",
+  "b": "olap_operations",
+  "text": "Forensics lab requirements and preparation requires OLAP cubes.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "bayes_classifier",
+  "b": "naive_bayes_ai",
+  "text": "Bayesian learning is a prerequisite for Bayes optimal and naive Bayes classifiers.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "vae_variants",
+  "b": "x_generative_models_gans",
+  "text": "Do GANs before you start Advanced VAE variants.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "access_control_models",
+  "b": "cloud_security_compliance",
+  "text": "Cloud security, privacy and compliance is a prerequisite for Access control.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "loose",
+  "a": "binary_arithmetic",
+  "b": "adders_subtractors",
+  "text": "Half and full adders, ripple-carry adder and is a prerequisite for Binary addition and subtraction with.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "model_checking_intro",
+  "b": "dfa",
+  "text": "How are you finding Model checking and temporal logic so far?",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "latent_conditional_diffusion",
+  "b": "attention_in_generative_models",
+  "text": "Attention and cross-attention in generative models comes before Latent and text-conditioned diffusion.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "tls_vpn",
+  "b": "pki_certificates",
+  "text": "Do PKI, certificates and certificate authorities before you start TLS and VPNs.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "ml_definition_tasks",
+  "b": "lda_fisher",
+  "text": "Fisher's linear discriminant analysis feeds Definition and tasks.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "amat",
+  "b": "informative_noninformative_priors",
+  "text": "Informative, weakly informative and non-informative priors is needed for Average memory access time.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "assignment_problem",
+  "b": "transportation_problem",
+  "text": "Assignment problem and the Hungarian method is based on ideas from Transportation problem.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "dm_tasks_overview",
+  "b": "data_mining_overview",
+  "text": "What data mining is is needed for Data mining tasks and the KDD process.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "http",
+  "b": "web_vulnerabilities",
+  "text": "You'll want XSS and CSRF under your belt before HTTP.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "dropout",
+  "b": "mlp_architecture",
+  "text": "dropout is built on Multilayer perceptron.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "rga_operators",
+  "b": "rga_vs_bga",
+  "text": "Real-coded crossover and mutation depends on Real coding and how it differs from binary coding.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "continuous_improvement",
+  "b": "scrum_events",
+  "text": "Retrospectives and continuous improvement is built on Scrum events.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "edge_colouring",
+  "b": "x_news_feed",
+  "text": "News feed is a prerequisite for Edge colouring and Vizing's theorem.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "sparc_arm",
+  "b": "multi_cycle_datapath",
+  "text": "SPARC and ARM processors leans on Multi-cycle MIPS processor.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "network_attacks",
+  "b": "kerberos",
+  "text": "Kerberos feeds Network attacks.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "x_self_attention",
+  "b": "self_attention",
+  "text": "Let's look at Scaled dot-product and multi-head self-attention and then Self-attention in the lab.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "x_testing_tdd",
+  "b": "testing_levels",
+  "text": "TDD and Unit, integration, system and acceptance testing are both in your syllabus.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "loose",
+  "a": "pca",
+  "b": "feature_extraction_projection",
+  "text": "Principal component requires Feature extraction by.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "multi_cycle_datapath",
+  "b": "single_cycle_datapath",
+  "text": "To learn Multi-cycle MIPS processor you first need to know Single-cycle MIPS datapath.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "email_social_forensics",
+  "b": "email_protocols",
+  "text": "To learn Email and social media investigations you first need to know Email.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "x_react_next_js_hooks",
+  "b": "x_javascript_and_dom_events",
+  "text": "Let's look at Events and then Hooks in the lab.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "iot_architecture_layers",
+  "b": "iot_predecessors",
+  "text": "You'll want Predecessors of IoT under your belt before Emergence of IoT and its layered architecture.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "activation_functions",
+  "b": "mlp_architecture",
+  "text": "You'll want Multilayer perceptron architecture under your belt before Activation functions.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "instruction_codes_formats",
+  "b": "von_neumann_components",
+  "text": "Instruction codes and formats needs CPU, memory, I/O and the stored-program concept.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "lifecycle_model_planning_building",
+  "b": "lifecycle_communicate_operationalize",
+  "text": "Getting Communicating results and operationalising first makes Model planning and model building much easier.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "neuro_fuzzy",
+  "b": "fuzzy_cmeans",
+  "text": "Fuzzy c-means comes before Fuzzy sets and neuro-fuzzy systems.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "second_order_taylor_view",
+  "b": "gradient_descent",
+  "text": "To learn Multivariable Taylor series view of optimisation you first need to know Gradient descent and learning rate.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "np_hard",
+  "b": "cheeger_inequality",
+  "text": "NP-hard problems and how they differ from NP-complete is built on Cheeger's inequality and spectral clustering.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "link_state_routing",
+  "b": "ip_forwarding_datagram",
+  "text": "Link-state routing and OSPF requires IPv4 datagram format, forwarding and fragmentation.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "loose",
+  "a": "raid",
+  "b": "deadlock_conditions",
+  "text": "Necessary conditions and resource-allocation comes before raid levels.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "photogrammetry_basics",
+  "b": "coordinate_systems_projections",
+  "text": "photogrammetry builds on Coordinate systems, datums and map.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "kmeans_intro",
+  "b": "supervised_vs_unsupervised",
+  "text": "Let's look at Supervised vs. unsupervised learning and then Clustering with k-means in the lab.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "tls_vpn",
+  "b": "tcp_connection_management",
+  "text": "TLS and relies on TCP segments and the three-way.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "x_event_loop",
+  "b": "cheeger_inequality",
+  "text": "Cheeger's inequality and spectral clustering is needed for Event loop.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "nia_engineering_applications",
+  "b": "aco_variants_applications",
+  "text": "Getting ACO variants and applications in routing and scheduling first makes Engineering and real-world applications much easier.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "instruction_selection",
+  "b": "mips_arithmetic_memory",
+  "text": "instruction selection is built on Arithmetic, load and store.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "circuit_design",
+  "b": "superposition",
+  "text": "Know that Designing quantum circuits and reversible logic needs Superposition first.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "x_sessions_and_cookies",
+  "b": "x_django_fastapi",
+  "text": "Django/FastAPI is needed for Sessions & cookies.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "loose",
+  "a": "simplex_algorithm",
+  "b": "instruction_selection",
+  "text": "instruction selection opens Simplex algorithm and the up.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "ssid_channels_beacons",
+  "b": "scanning_association",
+  "text": "You'll want Passive and active scanning, association under your belt before SSIDs, channels and beacons.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "cloud_deployment_models",
+  "b": "cloud_service_models",
+  "text": "Today let's practise Public, private, hybrid and community clouds.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "loose",
+  "a": "x_css_flexbox_grid",
+  "b": "x_performance_and_a11y_aria",
+  "text": "css flexbox/grid relies on aria.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "activity_lifecycle_events",
+  "b": "sysadmin_network_scripts",
+  "text": "System administration and networking scripts opens Activity lifecycle and event handling up.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "loose",
+  "a": "iot_architecture_layers",
+  "b": "bias_fairness_accountability",
+  "text": "Getting Bias, fairness and accountability in generative first makes Emergence of IoT and its layered much easier.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "phishing",
+  "b": "cybercrime_types",
+  "text": "Do Types of cybercrime before you start Phishing and social engineering.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "vertex_cover_2_approx",
+  "b": "buses",
+  "text": "2-approximation for vertex cover is built on Buses and bus arbitration.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "elliptic_curves_finite_fields",
+  "b": "projective_coordinates",
+  "text": "Projective coordinates for curve arithmetic is needed for Elliptic curves over finite fields and point addition.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "tm_variants",
+  "b": "turing_machine_basics",
+  "text": "Let's look at The basic Turing machine model and designing TMs and then TM variants in the lab.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "dpda",
+  "b": "pda",
+  "text": "Deterministic pushdown relies on Nondeterministic pushdown.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "decision_tree_intro",
+  "b": "supervised_vs_unsupervised",
+  "text": "You'll want Supervised vs. unsupervised learning under your belt before Decision trees.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "photogrammetry_basics",
+  "b": "coordinate_systems_projections",
+  "text": "Today let's practise Photogrammetry.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "abstract_classes",
+  "b": "dynamic_binding",
+  "text": "Abstract classes and methods requires Dynamic binding and virtual dispatch.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "mm_security",
+  "b": "file_signatures_carving",
+  "text": "Multimedia security leans on Identifying file formats by signature and file carving.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "cache_replacement",
+  "b": "cache_mapping",
+  "text": "Replacement policies leans on Direct-mapped, set-associative and fully associative mapping.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "quantum_fourier_transform",
+  "b": "circuit_design",
+  "text": "You'll want Designing quantum circuits and reversible logic under your belt before Quantum Fourier transform.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "grover_search",
+  "b": "deutsch_jozsa",
+  "text": "Deutsch-Jozsa and quantum parallelism is needed for Grover's search algorithm.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "pspace_tqbf",
+  "b": "time_space_complexity_tm",
+  "text": "You'll want Time and space complexity measured on Turing machines under your belt before PSPACE and TQBF.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "discrete_expectation_linearity",
+  "b": "permutations_combinations",
+  "text": "Getting Permutations and combinations first makes Linearity of expectation in counting problems much easier.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "kmeans_algorithm",
+  "b": "bagging",
+  "text": "Lloyd's algorithm and the k-means objective leans on Bagging and bootstrap samples.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "resolution_propositional",
+  "b": "x_html_semantics",
+  "text": "CNF and resolution requires HTML semantics.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "decision_tree_id3",
+  "b": "split_criteria",
+  "text": "Decision trees with ID3 and information gain builds on Split criteria.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "loose",
+  "a": "area_study_route_design",
+  "b": "drone_application_domains",
+  "text": "You'll want Drones in agriculture, construction, environment and disaster under your belt before Studying area maps and designing flight.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "regex_automata_equivalence",
+  "b": "regular_expressions",
+  "text": "How are you finding Converting between regular expressions and finite automata so far?",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "cloud_service_models",
+  "b": "virtualization_basics",
+  "text": "Cloud models depends on Virtualisation and hypervisors.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "x_model_security",
+  "b": "backpropagation",
+  "text": "Backpropagation feeds Model security.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "elliptic_curves_finite_fields",
+  "b": "x_multimodal_clip",
+  "text": "CLIP opens Elliptic curves over finite fields and point addition up.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "loose",
+  "a": "video_representation",
+  "b": "x_cryptography_hashing",
+  "text": "Getting hashing first makes frame-based video much easier.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "socket_programming",
+  "b": "message_passing_dc",
+  "text": "Message passing comes before Socket programming with TCP and UDP.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "protein_structure_levels",
+  "b": "structure_visualization_modelling",
+  "text": "Do Structure visualisation and homology modelling before you start Primary, secondary, tertiary and quaternary structure.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "transportation_problem",
+  "b": "x_design_problems_uber",
+  "text": "Transportation problem builds on Uber.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "file_manipulation_scripts",
+  "b": "shell_functions_arrays",
+  "text": "Automating file manipulation and tasks requires Functions and arrays in shell.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "shortest_paths_lp",
+  "b": "weak_strong_duality",
+  "text": "You'll want Weak and strong duality under your belt before Shortest paths through LP duality.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "quantum_states_wavefunction",
+  "b": "complex_vector_spaces",
+  "text": "Quantum states and wavefunctions requires Complex vector spaces, inner products and unitary matrices.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "fractional_knapsack",
+  "b": "greedy_choice_property",
+  "text": "Fractional knapsack is based on ideas from Greedy-choice property and exchange arguments.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "rpc",
+  "b": "logical_clocks",
+  "text": "Time ordering comes before Remote procedure calls.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "mvn_joint_marginal_conditional",
+  "b": "hotelling_t2",
+  "text": "Joint, marginal and conditional multivariate normal distributions requires Hotelling's T-squared distribution.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "feature_extraction_projection",
+  "b": "edge_data_centers",
+  "text": "Feature extraction by projection requires Edge data centres.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "complex_networks",
+  "b": "edge_colouring",
+  "text": "Small-world and scale-free networks, community detection leans on Edge colouring and Vizing's theorem.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "pumping_lemma_regular",
+  "b": "proof_by_contradiction",
+  "text": "Today let's practise Pumping lemma for regular languages.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "turing_machine_basics",
+  "b": "dfa",
+  "text": "The basic Turing machine model and designing TMs and Deterministic finite automata are both in your syllabus.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "delay_throughput",
+  "b": "mm_qos",
+  "text": "Do Quality of service before you start Delay, loss and throughput.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "runtime_environment",
+  "b": "data_cleaning_integration",
+  "text": "To learn Run-time environments you first need to know Data cleaning and integration.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "network_motifs",
+  "b": "graph_isomorphism",
+  "text": "Network motifs and requires graph isomorphism.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "hyperledger_fabric",
+  "b": "x_relational_dbs_mysql",
+  "text": "Do MySQL before you start Hyperledger Fabric and chaincode.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "x_responsive_design",
+  "b": "x_code_splitting",
+  "text": "Know that Responsive design needs Code splitting first.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "x_react_query",
+  "b": "x_context_api",
+  "text": "Do Context API before you start React Query.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "data_collection",
+  "b": "missing_values_outliers",
+  "text": "Handling missing values and outliers feeds Data collection and data types.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "coupling_cohesion",
+  "b": "modular_design",
+  "text": "Let's look at Modular design and then Coupling and cohesion in the lab.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "ingestion_tools",
+  "b": "etl_pipeline",
+  "text": "How are you finding Ingestion with Flume, Kafka and Sqoop so far?",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "loose",
+  "a": "vae_variants",
+  "b": "vae_applications",
+  "text": "Do VAEs for image and data before you start Advanced VAE.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "loose",
+  "a": "lexer_conflict_resolution",
+  "b": "lr0_slr",
+  "text": "lr comes before Longest match and rule.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "gcn",
+  "b": "message_passing",
+  "text": "Graph convolutional networks is built on Message passing and neighbourhood aggregation.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "sql_aggregation",
+  "b": "sql_select_where",
+  "text": "Know that Aggregates with GROUP BY and HAVING needs SELECT with WHERE, ORDER BY and DISTINCT first.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "loose",
+  "a": "data_collection",
+  "b": "feature_scaling_encoding",
+  "text": "Getting Feature scaling and categorical first makes Data collection and data much easier.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "para",
+  "a": "logical_physical_addresses",
+  "b": "contiguous_allocation",
+  "text": "Logical and physical addresses, address binding depends on Contiguous allocation.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "nonparametric_regression",
+  "b": "lfsr",
+  "text": "Non-parametric regression leans on Linear feedback shift registers.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "rnn_nlp_applications",
+  "b": "lstm",
+  "text": "Sequence applications in NLP needs Long short-term memory.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "partial_orders",
+  "b": "x_circuit_breaker",
+  "text": "Circuit breaker is needed for Partial orders, Hasse diagrams and lattices.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "scaling_frameworks",
+  "b": "scrum_events",
+  "text": "Scaling frameworks requires Scrum events.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "classical_planning",
+  "b": "problem_formulation",
+  "text": "Classical planning with STRIPS depends on States, actions, goal test and path cost.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "distributed_databases_nosql",
+  "b": "cap_theorem",
+  "text": "CAP theorem feeds Distributed databases.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "hidden_terminal_rts_cts",
+  "b": "mac_protocols",
+  "text": "Multiple access opens Hidden and exposed terminals, RTS/CTS up.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "fuzzy_cmeans",
+  "b": "kmeans_algorithm",
+  "text": "Today let's practise Fuzzy c-means.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "privacy_principles",
+  "b": "scheduling_criteria",
+  "text": "Privacy principles and threats to privacy leans on Scheduling criteria.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "access_control_lists_capabilities",
+  "b": "internet_app_privacy",
+  "text": "Access control lists and capabilities leans on Privacy for internet applications.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "primal_dual_method",
+  "b": "approximation_ratio",
+  "text": "Primal-dual method for exact and approximation algorithms and Approximation ratio are both in your syllabus.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "beta_binomial_model",
+  "b": "prior_likelihood_posterior",
+  "text": "beta-binomial model builds on Prior, likelihood and.",
+  "split": "test"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "universal_tm",
+  "b": "turing_machine_basics",
+  "text": "Today let's practise Universal Turing machine.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "coordinate_systems_projections",
+  "b": "gis_analysis",
+  "text": "Coordinate systems, datums and map projections requires GIS layers and spatial analysis.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "exact",
+  "a": "x_react_next_js_routing",
+  "b": "x_context_api",
+  "text": "Routing leans on Context API.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "exact",
+  "a": "lean_principles",
+  "b": "agile_manifesto",
+  "text": "Agile manifesto and principles feeds Lean principles and eliminating waste.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "bankers_algorithm",
+  "b": "deadlock_conditions",
+  "text": "Necessary conditions and resource-allocation is needed for Deadlock avoidance with the banker's.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "generating_functions",
+  "b": "linear_homogeneous_recurrences",
+  "text": "generating functions is based on ideas from Solving linear recurrences with the characteristic.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "mvn_joint_marginal_conditional",
+  "b": "mv_mle",
+  "text": "Joint, marginal and conditional multivariate normal distributions leans on Maximum likelihood for the mean vector and covariance.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "exact",
+  "a": "software_architecture_styles",
+  "b": "x_cpp_stl",
+  "text": "Software architecture styles requires STL.",
+  "split": "test"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "cnn_architectures",
+  "b": "batch_normalization",
+  "text": "Getting Batch normalisation first makes CNN architectures much easier.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "loose",
+  "a": "contextual_embeddings",
+  "b": "glove",
+  "text": "You'll want glove under your belt before Advanced representations for language.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "dimensionality_reduction_intro",
+  "b": "decision_tree_intro",
+  "text": "Dimensionality reduction with PCA relies on Decision trees.",
+  "split": "dev"
+ },
+ {
+  "label": "neutral",
+  "kind": "neutral",
+  "style": "neutral",
+  "a": "distributed_databases_nosql",
+  "b": "database_models",
+  "text": "Today let's practise Distributed databases.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "reversed",
+  "style": "exact",
+  "a": "naive_string_matching",
+  "b": "kmp",
+  "text": "Naive string matching builds on Knuth-Morris-Pratt and the prefix function.",
+  "split": "dev"
+ },
+ {
+  "label": "true",
+  "kind": "true",
+  "style": "para",
+  "a": "sum_of_squares_partition",
+  "b": "mvn_quadratic_forms",
+  "text": "Partitioning sums of squares relies on Quadratic forms of MVN variables and chi-square.",
+  "split": "test"
+ },
+ {
+  "label": "false",
+  "kind": "nearmiss",
+  "style": "para",
+  "a": "tkip_ccmp",
+  "b": "wlan_components",
+  "text": "TKIP and AES-CCMP encryption depends on Wireless LAN physical components.",
+  "split": "dev"
+ },
+ {
+  "label": "false",
+  "kind": "random",
+  "style": "para",
+  "a": "regular_grammars",
+  "b": "cosine_similarity_ranking",
+  "text": "Cosine similarity ranking is needed for Regular grammars and their equivalence with finite automata.",
+  "split": "test"
+ }
+]

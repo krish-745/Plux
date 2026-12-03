@@ -20,6 +20,11 @@ import pytest  # noqa: E402
 BASE = os.environ.get("P1_TEST_DB_ADMIN") or os.environ.get("DATABASE_URL") or "postgresql://funda:funda@127.0.0.1:5433/funda"
 TEST_DB = os.environ.get("P1_TEST_DB", "funda_test")  # parallel runs (worktrees) each set their own name
 TEST_URL = BASE.rsplit("/", 1)[0] + "/" + TEST_DB
+# Point the app at the test database as soon as tests load, not only inside the client fixture: a test that opens a
+# connection before the fixture runs would otherwise reach the shared `funda` database and keep that connection for
+# later tests on its thread (found 3 Dec by lane S1-reset). Before the fixture creates the test database, such a
+# connection fails instead of writing to `funda`.
+os.environ["DATABASE_URL"] = TEST_URL
 
 
 def _db_up() -> bool:

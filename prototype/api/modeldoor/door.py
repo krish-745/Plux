@@ -130,6 +130,11 @@ def effort_override(effort: str | None) -> Iterator[None]:
 _call_meta: contextvars.ContextVar[dict | None] = contextvars.ContextVar("door_call_meta", default=None)
 
 
+def off_record() -> bool:
+    """True inside an off-the-record turn (T154): no cache, and the call log keeps counts and cost only."""
+    return bool((_call_meta.get() or {}).get("off_record"))
+
+
 @contextmanager
 def call_meta(**meta: Any) -> Iterator[None]:
     token = _call_meta.set({k: v for k, v in meta.items() if v is not None})
@@ -205,7 +210,10 @@ class ModelDoor:
 
     # -- T008 gates -------------------------------------------------------------------------------
     def cache_ok(self, call_type: str, use_cache: bool | None) -> bool:
-        """The caller's explicit choice, else LLM_CACHE and the registry's rule for this call type."""
+        """The caller's explicit choice, else LLM_CACHE and the registry's rule for this call type. Never inside an
+        off-the-record turn (T154): its prompt and reply are kept nowhere."""
+        if off_record():
+            return False
         if use_cache is not None:
             return use_cache
         spec = registry.get(call_type)
@@ -269,6 +277,14 @@ class ModelDoor:
 
     def complete_tools(self, *, call_type: str, messages: list[dict], tools: list[dict], model: str | None = None,
                        use_cache: bool | None = None, fake: bool | None = None) -> tuple[CallResult, list[dict]]:
+        """One tool-calling round, traced (T152, old T016); see _complete_tools."""
+        r, calls = self._complete_tools(call_type=call_type, messages=messages, tools=tools, model=model,
+                                        use_cache=use_cache, fake=fake)
+        _trace_after(call_type, r)
+        return r, calls
+
+    def _complete_tools(self, *, call_type: str, messages: list[dict], tools: list[dict], model: str | None = None,
+                        use_cache: bool | None = None, fake: bool | None = None) -> tuple[CallResult, list[dict]]:
         """One tool-calling round (Part 4 §4.2), ported from 6.1's `_call_tools` onto this door's kwargs, cache, cap
         and log. Sends tool_choice="auto" and parallel_tool_calls=False. Returns the call and the tool calls asked
         for, each {id, name, arguments: dict, raw}; arguments that aren't a JSON object come back as {"_unparsed"}.
@@ -381,9 +397,13 @@ class ModelDoor:
                 self._log(call_type, "fake@256", "", "", digest, "", None, True, None, 0,
                           sum(len(t.split()) for t in texts), 0, None, 0.0, False, True, 1, "stop")
                 return EmbedResult(vecs, "fake@256")
+            # T156 (E7): every None below is a fallback (the caller searches on word match, or a job retries), so each
+            # is counted; the gate counts its own (no_key, breaker_open)
             if not ms.embedding_model:
+                _degraded("embedding", f"off:{call_type}")
                 return None
             if ms.embed_daily_cap and self.store.embed_calls_today() >= ms.embed_daily_cap:
+                _degraded("embedding", f"daily_cap:{call_type}")
                 return None
             gate = self.provider_gate(ms.embedding_model)
             if gate:
@@ -403,6 +423,7 @@ class ModelDoor:
                 vecs = [normalise(list(_get(d, "embedding"))) for d in (_get(resp, "data") or [])]
             except Exception as e:  # noqa: BLE001
                 err = f"{type(e).__name__}: {str(e)[:300]}"
+                _degraded("embedding", f"error:{call_type}:{type(e).__name__}")
                 self.provider_result(ms.embedding_model, False, err)
                 self._log(call_type, ms.embedding_model, "", "", digest, "", None, False,
                           err, int((time.monotonic() - started) * 1000), None, None,
@@ -410,6 +431,7 @@ class ModelDoor:
                 return None
             self.provider_result(ms.embedding_model, True)
             if len(vecs) != len(texts) or not vecs or not vecs[0]:
+                _degraded("embedding", f"short_reply:{call_type}")
                 return None
             if ms.embedding_dim and any(len(v) != ms.embedding_dim for v in vecs):
                 # audit L3: a vector of the wrong size would be stored under @<dims> and compared with the seed's
@@ -419,8 +441,10 @@ class ModelDoor:
                           int((time.monotonic() - started) * 1000), None, None, None, None, False, False, 1, None)
                 return None
             tin, _ = usage_of(resp)
-            self._log(call_type, ms.embedding_model, "", "", digest, "", None, True, None,
-                      int((time.monotonic() - started) * 1000), tin, 0, None, cost_of(resp), False, False, 1, "stop")
+            logged = self._log(call_type, ms.embedding_model, "", "", digest, "", None, True, None,
+                               int((time.monotonic() - started) * 1000), tin, 0, None, cost_of(resp), False, False, 1,
+                               "stop")
+            _trace_after(call_type, logged)  # T152 (old T016): embeddings are traced too; no text, ever
             return EmbedResult(vecs, f"{ms.embedding_model}@{len(vecs[0])}")
         finally:
             _call_meta.reset(token)
@@ -660,6 +684,11 @@ class ModelDoor:
         req = _request.get()
         meta = _call_meta.get() or {}
         kind = error_kind_of(error) if not ok else None
+        hidden = bool(meta.get("off_record"))  # T154: the row keeps type, model, tokens and cost for the caps; no text,
+        if hidden:                             # no student, no thread
+            system, user, log_text, log_thinking = "", "", "", None
+        else:
+            log_text, log_thinking = text, thinking
         spec = registry.get(call_type)
         if ok and not cached and not fake and cost is None and model != "fake" and not (spec and spec.kind == "embed"):
             _degraded("cost", f"unknown:{model}")  # kept as None (no made-up price), but counted (audit P8)
@@ -671,15 +700,17 @@ class ModelDoor:
                 pass
         call_id = self.store.log_call({
             "created_at": created, "call_type": call_type, "model": model, "effort": effort or None,
-            "system": system, "user": user, "text": text, "thinking": thinking, "ok": int(ok), "error": error,
+            "system": system, "user": user, "text": log_text, "thinking": log_thinking, "ok": int(ok),
+            "error": None if hidden else error,
             "latency_ms": latency_ms, "input_tokens": tin, "output_tokens": tout, "reasoning_tokens": rtok,
             "cost_usd": cost, "cached": int(cached), "fake": int(fake), "attempts": attempts,
-            "request_id": req.request_id if req else None, "route": req.route if req else None,
-            "student_id": meta.get("student_id") or (req.student_id if req else None),
-            "session_id": req.session_id if req else None,
+            "request_id": None if hidden else (req.request_id if req else None), "route": req.route if req else None,
+            "student_id": None if hidden else (meta.get("student_id") or (req.student_id if req else None)),
+            "session_id": None if hidden else (req.session_id if req else None),
             "model_note": note,
-            "sections": json.dumps(meta["sections"], sort_keys=True) if meta.get("sections") else None,
-            "cache_read_tokens": cache_read, "thread_id": meta.get("thread_id"), "turn_id": meta.get("turn_id"),
+            "sections": json.dumps(meta["sections"], sort_keys=True) if meta.get("sections") and not hidden else None,
+            "cache_read_tokens": cache_read, "thread_id": None if hidden else meta.get("thread_id"),
+            "turn_id": None if hidden else meta.get("turn_id"),
             "est_tokens": est, "error_kind": kind,
         })
         result = CallResult(call_id, call_type, model, effort, text, thinking, ok, error, latency_ms, tin, tout, rtok,
@@ -739,9 +770,28 @@ def _litellm_completion() -> Callable[..., Any]:
     return litellm.completion  # looked up per call, so tests can stub litellm.completion
 
 
+def _content_ok() -> bool:
+    """Prompt, reply and thinking text may go to a trace only with FUNDA_TRACE_CONTENT=1 (D015), and never from an
+    off-the-record turn (T154)."""
+    return tracing.content_on() and not off_record()
+
+
+def _trace_after(call_type: str, r: "CallResult | None", structured: bool = False) -> None:
+    """A generation for a call that was not wrapped while it ran (tool rounds, streamed replies, embeddings): model,
+    tokens, cost, latency and outcome, recorded when it ends. No prompt (it isn't kept here). Never raises."""
+    if r is None:
+        return
+    try:
+        with tracing.observe(f"llm.{call_type}", as_type="generation", model=r.model or None, input=None,
+                             metadata={"call_type": call_type, "traced": "after"}) as gen:
+            _trace_result(gen, r, structured)
+    except Exception:  # noqa: BLE001 - tracing must never break a call
+        pass
+
+
 def _messages_in(system: str, user: str) -> Any:
     """What a trace may hold of the prompt: the text only with FUNDA_TRACE_CONTENT=1 (D015), else sizes."""
-    if tracing.content_on():
+    if _content_ok():
         return [{"role": "system", "content": system}, {"role": "user", "content": user}]
     return [{"role": "system", "chars": len(system)}, {"role": "user", "chars": len(user)}]
 
@@ -758,7 +808,7 @@ def _trace_result(gen: Any, r: CallResult, structured: bool) -> None:
         level, message = "WARNING", f"succeeded after {r.attempts} attempts"
     usage = {k: v for k, v in (("input", r.input_tokens), ("output", r.output_tokens),
                                 ("reasoning", r.reasoning_tokens)) if v is not None}
-    content = tracing.content_on()
+    content = _content_ok()
     fields: dict[str, Any] = {
         "model": r.model,
         "output": (r.text if content else {"chars": len(r.text)}) if r.ok else None,
@@ -898,7 +948,14 @@ class StreamCall:
         self.door, self.call_type, self.messages, self.model = door, call_type, messages, model
         self.use_cache, self.fake = use_cache, fake
         self.result: CallResult | None = None
-        self._gen = self._run()
+        self._gen = self._traced_run()
+
+    def _traced_run(self):
+        """T152 (old T016): a streamed reply is traced too, once it ends, or is stopped early."""
+        try:
+            yield from self._run()
+        finally:
+            _trace_after(self.call_type, self.result)
 
     def __iter__(self):
         return (piece for kind, piece in self._gen if kind == "text")

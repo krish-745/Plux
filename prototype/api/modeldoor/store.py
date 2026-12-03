@@ -89,6 +89,17 @@ RATIO_ALPHA = 0.2
 RATIO_BOUNDS = (0.4, 3.0)
 
 
+def _embed_types() -> tuple[str, ...]:
+    """The embedding call types, from the registry's kind (kb_query and kb_rows are embeddings without the prefix)."""
+    from . import registry
+
+    return tuple(sorted(n for n, c in registry.CALLS.items() if c.kind == "embed"))
+
+
+def _in(names: tuple[str, ...]) -> str:
+    return "(" + ", ".join("?" for _ in names) + ")"
+
+
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -170,9 +181,10 @@ class Store:
         """Calls that reached a provider today (UTC): not cached, not fake. Counts toward the daily cap; with a
         student id, that student's calls only (LLM_STUDENT_DAILY_CAP)."""
         today = now_iso()[:10]
+        emb = _embed_types()  # embeddings have their own cap (memory-architecture-v2 §3); by kind, so kb_* too (T156)
         q = ("SELECT COUNT(*) FROM llm_calls WHERE substr(created_at,1,10)=? AND cached=0 AND fake=0 AND attempts>0 "
-             "AND call_type NOT LIKE 'embed%'")  # embeddings have their own cap (memory-architecture-v2 §3)
-        args: list[Any] = [today]
+             f"AND call_type NOT IN {_in(emb)}")
+        args: list[Any] = [today, *emb]
         if student_id:
             q += " AND student_id=?"
             args.append(student_id)
@@ -182,10 +194,35 @@ class Store:
 
     def embed_calls_today(self) -> int:
         today = now_iso()[:10]
+        emb = _embed_types()
         with self._lock:
             (n,) = self._db.execute("SELECT COUNT(*) FROM llm_calls WHERE substr(created_at,1,10)=? AND fake=0 "
-                                    "AND attempts>0 AND call_type LIKE 'embed%'", (today,)).fetchone()
+                                    f"AND attempts>0 AND call_type IN {_in(emb)}", (today, *emb)).fetchone()
         return int(n)
+
+    def students_today(self, limit: int = 5) -> list[dict[str, Any]]:
+        """T156: the students with the most real calls today, counted as LLM_STUDENT_DAILY_CAP counts them (the same
+        filters as real_calls_today with a student id). Off-the-record calls keep no student, so they never show."""
+        today = now_iso()[:10]
+        emb = _embed_types()
+        with self._lock:
+            rows = self._db.execute(
+                "SELECT student_id, COUNT(*) AS calls FROM llm_calls WHERE substr(created_at,1,10)=? AND cached=0 "
+                f"AND fake=0 AND attempts>0 AND call_type NOT IN {_in(emb)} AND student_id IS NOT NULL "
+                "GROUP BY student_id ORDER BY COUNT(*) DESC, student_id LIMIT ?", (today, *emb, limit)).fetchall()
+        return [{"student_id": r["student_id"], "calls": int(r["calls"])} for r in rows]
+
+    def spend_today(self) -> dict[str, float]:
+        """T156: today's dollars by call kind. A cache hit and a fake call log 0.0; an unpriced call logs NULL (counted
+        in summary_today's unpriced_calls and in degraded `cost`), so this is a floor when any call is unpriced."""
+        today = now_iso()[:10]
+        emb = _embed_types()
+        with self._lock:
+            row = self._db.execute(
+                f"SELECT COALESCE(SUM(CASE WHEN call_type IN {_in(emb)} THEN 0 ELSE cost_usd END),0) AS chat, "
+                f"COALESCE(SUM(CASE WHEN call_type IN {_in(emb)} THEN cost_usd ELSE 0 END),0) AS embed "
+                "FROM llm_calls WHERE substr(created_at,1,10)=?", (*emb, *emb, today)).fetchone()
+        return {"chat": float(row["chat"]), "embed": float(row["embed"])}
 
     def forget_student(self, student_id: str) -> dict[str, int]:
         """Part 3 §3.6 step 6: blank the content of the student's logged calls (the cost numbers stay) and delete

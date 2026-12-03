@@ -1,0 +1,3 @@
+{"id": "M01", "lane": "main", "kind": "fact_30_messages", "history": {"first": "my end-sem exam is on 12 December", "filler_turns": 30}, "message": "when is my exam again?", "expect": {"says_all": ["12 December"]}}
+{"id": "M02", "lane": "main", "kind": "after_fold", "history": {"first": "you promised to quiz me on pointers on Friday", "filler_tokens": 40000}, "message": "what did you promise me?", "expect": {"says_all": ["pointers", "Friday"]}}
+{"id": "M03", "lane": "main", "kind": "returning", "history": {"session_1": ["we worked on 2D arrays and I got stuck on pointer arithmetic"], "gap_days": 4}, "message": "hi", "expect": {"says_all": ["last time"]}}
