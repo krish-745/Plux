@@ -6,6 +6,7 @@ Categories:
   words       the message shares words with the memory (word match should already work)
   paraphrase  the same idea in other words, no shared content word
   hinglish    romanised Hindi / Hinglish against English memories
+  hindi       romanised Hindi (and two in Devanagari) with no English content word, against English memories
   offtopic    a message no memory answers (gold empty): anything pulled is noise in the prompt
 Duplicate pairs (for MEMORY_DUP_COS): a new candidate against a live row, same type; dup=True if it restates or updates
 the same fact (memory_store.save should nominate it), False if it is a different fact of the same type.
@@ -146,6 +147,21 @@ PROBES = [
     ("P3", "offtopic", "what is a grid system in layout?", []),
     ("P3", "offtopic", "thanks, that helped", []),
     ("P3", "offtopic", "explain Fitts's law with an example", []),
+    # ---- hindi: no English content word. Appended last so the indices (and the held-out halves) of the probes above
+    # do not move. Ten romanised, then two in Devanagari (fts_query keeps ASCII words only, so those two can only be
+    # found by meaning).
+    ("P1", "hindi", "shaam ke baad hi padhai hoti hai, subah kaksha mein nikal jaati hai", ["a1"]),
+    ("P1", "hindi", "chhote bachchon ko shanivar ki subah padhata hoon", ["a10"]),
+    ("P1", "hindi", "praman dekhkar thakan hoti hai, udaaharan hal karke seekhna pasand hai", ["a9"]),
+    ("P2", "hindi", "mujhe kathin baatein apni bhasha mein samjhaoge toh jaldi samajh aati hain", ["b7"]),
+    ("P2", "hindi", "har paath ke turant baad chhoti si jaanch chahiye", ["b11"]),
+    ("P2", "hindi", "ghadi ki sui bhaagti hai toh aakhiri sawaal jaldbaazi mein chhoot jaate hain", ["b12"]),
+    ("P2", "hindi", "naukri na mile toh aage padhai ka ek raasta khula rakha hai", ["b6"]),
+    ("P3", "hindi", "kaagaz par naksha banata hoon aur uski tasveer kheench leta hoon", ["c4"]),
+    ("P3", "hindi", "kuch banakar seekhta hoon, sidhaant padhkar nahi", ["c2"]),
+    ("P3", "hindi", "raat ko mera dimaag sabse tez chalta hai", ["c11"]),
+    ("P1", "hindi", "छात्रावास का जाल रात ग्यारह बजे के बाद चला जाता है", ["a7"]),
+    ("P2", "hindi", "मैं रविवार को परिवार की दुकान संभालता हूँ", ["b5"]),
 ]
 
 # (persona, live memory id, candidate (type, description, body), dup?)
