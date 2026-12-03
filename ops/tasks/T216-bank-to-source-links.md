@@ -1,0 +1,23 @@
+---
+id: T216
+type: task
+owner: product-lead
+status: open
+stream: 4
+approver: tech-lead
+links: [T208, T212, T210, DSY-01, 04b]
+assigned_by: product-lead
+updated: 2026-12-03
+---
+# T216: Every bank item gets a teaching source, and reverse sourcing for held items
+
+**Why:** 3,010 of 14,629 served items (20.6%) have no note or resource on any tested skill; only 1,635 carry a direct link (gap report 2026-12-03, gap 4). DSY-01 (03e:56) needs a "learn this first" link on every item.
+
+**Do:**
+1. For each item (question, MCQ, PYQ, exercise, pset item, mock item, Studio prompt) store `teaching_sources[]`: source id, provenance (`internal`, `external_by_skill`, `external_by_search`), confidence, page or span when known. Internal notes first; then external by skill id; then hybrid search over T212's chunks (04b:188).
+2. **Reverse sourcing:** for the served-completeness quarantine (no key or solution; `kg/gates/served_completeness_quarantine.json` on the bank branches) and G1 figure-held items, search held sources (V2 psets and exams carry solutions) for the item's origin and record a candidate fix. Candidates go to the T208 human review queue and the release gates; a match never marks an item verified.
+3. Exam and pset text stays local; matching runs on this machine.
+
+**Check first:** `evals/teaching_links.py`: per graph and item source, the share of items with a teaching source by provenance, plus a 50-item spot-check set where a judge confirms the source teaches the item (judge agreement reported).
+
+**Done when:** every served item has ≥ 1 teaching source or is on a named exception list, the spot-check passes the agreed bar, and candidate fixes are in the T208 queue.

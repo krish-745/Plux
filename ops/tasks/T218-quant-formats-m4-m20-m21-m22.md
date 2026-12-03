@@ -1,0 +1,20 @@
+---
+id: T218
+type: task
+owner: product-lead
+status: open
+stream: 5
+approver: tech-lead
+links: [T217, T039, T173, M4, M20, M21, M22, MOCK-01]
+assigned_by: product-lead
+updated: 2026-12-03
+---
+# T218: Quant formats: GRE quant mock (M4), Arena sprint (M21), Studio market making and proofs (M20, M22)
+
+**Why:** the Quant mock blueprint exists (`bank/mocks/blueprints/goal_quant.json`), but no GRE quant paper uses the 100-item selector (`bank/families/gre_quant/select.py`), M21 lives only inside the mock, and M20 and M22 aren't standalone Studio tasks (gap report 2026-12-03, gap 5; 03g:63-65, :91; 03:96).
+
+**Do:** add a GRE quant blueprint and route for M4 and a quant-interview format; serve the M21 80-in-8 sprint as an Arena pool; publish M20 market-making scenarios and M22 proof problems as Studio tasks; after any mock, show each wrong item's teaching source from T216 (MOCK-01). Wire the Quant defaults (03g:91) through goal YAML and config, the planner and the to-do generator.
+
+**Check first:** API tests for each format (blueprint shape, timing, grading), and the full Quant journey and cohort150 quant cards in `evals/students/` run end to end.
+
+**Done when:** those tests and cards pass on the integration branch.

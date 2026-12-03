@@ -1,0 +1,20 @@
+---
+id: T213
+type: task
+owner: product-lead
+status: open
+stream: 4
+approver: tech-lead
+links: [T126, T211, D014, D016, SCO-15]
+assigned_by: product-lead
+updated: 2026-12-03
+---
+# T213: External material for ME, Econ, common and GATE core
+
+**Why:** ME, Econ and common have no `ext/` tree at all (gap report 2026-12-03, gap 3), though `C_Core_Mech` (3,059 PDFs) is the biggest External folder; 950 of their served items have no teaching source. The V2 zip adds GATE CE, CH, EE and EC (`H_Core_Engg`, 3,059 files) and more Core Mech (191 + 218 manual).
+
+**Do:** build `kg/me/ext`, `kg/econ/ext`, `kg/common/ext` with the same `pipeline/ext_apply.py` path the cs, design and founder trees use: C_Core_Mech (both zips) → me; A5 finance, B2 statistics, V2 F2 econometrics and G4 Indian economy → econ; engineering maths (C1, V2 H2), communication (A7) → common. Map `H_Core_Engg` H3-H21 to the graph D016 and T126 name for core branches (ask the tech lead if none; don't invent a graph). Tag skills under D016's four-skill cap (`kg/ext.py:17,60-61`); move the ~46 Core Mech files now in cs only if the tech lead agrees.
+
+**Check first:** `kg/tests/test_ext_trees.py`: each of me, econ, common has `ext/sources.json` and resources whose `covers` point to real skill ids in that graph; every row passes T211's registry test.
+
+**Done when:** the test passes, T210 shows non-zero held and linked counts for me, econ and common, and the share of their items with no teaching source drops (before: common 564, econ 225, me 161).

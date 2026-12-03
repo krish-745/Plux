@@ -1,0 +1,20 @@
+---
+id: T215
+type: task
+owner: product-lead
+status: open
+stream: 4
+approver: tech-lead
+links: [T203, T208, T123]
+assigned_by: product-lead
+updated: 2026-12-03
+---
+# T215: Ingest the internal "More Data" zip (notes, slides, books, tutorials, PYQs)
+
+**Why:** `More Data(Internal).zip` adds 9,949 files in the same layout as `Structured Raw Data(Internal)`. About 600 are teaching material: Notes 288, Lecture_Slides 235, Books 42, Tutorials 58, PYQ 44, Assignments 7. They fill courses with no notes (T203 §3) and add past papers.
+
+**Do:** run them through the existing internal notes and bank pipelines (same OCR rules: exam and PYQ files never leave the machine). Skip ME3101's 8,600 Code_and_Data files and the 393 lab and code files (not teaching text). Hold the 23 `review=yes` files (listed in the gap report §4) until a person checks them in the T208 queue. Run the anonymity check on everything derived (institute and people's names).
+
+**Check first:** a test that the notes count per course rises for every course the zip covers, no `review=yes` file is loaded, and new PYQ items pass G1 and the served-completeness quarantine like any bank version.
+
+**Done when:** the test passes, T203 §3's notes-gap list shrinks (before/after counts in the ticket), and new PYQ items ship in a bank version through the release gates.

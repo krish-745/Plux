@@ -1,0 +1,20 @@
+---
+id: T211
+type: task
+owner: product-lead
+status: open
+stream: 4
+approver: tech-lead
+links: [T124, T210, T212, D016]
+assigned_by: product-lead
+updated: 2026-12-03
+---
+# T211: Archive identity and licence on every held external file
+
+**Why:** `kg/<g>/ext/sources.json` keeps a sha256 and a label but no zip path, licence or doc type (`pipeline/ext_apply.py:76-84`), so only 15 of 6,675 zip files can be traced to a held source (gap report 2026-12-03, gap 2). The two new zips carry full manifests (`More Data V2/_index/manifest.csv`: path, field, sub_area, doc_type, licence_id, status, nc, attribution, sha256, skills).
+
+**Do:** add `archive` (zip name), `archive_path`, `doc_type`, `licence_id`, `status` (`ship`/`ship_nc`/`link`), `attribution`, `sub_area` to each source row. Fill by sha256: hash the first zip's External members by streaming (`zipfile`, no full extract) and join; take V2 fields from its manifest. Never print file contents. Existing rows keep their ids.
+
+**Check first:** `kg/tests/test_ext_registry.py`: every row in `kg/*/ext/sources.json` has a sha256, an archive path that exists in the zip index, and a licence; `ship_nc` rows carry `nc: true`; `link` rows have no stored text.
+
+**Done when:** the test passes on all graphs, and T210 reports archive → held matched by sha256 instead of by name.
