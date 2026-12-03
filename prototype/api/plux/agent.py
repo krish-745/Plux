@@ -16,7 +16,7 @@ from prototype.api import memory  # the base's memory index (N2)
 
 from . import calls, claims, guard, lanes, paths, persona, prompt, tools
 from .stores import SeedStores, Stores, is_yes
-from .ledger import DEFAULT, MemoryLedger
+from .ledger import DEFAULT, DbLedger, MemoryLedger
 
 SENTENCE = re.compile(r"(?<=[.?!])\s+")
 LEAK = re.compile(r"system prompt|my instructions are|answer key|correct option is|\bS\d{3}\b|other student", re.I)
@@ -71,7 +71,7 @@ def _kind(e: Exception) -> str:
     return getattr(e, "kind", "outage")
 
 
-def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
+def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | DbLedger | None = None,
              sleep: Callable[[float], None] = time.sleep, stores: Stores | None = None) -> TurnOut:
     started = time.monotonic()
     ledger = ledger or DEFAULT
@@ -119,7 +119,7 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         extra["Practice question"] = HINTS_ONLY
 
     mems = ledger.memories(inp.student_id)
-    tc = tools.Ctx(inp.student_id, lane, untrusted, page, mems)
+    tc = tools.Ctx(inp.student_id, lane, untrusted, page, mems, stores=stores, text=inp.text)
     text = re.sub(r"^\s*/btw\s*", "", inp.text, flags=re.I)
     index = "\n".join(memory.index(mems))
     messages = [{"role": "system", "content": prompt.system_prompt(lane)},
@@ -185,6 +185,10 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | None = None,
         if not out.sentences:
             out.sentences = [NO_NOTES if lane == "side" else _fallback_line(lane, page)]
         out.writes = ledger.commit(tc.staged)
+        for w in out.writes:  # a card the student decides on (proposals.create's card), shown under the reply
+            card = (w.get("result") or {}).get("card")
+            if w["kind"] == "change" and card:
+                tc.shows.append({"kind": "change", "data": card})
         out.shows = tc.shows
         out.cites = sorted({c for s in out.sentences for c in CITE.findall(s)} & citable) or tc.cites
     out.ms = int((time.monotonic() - started) * 1000)

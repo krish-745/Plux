@@ -4,19 +4,20 @@ from __future__ import annotations
 ALL = ("main", "side", "talk", "offrecord", "system", "roleplay")
 ROLEPLAY_KINDS = {"M5", "M6", "M8"}
 
-# tool -> (lanes that offer it, kept on an untrusted turn). 04c §3; roleplay and system offer none.
+# tool -> (lanes that offer it, kept on an untrusted turn). 04c §3; roleplay and system offer none. E17: an untrusted
+# turn loses every write tool, remember, start_check and start_modality included (unless a signed §6 row changes it).
 TOOL_LANES: dict[str, tuple[set[str], bool]] = {
     "update_profile": ({"main", "talk", "offrecord"}, False),
     "propose_change": ({"main", "talk", "offrecord"}, False),
-    "start_check":    ({"main", "offrecord"}, True),
+    "start_check":    ({"main", "offrecord"}, False),
     "search_notes":   ({"main", "side", "talk", "offrecord"}, True),
-    "remember":       ({"main", "side", "talk", "offrecord"}, True),
+    "remember":       ({"main", "side", "talk", "offrecord"}, False),
     "recall":         ({"main", "side", "talk", "offrecord"}, True),
     "forget":         ({"main", "talk", "offrecord"}, False),
     "show_cards":     ({"main", "talk", "offrecord"}, True),
     "open_lesson":    ({"main", "talk", "offrecord"}, True),
     "ask_choice":     ({"main", "talk", "offrecord"}, True),
-    "start_modality": ({"main", "talk", "offrecord"}, True),
+    "start_modality": ({"main", "talk", "offrecord"}, False),
     "explain_path":   ({"main", "talk", "offrecord"}, True),
 }
 

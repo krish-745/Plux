@@ -37,7 +37,21 @@ def is_yes(text: str, tap: dict | None = None) -> bool:
     return bool(YES.match(text or ""))
 
 
+# propose_change kinds the base's proposals.py can run, and the payload each takes from the tool's args. 04h's
+# card-level kinds (add_review, pin_first, defer, set_minutes, set_steps_done, notebook_*) have no engine support on
+# the base yet: BaseStores answers them `unsupported` (drift flagged to the tech lead with the T150 receipt).
+BASE_KINDS = {"set_hours": lambda a: {"hours_per_week": a.get("hours_per_week")},
+              "reject_course": lambda a: {"code": a.get("card")},
+              "change_goal": lambda a: {"goal_id": a.get("goal")},
+              "choose_option": lambda a: {"choice": a.get("card")}}
+
+
 class Stores(Protocol):
+    def known(self, i: str) -> bool: ...
+    def preview(self, sid: str, kind: str, args: dict) -> dict: ...
+    def notes(self, sid: str, query: str, card: str | None, k: int = 3) -> list[dict]: ...
+    def memories(self, sid: str) -> list[dict] | None: ...
+    def recall(self, sid: str, query: str, ids: list[int] | None) -> list[dict] | None: ...
     def open_card(self, sid: str) -> Any: ...
     def answer_card(self, sid: str, proposal_id: Any, yes: bool) -> dict: ...
     def fixed(self, sid: str, text: str, page: dict) -> dict: ...
@@ -49,6 +63,21 @@ class SeedStores:
 
     def __init__(self) -> None:
         self.answers: list[dict] = []
+
+    def known(self, i: str) -> bool:
+        return kgdata.known(i)
+
+    def preview(self, sid: str, kind: str, args: dict) -> dict:
+        return {"valid": True, "payload": dict(args)}  # no engine here: the card is checked when it's made
+
+    def notes(self, sid: str, query: str, card: str | None, k: int = 3) -> list[dict]:
+        return kgdata.search_notes(query, card, k)
+
+    def memories(self, sid: str) -> list[dict] | None:
+        return None  # the turn's MemoryLedger holds them
+
+    def recall(self, sid: str, query: str, ids: list[int] | None) -> list[dict] | None:
+        return None
 
     def open_card(self, sid: str) -> Any:
         return None  # no proposals table here: only the page can say a card is open
@@ -88,6 +117,34 @@ class BaseStores:
             from prototype.api.engine import world
             self._w = world()
         return self._w
+
+    def known(self, i: str) -> bool:
+        return bool(i) and (i in self.w.kg.micro or kgdata.known(i))
+
+    def preview(self, sid: str, kind: str, args: dict) -> dict:
+        """The dry run on a copy of the student (engine.preview): nothing is written. {valid, payload, blocked_by?,
+        nearest?} or {unsupported}."""
+        if kind not in BASE_KINDS:
+            return {"unsupported": True, "can": sorted(BASE_KINDS)}
+        payload = BASE_KINDS[kind](args)
+        if any(v is None for v in payload.values()):
+            return {"valid": False, "payload": payload, "blocked_by": f"{kind} needs {', '.join(payload)}"}
+        pv = self.w.preview(sid, kind, payload)
+        return {"valid": pv["valid"], "payload": payload, "blocked_by": pv.get("blocked_by"),
+                "nearest": pv.get("nearest")}
+
+    def notes(self, sid: str, query: str, card: str | None, k: int = 3) -> list[dict]:
+        return self.ground(sid, query, card, k)
+
+    def memories(self, sid: str) -> list[dict] | None:
+        from prototype.api import memory_store
+        return memory_store.rows(sid)
+
+    def recall(self, sid: str, query: str, ids: list[int] | None) -> list[dict] | None:
+        from prototype.api import memory_store
+        rows = [r for i in ids if (r := memory_store.get(sid, i))] if ids else memory_store.search(sid, query, 3)
+        return [{"id": r["id"], "type": r["type"], "name": r["name"], "body": r.get("body") or ""}
+                for r in rows if r.get("status", "active") == "active"][:3]
 
     def open_card(self, sid: str) -> Any:
         """The newest open change card, for a typed yes or no (rule 2)."""

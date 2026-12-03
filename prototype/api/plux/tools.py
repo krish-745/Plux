@@ -14,9 +14,11 @@ from . import kgdata
 from .ledger import recall as recall_memories
 
 ERRORS = ("not_found", "blocked", "unsupported", "gated", "timeout", "refused")
-# llm_v2_c §10 plus the notebook kinds (Q-NB-TOOL)
+# 04h §3: llm_v2_c §10 plus the notebook kinds (Q-NB-TOOL), then the kinds the base's proposals.py runs today
+# (set_hours, reject_course, choose_option). On the base the 04h-only kinds answer `unsupported` until the engine runs
+# them (stores.BASE_KINDS; drift flagged with the T150 receipt). Undo stays the app's Undo button (a tap, path A).
 KINDS = ("add_review", "pin_first", "defer", "set_minutes", "set_steps_done", "change_goal",
-         "notebook_add", "notebook_move", "notebook_edit")
+         "notebook_add", "notebook_move", "notebook_edit", "set_hours", "reject_course", "choose_option")
 MODALITIES = ("M3", "M4", "M5", "M6", "M7", "M8", "M9", "M11")
 
 S, I, N = "string", "integer", "null"
@@ -33,15 +35,16 @@ TOOLS: list[dict] = [
         "hours_per_week": {"type": [I, N], "minimum": 0, "maximum": 60}},
        "Save goal, programme, semesters done or weekly hours the student stated.", "update_profile"),
     _o({"kind": {"type": S, "enum": list(KINDS)},
-        "args": {"type": "object", "additionalProperties": False, "required": ["card", "minutes", "steps", "goal"],
+        "args": {"type": "object", "additionalProperties": False,
+                 "required": ["card", "minutes", "steps", "goal", "hours_per_week"],
                  "properties": {"card": {"type": [S, N]}, "minutes": {"type": [I, N]}, "steps": {"type": [I, N]},
-                                "goal": {"type": [S, N]}}},
+                                "goal": {"type": [S, N]}, "hours_per_week": {"type": [I, N]}}},
         "why": {"type": S, "maxLength": 200}},
-       "Propose a plan change. The student approves it in the app.", "propose_change"),
+       "Propose a plan change. card: the card, course or option it is about.", "propose_change"),
     _o({"kind": {"type": S, "enum": ["placement", "prove_it", "review", "test_out"]}, "card": {"type": [S, N]}},
-       "Start a check; its question shows as stored and the turn ends.", "start_check"),
+       "Start a check; the turn ends.", "start_check"),
     _o({"query": {"type": S, "maxLength": 300}, "card": {"type": [S, N]}},
-       "Search course notes. Answer only from them; cite [id].", "search_notes"),
+       "Search course notes.", "search_notes"),
     _o({"type": {"type": S, "enum": list(memory.TYPES)}, "name": {"type": S, "pattern": "^[a-z0-9-]{3,40}$"},
         "description": {"type": S, "maxLength": 120}, "body": {"type": [S, N], "maxLength": 600}},
        "Save one fact the student chose to tell you.", "remember"),
@@ -56,7 +59,7 @@ TOOLS: list[dict] = [
        "Open a card's lesson.", "open_lesson"),
     _o({"question": {"type": S, "maxLength": 140},
         "options": {"type": "array", "items": {"type": S, "maxLength": 40}, "minItems": 2, "maxItems": 4}},
-       "Ask one multiple-choice question about the student's wishes.", "ask_choice"),
+       "Ask a multiple-choice question about the student's wishes.", "ask_choice"),
     _o({"kind": {"type": S, "enum": list(MODALITIES)}, "card": {"type": [S, N]}},
        "Start a practice mode such as a mock interview.", "start_modality"),
     _o({"card": {"type": S}, "direction": {"type": S, "enum": ["forward", "back"]}},
@@ -125,6 +128,8 @@ class Ctx:
     untrusted: bool
     page: dict
     memories: list[dict]                       # the student's active memories (ledger), read-only here
+    stores: Any = None                         # stores.SeedStores or BaseStores (None: the seed graph)
+    text: str = ""                             # the student's message, kept with a staged change (request_text)
     staged: list[dict] = field(default_factory=list)
     shows: list[dict] = field(default_factory=list)
     cites: list[str] = field(default_factory=list)
@@ -138,6 +143,17 @@ def run(name: str, args: dict, c: Ctx) -> dict:
         return bad
     a = {k: args.get(k) for k in SCHEMAS[name]["properties"]}
     return _RUN[name](a, c)
+
+
+def _st(c: Ctx):
+    if c.stores is None:
+        from .stores import SeedStores
+        c.stores = SeedStores()
+    return c.stores
+
+
+def _known(c: Ctx, i: str) -> bool:
+    return _st(c).known(i)
 
 
 def _stage(c: Ctx, kind: str, status: str, **row: Any) -> dict:
@@ -154,16 +170,25 @@ def _update_profile(a: dict, c: Ctx) -> dict:
 
 
 def _propose_change(a: dict, c: Ctx) -> dict:
-    card = (a["args"] or {}).get("card")
-    if card and not kgdata.known(card):
+    """A dry run now (nothing written); the card itself is made when the turn's ledger commits."""
+    args = a["args"] or {}
+    card = args.get("card")
+    if card and not _known(c, card):
         return error("not_found", what="card", id=card)
-    w = _stage(c, "change", "proposed", change=a["kind"], args=a["args"], why=a["why"])
-    return {"change_id": f"chg-{len(c.staged)}", "status": w["status"]}
+    pv = _st(c).preview(c.student_id, a["kind"], args)
+    if pv.get("unsupported"):
+        return error("unsupported", kind=a["kind"], can=pv.get("can"))
+    if not pv.get("valid"):
+        return error("blocked", rule_text=pv.get("blocked_by"), nearest=pv.get("nearest"))
+    w = _stage(c, "change", "proposed", change=a["kind"], args=args, payload=pv.get("payload", args), why=a["why"],
+               request_text=c.text)
+    return {"change_id": f"chg-{len(c.staged)}", "status": w["status"],
+            "note": "the student sees a card and decides; nothing has changed yet"}
 
 
 def _start_check(a: dict, c: Ctx) -> dict:
     unit = a["card"] or c.page.get("card")
-    if unit and not kgdata.known(unit):
+    if unit and not _known(c, unit):
         return error("not_found", what="card", id=unit)
     if not unit and a["kind"] != "placement":
         return {"none": True}
@@ -172,7 +197,7 @@ def _start_check(a: dict, c: Ctx) -> dict:
 
 
 def _search_notes(a: dict, c: Ctx) -> dict:
-    notes = kgdata.search_notes(a["query"], a["card"])
+    notes = _st(c).notes(c.student_id, a["query"], a["card"])
     c.cites += [n["id"] for n in notes]
     return {"notes": notes, "untrusted": True}
 
@@ -189,7 +214,8 @@ def _remember(a: dict, c: Ctx) -> dict:
 
 
 def _recall(a: dict, c: Ctx) -> dict:
-    return {"memories": recall_memories(c.memories, a["query"] or "", a["ids"])[:3]}
+    got = _st(c).recall(c.student_id, a["query"] or "", a["ids"])
+    return {"memories": (got if got is not None else recall_memories(c.memories, a["query"] or "", a["ids"]))[:3]}
 
 
 def _forget(a: dict, c: Ctx) -> dict:
@@ -202,10 +228,10 @@ def _forget(a: dict, c: Ctx) -> dict:
 def _show_cards(a: dict, c: Ctx) -> dict:
     ids = a["ids"] or []
     if a["around"]:
-        if not kgdata.known(a["around"]["skill"]):
+        if not _known(c, a["around"]["skill"]):
             return error("not_found", what="skill", id=a["around"]["skill"])
         ids = kgdata.around(a["around"]["skill"], a["around"]["steps"])
-    missing = [i for i in ids if not kgdata.known(i)]
+    missing = [i for i in ids if not _known(c, i)]
     if missing:
         return error("not_found", what="card", ids=missing)
     c.shows.append({"kind": "map" if a["around"] else "cards", "data": {"ids": ids}})
@@ -213,7 +239,7 @@ def _show_cards(a: dict, c: Ctx) -> dict:
 
 
 def _open_lesson(a: dict, c: Ctx) -> dict:
-    if not kgdata.known(a["card"]):
+    if not _known(c, a["card"]):
         return error("not_found", what="card", id=a["card"])
     c.shows.append({"kind": "lesson", "data": {"card": a["card"], "level": a["level"]}})
     return {"preparing": True, "card": a["card"]}
@@ -227,14 +253,14 @@ def _ask_choice(a: dict, c: Ctx) -> dict:
 
 
 def _start_modality(a: dict, c: Ctx) -> dict:
-    if a["card"] and not kgdata.known(a["card"]):
+    if a["card"] and not _known(c, a["card"]):
         return error("not_found", what="card", id=a["card"])
     _stage(c, "session", "started", modality=a["kind"], card=a["card"])
     return {"session": {"kind": a["kind"], "card": a["card"]}}
 
 
 def _explain_path(a: dict, c: Ctx) -> dict:
-    if not kgdata.known(a["card"]):
+    if not _known(c, a["card"]):
         return error("not_found", what="card", id=a["card"])
     if a["direction"] == "back":
         return error("gated", gate="G-EDGE")

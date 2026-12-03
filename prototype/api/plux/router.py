@@ -11,6 +11,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from .agent import TurnIn, run_turn
+from .ledger import DbLedger
 from .stores import BaseStores
 
 router = APIRouter(prefix="/api/plux", tags=["plux"])
@@ -53,7 +54,7 @@ def events(body: TurnBody) -> Iterator[str]:
     ctx = {"page": body.page, "btw": body.lane == "side", **({"tap": body.tap} if body.tap else {})}
     try:
         out = run_turn(TurnIn(student_id=body.student_id, text=body.text, context=ctx, lane=body.lane,
-                              session_id=body.session_id), stores=BaseStores())
+                              session_id=body.session_id), stores=(st := BaseStores()), ledger=DbLedger(st))
     except Exception:  # noqa: BLE001 - never an error after the stream opens
         yield _ev("text", delta="I'll have that in a moment. Ask me again.")
         yield _ev("done", turn_id=None, lane=body.lane or "main", cites=[], fallback=True)

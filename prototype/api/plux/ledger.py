@@ -54,3 +54,56 @@ class MemoryLedger:
 
 
 DEFAULT = MemoryLedger()
+
+
+def card_reason(kind: str, payload: dict, why: str | None) -> str:
+    """The card's words come from code (E1: code owns every number); the model's `why` only for a kind code can't say."""
+    p = payload or {}
+    said = {"set_hours": lambda: f"your weekly hours are now {p.get('hours_per_week'):g}",
+            "reject_course": lambda: f"{p.get('code')} comes out of your plan",
+            "change_goal": lambda: f"your goal becomes {p.get('goal_id')}",
+            "choose_option": lambda: f"you take option {p.get('choice')}"}.get(kind)
+    try:
+        return said() if said else (why or kind.replace("_", " "))
+    except (TypeError, ValueError):
+        return why or kind.replace("_", " ")
+
+
+class DbLedger:
+    """The app's ledger (B-2a.7): a turn's staged writes go to the base's stores in one database transaction, so a
+    failure part-way leaves none of them. The base's modules share one thread-local connection (db.cursor), so their
+    own transactions nest inside this one as savepoints.
+
+    change -> proposals.create (the card the student decides on); memory -> memory_store.save (the gate runs again)
+    or forget.forget. profile, check and session writes come with B-2a.5."""
+
+    def __init__(self, stores: Any) -> None:
+        self.stores = stores
+
+    def memories(self, student_id: str) -> list[dict]:
+        return self.stores.memories(student_id) or []
+
+    def commit(self, writes: list[dict]) -> list[dict]:
+        if not writes:
+            return []
+        from prototype.api import db
+        out: list[dict] = []
+        with db.cursor() as cur, cur.connection.transaction():
+            for w in writes:
+                out.append({**w, "result": self._one(w)})
+        return out
+
+    def _one(self, w: dict) -> dict:
+        from prototype.api import forget, memory_store, proposals
+        sid = w["student_id"]
+        if w["kind"] == "change":
+            return proposals.create(self.stores.w, sid, w["change"], w["payload"], origin="student_request",
+                                    reason=card_reason(w["change"], w["payload"], w.get("why")),
+                                    request_text=w.get("request_text") or "")
+        if w["kind"] == "memory" and w["status"] == "forgotten":
+            return {"forgotten": forget.forget(sid, int(w["id"]))}
+        if w["kind"] == "memory":
+            cand = {k: w.get(k) for k in ("type", "name", "description", "body")}
+            row, why = memory_store.save(sid, cand, origin="stated", untrusted=w["status"] == "proposed")
+            return {"saved": bool(row), "why": why, "id": (row or {}).get("id")}
+        return {"status": "not_built", "kind": w["kind"]}

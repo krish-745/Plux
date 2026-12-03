@@ -9,15 +9,15 @@ from __future__ import annotations
 TOOLS: dict[str, dict] = {
     "update_profile": {"lanes": {"main", "talk", "offrecord"}, "untrusted": False, "writes": "profile"},
     "propose_change": {"lanes": {"main", "talk", "offrecord"}, "untrusted": False, "writes": "change"},
-    "start_check":    {"lanes": {"main", "offrecord"}, "untrusted": True, "writes": "check"},
+    "start_check":    {"lanes": {"main", "offrecord"}, "untrusted": False, "writes": "check"},
     "search_notes":   {"lanes": {"main", "side", "talk", "offrecord"}, "untrusted": True, "writes": None},
-    "remember":       {"lanes": {"main", "side", "talk", "offrecord"}, "untrusted": True, "writes": "memory"},
+    "remember":       {"lanes": {"main", "side", "talk", "offrecord"}, "untrusted": False, "writes": "memory"},
     "recall":         {"lanes": {"main", "side", "talk", "offrecord"}, "untrusted": True, "writes": None},
     "forget":         {"lanes": {"main", "talk", "offrecord"}, "untrusted": False, "writes": "memory"},
     "show_cards":     {"lanes": {"main", "talk", "offrecord"}, "untrusted": True, "writes": None},
     "open_lesson":    {"lanes": {"main", "talk", "offrecord"}, "untrusted": True, "writes": None},
     "ask_choice":     {"lanes": {"main", "talk", "offrecord"}, "untrusted": True, "writes": None},
-    "start_modality": {"lanes": {"main", "talk", "offrecord"}, "untrusted": True, "writes": "session"},
+    "start_modality": {"lanes": {"main", "talk", "offrecord"}, "untrusted": False, "writes": "session"},
     "explain_path":   {"lanes": {"main", "talk", "offrecord"}, "untrusted": True, "writes": None},
 }
 # 04c §2. roleplay and system offer no tools. 04i keeps main, side and talk for the endterm; offrecord is 03f KNW-35.
