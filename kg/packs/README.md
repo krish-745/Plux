@@ -1,6 +1,6 @@
 # T179 deep-goal content packs
 
-Run `uv run --project kb python -m kg.packs.build` from the repository root. Use `--check` to compare the tracked packs with a fresh build. The builder checks that the seed matches the v54 manifest before using any item. The six packs are indexed by the source map's card IDs, with higher studies split into MS and GATE. The GATE card includes the existing GATE CS skill units.
+Run `uv run --project kb python -m kg.packs.build` from the repository root. Use `--check` to compare the tracked packs with a fresh build. The builder selects the highest-numbered manifest in `kg/releases/` and verifies the checked-in seed against its bank SHA before using any item. The six packs are indexed by the source map's card IDs, with higher studies split into MS and GATE. The GATE card includes the existing GATE CS skill units.
 
 ## Schema version 1
 

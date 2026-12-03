@@ -1,6 +1,6 @@
 {
-  "bank_sha": "e3f42658086f90dcd4f800dc0f63debb6269661fcf4b075904160bacc222d936",
-  "bank_version": 54,
+  "bank_sha": "0c03bb2c1578942bb220a96e46a4418685116efb84c9e23f2a0c638d01ff439d",
+  "bank_version": 55,
   "cards": {
     "customer_interviews": {
       "declared_proof": "known",
@@ -854,7 +854,7 @@
       }
     ],
     "reason": "The original checked section exists; the full staged studio mock has unverified practice steps.",
-    "selection": "generated_v54_only",
+    "selection": "generated_v55_only",
     "status": "deferred"
   },
   "schema_version": 1,
