@@ -65,6 +65,7 @@ The first comparison had intermittent embedding failures (R5 in `audit-2026-12-0
 - Retrieval scored 67/86 at the shipped floors, below T103's 72/86 bar. The tech lead and retrieval owner decide whether to require a passing rerun or approve a release exception. The branch's additional miss is `g032`.
 - The real regen reached the seed tests after completing graph, seed, vector, gate and release phases. The isolated seed checks confirmed graph parity and reproduced the pre-existing byte-for-byte round-trip failure (section 10).
 - The API comparison covered every collected test ID on both trees. The failures that remain on the T103 branch all reproduced on the pinned base (section 11).
+- The full reset check reproduced its `p1_degraded` row-count failure on the integration base (section 12). The release gate also requires the tech lead's review of note and goal status (section 5).
 - T104 (Codex v38) builds on this tree and starts after the merge.
 
 ## 8. Rollback
@@ -145,17 +146,17 @@ The detached `420052dc` merge preview matched the preflight tree. All 53 incomin
 
 Serial batch twelve passed all 43 branch tests and all 38 pinned-base tests. Batch thirteen passed all 47 tests on each tree. Batch fourteen finished with 20 passes and 28 skips on each tree.
 
-Batch fifteen reached its 12-minute limit on both trees. It logged 43 passes on the branch and 7 on the pinned base. Both runs hit the same five flagging fixture errors because their scratch database names lacked the `funda_test` prefix. The final replay uses fresh scratch databases with that prefix. Test IDs left without outcomes by the timeout go into the serial retry queue.
+Batch fifteen reached its 12-minute limit on both trees. It logged 43 passes on the branch and 7 on the pinned base. Both runs hit the same five flagging fixture errors because their scratch database names lacked the `funda_test` prefix. The final replay used fresh scratch databases with that prefix. Section 11 accounts for the remaining test IDs.
 
 Batch sixteen finished with 193 passes on each tree and the same two study-hours edit failures. Both tests still read the removed SQLite `World.path` attribute.
 
-Batch seventeen finished with 105 passes and 3 skips on the branch, and 99 passes and 1 skip on the pinned base. The tracing-off test failed on both trees because it ran before the first fixture created the scratch database. The tracing test is included in the final replay after loading the scratch schema. The pinned-base collection found 1,028 test IDs and queued 89 without recorded outcomes for serial retries.
+Batch seventeen finished with 105 passes and 3 skips on the branch, and 99 passes and 1 skip on the pinned base. The tracing-off test failed on both trees because it ran before the first fixture created the scratch database. The final replay ran it after loading the scratch schema. The pinned-base collection found 1,028 test IDs and queued 89 without recorded outcomes for serial retries.
 
-The first pinned-base retry group finished with five passes and three assessment-replay failures. All three accessed `World.path`. Their exact branch counterparts are still pending in the retry comparison.
+The first pinned-base retry group finished with five passes and three assessment-replay failures. All three accessed `World.path`. The branch retry reproduced all three.
 
-The pinned-base flagging and tracing replay finished with 8 passes and 1 skip after creating the expected scratch database and loading its schema. Three pinned-base retry groups rejected their selected speech test IDs because the harness normalized backslashes inside the parameters. The harness now normalizes only the file path. A separate pinned-base speech replay covers those 24 missing IDs. Branch batch eighteen passed all 3 tests and collected 1,093 test IDs. The branch queued 46 IDs for serial retries and still needs its flagging and tracing replay.
+The pinned-base flagging and tracing replay finished with 8 passes and 1 skip after creating the expected scratch database and loading its schema. Three pinned-base retry groups rejected selected speech test IDs because the harness normalized backslashes inside the parameters. The corrected harness normalizes only the file path. A separate pinned-base speech replay covered the 24 missing IDs. Branch batch eighteen passed all 3 tests and collected 1,093 test IDs. The branch queued 46 IDs for serial retries and replayed flagging and tracing separately.
 
-The integration base advanced again to `695cb3a9`. The detached merge preview resolved one conflict in `course_changes.py`. It uses the base's shared `refresh_readers()` for both course changes and reset, with T103's removal of the obsolete ingest cache call. The preview preserved the tracked bank, graph, KB and seed trees byte-for-byte. All 75 incoming Python files parsed. The refreshed reset and course-change checks remain pending.
+The integration base advanced again to `695cb3a9`. The detached merge preview resolved one conflict in `course_changes.py`. It uses the base's shared `refresh_readers()` for both course changes and reset, with T103's removal of the obsolete ingest cache call. The preview preserved the tracked bank, graph, KB and seed trees byte-for-byte. All 75 incoming Python files parsed. Section 12 records the focused checks on its successor.
 
 ## 11. Completed API comparison
 
@@ -175,4 +176,12 @@ The 16 branch failures all failed on the pinned base. The additional pinned-base
 
 The next integration tip, `082b1d03`, added an architecture-document conflict to the course-change conflict from `695cb3a9`. The detached preview kept the base's architecture rewrite and moved the T103 review-status note into Engine and data. The course-change resolution kept the shared `refresh_readers()` and removed the stale `locate._index.clear()` call. The bank, graph, KB and seed trees matched the release branch byte-for-byte. The retrieval port and evaluator sources matched the prior preview.
 
-All 153 incoming Python files parsed. Five smoke checks passed, covering the v38 manifest, Plux defaults, show-cards startup and the model-effort override. The scratch database run passed 10 checks, including course apply/revert, course-change log reset, retrieval fallback and Postgres card progress. The full reset test reported `{'public.p1_degraded': (1, 0)}` in its before/after row-count comparison. The corresponding integration-base replay is running. The primary API comparison in section 11 remains pinned to `a25d2c3f`.
+All 153 incoming Python files parsed. Five smoke checks passed, covering the v38 manifest, Plux defaults, show-cards startup and the model-effort override. The scratch database run passed 10 checks, including course apply/revert, course-change log reset, retrieval fallback and Postgres card progress. The full reset test reported `{'public.p1_degraded': (1, 0)}` in its before/after row-count comparison. The detached `082b1d03` base replay ran the same seven cases through the full reset check. Six passed and the full reset check reproduced the exact assertion. The primary API comparison in section 11 used the original pinned base, `a25d2c3f`.
+
+Merge commit `fa84ba80` took `082b1d03` into `wbs/4.2-stream4-release`. Its tree matched the tested preview apart from this audit. Verified that the temporary API and merge-preview worktrees and scratch databases from this task were removed. Verified the original environment file, the shared `work/` junction and `kb_kbdata` are present. The Postgres service stayed up while unrelated pytest processes were running.
+
+## Tech lead handoff
+
+Candidate `fa84ba80` includes bank v38, the verified seed additions and the current integration base. Every collected API test ID was accounted for. All 16 branch failures reproduced on the pinned base, and the refreshed reset telemetry failure reproduced on `082b1d03`. The full regen retains the known byte-format seed failure, while the keyed comparison verified all 199,902 rows across 96 files.
+
+Retrieval scored **67/86 on T103 and 68/86 on the pinned base**, with zero embedding fallbacks and a gate of **72/86**. The retrieval evaluator and packaged inputs match the tested candidate. Please decide whether to hold for a passing retrieval rerun or explicitly approve an exception, and review the note and goal status gap before merging. T104 follows the tech lead's merge into the base.
