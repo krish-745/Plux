@@ -44,6 +44,29 @@ def test_ground_resolves_skills_and_cites_passages(fake_model):
     assert set(r.ms) == {"embed", "nodes", "passages"}
 
 
+def test_ground_reuses_the_turn_vector_or_words_only_decision(fake_model, monkeypatch):
+    calls = []
+    qv = (vectors.model_key(), vectors.to_halfvec(fake_embed([QUERY])[0]))
+
+    def embed(texts):
+        calls.extend(texts)
+        return fake_embed(texts)
+
+    monkeypatch.setattr(vectors, "_query_embed", embed)
+
+    reused = g.ground("cs", QUERY, qv=qv)
+    words_only = g.ground("cs", QUERY, qv=False)
+    assert calls == []
+    assert reused.fallback is None and reused.query_vector == qv
+    assert words_only.fallback == "no_vector" and words_only.query_vector is False
+    assert "query_vector" not in reused.model_dump() and "_qv" not in reused.model_dump()
+
+    embedded = g.ground("cs", QUERY)
+    assert calls == [QUERY]
+    assert embedded.query_vector == qv
+    assert embedded.nodes == reused.nodes and embedded.passages == reused.passages
+
+
 def test_without_a_frontier_the_nodes_are_find_nodes(fake_model):
     assert [n["id"] for n in g.ground("cs", QUERY).nodes] == [n["id"] for n in retrieve.find_nodes("cs", QUERY, 50)]
 
@@ -106,7 +129,9 @@ def test_a_failed_embedding_is_tried_once_and_word_search_answers(fake_model, mo
 
     monkeypatch.setattr(vectors, "_query_embed", None)
     monkeypatch.setattr(vectors, "_query_vector", boom)
+    monkeypatch.setenv("EMBED_TIMEOUT_MS", "250")
     r = g.ground("cs", QUERY)
+    assert r.ms["embed"] < 500
     assert r.fallback == "no_vector" and r.passages and len(calls) == 1
 
 
@@ -129,11 +154,12 @@ def test_a_silent_provider_times_out(monkeypatch):
     monkeypatch.setenv("EMBEDDING_MODEL", "openai/text-embedding-3-small")
     monkeypatch.setenv("LLM_API_BASE", f"http://127.0.0.1:{server.getsockname()[1]}/v1")
     monkeypatch.setenv("LLM_API_KEY", "test")
+    monkeypatch.setenv("EMBED_TIMEOUT_MS", "250")
     monkeypatch.setattr(vectors, "_query_embed", None)
     vectors.query_vector("warm the litellm import")
     start = time.monotonic()
     assert vectors.query_vector("a question nobody asked before") is None
-    assert time.monotonic() - start < 2.0
+    assert time.monotonic() - start < 0.75
     server.close()
 
 
@@ -157,25 +183,36 @@ def test_search_stays_word_only_while_vectors_embed_in_the_background(fake_model
         assert vectors.missing(c, "fake@64") == []
 
 
-# ---- T051: the 1.2 s budget with a hanging embedder, and retrieval_events (04d section 2, 04h section 5) ----
-BUDGET_S = 1.2
+# ---- F3 embedding budget and retrieval_events (04h section 5) ----
 
 
-def test_ground_answers_inside_the_budget_when_the_embedder_hangs(fake_model, monkeypatch):
+@pytest.mark.parametrize(("setting", "budget_ms"), [(None, 2500), ("250", 250)])
+def test_ground_answers_inside_the_budget_when_the_embedder_hangs(fake_model, monkeypatch, setting, budget_ms):
     """Not a missing model (that returns at once): an embedder that ignores every timeout and sleeps 5 s."""
     import threading
     release = threading.Event()
+    if setting is None:
+        monkeypatch.delenv("EMBED_TIMEOUT_MS", raising=False)
+    else:
+        monkeypatch.setenv("EMBED_TIMEOUT_MS", setting)
     monkeypatch.setattr(vectors, "_query_embed", None)
     monkeypatch.setattr(vectors, "_query_vector", lambda model, text: release.wait(5) and None)
     with db.cursor() as cur:
         cur.execute("ANALYZE")  # a fresh load has no planner statistics and word search then seq-scans for seconds
+    # Measure the same word search separately because the embedding budget does not include Postgres work.
+    start = time.monotonic()
+    g.ground("cs", QUERY, qv=False)
+    word_search_s = time.monotonic() - start
     try:
         start = time.monotonic()
         r = g.ground("cs", QUERY)
         elapsed = time.monotonic() - start
     finally:
         release.set()
-    assert elapsed < BUDGET_S, f"ground() took {elapsed:.2f}s"
+    assert elapsed < (budget_ms + 500) / 1000 + word_search_s, (
+        f"ground() took {elapsed:.2f}s with a {word_search_s:.2f}s word-only baseline"
+    )
+    assert budget_ms - 25 <= r.ms["embed"] <= budget_ms + 250
     assert r.fallback == "no_vector" and r.nodes and r.passages
 
 

@@ -51,7 +51,6 @@ BARS = {"hits_at_3": 69, "in_pool": 80, "leaks_max": 1}  # 2026-11-30 baseline
 T120_BARS = {**BARS, "hits_at_3": 72, "leaks_max": 0}  # PLAN B-2b.2 and B-2b.5
 KS = (2, 3, 4, 5)
 OUT = ROOT / "evals" / "out" / "retrieval_port.json"
-POOL_K = 15  # what the port asks kb for at k=5: max(10, 3 * k)
 TOP = 3
 NOTE_GRID = [round(0.20 + 0.01 * i, 2) for i in range(36)]  # 0.20 .. 0.55
 LINK_GRID = [round(0.30 + 0.01 * i, 2) for i in range(41)]  # 0.30 .. 0.70
@@ -70,8 +69,9 @@ def candidates(graph: str, query: str) -> tuple[list[dict], str | None]:
     qv = retrieve._kb.question_vector(query)
     if qv is None:
         return [], None
-    rows = retrieve._kb.passages([graph], query, k=POOL_K, qv=qv)
-    cos = retrieval_port._cosines([r["id"] for r in rows], query, qv)[0] if rows else {}
+    grounded = retrieval_port._ground_candidates([graph], query, 5, qv)
+    rows = grounded.passages
+    cos = retrieval_port._cosines([r["id"] for r in rows], grounded.query_vector)[0] if rows else {}
     return [{"id": r["id"], "note": r["kind"] == "note", "cos": round(cos.get(r["id"], 0.0), 4),
              "pages": [int(p) for p in (r.get("pages") or [])]} for r in rows], qv[0]
 
