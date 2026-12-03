@@ -119,6 +119,11 @@ def todos_mode() -> str:
     return "off"
 
 
+def external_grounding_enabled() -> bool:
+    """External text is excluded from grounding unless explicitly enabled (T220)."""
+    return _flag("P1_EXTERNAL_GROUNDING")
+
+
 @dataclass(frozen=True)
 class ChallengeSettings:
     daily_challenge: bool

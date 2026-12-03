@@ -12,13 +12,14 @@ from fastapi import APIRouter, HTTPException
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict
 
-from prototype.api import config, db, nudges, outside, progress, todo_seed
+from prototype.api import config, db, nudges, outside, progress, source_material, todo_seed
 from prototype.api.engine import world
 
 router = APIRouter(prefix="/api/students/{sid}/todos")
 OPEN_LIMIT = 3
 ABSENCE_DAYS = 7
 TERM_DAYS = 120
+GRAPH_PREFIX = "graph-material:"
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS p1_todo_sources (
@@ -143,7 +144,24 @@ def _catalog(cur, profile, steps, mode, today):
     rows = [row for row in rows if _eligible(row, profile)]
     if any(row["kind"] == "calendar" and row["eligibility"].get("event") == "exam_week" for row in rows):
         return {}
+    if mode == "release":
+        rows.extend(row for row in _graph_rows(profile, steps, today) if _eligible(row, profile))
     return {row["id"]: row for row in rows if row["kind"] in KINDS and _copy(row)}
+
+
+def _graph_rows(profile, steps, today):
+    for skill in steps:
+        for material in source_material.outside_steps(skill, profile.preferred_modalities):
+            key = f"{skill}:{material['resource_id']}"
+            yield {
+                "id": f"{GRAPH_PREFIX}{material['kind']}:{sha256(key.encode()).hexdigest()[:24]}",
+                "kind": "resource" if material["kind"] == "learn" else "platform",
+                "label": material["title"][:100], "source": material["citation"][:160],
+                "action": material["action"][:280], "source_url": material["url"],
+                "skill_tags": [skill], "minutes": material["minutes"], "eligibility": {},
+                "valid_from": today, "valid_to": today, "last_checked": today,
+                "verified": False, "demo": False, "material": material,
+            }
 
 
 def _copy(source):
@@ -183,6 +201,10 @@ def _card(w, row, source, step):
             "url": None if generic else _link(source["source_url"]), "demo": source["demo"],
         },
     }
+    if material := source.get("material"):
+        card["source"].update(id=material["source_id"], licence=material["licence"])
+        card.update({key: material[key] for key in ("source_id", "page_range", "section", "segment", "solution_url")
+                     if material.get(key) is not None})
     if dated := source.get("dated"):
         title = label
         if source["demo"]:
@@ -204,12 +226,14 @@ def _offer(sid, skill, reason):
 
 
 def _return_offer(cur, sid, goal, steps, mode, absence_skill):
-    if mode == "demo" and steps:
+    if steps:
         cur.execute(
             """SELECT t.skill FROM p1_todos t JOIN p1_todo_sources s ON t.source_id=s.id
                WHERE t.student_id=%s AND t.goal_id=%s AND t.status='done' AND t.skill=ANY(%s)
-               AND s.verified AND s.id NOT LIKE %s ORDER BY t.changed_at DESC, t.id DESC LIMIT 1""",
-            (sid, goal, list(steps), todo_seed.DATED_PREFIX + "%"),
+               AND ((%s AND s.verified AND s.id NOT LIKE %s) OR (%s AND s.id LIKE %s))
+               ORDER BY t.changed_at DESC, t.id DESC LIMIT 1""",
+            (sid, goal, list(steps), mode == "demo", todo_seed.DATED_PREFIX + "%",
+             mode == "release", GRAPH_PREFIX + "%"),
         )
         if done := cur.fetchone():
             return _offer(sid, done["skill"], "outside_done")
@@ -281,7 +305,11 @@ def schedule(sid: str, row_id: str) -> dict:
 
 @router.post("/refresh")
 def refresh(sid: str) -> dict:
-    """Start or resume Today's to-do list without writing a claim or an assessment result."""
+    """Start or resume Today's to-do list.
+
+    Sourced cards carry a source_id and may include page_range, section, segment or solution_url.
+    Refresh writes no claims or assessment results.
+    """
     mode = config.todos_mode()
     if mode == "off":
         return {"status": "disabled"}
@@ -303,6 +331,9 @@ def refresh(sid: str) -> dict:
             if source_id.startswith(todo_seed.DATED_PREFIX):
                 if not source_id.startswith(f"{todo_seed.DATED_PREFIX}{mode}:"):
                     continue
+            elif source_id.startswith(GRAPH_PREFIX):
+                if mode != "release":
+                    continue
             elif mode == "release":
                 continue
             source = catalog.get(source_id)
@@ -320,7 +351,7 @@ def refresh(sid: str) -> dict:
                 break
             if source["id"] in seen:
                 continue
-            if "dated" in source:
+            if "dated" in source or "material" in source:
                 _store_source(cur.connection, source)
             cur.execute(
                 """INSERT INTO p1_todos (student_id,goal_id,skill,source_id,status)
@@ -359,6 +390,9 @@ def _change(sid, todo_id, status, reason=None):
         if row is None:
             raise HTTPException(404, "no such to-do")
         is_dated = row["source_id"].startswith(todo_seed.DATED_PREFIX)
+        is_graph = row["source_id"].startswith(GRAPH_PREFIX)
+        if is_graph and mode != "release":
+            raise HTTPException(404, "no such to-do")
         if mode == "release" or is_dated:
             catalog = _catalog(cur, profile, steps, mode, _student_date(w.clock(sid)))
             if row["source_id"] not in catalog:
@@ -368,7 +402,9 @@ def _change(sid, todo_id, status, reason=None):
             if row["status"] != previous:
                 raise HTTPException(409, "that action is unavailable for this to-do")
             if status == "accepted" and not is_dated:
-                source = _catalog(cur, profile, steps, mode, _student_date(w.clock(sid))).get(row["source_id"])
+                if mode != "release":
+                    catalog = _catalog(cur, profile, steps, mode, _student_date(w.clock(sid)))
+                source = catalog.get(row["source_id"])
                 if not source or not _current_step(source, row["skill"], steps):
                     raise HTTPException(409, "this to-do is no longer available in your plan")
             cur.execute(

@@ -120,8 +120,13 @@ def test_projects_and_all_three_session_kinds_are_practice_only(client, monkeypa
             assert http.get(f"{root}/projects/{project['id']}").json()["report"] == report
             assert http.get(f"/api/students/S028/studio/projects/{project['id']}").status_code == 404
         assert {item["task_id"] for item in http.get(f"{root}/projects").json()["projects"]} >= {
-            task["id"] for task in tasks
+            next(task["id"] for task in tasks if task["kind"] == kind)
+            for kind in ("mock", "viva", "roleplay", "studio")
         }
+        for task_id in ("mock:flow-critique", "studio:market-sizing"):
+            task = next(task for task in tasks if task["id"] == task_id)
+            assert task["prep_sources"]
+            assert all(row["url"].startswith("https://") and row["citation"] for row in task["prep_sources"])
     assert before == engine.world().store.states("S026")
 
 

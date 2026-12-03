@@ -16,6 +16,7 @@ class Task:
     brief: str
     reference: tuple[Criterion, ...]
     word_limit: int | None = None
+    prep_skills: tuple[str, ...] = ()
 
     def public(self) -> dict:
         return {"id": self.id, "kind": self.kind, "workspace": self.workspace,
@@ -27,7 +28,8 @@ def _load() -> dict[str, Task]:
     tasks = {}
     for row in json.loads(source.read_text(encoding="utf-8")):
         reference = tuple(Criterion(key, tuple(values)) for key, values in row.pop("reference").items())
-        task = Task(**row, reference=reference)
+        prep_skills = tuple(row.pop("prep_skills", ()))
+        task = Task(**row, reference=reference, prep_skills=prep_skills)
         tasks[task.id] = task
     return tasks
 

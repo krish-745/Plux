@@ -8,7 +8,7 @@ from fastapi import APIRouter, HTTPException, Query
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, StringConstraints
 
-from prototype.api import db
+from prototype.api import db, source_material
 from prototype.api.gate_mock import _student
 from prototype.api.studio import classifier, marking
 from prototype.api.studio.catalog import TASKS, Task
@@ -76,7 +76,13 @@ def _existing(project, submission):
 @router.get("/tasks")
 def tasks(sid: str) -> dict:
     with _student(sid):
-        return {"tasks": [task.public() for task in TASKS.values()]}
+        return {"tasks": [
+            {**task.public(), **({"prep_sources": [
+                {key: row[key] for key in ("source_id", "source_title", "citation", "licence", "url", "provenance")}
+                for skill in task.prep_skills for row in source_material.learning_links(skill)[:2]
+            ]} if task.prep_skills else {})}
+            for task in TASKS.values()
+        ]}
 
 
 @router.get("/projects")

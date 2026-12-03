@@ -4,6 +4,7 @@
     "kind": "mock",
     "workspace": "pad",
     "title": "Critique a checkout flow",
+    "prep_skills": ["des_error_identification"],
     "brief": "A checkout opens with an empty cart and a blank screen. A failed payment returns to the cart without explanation. Tapping Pay submits immediately. Identify the problems and explain how to address them.",
     "reference": {
       "empty_state": ["empty state", "empty cart message", "explain the empty cart", "message when the cart is empty"],
@@ -47,6 +48,19 @@
       "preparation": ["preparation", "prior work"],
       "research fit": ["research fit", "lab fit"],
       "goals": ["goals", "career aims"]
+    }
+  },
+  {
+    "id": "studio:market-sizing",
+    "kind": "studio",
+    "workspace": "pad",
+    "title": "Size a campus market",
+    "prep_skills": ["fnd_tam_sam_som"],
+    "brief": "Estimate the first-year market for a bicycle repair service on a campus. State who can buy, which buyers you can reach, and how you would test your assumptions.",
+    "reference": {
+      "segment": ["segment", "reachable buyers", "target buyers"],
+      "assumptions": ["assumptions", "estimate", "range"],
+      "validation": ["interview", "survey", "pilot", "test demand"]
     }
   }
 ]

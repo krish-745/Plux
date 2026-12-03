@@ -64,6 +64,7 @@ from prototype.api import (
     retrieve,
     rewards,
     challenges,
+    source_material,
     uploads,
     strength,
     timemachine,
@@ -137,6 +138,7 @@ app.include_router(academic_record.router)
 app.include_router(onboarding.router)
 app.include_router(outside.router)
 app.include_router(todos.router)
+app.include_router(source_material.router)
 if outside_work.enabled():
     app.include_router(outside_work.router)
 app.include_router(behaviour.router)  # p1.1 C2
