@@ -4,8 +4,6 @@ Seed students only (S-ids from evals/students/profiles); the hidden truth is nev
 from __future__ import annotations
 
 import json
-import sqlite3
-from contextlib import closing
 
 import pytest
 from ortools.sat.python import cp_model
@@ -161,14 +159,14 @@ def _missing_credit_source(client):
 
 def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkeypatch, record_property) -> None:
     def persisted(w):
-        with closing(sqlite3.connect(w.path)) as conn:
-            (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id=?", (SID,)).fetchone()
-            ledger = conn.execute(
-                "SELECT payload_json FROM evidence_log WHERE student_id=? ORDER BY event_id", (SID,),
-            ).fetchall()
-            plan = conn.execute(
-                "SELECT version,plan_json FROM plan_versions WHERE student_id=? ORDER BY version DESC LIMIT 1", (SID,),
-            ).fetchone()
+        conn = w.store.db  # the engine store is Postgres behind pgshim (6.4), which takes these queries as written
+        (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id=?", (SID,)).fetchone()
+        ledger = conn.execute(
+            "SELECT payload_json FROM evidence_log WHERE student_id=? ORDER BY event_id", (SID,),
+        ).fetchall()
+        plan = conn.execute(
+            "SELECT version,plan_json FROM plan_versions WHERE student_id=? ORDER BY version DESC LIMIT 1", (SID,),
+        ).fetchone()
         return profile, ledger, (plan[0], json.loads(plan[1])) if plan else None
 
     def replay():

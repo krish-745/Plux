@@ -1,8 +1,6 @@
 """Goal graphs reach the planner, outside steps reach the week, points and streak follow PTS (product.md 8.2)."""
 
 import json
-import sqlite3
-from contextlib import closing
 from types import SimpleNamespace as NS
 
 from evals.adobe import receipt
@@ -33,14 +31,14 @@ def test_goal_round_trip_preserves_the_learner_record(client, monkeypatch, recor
     sid, original, alternate = "S026", "GOAL_AI", "GOAL_SDE"
 
     def persisted(w):
-        with closing(sqlite3.connect(w.path)) as conn:
-            (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id = ?", (sid,)).fetchone()
-            evidence = conn.execute("SELECT payload_json FROM evidence_log WHERE student_id = ? ORDER BY event_id",
-                                    (sid,)).fetchall()
-            states = conn.execute("SELECT state_json FROM student_skill_state WHERE student_id = ? ORDER BY skill_id",
-                                  (sid,)).fetchall()
-            version, plan = conn.execute("SELECT version, plan_json FROM plan_versions WHERE student_id = ? "
-                                         "ORDER BY version DESC LIMIT 1", (sid,)).fetchone()
+        conn = w.store.db  # the engine store is Postgres behind pgshim (6.4), which takes these queries as written
+        (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id = ?", (sid,)).fetchone()
+        evidence = conn.execute("SELECT payload_json FROM evidence_log WHERE student_id = ? ORDER BY event_id",
+                                (sid,)).fetchall()
+        states = conn.execute("SELECT state_json FROM student_skill_state WHERE student_id = ? ORDER BY skill_id",
+                              (sid,)).fetchall()
+        version, plan = conn.execute("SELECT version, plan_json FROM plan_versions WHERE student_id = ? "
+                                     "ORDER BY version DESC LIMIT 1", (sid,)).fetchone()
         return StudentProfile.model_validate_json(profile), evidence, states, version, json.loads(plan)
 
     def replay():
