@@ -53,6 +53,7 @@ def test_seed_is_anonymous(graph):
 
 def json_counts():
     from build import build, graph_files, load_items, prune_shared
+    from ext import load_resources
     from load_pg import rows
     kg = REPO / "kg" / "cs"
     courses = [json.loads(p.read_text(encoding="utf-8")) for p in graph_files("*/courses/*.json", kg).values()]  # with kg/common
@@ -66,7 +67,12 @@ def json_counts():
     goals = json.loads((kg / "goals.json").read_text(encoding="utf-8")) if (kg / "goals.json").exists() else []
     d = rows(courses, graph, programs, sources, qfiles, nfiles, goals)
     other_common_notes = common_intake - {row[0] for row in d["notes"]}
-    return {"kg_nodes": len(d["nodes"]) + len(other_common_notes), "kg_edges": len(d["edges"]), "kg_skills": len(d["skills"]),
+    shared_catalogues = load_resources(kg.parent / "common")
+    shared_resources = [r for catalogue in shared_catalogues.values() for r in catalogue["resources"]]
+    shared_nodes = len(shared_catalogues) + len(shared_resources)
+    shared_edges = sum(1 + len(r["covers"]) for r in shared_resources)
+    return {"kg_nodes": len(d["nodes"]) + len(other_common_notes) + shared_nodes,
+            "kg_edges": len(d["edges"]) + shared_edges, "kg_skills": len(d["skills"]),
             "kg_questions": len(d["questions"]), "kg_notes": len(d["notes"]) + len(other_common_notes), "kg_goals": len(d["goals"]),
             "kg_programme_slots": len(d["slots"])}
 

@@ -45,5 +45,6 @@
 {"id":"HSX78","name":"Project - II","course_code":"HSX78","programmes":["econ"],"semester":8,"course_type":"Core","credits":8,"has_lab":true,"url":null,"licence":null,"ltpc":"0-0-16-8","summer":false},
 {"id":"econ_x_attributed_source_references","name":"Attributed source references","course_code":"econ_x_attributed_source_references","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false},
 {"id":"econ_x_reconciled_source_references","name":"Attributed source references","course_code":"econ_x_reconciled_source_references","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false},
-{"id":"econ_x_manual_source_references","name":"Attributed source references","course_code":"econ_x_manual_source_references","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false}
+{"id":"econ_x_manual_source_references","name":"Attributed source references","course_code":"econ_x_manual_source_references","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false},
+{"id":"econ_x_more_v2_source_references","name":"Attributed source references","course_code":"econ_x_more_v2_source_references","programmes":[],"semester":null,"course_type":"External","credits":null,"has_lab":false,"url":null,"licence":null,"ltpc":null,"summer":false}
 ]

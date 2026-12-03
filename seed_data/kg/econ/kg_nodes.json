@@ -3389,5 +3389,8 @@
 {"id":"econ_r_f8f3571d4404","kind":"resource","origin":"external","graph":"econ"},
 {"id":"n_hsx05_20d413_0cb67cdc","kind":"note","origin":"internal","graph":"econ"},
 {"id":"n_hsx40_5808f7_0afde956","kind":"note","origin":"internal","graph":"econ"},
-{"id":"n_hsx18_839cf1_1c52274d","kind":"note","origin":"internal","graph":"econ"}
+{"id":"n_hsx18_839cf1_1c52274d","kind":"note","origin":"internal","graph":"econ"},
+{"id":"econ_x_more_v2_source_references","kind":"course","origin":"external","graph":"econ"},
+{"id":"econ_r_35cd6a47df9b","kind":"resource","origin":"external","graph":"econ"},
+{"id":"econ_r_d4e4b352321f","kind":"resource","origin":"external","graph":"econ"}
 ]

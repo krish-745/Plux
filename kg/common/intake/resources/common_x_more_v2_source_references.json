@@ -1,0 +1,288 @@
+{
+ "course": {
+  "id": "common_x_more_v2_source_references",
+  "name": "Attributed source references"
+ },
+ "resources": [
+  {
+   "id": "common_r_8b0aa64e3fdb",
+   "title": "Binary heap",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://en.wikipedia.org/wiki/Binary_heap",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "binary_heap",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "common_r_4781240de45b",
+   "title": "Job interview",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://en.wikipedia.org/wiki/Job_interview",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "interviews_nervousness",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "common_r_910d5a7737cb",
+   "title": "Central limit theorem",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://en.wikipedia.org/wiki/Central_limit_theorem",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "central_limit_theorem",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "common_r_042fd161df38",
+   "title": "Maximum likelihood estimation",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Maximum_likelihood_estimation",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "maximum_likelihood",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "common_r_390261dde066",
+   "title": "Phase Plane Analysis - Attractors, Spirals, and Limit cycles",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/10%3A_Dynamical_Systems_Analysis/10.05%3A_Phase_Plane_Analysis_-_Attractors_Spirals_and_Limit_cycles",
+   "licence": "CC-BY-3.0",
+   "nc": false,
+   "attribution": "Peter Woolf (University of Michigan), Chemical Process Dynamics and Controls, Engineering LibreTexts. CC BY 3.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "oscillator_phase_space",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "common_r_b098c0eda953",
+   "title": "Bayes Rule, Conditional Probability and Independence",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://eng.libretexts.org/Bookshelves/Industrial_and_Systems_Engineering/Chemical_Process_Dynamics_and_Controls_(Woolf)/13%3A_Statistics_and_Probability_Background/13.04%3A_Bayes_Rule_conditional_probability_independence",
+   "licence": "CC-BY-3.0",
+   "nc": false,
+   "attribution": "Peter Woolf (University of Michigan), Chemical Process Dynamics and Controls, Engineering LibreTexts. CC BY 3.0.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "conditional_probability_bayes",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "common_r_be57fe3d79e9",
+   "title": "Three-phase electric power",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://en.wikipedia.org/wiki/Three-phase_electric_power",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"Three-phase electric power\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/Three-phase_electric_power). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "three_phase_circuits",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "common_r_16475eaacc4a",
+   "title": "Active filter",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Active_filter",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "active_filters_oscillators",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "common_r_601870f077aa",
+   "title": "Bipolar junction transistor",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://en.wikipedia.org/wiki/Bipolar_junction_transistor",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "bjt_operation_biasing",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "common_r_376ddae5f5a9",
+   "title": "Karnaugh map",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://en.wikipedia.org/wiki/Karnaugh_map",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "kmap_minimization",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "common_r_b3f9b2c2c4b2",
+   "title": "MOSFET",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://en.wikipedia.org/wiki/MOSFET",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors, \"MOSFET\", Wikipedia, The Free Encyclopedia (https://en.wikipedia.org/wiki/MOSFET). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "mosfet",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "common_r_e1c118b878ca",
+   "title": "Normal distribution",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://en.wikipedia.org/wiki/Normal_distribution",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "normal_distribution",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "common_r_378598c2a92c",
+   "title": "Poisson distribution",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://en.wikipedia.org/wiki/Poisson_distribution",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "poisson_distribution",
+     "w": 1.0
+    }
+   ]
+  },
+  {
+   "id": "common_r_747ae9469f26",
+   "title": "Moment of inertia",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://en.wikipedia.org/wiki/Moment_of_inertia",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": null,
+   "review": {
+    "status": "proposed"
+   },
+   "covers": [
+    {
+     "skill": "moment_of_inertia",
+     "w": 1.0
+    }
+   ]
+  }
+ ]
+}

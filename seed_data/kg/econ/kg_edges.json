@@ -5008,5 +5008,9 @@
 {"src":"n_common_unassigned_8aaa0f_e893c6f4","dst":"political_economy_corruption","type":"covers","w":1.0},
 {"src":"n_hsx05_20d413_0cb67cdc","dst":"anchoring_adjustment","type":"covers","w":1.0},
 {"src":"n_hsx40_5808f7_0afde956","dst":"india_gdp_limits_welfare","type":"covers","w":1.0},
-{"src":"n_hsx18_839cf1_1c52274d","dst":"overconfidence_bias","type":"covers","w":1.0}
+{"src":"n_hsx18_839cf1_1c52274d","dst":"overconfidence_bias","type":"covers","w":1.0},
+{"src":"econ_r_35cd6a47df9b","dst":"econ_x_more_v2_source_references","type":"part_of","w":null},
+{"src":"econ_r_35cd6a47df9b","dst":"unit_root_process","type":"covers","w":1.0},
+{"src":"econ_r_d4e4b352321f","dst":"econ_x_more_v2_source_references","type":"part_of","w":null},
+{"src":"econ_r_d4e4b352321f","dst":"portfolio_analysis","type":"covers","w":1.0}
 ]
