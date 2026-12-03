@@ -165,6 +165,8 @@ def _block_view(w: World, b: dict, graphs: list[str]) -> dict:
 
 
 def week(w: World, sid: str) -> dict:
+    from prototype.api.assessment_formats import assessment_formats
+
     v, plan = w.latest(sid)
     wk = plan.get("week", {})
     profile = w.profile(sid)
@@ -185,6 +187,7 @@ def week(w: World, sid: str) -> dict:
         "no_material_count": len(wk.get("no_material") or []),
         "deferred": wk.get("deferred", []),
         "outside": outside_steps,
+        **({"assessment_formats": formats} if (formats := assessment_formats(profile.goal_id, sid)) else {}),
     }
 
 

@@ -282,6 +282,8 @@ def schedule(sid: str, row_id: str) -> dict:
 @router.post("/refresh")
 def refresh(sid: str) -> dict:
     """Start or resume Today's to-do list without writing a claim or an assessment result."""
+    from prototype.api.assessment_formats import assessment_formats
+
     mode = config.todos_mode()
     if mode == "off":
         return {"status": "disabled"}
@@ -339,6 +341,7 @@ def refresh(sid: str) -> dict:
             "status": "ready", "coming_up": cards,
             "outside_steps": [card for card in cards if card["status"] == "accepted"],
             "return_check": _return_offer(cur, sid, goal, steps, mode, absence_skill),
+            **({"assessment_formats": formats} if (formats := assessment_formats(goal, sid)) else {}),
         }
 
 

@@ -17,7 +17,7 @@ ERRORS = ("not_found", "blocked", "unsupported", "gated", "timeout", "refused")
 # llm_v2_c §10 plus the notebook kinds (Q-NB-TOOL)
 KINDS = ("add_review", "pin_first", "defer", "set_minutes", "set_steps_done", "change_goal",
          "notebook_add", "notebook_move", "notebook_edit")
-MODALITIES = ("M3", "M4", "M5", "M6", "M7", "M8", "M9", "M11")
+MODALITIES = ("M3", "M4", "M5", "M6", "M7", "M8", "M9", "M11", "M20", "M21", "M22")
 
 S, I, N = "string", "integer", "null"
 
@@ -247,6 +247,7 @@ def _start_modality(a: dict, c: Ctx) -> dict:
         if "session_id" in r:
             _stage(c, "session", "pending", modality=a["kind"], card=a["card"], session_id=r["session_id"],
                    brief_id=r["brief_id"])
+        if "session_id" in r or "launch_url" in r:
             c.shows.append({"kind": "modality", "data": r})  # a card the student taps to start
         return r
     _stage(c, "session", "started", modality=a["kind"], card=a["card"])
