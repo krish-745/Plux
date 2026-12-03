@@ -15,6 +15,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from struct import pack
 
 import pytest
 
@@ -92,7 +93,7 @@ def test_seed_has_slots_and_ltpc():
     assert ltpc["CSX29"] == "3-0-0-3" and all(v is not None for k, v in ltpc.items() if not k.startswith(("x_", "des_", "fnd_")))
 
 
-def test_seeds_share_a_database(test_dsn):
+def test_seeds_share_a_database(test_dsn, request):
     psycopg = pytest.importorskip("psycopg")
     from kb.db import migrate
     from load_pg import load_seed
@@ -104,6 +105,7 @@ def test_seeds_share_a_database(test_dsn):
         return c.execute("SELECT count(*) FROM kg_nodes WHERE graph = %s", (graph,)).fetchone()[0]
 
     c = psycopg.connect(test_dsn)
+    request.addfinalizer(c.close)
     c.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public;")
     migrate(c)
     with pytest.raises(SystemExit):  # cs sits on common
@@ -133,7 +135,11 @@ def test_seeds_share_a_database(test_dsn):
     # the planner can read from Postgres what it reads from each programme's out/graph.json (realdata.build_seed)
     skills = {r[0]: r[1:] for r in c.execute("SELECT id, name, course_id, source FROM kg_skills")}
     courses = {r[0]: r[1:] for r in c.execute("SELECT id, name, course_type, semester, ltpc, credits FROM kg_courses")}
-    edges = {(s, d, t): w for s, d, t, w in c.execute("SELECT src, dst, type, w FROM kg_edges")}
+    # The exported graph keeps Python floats while PostgreSQL stores a 32-bit real.
+    def real_weight(value):
+        return None if value is None else pack("!f", value)
+
+    edges = {(s, d, t): real_weight(w) for s, d, t, w in c.execute("SELECT src, dst, type, w FROM kg_edges")}
     qs = {r[0]: r[1:] for r in c.execute("SELECT q.id, q.format, s.marks FROM kg_questions q"
                                          " LEFT JOIN kg_question_sources s ON s.question_id = q.id WHERE q.kind = 'question'")}
     for out in ("cs/cse", "cs/aids", "me/me"):
@@ -144,7 +150,7 @@ def test_seeds_share_a_database(test_dsn):
         assert {i: courses.get(i) and (*courses[i][:4], float(courses[i][4])) for i in want} == want, out
         # every link, with its weight where graph.json has one (requires, covers, tests, needs, derived_from, part_of)
         bad = [(e["from"], e["to"]) for e in g["edges"] if (e["from"], e["to"], e["type"]) not in edges
-               or "w" in e and float(edges[e["from"], e["to"], e["type"]]) != e["w"]]
+               or "w" in e and edges[e["from"], e["to"], e["type"]] != real_weight(e["w"])]
         assert not bad, (out, len(bad), bad[:3])
         want = {n["id"]: (n["format"], n.get("marks")) for n in g["nodes"] if n.get("type") == "question"}
         got = {i: qs.get(i) and (qs[i][0], None if qs[i][1] is None else float(qs[i][1])) for i in want}
@@ -157,7 +163,6 @@ def test_seeds_share_a_database(test_dsn):
             assert res.get(r["id"]) == (r["title"], r["role"], r.get("url"), r.get("licence")), r["id"]
             assert (r["id"], d["course"]["id"], "part_of") in edges, r["id"]
     assert {r[0] for r in c.execute("SELECT id FROM kg_courses WHERE summer")} == {"CSX65", "MEX59"}
-    c.close()
 
 
 @pytest.mark.parametrize("graph", GRAPHS)
@@ -173,7 +178,7 @@ def test_seed_order():
     assert sorted(p.name for p in SEED.iterdir()) == sorted(GRAPHS)
 
 
-def test_seed_round_trip(test_dsn, tmp_path):
+def test_seed_round_trip(test_dsn, tmp_path, request):
     """The whole seed fills an empty database in one go, every edge lands in its block's graph (kb/migrations/010),
     the database exports back to the same bytes, and reloading founder leaves every other graph alone."""
     psycopg = pytest.importorskip("psycopg")
@@ -185,6 +190,7 @@ def test_seed_round_trip(test_dsn, tmp_path):
             dict(c.execute("SELECT graph, count(*) FROM kg_edges GROUP BY 1").fetchall())
 
     c = psycopg.connect(test_dsn)
+    request.addfinalizer(c.close)
     c.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public;")
     migrate(c)
     loaded = load_seed(c, SEED)
@@ -204,4 +210,3 @@ def test_seed_round_trip(test_dsn, tmp_path):
     assert [f for f in files if (tmp_path / f).read_bytes() != (SEED / f).read_bytes()] == []
     load_seed(c, SEED, only=["founder"], reset=True)
     assert counts() == (nodes, edges)
-    c.close()

@@ -113,8 +113,14 @@ def test_every_source_resolves_or_is_flagged_and_labels_stay_anonymous():
         for kind in ("question", "note", "resource"):
             ids = [r["id"] for r in _q("SELECT id FROM kg_nodes WHERE graph = %s AND kind = %s ORDER BY id LIMIT 150", graph, kind)]
             for i, s in sources.sources_of(ids).items():
-                assert set(s) == {"kind", "label", "course_code", "exam", "year", "number", "pages", "url", "licence",
-                                  "graph", "recorded", "from", "doc_sha"}, s
+                required = {"kind", "label", "course_code", "exam", "year", "number", "pages", "url", "licence",
+                            "graph", "recorded", "from", "doc_sha"}
+                optional = {"nc", "attribution"} if kind == "resource" else set()
+                assert required <= s.keys() <= required | optional, s
+                if "nc" in s:
+                    assert isinstance(s["nc"], bool)
+                if "attribution" in s:
+                    assert isinstance(s["attribution"], str) and s["attribution"].strip()
                 assert s["graph"] == graph
                 if not s["recorded"]:
                     assert s["label"].startswith(sources.NOT_RECORDED) or "not recorded" in s["label"], s
@@ -195,14 +201,24 @@ def test_me_never_sees_cs():
 # ---- step 4: page-level citations from note parts ----
 
 def test_cite_pages_names_the_matching_part():
-    note = _q("""SELECT note_id FROM kg_note_parts GROUP BY note_id
-                 HAVING count(DISTINCT pages) > 1 ORDER BY note_id LIMIT 1""")[0]["note_id"]
-    parts = _q("SELECT ord, pages, part_text FROM kg_note_parts WHERE note_id = %s ORDER BY ord", note)
-    whole = _q("SELECT pages, note_text FROM kg_notes WHERE id = %s", note)[0]
-    assert "\n\n".join(p["part_text"] for p in parts) == whole["note_text"]  # parts are slices of the note, in order
-    last = parts[-1]
-    assert retrieve.cite_pages(note, question="", answer=last["part_text"][:400]) == last["pages"]
-    assert retrieve.cite_pages(note, question="zzqx") == list(whole["pages"])  # nothing matches: the whole range
+    note = "test_page_citation"
+    first, last = "Granite forms beneath the surface.", "Basalt forms from cooling lava."
+    with db.cursor() as cur, cur.connection.transaction(force_rollback=True):
+        document = cur.execute(
+            "INSERT INTO documents (sha256, bucket) VALUES (%s, 'test') RETURNING id", ("f" * 64,)
+        ).fetchone()["id"]
+        cur.execute("INSERT INTO kg_nodes (id, kind, graph) VALUES (%s, 'note', 'cs')", (note,))
+        cur.execute(
+            "INSERT INTO kg_notes (id, name, document_id, pages, note_text) VALUES (%s, %s, %s, %s, %s)",
+            (note, "Example note", document, [2, 3], f"{first}\n\n{last}"),
+        )
+        cur.executemany(
+            "INSERT INTO kg_note_parts (note_id, ord, pages, part_text) VALUES (%s, %s, %s, %s)",
+            [(note, 0, [2], first), (note, 1, [3], last)],
+        )
+        assert retrieve.cite_pages(note, question="granite", answer=last) == [3]
+        assert retrieve.cite_pages(note, question="granite") == [2]
+        assert retrieve.cite_pages(note, question="zzqx") == [2, 3]
 
 
 def test_every_part_page_is_a_page_of_its_note():
