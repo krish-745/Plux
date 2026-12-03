@@ -525,8 +525,11 @@ def _ui_change(sid: str, kind: str, payload: dict) -> dict:
     out = w.apply(sid, kind, payload)
     if not out.get("valid"):
         raise HTTPException(422, out.get("blocked_by") or "that change isn't allowed")
-    ctl, _ = control.decide(kind, "student_ui")
-    planlog.record(w, sid, out, origin="student_ui", kind=kind, control=ctl, before=before, payload=payload)
+    origin = "student_ui"
+    if out.get("triggers") == ["INIT"]:
+        kind, origin = "init", "system"
+    ctl, _ = control.decide(kind, origin)
+    planlog.record(w, sid, out, origin=origin, kind=kind, control=ctl, before=before, payload=payload)
     return {**reasons.scrub(out), "control": ctl, "undo": {"version": out["version"]} if out.get("changed")
             and ctl == "apply_undo" else None,
             "change": views.change_card(w, sid, out["version"]) if out.get("changed") else None}

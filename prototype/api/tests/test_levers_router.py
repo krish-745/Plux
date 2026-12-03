@@ -220,6 +220,7 @@ def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkey
         assert persisted(w) == baseline
         first = client.post(goal_path, json={"goal_id": profile.goal_id})
         assert first.status_code == 200, first.text
+        assert first.json()["control"] == "log_only" and first.json()["undo"] is None
         ready = client.get(f"{path}/plan-or-blocked").raise_for_status().json()
         stored = persisted(w)
         version, plan = stored[-1]
