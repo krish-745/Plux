@@ -2,14 +2,16 @@
 id: T195
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 1
 approver: tech-pm
 links: [T172, T173, T179, T196]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T195: Studio, role-play and viva assets with gold rubrics
+
+**Built (3 Dec):** pushed on `wbs/1.19-studio-assets` 11bec7dd. Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge; human review in bank/scripts/REVIEW.md.
 
 **Why:** Studio and deep goals have generic exercises, but not the PRD's named sets: 30 planted designer screens with expert issue lists, 10 AX scenarios, 20 founder decision cases. 7 of 10 simulated customers have no follow-up chain, and role-play briefs lack skill ids.
 

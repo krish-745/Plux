@@ -2,14 +2,16 @@
 id: T199
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 links: [T033, T124, T198, T131]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T199: Plan with the real rules, and say plainly when one is missing
+
+**Built (3 Dec):** pushed on `wbs/5.16-t199-real-rules` dfd1df03. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** PS §2.1 and Appendix A persona 1 depend on credit limits, minor eligibility, online credit and prerequisites. The planner's credit cap is a placeholder, and there are no verified rule rows (PRD `10b` P4, R-381, KG-08).
 

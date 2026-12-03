@@ -2,14 +2,16 @@
 id: T198
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 links: [T133, T199, T186]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T198: The academic record, term by term
+
+**Built (3 Dec):** pushed on `wbs/5.17-t198-academic-record` b534f114. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** The organisers say a student can enter each semester's courses, credits and scores. The PRD had nowhere to put past terms or grades (PRD `10b` P3, R-380).
 

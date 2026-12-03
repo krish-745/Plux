@@ -2,14 +2,16 @@
 id: T191
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 1
 approver: tech-pm
 links: [T161, T164, T170]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T191: Feature readiness: one crosswalk from every feature to its data
+
+**Built (3 Dec):** pushed on `wbs/1.18-feature-readiness` 8508e85e. Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** Every feature should feel complete, not just have a screen. The 2 Dec audit rated almost every feature thin: assets exist, but no table joins goal cards, skills, notes, scenes, questions and sources, and the frontend's sample cards don't match base skill ids.
 

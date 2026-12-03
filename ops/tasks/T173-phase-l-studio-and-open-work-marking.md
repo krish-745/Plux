@@ -2,15 +2,17 @@
 id: T173
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 1
 approver: tech-pm
 plan: [L.4]
 replaces: [T039, T083]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T173: Phase L: Studio and open-work marking
+
+**Built (3 Dec):** pushed on `wbs/5.39-t173-studio-marking` 1e5fcbac. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge; team marks for the agreement harness.
 
 **Why:** PLAN L.4. Open answers are marked by the fixed code recipe (E8, M1).
 

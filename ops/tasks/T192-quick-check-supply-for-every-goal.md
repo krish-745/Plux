@@ -2,14 +2,16 @@
 id: T192
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 4
 approver: tech-1
 links: [T103, T125, T135, T196]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T192: Quick-check supply: 3 checked questions on every weighted unit
+
+**Built (3 Dec):** pushed on `wbs/4.5-bank-v55` ad0d660a. Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** R-027 wants 3+ machine-checked questions on 100% of weighted units. Bank v37: Software 90/253, AI 102/316, GATE 342/738, Quant 154/240, Designer 52/83, Founder 44/72 (`kg/releases/bank_v37.json` `go_no_go`). The first check (R-020) and test-out draw from the same supply.
 

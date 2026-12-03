@@ -2,15 +2,17 @@
 id: T123
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 2
 approver: tech-pm
 replaces: [T035, T037]
 links: [T103, T104]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T123: Data quality hill climb on the release
+
+**Built (3 Dec):** pushed on `wbs/2.11-data-quality-apply` 39270baa, `wbs/2.29-dq-scorecard` 0f9a6e8d. Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** Data and KB is 15% of the rubric. The v38 audit has 1 pass, 3 fails, 4 partial and 8 blocked, and zero human labels.
 

@@ -2,14 +2,16 @@
 id: T194
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 links: [T171, T174, T196]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T194: Real dated data: exam windows, opportunities, projects and internships
+
+**Built (3 Dec):** pushed on `wbs/5.41-t194-dated-rows` 82d8819c, `wbs/5.23-dated-data` fa0fb509. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge; people to verify the dated rows; the tech lead on the checker treating upcoming windows as stale; dedicated Civil Services and Higher Studies goal ids.
 
 **Why:** `seed/README.md` says every seed file is invented demo data. Countdowns, sprints, milestones and proactive to-dos need sourced, dated rows, or an honest "not published".
 

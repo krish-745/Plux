@@ -2,14 +2,16 @@
 id: T165
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 replaces: [T080]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T165: Ordered goals, neighbourhood and next horizon (engine side)
+
+**Built (3 Dec):** pushed on `wbs/5.23-t165-goal-order-horizon` 172d1d4f. Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** The plan screen needs the engine to order goals and show the next horizon (old T080).
 

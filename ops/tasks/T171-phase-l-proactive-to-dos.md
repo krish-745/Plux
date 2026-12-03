@@ -2,15 +2,17 @@
 id: T171
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 5
 approver: tech-lead
 plan: [L.2]
 replaces: [T069]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T171: Phase L: proactive to-dos and a check on return
+
+**Built (3 Dec):** pushed on `wbs/5.29-t171-to-dos` 20b25586. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** PLAN L.2 (`04b` B).
 

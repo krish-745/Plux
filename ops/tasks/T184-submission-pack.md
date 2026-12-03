@@ -2,13 +2,15 @@
 id: T184
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 1
 links: [T159, T163, T187]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T184: The submission pack: report, UX document, archive and video
+
+**Built (3 Dec):** pushed on `wbs/5.40-t184-release-check` 4a7c1e7c. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge; fixes to the gaps it found: compose.yaml:25 context, internal files that would ship, emails in fixtures, missing PDFs.
 
 **Why:** PS §6 and the end-term guidelines (`docs/organiser-answers.md` Part 3) ask for one password-protected ZIP, `<team_code>_endterm_submission.zip`, with an exact layout (`prototype/`, `demo/`, `data/`, `product/`, `report/`), a report of at most 20 pages of main content, a UX design PDF and a 3–5 minute video. The organisers say the README is the entry point and there's no report template. [T159](T159-submit.md) gates only the code snapshot, so no ticket owned these.
 

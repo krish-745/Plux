@@ -2,14 +2,16 @@
 id: T178
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 1
 approver: tech-lead
 replaces: [T081]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T178: Stretch: optional, private-by-default sharing
+
+**Built (3 Dec):** pushed on `wbs/5.37-t178-sharing` 6f4cfaa6. All of it is in `wbs/5.27-engine-integration` (passes against the base's own failures only). Not done until merged and its Done-when check passes. Waiting for: the tech lead's merge.
 
 **Why:** PRD v2 stretch (old T081).
 
