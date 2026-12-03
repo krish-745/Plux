@@ -10,7 +10,7 @@ from typing import Any
 
 from prototype.api import memory  # the base's memory rules (N2): types, the gate
 
-from . import kgdata, lanes, modality, roleplay, switch
+from . import kgdata, lanes, modality, progress_view, roleplay, switch
 from .ledger import recall as recall_memories
 
 ERRORS = ("not_found", "blocked", "unsupported", "gated", "timeout", "refused")
@@ -51,7 +51,7 @@ TOOLS: list[dict] = [
     _o({"ids": {"type": ["array", N], "items": {"type": S}, "maxItems": 6},
         "around": {"type": ["object", N], "additionalProperties": False, "required": ["skill", "steps"],
                    "properties": {"skill": {"type": S}, "steps": {"type": I, "enum": [1, 2]}}}},
-       "Show cards, or the map around a skill.", "show_cards"),
+       "Show cards with state and check days. No ids: goal tally. Answers \"how am I doing\".", "show_cards"),
     _o({"card": {"type": S}, "level": {"type": [S, N], "enum": ["beginner", "intermediate", "advanced", None]}},
        "Open a card's lesson.", "open_lesson"),
     _o({"question": {"type": S, "maxLength": 140},
@@ -240,8 +240,19 @@ def _show_cards(a: dict, c: Ctx) -> dict:
     missing = [i for i in ids if not kgdata.known(i)]
     if missing:
         return error("not_found", what="card", ids=missing)
+    overview = not ids and not a["around"]
+    if overview:
+        ids = progress_view.goal_cards(c.student_id) or []
     c.shows.append({"kind": "map" if a["around"] else "cards", "data": {"ids": ids}})
-    return {"shown": ids}
+    out: dict = {"shown": ids}
+    states = progress_view.card_states(c.student_id, ids)
+    if states is not None:
+        out["cards"] = states
+    if overview:
+        tally = progress_view.tally(c.student_id)
+        if tally is not None:
+            out["tally"] = tally
+    return out
 
 
 def _open_lesson(a: dict, c: Ctx) -> dict:
