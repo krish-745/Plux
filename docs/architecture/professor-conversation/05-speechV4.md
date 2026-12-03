@@ -527,10 +527,10 @@ On Docker's containerd store, `docker image ls` adds the compressed layers to th
 
 | Image | Unpacked | `docker image ls` |
 | --- | --- | --- |
-| web (lean) | 1.07 GB | 1.69 GB |
-| tts (Supertonic only) | 0.69 GB | 1.18 GB |
+| web (lean) | 0.98 GB | 1.56 GB |
+| tts (Supertonic only) | 0.68 GB | 1.17 GB |
 | api | 0.98 GB | 1.30 GB |
 | db, adminer | 0.59 GB | 0.84 GB |
-| **Stack** | **3.33 GB** | **5.01 GB** |
+| **Stack** | **3.23 GB** | **4.87 GB** |
 
-The voice is unchanged: first sound 0.40 to 0.56 s at 5 steps, 554 MB of RAM. Speech alone (Parakeet's files and the tts image) is now about 1.35 GB unpacked. By the `docker image ls` reading the stack is still 0.01 GB over 5 GB; nothing speech-related is left to cut, so the next saving would be outside speech (adminer, 0.17 GB, is a dev tool).
+The voice is unchanged: first sound 0.40 to 0.56 s at 5 steps, 554 MB of RAM. Speech alone (Parakeet's files and the tts image) is now about 1.35 GB unpacked. A second pass removed what the bundler and base packages left behind: the speech runtimes the bundler also copies into `.next/static/media` (45 MB; the app loads them from `/speech/`), sharp (46 MB; no page uses `next/image`) and onnxruntime's model-conversion helpers in tts (9 MB). Each is deleted in the build stage, since deleting in a later layer saves nothing. Checked after: Parakeet transcribes both clips, the server voice speaks, hands-free passes `e2e/hands-free-states.mjs`, and no request leaves for another host. The stack is now under 5 GB by every reading. What's left is npm, yarn and corepack in the Node base image (24 MB), which only a different base image would remove.

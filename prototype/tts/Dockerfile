@@ -16,7 +16,10 @@ ARG TTS_MODELS
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TTS_MODELS_DIR=/models
 COPY requirements.txt /tmp/requirements.txt
 RUN if [ "$TTS_MODELS" = supertonic ]; then grep -v '^kokoro-onnx' /tmp/requirements.txt > /tmp/r.txt; else cp /tmp/requirements.txt /tmp/r.txt; fi \
- && pip install --no-cache-dir -r /tmp/r.txt
+ && pip install --no-cache-dir -r /tmp/r.txt \
+ && rm -rf /usr/local/lib/python3.12/site-packages/onnxruntime/transformers \
+           /usr/local/lib/python3.12/site-packages/onnxruntime/quantization \
+           /usr/local/lib/python3.12/site-packages/onnxruntime/tools  # model-conversion helpers, never imported here
 COPY --from=models /models /models
 WORKDIR /srv
 COPY engines.py app.py egress_check.py ./

@@ -9,7 +9,12 @@ COPY . .
 ARG SPEECH_MODELS=lean
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates && rm -rf /var/lib/apt/lists/* \
     && SPEECH_MODELS=$SPEECH_MODELS sh scripts/fetch-speech-models.sh
-RUN npm run build
+RUN npm run build \
+    # the bundler copies each speech runtime into static/media too, but the app loads them from /speech/ (worker.ts,
+    # tts-worker.ts, parakeet's CDN rewrite), so these copies are never fetched (45 MB). No page uses next/image, so
+    # sharp, its image resizer, never runs (46 MB, a third of it builds for other systems).
+    && rm -f .next/static/media/ort-wasm-*.wasm \
+    && rm -rf .next/standalone/node_modules/sharp .next/standalone/node_modules/@img
 
 FROM node:22-slim
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
