@@ -2,12 +2,12 @@
 id: T126
 type: task
 owner: tech-1
-status: open
+status: doing
 stream: 4
 replaces: [T006, T015, T019, T034]
 links: [D013, D014, D016]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-03
 ---
 # T126: Graphs for every programme and goal
 
