@@ -265,6 +265,13 @@ def check_drafts(
         source_issue, links = source_check(draft, sources, skills, graph)
         if source_issue:
             issues.add(source_issue)
+        provenance = draft.get("provenance")
+        if isinstance(provenance, dict) and (
+            provenance.get("locator_audit_pending") is True
+            or provenance.get("locator_audit") == "pending"
+            or provenance.get("locator_audit_status") == "pending"
+        ):
+            issues.add("locator_audit_pending")
         dupe = {}
         if qid in bank_ids:
             dupe["v37_duplicate_id"] = sorted(bank_ids[qid])
