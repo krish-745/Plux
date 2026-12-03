@@ -1,0 +1,686 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "conformsTo": {
+      "@id": "http://purl.org/dc/terms/conformsTo",
+      "@type": "@id"
+    },
+    "cr": "http://mlcommons.org/croissant/",
+    "dq": "urn:funda:data-quality:",
+    "sc": "https://schema.org/",
+    "sha256": "cr:sha256"
+  },
+  "@id": "urn:funda:bank:0accbfccae7845be8758115ea9a9456a2267539fd22cf0fab4bf4cee689b7f53",
+  "@type": "sc:Dataset",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "description": "Versioned bank release metadata and data quality evidence. Paths resolve in the pinned Git tree.",
+  "distribution": [
+    {
+      "@id": "bank-manifest",
+      "@type": "cr:FileObject",
+      "contentUrl": "kg/releases/bank_v52.json",
+      "encodingFormat": "application/json",
+      "name": "bank_v52.json",
+      "sha256": "53dd9aaa0f36d6bfd1eed89eb38476eb386a7b2dd6703498921c0d78f746e5f6"
+    }
+  ],
+  "dq:scorecard": {
+    "@type": "@json",
+    "@value": {
+      "bank_sha": "0accbfccae7845be8758115ea9a9456a2267539fd22cf0fab4bf4cee689b7f53",
+      "changelog": [
+        "v38: source-backed exam years and four historical PYQ repairs.",
+        "v43: 31 T123 repairs and expanded quick-check supply.",
+        "v47: served-item completeness quarantine and missing-receipt inventory.",
+        "v49: served-key rechecks and additional goal practice.",
+        "v51: expanded mock-band supply.",
+        "bank v52: follow-up T123 repair ledger included."
+      ],
+      "checks": {
+        "DQ-01": {
+          "bar": "100% schema-valid course, rule and minor rows",
+          "detail": "Formal course/rule/minor schema and typed policy input required.",
+          "dimension": "Validity",
+          "measurement": null,
+          "owner": "tech-pm / tech-3",
+          "status": "BLOCKED",
+          "v38": "BLOCKED"
+        },
+        "DQ-02": {
+          "bar": "0 duplicate or unresolved references",
+          "detail": "Packaged key, slot and edge checks ran. Sourced academic prerequisites required.",
+          "dimension": "Integrity",
+          "measurement": "0 duplicate codes, 0 duplicate slots, 0 unresolved slots, 0 dangling edges",
+          "owner": "tech-1 / tech-3",
+          "status": "PARTIAL",
+          "v38": "PARTIAL"
+        },
+        "DQ-03": {
+          "bar": "0 prerequisite cycles",
+          "detail": "Skill prerequisite graphs checked for cycles. Academic prerequisite rows required.",
+          "dimension": "Integrity",
+          "measurement": "0 unresolved skill DAG nodes",
+          "owner": "tech-1 / tech-3",
+          "status": "PARTIAL",
+          "v38": "PARTIAL"
+        },
+        "DQ-04": {
+          "bar": "100% cross-source agreement or listed exceptions",
+          "detail": "Reconciled curriculum PDF, course-page and graph evidence required.",
+          "dimension": "Consistency",
+          "measurement": null,
+          "owner": "tech-3",
+          "status": "BLOCKED",
+          "v38": "BLOCKED"
+        },
+        "DQ-05": {
+          "bar": "100% term policy compliance or listed exceptions",
+          "detail": "Verified academic prerequisites and term offerings required.",
+          "dimension": "Consistency",
+          "measurement": null,
+          "owner": "tech-3",
+          "status": "BLOCKED",
+          "v38": "BLOCKED"
+        },
+        "DQ-06": {
+          "bar": "100% human verification of rule values",
+          "detail": "Human rule census against quoted clauses required.",
+          "dimension": "Accuracy",
+          "measurement": null,
+          "owner": "product lead",
+          "status": "BLOCKED",
+          "v38": "BLOCKED"
+        },
+        "DQ-07": {
+          "bar": "Wilson lower bound ≥ 0.85 on skill-edge audit, plus frozen skill review",
+          "detail": "Human stratified accuracy, frozen-skill validation and Wilson interval required.",
+          "dimension": "Accuracy",
+          "measurement": null,
+          "owner": "product lead / tech-pm",
+          "status": "BLOCKED",
+          "v38": "BLOCKED"
+        },
+        "DQ-08": {
+          "bar": "Model vs human κ ≥ 0.6",
+          "detail": "Human and tagger labels with agreement, abstentions and confusion matrix required.",
+          "dimension": "Accuracy",
+          "measurement": null,
+          "owner": "product lead / tech-pm",
+          "status": "BLOCKED",
+          "v38": "BLOCKED"
+        },
+        "DQ-09": {
+          "bar": "≥ 95% matching blind-solver keys on released items",
+          "detail": "G3 receipts and packaged G4 keys checked. The blind-solver release bar still needs a complete receipt.",
+          "dimension": "Accuracy",
+          "measurement": "G3 verdicts 2,248/2,261 (99.4%), release coverage proxy 2,248/16,183 (13.9%)",
+          "owner": "tech-1",
+          "status": "PARTIAL",
+          "v38": "PARTIAL"
+        },
+        "DQ-10": {
+          "bar": "≥ 95% complete core catalogue per programme; electives reported",
+          "detail": "Core catalogue field coverage measured against the 95% bar. Types reported separately.",
+          "dimension": "Completeness",
+          "measurement": "AI & DS Core 0/33 (0.0%) · AI & DS DE 0/30 (0.0%) · AI & DS IDE 0/63 (0.0%) · CSE Core 0/33 (0.0%) · CSE DE 0/33 (0.0%) · CSE IDE 0/63 (0.0%) · Economics Core 0/33 (0.0%) · Economics DE 0/23 (0.0%) · Economics IDE 0/52 (0.0%) · Mechanical Core 0/33 (0.0%) · Mechanical DE 0/15 (0.0%) · Mechanical IDE 0/63 (0.0%)",
+          "owner": "tech-1 / tech-3",
+          "status": "FAIL",
+          "v38": "FAIL"
+        },
+        "DQ-11": {
+          "bar": "Report goal units with ≥ 2 gradable release items",
+          "detail": "Two-item coverage measured on goal and shared graphs, with denominators validated against the bank manifest.",
+          "dimension": "Completeness",
+          "measurement": "ai_engineer 316/316 (100.0%) · designer 79/83 (95.2%) · founder 69/72 (95.8%) · gate_cs 737/738 (99.9%) · quant 240/240 (100.0%) · software_engineer 253/253 (100.0%)",
+          "owner": "tech-1",
+          "status": "PASS",
+          "v38": "PASS"
+        },
+        "DQ-12": {
+          "bar": "4/4 rule kinds sourced or marked not published",
+          "detail": "Typed policy rows or documented not-published statuses required for all four rule kinds.",
+          "dimension": "Completeness",
+          "measurement": null,
+          "owner": "tech-3",
+          "status": "BLOCKED",
+          "v38": "BLOCKED"
+        },
+        "DQ-13": {
+          "bar": "100% dated sources and current-semester catalogue",
+          "detail": "Document effective dates checked. Current-term cross-source evidence required.",
+          "dimension": "Currentness",
+          "measurement": "0/11,345 (0.0%)",
+          "owner": "tech-3",
+          "status": "FAIL",
+          "v38": "FAIL"
+        },
+        "DQ-14": {
+          "bar": "100% facts with source and page or row",
+          "detail": "Document joins, note page locators and question numbers checked. Source snapshots and sources.csv required.",
+          "dimension": "Traceability",
+          "measurement": "document joins 9,518/9,518 (100.0%), 1 note locator anomalies",
+          "owner": "tech-3",
+          "status": "FAIL",
+          "v38": "FAIL"
+        },
+        "DQ-15": {
+          "bar": "< 2% near duplicates and no released missing-figure items",
+          "detail": "Figure flags and exact prompt matches audited. Question vectors are needed for the release duplicate rate at the PRD threshold.",
+          "dimension": "Bank hygiene",
+          "measurement": "0/1072 figure-flagged items machine-checked",
+          "owner": "tech-1",
+          "status": "PARTIAL",
+          "v38": "PARTIAL"
+        },
+        "DQ-16": {
+          "bar": "All edge case, plannability, privacy and survey checks",
+          "detail": "Full profile release receipt required for runtime plannability, PS cases, privacy and survey marginals.",
+          "dimension": "Profiles",
+          "measurement": null,
+          "owner": "tech-pm / product lead",
+          "status": "BLOCKED",
+          "v38": "BLOCKED"
+        }
+      },
+      "comparison": {
+        "current_queues": {
+          "exam_year": {
+            "count": 1141,
+            "outside_quarantine": 728,
+            "population": 3268
+          },
+          "key_only": {
+            "count": 376,
+            "outside_quarantine": 169,
+            "population": 3268
+          },
+          "missing_context": {
+            "count": 677,
+            "outside_quarantine": 677,
+            "population": 3268
+          },
+          "objective_with_stored_key": {
+            "count": 61,
+            "outside_quarantine": 51,
+            "population": 1328
+          }
+        },
+        "v38_audit": "docs/data-completeness-report.md",
+        "v38_bank_sha": "bae3c3b80ea2ad81fe440ab52d39de9084ac2e89a45a727382e9a5fe1ffd009e",
+        "v38_commit": "3cf6e9c01b7d7e34e9e15bb93f1c34ebdb8d57a8",
+        "v38_queues": {
+          "exam_year": {
+            "count": 1141,
+            "outside_quarantine": 1141,
+            "population": 3268
+          },
+          "key_only": {
+            "count": 416,
+            "outside_quarantine": 416,
+            "population": 3268
+          },
+          "missing_context": {
+            "count": 688,
+            "outside_quarantine": 688,
+            "population": 3268
+          },
+          "objective_with_stored_key": {
+            "count": 44,
+            "outside_quarantine": 44,
+            "population": 1351
+          }
+        }
+      },
+      "counts": {
+        "catalogue": {
+          "AI & DS": {
+            "Core": {
+              "all_fields": 0,
+              "courses": 33,
+              "packaged": 33,
+              "topic_tree": 28
+            },
+            "DE": {
+              "all_fields": 0,
+              "courses": 30,
+              "packaged": 30,
+              "topic_tree": 30
+            },
+            "IDE": {
+              "all_fields": 0,
+              "courses": 63,
+              "packaged": 63,
+              "topic_tree": 0
+            }
+          },
+          "CSE": {
+            "Core": {
+              "all_fields": 0,
+              "courses": 33,
+              "packaged": 33,
+              "topic_tree": 28
+            },
+            "DE": {
+              "all_fields": 0,
+              "courses": 33,
+              "packaged": 33,
+              "topic_tree": 33
+            },
+            "IDE": {
+              "all_fields": 0,
+              "courses": 63,
+              "packaged": 63,
+              "topic_tree": 0
+            }
+          },
+          "Economics": {
+            "Core": {
+              "all_fields": 0,
+              "courses": 33,
+              "packaged": 33,
+              "topic_tree": 29
+            },
+            "DE": {
+              "all_fields": 0,
+              "courses": 23,
+              "packaged": 23,
+              "topic_tree": 16
+            },
+            "IDE": {
+              "all_fields": 0,
+              "courses": 52,
+              "packaged": 52,
+              "topic_tree": 3
+            }
+          },
+          "Mechanical": {
+            "Core": {
+              "all_fields": 0,
+              "courses": 33,
+              "packaged": 33,
+              "topic_tree": 29
+            },
+            "DE": {
+              "all_fields": 0,
+              "courses": 15,
+              "packaged": 15,
+              "topic_tree": 15
+            },
+            "IDE": {
+              "all_fields": 0,
+              "courses": 63,
+              "packaged": 63,
+              "topic_tree": 3
+            }
+          }
+        },
+        "figures": 1072,
+        "g3": {
+          "fail (both solvers against the key)": 13,
+          "pass": 2248
+        },
+        "g4_keys": 9550,
+        "g4_mismatches": 0,
+        "goals": {
+          "goal_ai_engineer": {
+            "at_least_three": 316,
+            "at_least_two": 316,
+            "units": 316
+          },
+          "goal_designer": {
+            "at_least_three": 79,
+            "at_least_two": 79,
+            "units": 83
+          },
+          "goal_founder": {
+            "at_least_three": 69,
+            "at_least_two": 69,
+            "units": 72
+          },
+          "goal_gate_cs": {
+            "at_least_three": 737,
+            "at_least_two": 737,
+            "units": 738
+          },
+          "goal_quant": {
+            "at_least_three": 240,
+            "at_least_two": 240,
+            "units": 240
+          },
+          "goal_software_engineer": {
+            "at_least_three": 253,
+            "at_least_two": 253,
+            "units": 253
+          }
+        },
+        "integrity": {
+          "courses": 623,
+          "duplicate_course_codes": 0,
+          "duplicate_slots": 0,
+          "slot_rows": 343,
+          "unresolved_edge_endpoints": 0,
+          "unresolved_slots": 0
+        },
+        "items": 16183,
+        "machine_checked": 11787,
+        "machine_checked_figures": 0,
+        "note_locator_anomalies": 1,
+        "provenance": {
+          "documents": 11345,
+          "documents_with_as_of": 0,
+          "note_rows": 4987,
+          "notes_with_document": 4987,
+          "notes_with_text": 4987,
+          "question_source_rows": 4531,
+          "question_sources_with_document": 4531
+        },
+        "quarantined": 1613,
+        "skill_prerequisite_nodes_unresolved": {
+          "AI & DS": 0,
+          "CSE": 0,
+          "Economics": 0,
+          "Mechanical": 0
+        }
+      },
+      "human_sample": {
+        "gates": {
+          "G-EDGE": {
+            "AI & DS": {
+              "abstentions": 0,
+              "assessed": 0,
+              "bar": 45,
+              "confusion": {
+                "n/n": 0,
+                "n/y": 0,
+                "y/n": 0,
+                "y/y": 0
+              },
+              "detail": "awaiting human labels",
+              "kappa": null,
+              "paired": 0,
+              "sampled": 50,
+              "second_abstentions": 0,
+              "sensible": 0,
+              "status": "BLOCKED",
+              "target": 50,
+              "wilson95": null
+            },
+            "CSE": {
+              "abstentions": 0,
+              "assessed": 0,
+              "bar": 45,
+              "confusion": {
+                "n/n": 0,
+                "n/y": 0,
+                "y/n": 0,
+                "y/y": 0
+              },
+              "detail": "awaiting human labels",
+              "kappa": null,
+              "paired": 0,
+              "sampled": 50,
+              "second_abstentions": 0,
+              "sensible": 0,
+              "status": "BLOCKED",
+              "target": 50,
+              "wilson95": null
+            },
+            "Economics": {
+              "abstentions": 0,
+              "assessed": 0,
+              "bar": 45,
+              "confusion": {
+                "n/n": 0,
+                "n/y": 0,
+                "y/n": 0,
+                "y/y": 0
+              },
+              "detail": "awaiting human labels",
+              "kappa": null,
+              "paired": 0,
+              "sampled": 50,
+              "second_abstentions": 0,
+              "sensible": 0,
+              "status": "BLOCKED",
+              "target": 50,
+              "wilson95": null
+            },
+            "Mechanical": {
+              "abstentions": 0,
+              "assessed": 0,
+              "bar": 45,
+              "confusion": {
+                "n/n": 0,
+                "n/y": 0,
+                "y/n": 0,
+                "y/y": 0
+              },
+              "detail": "awaiting human labels",
+              "kappa": null,
+              "paired": 0,
+              "sampled": 50,
+              "second_abstentions": 0,
+              "sensible": 0,
+              "status": "BLOCKED",
+              "target": 50,
+              "wilson95": null
+            }
+          },
+          "G-TAG": {
+            "All programmes": {
+              "abstentions": 0,
+              "assessed": 0,
+              "bar": 18,
+              "confusion": {
+                "n/n": 0,
+                "n/y": 0,
+                "y/n": 0,
+                "y/y": 0
+              },
+              "detail": "awaiting human labels",
+              "kappa": null,
+              "paired": 0,
+              "sampled": 20,
+              "second_abstentions": 0,
+              "sensible": 0,
+              "status": "BLOCKED",
+              "target": 20,
+              "wilson95": null
+            }
+          }
+        },
+        "seed": 123
+      },
+      "known_issues": [
+        {
+          "check": "DQ-01",
+          "detail": "Formal course/rule/minor schema and typed policy input required.",
+          "owner": "tech-pm / tech-3"
+        },
+        {
+          "check": "DQ-02",
+          "detail": "Packaged key, slot and edge checks ran. Sourced academic prerequisites required.",
+          "owner": "tech-1 / tech-3"
+        },
+        {
+          "check": "DQ-03",
+          "detail": "Skill prerequisite graphs checked for cycles. Academic prerequisite rows required.",
+          "owner": "tech-1 / tech-3"
+        },
+        {
+          "check": "DQ-04",
+          "detail": "Reconciled curriculum PDF, course-page and graph evidence required.",
+          "owner": "tech-3"
+        },
+        {
+          "check": "DQ-05",
+          "detail": "Verified academic prerequisites and term offerings required.",
+          "owner": "tech-3"
+        },
+        {
+          "check": "DQ-06",
+          "detail": "Human rule census against quoted clauses required.",
+          "owner": "product lead"
+        },
+        {
+          "check": "DQ-07",
+          "detail": "Human stratified accuracy, frozen-skill validation and Wilson interval required.",
+          "owner": "product lead / tech-pm"
+        },
+        {
+          "check": "DQ-08",
+          "detail": "Human and tagger labels with agreement, abstentions and confusion matrix required.",
+          "owner": "product lead / tech-pm"
+        },
+        {
+          "check": "DQ-09",
+          "detail": "G3 receipts and packaged G4 keys checked. The blind-solver release bar still needs a complete receipt.",
+          "owner": "tech-1"
+        },
+        {
+          "check": "DQ-10",
+          "detail": "Core catalogue field coverage measured against the 95% bar. Types reported separately.",
+          "owner": "tech-1 / tech-3"
+        },
+        {
+          "check": "DQ-12",
+          "detail": "Typed policy rows or documented not-published statuses required for all four rule kinds.",
+          "owner": "tech-3"
+        },
+        {
+          "check": "DQ-13",
+          "detail": "Document effective dates checked. Current-term cross-source evidence required.",
+          "owner": "tech-3"
+        },
+        {
+          "check": "DQ-14",
+          "detail": "Document joins, note page locators and question numbers checked. Source snapshots and sources.csv required.",
+          "owner": "tech-3"
+        },
+        {
+          "check": "DQ-15",
+          "detail": "Figure flags and exact prompt matches audited. Question vectors are needed for the release duplicate rate at the PRD threshold.",
+          "owner": "tech-1"
+        },
+        {
+          "check": "DQ-16",
+          "detail": "Full profile release receipt required for runtime plannability, PS cases, privacy and survey marginals.",
+          "owner": "tech-pm / product lead"
+        },
+        {
+          "check": "G-EDGE",
+          "detail": "Complete and record independent human review.",
+          "owner": "product lead"
+        },
+        {
+          "check": "G-TAG",
+          "detail": "Complete and record independent human review.",
+          "owner": "product lead"
+        },
+        {
+          "check": "T123 queues",
+          "detail": "Open PYQ queues still need source-backed repairs and receipts. Queue counts include quarantined items and track the packaged inventory.",
+          "owner": "tech-1"
+        },
+        {
+          "check": "DQ-16",
+          "detail": "The synthetic profile Croissant-RAI manifest and runtime assessment remain pending.",
+          "owner": "tech-pm / product lead"
+        }
+      ],
+      "limits": [
+        "Item difficulty and discrimination require real response evidence.",
+        "Privacy assessment of synthetic profiles belongs in DQ-16."
+      ],
+      "receipts": [
+        {
+          "path": "kg/gates/pyq_repairs_v38.json",
+          "purpose": "Historical PYQ repairs",
+          "records": 4,
+          "sha256": "b6fcbe83682faab9f27ae14b8ada4daecb480601a1cd2af1784c57e47147e028"
+        },
+        {
+          "path": "kg/gates/pyq_archive_exam_dates.json",
+          "purpose": "Source-backed exam dates",
+          "records": 3,
+          "sha256": "29ece5575d2a7ff67f06e14f9c325f121db793ba9138ea5272fc8105b76cce4c"
+        },
+        {
+          "path": "kg/gates/pyq_repairs_t123.json",
+          "purpose": "T123 PYQ repairs first shipped in v43",
+          "records": 31,
+          "sha256": "042fc5bf47409c2aa76aef453e77271d272584876c6c745db2caf71fddd9634b"
+        },
+        {
+          "path": "kg/gates/t123_exam_years.json",
+          "purpose": "T123 exam-year queue review",
+          "records": 1141,
+          "sha256": "4e1c14ef377e9b31240611065a44ab2fedce1c22868cceb0b424fd89b476da70"
+        },
+        {
+          "path": "kg/gates/t123_key_only.json",
+          "purpose": "T123 key-only queue review",
+          "records": 416,
+          "sha256": "c58a96a925698db5843bad533134b8a6207b85895ec2609f175659b3486f9f2c"
+        },
+        {
+          "path": "kg/gates/t123_objective_keys.json",
+          "purpose": "T123 objective-key queue review",
+          "records": 44,
+          "sha256": "d5fb287adc72fe86141be2a60916225b91ddaae79c5002aa37521a9a737de02d"
+        },
+        {
+          "path": "kg/gates/t123_missing_context.json",
+          "purpose": "T123 missing-context queue review",
+          "records": 688,
+          "sha256": "e1948cf9dc5b3fd286f477c5954c400334cf6946c5c4359fb0fe4f957ef8299b"
+        },
+        {
+          "path": "kg/gates/g4_receipts.json",
+          "purpose": "Generated practice, including quick-check supply, G4 fingerprints",
+          "records": 9550,
+          "sha256": "bb3a76ab4d52d69a8455ced6f1b6e8b7a8d0b7859e5cca03b00e97cc18d30a1b"
+        },
+        {
+          "path": "kg/gates/g3_serving_quarantine.json",
+          "purpose": "Disputed-key quarantine",
+          "records": 10,
+          "sha256": "f5db95e8e69c68f764d67b48da7454347963fab4841fb81ea6a97465cc588815"
+        },
+        {
+          "path": "kg/gates/served_completeness_quarantine.json",
+          "purpose": "Served-item completeness quarantine",
+          "records": 14,
+          "sha256": "e0babb328f9e548ea87f66855db14ff8a90ec8ed7223974f7f5dc509035411b5",
+          "unique_items": 1603
+        },
+        {
+          "path": "kg/gates/served_missing_receipt_inventory.json",
+          "purpose": "Served items awaiting receipts, by group",
+          "records": 20,
+          "sha256": "86e0a47f3373451bff8a0151ec52043c794df6aa88bbc3bc31a261ac92df8d0a",
+          "unique_items": 1699
+        },
+        {
+          "path": "kg/gates/served_key_checks.json",
+          "purpose": "Served key rechecks",
+          "records": 376,
+          "sha256": "644d85a9e41925c521458d6ea2ad4274450dd72ad97ac0072abce8e04fd25221"
+        },
+        {
+          "path": "bank/receipts/t123_repairs.jsonl",
+          "purpose": "Follow-up T123 row-level repair receipts",
+          "records": 2274,
+          "sha256": "e45e10288ef8ffa9494b9a58b9f244821515ef1f9ccb4c632caa623e16672062"
+        }
+      ],
+      "release": "bank v52",
+      "release_commit": "7960dce60eedf35298ba01b4fe411db042788d9b",
+      "release_manifest": "kg/releases/bank_v52.json",
+      "release_ready": false,
+      "release_ref": "origin/wbs/4.5-bank-v52"
+    }
+  },
+  "name": "Funda packaged practice bank",
+  "version": "bank v52"
+}

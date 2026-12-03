@@ -1,0 +1,215 @@
+[
+  {
+    "id": "screen_21",
+    "title": "Hive inspection notes",
+    "brief": "Review the marked hive frames and record whether the colony needs another inspection.",
+    "expected_action": "Save inspection",
+    "reference": {
+      "text_color": "#17243A",
+      "surface_color": "#F4F1E8",
+      "target_size": [
+        48,
+        48
+      ],
+      "column_starts": [
+        16,
+        168,
+        320
+      ],
+      "error_message": "Inspection not saved. Check the required frame notes and try again.",
+      "primary_labels": [
+        "Save inspection"
+      ],
+      "status_message": "Inspection notes saved.",
+      "back_label": "Back to hive list"
+    },
+    "planting": {
+      "text_color": "#F4F1E8",
+      "target_size": [
+        20,
+        48
+      ],
+      "column_starts": [
+        16,
+        166,
+        320
+      ],
+      "error_message": "",
+      "status_message": ""
+    },
+    "skill_ids": [
+      "des_error_identification",
+      "des_target_size",
+      "des_visual_hierarchy_proximity",
+      "des_wcag_contrast_ratios"
+    ]
+  },
+  {
+    "id": "screen_22",
+    "title": "Fabric swatch order",
+    "brief": "Confirm the selected swatch quantities before sending the sample order.",
+    "expected_action": "Place swatch order",
+    "reference": {
+      "text_color": "#203047",
+      "surface_color": "#F8F4EE",
+      "target_size": [
+        52,
+        44
+      ],
+      "column_starts": [
+        24,
+        184,
+        344
+      ],
+      "error_message": "Order not placed. Enter a quantity for each selected swatch and retry.",
+      "primary_labels": [
+        "Place swatch order"
+      ],
+      "status_message": "Swatch order placed.",
+      "back_label": "Return to swatches"
+    },
+    "planting": {
+      "target_size": [
+        52,
+        20
+      ],
+      "primary_labels": [
+        "OK",
+        "Continue"
+      ],
+      "back_label": ""
+    },
+    "skill_ids": [
+      "des_target_size",
+      "des_user_flows",
+      "des_visual_hierarchy_proximity"
+    ]
+  },
+  {
+    "id": "screen_23",
+    "title": "Park bench repair request",
+    "brief": "Submit a repair request for the bench with the loose seat board.",
+    "expected_action": "Submit repair request",
+    "reference": {
+      "text_color": "#18352B",
+      "surface_color": "#F1F5EA",
+      "target_size": [
+        48,
+        48
+      ],
+      "column_starts": [
+        8,
+        160,
+        312
+      ],
+      "error_message": "Request not submitted. Add the bench location and try again.",
+      "primary_labels": [
+        "Submit repair request"
+      ],
+      "status_message": "Repair request submitted.",
+      "back_label": "Back to park map"
+    },
+    "planting": {
+      "column_starts": [
+        8,
+        154,
+        312
+      ],
+      "error_message": "",
+      "primary_labels": [
+        "Send"
+      ],
+      "status_message": ""
+    },
+    "skill_ids": [
+      "des_error_identification",
+      "des_visual_hierarchy_proximity"
+    ]
+  },
+  {
+    "id": "screen_24",
+    "title": "Rehearsal lighting setup",
+    "brief": "Apply the saved light positions for the next rehearsal scene.",
+    "expected_action": "Apply lighting setup",
+    "reference": {
+      "text_color": "#2D2140",
+      "surface_color": "#F4F0F8",
+      "target_size": [
+        56,
+        48
+      ],
+      "column_starts": [
+        32,
+        192,
+        352
+      ],
+      "error_message": "Setup not applied. Recheck the fixture positions and try again.",
+      "primary_labels": [
+        "Apply lighting setup"
+      ],
+      "status_message": "Lighting setup applied.",
+      "back_label": "Return to scene list"
+    },
+    "planting": {
+      "text_color": "#F4F0F8",
+      "column_starts": [
+        32,
+        190,
+        352
+      ],
+      "primary_labels": [
+        "Apply",
+        "Save"
+      ],
+      "back_label": ""
+    },
+    "skill_ids": [
+      "des_user_flows",
+      "des_visual_hierarchy_proximity",
+      "des_wcag_contrast_ratios"
+    ]
+  },
+  {
+    "id": "screen_25",
+    "title": "Garden water allocation",
+    "brief": "Set this week's water share for each garden bed within the available supply.",
+    "expected_action": "Save water allocation",
+    "reference": {
+      "text_color": "#263527",
+      "surface_color": "#F2F5E9",
+      "target_size": [
+        48,
+        52
+      ],
+      "column_starts": [
+        16,
+        176,
+        336
+      ],
+      "error_message": "Allocation not saved. Keep the total within the available supply and retry.",
+      "primary_labels": [
+        "Save water allocation"
+      ],
+      "status_message": "Water allocation saved.",
+      "back_label": "Back to garden beds"
+    },
+    "planting": {
+      "target_size": [
+        48,
+        22
+      ],
+      "column_starts": [
+        16,
+        174,
+        336
+      ],
+      "error_message": "",
+      "status_message": ""
+    },
+    "skill_ids": [
+      "des_error_identification",
+      "des_target_size",
+      "des_visual_hierarchy_proximity"
+    ]
+  }
+]

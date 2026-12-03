@@ -3,7 +3,7 @@
 import copy
 
 from experiments.prototype_1_3.graph import KnowledgeGraph, mock_seed
-from experiments.prototype_1_3.micro import exam_order, explain_path, prereqs_first
+from experiments.prototype_1_3.micro import exam_order, explain_path, order_week_by_interest, prereqs_first
 
 
 def kg_with(checked, exams=None):
@@ -99,3 +99,23 @@ def test_no_exam_dates_leaves_the_order_alone_and_it_is_repeatable():
     assert names(exam_order(given, kg)) == ["micro_probability", "micro_pointers"]
     kg2 = kg_with(EDGES, {"CS101": 40, "ST202": 20})
     assert names(exam_order(given, kg2)) == names(exam_order(copy.deepcopy(given), kg2))
+
+
+def test_declared_interest_respects_earlier_exams_and_can_break_ties():
+    course = {"micro_pointers": "CS101", "micro_probability": "ST202"}
+    scheduled = blocks("micro_probability", "micro_pointers", course=course)
+    for block in scheduled:
+        block["reason"] = "COURSE_PATH"
+    week = {"blocks": scheduled}
+    interests = ["micro_pointers"]
+    dated = kg_with([], {"CS101": 30, "ST202": 10})
+    tied = kg_with([], {"CS101": 10, "ST202": 10})
+
+    result = order_week_by_interest(week, dated, interests)
+    assert result["blocks"] == scheduled
+    assert result["interest"]["moved_earlier"] == []
+
+    result = order_week_by_interest(week, tied, interests)
+    assert result["blocks"] == list(reversed(scheduled))
+    assert result["interest"]["moved_earlier"] == interests
+    assert order_week_by_interest(result, tied, [])["blocks"] == scheduled

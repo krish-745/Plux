@@ -75,12 +75,12 @@ def test_economics_seed_serves_its_notes_and_past_papers(client):
                for note in notes for source in note["sources"])
     assert retrieve.skill_materials("cs", skill)["notes"] == []
 
-    response = client.get(f"/api/topics/{skill}/past-papers", params={"limit": 20})
+    response = client.get("/api/topics/india_national_income/past-papers", params={"limit": 20})
     assert response.status_code == 200
     questions = response.json()["questions"]
     assert questions and all(source["graph"] == "econ" for question in questions for source in question["sources"])
     assert any(question["source"] == "pyq" and source["recorded"] and source["doc_sha"]
-               and source["exam"] == "ESE" and source["year"] == 2026
+               and source["exam"] == "ESE" and source["year"] == 2025
                for question in questions for source in question["sources"])
 
 

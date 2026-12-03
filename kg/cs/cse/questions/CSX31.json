@@ -506,7 +506,7 @@
    "number": "6(C)",
    "marks": 3,
    "paper_marks": 60,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"

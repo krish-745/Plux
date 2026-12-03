@@ -9,8 +9,9 @@ from pathlib import Path
 from fastapi import HTTPException
 
 from bank.mocks import bands, build, supply
+from bank.scripts.framing_cases import check as framing
 from kg import release as packaged
-from prototype.api import db, grading
+from prototype.api import canvas_grading, db, grading
 
 
 def _digest(value):
@@ -30,15 +31,44 @@ class ActiveBank:
     def receipts(self):
         return bands.band_receipts(self.supply, self.policy)["goals"]
 
-    @lru_cache(maxsize=64)
     def form(self, goal, seed):
-        return build.build_form(goal, seed, self.supply)
+        return self._form(goal, seed, canvas_grading.enabled())
+
+    @lru_cache(maxsize=64)
+    def _form(self, goal, seed, canvas):
+        form = build.build_form(goal, seed, self.supply)
+        if not canvas:
+            return form
+        declarations = build.load_blueprint(goal).get("canvas_range_checks", [])
+        existing_ids = {item["id"] for section in form["sections"] for item in section["items"]}
+        try:
+            practical = canvas_grading.practical_section(goal, declarations, existing_ids)
+        except canvas_grading.CanvasPolicyError as exc:
+            raise HTTPException(503, {"code": "canvas_policy_invalid", "message": str(exc)}) from exc
+        if not practical["items"]:
+            return form
+        return {**form, "sections": [*form["sections"], practical],
+                "max_marks": form["max_marks"] + practical["max_marks"],
+                "available_marks": form["available_marks"] + practical["max_marks"]}
 
     def grade(self, goal, seed, responses, *, market_quotes=None):
-        return build.grade_form(goal, seed, self.supply, responses, market_quotes=market_quotes)
+        form = self.form(goal, seed)
+        practical = next((section for section in form["sections"]
+                          if section["modality"] == canvas_grading.MODALITY), None)
+        if practical is None:
+            return build.grade_form(goal, seed, self.supply, responses, market_quotes=market_quotes)
+        task_ids = {item["id"] for item in practical["items"]}
+        other = {qid: response for qid, response in responses.items() if qid not in task_ids}
+        result = build.grade_form(goal, seed, self.supply, other, market_quotes=market_quotes)
+        return canvas_grading.add_practical_result(result, practical, responses)
 
     def fingerprint(self, form):
-        return _digest([self.version, _policy_digest(), form])
+        policy = [self.version, _policy_digest(), form]
+        if isinstance(form, dict) and any(
+            section["modality"] == canvas_grading.MODALITY for section in form.get("sections", ())
+        ):
+            policy.append(canvas_grading.policy_digests())
+        return _digest(policy)
 
     def question(self, qid):
         return _public_items()[qid]
@@ -48,7 +78,8 @@ class ActiveBank:
 def _policy_digest():
     # The active bank hash covers keys and prompts. Grader, blueprint and simulation changes also invalidate attempts.
     files = (Path(build.__file__), Path(bands.__file__), Path(supply.__file__), Path(grading.__file__), build.MARKET_SCENARIOS,
-             build.MARKET_SCENARIOS.with_name("engine.py"), *sorted(supply.BLUEPRINTS.glob("*.json")))
+             build.MARKET_SCENARIOS.with_name("engine.py"), Path(framing.__file__),
+             *sorted(framing.HERE.glob("cases_*.json")), *sorted(supply.BLUEPRINTS.glob("*.json")))
     return _digest([(path.name, hashlib.sha256(path.read_bytes()).hexdigest()) for path in files])
 
 

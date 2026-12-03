@@ -40,7 +40,7 @@ class DoorModel:
 
     def next(self, offered: list[str], messages: list[dict] | None = None) -> dict:
         door = self._door or _shared_door()
-        defs = [t for t in tools.TOOLS if t["function"]["name"] in offered]
+        defs = [t for t in tools.ALL_TOOLS if t["function"]["name"] in offered]
         if defs:
             r, tcs = door.complete_tools(call_type=self.call_type, messages=messages or [], tools=defs)
         else:
