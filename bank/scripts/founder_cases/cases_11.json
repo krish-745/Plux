@@ -5,9 +5,9 @@
     "situation": "A scheduling startup has $42,000 in cash and monthly costs of $14,000. A $30,000 annual customer renewal is due in seven weeks, but the buyer has not approved it. A proposed feature sprint costs $9,000 and would take four weeks; three existing customers have requested it, though none promised to pay more.",
     "question": "What should the founders do with the next four weeks of capacity?",
     "options": {
-      "ship_feature": "Spend $9,000 building the requested feature before renewal discussions.",
-      "cut_costs": "Reduce monthly costs by $4,000 now and defer the feature.",
-      "secure_renewal": "Defer the feature and focus the team on getting the renewal decision and payment date in writing."
+      "cut_costs": "Trim monthly costs by $4,000 and delay the feature until recurring revenue covers the lower spending level.",
+      "secure_renewal": "Defer the sprint and spend the next four weeks securing a written renewal decision from the buyer and confirming the payment date.",
+      "ship_feature": "Spend the $9,000 on the four-week sprint, demo the result to the three interested customers, and use their feedback in renewal talks."
     },
     "expert": {
       "decision": "secure_renewal",
@@ -24,9 +24,9 @@
     "situation": "A 26-person design agency pays $1,800 monthly for a reporting tool and says a rival is 25% cheaper. Moving requires rebuilding 38 dashboards and retraining 12 analysts, estimated at 90 staff hours. The incumbent offered a 10% discount for a two-year renewal; the agency's operations lead says the team could switch this quarter if the savings justify the disruption.",
     "question": "How should the incumbent vendor respond to the price objection?",
     "options": {
-      "match_rival": "Match the rival's 25% lower price immediately.",
-      "quantify_switch": "Offer a short migration assessment that prices the 90 hours of switching work and compares total first-year cost.",
-      "two_year_discount": "Press for a two-year commitment using the existing 10% discount offer."
+      "quantify_switch": "Price the 90 hours of migration work and compare the two offers on first-year total cost.",
+      "match_rival": "Match the rival's 25% discount for the first year and allow the agency to retain all 38 existing dashboards.",
+      "two_year_discount": "Use the current 10% discount to negotiate a two-year renewal, with a dashboard cleanup in the first quarter."
     },
     "expert": {
       "decision": "quantify_switch",
@@ -43,9 +43,9 @@
     "situation": "A 60-seat analytics pilot has run for six weeks. The department head called it 'excellent' in two meetings, and 14 employees logged in last week. No one has named a budget owner or procurement date. The founder has spent 18 hours customizing reports and has two other pilots waiting for support.",
     "question": "What is the best next step for the founder?",
     "options": {
-      "extend_free": "Extend the pilot by another month to build more enthusiasm.",
-      "request_commitment": "Ask the department head to name the budget owner, decision date, and paid scope before further customization.",
-      "send_quote": "Send a quote for all 60 seats and wait for procurement to respond."
+      "send_quote": "Quote the full 60 seats to the department head and include a start date and a deadline for procurement to accept.",
+      "extend_free": "Extend the 60-seat pilot for a month and look for an increase in weekly active users before asking about budget.",
+      "request_commitment": "Before doing more report work, ask the department head who owns the budget, when they will decide, and what scope they would buy."
     },
     "expert": {
       "decision": "request_commitment",
@@ -62,9 +62,9 @@
     "situation": "A founder has closed 9 of 12 deals this quarter after personally leading every demo. The new account executive has closed 1 of 8. Call notes show the founder spends 20 minutes diagnosing workflow constraints before showing the product, while the executive starts with a standard 12-minute demo. The next quarter has 24 qualified calls booked.",
     "question": "How should the team improve sales handoff before the next quarter?",
     "options": {
-      "hire_more": "Add another account executive to cover the 24 booked calls.",
-      "founder_takeover": "Have the founder lead all 24 calls and let the executive observe.",
-      "codify_discovery": "Review recent calls, document the founder's discovery questions, and have the executive practice them on a small call set with feedback."
+      "hire_more": "Hire another account executive to handle half of the next 24 calls, with the founder available to step in on complex accounts.",
+      "codify_discovery": "Review demo recordings, document the founder's discovery questions, then coach the executive through six calls before the handoff.",
+      "founder_takeover": "Keep the founder on all 24 calls next quarter and have the executive observe and write notes after each demo."
     },
     "expert": {
       "decision": "codify_discovery",
@@ -81,9 +81,9 @@
     "situation": "A workflow product signed 18 small-business customers in a month, but only 7 completed setup within ten days. Each setup currently needs a 75-minute founder call, and the next two weeks already contain 16 calls. Customers who finish setup invite an average of 4 teammates; those waiting have invited none. A self-serve checklist could be built in three days.",
     "question": "What should the team change to get new customers through setup?",
     "options": {
-      "add_call_slots": "Book evening calls and extend the founder's onboarding calendar.",
-      "build_checklist": "Create a guided self-serve checklist for the repeated setup steps, then reserve calls for customers who get stuck.",
-      "slow_sales": "Pause new sales for two weeks until the current onboarding queue clears."
+      "build_checklist": "Build a checklist for repeated setup steps, then keep founder calls for customers who still cannot finish it without help.",
+      "slow_sales": "Pause new sales for two weeks while the founder works through the setup queue in order of subscription date.",
+      "add_call_slots": "Add evening onboarding calls for the next two weeks and have the founder measure setup completion and time spent per account."
     },
     "expert": {
       "decision": "build_checklist",

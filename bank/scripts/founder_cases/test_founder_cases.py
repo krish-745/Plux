@@ -1,4 +1,5 @@
 import json
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import pytest
@@ -36,3 +37,29 @@ def test_case_schema_and_decision(case):
     for option in options:
         assert matches_decision(case, option) == (option == expert["decision"])
     assert not matches_decision(case, None)
+
+
+@pytest.mark.parametrize("unit", ["characters", "words"])
+def test_expert_option_length(unit):
+    longest = shortest = 0
+    for case in CASES:
+        lengths = {}
+        for key, text in case["options"].items():
+            words = text.split()
+            lengths[key] = len(words) if unit == "words" else len(" ".join(words))
+        expert_length = lengths[case["expert"]["decision"]]
+        # A tie still makes the expert option eligible for the shortcut.
+        longest += expert_length == max(lengths.values())
+        shortest += expert_length == min(lengths.values())
+    assert longest / len(CASES) <= 0.25, (unit, longest)
+    assert shortest / len(CASES) <= 0.25, (unit, shortest)
+
+
+def test_expert_option_position():
+    positions = defaultdict(Counter)
+    for case in CASES:
+        keys = list(case["options"])
+        positions[len(keys)][keys.index(case["expert"]["decision"])] += 1
+    for size, counts in positions.items():
+        distribution = [counts[slot] for slot in range(size)]
+        assert max(distribution) - min(distribution) <= 1, (size, distribution)

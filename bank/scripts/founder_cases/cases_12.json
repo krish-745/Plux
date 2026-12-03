@@ -5,9 +5,9 @@
     "situation": "A workflow startup has $96,000 in cash and burns $24,000 monthly. A signed customer milestone worth $48,000 is payable after 30 consecutive days with at least 95% successful syncs; current sync success is 91% across 1,200 daily jobs. A four-week reliability sprint costs $18,000, while a planned sales hire would add $11,000 monthly.",
     "question": "What should the founders prioritize over the next month?",
     "options": {
-      "hire_sales": "Hire the salesperson now to build pipeline before the cash balance gets lower.",
-      "reliability_sprint": "Fund the four-week reliability sprint and track sync success against the payment threshold.",
-      "seek_bridge": "Pause both plans and seek a short bridge financing commitment."
+      "hire_sales": "Hire the salesperson this month, assign them to the existing pipeline, and review their impact before committing to the reliability sprint.",
+      "seek_bridge": "Delay both investments for a month and seek bridge financing to cover ongoing expenses.",
+      "reliability_sprint": "Fund the four-week reliability sprint and review how many consecutive days sync success meets the signed threshold for payment."
     },
     "expert": {
       "decision": "reliability_sprint",
@@ -24,9 +24,9 @@
     "situation": "A team has announced a public launch in three weeks. In a 40-person beta, 9 users hit a data-export error during the last week, and median support response is 19 hours against a planned four-hour target. The team has $28,000 in cash, spends $16,000 monthly, and a trade newsletter offered a launch-day placement that reaches about 8,000 subscribers.",
     "question": "How should the founders handle the announced launch date?",
     "options": {
-      "launch_as_planned": "Keep the date and handle export errors as users report them.",
-      "quiet_launch": "Release to the beta group on schedule, fix export reliability, and publish publicly after meeting a support and error threshold.",
-      "cancel_placement": "Cancel the newsletter placement and wait until every beta user reports a clean experience."
+      "cancel_placement": "Give up the booked newsletter placement and wait until every beta user reports completing an export without assistance or errors.",
+      "launch_as_planned": "Keep the announced date and assign a support lead to handle launch-week export failures.",
+      "quiet_launch": "Ship to the beta group as scheduled, then open publicly once export reliability and response time meet targets."
     },
     "expert": {
       "decision": "quiet_launch",
@@ -43,9 +43,9 @@
     "situation": "A six-person inventory software startup has $72,000 cash and spends $18,000 monthly. Its largest customer pays $6,000 monthly but has requested a custom approval workflow estimated at 160 engineering hours; the request has expanded twice from an original 40-hour estimate. The customer says it may add 30 seats at $80 each per month if the workflow ships, but has not signed an order.",
     "question": "How should the founders respond to the expanded custom request?",
     "options": {
-      "build_full_scope": "Accept the latest 160-hour scope to protect the account and pursue the possible seat expansion.",
-      "decline_entirely": "Decline the request and end custom work for this customer.",
-      "cap_and_price": "Offer a fixed 40-hour first phase at a separate fee, with any later scope requiring a signed change order."
+      "build_full_scope": "Take on the 160-hour build and ask the account lead to negotiate for the additional seats.",
+      "cap_and_price": "Offer a separate fixed-fee 40-hour phase. Require a signed change order before starting any work outside that first phase.",
+      "decline_entirely": "Decline the expansion request, end custom work for the account, and keep the customer on the standard roadmap and support plan."
     },
     "expert": {
       "decision": "cap_and_price",
@@ -62,9 +62,9 @@
     "situation": "A hardware team has 180 email signups and a factory quote requiring a $36,000 non-refundable deposit for a 1,000-unit run. Each unit costs $42 to make and is planned to sell for $89. The team has $50,000 in cash, monthly operating costs of $12,000, and no confirmed orders; the factory will hold the quoted slot for 21 days.",
     "question": "What should the founders do before committing to production?",
     "options": {
-      "place_deposit": "Pay the deposit now to secure the production slot and avoid losing the quote.",
-      "collect_paid_preorders": "Run a time-limited paid preorder with a clear delivery and refund policy. Require 500 paid orders and enough net receipts to cover the full $42,000 factory bill before placing the deposit.",
-      "order_small_batch": "Ask the factory to produce 200 units instead, even at a higher per-unit cost."
+      "collect_paid_preorders": "Require 500 paid preorders and enough net receipts for the $42,000 bill before committing, with clear delivery and refund terms.",
+      "order_small_batch": "Ask the factory to quote a 200-unit run at a higher unit cost, and use the smaller batch to test sales at the planned price.",
+      "place_deposit": "Pay the $36,000 deposit to hold the factory slot, then open orders at $89 while production is already scheduled."
     },
     "expert": {
       "decision": "collect_paid_preorders",
@@ -81,9 +81,9 @@
     "situation": "A collaboration app has 2,400 weekly active users. Its PDF annotation feature is used weekly by 36 accounts, including 8 of its 20 highest-revenue customers, and costs $7,500 per quarter in maintenance. The team has a six-week deadline to complete a permissions redesign estimated at 240 engineering hours; annotation fixes take about 30 hours each month.",
     "question": "How should the team decide what to do with PDF annotation?",
     "options": {
-      "keep_and_expand": "Keep the feature fully supported and add requested annotation improvements alongside the redesign.",
-      "measure_usage": "Notify affected accounts, offer a short export and migration window, then measure retention and support needs before final retirement.",
-      "retire_now": "Retire annotation immediately and move all engineering capacity to the permissions redesign."
+      "keep_and_expand": "Keep annotation supported and reserve monthly maintenance time during the permissions redesign.",
+      "measure_usage": "Give affected accounts an export or migration window, then review customer retention and support needs before retiring PDF annotation.",
+      "retire_now": "Retire annotation now, notify all 36 active accounts when it closes, and put the freed maintenance hours into the permissions redesign."
     },
     "expert": {
       "decision": "measure_usage",

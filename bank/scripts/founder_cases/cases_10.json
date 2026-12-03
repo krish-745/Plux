@@ -5,10 +5,10 @@
     "situation": "A 40-customer scheduling tool charges $18 monthly. In interviews, 11 of 15 buyers said $24 seemed acceptable, but only 6 have renewed after the first month. A reversible 21-day price test can be limited to 20 new accounts; engineering can restore $18 in one day.",
     "question": "How should the team test whether $24 improves revenue without risking the current base?",
     "options": {
-      "discount_first": "Keep the $18 price and offer a temporary discount to the next 20 accounts.",
-      "raise_all": "Move every account to $24 at the next billing date.",
-      "hold_price": "Keep $18 for another quarter and gather more renewal data.",
-      "reversible_test": "Offer $24 to 20 new accounts for 21 days, track conversion and refunds, and restore $18 if guardrails fail."
+      "discount_first": "Keep the $18 list price and offer the next 20 qualified prospects a first-month discount, then measure their renewal at full price.",
+      "reversible_test": "Offer $24 to 20 new prospects for 21 days, track purchases and refunds, and revert if the preset thresholds fail.",
+      "raise_all": "Move subscribers to $24 at their next billing date and monitor cancellations, refunds, and revenue over the following month.",
+      "hold_price": "Keep the $18 price for a quarter and track how first-month renewal rates change across cohorts."
     },
     "expert": {
       "decision": "reversible_test",
@@ -25,10 +25,10 @@
     "situation": "A bookkeeping app emailed 500 trial users and received 38 replies. Of those replies, 25 came from users who logged in at least four days last week, while only 13 came from the other 310 invitees; the responding group also has twice the paid conversion rate.",
     "question": "What is the best next step before using this survey to prioritize the roadmap?",
     "options": {
-      "trust_replies": "Treat the 38 replies as representative and build the most requested feature.",
-      "resend_everyone": "Send the same survey to all 500 users with a reminder.",
-      "random_nonresponders": "Invite a random sample of nonresponders to short interviews, compare by activity band, and report response rates separately.",
-      "discard_survey": "Discard all responses and make the roadmap decision from product analytics alone."
+      "discard_survey": "Set the survey aside and prioritize the largest observed drop-off using trial activity and paid conversion data.",
+      "resend_everyone": "Send one reminder to all 500 invitees, merge the new replies with the originals, and rank requests by total votes.",
+      "trust_replies": "Rank the features requested in the 38 replies and build the top one, using the responding users as the target group for rollout.",
+      "random_nonresponders": "Interview a random sample of nonresponders, then compare what they needed and how often they replied by activity band."
     },
     "expert": {
       "decision": "random_nonresponders",
@@ -45,10 +45,10 @@
     "situation": "A meal-planning subscription acquired 300 customers in a month. Forty-two requested refunds, and support handled 96 tickets, 54 about confusing renewal timing; each ticket takes 12 minutes and gross margin is $9 per subscriber-month.",
     "question": "What should the team do before increasing acquisition spend?",
     "options": {
-      "scale_ads": "Increase acquisition spend 30% while the channel is performing.",
-      "pause_and_clarify": "Hold acquisition spend flat for two weeks, make renewal timing explicit, and track refunds and ticket volume.",
-      "hire_support": "Add a support contractor and continue the current acquisition plan.",
-      "remove_refunds": "Tighten the refund policy immediately and keep spending unchanged."
+      "pause_and_clarify": "Hold spend flat for two weeks, clarify when subscriptions renew, and track changes in refunds and support ticket volume.",
+      "scale_ads": "Raise acquisition spend by 30% and compare signup cost and refunds with the prior cohort.",
+      "hire_support": "Hire a contractor to answer renewal questions and hold the acquisition plan steady while measuring time to resolve tickets.",
+      "remove_refunds": "Narrow refund eligibility for new subscribers, keep ad spend flat, and monitor how many customers dispute a renewal charge."
     },
     "expert": {
       "decision": "pause_and_clarify",
@@ -65,10 +65,10 @@
     "situation": "A small stationery shop ships 1,000 monthly orders. One packaging vendor supplies 82% of boxes; a two-week outage last quarter delayed 190 orders and triggered $1,900 in credits. A qualified second vendor costs 6% more per box but can cover half of monthly volume.",
     "question": "How should the shop reduce interruption risk while controlling the cost increase?",
     "options": {
-      "accept_risk": "Keep the current vendor mix and retain cash for credits if another outage occurs.",
-      "switch_all": "Move all orders to the second vendor immediately.",
-      "split_and_review": "Route 35% of volume to the second vendor for six weeks, compare delivery reliability and total cost, then set a backup share.",
-      "stockpile": "Buy three months of boxes from the primary vendor and store them."
+      "stockpile": "Buy three months of boxes from the primary vendor while supplies are available and reserve storage for the extra inventory.",
+      "switch_all": "Shift all orders to the second vendor in stages at the 6% premium, retaining the primary vendor until the transfer ends.",
+      "split_and_review": "Send 35% of orders to the second vendor for six weeks, then review the delivery record and total cost before fixing the split.",
+      "accept_risk": "Keep the existing vendor split, set aside cash for customer credits, and establish a delay notice when box inventory runs low."
     },
     "expert": {
       "decision": "split_and_review",
@@ -85,10 +85,10 @@
     "situation": "A note-taking service has 600 weekly active users across 90 trial teams, but only 14 teams have converted to paid plans. Usage is concentrated in the free shared-notes feature; the paid export tool has been opened by 9 teams, and 5 of those teams asked about its price.",
     "question": "Which experiment best distinguishes useful free usage from willingness to pay?",
     "options": {
-      "gate_shared_notes": "Move shared notes behind the paid plan and measure cancellations.",
-      "polish_export": "Spend a month improving export performance before changing the offer.",
-      "count_active_users": "Use weekly active users as the main adoption measure and continue the current plan.",
-      "offer_paid_pilot": "Offer the export workflow as a clearly priced, cancellable four-week pilot to the 9 teams that opened it, tracking starts, payment, and continued use."
+      "gate_shared_notes": "Put shared notes behind the paid plan for new trial teams and compare conversion and cancellation rates with the previous trial cohort.",
+      "offer_paid_pilot": "Offer the nine export teams a priced, cancellable pilot and track who pays and continues using it.",
+      "polish_export": "Spend one month improving export performance, then offer the upgraded tool in a wider trial and measure repeat use across teams.",
+      "count_active_users": "Keep the current offer and use active users and weekly changes in team usage to guide product investment this quarter."
     },
     "expert": {
       "decision": "offer_paid_pilot",
