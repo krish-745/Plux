@@ -2,7 +2,7 @@
 id: T212
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 4
 approver: tech-lead
 links: [T030, T211, T216, T220, DSY-01, 03g]
@@ -27,3 +27,5 @@ Run by: ext_orch
 **Check first:** add external cases to `evals/retrieval_port/gold_v2.jsonl` (≥ 10 each for Founder, Designer, Quant, UPSC), each naming the expected source and page; `evals/retrieval_port/check_gold.py` passes them.
 
 **Done when:** retrieval returns external chunks with a (file, page) citation for a no-notes goal, the new gold cases pass, and T224 shows "text indexed" per graph. Whether Plux may *answer* from them is T220.
+
+**Built (3 Dec, ext_orch):** 35,610 chunks against passage.v1, each with file, page, licence and skill. An opt-in chunk lookup in `kb/src/kb/retrieve.py`; `_shape` carries citations. Eligible: CS 32,438 (Quant 5,272), Founder 1,257, Design 1,021, Econ 284, Common 202, ME 57; strict approval 0. Plux doesn't use it yet (T220). Retrieval gold before and after waits on the DB. Branch `wbs/4.14-ext-combined` (52cce564) holds it, with question files identical to 5.27 `c96b348a`. DB checks pending: `/tmp/funda-orch-pl/DB-CHECKS-PENDING.txt`.

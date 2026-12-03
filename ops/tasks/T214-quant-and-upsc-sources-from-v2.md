@@ -2,7 +2,7 @@
 id: T214
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 4
 approver: tech-lead
 links: [T041, T211, T217, SCO-16, SCO-17, 03g]
@@ -22,3 +22,5 @@ Run by: ext_orch
 **Check first:** `kg/tests/test_v2_quant_upsc.py`: every F1-F11 and G1-G13 sub-area with files has ≥ 1 resource on a real skill; every Quant card in `evals/students/cards_deep_goals.yaml` has ≥ 1 linked source.
 
 **Done when:** the test passes and T224 shows the Quant and UPSC rows with held, linked and licensed counts.
+
+**Built (3 Dec, ext_orch):** 12 Quant sources (135 files) loaded into CS. 177 of 240 goal_quant skills have external material; 63 are listed in `/tmp/funda-ext/out/B3/quant_skill_without_external_material.txt`. 582 UPSC sources staged in `kg/upsc/ext`, which nothing serves until a graph owns UPSC. Branch `wbs/4.14-ext-combined` (52cce564) holds it, with question files identical to 5.27 `c96b348a`. DB checks pending: `/tmp/funda-orch-pl/DB-CHECKS-PENDING.txt`.

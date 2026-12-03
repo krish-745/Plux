@@ -2,7 +2,7 @@
 id: T216
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 4
 approver: tech-lead
 links: [T208, T212, T224, DSY-01, 04b]
@@ -23,3 +23,5 @@ Run by: ext_orch
 **Check first:** `evals/teaching_links.py`: per graph and item source, the share of items with a teaching source by provenance, plus a 50-item spot-check set where a judge confirms the source teaches the item (judge agreement reported).
 
 **Done when:** every served item has ≥ 1 teaching source or is on a named exception list, the spot-check passes the agreed bar, and candidate fixes are in the T208 queue.
+
+**Built (3 Dec, ext_orch):** `python kg/build.py --teaching-links` writes `seed_data/kg/<g>/teaching_sources.jsonl`, plus `GET /api/items/{id}/teaching-sources`. 11,938 of 14,344 served items are linked (Quant 2,695); 2,602 named exceptions. Its sidecar digest is kept apart from bank_sha. 1 origin candidate goes to T208. The 50-item judge pass hasn't run. Branch `wbs/4.14-ext-combined` (52cce564) holds it, with question files identical to 5.27 `c96b348a`. DB checks pending: `/tmp/funda-orch-pl/DB-CHECKS-PENDING.txt`.

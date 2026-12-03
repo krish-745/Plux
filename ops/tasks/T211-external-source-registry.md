@@ -2,7 +2,7 @@
 id: T211
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 4
 approver: tech-lead
 links: [T124, T224, T212, D016]
@@ -20,3 +20,5 @@ Run by: ext_orch
 **Check first:** `kg/tests/test_ext_registry.py`: every row in `kg/*/ext/sources.json` has a sha256, an archive path that exists in the zip index, and a licence; `ship_nc` rows carry `nc: true`; `link` rows have no stored text.
 
 **Done when:** the test passes on all graphs, and T224 reports archive → held matched by sha256 instead of by name.
+
+**Built (3 Dec, ext_orch):** Registry fields are on every held source. 12,348 rows match the first zip by sha256; tech-1's 1,146 rows were recovered by hash. 13 tests pass. Branch `wbs/4.14-ext-combined` (52cce564) holds it, with question files identical to 5.27 `c96b348a`. DB checks pending: `/tmp/funda-orch-pl/DB-CHECKS-PENDING.txt`.

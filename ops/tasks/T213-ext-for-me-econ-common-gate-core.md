@@ -2,7 +2,7 @@
 id: T213
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 4
 approver: tech-lead
 links: [T126, T211, D014, D016, SCO-15]
@@ -22,3 +22,5 @@ Run by: ext_orch
 **Check first:** `kg/tests/test_ext_trees.py`: each of me, econ, common has `ext/sources.json` and resources whose `covers` point to real skill ids in that graph; every row passes T211's registry test.
 
 **Done when:** the test passes, T224 shows non-zero held and linked counts for me, econ and common, and the share of their items with no teaching source drops (before: common 564, econ 225, me 161).
+
+**Built (3 Dec, ext_orch):** Loaded: Econ 71, common 45, ME 27 teaching files (`kg/<g>/ext`). CE, CH, EE and EC are held for an owner. Items with no teaching source: Econ 190 → 181; common and ME unchanged. Branch `wbs/4.14-ext-combined` (52cce564) holds it, with question files identical to 5.27 `c96b348a`. DB checks pending: `/tmp/funda-orch-pl/DB-CHECKS-PENDING.txt`.

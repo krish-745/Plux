@@ -2,7 +2,7 @@
 id: T217
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 4
 approver: tech-lead
 links: [T214, T216, T218, SCO-17, PER-07, KG-02, 03g]
@@ -20,3 +20,5 @@ Run by: ext_orch
 **Check first:** a test that `goal_quant` has the 03g:72 skill set, every Quant family item is in the active release with a key and skill ids, and KG-02's Quant readiness row reads green.
 
 **Done when:** the test passes and the Quant journey's graph and bank steps in `evals/students/cards_deep_goals.yaml` pass.
+
+**Built (3 Dec, ext_orch):** Quant goal skills are connected and exact numeric keys served; 6 grading tests pass. The v56 recut over c96b348a's v55, and the live v46 → v56 upgrade that inserts the 3,349 restored CS IDs, wait on the DB. Branch `wbs/4.14-ext-combined` (52cce564) holds it, with question files identical to 5.27 `c96b348a`. DB checks pending: `/tmp/funda-orch-pl/DB-CHECKS-PENDING.txt`.

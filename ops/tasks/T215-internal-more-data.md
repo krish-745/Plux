@@ -2,7 +2,7 @@
 id: T215
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 4
 approver: tech-lead
 links: [T203, T208, T123]
@@ -26,3 +26,5 @@ Run by: ext_orch
 **Check first:** a test that the notes count per course rises for every course the zip covers, no `review=yes` file is loaded, and new PYQ items pass G1 and the served-completeness quarantine like any bank version.
 
 **Done when:** the test passes, T203 §3's notes-gap list shrinks (before/after counts in the ticket), and new PYQ items ship in a bank version through the release gates.
+
+**Built (3 Dec, ext_orch):** Branch `wbs/4.15-internal-more-data` (c892e0b0). 20 notes from 530 teaching files; bank items with a source 14,045 → 14,164. CSX16 and HSX45 now have notes. 42 Books are internal_only. 23 review files are held. The 97 OCR'd PDFs gave 49 question candidates, none in the bank, all waiting for keys. 5 tests pass.

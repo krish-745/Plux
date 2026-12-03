@@ -2,7 +2,7 @@
 id: T223
 type: task
 owner: product-lead
-status: open
+status: doing
 stream: 6
 approver: tech-lead
 priority: P2
@@ -21,3 +21,5 @@ Run by: ext_orch
 **Check first:** a test that a figure chunk carries source, page, caption and a reviewed flag, and that an unreviewed crop is never returned.
 
 **Done when:** Plux attaches a reviewed, cited figure in one internal and one external case.
+
+**Built (3 Dec, ext_orch):** Branch `wbs/4.16-cited-figures` (6b06f4d2). figure.v1 contract, plus `attach_figure` behind `PLUX_FIGURES`, off by default. Only reviewed crops are returned. 0 figures are live, and 5 unreviewed samples remain. It touches `prototype/api/plux/{agent,lanes,tools}.py` (tech-3) behind the flag. Waiting: crop review, the T203 image store, and external OCR.
