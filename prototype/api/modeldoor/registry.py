@@ -45,6 +45,7 @@ _ROWS = [
     CallType("chat_summarize", "chat", True, "student", "the checked summary form when a chat folds or closes"),
     CallType("admin_digest", "chat", True, "shared", "plain-language summaries in the admin console"),
     CallType("course_draft", "chat", True, "shared", "drafting a course change from a syllabus (never applied)"),
+    CallType("course_map", "chat", True, "shared", "linking new course topics to existing skills"),
     CallType("preflight", "chat", False, "shared", "the start-up probe: text, JSON, a tool call", retry_s=PROBE_S),
     CallType("embed_query", "embed", False, "student", "the turn's message vector (memory and graph search)"),
     CallType("embed_rows", "embed", False, "shared", "memory rows, graph nodes and note parts, in jobs"),
