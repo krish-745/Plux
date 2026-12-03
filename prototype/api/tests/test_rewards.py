@@ -1,10 +1,18 @@
 """T166 rules tested independently from Postgres and the planner."""
 
 from prototype.api import rewards
+from prototype.api.config import get_challenge_settings
 
 
 def _days(*days):
     return [rewards.Check(day, f"q{day}", "t", True, 0.5, 1.0, unhinted=True) for day in days]
+
+
+def test_stop_halving_defaults_on_and_can_be_disabled(monkeypatch):
+    monkeypatch.delenv("P1_STOP_HALF", raising=False)
+    assert get_challenge_settings().stop_half
+    monkeypatch.setenv("P1_STOP_HALF", "0")
+    assert not get_challenge_settings().stop_half
 
 
 def test_chalk_tier_boundaries():
@@ -57,7 +65,21 @@ def test_comeback_uses_second_largest_gap_and_has_a_seven_day_cooldown():
 def test_lapse_line_recalculates_at_the_next_week_boundary():
     days = [3, 4, 5, 6, 7, 8, 11]
     assert rewards.comebacks(days) == []
-    assert [c["day"] for c in rewards.comebacks(days + [15])] == [15]
+    assert rewards.comebacks(days + [15]) == []
+    assert [c["day"] for c in rewards.comebacks(days + [16])] == [16]
+
+
+def test_weekends_do_not_trigger_comebacks_but_a_real_lapse_does():
+    weekdays = [week * 7 + day for week in range(4) for day in range(5)]
+    stayed = rewards.evaluate(_days(*weekdays), 27, {}, [])
+    assert stayed["comeback"]["count"] == stayed["stamps"]["Comeback"] == 0
+    assert not stayed["comeback"]["lapsed"]
+    assert stayed["streak"]["streak"] == stayed["streak"]["kept_weeks"] == 4
+    real_gap_end = weekdays[-1] + 10
+    away = rewards.evaluate(_days(*weekdays), real_gap_end, {}, [])
+    assert away["comeback"]["lapsed"]
+    back = rewards.evaluate(_days(*weekdays, real_gap_end), real_gap_end, {}, [])
+    assert back["comeback"]["count"] == back["stamps"]["Comeback"] == 1
 
 
 def test_a_second_comeback_can_inherit_momentum_from_the_previous_warm_start():

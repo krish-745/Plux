@@ -1,16 +1,18 @@
-"""T166's economy projection. The shop ledger is the only reward state that is written."""
+"""T166's economy projection and shop ledger."""
 
 from __future__ import annotations
 
 import math
 from bisect import bisect_left
-from collections import Counter
+from collections import Counter, defaultdict, deque
 from dataclasses import dataclass
 
 from fastapi import APIRouter, HTTPException
 
 from experiments.prototype_1_3 import kt_engine
+from experiments.prototype_1_3.schemas import EvidenceEvent
 from prototype.api import db, flags, kg_read, progress
+from prototype.api.config import get_challenge_settings
 from prototype.api.engine import world
 
 router = APIRouter(prefix="/api/students/{sid}/rewards")
@@ -28,6 +30,7 @@ CREATE INDEX IF NOT EXISTS p1_reward_purchases_student ON p1_reward_purchases (s
 
 STAMPS = ("First try", "Clutch", "Level up", "Called it", "Beat your ghost", "Week kept", "Comeback")
 WEEK_TARGET = 4
+STOP_BUDGET_MINUTES = 30  # Matches the default sitting in views.today.
 SHOP = (
     {"id": "hint", "t": "A hint on an optional card", "price": 15, "icon": "bulb",
      "limit": "Hints on cards your goal needs stay free"},
@@ -80,9 +83,16 @@ def week_streak(days: set[int], today: int, target: int = WEEK_TARGET) -> dict:
                           "kept": proof_by_week[this_week] >= target}}
 
 
+def _study_gap(previous: int, current: int) -> int:
+    """Count days since the last proof on the student-clock Monday-Friday schedule."""
+    start_week, start_day = divmod(previous, 7)
+    end_week, end_day = divmod(current, 7)
+    return (end_week - start_week) * 5 + min(end_day, 4) - min(start_day, 4)
+
+
 def lapse_line(days: list[int], target: int = WEEK_TARGET) -> int:
     recent = sorted(set(days))[-10:]
-    gaps = sorted(b - a for a, b in zip(recent, recent[1:]))
+    gaps = sorted(_study_gap(a, b) for a, b in zip(recent, recent[1:]))
     long_gap = gaps[-2] if len(gaps) >= 5 else math.ceil(7 / target)
     return min(10, max(3, long_gap + 2))
 
@@ -103,7 +113,7 @@ def comebacks(days: list[int], target: int = WEEK_TARGET) -> list[dict]:
         prior = days[i - 1]
         if returns and day - returns[-1]["day"] < 7:
             continue
-        if day - prior < _weekly_lapse_line(days, day, target):
+        if _study_gap(prior, day) < _weekly_lapse_line(days, day, target):
             continue
         if returns and i - returns[-1]["day_index"] <= 3:
             old_momentum = returns[-1]["momentum_cap"]
@@ -129,6 +139,7 @@ class Check:
     called_it: bool = False
     review_held: bool = False
     unhinted: bool = False
+    past_stop: bool = False
 
 
 def cant_buy(item: str, wallet: int, purchases: list[dict], day: float) -> str | None:
@@ -167,20 +178,22 @@ def evaluate(
         weight = progress.weight_tier(weights.get(check.node, 0.4))
         if check.question not in paid:
             paid.add(check.question)
-            total += pass_points(weight, check.probability, check.strength, pace[check.day])
+            earned = pass_points(weight, check.probability, check.strength, pace[check.day])
+            total += earned // 2 if check.past_stop else earned
             stamps["First try"] += int(first and check.unhinted)
             stamps["Clutch"] += int(check.probability < 0.35)
         review = (check.node, check.day)
         if check.review_held and review not in reviews:
             reviews.add(review)
-            total += 5 * weight
+            earned = 5 * weight
+            total += earned // 2 if check.past_stop else earned
         if check.level_up:
             stamps["Level up"] += 1
             stamps["Called it"] += int(check.called_it)
 
     last_return = returns[-1] if returns else None
     left = max(0, 3 - (len(days) - last_return["day_index"])) if last_return else 0
-    lapsed = bool(days) and today - days[-1] >= _weekly_lapse_line(days, today, target)
+    lapsed = bool(days) and _study_gap(days[-1], today) >= _weekly_lapse_line(days, today, target)
     wallet = total - sum(p["price"] for p in purchases)
     return {
         "stamps": stamps,
@@ -223,20 +236,61 @@ def _hint_times(sid: str) -> dict[str, dict[int, float]]:
         return hints
 
 
+def _ordinary_practice_budget(sid: str, events: list[EvidenceEvent], now: float) -> tuple[set[int], float]:
+    """Return overtime evidence IDs and today's ordinary practice minutes."""
+    with db.cursor() as cur:
+        cur.execute(
+            "SELECT t_days, data FROM p1_events WHERE student_id=%s AND kind='answer_given' "
+            "AND data->>'correct' IN ('true', 'false') AND NOT data @> '{\"onboarding\":true}' "
+            "ORDER BY t_days, id", (sid,),
+        )
+        submissions = defaultdict(deque)
+        for row in cur.fetchall():
+            data = row["data"]
+            seconds = data.get("seconds")
+            if type(seconds) in (int, float) and math.isfinite(seconds) and not data.get("shown"):
+                signature = (data.get("item"), round(seconds / 60, 2), data["correct"])
+                submissions[signature].append(row["t_days"])
+    spent = Counter()
+    overtime = set()
+    for event in events:
+        if event.signal_type not in ("diagnostic_quiz", "active_exercise") or event.timestamp_days > now:
+            continue
+        matches = submissions.get((event.item_id, event.time_spent_mins, event.raw_score == 100))
+        if not matches:
+            continue
+        while matches and event.timestamp_days - matches[0] > 2.001:
+            matches.popleft()
+        if not matches:
+            continue
+        ticks = (event.timestamp_days - matches[0]) * 100
+        # submit_block records the check at 0.01-day increments from the submission.
+        if ticks < 0.999 or not math.isclose(ticks, round(ticks), abs_tol=1e-8):
+            continue
+        day = math.floor(matches.popleft())
+        if spent[day] >= STOP_BUDGET_MINUTES * 100:
+            overtime.add(event.event_id)
+        spent[day] += round(event.time_spent_mins * 100)
+    return overtime, spent[math.floor(now)] / 100
+
+
 def compute(w, sid: str, purchases: list[dict]) -> dict:
     """Replay the live assessment function in memory to recover predictions and proven transitions."""
-    today = math.floor(w.clock(sid))
+    now = w.clock(sid)
+    today = math.floor(now)
     profile = w.profile(sid)
     goal = w.kg.goals.get(profile.goal_id)
     held = flags.held_questions(sid)
     events = w.store.events(sid)
+    settings = get_challenge_settings()
+    overtime, spent = _ordinary_practice_budget(sid, events, now) if events else (set(), 0.0)
     hints = _hint_times(sid) if events else {}
     states = w.store.priors(profile) if events else {}
     calib = w.store.calib
     checks, proven = [], set()
     for event in events:
         day = math.floor(event.timestamp_days)
-        if day > today:
+        if event.timestamp_days > now:
             continue
         question = kg_read.question_id(event.item_id) if event.item_id else None
         if question in held:
@@ -265,12 +319,24 @@ def compute(w, sid: str, purchases: list[dict]) -> dict:
             called_it=event.node_id in profile.self_declared_skills,
             review_held=new.review_k > prev.review_k,
             unhinted=unhinted,
+            past_stop=settings.stop_half and event.event_id in overtime,
         ))
-    return evaluate(checks, today, goal.weights if goal else {}, purchases)
+    result = evaluate(checks, today, goal.weights if goal else {}, purchases)
+    past_stop = spent >= STOP_BUDGET_MINUTES
+    result["stop_line"] = {"past": past_stop, "spent_minutes": spent, "budget_minutes": STOP_BUDGET_MINUTES,
+                           "ordinary_points_halved": settings.stop_half and past_stop}
+    if settings.ghost_run:
+        with db.cursor() as cur:
+            cur.execute(
+                "SELECT count(*) AS stamps FROM p1_challenge_ghosts WHERE student_id=%s AND day<=%s "
+                "AND (result->>'beat_ghost')::boolean", (sid, today),
+            )
+            result["stamps"]["Beat your ghost"] = cur.fetchone()["stamps"]
+    return result
 
 
 def lock_purchases(cur, sid: str) -> None:
-    """Serialize same-student buys and forget-all across database connections."""
+    """Serialize same-student buys across database connections."""
     cur.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (f"p1_reward_purchases:{sid}",))
 
 

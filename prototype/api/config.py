@@ -111,6 +111,27 @@ def _flag(name: str, default: str = "") -> bool:
 
 
 @dataclass(frozen=True)
+class ChallengeSettings:
+    daily_challenge: bool
+    stop_line: bool
+    ghost_run: bool
+    confidence_bet: bool
+    confidence_engine: bool
+    stop_half: bool
+
+
+def get_challenge_settings() -> ChallengeSettings:
+    return ChallengeSettings(
+        daily_challenge=_flag("P1_DAILY_CHALLENGE"),
+        stop_line=_flag("P1_STOP_LINE"),
+        ghost_run=_flag("P1_GHOST_RUN"),
+        confidence_bet=_flag("P1_CONFIDENCE_BET"),
+        confidence_engine=_flag("P1_CONFIDENCE_ENGINE"),
+        stop_half=_flag("P1_STOP_HALF", "1"),
+    )
+
+
+@dataclass(frozen=True)
 class DoorSettings:
     llm_model: str
     llm_models: tuple[str, ...]

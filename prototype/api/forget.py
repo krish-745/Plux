@@ -148,12 +148,10 @@ def forget(sid: str, memory_id: int) -> bool:
 def forget_all(sid: str) -> int:
     """'Forget everything' on You: every memory (as above), every session note and summary, open threads closed
     without a note, and any off-the-record chat still in memory."""
-    from prototype.api import memory_store, offrecord, rewards, threads, vectors
+    from prototype.api import memory_store, offrecord, threads, vectors
 
     with db.cursor() as cur:
         with cur.connection.transaction():
-            rewards.lock_purchases(cur, sid)
-            cur.execute("DELETE FROM p1_reward_purchases WHERE student_id=%s", (sid,))
             cur.execute("SELECT id, name, description, body, source_turn_id FROM p1_memory WHERE student_id=%s", (sid,))
             rows = [dict(r) for r in cur.fetchall()]
             words = distinctive(cur, sid, [f"{r['name']} {r['description']} {r['body']}" for r in rows])
