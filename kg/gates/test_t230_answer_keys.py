@@ -128,7 +128,8 @@ def test_single_pass_numeric_receipt_recomputes_only_supported_expressions(tmp_p
     prompt = {**q, "graph": "me", "options": None, "stem_text": None}
     draft = {
         "status": "keyed", "confidence": "medium", "author": "gpt-6-luna",
-        "answer": "42", "solution": "20 + 22 = 42.", "formula": "20 + 22",
+        "answer": "About 42 N", "numeric": 42, "unit": "N", "tolerance": 0.02,
+        "solution": "20 + 22 = 42.", "formula": "20 + 22",
     }
     out = tmp_path / "stage"
     result = t230.run(release, seed, old, [], out, swarm_inputs={q["id"]: prompt},
@@ -136,6 +137,9 @@ def test_single_pass_numeric_receipt_recomputes_only_supported_expressions(tmp_p
     assert result["counts"][0]["model_single_pass"] == 1
     [grading] = release.read("me", "kg_answer_grading", out / "seed_data/kg")
     assert grading["checked_by"] == "independent second computation"
+    assert grading["tolerance"] == pytest.approx(0.84)
+    [row] = t230.read_jsonl(out / "kg/gates/t230_answer_key_candidates.jsonl")
+    assert row["unit"] == "N" and row["tolerance"] == 0.02
     assert t230.arithmetic_value("f(20) + 22") is None
     draft["formula"] = "20 + 23"
     result = t230.run(release, seed, old, [], swarm_inputs={q["id"]: prompt},
@@ -154,6 +158,51 @@ def test_four_explicit_mcq_options_can_be_recovered_from_prompt():
     q["question_text"] += "  E) seventy"
     proposed["prompt_sha256"] = t230.question_digest(q, {}, None)
     assert t230.rejection(release, q, {}, {}, None, proposed) == "g1_shape"
+
+
+def test_four_checkbox_choices_can_match_math_option_text():
+    q = {**question("checkbox"), "format": "mcq",
+         "question_text": "Pick one.\n- ☐ $2$\n- ☐ $4$\n- ☐ $6$\n- ☐ $8$\n\nNext question."}
+    options = t230.question_options(q, {})
+    assert options == ["$2$", "$4$", "$6$", "$8$"]
+    assert t230.model_key({"answer": "6."}, "mcq", options) == "C"
+    assert t230.model_key({"answer": "IV."}, "mcq", options) == "D"
+    q["question_text"] = "Pick one.\n- Yes\n- No"
+    assert t230.question_options(q, {}) is None
+
+
+def test_visible_worked_solution_heading_stays_held():
+    q = {**question("leak"), "question_text": "Add 20 and 22.\n\n### SOLUTION\n\n20+22=42."}
+    assert t230.rejection(release, q, {}, {}, None, candidate(q)) == "answer_in_text"
+
+
+@pytest.mark.parametrize(("draft", "format", "options", "expected"), [
+    ({"numeric": 42, "answer": "First estimate 40 N, corrected to 42 N"}, "numeric", None, "42"),
+    ({"answer": "The force is −4.75 kN and the displacement is 3 mm"}, "numeric", None, "-4.75"),
+    ({"answer": "About 1.6 × 10^{3} Pa"}, "numeric", None, "1.6e3"),
+    ({"answer": "One choice."}, "mcq", ["One choice", "Two choices", "Three choices", "Four choices"], "A"),
+    ({"answer": "Option B."}, "mcq", None, "B"),
+    ({"answer": "Option A: two choices"}, "mcq", ["One choice", "Two choices"], None),
+    ({"answer": "Explain how 42 arises."}, "proof", None, "Explain how 42 arises."),
+])
+def test_normalizes_draft_in_seed_format(draft, format, options, expected):
+    assert t230.model_key(draft, format, options) == expected
+
+
+def test_tier1_stages_new_item_and_queues_open_ended_objective(tmp_path):
+    items = [
+        {"id": "new", "graph": "me", "exam": "Tutorial", "format": "numeric", "question_text": "What is 20 + 22?"},
+        {"id": "rubric", "graph": "me", "exam": "MSE", "format": "numeric", "question_text": "What is 10 + 2?"},
+    ]
+    solved = {"graph": "me", "origin": "t215_tier1", "status": "keyed", "author": "gpt-6-luna",
+              "confidence": "high", "numeric": 42, "answer": "42 N", "solution": "20 + 22 = 42.",
+              "nudge": "Use addition.", "steps": ["Start at 20."]}
+    drafts = {"new": (solved, "shard15"), "rubric": ({**solved, "status": "open_ended"}, "shard15")}
+    ready, review = t230.tier1_candidates(release, tmp_path, items, drafts)
+    assert ready["origin"] == "t215_tier1" and ready["status"] == "candidate"
+    assert ready["step"] == "Start at 20."
+    assert review["reason"] == "needs_human_judgment"
+    assert list(tmp_path.iterdir()) == []
 
 
 def test_open_ended_rubric_preserves_existing_answer():

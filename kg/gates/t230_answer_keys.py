@@ -6,6 +6,7 @@ python -m kg.gates.t230_answer_keys --seed seed_data/kg --out /path/to/new/stagi
 import argparse
 import ast
 import json
+import math
 import operator
 import re
 import shutil
@@ -22,11 +23,18 @@ SOURCE_REASONS = ("source_solution", "model_agreement", "existing_answer", "mode
 ARITHMETIC = {
     ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul, ast.Div: operator.truediv,
 }
-OPTION_MARKER = re.compile(r"(?m)(?:^\s*(?:[-*]\s+)?)?\s*\b([A-E])\)\s+")
+OPTION_MARKER = re.compile(r"(?m)(?:^[ \t]*(?:[-*][ \t]+)?)?[ \t]*\b([A-H])[).][ \t]+")
+BULLET_CHOICES = re.compile(r"(?m)(?:^[ \t]*[-*][ \t]+[^\n]+\n?){2,}")
+ROMAN_CHOICES = ("i", "ii", "iii", "iv")
+SOLUTION_HEADING = re.compile(r"(?im)^[ \t]*#{1,6}[ \t]+(?:worked[ \t]+)?solutions?[ \t]*[:.]?[ \t]*$")
+FIRST_NUMBER = re.compile(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?")
 OUTPUT = Path("kg/gates")
 QUARANTINE = "served_completeness_quarantine.json"
 OVERLAY = "t230_answer_key_candidates.jsonl"
 REVIEW = "t230_t208_review.jsonl"
+TIER1 = "t230_t215_new_candidates.jsonl"
+REPAIR_OVERLAY = "t230_repaired_answer_candidates.jsonl"
+REPAIR_REVIEW = "t230_repaired_t208_review.jsonl"
 
 
 def read_json(path):
@@ -82,16 +90,34 @@ def review_row(graph, q, reason):
             "review_queue": "T208", "review_state": "pending"}
 
 
+def question_options(q, answer):
+    if answer.get("options"):
+        return answer["options"]
+    text = q["question_text"]
+    markers = list(OPTION_MARKER.finditer(text))
+    if markers:
+        if [m.group(1) for m in markers] != list("ABCD"):
+            return None
+        ends = [m.start() for m in markers[1:]] + [len(text)]
+        choices = [text[m.end():end].strip().split("\n\n", 1)[0].rstrip("-*").strip()
+                   for m, end in zip(markers, ends)]
+        return choices if all(choices) and all("\n" not in choice for choice in choices) else None
+    blocks = [block.group().splitlines() for block in BULLET_CHOICES.finditer(text)]
+    if len(blocks) != 1 or len(blocks[0]) != 4:
+        return None
+    choices = [re.sub(r"^\s*[-*]\s+(?:☐\s*|\[ \]\s*)?", "", line).strip() for line in blocks[0]]
+    roman = [re.match(r"(?i)^(i{1,3}|iv)[.)]\s+(.+)$", choice) for choice in choices]
+    if any(roman):
+        if not all(roman) or tuple(match.group(1).lower() for match in roman) != ROMAN_CHOICES:
+            return None
+        choices = [match.group(2) for match in roman]
+    return choices
+
+
 def merged_rows(q, old_answer, old_hints, candidate):
     answer = {"question_id": q["id"], "options": None, **old_answer}
-    if q["format"] == "mcq" and not answer.get("options"):
-        text = q["question_text"]
-        markers = list(OPTION_MARKER.finditer(text))
-        if [m.group(1) for m in markers] == list("ABCD"):
-            ends = [m.start() for m in markers[1:]] + [len(text)]
-            choices = [text[m.end():end].strip().rstrip("-").strip() for m, end in zip(markers, ends)]
-            if all(choices) and all("\n" not in choice for choice in choices):
-                answer["options"] = choices
+    if q["format"] in {"mcq", "msq"}:
+        answer["options"] = question_options(q, answer)
     if not answer_present(answer.get("answer")):
         answer["answer"] = candidate.get("answer")
     if not nonempty(answer.get("solution")):
@@ -161,6 +187,8 @@ def rejection(bank, q, old_answer, old_hints, stem, candidate, draft=None):
         return "incomplete_candidate"
     if bank.g1(q, answer, stem):
         return "g1_shape"
+    if SOLUTION_HEADING.search(q["question_text"]):
+        return "answer_in_text"
     return None
 
 
@@ -174,6 +202,18 @@ def held_scope(quarantine):
     return held
 
 
+def extend_quarantine(quarantine, repair):
+    if held_scope(quarantine).keys() & repair.keys():
+        raise ValueError("repaired inputs overlap the original hold")
+    groups = defaultdict(list)
+    for item, row in sorted(repair.items()):
+        groups[row["graph"], row["source"]].append(item)
+    return {**quarantine, "groups": quarantine["groups"] + [
+        {"graph": graph, "source": source, "family": "t230_repaired_completeness", "ids": items}
+        for (graph, source), items in sorted(groups.items())
+    ]}
+
+
 def load_graph(bank, seed, graph):
     return [
         index(bank.read(graph, table, seed), key)
@@ -185,7 +225,11 @@ def load_swarm(pattern, *, strict=False):
     rows = {}
     for path in sorted(pattern):
         for row in read_jsonl(path):
-            item = row["id"]
+            item = row.get("id")
+            if item is None and not strict:
+                continue
+            if not nonempty(item):
+                raise ValueError(f"missing input ID in {path}")
             if item in rows:
                 prior, _ = rows[item]
                 if strict:
@@ -197,23 +241,67 @@ def load_swarm(pattern, *, strict=False):
     return rows
 
 
-def model_key(draft, fmt):
-    value = draft.get("answer")
-    if fmt == "mcq" and nonempty(value):
-        letter = re.match(r"^\s*([A-D])(?:[).:]\s+|\s*$)", value, re.I)
-        return letter.group(1).upper() if letter else None
-    if fmt == "msq" and nonempty(value):
-        return re.sub(r"\s+and\s+", ",", value, flags=re.I).upper()
-    if fmt == "numeric":
-        if key_matches(fmt, value, value):
-            return value
-        unit = draft.get("unit")
-        if nonempty(value) and nonempty(unit) and value.strip().endswith(unit.strip()):
-            scalar = value.strip()[:-len(unit.strip())].strip()
-            if same(fmt, scalar, draft.get("numeric")):
-                return scalar
+def numeric_scalar(value):
+    if isinstance(value, bool) or not isinstance(value, (str, int, float)):
         return None
-    return value
+    value = str(value).strip().replace("−", "-")
+    if not same("numeric", value, value):
+        return None
+    try:
+        return value if math.isfinite(float(Fraction(value))) else None
+    except OverflowError:
+        return None
+
+
+def choice_key(value, options):
+    if not nonempty(value):
+        return None
+    value = value.strip(" `*")
+    letter = re.fullmatch(r"(?i)(?:option\s+)?\(?([A-D])\)?[.:]?", value)
+    if letter:
+        return letter.group(1).upper()
+    roman = value.casefold().strip(" .()")
+    label = re.match(r"(?i)^(?:option\s+)?\(?([A-D])(?:[).:]\s+|\s+[–—-]\s+)(.+)$", value)
+
+    def normalized(text):
+        return " ".join(text.casefold().replace("$", "").strip(" .`*").split())
+
+    if options:
+        option_text = normalized(label.group(2) if label else value)
+        hits = [letter for letter, option in zip("ABCD", options)
+                if nonempty(option) and normalized(option) == option_text]
+        if len(hits) == 1:
+            return hits[0] if not label or label.group(1).upper() == hits[0] else None
+    if roman in ROMAN_CHOICES:
+        return "ABCD"[ROMAN_CHOICES.index(roman)]
+    return label.group(1).upper() if label else None
+
+
+def model_key(draft, fmt, options=None):
+    value = draft.get("answer")
+    if fmt == "mcq":
+        return choice_key(value, options)
+    if fmt == "msq" and nonempty(value):
+        letters = re.sub(r"\s+and\s+", ",", value, flags=re.I).upper()
+        if same(fmt, letters, letters):
+            return letters
+        if options:
+            parts = re.split(r"\s*(?:[,;]|\band\b)\s*", value, flags=re.I)
+            choices = [choice_key(part, options) for part in parts]
+            if all(choices):
+                return choices
+    if fmt == "numeric":
+        scalar = numeric_scalar(draft.get("numeric")) or numeric_scalar(value)
+        if scalar:
+            return scalar
+        if nonempty(value):
+            text = value.replace("−", "-")
+            text = re.sub(r"(?<=\d)[,\u202f](?=\d{3}(?:\D|$))", "", text)
+            text = re.sub(r"\s*(?:×|\\times)\s*10\s*\^\s*\{?([+-]?\d+)\}?", r"e\1", text)
+            first = FIRST_NUMBER.search(text)
+            return numeric_scalar(first.group()) if first else None
+        return None
+    return str(value) if type(value) in {int, float} else value
 
 
 def arithmetic_value(expression):
@@ -253,6 +341,16 @@ def numeric_check(candidate):
     if not same("numeric", candidate["answer"], str(computed)):
         return None, "arithmetic_disagreement"
     return "independent second computation", None
+
+
+def absolute_tolerance(key, relative):
+    if type(relative) not in {int, float} or relative < 0:
+        return None
+    try:
+        absolute = abs(float(Fraction(key))) * relative
+        return absolute if math.isfinite(absolute) else None
+    except (OverflowError, TypeError, ValueError, ZeroDivisionError):
+        return None
 
 
 def equality_formula(solution, key):
@@ -348,12 +446,13 @@ def from_swarm(graph, q, old_answer, stem, item_input, draft_record, blind_recor
     if draft["status"] != "keyed" and not (single_pass and draft["status"] == "open_ended"):
         return None, draft
     fmt = q["format"]
+    options = question_options(q, old_answer) if fmt in {"mcq", "msq"} else None
     if draft["status"] == "open_ended":
         if fmt in release.OBJECTIVE:
             return None, draft
         key = old_answer.get("answer") or draft.get("solution")
     else:
-        key = model_key(draft, fmt)
+        key = model_key(draft, fmt, options)
         if (single_pass and fmt not in release.OBJECTIVE and nonempty(key)
                 and key.strip().rstrip(".").casefold() in {"proof", "derivation", "see solution"}):
             key = draft.get("solution")
@@ -365,7 +464,7 @@ def from_swarm(graph, q, old_answer, stem, item_input, draft_record, blind_recor
         blind, blind_shard = blind_record
         if blind["status"] != "keyed":
             return None, blind
-        other_key = model_key(blind, fmt)
+        other_key = model_key(blind, fmt, options)
         receipt = {
             "kind": "model_agreement", "models": [model, blind.get("author")],
             "runs": [run, blind.get("run_id", f"blind/{blind_shard}")], "answers": [key, other_key],
@@ -391,12 +490,67 @@ def from_swarm(graph, q, old_answer, stem, item_input, draft_record, blind_recor
         formula = draft.get("formula") or equality_formula(draft.get("solution"), key)
         if nonempty(formula):
             receipt["formula"] = formula
-    return {
+    candidate = {
         "graph": item_input["graph"], "item_id": q["id"],
         "prompt_sha256": question_digest(q, old_answer, stem),
         "answer": key, "solution": draft.get("solution"), "nudge": draft.get("nudge"),
         "step": draft.get("step"), "receipt": receipt,
-    }, draft
+    }
+    steps = draft.get("steps")
+    if not nonempty(candidate["step"]) and isinstance(steps, list):
+        candidate["step"] = next((step for step in steps if nonempty(step)), None)
+    if fmt == "numeric":
+        unit = draft.get("unit")
+        tolerance = draft.get("tolerance")
+        if nonempty(unit):
+            candidate["unit"] = unit.strip()
+        if absolute_tolerance(key, tolerance) is not None:
+            candidate["tolerance"] = tolerance
+    return candidate, draft
+
+
+def tier1_candidates(bank, seed, items, drafts):
+    """Package new questions for the release owner without inserting them into the seed."""
+    existing = {
+        q["id"] for graph in seed.iterdir() if graph.is_dir()
+        for q in bank.read(graph.name, "kg_questions", seed)
+    }
+    rows = []
+    for item, source in sorted(index(items, "id").items()):
+        if item in existing:
+            raise ValueError(f"T215 candidate already exists in seed: {item}")
+        graph = source["graph"]
+        source_kind = "tutorial" if source["exam"].casefold() == "tutorial" else "pyq"
+        q = {"id": item, "kind": "question", "format": source["format"],
+             "question_text": source["question_text"], "source": source_kind}
+        stem = {"question_text": source["stem_text"]} if source.get("stem_text") else None
+        old_answer = {"options": source.get("options")}
+        draft_record = drafts.get(item)
+        if (draft_record and draft_record[0].get("status") != "conflicting_output"
+                and (draft_record[0].get("origin") != "t215_tier1" or draft_record[0].get("graph") != graph)):
+            raise ValueError(f"T215 draft origin or graph disagrees with inventory: {item}")
+        candidate, draft = from_swarm(
+            graph, q, old_answer, stem, {**source, "source": source_kind}, draft_record, None, single_pass=True,
+        )
+        reason = rejection(bank, q, old_answer, {}, stem, candidate, draft)
+        checked_by = None
+        if not reason and q["format"] == "numeric":
+            checked_by, reason = numeric_check(candidate)
+        row = {
+            "item_id": item, "graph": graph, "source": source_kind, "origin": "t215_tier1",
+            "question": source, "status": "review" if reason else "candidate",
+        }
+        if reason:
+            row.update(review_row(graph, q, reason))
+        else:
+            row.update(candidate)
+            row["options"] = question_options(q, old_answer) if q["format"] in {"mcq", "msq"} else None
+            if checked_by:
+                row["checked_by"] = checked_by
+        rows.append(row)
+    if len(rows) != len(items):
+        raise ValueError("duplicate T215 inventory IDs")
+    return rows
 
 
 def coverage(bank, seed, graphs, hidden, restored=frozenset()):
@@ -483,11 +637,16 @@ def run(bank, seed, quarantine, candidates, out=None, *, swarm_inputs=None, draf
             accepted[item] = candidate
             counts[graph, source, candidate["receipt"]["kind"]] += 1
             answers[item], hints[item] = merged_rows(q, old_answer, old_hints, candidate)
-            if checked_by and not grading.get(item, {}).get("checked_by"):
+            if checked_by:
+                current = grading.get(item, {})
+                tolerance = current.get("tolerance")
+                if tolerance is None:
+                    tolerance = absolute_tolerance(candidate["answer"], candidate.get("tolerance"))
                 grading[item] = {
-                    "question_id": item, "tolerance": None, "log_tolerance": None,
+                    "question_id": item, "log_tolerance": None,
                     "distractor_reasons": None, "source": None, "signals": None,
-                    **grading.get(item, {}), "checked_by": checked_by,
+                    **current, "checked_by": current.get("checked_by") or checked_by,
+                    "tolerance": tolerance,
                 }
             restored_tables[graph] = answers, hints, grading
 
@@ -531,6 +690,11 @@ def main():
     parser.add_argument("--source-solutions", type=Path, help="verified source-only candidates, taking priority")
     parser.add_argument("--swarm-inputs", type=Path, help="directory of original question-only shardNN.jsonl inputs")
     parser.add_argument("--drafts", type=Path, help="directory of draft shardNN.jsonl outputs")
+    parser.add_argument("--repair-inputs", type=Path, help="directory of supplemental repaired-bank shard inputs")
+    parser.add_argument("--repair-drafts", type=Path, help="directory of supplemental repaired-bank draft outputs")
+    parser.add_argument("--repair-overlay", type=Path, help="approved supplemental repaired-bank candidates")
+    parser.add_argument("--repair-review", type=Path, help="remaining supplemental scope awaiting review")
+    parser.add_argument("--tier1-inventory", type=Path, help="new T215 questions, staged separately")
     parser.add_argument("--blind", type=Path, help="directory of independent shardNN.jsonl outputs")
     parser.add_argument("--single-pass", action="store_true",
                         help="accept high/medium draft keys and open-ended rubrics per T230 authorization")
@@ -560,9 +724,55 @@ def main():
     inputs = load_swarm(args.swarm_inputs.glob("shard*.jsonl"), strict=True) if args.swarm_inputs else {}
     drafts = load_swarm(args.drafts.glob("shard*.jsonl")) if args.drafts else {}
     blind = load_swarm(args.blind.glob("shard*.jsonl")) if args.blind else {}
-    print(json.dumps(run(release, args.seed, read_json(args.quarantine), candidates, args.out,
-                         swarm_inputs={item: row for item, (row, _) in inputs.items()},
-                         drafts=drafts, blinds=blind, single_pass=args.single_pass), indent=2))
+    quarantine = read_json(args.quarantine)
+    repair = {}
+    repair_drafts = {}
+    if args.repair_drafts and not args.repair_inputs:
+        parser.error("--repair-drafts requires --repair-inputs")
+    if bool(args.repair_overlay) != bool(args.repair_review) or (args.repair_overlay and args.repair_inputs):
+        parser.error("use both --repair-overlay and --repair-review, or rebuild from --repair-inputs")
+    if args.repair_inputs:
+        repair_inputs = load_swarm(args.repair_inputs.glob("shard*.jsonl"), strict=True)
+        repair_drafts = load_swarm(args.repair_drafts.glob("shard*.jsonl")) if args.repair_drafts else {}
+        if not repair_drafts.keys() <= repair_inputs.keys():
+            parser.error("repaired drafts contain IDs outside their input scope")
+        repair = {item: row for item, (row, _) in repair_inputs.items()}
+        inputs.update(repair_inputs)
+        drafts.update(repair_drafts)
+    elif args.repair_overlay:
+        additional = read_jsonl(args.repair_overlay)
+        remaining = read_jsonl(args.repair_review)
+        repair = index(additional + remaining, "item_id")
+        if len(repair) != len(additional) + len(remaining):
+            parser.error("duplicate IDs in repaired candidates and review")
+        candidates.extend(additional)
+    if repair:
+        quarantine = extend_quarantine(quarantine, repair)
+    new = []
+    if args.tier1_inventory:
+        items = read_jsonl(args.tier1_inventory)
+        new = tier1_candidates(release, args.seed, items, drafts)
+        new_ids = {row["item_id"] for row in new}
+        drafts = {item: record for item, record in drafts.items() if item not in new_ids}
+    summary = run(release, args.seed, quarantine, candidates, args.out,
+                  swarm_inputs={item: row for item, (row, _) in inputs.items()},
+                  drafts=drafts, blinds=blind, single_pass=args.single_pass)
+    if args.out and args.tier1_inventory:
+        write_jsonl(args.out / OUTPUT / TIER1, new)
+    if args.tier1_inventory:
+        summary["tier1_status"] = dict(Counter(row["status"] for row in new))
+        summary["tier1_reasons"] = dict(Counter(row["reason"] for row in new if row["status"] == "review"))
+    if args.repair_inputs:
+        summary["repaired_drafts"] = len(repair_drafts)
+    if args.out and repair:
+        gates = args.out / OUTPUT
+        accepted = read_jsonl(gates / OVERLAY)
+        queued = read_jsonl(gates / REVIEW)
+        write_jsonl(gates / REPAIR_OVERLAY, [
+            {**row, "source": repair[row["item_id"]]["source"]} for row in accepted if row["item_id"] in repair
+        ])
+        write_jsonl(gates / REPAIR_REVIEW, [row for row in queued if row["item_id"] in repair])
+    print(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
