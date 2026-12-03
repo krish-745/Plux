@@ -12,10 +12,9 @@ engine's own writes, which set `funda.api_edit`): kg_courses (name, credits), kg
 and, since the engine store moved to Postgres (6.4), engine.students (profile_json) and engine.evidence_log
 (payload_json, a score). Every API request first checks the queue (`sync_pending`, one indexed query) and, when
 something is open, `sync()` reprocesses it before the request reads anything: the same validation, the same re-plan,
-the same audit row as the API path. A value that fails validation is put back (T186).
-
-The academic-record viewer uses `academic_record_current` and a student-scoped queue. Its edits use the record API's
-validation, replan and audit transaction.
+the same audit row as the API path. A value that fails validation is put back (T186). Academic-record viewer edits use
+the `academic_record_current` view and a student-scoped queue, with the same validation and replan as the record API
+(T198).
 
 A reset (admin) restores the engine's own state. Edits written to the kg_* tables are undone by `sync()` too: it
 sees that the engine's log no longer holds the edit and writes the `before` value back.
