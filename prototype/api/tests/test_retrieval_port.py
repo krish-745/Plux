@@ -36,6 +36,15 @@ def test_off_topic_question_gets_no_passages_without_vectors(monkeypatch):
     assert retrieval_port.passages(CS, "zzqx flurbington", 3) == []
 
 
+def test_world_cup_resource_is_excluded_from_cs_retrieval(monkeypatch):
+    monkeypatch.setenv("RETRIEVAL", "kb")
+    resource_id = "r_346f842e2437"
+    assert _one("SELECT id FROM kg_nodes WHERE id = %s", resource_id) is None
+    question = "who won the cricket world cup"
+    passages = retrieval_port.passages(CS, question, 3, qvec=False)
+    assert resource_id not in {row["id"] for row in passages}
+
+
 def test_rag_switch_and_fallback(monkeypatch):
     marker = [{"id": "x#0", "text": "t", "note_id": "x", "graph": "cs", "pages": [], "rank": 1.0, "sources": []}]
     monkeypatch.setattr(rag, "passages", lambda *a, **k: marker)
@@ -145,7 +154,7 @@ def test_memory_and_kb_name_the_embedding_model_the_same_way(monkeypatch):
 
 def test_an_uncalibrated_model_uses_the_word_rule(monkeypatch):
     monkeypatch.setenv("RETRIEVAL", "kb")
-    monkeypatch.setattr(retrieval_port, "_cosines", lambda ids, text, qv=None: ({i: 0.0 for i in ids}, "new@64"))
+    monkeypatch.setattr(retrieval_port, "_cosines", lambda ids, qv: ({i: 0.0 for i in ids}, "new@64"))
     monkeypatch.setattr(retrieval_port, "floors", lambda model: None)
     assert retrieval_port.passages(CS, "flip flop latch clock", 3)  # cosine 0 everywhere, but no floor applies
     assert retrieval_port.passages(CS, "zzqx flurbington", 3) == []  # and the word rule still refuses off-topic
@@ -173,6 +182,54 @@ def test_the_turn_vector_reaches_kb_only_when_the_model_keys_match(monkeypatch):
     monkeypatch.setattr(vectors, "model_key", lambda: "other@4")
     assert retrieval_port.kb_qv([0.1, 0.2, 0.3, 0.4]) is None  # another model: kb embeds the question itself
     assert retrieval_port.kb_qv(None) is None
+
+
+def test_graph_and_notes_share_the_turn_vector(client, monkeypatch):
+    from concurrent.futures import Future
+
+    from kb import vectors as kbv
+
+    from prototype.api import engine, professor, vectors
+
+    w = engine.world()
+    sid = client.get("/api/students").json()[0]["id"]
+    message = "explain flip flop latch clock"
+    vector = [0.1, 0.2, 0.3, 0.4]
+    monkeypatch.setattr(kbv, "model_key", lambda *a: "m@4")
+    monkeypatch.setattr(vectors, "model_key", lambda: "m@4")
+    calls = []
+
+    def embed(sid, text):
+        calls.append(("embed", text))
+        return vector, "hybrid"
+
+    def no_kb_embedding(*args):
+        calls.append(("unexpected_embed", args))
+        raise AssertionError("the turn already has a vector")
+
+    def find_skill(graphs, text, qv=None):
+        calls.append(("graph", qv))
+        return None
+
+    def passages(graphs, text, *, skills, k, qv):
+        calls.append(("notes", qv))
+        assert k == 10
+        return []
+
+    future = Future()
+    future.set_result(embed(sid, message))
+    t = professor.Turn(sid=sid, session="s", text=message, qfut=future, facts={"asked_topic": message})
+    qv = retrieval_port.kb_qv(vector)
+    monkeypatch.setattr(professor, "find_topic", lambda *a: None)
+    monkeypatch.setattr(retrieve._kb, "find_skill", find_skill)
+    monkeypatch.setattr(retrieve._kb, "find_nodes", lambda *a, **kw: {"words": [], "vec": [], "hits": []})
+    monkeypatch.setattr(retrieve._kb, "passages", passages)
+    monkeypatch.setattr(kbv, "query_vector", no_kb_embedding)
+    monkeypatch.setattr(retrieval_port, "_off_topic", lambda *a: False)
+
+    professor._asked_topic(w, t)
+    retrieval_port.passages(CS, message, 3, qvec=professor.turn_qvec(t))
+    assert calls == [("embed", message), ("graph", qv), ("notes", qv)]
 
 
 def test_econ_is_a_graph_on_common_and_an_economics_programme_reads_it():
@@ -282,7 +339,7 @@ def test_rerank_is_off_by_default_and_keeps_notes_first(monkeypatch):
     monkeypatch.setattr(llm, "get_llm", lambda: fake)
     rows = _rows(6, link_at=(0, 1))
     monkeypatch.setattr(retrieve._kb, "passages", lambda *a, **k: [dict(r) for r in rows])
-    monkeypatch.setattr(retrieval_port, "_cosines", lambda ids, text, qv=None: None)
+    monkeypatch.setattr(retrieval_port, "_cosines", lambda ids, qv: None)
     monkeypatch.setattr(retrieval_port, "_off_topic", lambda graphs, text: False)
     retrieval_port.passages(CS, "anything at all", 3)
     assert fake.calls == []  # flag off: no model call

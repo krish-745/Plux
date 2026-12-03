@@ -318,9 +318,9 @@ def resolve_hits(graph: str | list[str], hits: list[dict], limit: int = 20) -> d
     return {**top, "skills": list(dict.fromkeys(matched + under))[:limit]}
 
 
-def find_skill(graph: str | list[str], text: str) -> str | None:
+def find_skill(graph: str | list[str], text: str, qv=None) -> str | None:
     """The one skill the words name: through `resolve`, so a topic's name gives that topic's best skill."""
-    hit = resolve(graph, text, 1)
+    hit = resolve(graph, text, 1, qv=qv)
     return hit["skills"][0] if hit and hit["skills"] else None
 
 

@@ -130,7 +130,7 @@ The agent calls `ground()` in-process (`04h` §4). HTTP is for the admin eval la
 
 | Method and path | Request | Response | Errors |
 | --- | --- | --- | --- |
-| POST `/api/ground` | `{text, student_id?, graph?, k?: 1..20}` | `Grounding` (`04d` §2) plus `{ms, fallback: "none" \| "words_only"}` | 422; never a 5xx on an embedding timeout (it answers word-only inside 1.2 s) |
+| POST `/api/ground` | `{text, student_id?, graph?, k?: 1..20}` | `Grounding` (`04d` §2) plus `{ms, fallback: "none" \| "words_only"}` | 422 for invalid input. An embedding timeout (`EMBED_TIMEOUT_MS`, default 2,500 ms) falls back to word search. |
 | GET `/api/ground/events?student_id=&limit=` | query | rows of `retrieval_events` (`04h` §5) | 404 |
 
 ### 3.3 Engine v2 in shadow (tech-2, T052, `prototype/api/engine2/`)
