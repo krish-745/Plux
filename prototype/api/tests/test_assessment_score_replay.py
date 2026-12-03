@@ -4,7 +4,7 @@ import json
 from copy import deepcopy
 
 from evals.adobe import receipt
-from experiments.prototype_1_3 import settings, verify
+from experiments.prototype_1_3 import kt_engine, settings, verify
 from experiments.prototype_1_3.schemas import EvidenceEvent
 from prototype.api import db, kg_read
 from prototype.api.engine import world
@@ -12,6 +12,11 @@ from prototype.api.engine import world
 LEARNER = "S026"
 SKILL = "memory_hierarchy"
 TRUSTED = {"machine-checked", "person-checked", "calibrated"}
+
+
+def _select_preset(monkeypatch, w, preset):
+    monkeypatch.setattr(w, "preset", preset)
+    monkeypatch.setattr(settings, "ACTIVE", dict(settings.PRESETS[preset]))
 
 
 def _record_assessment(client, plan, *, correct=False, exclude=()):
@@ -131,7 +136,17 @@ def test_prerequisite_check_serves_the_remaining_unpassed_item(client, monkeypat
     second = _record_assessment(client, w.latest(LEARNER)[1], correct=True, exclude={first})
     state = w.states(LEARNER)[SKILL]
     assert state.passed_items == [first, second] and not state.proficiency_demonstrated
-    assert state.proof_checks == 2
+    rule = settings.ACTIVE["proof_rule"]
+    if rule == "trusted_fast_elo":
+        assert state.proof_checks == 2
+        assert state.proof_passed_questions == [kg_read.question_id(item) for item in (first, second)]
+    elif rule == "confident_elo":
+        assert state.assessments_taken == 9 and state.consecutive_misses == 0
+        assert kt_engine.confident_low(state) < settings.CONF_BAR
+    else:
+        assert rule == "bar_elo"
+        assert state.assessments_taken == 9 and state.consecutive_misses == 0
+        assert kt_engine.sigmoid(state.elo_theta) < settings.ELO_PROVEN
 
     plan = w.latest(LEARNER)[1]
     block = next(block for block in plan["week"]["blocks"] if block["micro"] == SKILL)
@@ -145,15 +160,22 @@ def test_prerequisite_check_serves_the_remaining_unpassed_item(client, monkeypat
     assert third == question["item_id"]
     assert w.states(LEARNER)[SKILL].passed_items == [first, second, third]
     events, (_, stored_plan) = _read_stored_result()
-    assert len(events) == 10 and events[-1].item_id == third
-    assert events[-1].proof and events[-1].proof.eligible and events[-1].proof.strong
+    assert len(events) == 10
+    last = events[-1]
+    assert (last.item_id, last.signal_type, last.raw_score, last.attempts) == (third, "diagnostic_quiz", 100, 1)
+    if rule == "trusted_fast_elo":
+        assert last.proof and last.proof.eligible and last.proof.strong
+    else:
+        assert last.proof is None
     assert not verify.verify_plan(stored_plan, w.profile(LEARNER), w.kg, w.states(LEARNER), w.buddy.rules)
 
 
 def test_proposed_answer_remains_practice_after_trust_and_score_change(client, monkeypatch):
     monkeypatch.setenv("ENGINE2_SHADOW", "0")
-    assert client.post("/api/admin/reset").status_code == 200
     w = world()
+    # The bank-trust snapshot and practice-only handling belong to trusted_fast_elo.
+    _select_preset(monkeypatch, w, "d019")
+    assert client.post("/api/admin/reset").status_code == 200
     path = f"/api/students/{LEARNER}/blocks/{SKILL}"
     block = client.get(path).raise_for_status().json()
     item = next(q for q in block["questions"] if q["gradable"] and q["format"] == "mcq")
@@ -188,28 +210,25 @@ def test_proposed_answer_remains_practice_after_trust_and_score_change(client, m
 
 
 def test_d019_rebuilds_existing_state_without_assigning_trust_to_old_events(client, monkeypatch):
-    from experiments.prototype_1_3 import settings
-
     monkeypatch.setenv("ENGINE2_SHADOW", "0")
-    assert client.post("/api/admin/reset").status_code == 200
     w = world()
-    try:
-        settings.use("d017")
-        _record_assessment(client, w.latest(LEARNER)[1], correct=True)
-    finally:
-        settings.use("d019")
+    _select_preset(monkeypatch, w, "d017")
+    assert client.post("/api/admin/reset").status_code == 200
+    assert w.store.proof_preset() == "d017"
+    _record_assessment(client, w.latest(LEARNER)[1], correct=True)
     assert len(w.store.state(LEARNER, SKILL).passed_items) == 1
     [legacy], _ = _read_stored_result()
     assert legacy.proof is None
-    w.store.set_proof_preset("d017")  # as if the stored states predate the active preset
-    w._upgrade_proof_states()
+    _select_preset(monkeypatch, w, "d019")
+    assert w._upgrade_proof_states() == [LEARNER]
+    assert w.store.proof_preset() == "d019"
 
     state = w.store.state(LEARNER, SKILL)
     assert state.assessments_taken == 1 and state.last_y_eff >= 0.9
     assert state.elo_theta == 0 and not state.passed_items and not state.proficiency_demonstrated
     persisted = _read_stored_result()
     assert persisted[0] == [legacy]
-    w._upgrade_proof_states()
+    assert w._upgrade_proof_states() == []
     assert _read_stored_result() == persisted
     assert client.get("/api/admin/status").raise_for_status().json()["engine"] == {
         "preset": "d019", "proof_rule": "trusted_fast_elo",
