@@ -650,7 +650,7 @@ def build_profile(w: World, facts: dict, cs: dict, student_id: str,
     v2 = (version or _version()) == 2
     bg = facts["background"]["value"]
     goal = _plan_goal(facts)
-    if goal is None:
+    if not goal:
         raise HTTPException(409, "the goal isn't settled yet: answer the sharpen step")
     tm = facts["time"]["value"]
     passed = facts.get("passed", {}).get("value") or []

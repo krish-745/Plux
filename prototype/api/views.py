@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from experiments.prototype_1_3 import settings as engine_settings
+from experiments.prototype_1_3.outcomes import blocked_answer
 from experiments.prototype_1_3.kt_engine import GATE_N
 from experiments.prototype_1_3.stats import sigmoid
 
@@ -41,6 +42,25 @@ def progress(s) -> dict:
     }
 
 
+def _profile_goal(w: World, p):
+    """Resolve profiles with no mapped goal to the planner's catalogue-only goal object."""
+    return w.buddy._goal(p)
+
+
+def _profile_goal_scope(w: World, p) -> dict:
+    from prototype.api import goal_graphs
+
+    if p.goal_id:
+        return goal_graphs.plan_scope(w.kg, p.goal_id)
+    return {
+        "id": "",
+        "name": p.declared_goal_raw or "No declared goal",
+        "mapped": False,
+        "plan_mode": "guidance",
+        "mock": None,
+    }
+
+
 def proven_set(w: World, sid: str) -> set[str]:
     """Topics proven right now (the engine's proof rule). Submit compares before and after to celebrate a new one."""
     return {t for t, s in w.states(sid).items() if s.proficiency_demonstrated}
@@ -49,7 +69,7 @@ def proven_set(w: World, sid: str) -> set[str]:
 def readiness(w: World, sid: str) -> dict:
     """Weighted share of the goal's topics that are proven (CARD-13's idea on the engine's topics)."""
     p = w.profile(sid)
-    g = w.kg.goals[p.goal_id]
+    g = _profile_goal(w, p)
     states = w.states(sid)
     total = sum(g.weights.get(t, 1.0) for t in g.targets) or 0.0
     proven = sum(g.weights.get(t, 1.0) for t in g.targets if t in states and states[t].proficiency_demonstrated)
@@ -198,7 +218,7 @@ def semester(w: World, sid: str) -> dict:
         "goal": goal_name(plan.get("goal_id", "")),
         **({"notes": plan["notes"]} if plan.get("notes") else {}),
         "semesters": sems,
-        "goal_scope": goal_graphs.plan_scope(w.kg, p.goal_id),
+        "goal_scope": _profile_goal_scope(w, p),
         "completed": sorted(p.completed_courses),
         "completed_named": [{"code": c, "name": _course(c)["name"]} for c in sorted(p.completed_courses)],
         "excluded": plan.get("excluded"),
@@ -273,7 +293,7 @@ def change_cards(w: World, sid: str, limit: int) -> list[dict]:
 def model(w: World, sid: str) -> dict:
     p = w.profile(sid)
     states = w.states(sid)
-    g = w.kg.goals[p.goal_id]
+    g = _profile_goal(w, p)
     now = w.clock(sid)
     raw = w.store.states(sid)  # before the clock's decay, for the strength bar
     this_week = {b["micro"] for b in w.latest(sid)[1].get("week", {}).get("blocks", [])}
@@ -339,6 +359,11 @@ def is_done(item_id: str, done: set[str]) -> bool:
 
 def today(w: World, sid: str, minutes: int = 30) -> dict:
     """One next step for the minutes available (HOME-01), the latest changes (HOME-02), readiness (HOME-05)."""
+    if w.store.latest_plan(sid) is None:
+        p = w.profile(sid)
+        if p.current_semester > p.last_semester:
+            return blocked_answer("PLANNING_HORIZON", "There are no semesters left in the planning horizon.")
+        return blocked_answer("plan_unavailable", "A plan is not available for this student yet.")
     wk = week(w, sid)
     done = answered_this_week(w, sid)
     blocks = [b for b in wk["blocks"] if b["assessed"]]
@@ -377,8 +402,8 @@ def coverage(w: World, sid: str, n_blocks: int, n_outside: int) -> dict:
     from prototype.api import goal_graphs
 
     p = w.profile(sid)
-    g = w.kg.goals[p.goal_id]
-    goal_scope = goal_graphs.plan_scope(w.kg, p.goal_id)
+    g = _profile_goal(w, p)
+    goal_scope = _profile_goal_scope(w, p)
     covered = bool(n_blocks or n_outside or (goal_scope["mock"] or {}).get("available"))
     out = {"covered": covered, "goal": g.name, "electives": [], "goal_scope": goal_scope}
     if goal_scope["plan_mode"] == "guidance":

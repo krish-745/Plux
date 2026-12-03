@@ -46,7 +46,8 @@ def student_levels(sid: str) -> dict:
     w = world()
     if sid not in w.student_ids:
         raise HTTPException(404, f"unknown student {sid}")
-    goal = w.kg.goals[w.profile(sid).goal_id]
+    profile = w.profile(sid)
+    goal = w.buddy._goal(profile)
     passes = _passes(events_v2.rows(sid))
     topics = sorted(set(goal.targets) | set(passes))
     bank = _bank_counts(topics)
@@ -55,7 +56,8 @@ def student_levels(sid: str) -> dict:
     for t in topics:
         r = levels.compute(passes.get(t, []), t in proven, bank[t], goal.weights.get(t))
         units.append({"topic": t, "name": explain.topic_name(t), **r})
-    return {"student": sid, "goal": goal.name, "units": units, "untested": list(levels.UNTESTED)}
+    return {"student": sid, "goal": goal.name if profile.goal_id else None,
+            "units": units, "untested": list(levels.UNTESTED)}
 
 
 @router.get("/{sid}/evidence")
