@@ -3,11 +3,15 @@
 import json
 from copy import deepcopy
 
+import pytest
+
 from evals.adobe import receipt
 from experiments.prototype_1_3 import kt_engine, settings, verify
 from experiments.prototype_1_3.schemas import EvidenceEvent
 from prototype.api import db, kg_read
 from prototype.api.engine import world
+
+pytestmark = pytest.mark.usefixtures("preset_d019")  # written against D019 (trusted fast-K proof); see conftest
 
 LEARNER = "S026"
 SKILL = "memory_hierarchy"

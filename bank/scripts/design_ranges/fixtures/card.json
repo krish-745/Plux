@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "tokens": {
+    "paper": "#FFFFFF",
+    "ink": "#181818",
+    "muted": "#888888",
+    "accent": "#106448"
+  },
+  "frames": [
+    {
+      "id": "collection",
+      "fill": "paper",
+      "spacing": [
+        4,
+        8,
+        9
+      ],
+      "layers": [
+        {"id":"title","kind":"text","x":8,"y":8,"role":"heading","text":"Supply collection","size":24,"line_height":1.6,"weight":400,"color":"muted"},
+        {"id":"summary","kind":"text","x":8,"y":48,"role":"body","text":"Collect your supplies at the front desk before the session.","size":16,"line_height":1.3,"weight":400,"color":"ink"},
+        {"id":"section","kind":"text","x":16,"y":88,"role":"heading","text":"Next steps","size":20,"line_height":1.5,"weight":400,"color":"ink"},
+        {"id":"continue","kind":"target","x":24,"y":120,"width":24,"height":24,"fill":"accent"},
+        {"id":"divider","kind":"rect","x":9,"y":156,"width":84,"height":4,"fill":"accent"}
+      ]
+    }
+  ],
+  "components": []
+}

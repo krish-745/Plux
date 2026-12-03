@@ -44,8 +44,9 @@ def make():
                  ('form','detail','back'), ('form','success','submit'), ('form','error','invalid'),
                  ('confirm','detail','back'), ('confirm','success','confirm'), ('error','form','retry'),
                  ('empty','list','back'), ('help','list','back')]
+        skill_ids = ['des_user_flows', 'des_prototyping_transitions', 'des_interactive_prototypes']
         flow = {'id': f'flow_{i:02}', 'product': product, 'level': ('easy' if i <= 5 else 'medium' if i <= 10 else 'hard'),
-                'skills': ['des_user_flows', 'des_prototyping_transitions', 'des_interactive_prototypes'],
+                'skills': skill_ids, 'skill_ids': skill_ids.copy(),
                 'start': 'list', 'screens': screens,
                 'transitions': [{'from': a, 'to': b, 'trigger': c} for a, b, c in edges]}
         fixed.append(deepcopy(flow))
@@ -75,7 +76,8 @@ def make():
 
 def main():
     for name, data in zip(('flows.json', 'flows_fixed.json'), make()):
-        Path(__file__).with_name(name).write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8', newline='\n')
+        with Path(__file__).with_name(name).open('w', encoding='utf-8', newline='\n') as stream:
+            stream.write(json.dumps(data, indent=2) + '\n')
 
 
 if __name__ == '__main__':

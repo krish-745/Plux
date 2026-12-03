@@ -14,6 +14,21 @@ def phase_l() -> bool:
     return os.environ.get(FLAG, "0").lower() in ("1", "true", "on")
 
 
+# T201 (G-1): one agent for every typed message. Talk and role play stop being routes: talk is an add-on instruction,
+# role play an add-on plus the end_roleplay tool (agent.py). On by default (D2, tech lead's decision, 3 Dec):
+# unset or empty means on, and "0", "false" or "off" turns it off.
+AGENT_FLAG = "PLUX_AGENT_TOOLS"
+
+
+def agent_tools() -> bool:
+    return os.environ.get(AGENT_FLAG, "1").strip().lower() not in ("0", "false", "off", "no")
+
+
+def phase_l_tools() -> bool:
+    """start_modality's rules and the switch's cost: phase L's lanes, or the one agent that replaces them."""
+    return phase_l() or agent_tools()
+
+
 # update_profile is offered in talk only while the student has no goal (04c §3: "main, talk (no goal)")
 TALK_NEEDS_NO_GOAL = {"update_profile"}
 
@@ -39,6 +54,12 @@ def choose(context: dict, text: str = "", hint: str | None = None) -> str:
     page = context.get("page") or {}
     if context.get("event"):
         return "system"
+    if agent_tools():  # no talk or roleplay route: those are the agent's add-ons (agent.py)
+        if page.get("modality_session") and page.get("kind") in ROLEPLAY_KINDS:
+            return "main"
+        if context.get("btw") or hint == "side" or text.lstrip().lower().startswith("/btw"):
+            return "side"
+        return "offrecord" if context.get("off_record") else "main"
     if phase_l() and page.get("modality_session") and page.get("kind") in ROLEPLAY_KINDS:
         return "roleplay"
     if context.get("btw") or hint == "side" or text.lstrip().lower().startswith("/btw"):
@@ -62,3 +83,15 @@ def has_goal(context: dict) -> bool:
 def offered(lane: str, untrusted: bool = False, has_goal: bool = True) -> set[str]:
     out = {n for n, (ls, keep) in TOOL_LANES.items() if lane in ls and (keep or not untrusted)}
     return out - TALK_NEEDS_NO_GOAL if lane == "talk" and has_goal else out
+
+
+# the one agent's extra tools (tools.AGENT_TOOLS): read-only, kept on an untrusted turn
+AGENT_EXTRA = {"rehearse_switch": {"main", "offrecord"}}
+
+
+def agent_offered(lane: str, untrusted: bool = False, roleplay: bool = False) -> set[str]:
+    """The one agent's tools. In a role play only end_roleplay (no write tool); otherwise the lane's tools as before
+    (an untrusted turn drops the writes), plus rehearse_switch. Talk is an instruction, so it takes main's set."""
+    if roleplay:
+        return {"end_roleplay"}
+    return offered(lane, untrusted) | {n for n, ls in AGENT_EXTRA.items() if lane in ls}

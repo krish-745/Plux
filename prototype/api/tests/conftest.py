@@ -55,3 +55,23 @@ def client(tmp_path_factory):
     with TestClient(app) as c:
         c.post("/api/admin/reset")
         yield c
+
+
+@pytest.fixture(scope="module")
+def preset_d019(client):
+    """For tests written against the D019 preset (trusted fast-K proof). The base default is d017 and the Adobe eval
+    harness sets P1_PRESET=d019 for its own run (evals/adobe.py), so a plain pytest run needs this: build the engine
+    world under d019 for this module, then put d017 back so other files see the default."""
+    from prototype.api import engine
+
+    old = os.environ.get("P1_PRESET")
+    os.environ["P1_PRESET"] = "d019"
+    engine._world = None
+    try:
+        yield
+    finally:
+        if old is None:
+            os.environ.pop("P1_PRESET", None)
+        else:
+            os.environ["P1_PRESET"] = old
+        engine._world = None

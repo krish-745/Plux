@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "tokens": {
+    "paper": "#FFFFFF",
+    "ink": "#141414",
+    "rest": "#FFFFFF",
+    "hover": "#C9E7FC",
+    "disabled": "#D1D1D1",
+    "error": "#FBCACB",
+    "faint": "#AAAAAA"
+  },
+  "frames": [
+    {
+      "id": "arrival",
+      "fill": "paper",
+      "spacing": [
+        8,
+        16
+      ],
+      "layers": [
+        {"id":"continue","kind":"instance","x":16,"y":16,"component_ref":"continue-button","variant":"default"}
+      ]
+    },
+    {
+      "id": "details",
+      "fill": "paper",
+      "spacing": [
+        8,
+        16
+      ],
+      "layers": [
+        {"id":"continue","kind":"instance","x":16,"y":16,"component_ref":"continue-button","variant":"hover"}
+      ]
+    },
+    {
+      "id": "review",
+      "fill": "paper",
+      "spacing": [
+        8,
+        16
+      ],
+      "layers": [
+        {"id":"continue","kind":"instance","x":16,"y":16,"component_ref":"continue-button","variant":"disabled"}
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "continue-button",
+      "kind": "button",
+      "width": 96,
+      "height": 32,
+      "variants": {
+        "default": {
+          "fill": "rest",
+          "spacing": [
+            8
+          ],
+          "layers": [
+            {"id":"label","kind":"text","x":8,"y":8,"role":"label","text":"Continue","size":16,"line_height":1.5,"weight":400,"color":"ink"}
+          ]
+        },
+        "hover": {
+          "fill": "hover",
+          "spacing": [
+            8
+          ],
+          "layers": [
+            {"id":"label","kind":"text","x":8,"y":8,"role":"label","text":"Continue","size":16,"line_height":1.5,"weight":400,"color":"ink"}
+          ]
+        },
+        "disabled": {
+          "fill": "disabled",
+          "spacing": [
+            8
+          ],
+          "layers": [
+            {"id":"label","kind":"text","x":8,"y":8,"role":"label","text":"Continue","size":16,"line_height":1.5,"weight":400,"color":"ink"}
+          ]
+        },
+        "error": {
+          "fill": "error",
+          "spacing": [
+            8
+          ],
+          "layers": [
+            {"id":"label","kind":"text","x":8,"y":8,"role":"label","text":"Continue","size":16,"line_height":1.5,"weight":400,"color":"ink"}
+          ]
+        }
+      }
+    }
+  ]
+}
