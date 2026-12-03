@@ -1,16 +1,18 @@
 import json
 from collections import Counter
 from datetime import date
+from pathlib import Path
 
 import pytest
 
-from seed.dated.loader import load_release_rows, load_review_rows, schedule_for
+from seed.dated.loader import DATA_DIR, load_release_rows, load_review_rows, schedule_for
 
 CHECKED = date(2026, 12, 3)
 ROW = {
     "id": "fixture",
     "kind": "exam",
     "title": "Synthetic exam",
+    "goal_ids": ["goal_gate_cs"],
     "date_kind": "event",
     "status": "published",
     "valid_from": "2026-12-13",
@@ -32,13 +34,48 @@ def write_rows(directory, *rows, filename="rows.jsonl"):
 def test_checked_in_seed_schema_and_counts():
     rows = load_review_rows()
     assert {row.kind for row in rows} == {
-        "exam", "scholarship", "fellowship", "open_source", "hackathon", "internship", "research"
+        "exam", "scholarship", "fellowship", "open_source", "hackathon",
+        "internship", "research", "platform", "project",
     }
     assert all(row.source_url.scheme == "https" for row in rows)
     assert all(not row.demo for row in rows)
     assert any(row.status == "not_published" for row in rows)
     print("Rows by kind and status:", dict(sorted(Counter((row.kind, row.status) for row in rows).items())))
     print("Release rows on 2026-12-03:", len(load_release_rows(as_of=CHECKED)))
+
+
+def test_every_dated_row_has_required_fields():
+    required = {
+        "id", "kind", "title", "goal_ids", "date_kind", "status", "valid_from",
+        "valid_to", "published_by", "source_url", "eligibility", "last_checked",
+        "refresh_days", "verified_by", "demo",
+    }
+    for path in sorted(DATA_DIR.glob("*.jsonl")):
+        for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            if line.strip():
+                missing = required - json.loads(line).keys()
+                assert not missing, f"{path}:{line_number}: missing fields {sorted(missing)}"
+
+
+def test_every_dated_row_has_known_goal_ids():
+    graph_dir = Path(__file__).resolve().parents[1] / "seed_data" / "kg"
+    valid_goal_ids = {
+        goal["id"]
+        for path in graph_dir.glob("*/kg_goals.json")
+        for goal in json.loads(path.read_text(encoding="utf-8"))
+    }
+    assert valid_goal_ids
+    for row in load_review_rows():
+        assert row.goal_ids, row.id
+        unknown = set(row.goal_ids) - valid_goal_ids
+        assert not unknown, f"{row.id}: unknown goal IDs {sorted(unknown)}"
+
+
+def test_legacy_external_row_loads_without_goal_ids(tmp_path):
+    legacy = {key: value for key, value in ROW.items() if key != "goal_ids"}
+    write_rows(tmp_path, legacy)
+    row, = load_release_rows(as_of=CHECKED, directory=tmp_path)
+    assert row.goal_ids == ()
 
 
 @pytest.mark.parametrize(
@@ -79,6 +116,7 @@ def test_release_and_schedule_share_safety_checks(tmp_path, values, day, visible
         {"verified_by": "  "},
         {"demo": "false"},
         {"refresh_days": 0},
+        {"goal_ids": []},
     ],
 )
 def test_invalid_rows_fail_with_source_location(tmp_path, values):

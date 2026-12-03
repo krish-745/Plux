@@ -1,8 +1,9 @@
 """Synthetic T171 sources and T194 dated records for the to-do catalogue."""
 
+import logging
 from datetime import date
 
-from prototype.api.todo_dated_goals import BY_ID, BY_KIND
+from prototype.api.todo_dated_goals import BY_ID, BY_KIND, GRAPH_TO_ENGINE, GoalJoin
 from seed.dated import loader
 
 
@@ -36,6 +37,20 @@ def rows(mode: str) -> list[dict]:
     ]
 
 
+def _goal_join(row) -> GoalJoin | None:
+    if not row.goal_ids:
+        return BY_ID.get(row.id, BY_KIND.get(row.kind))
+    goals = tuple(GRAPH_TO_ENGINE[goal_id] for goal_id in row.goal_ids if goal_id in GRAPH_TO_ENGINE)
+    unknown = sorted(set(row.goal_ids) - GRAPH_TO_ENGINE.keys())
+    if unknown:
+        logging.getLogger(__name__).warning(
+            "dated row %s ignored unknown goal_ids: %s", row.id, ", ".join(unknown)
+        )
+    if not goals:
+        return None
+    return GoalJoin(goals, "This dated item is linked to goals recorded in the source catalog.")
+
+
 def dated_rows(mode: str, today: date) -> list[dict]:
     if mode == "release":
         candidates = loader.load_release_rows(as_of=today, directory=DATED_DIRECTORY)
@@ -50,7 +65,7 @@ def dated_rows(mode: str, today: date) -> list[dict]:
 
     sources = []
     for row in candidates:
-        join = BY_ID.get(row.id, BY_KIND.get(row.kind))
+        join = _goal_join(row)
         if join is None:
             continue
         dates = str(row.valid_to)

@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, HttpUrl, StringConstraints, V
 DATA_DIR = Path(__file__).resolve().parent
 NOT_PUBLISHED = "not published"
 RowId = Annotated[str, StringConstraints(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$")]
+GoalId = Annotated[str, StringConstraints(pattern=r"^goal_[a-z0-9]+(?:_[a-z0-9]+)*$")]
 Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
 
 
@@ -16,8 +17,13 @@ class DatedRow(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
 
     id: RowId
-    kind: Literal["exam", "scholarship", "fellowship", "open_source", "hackathon", "internship", "research"]
+    kind: Literal[
+        "exam", "scholarship", "fellowship", "open_source", "hackathon", "internship",
+        "research", "platform", "project",
+    ]
     title: Label
+    # Existing callers can still read rows that predate catalog goal links.
+    goal_ids: Annotated[tuple[GoalId, ...], Field(min_length=1)] = ()
     date_kind: Literal["event", "application_window", "application_deadline"]
     status: Literal["published", "not_published"]
     valid_from: date | None
