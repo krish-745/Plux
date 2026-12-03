@@ -33,7 +33,7 @@ def leaf_skills(graph: str = "cs") -> frozenset:
 
 
 def is_noncs_quick_family(family: str) -> bool:
-    return bool(re.fullmatch(r"quick_noncs_c[0-9]{2}", family or ""))
+    return bool(re.fullmatch(r"quick_(?:noncs|rest)_c[0-9]{2}", family or ""))
 
 
 def is_quick_family(family: str) -> bool:

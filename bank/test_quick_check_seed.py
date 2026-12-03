@@ -24,14 +24,15 @@ def numeric_item(skill, family="quick_noncs_c00"):
     }
 
 
-def test_mixed_quick_family_routes_and_packages_each_item(tmp_path, monkeypatch):
+@pytest.mark.parametrize("family", ["quick_noncs_c00", "quick_rest_c00"])
+def test_mixed_quick_family_routes_and_packages_each_item(tmp_path, monkeypatch, family):
     targets = {
         "common": "normal_shear_stress",
         "design": "des_interactive_prototypes",
         "founder": "fnd_market_segmentation",
     }
-    items = {graph: numeric_item(skill) for graph, skill in targets.items()}
-    (tmp_path / "quick_noncs_c00.jsonl").write_text(
+    items = {graph: numeric_item(skill, family) for graph, skill in targets.items()}
+    (tmp_path / f"{family}.jsonl").write_text(
         "".join(json.dumps(item) + "\n" for item in items.values()), encoding="utf-8"
     )
     monkeypatch.setattr(load_pg, "BANK", tmp_path)
