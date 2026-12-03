@@ -198,7 +198,9 @@ def test_ground_answers_inside_the_budget_when_the_embedder_hangs(fake_model, mo
     monkeypatch.setattr(vectors, "_query_embed", None)
     monkeypatch.setattr(vectors, "_query_vector", lambda model, text: release.wait(5) and None)
     with db.cursor() as cur:
-        cur.execute("ANALYZE")  # a fresh load has no planner statistics and word search then seq-scans for seconds
+        cur.execute("SELECT count(DISTINCT tablename) AS n FROM pg_stats "
+                    "WHERE schemaname = 'public' AND tablename IN ('kg_notes', 'kg_resources')")
+        assert cur.fetchone()["n"] == 2
     # Measure the same word search separately because the embedding budget does not include Postgres work.
     start = time.monotonic()
     g.ground("cs", QUERY, qv=False)
