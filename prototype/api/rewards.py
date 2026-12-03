@@ -168,7 +168,7 @@ def evaluate(
             for i, day in enumerate(days)}
     stamps = dict.fromkeys(STAMPS, 0)
     stamps.update({"Week kept": streak["kept_weeks"], "Comeback": len(returns)})
-    seen, paid, reviews = set(), set(), set()
+    seen, paid, reviews, deck_days = set(), set(), set(), set()
     level_ups = 0
     total = 0
     for check in checks:
@@ -188,6 +188,9 @@ def evaluate(
             reviews.add(review)
             earned = 5 * weight
             total += earned // 2 if check.past_stop else earned
+        if check.review_held and check.day not in deck_days:
+            deck_days.add(check.day)
+            total += 10
         if check.level_up:
             stamps["Level up"] += 1
             stamps["Called it"] += int(check.called_it)

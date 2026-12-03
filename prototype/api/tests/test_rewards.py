@@ -136,6 +136,13 @@ def test_level_up_awards_follow_the_beginner_intermediate_advanced_cycle():
                                        for pace in (1.0, 1.1, 1.2)) + 25 + 60 + 120
 
 
+def test_review_deck_completion_pays_once_per_day():
+    checks = [rewards.Check(0, f"review-{i}", f"t{i}", True, 0.6, 0.0, review_held=True)
+              for i in range(2)]
+    r = rewards.evaluate(checks, 0, {"t0": 1.0, "t1": 1.0}, [])
+    assert r["chalk"]["total"] == 2 * 15 + 10
+
+
 def test_fixed_challenge_awards_require_a_finished_deck_and_a_solved_chocolate():
     cards = [
         {"question_id": "q1", "kind": "recall"},
