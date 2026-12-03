@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import re
 
-from kb import db, sources
+from kb import db, figures, sources
 
 GRAPHS = ("common", "cs", "me", "econ", "founder", "design")
 VISIBLE = {"common": ("common",), "cs": ("cs", "common"), "me": ("me", "common"), "econ": ("econ", "common"),
@@ -379,6 +379,7 @@ def _external_passages(graphs: list[str], text: str, skills: list[str] | None, k
                          AND (p.passage->'approved_skill_ids') ? e.dst))
                ) linked ON linked.skills IS NOT NULL
                WHERE p.graph = ANY(%(graphs)s) AND p.tsv @@ needle.q
+                 AND p.passage->>'kind' = 'ext_chunk'
                  AND p.passage->>'status' IN ('ship', 'ship_nc')
                  AND p.passage->>'licence' NOT IN ('link_only', 'internal_only', 'proprietary')
                ORDER BY rank DESC, p.graph, p.id LIMIT %(k)s""",
@@ -387,6 +388,32 @@ def _external_passages(graphs: list[str], text: str, skills: list[str] | None, k
         return [{**row["passage"], "skill_ids": row["skills"], "rank": float(row["rank"]),
                  "url": row["passage"].get("url") if row["public_url"] else None}
                 for row in cur.fetchall()]
+
+
+def figure_passages(graphs: list[str], *, skill_id: str | None = None, passage_id: str | None = None,
+                    k: int = 1) -> list[dict]:
+    """Look up approved internal figure metadata by an exact skill or passage ID, without an embedding."""
+    if not figures.enabled() or bool(skill_id) == bool(passage_id) or k < 1:
+        return []
+    allowed = list(dict.fromkeys(g for graph in graphs for g in visible(graph)))
+    if not allowed:
+        return []
+    with db.cursor() as cur:
+        cur.execute(
+            """SELECT p.passage
+               FROM kg_external_passages p
+               WHERE p.graph = ANY(%(graphs)s)
+                 AND p.provenance = 'internal'
+                 AND p.passage->>'kind' = 'figure'
+                 AND p.passage->'reviewed' = 'true'::jsonb
+                 AND ((%(skill)s::text IS NOT NULL AND %(skill)s = ANY(p.skill_ids))
+                   OR (%(passage)s::text IS NOT NULL
+                       AND (p.id = %(passage)s OR p.passage->>'passage_id' = %(passage)s)))
+               ORDER BY p.graph, p.id""",
+            {"graphs": allowed, "skill": skill_id, "passage": passage_id},
+        )
+        rows = [r["passage"] for r in cur.fetchall()]
+    return [r for r in rows if figures.reviewed_internal(r)][:k]
 
 
 def passages(graph: str | list[str], text: str, skills: list[str] | None = None, k: int = 5, answer: str = "",

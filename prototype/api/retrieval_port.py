@@ -46,6 +46,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
+from kb import figures
+
 from prototype.api import degraded
 
 log = logging.getLogger(__name__)
@@ -281,10 +283,15 @@ def _shape(rows: list[dict], budget_tokens: int | None = None) -> list[dict]:
     """kb rows -> passages: a note's page text (or its whole text), a link's name and summary, within the budget."""
     from prototype.api import rag
 
-    summaries = _summaries([r["id"] for r in rows if r["kind"] not in {"note", "ext_chunk"}])
+    summaries = _summaries([r["id"] for r in rows if r["kind"] not in {"note", "ext_chunk", "figure"}])
     budget = budget_tokens or rag.passage_budget_tokens()
     out, used = [], 0
     for r in rows:
+        if r["kind"] == "figure":
+            if figures.enabled() and figures.reviewed_internal(r):
+                out.append({**{field: r[field] for field in figures.PUBLIC_FIELDS},
+                            "text": "", "note_id": None, "pages": [r["page"]], "rank": 1.0, "sources": []})
+            continue
         if r["kind"] == "ext_chunk":
             body = r["text"]
         elif r["kind"] == "note":
@@ -303,6 +310,17 @@ def _shape(rows: list[dict], budget_tokens: int | None = None) -> list[dict]:
                         "sources": r.get("sources") or []})
         used += cost
     return out
+
+
+def figure_passages(student: Any, *, skill_id: str | None = None, passage_id: str | None = None) -> list[dict]:
+    """Opt-in attachment path. Figures stay out of text grounding and reranking."""
+    from kb import retrieve as kb_retrieve
+    from prototype.api import retrieve
+
+    if not figures.enabled():
+        return []
+    rows = kb_retrieve.figure_passages(retrieve.graphs_for(student), skill_id=skill_id, passage_id=passage_id)
+    return _shape(rows)
 
 
 def external_passages(graphs: list[str], text: str, k: int = 5, budget_tokens: int | None = None) -> list[dict]:
