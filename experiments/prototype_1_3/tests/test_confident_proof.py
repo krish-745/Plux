@@ -60,7 +60,7 @@ def test_latest_miss_blocks_proof():
     assert not s.proficiency_demonstrated
 
 
-@pytest.mark.parametrize("score", [0.60, 0.852, 1.0, 0.0])
+@pytest.mark.parametrize("score", [0.60, 0.852, 1.0])
 def test_ineligible_answers_update_mastery_without_changing_proof(score):
     before = _feed([1.0, 1.0])
     after = _answer(before, score, "practice", 3.0, eligible=False)
@@ -69,6 +69,27 @@ def test_ineligible_answers_update_mastery_without_changing_proof(score):
     assert kt.proof_line(after) == kt.proof_line(before)
     assert after.predicted_mean != before.predicted_mean
     assert after.p_mastery != before.p_mastery
+
+
+@pytest.mark.parametrize("proof_kind", ["ineligible", "hinted", "missing"])
+def test_practice_miss_matches_an_eligible_miss_and_blocks_proof(proof_kind):
+    before = _feed([1.0] * 25)
+    assert before.proficiency_demonstrated
+    eligible_miss = _answer(before, 0.0, "miss", 26.0)
+    proof = None
+    if proof_kind != "missing":
+        proof = AssessmentProof(
+            question_id="miss", trust="person-checked", eligible=proof_kind == "hinted",
+            strong=False, unseen=False, confident_eligible=False,
+        )
+    practice_miss = kt.update_skill(before, 0.0, 1.2, "miss", 26.0, Calibration(), proof=proof)
+    assert kt.confident_low(practice_miss) < kt.confident_low(before)
+    assert practice_miss.model_dump() == eligible_miss.model_dump()
+    assert not practice_miss.proficiency_demonstrated
+    assert practice_miss.passed_items == before.passed_items
+    assert "latest answer" in kt.proof_line(practice_miss)["words"]
+    hinted_right = _answer(practice_miss, 0.852, "hinted-right", 27.0, eligible=False)
+    assert kt.proof_line(hinted_right) == kt.proof_line(practice_miss)
 
 
 def test_missing_proof_metadata_is_not_evidence():

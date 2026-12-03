@@ -212,8 +212,8 @@ class P1Store(Store):
 
 
 def _proof_preset_record(preset: str) -> str:
-    # Old confident records contain ineligible answers. Rebuild once using the saved event eligibility.
-    return "confident:eligible-v1" if preset == "confident" else preset
+    # Rebuild older confident records with eligible passes and all observed misses.
+    return "confident:asymmetric-v2" if preset == "confident" else preset
 
 
 def sync_proof_states(store, buddy, preset: str, at=lambda sid: None) -> list[str]:

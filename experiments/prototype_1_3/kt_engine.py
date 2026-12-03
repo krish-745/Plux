@@ -147,12 +147,14 @@ def finish(
     on a stored log. The ladder runs only when the preset has one."""
     d_i = calib.item_difficulty.get(item_id, 0.0) if item_id else 0.0
     right = y_eff >= settings.PASS_AT
+    miss = y_eff < MISS_BELOW
     trusted_proof = settings.ACTIVE["proof_rule"] == "trusted_fast_elo"
     confident_proof = settings.ACTIVE["proof_rule"] == "confident_elo"
     eligible = bool(proof and proof.eligible)
     if confident_proof and proof:
         # Older D019 metadata allowed low-rung hints in eligible; only strong checks certified no hint.
         eligible = eligible and (proof.strong if proof.confident_eligible is None else proof.confident_eligible)
+    counts_for_proof = eligible or (confident_proof and miss)
     if trusted_proof:
         if proof and eligible:
             k = settings.ELO_K * (2 / (1 + 0.15 * prev.proof_checks) + 0.5)
@@ -166,15 +168,15 @@ def finish(
                     if item_id:
                         s.passed_items.append(item_id)
     elif confident_proof:
-        if proof and eligible:
+        if counts_for_proof:
             s.elo_theta, s.elo_var = confident_update(
                 prev.elo_theta, prev.elo_var, y_eff, d_i, t_days - prev.proof_timestamp_days
             )
             s.proof_timestamp_days = max(prev.proof_timestamp_days, t_days)
             s.proof_checks += 1
-            if right or y_eff < MISS_BELOW:
+            if right or miss:
                 s.proof_latest_pass = right
-            if right and item_id and proof.question_id not in s.proof_passed_questions:
+            if right and item_id and proof and proof.question_id not in s.proof_passed_questions:
                 s.proof_passed_questions.append(proof.question_id)
                 s.passed_items.append(item_id)
     else:
@@ -184,8 +186,8 @@ def finish(
     s.run = s.run + 1 if right else 0
     s.ever_run = s.ever_run or s.run >= settings.WHEEL_SPIN_RUN
     _gates(s, calib)
-    if (trusted_proof or confident_proof) and not eligible:
-        return s  # practice without bank eligibility cannot update the proof or its review ladder
+    if (trusted_proof or confident_proof) and not counts_for_proof:
+        return s  # practice that supplies no proof evidence cannot change its review ladder
     ladder = settings.ACTIVE["review_ladder"]
     if ladder and settings.ACTIVE["review_fail"] == "practising" and prev.proficiency_demonstrated and prev.next_review_day is not None:
         # I-502 #3: only a due review changes a proven topic. A pass climbs the ladder; a fail is back to Practising

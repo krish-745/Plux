@@ -50,13 +50,15 @@ def _stored_under_d017():
     return st, buddy, sid
 
 
-@pytest.mark.parametrize("old_preset", ["d017", "confident"])
+@pytest.mark.parametrize("old_preset", ["d017", "confident:eligible-v1"])
 def test_restart_under_confident_equals_a_fresh_replay_then_stays_quiet(monkeypatch, old_preset):
     st, buddy, sid = _stored_under_d017()
     topic = sorted(st.kg.micro)[0]
-    if old_preset == "confident":
-        st.set_proof_preset(old_preset)  # legacy confident rows used the same name before the eligibility gate
+    st.set_proof_preset(old_preset)
     _answer(st, sid, topic, n=1, eligible=True)
+    st.append_event(EvidenceEvent(
+        event_id=0, student_id=sid, node_id=topic, item_id="hinted-miss",
+        signal_type="diagnostic_quiz", raw_score=0, attempts=2, timestamp_days=7.0))
     old = _dump(st, sid)
     v0 = st.latest_plan(sid)[0]
 
@@ -64,8 +66,10 @@ def test_restart_under_confident_equals_a_fresh_replay_then_stays_quiet(monkeypa
     assert engine.sync_proof_states(st, buddy, "confident") == [sid]
     new = _dump(st, sid)
     assert new != old
-    assert new[topic]["proof_checks"] == 1
+    assert new[topic]["proof_checks"] == 2
     assert new[topic]["passed_items"] == [f"q0__{topic}"]
+    assert new[topic]["proof_timestamp_days"] == 7.0
+    assert not new[topic]["proof_latest_pass"]
     assert new[topic]["assessments_taken"] == old[topic]["assessments_taken"]
     assert new[topic]["predicted_mean"] == old[topic]["predicted_mean"]
 
@@ -76,7 +80,7 @@ def test_restart_under_confident_equals_a_fresh_replay_then_stays_quiet(monkeypa
         expect_store.db.execute("INSERT INTO evidence_log VALUES (?, ?, ?)", (e.event_id, sid, e.model_dump_json()))
     assert new == {k: v.model_dump() for k, v in expect_store.replay(sid).items()}
 
-    assert st.proof_preset() == "confident:eligible-v1"
+    assert st.proof_preset() == "confident:asymmetric-v2"
     assert st.latest_plan(sid)[0] == v0 + 1  # re-planned once, with the rule named
 
     monkeypatch.setattr(st, "replay", lambda *_: pytest.fail("a second restart must not replay"))
