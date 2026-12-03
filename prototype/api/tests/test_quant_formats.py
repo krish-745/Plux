@@ -3,7 +3,7 @@ from prototype.api import goal_mocks
 
 def test_gre_quant_uses_checked_supply_in_every_adaptive_variant():
     from bank.families.gre_quant.select import select
-    from bank.mocks.gre import adaptive_form, form
+    from bank.mocks.gre import adaptive_form, form, grade
     from bank.mocks.supply import load_supply
 
     release = load_supply()
@@ -17,6 +17,13 @@ def test_gre_quant_uses_checked_supply_in_every_adaptive_variant():
         assert (opening_ids | ids) <= set(select(0)["items"]) & release.items.keys()
     lesson = adaptive_form(paper, release, {})
     assert lesson["sections"][1] == paper["section_two_variants"]["easy"]
+    first = lesson["sections"][0]["items"][0]
+    qid = first["id"]
+    key = release.items[qid].key.correct
+    value = min(key) if first["format"] == "mcq" else list(key) if first["format"] == "msq" else str(key)
+    result = grade(lesson, release, {qid: value})
+    assert result["marks"] == "1" and result["results"][qid] is True
+    assert sum(check is None for check in result["results"].values()) == 26
 
 
 def test_quant_interview_http_contract_is_available_with_roleplay_enabled(monkeypatch):

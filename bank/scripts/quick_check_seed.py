@@ -17,6 +17,7 @@ import psycopg
 
 from bank.common import is_noncs_quick_family, leaf_skills
 from bank.families.quick_algorithms.gen import FAMILY as ALGORITHMS
+from bank.families.quick_aptitude.gen import FAMILY as APTITUDE
 from bank.families.quick_graph_terminology.gen import FAMILY as GRAPH_TERMINOLOGY
 from bank.families.quick_ml.gen import FAMILY as ML
 from bank.families.quick_model_ops.gen import FAMILY as MODEL_OPS
@@ -30,7 +31,7 @@ CHUNKED = tuple(sorted(
     for path in (Path(__file__).resolve().parents[1] / "out").glob("quick_*_c[0-9][0-9].jsonl")
     if not is_noncs_quick_family(path.stem)
 ))
-FAMILIES = (ALGORITHMS, GRAPH_TERMINOLOGY, ML, MODEL_OPS, SYSTEMS, *CHUNKED)
+FAMILIES = (ALGORITHMS, APTITUDE, GRAPH_TERMINOLOGY, ML, MODEL_OPS, SYSTEMS, *CHUNKED)
 TABLES = {
     "kg_nodes": "nodes", "kg_questions": "questions", "kg_answers": "answers",
     "kg_answer_grading": "grading", "kg_hints": "hints", "kg_edges": "edges",

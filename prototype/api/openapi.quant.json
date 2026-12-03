@@ -1876,6 +1876,29 @@
                 "maxLength": 80
               },
               {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 80
+                    },
+                    {
+                      "items": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "type": "array",
+                      "maxItems": 32
+                    }
+                  ]
+                },
+                "propertyNames": {
+                  "maxLength": 80
+                },
+                "type": "object",
+                "maxProperties": 32
+              },
+              {
                 "type": "null"
               }
             ],

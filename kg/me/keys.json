@@ -300,15 +300,19 @@
   "agreed": "2026-12-01"
  },
  "q_mex25_mse2023_d42e20_2": {
-  "answer": "ABC",
-  "format": "msq",
-  "gate": "G3",
-  "solvers": [
-   "gpt-6.1-terra medium",
-   "gpt-6-luna low or medium"
-  ],
-  "agreed": "2026-12-01"
- },
+    "gate": "G3",
+    "format": "msq",
+    "answer": "A,B,C",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "5dd92fa1a9e52246dd578c91ea1776f14fb8bb9bcaeba385bef72541fedfbfdc",
+    "blind_answers": [
+      "A,B,C",
+      "A,B,C"
+    ]
+  },
  "q_mex25_mse2023_d42e20_3": {
   "answer": "B",
   "format": "msq",

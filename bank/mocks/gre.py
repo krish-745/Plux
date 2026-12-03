@@ -65,3 +65,14 @@ def adaptive_form(form, supply, responses):
     # Local practice routing. ETS does not publish its scoring conversion or cutoffs.
     level = "easy" if correct < 5 else "hard" if correct >= 9 else "medium"
     return {**form, "sections": [first, form["section_two_variants"][level]]}
+
+
+def grade(form, supply, responses):
+    results = {}
+    for section in form["sections"]:
+        for spec in section["items"]:
+            qid = spec["id"]
+            value = responses.get(qid)
+            results[qid] = None if value is None else build._grade_item(supply.items[qid], value)
+    return {"bank_sha": supply.bank_sha, "marks": str(sum(result is True for result in results.values())),
+            "results": results, "market_metrics": None}

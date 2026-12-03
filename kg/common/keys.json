@@ -8316,5 +8316,173 @@
    "C",
    "C"
   ]
- }
+ },
+  "q_csx02_mse_e20239_16": {
+    "gate": "G3",
+    "format": "mcq",
+    "answer": "C",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "a252210a63db6369af542d989bb33012ffca53b937c85d77b415d9fcaa39226a",
+    "blind_answers": [
+      "C",
+      "C"
+    ]
+  },
+  "q_csx03_mse2025_512892_19": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "49/3",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "6da40b233feb89045ba4884e8c5a87eb0a8c59e1295f48510835dbb27f1d4c9f",
+    "blind_answers": [
+      "49/3",
+      "49/3"
+    ]
+  },
+  "q_csx03_mse2025_512892_20": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "21",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "fbb16efdcc0d56a8ad94dea5184d7f2555e63529cbb3a092a8dacf95abbbedcc",
+    "blind_answers": [
+      "21",
+      "21"
+    ]
+  },
+  "q_csx03_quiz2011_434010_a19": {
+    "gate": "G3",
+    "format": "mcq",
+    "answer": "D",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "68074d4ac68204fba0bf74e5bc28152fc6b5d0bb4786b847e65814de03a86444",
+    "blind_answers": [
+      "D",
+      "D"
+    ]
+  },
+  "q_csx03_quiz2011_434010_a39": {
+    "gate": "G3",
+    "format": "msq",
+    "answer": "b, c, d",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "e68c185037cc964d5a95321628fdd2b8ed02b72f6b6c2abab609dd43d0934dd3",
+    "blind_answers": [
+      "B,C,D",
+      "B,C,D"
+    ]
+  },
+  "q_csx03_quiz2026_3fbfab_i_6": {
+    "gate": "G3",
+    "format": "mcq",
+    "answer": "A",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "fc421f8e25bca1b10b03486492af79fd58f97da3649f43ae988b1dd1ab249043",
+    "blind_answers": [
+      "A",
+      "A"
+    ]
+  },
+  "q_csx03_quiz2026_3fbfab_ii_2": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "24.0",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "487ed8f4deee173380a246561e400095f33564ade0a7b12a30837ef6356fb545",
+    "blind_answers": [
+      "24",
+      "24"
+    ]
+  },
+  "q_csx17_mse2024_8bff22_15": {
+    "gate": "G3",
+    "format": "mcq",
+    "answer": "B",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "50af6f952ab03b63ad9dd225e79690a318670395f5f527bb45a90f19b1c2e601",
+    "blind_answers": [
+      "B",
+      "B"
+    ]
+  },
+  "q_eex02_ese2025_784b41_1_ii": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "10",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "6daa6286b967ac8a1b8b6cb485d824db3868530b936aed8bce6daa46cc86a106",
+    "blind_answers": [
+      "10",
+      "10"
+    ]
+  },
+  "q_eex02_ese2025_784b41_1_iv": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "0.5",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "7ac71f29057247a0e17d5f10b0fc446aeedec012003a02f0851ab37337511b47",
+    "blind_answers": [
+      "1/2",
+      "1/2"
+    ]
+  },
+  "q_max01_mse2025_7c9981_7": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "33/4",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "6293aae14ac4c855c1efc01e5c2d405322b55f470a0956bbecbb2e82e5a8c577",
+    "blind_answers": [
+      "33/4",
+      "33/4"
+    ]
+  },
+  "q_phx01_ese2024_31de94_5_a": {
+    "gate": "G3",
+    "format": "numeric",
+    "answer": "500",
+    "solvers": [
+      "round2-derivation",
+      "round2-cross-check"
+    ],
+    "prompt_sha256": "a963774fc60f0ecab40dab819da1e5ebcabf4ca4c5a1e080e0122a04f1523f2c",
+    "blind_answers": [
+      "500",
+      "500"
+    ]
+  }
 }

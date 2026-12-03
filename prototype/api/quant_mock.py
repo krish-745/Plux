@@ -17,7 +17,6 @@ from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StringConstraints
 
 from bank.games.market_making.engine import Game
-from bank.mocks import build
 from prototype.api import db, mock_bank
 from prototype.api.config import ROOT
 from prototype.api.engine import world
@@ -175,8 +174,8 @@ def _grade(form: Form, actions: list[dict], *, full_market: bool):
     answers = {form.objective[entry["step"]]["id"]: entry["response"]
                for entry in actions if entry["type"] == "answer"}
     quotes = [(entry["bid"], entry["ask"], entry["size"]) for entry in actions if entry["type"] == "quote"]
-    return build.grade_built_form(form.built, form.release.supply, answers,
-                                  market_quotes=quotes if full_market else None)
+    return form.release.grade("goal_quant", form.built["seed"], answers,
+                              market_quotes=quotes if full_market else None)
 
 
 def _objective_score(form: Form, results: dict) -> list[dict]:

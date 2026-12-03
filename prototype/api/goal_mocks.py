@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import time
-from typing import Annotated
+from typing import Annotated, Any
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, HTTPException
@@ -11,12 +11,13 @@ from fastapi.responses import RedirectResponse
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StringConstraints
 
-from bank.mocks import build, gre
-from prototype.api import db, grading, mock_bank, retrieve
+from bank.mocks import gre
+from prototype.api import canvas_grading, db, grading, mock_bank, retrieve
 from prototype.api.gate_mock import _student
 from prototype.api.teaching_sources import wrong_reviews
 
 router = APIRouter(prefix="/api/students/{sid}/mock/goals", tags=["goal mocks"])
+canvas_routes = APIRouter()
 
 
 class AttemptRef(BaseModel):
@@ -24,9 +25,19 @@ class AttemptRef(BaseModel):
     attempt_id: UUID
 
 
+Choice = Annotated[str, StringConstraints(max_length=80, strict=True)]
+FramingResponse = Annotated[
+    dict[Choice, Choice | Annotated[list[Choice], Field(max_length=32)]],
+    Field(max_length=32),
+]
+
+
 class Answer(AttemptRef):
-    response: StrictInt | Annotated[list[StrictInt], Field(max_length=8)] | Annotated[
-        str, StringConstraints(max_length=80, strict=True)] | None
+    response: StrictInt | Annotated[list[StrictInt], Field(max_length=8)] | Choice | FramingResponse | None
+
+
+class CanvasAnswer(AttemptRef):
+    response: Any = None
 
 
 def _now():
@@ -80,6 +91,27 @@ def _form(release, goal, seed):
     return gre.form(seed, release.supply) if goal == gre.GOAL else release.form(goal, seed)
 
 
+def _validate_framing(case, step, response):
+    if response is None:
+        return
+    notes = {note["id"] for note in case["notes"]}
+    if step == "tags":
+        valid = isinstance(response, dict) and response.keys() <= notes and all(
+            isinstance(tag, str) and tag in case["tag_options"] for tag in response.values()
+        )
+    elif step == "segment":
+        valid = isinstance(response, str) and response in case["segment_options"]
+    else:
+        valid = (
+            isinstance(response, dict) and response.keys() == {"user", "need", "note_ids"}
+            and isinstance(response["user"], str) and response["user"] in case["segment_options"]
+            and isinstance(response["need"], str) and response["need"] in case["need_options"]
+            and isinstance(response["note_ids"], list) and set(response["note_ids"]) <= notes
+        )
+    if not valid:
+        raise HTTPException(422, "response does not match the framing step")
+
+
 def _state(form, attempt, *, release, now, section=None, section_deadline=None, deadline=None):
     public = {**_summary(form), "bank_release": release.version, "status": "ready"}
     if attempt is None:
@@ -98,12 +130,13 @@ def _state(form, attempt, *, release, now, section=None, section_deadline=None, 
         public.update(section=section, section_deadline_at=section_deadline,
                       remaining_s=max(0, section_deadline - now))
     return {**public, "status": "in_progress", "questions": [
-        {**release.question(spec["id"]), **spec, "section": section_spec["name"]}
+        {**({} if section_spec["modality"] in ("framing", canvas_grading.MODALITY) else release.question(spec["id"])),
+         **spec, "section": section_spec["name"]}
         for index, section_spec in enumerate(form["sections"]) if section is None or section == index
         for spec in section_spec["items"]]}
 
 
-def _operate(sid, goal, *, start=False, ref=None, answer=None, submit=False, advance=False):
+def _operate(sid, goal, *, start=False, ref=None, answer=None, submit=False, canvas=False, advance=False):
     late = False
     with _student(sid), db.connect(autocommit=False) as conn:
         seed_goal = _seed_goal(goal)
@@ -152,7 +185,7 @@ def _operate(sid, goal, *, start=False, ref=None, answer=None, submit=False, adv
             if section:
                 form = gre.adaptive_form(form, release.supply, attempt["responses"])
         if attempt["result"] is None and (submit or now >= deadline):
-            result = (build.grade_built_form(form, release.supply, attempt["responses"])
+            result = (gre.grade(form, release.supply, attempt["responses"])
                       if seed_goal == gre.GOAL else release.grade(seed_goal, seed, attempt["responses"]))
             reason = "time_limit" if now >= deadline else "submitted"
             conn.execute("UPDATE p1_goal_mock SET result = %s, reason = %s WHERE student_id = %s AND goal = %s",
@@ -163,9 +196,19 @@ def _operate(sid, goal, *, start=False, ref=None, answer=None, submit=False, adv
             late = attempt["result"] is not None
             if not late:
                 visible = form["sections"] if section is None else [form["sections"][section]]
-                if qid not in {item["id"] for spec in visible for item in spec["items"]}:
+                match = next(((part, spec) for part in visible for spec in part["items"]
+                              if spec["id"] == qid), None)
+                if match is None:
                     raise HTTPException(422, "question does not belong to this attempt")
-                _validate(release.question(qid), value)
+                part, spec = match
+                if canvas != (part["modality"] == canvas_grading.MODALITY):
+                    raise HTTPException(422, "use the answer endpoint for this task")
+                if canvas:
+                    value = canvas_grading.storable_document(value)
+                elif part["modality"] == "framing":
+                    _validate_framing(part["case"], spec["format"], value)
+                else:
+                    _validate(release.question(qid), value)
                 attempt["responses"][qid] = value
                 conn.execute("UPDATE p1_goal_mock SET responses = %s WHERE student_id = %s AND goal = %s",
                              (Jsonb(attempt["responses"]), *params))
@@ -200,3 +243,12 @@ def submit_attempt(sid: str, goal: str, body: AttemptRef):
 def advance_section(sid: str, goal: str, body: AttemptRef):
     """Finish GRE Quant section 1 early, starting the section 2 clock once."""
     return _operate(sid, goal, ref=body, advance=True)
+
+
+@canvas_routes.put("/{goal}/attempt/canvas/{qid}")
+def save_canvas_answer(sid: str, goal: str, qid: str, body: CanvasAnswer):
+    return _operate(sid, goal, ref=body, answer=(qid, body.response), canvas=True)
+
+
+if canvas_grading.enabled():
+    router.include_router(canvas_routes)
