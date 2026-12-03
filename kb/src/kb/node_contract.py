@@ -9,7 +9,7 @@ from psycopg.rows import dict_row
 
 
 def load_summaries(conn, path: str | Path) -> int:
-    """Upsert proposed summaries from JSONL and return the number of unknown node ids."""
+    """Import proposed summaries, preserve approvals and return the number of unknown node IDs."""
     entries = [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
     if not entries:
         return 0
@@ -30,7 +30,8 @@ def load_summaries(conn, path: str | Path) -> int:
             """INSERT INTO kg_node_summaries (id, graph, summary, status, from_note_ids)
                VALUES (%s, %s, %s, 'proposed', %s)
                ON CONFLICT (id) DO UPDATE SET graph = EXCLUDED.graph, summary = EXCLUDED.summary,
-                 status = 'proposed', from_note_ids = EXCLUDED.from_note_ids""",
+                 from_note_ids = EXCLUDED.from_note_ids
+               WHERE kg_node_summaries.status = 'proposed'""",
             valid,
         )
     return skipped

@@ -47,6 +47,13 @@ def test_loaded_summary_is_proposed_and_missing_summary_stays_none(tmp_path, mon
     assert result[0]["summary_status"] == "proposed"
 
     with db.cursor() as cur:
+        cur.execute("UPDATE kg_node_summaries SET summary = 'Reviewed summary.', status = 'approved' WHERE id = %s",
+                    (node["id"],))
+    assert node_contract.load_summaries(_conn(), path) == 0
+    approved = ground.ground("cs", QUERY, frontier=[]).nodes[0]
+    assert (approved["summary"], approved["summary_status"]) == ("Reviewed summary.", "approved")
+
+    with db.cursor() as cur:
         cur.execute("DELETE FROM kg_node_summaries")
     missing = ground.ground("cs", QUERY, frontier=[]).nodes
     assert all(row["summary"] is None and row["summary_status"] is None for row in missing)
