@@ -18,10 +18,10 @@ import copy
 from experiments.prototype_1_3 import coverage, divergence, macro, micro, ordinance, settings, triggers
 from experiments.prototype_1_3.academic_rules import MISSING_SOURCE, Registration
 from experiments.prototype_1_3.event_store import Store
-from experiments.prototype_1_3.graph import Course, KnowledgeGraph
+from experiments.prototype_1_3.graph import Course, Goal, KnowledgeGraph
 from experiments.prototype_1_3.narrate import narrate
 from experiments.prototype_1_3.normalizer import normalize_signal
-from experiments.prototype_1_3.outcomes import blocked_answer, missing_rule, planning_answer
+from experiments.prototype_1_3.outcomes import blocked_answer, missing_rule, planning_answer, unpublished_note
 from experiments.prototype_1_3.rules import DEFAULT_RULES, T3_UNLOCK_MODES
 from experiments.prototype_1_3.schemas import EvidenceEvent, PlanDelta, SkillKTState, StudentProfile
 from experiments.prototype_1_3.verify import verify_plan
@@ -29,6 +29,9 @@ from experiments.prototype_1_3.verify import verify_plan
 
 class PlanInvalid(RuntimeError):
     pass
+
+
+GOAL_PLANNING_MAP = "goal_planning_map"
 
 
 class Buddy:
@@ -125,8 +128,10 @@ class Buddy:
             week.update(mode="sprint", sprint_reason=sprint)
         release = self.rules.get("academic_rules")
         registration = Registration(self.kg, p, release) if release else None
+        notes = self._goal_notes(goal)
         plan = {
             **({"academic_rules": release.report(mres.excluded)} if release else {}),
+            **({"notes": notes} if notes else {}),
             "goal_id": p.goal_id,
             "coverage": coverage.coverage(goal, self.kg, p, mres.semesters, mres.excluded,
                                           registration=registration),
@@ -144,6 +149,17 @@ class Buddy:
         if (ask := macro.cgpa_ask(p, self.kg, mres.excluded, registration)) is not None:
             plan["ask"] = ask
         return plan
+
+    def _goal_notes(self, goal: Goal) -> list[dict]:
+        missing_courses = sorted(set(goal.courses).difference(self.kg.courses))
+        has_source = (
+            self.kg.ext_goal_targets.get(goal.id)
+            or any(code in self.kg.courses for code in goal.courses)
+            or any(self.kg.courses_teaching(t) or self.kg.resources_for(t) for t in goal.targets)
+        )
+        notes = [] if has_source else [unpublished_note(GOAL_PLANNING_MAP, "this goal")]
+        notes.extend(unpublished_note(code, code) for code in missing_courses)
+        return notes
 
     def _option_details(self, student_id: str, plan: dict, topics=None) -> dict:
         p = self.store.profile(student_id)
@@ -619,7 +635,7 @@ class Buddy:
 
     def preview_goal(self, sid: str, goal_id: str) -> dict:
         goal = self.kg.goals.get(goal_id)
-        if goal is None or not (goal.courses or goal.targets or self.kg.ext_goal_targets.get(goal_id)):
+        if goal is None:
             return missing_rule("this goal")
         profile = self.store.profile(sid)
         states = self.store.planning_states(sid)
@@ -630,21 +646,22 @@ class Buddy:
             return planning_answer(error)
         except macro.RulesInfeasible as error:
             return planning_answer(error, self._keep_goal(profile, states))
-        if plan["coverage"]["level"] == "none" and not plan["week"].get("self_study") and not any(
+        # Without a goal map, a feasible catalogue plan can still record unfilled programme slots.
+        has_goal_map = goal.courses or goal.targets or self.kg.ext_goal_targets.get(goal_id)
+        if has_goal_map and plan["coverage"]["level"] == "none" and not plan["week"].get("self_study") and not any(
             states[t].proficiency_demonstrated for t in goal.targets
         ):
-            if (refusal := self._horizon_refusal(proposed, plan, states)) is None:
-                coverage_rules = [limit["reason"] for limit in plan["coverage"]["limits"]]
-                missing = [reason for reason in coverage_rules if reason.startswith(MISSING_SOURCE)]
-                if not coverage_rules and not result.mus and not any(
-                    c in self.kg.courses for c in goal.courses
-                ) and not any(self.kg.courses_teaching(t) for t in goal.targets):
-                    return missing_rule("this goal")
+            refusal = self._horizon_refusal(proposed, plan, states)
+            coverage_rules = [limit["reason"] for limit in plan["coverage"]["limits"]] or result.mus
+            missing = [reason for reason in coverage_rules if reason.startswith(MISSING_SOURCE)]
+            unpublished_map = any(note["rule"] == GOAL_PLANNING_MAP for note in plan.get("notes", []))
+            if refusal is None and (coverage_rules or not unpublished_map):
                 refusal = (blocked_answer(MISSING_SOURCE, " ".join(missing)) if missing else
-                           blocked_answer(", ".join(coverage_rules or result.mus) or "GOAL_COVERAGE",
+                           blocked_answer(", ".join(coverage_rules) or "GOAL_COVERAGE",
                                           f"The available plan cannot cover {goal.name}."))
-            refusal["detail"]["nearest"] = self._keep_goal(profile, states)
-            return refusal
+            if refusal is not None:
+                refusal["detail"]["nearest"] = self._keep_goal(profile, states)
+                return refusal
         if not self.valid_candidate(plan, proposed, states):
             return blocked_answer("plan_invalid", "The proposed goal plan failed verification.",
                                   self._keep_goal(profile, states))
@@ -664,16 +681,21 @@ class Buddy:
             profile = self.store.profile(sid)
             old = profile.goal_id
             self.store.update_profile(profile.model_copy(update={"goal_id": goal_id}))
+            plan = out["plan"]
             try:
                 if self.store.latest_plan(sid) is None:
-                    return self.save_initial_plan(sid, out["plan"])
-                previous = self.kg.goals[old].name if old in self.kg.goals else old
-                return self._finish(sid, out["plan"], triggers.T6,
-                                    f"goal changed from {previous} to {self.kg.goals[goal_id].name}",
-                                    None, {}, out["mus"])
+                    applied = self.save_initial_plan(sid, plan)
+                else:
+                    previous = self.kg.goals[old].name if old in self.kg.goals else old
+                    applied = self._finish(sid, plan, triggers.T6,
+                                           f"goal changed from {previous} to {self.kg.goals[goal_id].name}",
+                                           None, {}, out["mus"])
             except PlanInvalid:
                 self.store.update_profile(profile)
                 raise
+            if notes := plan.get("notes"):
+                return {**applied, "plan": plan, "notes": notes}
+            return applied
         if goal_id not in self.kg.goals:
             raise KeyError(goal_id)
         p = self.store.profile(sid)

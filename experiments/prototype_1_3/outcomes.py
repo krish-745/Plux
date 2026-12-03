@@ -17,4 +17,12 @@ def planning_answer(error: macro.RulesInfeasible | macro.PlanningTimeout, neares
 
 
 def missing_rule(rule: str) -> dict:
-    return blocked_answer("missing_source", f"The planning rules for {rule} are not published.")
+    return blocked_answer("missing_source", _unpublished_text(rule))
+
+
+def unpublished_note(rule: str, subject: str) -> dict:
+    return {"type": "not_published", "rule": rule, "rule_text": _unpublished_text(subject)}
+
+
+def _unpublished_text(subject: str) -> str:
+    return f"The planning rules for {subject} are not published."

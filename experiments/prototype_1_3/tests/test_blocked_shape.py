@@ -169,15 +169,22 @@ def test_unreachable_goal_keeps_only_a_verified_current_goal(tmp_path, monkeypat
         assert_verified(world, world.latest(SID)[1])
 
 
-def test_goal_rule_not_published_is_distinct(tmp_path, monkeypatch):
+@pytest.mark.parametrize("missing_courses", [[], ["MISSING101"]])
+def test_unpublished_goal_rules_allow_a_verified_plan(tmp_path, monkeypatch, missing_courses):
     world, _ = setup_world(tmp_path, monkeypatch, course_semester=2)
     world.buddy.initial_plan(SID)
-    world.kg.goals["UNMAPPED"] = Goal("UNMAPPED", "Unmapped goal", {}, {}, [])
-    before = snapshot(world)
+    world.kg.goals["UNMAPPED"] = Goal("UNMAPPED", "Unmapped goal", {}, {}, [], missing_courses)
+    before_version = world.latest(SID)[0]
     out = world.apply(SID, "change_goal", {"goal_id": "UNMAPPED"})
-    assert_blocked(out, "missing_source", None)
-    assert "not published" in out["detail"]["rule_text"]
-    assert snapshot(world) == before
+    assert out["valid"], out
+    notes = out["notes"]
+    assert [note["rule"] for note in notes] == ["goal_planning_map", *missing_courses]
+    assert all(note["type"] == "not_published" and "not published" in note["rule_text"] for note in notes)
+    version, plan = world.latest(SID)
+    assert version == out["version"] == before_version + 1
+    assert plan["notes"] == notes
+    assert world.profile(SID).goal_id == "UNMAPPED"
+    assert_verified(world, plan)
 
 
 def test_registered_course_cgpa_minimum_refuses_profile_edit(tmp_path, monkeypatch):
@@ -270,7 +277,6 @@ def test_levers_distinguish_timeout_missing_data_and_infeasibility(tmp_path, mon
 def test_student_routes_serialize_refusals_before_change_log(tmp_path, monkeypatch):
     world, _ = setup_world(tmp_path, monkeypatch, course_semester=1)
     world.buddy.initial_plan(SID)
-    world.kg.goals["UNMAPPED"] = Goal("UNMAPPED", "Unmapped goal", {}, {}, [])
     world.kg.courses["SYN999"] = replace(world.kg.courses["SYN101"], code="SYN999", semester=3)
     world.kg.goals["LATER"] = Goal("LATER", "Later goal", {}, {}, [], ["SYN999"])
     before = snapshot(world)
@@ -289,9 +295,6 @@ def test_student_routes_serialize_refusals_before_change_log(tmp_path, monkeypat
             assert set(res.json()) == {"error", "detail"}
             assert_blocked(res.json(), rule, nearest)
             assert snapshot(world) == before
-        missing = client.post(f"{path}/goal", json={"goal_id": "UNMAPPED"})
-        assert missing.status_code == 503, missing.text
-        assert_blocked(missing.json(), "missing_source", None)
         goal = client.post(f"{path}/goal", json={"goal_id": "LATER"})
         assert goal.status_code == 409, goal.text
         assert_blocked(goal.json(), "PLANNING_HORIZON", "Keep Synthetic goal")
