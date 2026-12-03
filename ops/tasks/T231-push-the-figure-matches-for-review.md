@@ -2,7 +2,7 @@
 id: T231
 type: task
 owner: product-lead
-status: open
+status: done
 stream: 2
 links: [T208, T203]
 assigned_by: tech-pm
@@ -19,3 +19,5 @@ updated: 2026-12-03
 
 **Done when:**
 - The verdicts and crops are on a branch. The T208 review page then shows them as one tab with Accept or Reject per crop.
+
+**Pushed 3 Dec (product lead):** 170 of the 193 are on `wbs/2.31-figure-review` (`67349ea2`) at `evals/labels/figures_r5/`: `matches.jsonl` (question text, evidence, blank verdict fields) and `crops/<question_id>.jpg`. No PDF names or paths. A text check found no institute term in any crop's own text, but logos need eyes. 123 carry `institute_text_on_same_page` (check the crop edges). 23 stay held: 6 with an institute term, 11 without a source path, 6 without a crop file. See the README there.
