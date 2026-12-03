@@ -128,9 +128,9 @@
 {"graph": "common", "item_id": "q_mex04_assignment_53ea14_2_99", "reason": "answer_in_text", "review_queue": "T208", "review_state": "pending", "source": "assignment"}
 {"graph": "common", "item_id": "q_mex04_ese2024_491f16_1_f", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "common", "item_id": "q_mex04_ese2024_491f16_3_h", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
-{"graph": "common", "item_id": "q_mex04_ese2024_e8dd3c_1_f", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
-{"graph": "common", "item_id": "q_mex04_ese2024_e8dd3c_3_h", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
-{"graph": "common", "item_id": "q_mex04_ese2025_75ac63_2_f", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
+{"graph": "common", "item_id": "q_mex04_ese2024_e8dd3c_3_h", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
+{"graph": "common", "item_id": "q_mex04_ese2025_75ac63_2_f", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
+{"graph": "common", "item_id": "q_mex04_ese2025_75ac63_4_i", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "common", "item_id": "q_mex04_ese2025_db20cc_1_f", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "common", "item_id": "q_mex04_ese2025_db20cc_3_i", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "common", "item_id": "q_mex04_ese2026_6f28c4_1_c_iii", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
@@ -152,7 +152,6 @@
 {"graph": "common", "item_id": "q_mex04_other_0ab504_2_c", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "common", "item_id": "q_mex04_other_0ab504_3_a", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "common", "item_id": "q_mex04_other_0ab504_3_b", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
-{"graph": "common", "item_id": "q_mex04_other_29e6b8_1_a", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "common", "item_id": "q_mex04_other_2b738b_1_1", "reason": "answer_in_text", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "common", "item_id": "q_mex04_other_2b738b_1_10", "reason": "answer_in_text", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "common", "item_id": "q_mex04_other_2b738b_1_11", "reason": "answer_in_text", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
@@ -229,7 +228,7 @@
 {"graph": "common", "item_id": "q_mex04_other_88b836_1_b_ii", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "common", "item_id": "q_mex04_quiz_275564_1_g", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "common", "item_id": "q_mex04_quiz_44c3be_1_g", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
-{"graph": "common", "item_id": "q_mex04_quiz_66da5f_1_e", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
+{"graph": "common", "item_id": "q_mex04_quiz_66da5f_1_e", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "common", "item_id": "q_mex04_quiz_9ec101_a", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "common", "item_id": "q_mex04_tutorial_025cf9_1_d", "reason": "answer_in_text", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "common", "item_id": "q_mex04_tutorial_1aacbc_1", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
@@ -245,8 +244,6 @@
 {"graph": "common", "item_id": "q_mex04_tutorial_45057f_3", "reason": "answer_in_text", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "common", "item_id": "q_mex04_tutorial_4a98a9_1_c", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "common", "item_id": "q_mex04_tutorial_4a98a9_2_c", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
-{"graph": "common", "item_id": "q_mex04_tutorial_4bae0f_1_b", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
-{"graph": "common", "item_id": "q_mex04_tutorial_4bae0f_2_b", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "common", "item_id": "q_mex04_tutorial_601d5c_1_c", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "common", "item_id": "q_mex04_tutorial_601d5c_2", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "common", "item_id": "q_mex04_tutorial_6bf497_1_b", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
@@ -255,8 +252,7 @@
 {"graph": "common", "item_id": "q_mex04_tutorial_7e1a53_2_d", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "common", "item_id": "q_mex04_tutorial_922f4f_1", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "common", "item_id": "q_mex04_tutorial_922f4f_2_b", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
-{"graph": "common", "item_id": "q_mex04_tutorial_9d06d8_1_c", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
-{"graph": "common", "item_id": "q_mex04_tutorial_9d06d8_2", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
+{"graph": "common", "item_id": "q_mex04_tutorial_9d06d8_1_c", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "common", "item_id": "q_mex04_tutorial_a2644e_1", "reason": "existing_key_conflict", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "common", "item_id": "q_mex04_tutorial_cfeb2b_1", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "common", "item_id": "q_mex04_tutorial_cfeb2b_2", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
@@ -271,7 +267,6 @@
 {"graph": "econ", "item_id": "q_hsx35_ese2024_5c0ac1_8_ii", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "econ", "item_id": "q_hsx41_assignment_e61215_4_b", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "assignment"}
 {"graph": "econ", "item_id": "q_hsx41_assignment_e61215_4_c", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "assignment"}
-{"graph": "econ", "item_id": "q_hsx41_mse2026_667663_4_d", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "econ", "item_id": "q_hsx41_other_85e50f_1", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "econ", "item_id": "q_hsx41_other_85e50f_2", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "econ", "item_id": "q_hsx41_quiz_83962b_9", "reason": "unparseable_answer", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
@@ -298,7 +293,6 @@
 {"graph": "me", "item_id": "q_mex17_assignment_442cb0_3", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "assignment"}
 {"graph": "me", "item_id": "q_mex17_ese2023_8ce924_2", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex17_ese2023_8ce924_5", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
-{"graph": "me", "item_id": "q_mex17_ese2024_438f8c_3", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex17_ese2024_438f8c_5", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex17_ese2024_438f8c_6", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex17_ese2025_ad1b36_1", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
@@ -331,8 +325,7 @@
 {"graph": "me", "item_id": "q_mex17_quiz_c74f06_1", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex17_quiz_c74f06_2", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex17_quiz_f5635c_2", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
-{"graph": "me", "item_id": "q_mex18_tutorial_df2a08_1", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
-{"graph": "me", "item_id": "q_mex18_tutorial_df2a08_4", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
+{"graph": "me", "item_id": "q_mex18_tutorial_df2a08_1", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "me", "item_id": "q_mex18_tutorial_f02db0_3", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "me", "item_id": "q_mex19_ese2023_a05042_1", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex19_ese2023_a05042_3", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
@@ -345,6 +338,7 @@
 {"graph": "me", "item_id": "q_mex19_other_b3f0d7_q4", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex19_quiz2023_f69094_2", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex19_tutorial2025_563c0d_1", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
+{"graph": "me", "item_id": "q_mex20_mse2025_d6dfc8_4", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex22_tutorial2025_29d941_4_2", "reason": "needs_data", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "me", "item_id": "q_mex23_assignment_f759df_2a", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "assignment"}
 {"graph": "me", "item_id": "q_mex23_assignment_f759df_2c", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "assignment"}
@@ -370,12 +364,8 @@
 {"graph": "me", "item_id": "q_mex24_other_c10fd2_6", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex24_other_c10fd2_7", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex25_mse2023_d42e20_6", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
-{"graph": "me", "item_id": "q_mex25_other_2c926f_1", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex25_other_991a55_1", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
-{"graph": "me", "item_id": "q_mex25_other_c40996_1", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
-{"graph": "me", "item_id": "q_mex25_other_c40996_2", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex31_ese2025_eb4184_6_b", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
-{"graph": "me", "item_id": "q_mex31_quiz_51c308_2", "reason": "unparseable_answer", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex32_assignment_2fb50a_10", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "assignment"}
 {"graph": "me", "item_id": "q_mex32_assignment_2fb50a_16", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "assignment"}
 {"graph": "me", "item_id": "q_mex32_assignment_2fb50a_18", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "assignment"}
@@ -388,9 +378,7 @@
 {"graph": "me", "item_id": "q_mex32_assignment_2fb50a_25", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "assignment"}
 {"graph": "me", "item_id": "q_mex32_assignment_2fb50a_26", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "assignment"}
 {"graph": "me", "item_id": "q_mex32_assignment_2fb50a_27", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "assignment"}
-{"graph": "me", "item_id": "q_mex32_assignment_94ddf3_1", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "assignment"}
 {"graph": "me", "item_id": "q_mex32_assignment_94ddf3_10", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "assignment"}
-{"graph": "me", "item_id": "q_mex32_assignment_94ddf3_14b", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "assignment"}
 {"graph": "me", "item_id": "q_mex32_ese2023_0c7728_5", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex32_ese2025_0e5c0b_1_iii", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex32_ese2025_0e5c0b_5", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
@@ -408,7 +396,6 @@
 {"graph": "me", "item_id": "q_mex32_other_ff7b94_3", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex32_quiz_38bfae_1_iii", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex32_quiz_38bfae_3", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
-{"graph": "me", "item_id": "q_mex32_tutorial_d5d2b0_11", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "me", "item_id": "q_mex32_tutorial_d5d2b0_3", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "me", "item_id": "q_mex32_tutorial_d5d2b0_5", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
 {"graph": "me", "item_id": "q_mex32_tutorial_e9620b_2", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "tutorial"}
@@ -429,7 +416,7 @@
 {"graph": "me", "item_id": "q_mex33_other_5be5b7_8", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex33_other_6b8cdd_10", "reason": "unparseable_answer", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex33_other_6b8cdd_11", "reason": "unparseable_answer", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
-{"graph": "me", "item_id": "q_mex33_other_880779_1", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
+{"graph": "me", "item_id": "q_mex33_other_880779_6", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex33_other_9e5a68_8", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex33_other_d01632_5", "reason": "needs_figure", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
 {"graph": "me", "item_id": "q_mex33_other_d272fc_2", "reason": "low_confidence", "review_queue": "T208", "review_state": "pending", "source": "pyq"}
