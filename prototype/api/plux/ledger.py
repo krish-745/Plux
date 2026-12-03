@@ -28,8 +28,14 @@ class MemoryLedger:
         self._mem: dict[str, list[dict]] = {}
         self._lock = threading.Lock()
 
+    def clear(self) -> None:
+        with self._lock:
+            self.rows.clear()
+            self._mem.clear()
+
     def memories(self, student_id: str) -> list[dict]:
-        return [m for m in self._mem.get(student_id, []) if m["status"] == "active"]
+        with self._lock:
+            return [dict(m) for m in self._mem.get(student_id, []) if m["status"] == "active"]
 
     def commit(self, writes: list[dict]) -> list[dict]:
         with self._lock:
@@ -39,17 +45,21 @@ class MemoryLedger:
                 if w["kind"] == "memory":
                     mems = self._mem.setdefault(w["student_id"], [])
                     if w["status"] == "forgotten":
-                        for m in mems:
-                            if m["id"] == w["id"]:
+                        target = next((m for m in mems if m["id"] == w["id"] and m.get("name")), None)
+                        if target is not None:
+                            name = target["name"]
+                            for m in (entry for entry in mems if entry.get("name") == name):
                                 m["status"] = "forgotten"
+                                for field in ("name", "description", "body"):
+                                    del m[field]
                     else:
-                        old = [m for m in mems if m["name"] == w["name"] and m["status"] == "active"]
+                        old = [m for m in mems if m.get("name") == w["name"] and m["status"] == "active"]
                         for m in old:  # same name supersedes (llm_v2_b §8)
                             m["status"] = "superseded"
                         w["id"] = 1 + max((m["id"] for m in mems), default=0)
                         mems.append(w)
                 self.rows.append(w)
-                out.append(w)
+                out.append(dict(w))
             return out
 
 
