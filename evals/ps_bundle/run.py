@@ -27,7 +27,28 @@ CHECKS = {
 }
 
 
+def _extra_checks() -> None:
+    """Lane modules `checks_<lane>.py` export CHECKS = {name: fn}; they join the table."""
+    import importlib
+    import pkgutil
+    import evals.ps_bundle as package
+    for info in pkgutil.iter_modules(package.__path__):
+        if info.name.startswith("checks_"):
+            CHECKS.update(importlib.import_module(f"evals.ps_bundle.{info.name}").CHECKS)
+
+
+def _overlay(rows: list[dict], name: str) -> list[dict]:
+    """`fixtures/extra_<lane>.json` rows replace the same-id row; each row says which fixture file it belongs to."""
+    by_id = {}
+    for path in sorted(FIXTURES.glob("extra_*.json")):
+        for row in json.loads(path.read_text(encoding="utf-8")).get("cases", []):
+            if row.get("fixture", f"{name}.json") == f"{name}.json":
+                by_id[row["id"]] = row
+    return [by_id.pop(row["id"], row) for row in rows] + list(by_id.values())
+
+
 def load_cases() -> list[dict]:
+    _extra_checks()
     cases = []
     ids = set()
     for name in ("journeys", "personas", "robustness"):
@@ -35,7 +56,8 @@ def load_cases() -> list[dict]:
         fixture = json.loads(path.read_text(encoding="utf-8"))
         if fixture.get("status") != STATUS or not fixture.get("cases"):
             raise ValueError(f"Missing draft status or cases in {path.name}")
-        for row in fixture["cases"]:
+        for row in _overlay(fixture["cases"], name):
+            row = {k: v for k, v in row.items() if k != "fixture"}
             case_id = row["id"]
             if not case_id or case_id in ids or not row.get("expected") or not row.get("input"):
                 raise ValueError(f"Missing or duplicate case data in {path.name}: {case_id}")
