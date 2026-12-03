@@ -285,10 +285,15 @@ def main(argv: list[str] | None = None) -> int:
     default_set = not args.gold and not args.off
     golds = args.gold or [f for f in GOLDS if f.exists()]
     offs = args.off or [f for f in OFFS if f.exists()]
+    # External source/page cases are checked by check_gold independently of the legacy cosine floors.
+    legacy_gold = [row for file in golds for row in _rows(file) if not row.get("source_id")]
+    if not legacy_gold:
+        print("no legacy note/resource rows to calibrate; use check_gold for external passages", file=sys.stderr)
+        return 2
     if args.rerank:
         gold = [{"id": r["id"], "graph": r["graph"], "query": r["query"],
                  "expect": (r.get("notes") or []) + (r.get("resources") or [])}
-                for f in golds for r in _rows(f)]
+                for r in legacy_gold]
         off = [r for f in offs for r in _rows(f)]
         res = rerank_ab(gold, off)
         OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -300,7 +305,7 @@ def main(argv: list[str] | None = None) -> int:
     from prototype.api import retrieval_port
 
     pos, neg, model, missing = [], [], None, []
-    for r in (r for f in golds for r in _rows(f)):
+    for r in legacy_gold:
         cands, m = candidates(r["graph"], r["query"])
         model = model or m
         if m is None:

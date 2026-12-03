@@ -281,29 +281,49 @@ def _shape(rows: list[dict], budget_tokens: int | None = None) -> list[dict]:
     """kb rows -> passages: a note's page text (or its whole text), a link's name and summary, within the budget."""
     from prototype.api import rag
 
-    summaries = _summaries([r["id"] for r in rows if r["kind"] != "note"])
+    summaries = _summaries([r["id"] for r in rows if r["kind"] not in {"note", "ext_chunk"}])
     budget = budget_tokens or rag.passage_budget_tokens()
     out, used = [], 0
     for r in rows:
-        if r["kind"] == "note":
+        if r["kind"] == "ext_chunk":
+            body = r["text"]
+        elif r["kind"] == "note":
             body = _part_text(r["id"], r.get("pages") or []) or r.get("text") or ""
         else:
             body = ". ".join(x for x in (r.get("name"), summaries.get(r["id"])) if x)
         cost = rag._tokens(body)
         if out and used + cost > budget:
             break
-        out.append({"id": r["id"], "text": body if cost <= budget else body[: budget * 4], "note_id": r["id"],
-                    "graph": r["graph"], "pages": [int(p) for p in (r.get("pages") or [])], "rank": float(r["rank"]),
-                    "sources": r.get("sources") or []})
+        text = body if cost <= budget else body[: budget * 4]
+        if r["kind"] == "ext_chunk":
+            out.append({**r, "text": text, "note_id": None})
+        else:
+            out.append({"id": r["id"], "text": text, "note_id": r["id"],
+                        "graph": r["graph"], "pages": [int(p) for p in (r.get("pages") or [])], "rank": float(r["rank"]),
+                        "sources": r.get("sources") or []})
         used += cost
     return out
 
 
+def external_passages(graphs: list[str], text: str, k: int = 5, budget_tokens: int | None = None) -> list[dict]:
+    """Opt-in passage.v1 retrieval. Keep external text out of the Plux answer and reranking paths."""
+    from kb import retrieve
+
+    strict = os.environ.get("EXTERNAL_PASSAGE_APPROVED_ONLY", "").strip().lower() in {"1", "true"}
+    rows = retrieve.passages(graphs, text, k=k, qv=False, external_only=True, approved_only=strict)
+    return _shape(rows, budget_tokens)
+
+
 def passages(student: Any, text: str, k: int = 5, budget_tokens: int | None = None,
-             qvec: list[float] | tuple[str, str] | bool | None = None, prefer: list[str] | None = None) -> list[dict]:
+             qvec: list[float] | tuple[str, str] | bool | None = None, prefer: list[str] | None = None, *,
+             include_external: bool = False) -> list[dict]:
     from prototype.api import rag, retrieve
 
     graphs = retrieve.graphs_for(student)
+    if include_external:
+        external = external_passages(graphs, text, k, budget_tokens)
+        if external:
+            return external
     if os.environ.get("RETRIEVAL", "kb").strip().lower() != "rag":
         try:
             qv = None if qvec is None else kb_qv(qvec) or False
