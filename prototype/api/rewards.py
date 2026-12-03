@@ -168,7 +168,8 @@ def evaluate(
             for i, day in enumerate(days)}
     stamps = dict.fromkeys(STAMPS, 0)
     stamps.update({"Week kept": streak["kept_weeks"], "Comeback": len(returns)})
-    seen, paid, reviews = set(), set(), set()
+    seen, paid, reviews, deck_days = set(), set(), set(), set()
+    level_ups = 0
     total = 0
     for check in checks:
         first = check.question not in seen
@@ -187,9 +188,14 @@ def evaluate(
             reviews.add(review)
             earned = 5 * weight
             total += earned // 2 if check.past_stop else earned
+        if check.review_held and check.day not in deck_days:
+            deck_days.add(check.day)
+            total += 10
         if check.level_up:
             stamps["Level up"] += 1
             stamps["Called it"] += int(check.called_it)
+            total += (25, 60, 120)[min(level_ups, 2)]
+            level_ups += 1
 
     last_return = returns[-1] if returns else None
     left = max(0, 3 - (len(days) - last_return["day_index"])) if last_return else 0
@@ -210,6 +216,23 @@ def evaluate(
         "shop": [{**item, "blocked_reason": cant_buy(item["id"], wallet, purchases, today)} for item in SHOP],
         "bought": purchases,
     }
+
+
+def challenge_awards(days: list[dict], today: int) -> int:
+    """Pay recorded daily challenge completion and solved chocolate cards once per student-day."""
+    total = 0
+    for row in days:
+        if row["day"] > today:
+            continue
+        cards = row["cards"] or []
+        results = row["results"] or {}
+        if cards and all(card["question_id"] in results for card in cards):
+            total += 10
+        for card in cards:
+            result = results.get(card["question_id"], {})
+            if card.get("kind") == "chocolate" and result.get("correct") is True:
+                total += 40
+    return total
 
 
 def _hint_times(sid: str) -> dict[str, dict[int, float]]:
@@ -322,6 +345,14 @@ def compute(w, sid: str, purchases: list[dict]) -> dict:
             past_stop=settings.stop_half and event.event_id in overtime,
         ))
     result = evaluate(checks, today, goal.weights if goal else {}, purchases)
+    with db.cursor() as cur:
+        cur.execute("SELECT day, cards, results FROM p1_challenge_days WHERE student_id=%s AND day<=%s",
+                    (sid, today))
+        result["chalk"]["total"] += challenge_awards(cur.fetchall(), today)
+    result["chalk"].update(tier_of(result["chalk"]["total"]))
+    result["wallet"] = max(0, result["chalk"]["total"] - sum(p["price"] for p in purchases))
+    result["shop"] = [{**item, "blocked_reason": cant_buy(item["id"], result["wallet"], purchases, now)}
+                       for item in SHOP]
     past_stop = spent >= STOP_BUDGET_MINUTES
     result["stop_line"] = {"past": past_stop, "spent_minutes": spent, "budget_minutes": STOP_BUDGET_MINUTES,
                            "ordinary_points_halved": settings.stop_half and past_stop}

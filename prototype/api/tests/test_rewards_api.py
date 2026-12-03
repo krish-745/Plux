@@ -115,6 +115,26 @@ def test_no_reward_path_writes_evidence_skill_state_or_plan(client):
     assert client.get(f"/api/students/{SID}/progress").json()["points"] == points
 
 
+def test_challenge_fixed_awards_are_projected_without_changing_the_event_row(client):
+    cards = [{"question_id": "reward-recall", "kind": "recall"},
+             {"question_id": "reward-chocolate", "kind": "chocolate"}]
+    results = {"reward-recall": {"correct": False}, "reward-chocolate": {"correct": True}}
+    with db.cursor() as cur:
+        cur.execute("INSERT INTO p1_challenge_days (student_id, day, goal_id, cards, results) "
+                    "VALUES (%s, 0, %s, %s, %s)",
+                    (SID, world().profile(SID).goal_id, Jsonb(cards), Jsonb(results)))
+    before = _snapshot()
+    reward = client.get(REWARDS).json()
+    assert reward["chalk"]["total"] == 50
+    with db.cursor() as cur:
+        cur.execute("SELECT cards, results FROM p1_challenge_days WHERE student_id=%s AND day=0", (SID,))
+        row = cur.fetchone()
+    assert row["cards"] == cards and row["results"] == results
+    assert _snapshot() == before
+    with db.cursor() as cur:
+        cur.execute("DELETE FROM p1_challenge_days WHERE student_id=%s AND day=0", (SID,))
+
+
 def test_forget_all_preserves_purchase_ledger(client):
     _seed_checks()
     assert client.post(f"{REWARDS}/shop/hint").status_code == 200

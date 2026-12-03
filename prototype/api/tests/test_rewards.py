@@ -124,4 +124,33 @@ def test_stamps_pay_nothing_and_a_wrapped_question_pays_once():
     r = rewards.evaluate(checks, 4, {"t": 1.0}, [])
     assert r["stamps"] == {"First try": 1, "Clutch": 1, "Level up": 1, "Called it": 1,
                            "Beat your ghost": 0, "Week kept": 0, "Comeback": 0}
-    assert r["chalk"]["total"] == rewards.pass_points(3, 0.8, 0.5, 1.0) + rewards.pass_points(3, 0.3, 1.0, 1.2)
+    assert r["chalk"]["total"] == (rewards.pass_points(3, 0.8, 0.5, 1.0)
+                                    + rewards.pass_points(3, 0.3, 1.0, 1.2) + 25)
+
+
+def test_level_up_awards_advance_to_advanced_and_do_not_cycle_down():
+    checks = [rewards.Check(day, f"q{day}", "t", True, 0.5, 1.0, level_up=True)
+              for day in range(4)]
+    r = rewards.evaluate(checks, 3, {}, [])
+    assert r["chalk"]["total"] == sum(rewards.pass_points(1, 0.5, 1.0, pace)
+                                       for pace in (1.0, 1.1, 1.2, 1.3)) + 25 + 60 + 120 + 120
+
+
+def test_review_deck_completion_pays_once_per_day():
+    checks = [rewards.Check(0, f"review-{i}", f"t{i}", True, 0.6, 0.0, review_held=True)
+              for i in range(2)]
+    r = rewards.evaluate(checks, 0, {"t0": 1.0, "t1": 1.0}, [])
+    assert r["chalk"]["total"] == 2 * 15 + 10
+
+
+def test_fixed_challenge_awards_require_a_finished_deck_and_a_solved_chocolate():
+    cards = [
+        {"question_id": "q1", "kind": "recall"},
+        {"question_id": "q2", "kind": "chocolate"},
+    ]
+    assert rewards.challenge_awards([{"day": 0, "cards": cards, "results": {"q1": {"correct": True}}}], 0) == 0
+    finished = {"day": 0, "cards": cards,
+                "results": {"q1": {"correct": False}, "q2": {"correct": True}}}
+    assert rewards.challenge_awards([finished], 0) == 50
+    finished["results"]["q2"]["correct"] = False
+    assert rewards.challenge_awards([finished], 0) == 10
