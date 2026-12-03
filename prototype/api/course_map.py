@@ -99,7 +99,11 @@ def _embed(texts: list[str]) -> np.ndarray | None:
     todo = [t for t in dict.fromkeys(texts) if (model, vectors.sha(t)) not in _cache]
     try:
         if todo:
-            call = vectors.litellm_embed(timeout=60)
+            from prototype.api.retrieve import door_embedder
+
+            call = door_embedder("kb_rows", 60.0, vectors.MAX_CHARS)
+            if call is None:
+                return None
             for i in range(0, len(todo), 512):  # the provider takes up to 2048 texts a call
                 part = todo[i:i + 512]
                 for text, v in zip(part, call(part), strict=True):

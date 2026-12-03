@@ -142,7 +142,7 @@ links are found, and off-subject topics got a link 10 to 14% of the time against
 `common` really teaches. The 0.45 cut-off fits `text-embedding-3-large` at 768; mapping tests used another model than
 the judges'.
 
-Skill-name vectors ship in `seed_data/part_vectors/<model>/skill_name_vectors.<model>.gz` (7 MB, text-embedding-3-large at 768) and a thread loads them at start, so a preview takes about 14 s, almost all of it the model call. For another EMBEDDING_MODEL the seed is missing: a warning is logged and the first mapping embeds every skill name (about 30 s). Rebuild after the graph seed changes: `python -m prototype.api.course_map export-seed`.
+Skill-name vectors ship in `seed_data/part_vectors/<model>/skill_name_vectors.<model>.gz` (7 MB, text-embedding-3-large at 768) and a thread loads them at start, so a preview takes about 14 s, almost all of it the model call. For another EMBEDDING_MODEL the seed is missing: a warning is logged and the first mapping embeds every skill name (about 30 s). To rebuild after the graph seed changes, configure `LLM_MODEL` and `EMBEDDING_MODEL` for the existing model gateway, then run `python -m prototype.api.course_map export-seed`.
 
 ### Goal fit
 
@@ -201,7 +201,9 @@ python -m prototype.api.course_changes export  --graph cs --out kg/cs/changes
 From the command line, follow-ups don't run. The running server picks up the change on restart.
 
 **4. Adminer** still works for the four kinds `admin_edit.py` covers (its triggers queue them). Anything else edited in
-Adminer bypasses the checks and the log. **Prefer change sets.**
+Adminer bypasses the course-change checks and log. Use a change set to add or remove a course or mark it unavailable.
+Use the admin retirement control to remove a question from use. Direct row inserts and deletes can leave the graph or
+assessment records incomplete and have no change to replay or revert.
 
 ## Files
 

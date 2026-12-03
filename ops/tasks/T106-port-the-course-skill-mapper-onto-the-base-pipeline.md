@@ -37,6 +37,12 @@ All 13 targeted checks passed after merging base `420052dc`. All nine course and
 
 The tech lead still needs to review how the mapper uses E15 and confirm the in-flight reply and registration policies. T103's semester move is covered. Moving graph nodes beyond a semester change remains open.
 
+## Database viewer boundary (T186)
+
+The viewer handles edits to existing supported values. Use the course-change lab or API to add, remove or hide a
+course, and the admin retirement control to take a question out of use. These paths validate the related records,
+refresh readers and keep an audit trail. Raw row inserts and deletes bypass those operations.
+
 **Replaces:** T063 (kept for history, marked superseded).
 
 ## Added by the tech lead (3 Dec): adding or deleting rows in the database viewer

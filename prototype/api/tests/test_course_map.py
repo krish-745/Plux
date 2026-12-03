@@ -348,7 +348,13 @@ def test_skill_name_seed_is_read_without_calling_the_embedder(tmp_path, monkeypa
         f.write(f"# {model}\n")
         f.write(f"{vectors.sha('Known')}\t{base64.b64encode(struct.pack('<3e', 1, 0, 0)).decode()}\n")
     calls = []
-    monkeypatch.setattr(vectors, "litellm_embed", lambda **k: (lambda ts: calls.append(ts) or [[0, 1, 0]] * len(ts)))
+    from prototype.api import retrieve
+
+    def door_embedder(call_type, timeout_s, max_chars):
+        assert (call_type, timeout_s, max_chars) == ("kb_rows", 60.0, vectors.MAX_CHARS)
+        return lambda texts: calls.append(texts) or [[0, 1, 0]] * len(texts)
+
+    monkeypatch.setattr(retrieve, "door_embedder", door_embedder)
     out = course_map._embed(["Known"])
     assert calls == [] and np.allclose(out[0], [1, 0, 0])
     out = course_map._embed(["Known", "New"])  # only the text the seed lacks is embedded
