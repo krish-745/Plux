@@ -4818,6 +4818,1621 @@
       "source": "tutorial",
       "graph": "common",
       "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "g_design_cases_0006": {
+      "id": "g_design_cases_0006",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Method-choice check: an unmoderated session cannot let a researcher probe the exact abandonment moment, directly limiting why evidence.",
+        "Compare with script flaw: it does include a written comment, but that cannot replace live observation and follow-up at abandonment."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "generated",
+      "graph": "design",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "g_design_cases_0018": {
+      "id": "g_design_cases_0018",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The goal is to learn why drop-off occurs; absence of live observation/probing at drop-off is the strongest barrier.",
+        "Written comments may offer reasons after the fact, but unmoderated format cannot capture or probe the abandonment moment as it happens."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "generated",
+      "graph": "design",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "g_design_cases_0045": {
+      "id": "g_design_cases_0045",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Check each signal: purple violates the stated error convention, no icons means color alone encodes status, and amber on white has poor contrast.",
+        "Contrast calculation for amber (#FFBF00) against white is about 1.7:1, below 4.5:1; the other listed semantic and redundant-cue defects also apply."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "generated",
+      "graph": "design",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "g_design_cases_0047": {
+      "id": "g_design_cases_0047",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The main chart is the primary metric yet appears after six KPI tiles, which directly explains delayed chart discovery.",
+        "Complaint mapping: chart location is addressed by promoting it into the primary scan zone; grouping gaps address only KPI relationships."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "Both solves use the same chart-placement reasoning, and the prompt gives no ranking criterion for the separate complaints.",
+      "source": "generated",
+      "graph": "design",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "g_design_cases_0060": {
+      "id": "g_design_cases_0060",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Identical dots differentiated only by color fail the use-of-color requirement; visible text or distinct shapes provide another cue.",
+        "A tooltip is not a persistent visible equivalent; adding labels/icons beside dots makes status distinctions available without color."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "generated",
+      "graph": "design",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "g_design_cases_0061": {
+      "id": "g_design_cases_0061",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A wider separation groups the CTA away from navigation, while button styling gives it the visual endpoint emphasis it lacks.",
+        "The CTA currently shares spacing and plain text styling with links; adding spatial and visual contrast restores grouping and prominence."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "generated",
+      "graph": "design",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "g_design_mcq_0083": {
+      "id": "g_design_mcq_0083",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Automatic conversion handles the complexity while showing the zone so users can verify and correct it.",
+        "The other approaches hide or transfer timezone work to users; visible zone selection plus conversion keeps the information actionable."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "generated",
+      "graph": "design",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "g_design_mcq_0226": {
+      "id": "g_design_mcq_0226",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Let the participant finish reading, then use a neutral prompt to invite thoughts without shaping them.",
+        "Immediate questions disrupt comprehension and interpretation-only misses user evidence; a neutral post-reading prompt avoids both."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "generated",
+      "graph": "design",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "g_design_mcq_0227": {
+      "id": "g_design_mcq_0227",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Success followed moderator help, so record both the uncertainty and intervention rather than classify it as unaided.",
+        "An assisted completion cannot establish independent usability; preserve the assistance in the result record."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "generated",
+      "graph": "design",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "g_design_mcq_0228": {
+      "id": "g_design_mcq_0228",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Wrong taps call for checking effective target size and spacing, including applicable WCAG exceptions.",
+        "Changing artwork alone does not enlarge the hit area; assess touch targets and use spacing or size improvements."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "generated",
+      "graph": "design",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "g_founder_mcq_0021": {
+      "id": "g_founder_mcq_0021",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A has identified pain, paid workaround evidence, and reachable buyers, making a quick beachhead validation possible.",
+        "B's large count lacks evidence and access; A offers testable demand signals and access."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "generated",
+      "graph": "founder",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "g_founder_mcq_0029": {
+      "id": "g_founder_mcq_0029",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A meets the required encryption constraint within four of five available days; B fails a required constraint.",
+        "Only A satisfies the pilot prerequisite and fits capacity, leaving one day unused."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "generated",
+      "graph": "founder",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_3030cc_aac4fc45_d1": {
+      "id": "n_csx06_3030cc_aac4fc45_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A full dynamic-programming table gives LCS length 6.",
+        "An independent rolling-row LCS recurrence also returns 6."
+      ],
+      "answers": [
+        "6",
+        "6"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_3030cc_dc5df3b0_d1": {
+      "id": "n_csx06_3030cc_dc5df3b0_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Finish on line 1 via line 2: 7+1+4=12, versus staying on line 1 for 9+4=13.",
+        "Dynamic-programming minimum for station 2 on line 1 is min(9,7+1)+4=12."
+      ],
+      "answers": [
+        "12",
+        "12"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_3030cc_e90c6960_d1": {
+      "id": "n_csx06_3030cc_e90c6960_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Full LCS table for the two sequences yields length 4.",
+        "Rolling-row recurrence independently yields length 4."
+      ],
+      "answers": [
+        "4",
+        "4"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_1641f360_d1": {
+      "id": "n_csx06_36ffa4_1641f360_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Kruskal's algorithm selects a spanning tree with total weight 21.",
+        "An independent Prim run from v1 also accumulates total weight 21."
+      ],
+      "answers": [
+        "21",
+        "21"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_21f997ae_d1": {
+      "id": "n_csx06_36ffa4_21f997ae_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A full LCS table for the two strings returns length 4.",
+        "An independent rolling-row LCS calculation returns length 4."
+      ],
+      "answers": [
+        "4",
+        "4"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_24d7f266_d1": {
+      "id": "n_csx06_36ffa4_24d7f266_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Merging the two least frequencies repeatedly gives merge totals 2, 2, 4, 4, then 6.",
+        "A min-heap simulation of Huffman merging makes the fifth combined root frequency 6."
+      ],
+      "answers": [
+        "6",
+        "6"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_35e330c8_d1": {
+      "id": "n_csx06_36ffa4_35e330c8_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The exact success probability depends on overlap among the k subsets, which is not specified.",
+        "A union bound guarantees success probability at least 1/2 and expected trials at most 2, but does not determine an exact expectation."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_42f0f34b_d1": {
+      "id": "n_csx06_36ffa4_42f0f34b_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Compare the direct route (6) with the two-edge route (2+3=5).",
+        "Enumerate the available routes: the minimum path sum is 5."
+      ],
+      "answers": [
+        "5",
+        "5"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_4dc4f187_d1": {
+      "id": "n_csx06_36ffa4_4dc4f187_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Cost ((10×30)×5)+(10×5×60)=1500+3000.",
+        "First product has 10×5 outputs, each summing 30 products (1500); second has 10×60 outputs, each summing 5 products (3000)."
+      ],
+      "answers": [
+        "4500",
+        "4500"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_589b90a1_d1": {
+      "id": "n_csx06_36ffa4_589b90a1_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Greedy deadline scheduling in descending weight places weights 70,60,50,40 by slots 4,2,3,1, then weight 10 by slot 6; total 230.",
+        "Deadline-capacity DP/feasibility check: the five selected jobs fit their deadlines and sum to 230; the top five weights sum to 250 but the job with weight 30 has deadline 1 and cannot be included alongside four higher-weight jobs, so 230 is maximal."
+      ],
+      "answers": [
+        "230",
+        "230"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_5d28e610_d1": {
+      "id": "n_csx06_36ffa4_5d28e610_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Trace the four selection passes; the array is ordered after the fourth.",
+        "For five distinct values, selection sort needs at most n−1=4 passes; tracing confirms the last nonfinal position is fixed on pass four."
+      ],
+      "answers": [
+        "4",
+        "4"
+      ],
+      "reason": "The actual list is fully sorted after pass three. The general four-pass bound is not the first sorted step.",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_604ff5d7_d1": {
+      "id": "n_csx06_36ffa4_604ff5d7_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Expand BFS layers: layer two is {2,3,4,6}.",
+        "Compute minimum directed distances from 0; exactly four distinct vertices have distance 2."
+      ],
+      "answers": [
+        "4",
+        "4"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_621ffe30_d1": {
+      "id": "n_csx06_36ffa4_621ffe30_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Huffman merges contribute 40+80+125+205=450 total encoded bits.",
+        "Leaf depths are 2,3,3,2,2 for weights 50,25,15,40,75; weighted sum is 100+75+45+80+150=450."
+      ],
+      "answers": [
+        "450",
+        "450"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_6dfb6541_d1": {
+      "id": "n_csx06_36ffa4_6dfb6541_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Relaxation sets the label to min(9,4+2)=6.",
+        "The candidate path through u has length 6, which improves v's previous label 9."
+      ],
+      "answers": [
+        "6",
+        "6"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_7cea265e_d1": {
+      "id": "n_csx06_36ffa4_7cea265e_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Kruskal selects weights 1,1,1,2,3,4 without cycles; sum 12.",
+        "Prim's cut choices add edges of weights 1,1,1,2,3,4, spanning seven vertices for total 12."
+      ],
+      "answers": [
+        "12",
+        "12"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_cb2fd5ce_d1": {
+      "id": "n_csx06_36ffa4_cb2fd5ce_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Kruskal chooses 1,4,6,7,8,8,9,10; sum 53.",
+        "Prim growth from a adds 4,8,1,6,7,8,9,10; sum 53."
+      ],
+      "answers": [
+        "53",
+        "53"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_e64864a9_d1": {
+      "id": "n_csx06_36ffa4_e64864a9_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "A six-course clique gives a lower bound of six; exact backtracking finds a six-coloring.",
+        "Independent DSATUR coloring search yields six colors; the clique lower bound rules out five."
+      ],
+      "answers": [
+        "6",
+        "6"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_36ffa4_f48c71e2_d1": {
+      "id": "n_csx06_36ffa4_f48c71e2_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Kruskal takes weights 1,2,4,6,7,8,8,9; total 45.",
+        "Prim from a can add weights 4,8,1,2,6,8,7,9; total 45."
+      ],
+      "answers": [
+        "45",
+        "45"
+      ],
+      "reason": "Both solves omit edge g–h of weight 1. Selected weights 1,2,4,6,7,8,8,9 connect the nine vertices for 45.",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx06_997c3d_b704acf2_d1": {
+      "id": "n_csx06_997c3d_b704acf2_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The path bottleneck is 3; subtracting the augmentation from first-arc capacity gives 5−3=2.",
+        "Residual update subtracts flow 3 from the first arc's residual capacity 5, leaving 2."
+      ],
+      "answers": [
+        "2",
+        "2"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_1d96281d_d1": {
+      "id": "n_csx07_46eb6c_1d96281d_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Sum the indicated binary place values: 4+2+1=7.",
+        "The yes/no pattern encodes binary 0111, whose decimal value is 7."
+      ],
+      "answers": [
+        "7",
+        "7"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_3a1ff31b_d1": {
+      "id": "n_csx07_46eb6c_3a1ff31b_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Sign extension gives 11111010₂, equal to 250 unsigned decimal.",
+        "The four-bit two's-complement value −6 extends to the eight-bit bit pattern 0xFA, or 250 unsigned."
+      ],
+      "answers": [
+        "250",
+        "250"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_846cb454_d1": {
+      "id": "n_csx07_46eb6c_846cb454_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Multiply scale factors: 0.85×0.85²×0.85=0.85⁴=0.52200625, rounded to 0.52.",
+        "Normalize each factor to 85%; the product of four 0.85 factors is 0.52200625, which rounds to 0.52."
+      ],
+      "answers": [
+        "0.52",
+        "0.52"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_97be5258_d1": {
+      "id": "n_csx07_46eb6c_97be5258_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Four banks supply the block in parallel: one address cycle, one 15-cycle DRAM access, and one parallel word-transfer cycle total 17.",
+        "Parallel-bank timing is 1+15+1=17 bus cycles, with the four bank words available together."
+      ],
+      "answers": [
+        "17",
+        "17"
+      ],
+      "reason": "Parallel bank access does not establish parallel word transfers on the bus. One address, one DRAM latency and four word transfers give 20.",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_a38121df_d1": {
+      "id": "n_csx07_46eb6c_a38121df_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "One word-wide path requires four serial (15+1)-cycle access/transfer rounds, plus one address cycle: 65.",
+        "Compute 1+4×15+4×1=65 bus cycles."
+      ],
+      "answers": [
+        "65",
+        "65"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_46eb6c_cb797666_d1": {
+      "id": "n_csx07_46eb6c_cb797666_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The transition from unused state 111 is not specified, so its return time cannot be determined.",
+        "Different recovery transitions from 111 would produce different pulse counts; the supplied cycle alone does not fix one."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_5f082b_7fac9fc8_d1": {
+      "id": "n_csx07_5f082b_7fac9fc8_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The referenced codeword table is absent; only endpoints are supplied, insufficient to compare all pairs.",
+        "Minimum distance needs all eight codewords (or a generator matrix), neither of which is present in the input."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_6d1b3e_da169cc3_d1": {
+      "id": "n_csx07_6d1b3e_da169cc3_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Nonblocking assignments read pre-edge values, so bout receives old aout+1=3+1=4.",
+        "At the edge all right-hand sides evaluate before updates; bout's scheduled value is 4."
+      ],
+      "answers": [
+        "4",
+        "4"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_6d1b3e_e84df14d_d1": {
+      "id": "n_csx07_6d1b3e_e84df14d_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "With S=1, the S&B term passes B=1 and the other term is zero.",
+        "Substitution gives (0&0)|(1&1)=1."
+      ],
+      "answers": [
+        "1",
+        "1"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_de11ed_f97c10db_d1": {
+      "id": "n_csx07_de11ed_f97c10db_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Partition refinement yields {a},{b},{c},{d,f},{e,g}: five equivalence classes.",
+        "Iteratively distinguish states by output and successor classes; a,b,c separate while d/f and e/g remain equivalent, giving five."
+      ],
+      "answers": [
+        "5",
+        "5"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_fbd9fc_d5411bd6_d1": {
+      "id": "n_csx07_fbd9fc_d5411bd6_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The active clock edge polarity is not specified, so rising-edge and falling-edge devices are both possible.",
+        "The description gives synchrony but not the flip-flop triggering convention; no unique option follows."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_fbd9fc_d8277f19_d1": {
+      "id": "n_csx07_fbd9fc_d8277f19_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "A sequential circuit's combinational output function uses current inputs and stored state.",
+        "Model the circuit as a state machine: output is determined by input and state variables."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_fbd9fc_ddcf4cd4_d1": {
+      "id": "n_csx07_fbd9fc_ddcf4cd4_d1",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "The inverter forces the two set/reset inputs to opposite values when enabled.",
+        "Enumerate D=0 and D=1: the paired latch controls are never asserted together."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx07_fbd9fc_f8dc34c1_d1": {
+      "id": "n_csx07_fbd9fc_f8dc34c1_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The feedback circuit diagram is absent; the text alone does not specify its gates or connections.",
+        "The listed signal references do not define a complete Boolean network without the missing figure."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx08_b402bc_4e6027e8_d1": {
+      "id": "n_csx08_b402bc_4e6027e8_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Go's large branching factor makes plain game-tree search infeasible at useful depth; learned guidance helps.",
+        "Contrast search complexity: Go has vastly more candidate continuations than chess, requiring selective guidance."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx08_b402bc_61225018_d1": {
+      "id": "n_csx08_b402bc_61225018_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The system must handle broad natural language, confidence/precision, and fast responses; live-web lookup is not inherent.",
+        "Jeopardy requires language interpretation, reliable confidence-sensitive answering, and low latency, but not per-question web search."
+      ],
+      "answers": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx08_b402bc_da39704c_d1": {
+      "id": "n_csx08_b402bc_da39704c_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Historical recall of the 2005 event: five vehicles finished the full course.",
+        "Cross-check the event statistic from memory: the finishers numbered five, not all 23 entrants."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx08_b402bc_f2d3a415_d1": {
+      "id": "n_csx08_b402bc_f2d3a415_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "This is a historical factual count and no derivation or source is supplied; external lookup is disallowed.",
+        "An independent second solve is unavailable from the provided input, so no count is asserted."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx09_eb4f8f_5b99ee25_d1": {
+      "id": "n_csx09_eb4f8f_5b99ee25_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The term 'blocks' lacks a supplied definition or graph-theory context.",
+        "A four-vertex path has three edges, but a different block convention could change the requested count."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx15_04a469_efbd76b6_d1": {
+      "id": "n_csx15_04a469_efbd76b6_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Nearest-centroid assignment puts (2,3), (5,3), and (3,4) in the first cluster; coordinate means are (10/3,10/3).",
+        "Compare squared distances for all six points, then average the three assigned coordinates: (3.33,3.33)."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx23_9f3a01_8801b038_d1": {
+      "id": "n_csx23_9f3a01_8801b038_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Doubling N multiplies an N-by-N score count by 2×2=4.",
+        "The count is quadratic in sequence length, so its scale factor is 2^2."
+      ],
+      "answers": [
+        "4",
+        "4"
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx23_9f3a01_ea426765_d1": {
+      "id": "n_csx23_9f3a01_ea426765_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The symbols naming intermediate token representations are not defined in the supplied item.",
+        "The residual/normalization convention and intermediate values needed to identify the expression are missing."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx26_f09640_a31b2844_d1": {
+      "id": "n_csx26_f09640_a31b2844_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Valid width and height are (7−3)+1=5; each of 10 filters yields one channel.",
+        "With stride 1 and no padding, spatial size is 5×5; output depth equals filter count 10."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx26_f09640_a5f032ab_d1": {
+      "id": "n_csx26_f09640_a5f032ab_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Slide the 3-tap filter across four positions using the stated order: weighted sums are 5, 6, 7, 2.",
+        "Direct dot products at each valid window give [5,6,7,2]."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "n_csx26_f09640_d753ea25_d1": {
+      "id": "n_csx26_f09640_d753ea25_d1",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Each of the three rows contributes 0·1+0·0+10·(−1)=−10; total is −30.",
+        "The 3×3 window has three bright right-edge cells, each weighted −1, giving −30."
+      ],
+      "answers": [
+        "B",
+        "B"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "derived",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx06_ese_d3b95f_20": {
+      "id": "q_csx06_ese_d3b95f_20",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Starting at Q, visit M,N,P; then R is discovered from M and O from N, yielding Q,M,N,P,R,O.",
+        "BFS layers are Q; M,N,P; then R,O (in that neighbor ordering), matching the third listed traversal."
+      ],
+      "answers": [
+        "C",
+        "C"
+      ],
+      "reason": "Conflicting extracted edges and unspecified ordering of equally distant neighbors prevent rejecting the stored BFS order.",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx06_ese_e6af58_6": {
+      "id": "q_csx06_ese_e6af58_6",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Union-by-rank tie handling is unspecified; different valid tie policies produce different parent trees.",
+        "The stated compression operations do not resolve implementation-dependent rank ties, so no listed parent structure is guaranteed."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx07_mse2011_594b30_11": {
+      "id": "q_csx07_mse2011_594b30_11",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "−5 loads as 0xFB; unsigned JA after comparison with 2 is taken to 0108h, decimal 264.",
+        "Unsigned 251 exceeds 2, so CF=0 and ZF=0; JA branches to 0108h (264 decimal)."
+      ],
+      "answers": [
+        "264",
+        "264"
+      ],
+      "reason": "264 decimal and 0108H are the same instruction pointer.",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx07_mse2011_594b30_12": {
+      "id": "q_csx07_mse2011_594b30_12",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "INT 4 vector starts at 4×4=0x10; bytes 10,11 form IP=1110h and 12,13 form CS=1312h, so physical address=13120h+1110h=14230h=82480.",
+        "Real-mode IVT vector 4 is at 0010h; little-endian offset/segment decode to 1312:1110, yielding linear address 0x14230 (82480 decimal)."
+      ],
+      "answers": [
+        "82480",
+        "82480"
+      ],
+      "reason": "82480 decimal and 14230H are the same physical address.",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx10_mse_08ea04_a2": {
+      "id": "q_csx10_mse_08ea04_a2",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Entering-variable signs depend on the tableau's objective-row convention, which is not specified.",
+        "Both positive- and negative-coefficient rules occur under different simplex tableau sign conventions."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx11_mse_950b79_a11": {
+      "id": "q_csx11_mse_950b79_a11",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "For the first language, match equal a/b counts and generate at least the required c suffix; the second can push m+n and pop c's.",
+        "Both constraints admit a pushdown strategy: one counter for m in the first, and total m+n in the second."
+      ],
+      "answers": [
+        "A",
+        "A"
+      ],
+      "reason": "The proposed first pushdown strategy does not preserve enough information for both count constraints. Both methods assume it can.",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx11_mse_950b79_a2": {
+      "id": "q_csx11_mse_950b79_a2",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Equality requires both set differences empty; the given intersection tests only one inclusion. Complement preserves nonregularity, and complements/unions of regular languages stay regular.",
+        "Use closure laws: complement of a nonregular language remains nonregular; Boolean operations on regular languages are regular. The one-sided inclusion condition is insufficient for equality."
+      ],
+      "answers": [
+        [
+          "C",
+          "D"
+        ],
+        [
+          "C",
+          "D"
+        ]
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx11_mse_950b79_a4": {
+      "id": "q_csx11_mse_950b79_a4",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "With t uses of the branching rule, b=t, c=t+1, and a≥2t; thus a>c−2 and c=b+1.",
+        "Induction on derivations gives n_c=n_b+1 and n_a≥2n_b, establishing only the second and third claims."
+      ],
+      "answers": [
+        [
+          "B",
+          "C"
+        ],
+        [
+          "B",
+          "C"
+        ]
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx11_mse_950b79_a5": {
+      "id": "q_csx11_mse_950b79_a5",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The first expression excludes nonempty all-zero strings, while the second permits arbitrary runs of zeroes and ones.",
+        "The string 000000 is generated by the second expression but not the first; this is the fourth claim."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx12_ese2025_354119_14": {
+      "id": "q_csx12_ese2025_354119_14",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The partial-order diagram that determines which locks conflict is missing.",
+        "Without the ordering edges, the blocking and completion times cannot be derived uniquely."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx12_ese2025_354119_23_i": {
+      "id": "q_csx12_ese2025_354119_23_i",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Block nested-loop cost depends on available buffer blocks, which are not specified.",
+        "Choosing the smaller outer relation is possible, but the numeric transfer count still requires the buffer size."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx12_ese2025_354119_23_ii": {
+      "id": "q_csx12_ese2025_354119_23_ii",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Seek count for the join depends on buffer/page execution details not present in the supplied input.",
+        "No unique seek count follows from relation sizes alone without the buffer size and seek-count convention."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx12_ese_5ad988_4_d": {
+      "id": "q_csx12_ese_5ad988_4_d",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Each sector costs 4 ms seek+3 ms average rotation+0.01 ms transfer (6 ms/600); 2000×7.01=14020 ms.",
+        "Seek total is 8000 ms, rotational latency total 6000 ms, transfer is 20 ms from 2000×(6/600) ms; sum 14020 ms."
+      ],
+      "answers": [
+        "14020",
+        "14020"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx16_mse_2758d1_1_vi": {
+      "id": "q_csx16_mse_2758d1_1_vi",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The stem's option list is truncated and the multiplier circuit architecture is unspecified.",
+        "Half-adder counts vary by implementation; the provided text does not establish one circuit structure."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx19_ese_fc7618_4": {
+      "id": "q_csx19_ese_fc7618_4",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "There are 2^(40−14)=2^26 entries; at 6 bytes each that is 402653184 bytes, or 384 MiB.",
+        "Page-table size is virtual pages × entry bytes = 2^26×48/8 = 384×2^20 bytes, i.e. 384 MB using binary units."
+      ],
+      "answers": [
+        "384",
+        "384"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx19_ese_fc7618_5": {
+      "id": "q_csx19_ese_fc7618_5",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Weighted average is 0.8×5+0.2×50=14 ns.",
+        "Of 100 reads, 80 cost 5 and 20 cost 50; total 1400 ns/100=14 ns."
+      ],
+      "answers": [
+        "14",
+        "14"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx19_ese_fe54b6_9_a": {
+      "id": "q_csx19_ese_fe54b6_9_a",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Logical address needs log2(32)+log2(512)=5+9=14 bits.",
+        "The logical space contains 32×512=16384 words=2^14, so addresses need 14 bits."
+      ],
+      "answers": [
+        "14",
+        "14"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx19_ese_fe54b6_9_b": {
+      "id": "q_csx19_ese_fe54b6_9_b",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Physical memory has 32×512=16384 addressable words, requiring 14 bits.",
+        "Frame number uses 5 bits and word offset 9 bits, for 14 physical-address bits."
+      ],
+      "answers": [
+        "14",
+        "14"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx19_mse2013_61c680_3_a": {
+      "id": "q_csx19_mse2013_61c680_3_a",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The item asks for four schedules, not a single numeric result; no supported scalar answer can represent them.",
+        "Checked the requested deliverable is multiple timelines; the numeric response format cannot encode these reliably."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx20_ese2013_19d33e_1_a_i": {
+      "id": "q_csx20_ese2013_19d33e_1_a_i",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "/20 leaves 12 host bits: 2^12−2=4094 usable hosts.",
+        "A /20 subnet contains 2^(32−20)=4096 addresses; exclude network and broadcast, leaving 4094."
+      ],
+      "answers": [
+        "4094",
+        "4094"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx20_ese2013_19d33e_4_c": {
+      "id": "q_csx20_ese2013_19d33e_4_c",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The peak arrival rate T is not numerically specified and its relation to packet time is undefined here, so burst size is not determined.",
+        "Bucket capacity/depletion alone does not determine the number arriving in a peak interval without a specified arrival rate or interval."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx20_other_3eb3fa_15": {
+      "id": "q_csx20_other_3eb3fa_15",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Slow start windows by RTT are 1,2,4,8,16,32 MSS; timeout in RTT 6 halves 32 MSS to threshold 16 MSS = 128 bytes.",
+        "Doubling the initial 1 MSS across five advances gives 32 MSS at RTT 6; half of 32×8 bytes is 128 bytes."
+      ],
+      "answers": [
+        "128",
+        "128"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx20_other_3eb3fa_6": {
+      "id": "q_csx20_other_3eb3fa_6",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The link costs/topology and prior distance-vector state are absent, so the next-round advertised cost cannot be calculated.",
+        "Without the network graph and current vectors, Bellman-Ford update at N3 has no determinate numeric result."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx20_other_3eb3fa_8": {
+      "id": "q_csx20_other_3eb3fa_8",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The last-octet network boundaries for /27 are 0,32,64,96,...; the two addresses fall in 96–127 and 64–95.",
+        "Bitwise AND with 224 gives distinct network portions for 113 and 91; /24, /25, and /26 keep them together."
+      ],
+      "answers": [
+        "D",
+        "D"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx26_mse2024_ed2f59_3_b": {
+      "id": "q_csx26_mse2024_ed2f59_3_b",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The first and third functions have differing slopes across input regions; the second is affine and the fourth reduces to one slope.",
+        "Check piecewise slopes: function i changes from −1 to 0; iii changes from 1 to 20.24; ii and iv are linear."
+      ],
+      "answers": [
+        [
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "C"
+        ]
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx28_ese2025_81be9e_6": {
+      "id": "q_csx28_ese2025_81be9e_6",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Valid convolution/pooling sizes are 504,252,248,124,120,60,58,29,27,13,13,6,6,3; conv+FC parameter counts sum to 488707.",
+        "Kernel products including biases: 7808+51264+102464+73856+147584+33024+65792+6915=488707; FC input is 3×3×256=2304."
+      ],
+      "answers": [
+        "488707",
+        "488707"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_csx31_mse2010_d20da1_6_b": {
+      "id": "q_csx31_mse2010_d20da1_6_b",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "The merge waits for activity 6 to finish at week 9; then 18+8+2 weeks gives 37.",
+        "Critical path 2→5→6→9→11→12 is 4+3+2+18+8+2=37 weeks; other merge inputs finish by week 8."
+      ],
+      "answers": [
+        "37",
+        "37"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "pyq",
+      "graph": "cs",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_hsx42_assignment2023_5e2382_1_2": {
+      "id": "q_hsx42_assignment2023_5e2382_1_2",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Rates are US≈4%, Italy≈6%; UIP for euros per dollar gives 0.825×1.06/1.04≈0.8409.",
+        "Bond prices imply gross yields 10000/9615.38≈1.04 and 10000/9433.96≈1.06; apply the relative gross-return factor 1.06/1.04 to spot."
+      ],
+      "answers": [
+        "0.8409",
+        "0.8409"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "assignment",
+      "graph": "econ",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_hsx42_assignment2023_be7ab2_2_2": {
+      "id": "q_hsx42_assignment2023_be7ab2_2_2",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "At 5%, present value is 2/1.05 + j/(0.05×1.05); this exceeds 50 for j≥3, so 8 of 10 projects qualify.",
+        "PV threshold gives j > (50−2/1.05)×0.05×1.05≈2.625; integer projects j=3 through 10 total eight."
+      ],
+      "answers": [
+        "8",
+        "8"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "assignment",
+      "graph": "econ",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_hsx42_assignment2023_be7ab2_2_3": {
+      "id": "q_hsx42_assignment2023_be7ab2_2_3",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "At 10%, present value is 2/1.1 + j/(0.1×1.1); this exceeds 50 for j≥6, giving five projects.",
+        "Solving the NPV threshold gives j > (50−2/1.1)×0.11≈5.3; projects 6–10 qualify."
+      ],
+      "answers": [
+        "5",
+        "5"
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "assignment",
+      "graph": "econ",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_mex13_tutorial_ce8fd1_6": {
+      "id": "q_mex13_tutorial_ce8fd1_6",
+      "verdict": "verified",
+      "method": "independent re-solve",
+      "methods": [
+        "Narrow-gap shear estimate: P≈μ(ωr)^2(2πrL)/h with h=0.00015 m, r=.05 m, L=.12 m, ω=10.472 rad/s, giving ≈7.6 W.",
+        "Concentric-cylinder Couette torque T=4πμLωri²ro²/(ro²−ri²); P=Tω≈7.6 W for the given dimensions."
+      ],
+      "answers": [
+        "7.6",
+        "7.6"
+      ],
+      "reason": "both answers match the app grader",
+      "source": "tutorial",
+      "graph": "me",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_mex17_other_319fae_12_2": {
+      "id": "q_mex17_other_319fae_12_2",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Gear train geometry and tooth counts from referenced Problem 12.1 are not included.",
+        "Driver speed and direction alone do not determine output speed without the omitted gear arrangement/ratios."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "me",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_mex17_other_319fae_12_23": {
+      "id": "q_mex17_other_319fae_12_23",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The gear arrangement and dimensions from referenced Problem 12.22 are absent.",
+        "Fixing gear 5 and specifying input speed is insufficient without the referenced train's tooth counts and connections."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "me",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_mex17_other_319fae_12_29": {
+      "id": "q_mex17_other_319fae_12_29",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Referenced Problem 12.28 supplies the arrangement/constraints needed alongside the listed tooth counts; it is not provided.",
+        "The tooth counts alone do not identify the compound train topology or which member is held/input/output."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "me",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_mex17_other_319fae_12_30": {
+      "id": "q_mex17_other_319fae_12_30",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Problem 12.28's gear connections and constraints are needed to determine carrier speed.",
+        "An input speed on gear 9 does not fix carrier speed without the missing gear-train relation."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "me",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_mex17_other_319fae_12_32": {
+      "id": "q_mex17_other_319fae_12_32",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "The differential/vehicle relation in referenced Problem 12.31 is missing, so the wheel-speed result is unsupported.",
+        "Although one stationary wheel suggests a differential relation, the specified vehicle/drive shaft convention from Problem 12.31 is absent; do not assume it."
+      ],
+      "answers": [
+        null,
+        null
+      ],
+      "reason": "two independently justified app-gradeable answers required",
+      "source": "pyq",
+      "graph": "me",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
+    },
+    "q_mex25_mse2023_d42e20_2": {
+      "id": "q_mex25_mse2023_d42e20_2",
+      "verdict": "uncertain",
+      "method": "independent re-solve",
+      "methods": [
+        "Tracking concentration of an existing dye drop in flowing water uses temporal change, convection, and diffusion; no continuing source is stated.",
+        "The transport balance includes time derivative, flow transport, and molecular spreading; source term is unnecessary for a passive initial dye drop."
+      ],
+      "answers": [
+        [
+          "A",
+          "B",
+          "C"
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "reason": "the two reported approaches did not establish independent verification",
+      "source": "pyq",
+      "graph": "me",
+      "bank_sha": "0566f80d714724c793489f7085502c9cca106f64e56de9715a50720b75ab1834"
     }
   }
 }
