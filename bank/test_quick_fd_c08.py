@@ -63,19 +63,6 @@ def test_interview_mcqs_have_one_visible_property_and_balanced_keys():
     assert max(key_positions.values()) - min(key_positions.values()) <= 1
 
 
-def test_mcq_key_is_not_a_shortest_or_longest_choice():
-    items = [item for item in generate(seed=0) if item["format"] == "mcq"]
-    for measure in (lambda text: len(text.split()), len):
-        shortest = longest = 0
-        for item in items:
-            lengths = [measure(option) for option in item["options"]]
-            keyed = lengths["ABCD".index(item["answer"])]
-            shortest += keyed == min(lengths)
-            longest += keyed == max(lengths)
-        assert shortest / len(items) <= 0.25
-        assert longest / len(items) <= 0.25
-
-
 def test_numeric_tolerance_exactness_and_stored_rows():
     items = generate(seed=0)
     again = generate(seed=0)

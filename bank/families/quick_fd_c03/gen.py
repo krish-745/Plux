@@ -113,8 +113,8 @@ def _follow_up_cases():
         ("The participant most recently abandoned checkout after seeing an unexpected shipping charge and said total cost was unclear. Which follow-up best investigates that observed behavior and gap?", "last observed checkout attempt", [
             ("What features would make online shopping more exciting for you?", False),
             ("How do you usually decide whether a product is worth its price?", False),
-            ("Walk me through the last observed checkout attempt and how the shipping charge changed your decision.", True),
-            ("Would free shipping make you more likely to finish the next purchase, even if a cheaper item on another site had a delivery fee?", False)]),
+            ("Walk me through the last observed checkout attempt, from when you saw the shipping charge to when you decided whether to finish.", True),
+            ("Would free shipping make you more likely to finish your next purchase?", False)]),
         ("A user tried importing contacts yesterday, stopped at a permission screen, and said the access request felt unclear. Which follow-up stays with that event and probes the confusion?", "yesterday's contact import", [
             ("What kinds of integrations should we add to the product roadmap?", False),
             ("Tell me about yesterday's contact import and what you expected at the permission screen.", True),
@@ -123,8 +123,8 @@ def _follow_up_cases():
         ("A customer could not find a saved draft during today's handoff and said ownership was uncertain. Which follow-up investigates the specific event and uncertainty?", "today's saved-draft handoff", [
             ("During today's handoff, what did you do when the tool displayed the latest version of the draft on the project board?", False),
             ("What ownership labels would you want if the team could change the draft handoff screen?", False),
-            ("How do teams normally decide who owns work in progress?", False),
-            ("Describe today's saved-draft handoff and how you looked for its owner.", True)]),
+            ("How do teams normally decide who owns work in progress when more than one person is editing a draft?", False),
+            ("During today's saved-draft handoff, where did you look for the owner?", True)]),
         ("After a renewal reminder arrived late, the participant missed a deadline and said timing was hard to manage. Which follow-up examines that recent experience?", "late renewal reminder", [
             ("Can you describe the late renewal reminder and what you did after noticing it?", True),
             ("Which reminder channels do you prefer companies to offer?", False),
@@ -133,7 +133,7 @@ def _follow_up_cases():
         ("A participant searched for a receipt after a purchase, failed to find it, and said expense reporting was difficult. Which follow-up probes that concrete gap?", "receipt search after the purchase", [
             ("What should a perfect expense-management tool include?", False),
             ("Do you agree that receipts belong in one central place?", False),
-            ("What did you try during the receipt search after the purchase, and where did you look next?", True),
+            ("Walk me through the receipt search after the purchase, including which records you checked and what you did when you could not find it.", True),
             ("After making the purchase, how did you enter its amount, date and account details into your expense report?", False)]),
         ("A participant queued an export this morning but could not tell whether it had started. Which follow-up probes the uncertainty in that event?", "this morning’s export", [
             ("How do you usually decide which records to keep and which to remove from the project at the end of your workday?", False),
@@ -152,9 +152,9 @@ def _open_ended_cases():
     cases = (
         ("Which interview prompt most clearly gives a customer room to describe an experience in their own words?", "tell me the story of your last", [
             ("Did you find the setup easy to complete?", False),
-            ("Tell me the story of your last setup attempt, from the beginning.", True),
+            ("Tell me the story of your last setup attempt, from the moment you opened the instructions to what you did afterward.", True),
             ("You found the setup confusing, didn't you?", False),
-            ("Would a guided setup be better if it started on your device and saved your progress for another day?", False)]),
+            ("Would a guided setup help if it could save your progress for another day?", False)]),
         ("Which prompt invites an open account of a real event instead of a short or steered answer?", "walk me through what happened when", [
             ("How satisfied were you with the support you received?", False),
             ("You contacted support because the answer was missing from the guide and the suggested link was broken, right?", False),
@@ -168,13 +168,13 @@ def _open_ended_cases():
         ("Which prompt leaves the customer to explain a concrete experience without suggesting an answer?", "what happened the last time you", [
             ("Would a reminder have prevented the missed deadline?", False),
             ("When you missed the renewal deadline, were the late reminders the main reason, as opposed to difficulty with your payment method?", False),
-            ("What happened the last time you missed a renewal deadline?", True),
+            ("What happened the last time you missed a renewal deadline, from when you first learned it was due to what you did about the missed renewal?", True),
             ("Do you usually renew subscriptions on time?", False)]),
         ("Which prompt encourages a detailed narrative about an event the participant actually experienced?", "take me through your most recent", [
-            ("Did you use the report export last month?", False),
-            ("Would a more flexible export have helped your team?", False),
+            ("Did you use the report export to prepare your team's monthly update?", False),
+            ("Would a more flexible export have helped your team prepare the update?", False),
             ("Can you confirm that you opened your most recent export, spotted the missing columns, and switched formats before sending it to finance?", False),
-            ("Take me through your most recent report export and what you did with it.", True)]),
+            ("Take me through your most recent report export.", True)]),
         ("Which prompt lets a participant recount a past task in their own words?", "describe how you resumed", [
             ("Would a better draft recovery feature help you get back to work more quickly after an interruption?", False),
             ("Describe how you resumed the interrupted task, starting with what you saw on the screen.", True),
@@ -191,13 +191,13 @@ def _open_ended_cases():
 def _mom_test_cases():
     cases = (
         ("Which question best follows the Mom Test by asking about real customer behavior instead of praise or a hypothetical?", "the last time you actually paid", [
-            ("Tell me about the last time you actually paid to solve this problem.", True),
+            ("Tell me about the last time you actually paid to solve this problem, including how you picked the service and how you arranged payment.", True),
             ("Do you think our idea is useful for small teams?", False),
             ("Would you be willing to pay a monthly fee if a tool handled this problem automatically and notified your team once a week?", False),
             ("You would have paid more if the service were faster, right?", False)]),
         ("Which prompt is grounded in something the customer did, rather than a prediction or compliment?", "the last time a report blocked your work", [
             ("Would a shared dashboard save your team time next quarter?", False),
-            ("What happened the last time a report blocked your work, and what did you do next?", True),
+            ("What happened the last time a report blocked your work, including how you found out about the blockage and what you did to resume the task?", True),
             ("Isn't our reporting workflow much clearer than your old one?", False),
             ("Could you imagine switching to a new reporting tool this quarter if a single shared dashboard replaced your existing weekly workflow?", False)]),
         ("Choose the question that asks for evidence of actual past behavior without selling a solution.", "show me what happened when you last tried", [
@@ -212,9 +212,9 @@ def _mom_test_cases():
             ("Tell me about the last time you requested a refund and what steps you took.", True)]),
         ("Which question asks for what someone really did, without pitching or asking them to predict future use?", "what happened the last time you shared", [
             ("What happened the last time you shared a draft with a colleague?", True),
-            ("Would team sharing help you collaborate more often?", False),
+            ("Would team sharing help you collaborate more often on drafts that are still in progress?", False),
             ("When you last shared a draft, didn't you find our collaboration tools made it easier to invite a colleague into your workspace?", False),
-            ("Can you imagine inviting more teammates to the workspace?", False)]),
+            ("Can you imagine inviting more teammates to the workspace if we introduced separate roles for readers and editors?", False)]),
         ("Which question collects past-behavior evidence about the participant’s workaround?", "your most recent manual reminder", [
             ("Would a specialized reminder service change how regularly your customers respond during the busy months?", False),
             ("Do you like reminders?", False),

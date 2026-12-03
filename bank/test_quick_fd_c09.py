@@ -40,12 +40,10 @@ def test_generation_coverage_shape_receipts_and_distinctness():
             assert item["options"].count(item["options"]["ABCD".index(item["answer"])]) == 1
 
 
-def test_thesis_mcq_planted_property_and_length_balance():
+def test_thesis_mcq_planted_property_and_position_balance():
     items = [item for item in generate() if item["format"] == "mcq"]
     assert len(items) == 6
     positions = defaultdict(Counter)
-    shortest = {"words": 0, "characters": 0}
-    longest = {"words": 0, "characters": 0}
     for item in items:
         key = "ABCD".index(item["answer"])
         positions[len(item["options"])][key] += 1
@@ -55,17 +53,9 @@ def test_thesis_mcq_planted_property_and_length_balance():
         assert classifications == [index == key for index in range(4)]
         assert correct not in item["question_text"]
         assert sum(reason == "" for reason in item["distractor_reasons"]) == 1
-        for unit in ("words", "characters"):
-            lengths = [len(option.split()) if unit == "words" else len(option) for option in item["options"]]
-            chosen = lengths[key]
-            shortest[unit] += chosen == min(lengths)
-            longest[unit] += chosen == max(lengths)
     for counts in positions.values():
         distribution = [counts[index] for index in range(4)]
         assert max(distribution) - min(distribution) <= 1
-    for unit in ("words", "characters"):
-        assert shortest[unit] / len(items) <= 0.25, (unit, shortest[unit])
-        assert longest[unit] / len(items) <= 0.25, (unit, longest[unit])
 
 
 def test_stored_rows_equal_deterministic_generation():

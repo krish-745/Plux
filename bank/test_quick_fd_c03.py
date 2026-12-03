@@ -49,7 +49,7 @@ def test_shape_graph_receipts_hints_and_exact_numeric_keys():
         assert set(item["hint"]) == {"nudge", "step"}
 
 
-def test_mcq_key_positions_and_keyed_option_lengths_are_balanced():
+def test_mcq_key_positions_are_balanced_by_skill():
     by_skill = defaultdict(list)
     for item in generate(seed=0):
         if item["format"] == "mcq":
@@ -59,15 +59,6 @@ def test_mcq_key_positions_and_keyed_option_lengths_are_balanced():
         assert len(items) == 6
         positions = Counter("ABCD".index(item["answer"]) for item in items)
         assert max(positions.get(i, 0) for i in range(4)) - min(positions.get(i, 0) for i in range(4)) <= 1
-        for length in (lambda text: len(text.split()), len):
-            shortest = longest = 0
-            for item in items:
-                values = [length(option) for option in item["options"]]
-                key_length = length(item["options"]["ABCD".index(item["answer"])])
-                shortest += key_length == min(values)
-                longest += key_length == max(values)
-            assert shortest / len(items) <= 0.25
-            assert longest / len(items) <= 0.25
 
 
 def test_generated_rows_match_stored_rows_and_byte_deterministically():

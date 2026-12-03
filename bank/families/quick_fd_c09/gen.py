@@ -73,7 +73,7 @@ def _thesis_items(band):
         fixtures = [
             ({"effective_procedure", "computability", "thesis"}, "Every function computable by an effective procedure can be computed by a Turing machine, and vice versa.", "Both directions identify the same computability boundary; no speed claim is made.", "Separate computability from computational efficiency.", "Check that the statement concerns effective procedures and Turing computability."),
             ({"effective_procedure", "computability", "thesis"}, "A function is effectively computable exactly when some Turing machine computes it, under the ordinary finite algorithm model.", "The equivalence addresses which functions can be computed, not how quickly.", "Look for an equivalence about existence of a procedure.", "Do not infer a complexity bound from an existence claim."),
-            ({"effective_procedure", "computability", "thesis"}, "Every effective calculation has an equivalent Turing-machine computation, regardless of its runtime on a particular input.", "This is the effective-procedure/computability connection.", "Ask what property the machine must preserve.", "Runtime is outside this claim's scope."),
+            ({"effective_procedure", "computability", "thesis"}, "Every effective calculation is Turing-computable.", "This is the effective-procedure/computability connection.", "Ask what property the machine must preserve.", "Runtime is outside this claim's scope."),
         ]
         shifts = (3, 2, 1)
     else:
@@ -89,7 +89,13 @@ def _thesis_items(band):
         {"claim": "The equivalence between effective procedures and Turing machines follows as a theorem from any chosen axioms.", "properties": {"equivalence_theorem", "formal_model"}},
     ]
     for i, (props, correct, rationale, nudge, step) in enumerate(fixtures, 1):
-        options = decoys + [{"claim": correct, "properties": props}]
+        distractors = decoys.copy()
+        if (band, i) in {("medium", 2), ("hard", 3)}:
+            distractors[0] = {
+                "claim": "Every effective procedure has an equivalent polynomial-time Turing computation.",
+                "properties": {"efficient", "polynomial"},
+            }
+        options = distractors + [{"claim": correct, "properties": props}]
         shift = shifts[i - 1]
         options = options[shift:] + options[:shift]
         yield _thesis(band, i, options, props, rationale, nudge, step)

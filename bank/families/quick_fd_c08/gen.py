@@ -51,7 +51,7 @@ def _mcq_options(skill, band, number, ask, target, predicate, method, work, nudg
     if skill == "des_open_ended_questions":
         targets = (
             f"What changed in your routine after you began using the {topic[0]}?",
-            f"How did you decide what to do when the {topic[0]} showed two conflicting entries?",
+            f"How did you decide what to do when the {topic[0]} showed two conflicting entries, from when you noticed them to what you did next?",
             f"Describe the last situation in which you used the {topic[0]} to review {topic[1]}.",
         )
         if band == "medium":
@@ -62,9 +62,9 @@ def _mcq_options(skill, band, number, ask, target, predicate, method, work, nudg
             )
         else:
             targets = (
-                "Describe how you worked through a recent change to your calendar.",
+                "Describe how you worked through a recent change to your calendar, from when you heard about the change to how your plans ended up.",
                 "What changed during your most recent attempt to review the checkout details?",
-                "How did you work with the dashboard during your most recent team meeting?",
+                "How did you use the dashboard in the last meeting?",
             )
             distractors = (
                 f"What was confusing about the new {topic[0]} after you failed to find the right control?",
@@ -74,7 +74,7 @@ def _mcq_options(skill, band, number, ask, target, predicate, method, work, nudg
         planted = targets[number - 1]
     else:
         targets = (
-            f"Tell me about the last time you planned appointments with the {topic[0]}.",
+            f"Tell me about the last time you planned appointments with the {topic[0]}, including how you checked everyone's availability and the steps you took to confirm a time.",
             f"Walk me through the last time you completed a {topic[0]} purchase.",
             f"Tell me about the last time you shared {topic[1]} from the {topic[0]}.",
         )
@@ -87,13 +87,13 @@ def _mcq_options(skill, band, number, ask, target, predicate, method, work, nudg
         else:
             targets = (
                 "Walk me through the last time you moved an appointment after receiving a change request.",
-                "Tell me about the last time you checked the order total before paying.",
-                "Walk me through the last time you found a report someone had requested.",
+                "Tell me about the last time you checked the order total before paying, including where you looked for the item cost and any delivery fees.",
+                "Walk me through the last time you found a report.",
             )
             distractors = (
                 f"Tell me about the last time the {topic[0]} frustrated you and wasted your time before you could complete the task.",
                 f"What would you do if the {topic[0]} added an automatic summary next week?",
-                f"Was the {topic[0]} useful when you saw the new version today?",
+                f"Was the {topic[0]} useful when you tried the new version earlier in the session?",
             )
         planted = targets[number - 1]
     if not target or not predicate(planted) or any(predicate(text) for text in distractors):
