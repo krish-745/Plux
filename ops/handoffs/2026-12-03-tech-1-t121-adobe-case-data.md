@@ -8,6 +8,27 @@ existing HTTP 503 and `missing_source` response for credits and uses it for
 the new minor lever. Neither endpoint supplies a plan when the rule is
 missing. The deterministic engine is unchanged.
 
+## Decision requested from tech lead
+
+**Status:** tech-1 implementation and offline verification are complete.
+The handoff is on `wbs/4.8-adobe-case-data` for review. The branch passed
+base-check and 306 offline tests, with 23 skipped. The persisted checks
+still need an isolated Postgres run.
+
+| Decision | Proposed action |
+| --- | --- |
+| Database verification | Designate a disposable Postgres target and a test window for T059, the persisted router and study-hours checks, and `kb/tests/test_seed.py::test_seed_round_trip`. |
+| Stream 5 integration | Sign off on the product-authorised planner and engine2 changes for a named integration window, after reviewing the database results. |
+| T121 status on main | Approve updating T121 to `doing` while verification and integration are pending. Mark it `done` after those steps if the lead confirms that the dependencies below remain separate. |
+| Stream 6 task on main | Approve filing the reply-validator task drafted below and name its owner. |
+
+T033 remains parked and T103 retains goal graphs and bank trust. Keep
+delivery mode and effective date at `not published` until sourced.
+
+**Tech lead response:** Please mark each item approved, deferred, or
+declined. For database verification and integration, include the target
+or window. For the stream 6 task, include the owner.
+
 ## Facts and rule loading
 
 - `seed_data/course_facts.json` covers 217 internal courses across six graphs.
@@ -60,6 +81,3 @@ through the existing checked fallback and prevent the unvalidated text from
 reaching the student. Verify a known internal course, an external course,
 a valid alias, an invented code and ordinary credits or CPI text. Include
 the actual reply entry point in the tests.
-
-The stream 6 task on main, the T121 status entry and stream 5 integration
-remain review items. The tech lead signs off before the integration window.
