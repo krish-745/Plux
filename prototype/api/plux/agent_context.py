@@ -37,13 +37,29 @@ def turns_of(history: list[Any]) -> list[dict]:
     return out
 
 
-def gather(student_id: str, text: str, page: dict, memory_lines: list[str], instruction: str) -> context.Inputs:
-    """The base's gather on a stand-in thread (see the module note). Raises when the records can't be read."""
-    from prototype.api import engine
+GOAL_CHANGE = "session_goal_change"  # a proposed change to block 3b ({topic, minutes, why}); code checks it (B-2d.6)
 
+
+def gather(student_id: str, text: str, page: dict, memory_lines: list[str], instruction: str) -> context.Inputs:
+    """The base's gather on a stand-in thread (see the module note). Raises when the records can't be read.
+
+    A proposed session-goal change (`page["session_goal_change"]`, from the UI or a later validator hook; the model has
+    no tool for it) goes through `session_goal.adjust`: taken only when the skill is in this week's plan and the minutes
+    are inside the bound, else the code goal stands. The verdict is on the returned Inputs as `goal_check`."""
+    from prototype.api import engine, session_goal
+
+    change = (page or {}).get(GOAL_CHANGE)
+    page = {k: v for k, v in (page or {}).items() if k != GOAL_CHANGE}  # not model-facing
     thread = {"id": None, "student_id": student_id, "summary": "", "summary_upto": 0, "state": {},
               "frozen": {"memory_index": list(memory_lines), "session_notes": []}}
-    return context.gather(engine.world(), thread, message=text, page=page, instruction=instruction)
+    w = engine.world()
+    inp = context.gather(w, thread, message=text, page=page, instruction=instruction)
+    goal = (thread.get("state") or {}).get("session_goal")
+    if isinstance(change, dict) and goal:
+        new, why = session_goal.adjust(w, student_id, goal, change)
+        inp.session_goal = session_goal.render(new)
+        inp.goal_check = {"accepted": why is None, "why": why, "goal": new}
+    return inp
 
 
 def tool_tokens(offered: list[str]) -> int:
@@ -61,6 +77,7 @@ def messages(student_id: str, text: str, page: dict, history: list[Any], memory_
         inp = gather(student_id, text, page, memory_lines, instruction)
     except Exception:  # noqa: BLE001 - no records, the turn still goes on
         gathered = False
+        page = {k: v for k, v in (page or {}).items() if k != GOAL_CHANGE}
         inp = context.Inputs(memory_lines=list(memory_lines), page=page, message=text, instruction=instruction)
     inp.turns = turns
     untrusted = f"\n\n<untrusted>\n{untrusted_text}\n</untrusted>" if untrusted_text else ""
@@ -78,5 +95,8 @@ def messages(student_id: str, text: str, page: dict, history: list[Any], memory_
     blocks = {"3b": sections.get("S3b", 0),
               "6": context.est(json.dumps(inp.recalled, ensure_ascii=False)) if kept and inp.recalled else 0,
               "7": context.est(json.dumps(inp.extra, ensure_ascii=False)) if kept and inp.extra else 0}
-    return out, {**about, "sections": sections, "gathered": gathered, "fixed_tokens": fixed, "total_tokens": total,
-                 "cap": cap, "blocks": blocks}
+    about = {**about, "sections": sections, "gathered": gathered, "fixed_tokens": fixed, "total_tokens": total,
+             "cap": cap, "blocks": blocks}
+    if getattr(inp, "goal_check", None):
+        about["goal_check"] = inp.goal_check
+    return out, about

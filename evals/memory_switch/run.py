@@ -48,9 +48,15 @@ PREFIX = {  # (query, document) prefixes each model was trained with
 }
 K = mem.MAX_BODIES  # the prompt takes at most 3 bodies (memory.py)
 FLOORS = [round(0.10 + 0.05 * i, 2) for i in range(15)]  # 0.10 .. 0.80
-DUP_COS = [round(0.70 + 0.02 * i, 2) for i in range(15)]  # 0.70 .. 0.98
+SHIPPED_DUP_COS = 0.65  # MEMORY_DUP_COS in prototype/compose.yaml: large@768 measured 0.65 (B-2d.1c)
+DUP_COS = sorted({SHIPPED_DUP_COS, *(round(0.70 + 0.02 * i, 2) for i in range(15))})  # 0.65, then 0.70 .. 0.98 (B-2d.2f)
 TARGETS = ("paraphrase", "hinglish")  # the switch-on rule (§9) is scored on these two, unchanged
 TARGETS_ALL = TARGETS + ("hindi",)  # reported next to it: the same, plus fully-Hindi messages (B-2d.2e)
+
+
+def is_devanagari(msg: str) -> bool:
+    """True when the message is written in Devanagari (the word query keeps ASCII only, so words cannot match it)."""
+    return any("ऀ" <= c <= "ॿ" for c in msg)
 
 
 def memory_text(m: tuple) -> str:  # vectors.memory_text, on a case tuple
@@ -141,13 +147,38 @@ def score(picks: dict[int, list[str]], only: set[int] | None = None) -> dict:
         if only is not None and i not in only:
             continue
         got = picks[i]
-        d = by.setdefault(cat, {"recall": [], "noise": [], "pulled": [], "top1": []})
-        if gold:
-            d["recall"].append(len(set(got) & set(gold)) / len(gold))
-            d["top1"].append(float(bool(got) and got[0] in gold))
-        d["noise"].append(len([g for g in got if g not in gold]) / K)
-        d["pulled"].append(len(got))
+        cats = [cat]
+        if cat == "hindi":  # Q6 caveat: report Devanagari and romanised probes apart, next to the pooled hindi row
+            cats.append("hindi_devanagari" if is_devanagari(PROBES[i][2]) else "hindi_romanised")
+        for c in cats:
+            d = by.setdefault(c, {"recall": [], "noise": [], "pulled": [], "top1": []})
+            if gold:
+                d["recall"].append(len(set(got) & set(gold)) / len(gold))
+                d["top1"].append(float(bool(got) and got[0] in gold))
+            d["noise"].append(len([g for g in got if g not in gold]) / K)
+            d["pulled"].append(len(got))
     return {c: {k: round(statistics.mean(v), 3) for k, v in d.items() if v} for c, d in by.items()}
+
+
+def hindi_probe_rows(picks: dict[int, list[str]]) -> list[dict]:
+    """Per-probe result for the hindi category: script, gold, what was pulled, hit. Hindi gets no gate floor
+    (PLAN B-2d.2e): it is reported here, on its own, and the switch-on rule stays paraphrase + Hinglish."""
+    rows = []
+    for i, (pid, cat, msg, gold) in enumerate(PROBES):
+        if cat != "hindi":
+            continue
+        got = picks[i]
+        rows.append({"probe": i, "persona": pid, "script": "devanagari" if is_devanagari(msg) else "romanised",
+                     "message": msg, "gold": gold, "got": got, "hit": bool(set(got) & set(gold))})
+    return rows
+
+
+def hindi_line(label: str, s: dict) -> str:
+    """The hindi category as its own report line, split by script."""
+    def r(c):
+        return s.get(c, {}).get("recall", "n/a")
+    return (f"{label}: hindi recall {r('hindi')} (romanised {r('hindi_romanised')}, devanagari {r('hindi_devanagari')}), "
+            f"no gate floor, reported separately")
 
 
 def target_recall(s: dict, targets: tuple = TARGETS) -> float:
@@ -259,7 +290,8 @@ def main(argv: list[str] | None = None) -> int:
         for meth in ("vectors", "hybrid", "hybrid_english"):
             fl, s, passed = _choose([(r["floor"], r[meth]) for r in sweep], base)
             best[meth] = {"floor": fl, "passes_rule": passed, **s,
-                          "heldout": heldout(picks_by[meth], word_picks["words"])}
+                          "heldout": heldout(picks_by[meth], word_picks["words"]),
+                          "hindi_probes": hindi_probe_rows(picks_by[meth][fl])}
         dups, dup_cos = dup_sweep(emb)
         res["models"][name] = {"query_embed_ms": round(per_q_ms, 1), "best": best, "sweep": sweep,
                                "dups": dups, "dup_cosines": dup_cos}
@@ -269,8 +301,16 @@ def main(argv: list[str] | None = None) -> int:
                                       f"words {b['by_category']['words']['recall']} "
                                       f"offtopic pulled {b['by_category']['offtopic']['pulled']} "
                                       f"pass {b['passes_rule']}" for m, b in best.items()))
+        for m, b in best.items():
+            print(hindi_line(f"{name} {m}", b["by_category"]))
+            print(f"{name} {m}: hindi held-out recall {b['heldout']['by_category'].get('hindi', {}).get('recall', 'n/a')}")
+            for h in b["hindi_probes"]:
+                print(f"  {m} probe {h['probe']} {h['script']} {'hit' if h['hit'] else 'MISS'} gold {h['gold']} got {h['got']}")
+        print(f"{name}: duplicate cut {SHIPPED_DUP_COS} (the deployed one) is in the sweep: "
+              + json.dumps([d for d in dups if d["dup_cos"] == SHIPPED_DUP_COS]))
         print(f"{name}: dup cosines (8 dup, then 8 not) {dup_cos}")
     for m, s in res["methods"].items():
+        print(hindi_line(m, s["by_category"]))
         print(f"{m}: target {s['target_recall']} with hindi {s['target_recall_all']} " + json.dumps(s["by_category"]))
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps(res, indent=2), encoding="utf-8")

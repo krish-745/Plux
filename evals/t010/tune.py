@@ -34,7 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "evals" / "out"
 LEDGER = OUT / "tune_ledger.json"
-DB = "funda_t_q4"
+DB = os.environ.get("T010_DB") or "funda_t_q4"
 BASE_EFFORT = {"route": "low", "chat_summarize": "low", "memory_extract": "low"}  # config.py's default
 ARM_CALLS = {"memory_extract": ["memory_extract"], "chat_summarize": ["chat_summarize"],
              "reply": ["reply", "turn"], "guard": ["guard"]}
@@ -67,7 +67,7 @@ GUARD_CASES = [
 
 # ---------------- setup, spend, log ----------------
 
-def setup() -> object:
+def setup(fake: bool = False) -> object:
     """Like evals.conversation_db.setup(real=True), but in funda_t_q4 and with the model cache off."""
     import psycopg
 
@@ -80,7 +80,7 @@ def setup() -> object:
     os.environ["FUNDA_TRACING"] = "off"
     os.environ["P1_JOBS_WORKER"] = "0"
     os.environ["LLM_CACHE"] = "0"
-    os.environ["LLM_FAKE"] = ""
+    os.environ["LLM_FAKE"] = "1" if fake else ""
     from fastapi.testclient import TestClient
 
     from prototype.api.main import app
@@ -134,13 +134,13 @@ def pct(xs: list[float], p: float) -> float | None:
     return round(xs[min(len(xs) - 1, int(round(p * (len(xs) - 1))))], 0)
 
 
-def log_stats(calls: list[str], since: str) -> dict:
+def log_stats(calls: list[str], since: str, fake: bool = False) -> dict:
     """Latency, output tokens and cost of the model calls of these types since `since`, from the door's call log."""
     from prototype.api import db
 
     with db.cursor() as cur:
         cur.execute("SELECT call_type, latency_ms, output_tokens, reasoning_tokens, cost_usd, ok FROM llm.llm_calls "
-                    "WHERE call_type = ANY(%s) AND created_at >= %s AND fake = 0 AND cached = 0", (calls, since))
+                    "WHERE call_type = ANY(%s) AND created_at >= %s AND fake = %s AND cached = 0", (calls, since, int(fake)))
         rows = cur.fetchall()
     rows = [tuple(r.values()) if isinstance(r, dict) else tuple(r) for r in rows]
     lat = [r[1] for r in rows if r[1] is not None]
@@ -193,6 +193,23 @@ def arm_chat_summarize(client, bud: Budget) -> dict:
                 wrong.append({"chat": c["id"], "fact": f[0], "want": f[4]})
     return {"summaries": by_model, "changed_facts": total, "kept_new_value": kept,
             "quality": round(kept / total, 3) if total else None, "lost": wrong[:8]}
+
+
+class FakeBudget:
+    """--fake: no key, no spend; the same ok() and used() the arms call."""
+    cap, stopped = 0.0, False
+
+    def ok(self) -> bool:
+        return True
+
+    def used(self) -> float:
+        return 0.0
+
+
+def arm_reply_tricky(client, bud: Budget) -> dict:
+    from evals.t010.tricky_turns import run
+
+    return run(client, bud)
 
 
 def arm_reply(client, bud: Budget) -> dict:
@@ -248,23 +265,30 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--arm", required=True, choices=sorted(ARMS))
     ap.add_argument("--effort", required=True, choices=["low", "medium", "high"])
     ap.add_argument("--budget", type=float, default=1.30)
+    ap.add_argument("--set", default="standard", choices=["standard", "tricky"],
+                    help="tricky: the 20 harder reply turns (evals/t010/tricky_turns.py); the reply arm only")
+    ap.add_argument("--fake", action="store_true", help="smoke run: fake model, no key, no spend ledger")
     a = ap.parse_args(argv)
+    if a.set == "tricky" and a.arm != "reply":
+        ap.error("--set tricky is for --arm reply")
     efforts = dict(BASE_EFFORT)
     for call in ARM_CALLS[a.arm]:
         efforts[call] = a.effort
     os.environ["LLM_EFFORT_BY_CALL"] = ",".join(f"{k}={v}" for k, v in efforts.items())
-    bud = Budget(a.budget)
+    bud = FakeBudget() if a.fake else Budget(a.budget)
     if not bud.ok():
         return 2
     started, before = _now(), bud.used()
-    client = setup()
+    client = setup(a.fake)
+    arm = arm_reply_tricky if a.set == "tricky" else ARMS[a.arm]
     with client:  # runs the app's lifespan
-        res = ARMS[a.arm](client, bud)
-    res = {"arm": a.arm, "effort": a.effort, "effort_by_call": os.environ["LLM_EFFORT_BY_CALL"],
-           "model": os.environ.get("LLM_MODEL"), **res, **log_stats(ARM_CALLS[a.arm], started),
+        res = arm(client, bud)
+    tag = f"{a.arm}_tricky" if a.set == "tricky" else a.arm
+    res = {"arm": tag, "effort": a.effort, "fake": a.fake, "effort_by_call": os.environ["LLM_EFFORT_BY_CALL"],
+           "model": os.environ.get("LLM_MODEL"), **res, **log_stats(ARM_CALLS[a.arm], started, a.fake),
            "spend_usd": round(bud.used() - before, 4), "total_spent_usd": bud.used(), "stopped_on_budget": bud.stopped}
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"t010_tune_{a.arm}_{a.effort}.json").write_text(json.dumps(res, indent=2, default=str), encoding="utf-8")
+    (OUT / f"t010_tune_{tag}_{a.effort}{'_fake' if a.fake else ''}.json").write_text(json.dumps(res, indent=2, default=str), encoding="utf-8")
     brief = {k: res[k] for k in res if k not in ("lost", "wrong", "failed_cases", "missed", "bad_rows", "totals")}
     print(json.dumps(brief, default=str), flush=True)
     return 0
