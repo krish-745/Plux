@@ -1,0 +1,1213 @@
+{
+ "course": {
+  "id": "x_cs50_python",
+  "name": "CS50P: Introduction to Programming with Python",
+  "url": null,
+  "licence": null,
+  "item": "cs50:python"
+ },
+ "resources": [
+  {
+   "id": "r_d8c1be5c513f",
+   "title": "Week 0 Functions - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://cs50.harvard.edu/python/weeks/0/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d8c1be5c513f",
+   "covers": [
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.5
+    },
+    {
+     "skill": "c_scope_lifetime",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_135243fa4092",
+   "title": "Week 4 Libraries - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://cs50.harvard.edu/python/weeks/4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_135243fa4092",
+   "covers": [
+    {
+     "skill": "x_modules_imports",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af71ae6f5b6f",
+   "title": "Week 8 Object-Oriented Programming - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://cs50.harvard.edu/python/weeks/8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_af71ae6f5b6f",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.5
+    },
+    {
+     "skill": "inheritance_basics",
+     "w": 0.2
+    },
+    {
+     "skill": "static_members",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_867f2d0e22fa",
+   "title": "Week 9 Et Cetera - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://cs50.harvard.edu/python/weeks/9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_867f2d0e22fa",
+   "covers": [
+    {
+     "skill": "x_iterators_generators",
+     "w": 0.5
+    },
+    {
+     "skill": "x_list_comprehensions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bcd064509d53",
+   "title": "Lecture 0 - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://cs50.harvard.edu/python/notes/0/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bcd064509d53",
+   "covers": [
+    {
+     "skill": "x_running_scripts",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8678fab3e544",
+   "title": "Lecture 1 - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://cs50.harvard.edu/python/notes/1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8678fab3e544",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.5
+    },
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ef0bdb3980fe",
+   "title": "Lecture 2 - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://cs50.harvard.edu/python/notes/2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ef0bdb3980fe",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.4
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a973c84b6b4d",
+   "title": "Lecture 3 - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://cs50.harvard.edu/python/notes/3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a973c84b6b4d",
+   "covers": [
+    {
+     "skill": "exceptions",
+     "w": 0.6
+    },
+    {
+     "skill": "c_compile_errors",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b8f331ac358b",
+   "title": "Lecture 4 - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://cs50.harvard.edu/python/notes/4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b8f331ac358b",
+   "covers": [
+    {
+     "skill": "x_modules_imports",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc2c6ae3ffff",
+   "title": "Lecture 5 - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://cs50.harvard.edu/python/notes/5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cc2c6ae3ffff",
+   "covers": [
+    {
+     "skill": "x_unit_tests",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b2cba721d69",
+   "title": "Problem Set 5 - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://cs50.harvard.edu/python/psets/5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2b2cba721d69",
+   "covers": [
+    {
+     "skill": "x_unit_tests",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3499a53c0fe3",
+   "title": "Lecture 6 - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://cs50.harvard.edu/python/notes/6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3499a53c0fe3",
+   "covers": [
+    {
+     "skill": "c_file_text_io",
+     "w": 0.5
+    },
+    {
+     "skill": "c_file_open_close",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2723b5757cc9",
+   "title": "Lecture 7 - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://cs50.harvard.edu/python/notes/7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2723b5757cc9",
+   "covers": [
+    {
+     "skill": "x_regex_patterns",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2089ff334b0",
+   "title": "Lecture 8 - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://cs50.harvard.edu/python/notes/8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a2089ff334b0",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.5
+    },
+    {
+     "skill": "procedural_vs_oop",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e0fce193891",
+   "title": "Lecture 9 - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://cs50.harvard.edu/python/notes/9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6e0fce193891",
+   "covers": [
+    {
+     "skill": "x_iterators_generators",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_261f27f310bc",
+   "title": "Indoor Voice - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://cs50.harvard.edu/python/psets/0/indoor/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_261f27f310bc",
+   "covers": [
+    {
+     "skill": "c_string_library",
+     "w": 0.6
+    },
+    {
+     "skill": "c_string_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7952c164c9ce",
+   "title": "Playback Speed - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://cs50.harvard.edu/python/psets/0/playback/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7952c164c9ce",
+   "covers": [
+    {
+     "skill": "c_string_library",
+     "w": 0.6
+    },
+    {
+     "skill": "c_string_io",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25c0e8574844",
+   "title": "Making Faces - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://cs50.harvard.edu/python/psets/0/faces/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_25c0e8574844",
+   "covers": [
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.4
+    },
+    {
+     "skill": "c_string_library",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8fb6ad5b5fdc",
+   "title": "Einstein - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://cs50.harvard.edu/python/psets/0/einstein/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8fb6ad5b5fdc",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_type_conversion",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_59e1b536a8b9",
+   "title": "Tip Calculator - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://cs50.harvard.edu/python/psets/0/tip/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_59e1b536a8b9",
+   "covers": [
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.4
+    },
+    {
+     "skill": "c_type_conversion",
+     "w": 0.3
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce830cec9e4b",
+   "title": "Deep Thought - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://cs50.harvard.edu/python/psets/1/deep/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ce830cec9e4b",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c21a3dd11583",
+   "title": "Home Federal Savings Bank - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://cs50.harvard.edu/python/psets/1/bank/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c21a3dd11583",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_library",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8915b8c3d25",
+   "title": "File Extensions - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://cs50.harvard.edu/python/psets/1/extensions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c8915b8c3d25",
+   "covers": [
+    {
+     "skill": "c_string_library",
+     "w": 0.5
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e71f4970f2c6",
+   "title": "Math Interpreter - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://cs50.harvard.edu/python/psets/1/interpreter/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e71f4970f2c6",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.4
+    },
+    {
+     "skill": "c_type_conversion",
+     "w": 0.3
+    },
+    {
+     "skill": "c_formatted_io",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7555a9945124",
+   "title": "Meal Time - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://cs50.harvard.edu/python/psets/1/meal/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7555a9945124",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.5
+    },
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fde9b3459e6c",
+   "title": "camelCase - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://cs50.harvard.edu/python/psets/2/camel/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fde9b3459e6c",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "c_string_library",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d82e3341523a",
+   "title": "Coke Machine - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://cs50.harvard.edu/python/psets/2/coke/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d82e3341523a",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.5
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c24eb6ddf11",
+   "title": "Just setting up my twttr - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://cs50.harvard.edu/python/psets/2/twttr/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1c24eb6ddf11",
+   "covers": [
+    {
+     "skill": "c_string_library",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_64115700db39",
+   "title": "Vanity Plates - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://cs50.harvard.edu/python/psets/2/plates/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_64115700db39",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f5692887de6",
+   "title": "Nutrition Facts - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://cs50.harvard.edu/python/psets/2/nutrition/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3f5692887de6",
+   "covers": [
+    {
+     "skill": "x_dictionaries_key_value",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_25db550f46b5",
+   "title": "Fuel Gauge - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://cs50.harvard.edu/python/psets/3/fuel/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_25db550f46b5",
+   "covers": [
+    {
+     "skill": "c_type_conversion",
+     "w": 0.3
+    },
+    {
+     "skill": "c_string_library",
+     "w": 0.3
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af1b3e32898a",
+   "title": "Felipeâs Taqueria - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://cs50.harvard.edu/python/psets/3/taqueria/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_af1b3e32898a",
+   "covers": [
+    {
+     "skill": "x_dictionaries_key_value",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76037412f89f",
+   "title": "Grocery List - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://cs50.harvard.edu/python/psets/3/grocery/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_76037412f89f",
+   "covers": [
+    {
+     "skill": "x_dictionaries_key_value",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3264fd1db1b7",
+   "title": "Outdated - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://cs50.harvard.edu/python/psets/3/outdated/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3264fd1db1b7",
+   "covers": [
+    {
+     "skill": "c_string_library",
+     "w": 0.4
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    },
+    {
+     "skill": "c_type_conversion",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_79c610f4065e",
+   "title": "Emojize - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://cs50.harvard.edu/python/psets/4/emojize/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_79c610f4065e",
+   "covers": [
+    {
+     "skill": "c_string_library",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67e217c2cb7c",
+   "title": "Frank, Ian and Glenâs Letters - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://cs50.harvard.edu/python/psets/4/figlet/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_67e217c2cb7c",
+   "covers": [
+    {
+     "skill": "x_third_party_libraries",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff618312edc8",
+   "title": "Adieu, Adieu - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://cs50.harvard.edu/python/psets/4/adieu/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ff618312edc8",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_library",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6613c3771f25",
+   "title": "Guessing Game - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://cs50.harvard.edu/python/psets/4/game/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6613c3771f25",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.4
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.3
+    },
+    {
+     "skill": "c_error_handling",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_60d795aa9e09",
+   "title": "Little Professor - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://cs50.harvard.edu/python/psets/4/professor/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_60d795aa9e09",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.4
+    },
+    {
+     "skill": "c_error_handling",
+     "w": 0.3
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3774fcb428f",
+   "title": "Bitcoin Price Index - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://cs50.harvard.edu/python/psets/4/bitcoin/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b3774fcb428f",
+   "covers": [
+    {
+     "skill": "x_web_apis_json",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bea6cd0e67e5",
+   "title": "Testing my twttr - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://cs50.harvard.edu/python/psets/5/test_twttr/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bea6cd0e67e5",
+   "covers": [
+    {
+     "skill": "x_unit_tests",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a925ac5757a",
+   "title": "Back to the Bank - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://cs50.harvard.edu/python/psets/5/test_bank/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8a925ac5757a",
+   "covers": [
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.6
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6da92528203",
+   "title": "Re-requesting a Vanity Plate - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://cs50.harvard.edu/python/psets/5/test_plates/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c6da92528203",
+   "covers": [
+    {
+     "skill": "x_unit_tests",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8dc31c301e47",
+   "title": "Refueling - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://cs50.harvard.edu/python/psets/5/test_fuel/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8dc31c301e47",
+   "covers": [
+    {
+     "skill": "exceptions",
+     "w": 0.5
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dbc3c6944fe7",
+   "title": "Lines of Code - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://cs50.harvard.edu/python/psets/6/lines/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dbc3c6944fe7",
+   "covers": [
+    {
+     "skill": "c_file_text_io",
+     "w": 0.4
+    },
+    {
+     "skill": "c_string_library",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87013ca1f3b0",
+   "title": "Pizza Py - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://cs50.harvard.edu/python/psets/6/pizza/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_87013ca1f3b0",
+   "covers": [
+    {
+     "skill": "c_file_text_io",
+     "w": 0.4
+    },
+    {
+     "skill": "c_formatted_io",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aed99ce45141",
+   "title": "Scourgify - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://cs50.harvard.edu/python/psets/6/scourgify/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aed99ce45141",
+   "covers": [
+    {
+     "skill": "c_file_text_io",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_library",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_88d7b73f8338",
+   "title": "CS50 P-Shirt - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://cs50.harvard.edu/python/psets/6/shirt/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_88d7b73f8338",
+   "covers": [
+    {
+     "skill": "x_command_line_args",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6f8a7b00b7e",
+   "title": "NUMB3RS - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://cs50.harvard.edu/python/psets/7/numb3rs/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c6f8a7b00b7e",
+   "covers": [
+    {
+     "skill": "c_string_library",
+     "w": 0.4
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    },
+    {
+     "skill": "c_type_conversion",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17e1ce83cdcb",
+   "title": "Working 9 to 5 - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://cs50.harvard.edu/python/psets/7/working/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_17e1ce83cdcb",
+   "covers": [
+    {
+     "skill": "c_string_library",
+     "w": 0.4
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_468aae04c65d",
+   "title": "Regular, um, Expressions - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://cs50.harvard.edu/python/psets/7/um/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_468aae04c65d",
+   "covers": [
+    {
+     "skill": "x_regex_patterns",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_652abc9ed5da",
+   "title": "Response Validation - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://cs50.harvard.edu/python/psets/7/response/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_652abc9ed5da",
+   "covers": [
+    {
+     "skill": "x_regex_patterns",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c47109b9ae7",
+   "title": "Seasons of Love - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://cs50.harvard.edu/python/psets/8/seasons/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6c47109b9ae7",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.4
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74f2c5062f1b",
+   "title": "Cookie Jar - CS50's Introduction to Programming with Python",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://cs50.harvard.edu/python/psets/8/jar/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_74f2c5062f1b",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.5
+    },
+    {
+     "skill": "exceptions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

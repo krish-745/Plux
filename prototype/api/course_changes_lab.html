@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course changes lab</title>
+<style>
+  :root { --ink:#1d1f24; --muted:#5d6370; --line:#d9dce2; --bg:#f7f7f5; --card:#fff; --ok:#1f7a4d; --bad:#b3261e; --warn:#8a5a00; --accent:#2d5bd7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:16px 24px; border-bottom:1px solid var(--line); background:var(--card); }
+  header h1 { margin:0; font-size:18px; }
+  header p { margin:4px 0 0; color:var(--muted); max-width:70ch; }
+  main { display:grid; grid-template-columns: minmax(380px, 1fr) minmax(380px, 1fr); gap:16px; padding:16px 24px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; min-width:0; }
+  h2 { font-size:14px; margin:0 0 8px; }
+  textarea { width:100%; min-height:420px; font:12.5px/1.45 ui-monospace, Consolas, monospace; border:1px solid var(--line); border-radius:6px; padding:10px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:8px 0; }
+  button, select { font:inherit; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button:disabled { opacity:.5; cursor:default; }
+  .status { font-weight:600; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+  ul { margin:4px 0 10px; padding-left:20px; }
+  pre { background:#f2f3f5; border-radius:6px; padding:10px; overflow:auto; max-height:320px; font-size:12px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .full { grid-column: 1 / -1; }
+  .chip { display:inline-block; padding:1px 8px; border-radius:10px; background:#eef1f8; margin:2px 4px 2px 0; font-size:12px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Course changes lab</h1>
+  <p>Write a change set for one graph, preview what it would do, then apply it. Every change is checked by code, logged,
+     can be undone, and is replayed after a graph reload. The guide is in
+     <code>docs/architecture/course-data-pipeline/README.md</code>.</p>
+</header>
+<main>
+  <section class="full">
+    <h2>New course? Draft it from its syllabus (optional)</h2>
+    <p style="color:var(--muted);margin:0 0 8px">The model drafts the topics and skills with the graph's rules (pipeline/TREES.md),
+      reusing skills the graph already has. The draft lands in the editor below and is previewed. Nothing is applied until you press Apply.</p>
+    <div class="row">
+      <label>Graph <select id="d_graph"><option>cs</option><option>me</option><option>common</option></select></label>
+      <label>Id <input id="d_id" size="7" placeholder="CSX94"></label>
+      <label>Name <input id="d_name" size="28" placeholder="Course name"></label>
+      <label>Semester <input id="d_sem" type="number" min="1" max="8" value="6" style="width:4em"></label>
+      <label>Credits <input id="d_cr" type="number" min="1" max="12" step="0.5" value="3" style="width:4em"></label>
+      <label>Type <select id="d_type"><option>Core</option><option>DE</option><option>IDE</option></select></label>
+      <label>L-T-P-C <input id="d_ltpc" size="8" placeholder="3-0-0-3"></label>
+    </div>
+    <textarea id="d_syl" style="min-height:110px" placeholder="Paste the syllabus page here" aria-label="Syllabus"></textarea>
+    <div class="row"><button id="draft">Draft the change set</button><span id="d_state" class="status" role="status"></span></div>
+  </section>
+  <section>
+    <h2>1. Change set</h2>
+    <div class="row">
+      <label for="ex">Start from an example:</label>
+      <select id="ex"><option value="">Choose…</option></select>
+    </div>
+    <textarea id="cs" spellcheck="false" aria-label="Change set JSON"></textarea>
+    <div class="row">
+      <button id="preview" class="primary">Preview (dry run)</button>
+      <button id="apply">Apply</button>
+      <span id="state" class="status" role="status"></span>
+    </div>
+  </section>
+  <section>
+    <h2>2. What it does</h2>
+    <div id="result"><p style="color:var(--muted)">Preview a change set to see its checks, what search and the planner will
+      see, and how material was cut and tagged. Nothing is written by a preview.</p></div>
+  </section>
+  <section class="full">
+    <h2>3. Change log</h2>
+    <div class="row">
+      <button id="refresh">Refresh</button>
+      <button id="replay">Replay after a graph reload</button>
+      <button id="export">Export for the graph owner</button>
+    </div>
+    <table>
+      <thead><tr><th>#</th><th>Graph</th><th>Title</th><th>Status</th><th>Created</th><th>When</th><th></th></tr></thead>
+      <tbody id="log"></tbody>
+    </table>
+    <pre id="side" hidden></pre>
+  </section>
+</main>
+<script>
+const API = "/api/admin/course-changes";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+let examples = {};
+
+async function call(path, opts = {}) {
+  const r = await fetch(API + path, { headers: { "content-type": "application/json" }, ...opts });
+  const body = await r.json().catch(() => ({}));
+  return { ok: r.ok, status: r.status, body };
+}
+
+function list(items, cls = "") {
+  return items && items.length ? `<ul>${items.map((x) => `<li class="${cls}">${esc(x)}</li>`).join("")}</ul>` : "<p>None.</p>";
+}
+
+function show(out, applied) {
+  if (out.detail && out.detail.errors) {
+    $("result").innerHTML = `<p class="status bad">Refused. ${esc(out.detail.message)}</p>` +
+      list(out.detail.errors.map((e) => (e.op === null ? "" : `op ${e.op + 1}: `) + e.message), "bad");
+    return;
+  }
+  if (out.detail) { $("result").innerHTML = `<p class="status bad">${esc(JSON.stringify(out.detail))}</p>`; return; }
+  const s = out.search || {}, c = s.counts || {}, p = out.planner || {};
+  let h = `<p class="status ok">${applied ? `Applied as change #${out.id}.` : "Passes every check. Nothing was written."}</p>`;
+  h += `<h2>Created</h2>${out.created && out.created.length ? out.created.map((x) => `<span class="chip">${esc(x)}</span>`).join("") : "<p>Nothing new.</p>"}`;
+  h += `<h2>Search</h2><p>${c.added || 0} rows added, ${c.changed || 0} changed, ${c.removed || 0} removed. Word search sees this at once; ` +
+       `${s.vectors_to_embed || 0} vectors are re-embedded by a background job.</p>`;
+  h += `<h2>Planner</h2><p>${p.reload ? "The planner reloads the catalogue." : "The planner is not affected."} ` +
+       `${(p.moved || []).map((m) => `${esc(m.course)} moves from semester ${m.from} to ${m.to}; its prerequisites were re-checked both ways. `).join("")}` +
+       `${(p.students_to_replan || []).length ? `Students re-planned: ${p.students_to_replan.map(esc).join(", ")}.` : "No student plans these courses yet."}</p>`;
+  if (out.material && out.material.length) {
+    h += "<h2>Material, cut and tagged</h2><table><tr><th>Note</th><th>Words</th><th>Skills</th></tr>" +
+      out.material.map((m) => `<tr><td>${esc(m.title)}<br><small>${esc(m.note_id)}</small></td><td>${m.words}</td><td>` +
+        (m.skills.length ? m.skills.map((k) => `<span class="chip">${esc(k.name)} · ${k.w}</span>`).join("") : '<span class="warn">no skill matched</span>') +
+        "</td></tr>").join("") + "</table>";
+  }
+  h += `<h2>Warnings</h2>${list(out.warnings, "warn")}`;
+  if (out.follow_up) h += `<h2>Follow-ups</h2><pre>${esc(JSON.stringify(out.follow_up, null, 2))}</pre>`;
+  $("result").innerHTML = h;
+}
+
+async function run(kind) {
+  let cs;
+  try { cs = JSON.parse($("cs").value); } catch (e) { $("state").textContent = "That isn't valid JSON: " + e.message; $("state").className = "status bad"; return; }
+  if (kind === "apply" && !confirm("Apply this change set? It is written to the catalogue and logged (you can revert it).")) return;
+  $("state").textContent = kind === "apply" ? "Applying…" : "Checking…"; $("state").className = "status";
+  $("preview").disabled = $("apply").disabled = true;
+  const r = await call("/" + kind, { method: "POST", body: JSON.stringify(cs) });
+  $("preview").disabled = $("apply").disabled = false;
+  $("state").textContent = r.ok ? "" : `Refused (${r.status})`; $("state").className = "status " + (r.ok ? "ok" : "bad");
+  show(r.body, kind === "apply" && r.ok);
+  if (kind === "apply") loadLog();
+}
+
+$("draft").addEventListener("click", async () => {
+  const body = { graph: $("d_graph").value, id: $("d_id").value.trim(), name: $("d_name").value.trim(),
+    semester: +$("d_sem").value, credits: +$("d_cr").value, course_type: $("d_type").value,
+    ltpc: $("d_ltpc").value.trim() || null, syllabus: $("d_syl").value };
+  $("d_state").textContent = "Drafting… (one model call)"; $("d_state").className = "status"; $("draft").disabled = true;
+  const r = await call("/draft", { method: "POST", body: JSON.stringify(body) });
+  $("draft").disabled = false;
+  if (!r.ok) { $("d_state").textContent = `No draft (${r.status}): ` + ((r.body.detail || {}).message || JSON.stringify(r.body.detail)); $("d_state").className = "status bad"; return; }
+  $("cs").value = JSON.stringify(r.body.change_set, null, 2);
+  $("d_state").textContent = "Drafted. Read the preview, edit the change set if needed, then Apply."; $("d_state").className = "status ok";
+  show(r.body.preview || { detail: { message: "The draft breaks a check: fix it in the editor.", errors: r.body.refused || [] } }, false);
+});
+
+async function loadLog() {
+  const r = await call("");
+  $("log").innerHTML = (r.body || []).map((x) => `<tr><td>${x.id}</td><td>${esc(x.graph)}</td><td>${esc(x.title)}</td>` +
+    `<td class="${x.status === "applied" ? "ok" : "muted"}">${esc(x.status)}</td><td>${(x.created_ids || []).length}</td>` +
+    `<td>${esc((x.applied_at || "").slice(0, 16).replace("T", " "))}</td>` +
+    `<td>${x.status === "applied" ? `<button data-revert="${x.id}">Revert</button>` : ""}</td></tr>`).join("") ||
+    '<tr><td colspan="7">No changes yet.</td></tr>';
+}
+
+$("log").addEventListener("click", async (e) => {
+  const id = e.target.dataset.revert;
+  if (!id || !confirm(`Revert change #${id}?`)) return;
+  const r = await call(`/${id}/revert`, { method: "POST" });
+  $("side").hidden = false; $("side").textContent = JSON.stringify(r.body, null, 2);
+  loadLog();
+});
+$("preview").onclick = () => run("preview");
+$("apply").onclick = () => run("apply");
+$("refresh").onclick = loadLog;
+$("replay").onclick = async () => { const r = await call("/replay", { method: "POST" }); $("side").hidden = false; $("side").textContent = JSON.stringify(r.body, null, 2); loadLog(); };
+$("export").onclick = async () => { const r = await call("/export"); $("side").hidden = false; $("side").textContent = JSON.stringify(r.body, null, 2); };
+$("ex").onchange = () => { const v = examples[$("ex").value]; if (v) $("cs").value = JSON.stringify(v, null, 2); };
+
+(async () => {
+  const r = await call("/examples");
+  examples = r.body || {};
+  for (const k of Object.keys(examples)) { const o = document.createElement("option"); o.value = k; o.textContent = k; $("ex").appendChild(o); }
+  const first = Object.keys(examples)[0];
+  if (first) { $("ex").value = first; $("cs").value = JSON.stringify(examples[first], null, 2); }
+  loadLog();
+})();
+</script>
+</body>
+</html>

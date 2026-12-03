@@ -19,5 +19,6 @@ The decision file is the truth; read it before acting on a line here.
 | [D015: Langfuse traces LiteLLM calls, evals and backend surfaces, off unless keys are set](../../ops/decisions\D015-langfuse-tracing.md) | agreed |  |
 | [D016: SDE and AI share the CSE skill pool with external resources; Founder and Design get their own graphs](../../ops/decisions\D016-goal-graphs.md) | proposed |  |
 | [D017: engine picks from T020 (checks budget, struggle, review)](../../ops/decisions\D017-engine-picks-t020.md) | agreed |  |
-| [D018: three levels for the student (course, topic, micro-topic) as a view of the skill tree](../../ops/decisions\D018-three-levels-view.md) | proposed |  |
+| [D018: three levels for the student (course, topic, micro-topic), stored as exactly that tree](../../ops/decisions\D018-three-levels-view.md) | proposed |  |
 | [D019 (proposed): which proof rule runs while most topics have no questions](../../ops/decisions\D019-proof-rule-until-the-bank-grows.md) | proposed |  |
+| [D020: what a skill-tree row says when it is searched and embedded](../../ops/decisions\D020-search-row-text.md) | proposed |  |

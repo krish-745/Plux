@@ -1,0 +1,4 @@
+# SAMPLE DATA: synthetic students
+id,handle,programme,current_term,cgpa,weekly_hours_cap,preferred_formats
+stu-a,student-a,CSE,3,7.8,30,"[""project"", ""lab""]"
+stu-b,student-b,CSE,5,6.4,18,"[""online"", ""lecture""]"

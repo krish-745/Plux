@@ -1,0 +1,34 @@
+{
+ "course": {
+  "id": "x_links_martinfowler",
+  "name": "martinfowler (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:martinfowler"
+ },
+ "resources": [
+  {
+   "id": "r_8dc5b6aeb504",
+   "title": "Martin Fowler's site",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://martinfowler.com/",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "continuous_integration_refactoring",
+     "w": 0.3
+    },
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

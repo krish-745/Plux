@@ -1,0 +1,34 @@
+# Context is the repo root; send only what the API image copies.
+**
+!app/**
+!engine/data/**
+!experiments/kg/**
+!experiments/prototype_1_3/**
+!kg/**
+!seed_data/**
+!kb/migrations/**
+!kb/src/**
+!bank/mocks/*.py
+!bank/mocks/blueprints/*.json
+!bank/out/*.jsonl
+!bank/games/market_making/engine.py
+!bank/games/market_making/scenarios.json
+!prototype/__init__.py
+!prototype/api/**
+!seed_data/**
+!evals/students/profiles/**
+!evals/students/named/**
+!evals/students/memory_seed.json
+**/__pycache__
+**/.env
+**/*.log
+prototype/api/tests
+kg/spikes
+# the old copy of the students, hidden truth included: the seed now comes from evals/students (visible only)
+experiments/prototype_1_3/data/real/students/hidden
+experiments/prototype_1_3/data/real/students/profiles
+experiments/prototype_1_3/data/real/students/named
+experiments/prototype_1_3/llm_openrouter.py
+**/*.pyc
+kb/src/kb/eval
+**/__pycache__

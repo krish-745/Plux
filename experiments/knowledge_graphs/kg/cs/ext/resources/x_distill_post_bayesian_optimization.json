@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_distill_post_bayesian_optimization",
+  "name": "Distill: bayesian optimization",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--bayesian-optimization"
+ },
+ "resources": [
+  {
+   "id": "r_c5f1ef0cc739",
+   "title": "index",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/distillpub/post--bayesian-optimization/blob/948c51b76b8c0d74b22fb4b7a53be575bd581058/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c5f1ef0cc739",
+   "covers": [
+    {
+     "skill": "nonparametric_bayes",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

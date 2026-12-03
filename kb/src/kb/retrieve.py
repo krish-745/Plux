@@ -220,6 +220,20 @@ def _vector_ids(cur, qv, graphs, kinds, n=POOL, within=None) -> list[str]:
     return [r["item_id"] for r in cur.fetchall()]
 
 
+def _part_note_ids(cur, qv, graphs, n=POOL, within=None) -> list[str]:
+    """Notes ordered by their best part's distance to the question (kg_part_vectors, migration 014). A long note is
+    found by the piece that answers; notes without parts are only in the other lists."""
+    if not qv:  # None or False: no question vector
+        return []
+    model, vec = qv
+    cur.execute(
+        """SELECT p.note_id FROM kg_part_vectors p JOIN kg_nodes n ON n.id = p.note_id
+           WHERE p.model = %s AND n.graph = ANY(%s) AND (%s::text[] IS NULL OR p.note_id = ANY(%s))
+           GROUP BY p.note_id ORDER BY min(p.embedding <=> %s::halfvec), p.note_id LIMIT %s""",
+        (model, list(graphs), within, within, vec, n))
+    return [r["note_id"] for r in cur.fetchall()]
+
+
 # Keyword half: tech-1's find_nodes (2.5 89391be), over kg_search_rows' L1/L2/L3 rows. Each row's own name is weight A,
 # aliases B, parent or child names C; the rank adds a name fit, so a query that is a topic's name finds that topic
 # before longer skill names that contain it. NODE_RANK is rank_fit2 in evals/sources/levels_eval.py.
@@ -343,11 +357,14 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
     """The notes and resources that answer `text`, best first, each with its Source and the page it cites.
     1. No skills given: find_nodes first (keep the top `keep`; a topic or course stands for its skills).
     2. Widen with one recursive query (_scope), inside the graph rules (cs and me reach common).
-    3. Rank only that scope, word match + vector match fused by RRF; the question's vector is reused, no new call.
-    4. Each note cites the page of its best-matching part (cite_pages: the answer first, then the question).
-    5. An empty scope falls back to the whole of the visible graphs."""
+    3. Rank only that scope: word match, vector match and note-part vector match fused by RRF; the question's vector
+       is reused, no new call.
+    4. Each note cites the page of its best-matching part (cite_pages: the answer first, then the question; by words:
+       on the 38 gold rows part vectors picked the right page less often, 14 of 28 against 17).
+    5. An empty scope falls back to the whole of the visible graphs.
+    `qv` is a (model, vector) the caller already has for this text (the turn's one embedding); without it, it's made here."""
     graphs = list(dict.fromkeys(g for x in ([graph] if isinstance(graph, str) else graph) for g in visible(x)))
-    if qv is None:
+    if qv is None:  # False: already tried, words only (no second call)
         qv = question_vector(text or "") or False
     q = _tsquery(text or "", FTS_MODE)
     with db.cursor() as cur:
@@ -370,7 +387,8 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
                    ORDER BY r DESC, id LIMIT %(n)s""",
                 {"q": q, "g": graphs, "w": within, "n": POOL})
             words = [r["id"] for r in cur.fetchall()]
-        fused = rrf([words, _vector_ids(cur, qv, graphs, ("note", "resource"), within=within)], rrf_k)[:k]
+        fused = rrf([words, _vector_ids(cur, qv, graphs, ("note", "resource"), within=within),
+                     _part_note_ids(cur, qv, graphs, within=within)], rrf_k)[:k]
         ids = [i for i, _ in fused]
         rows = {}
         if ids:

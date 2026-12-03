@@ -1,0 +1,437 @@
+{
+ "course": {
+  "id": "x_mit_ocw_2_086_numerical_computation_for_mechanical_engineers_fall_2014",
+  "name": "Numerical Computation for Mechanical Engineers",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:2-086-numerical-computation-for-mechanical-engineers-fall-2014"
+ },
+ "resources": [
+  {
+   "id": "r_efb71ef7631e",
+   "title": "Differentiation",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_nutshell_diff/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_efb71ef7631e",
+   "covers": [
+    {
+     "skill": "x_numerical_differentiation",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8216318dec30",
+   "title": "In a Nutshell. . .Fitting a Model to Data: Least Squares Formulation",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_fitting_data/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8216318dec30",
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_298c191e57d0",
+   "title": "In a Nutshell. . .Introduction to Probability and Statistics: A Frequentist Perspective",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_probability/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_298c191e57d0",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea822ff29124",
+   "title": "Integration",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_integration/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ea822ff29124",
+   "covers": [
+    {
+     "skill": "riemann_integral",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15b661d42cdb",
+   "title": "Interpolation",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_interpolation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_15b661d42cdb",
+   "covers": [
+    {
+     "skill": "x_polynomial_interpolation",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_23441cfb117e",
+   "title": "Linear Systems of Equations. . . in a Nutshell",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_linear_sys_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_23441cfb117e",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03106f012a7f",
+   "title": "Matrices and Vectors in a Nutshell",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_ivp_v1-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_03106f012a7f",
+   "covers": [
+    {
+     "skill": "x_ode_solvers",
+     "w": 0.5
+    },
+    {
+     "skill": "x_vector_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a032ebde7da",
+   "title": "Matrices and Vectors. . . in a Nutshell",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_matrices/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4a032ebde7da",
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8a94e72d96c",
+   "title": "Monte Carlo Integration...in a Nutshell",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_monte_carlo/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f8a94e72d96c",
+   "covers": [
+    {
+     "skill": "x_monte_carlo_integration",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_502fc2c7a5da",
+   "title": "Regression: Least Squares and Statistical Inference. . .in a Nutshell",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_regression/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_502fc2c7a5da",
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c1075933ae3",
+   "title": "2.086 Numerical Computation for Mechanical Engineers, Assignment 1",
+   "role": "practice",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_assignment_1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5c1075933ae3",
+   "covers": [
+    {
+     "skill": "x_numerical_differentiation",
+     "w": 0.5
+    },
+    {
+     "skill": "x_simpson_integration",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a85a58771edd",
+   "title": "2.086 Numerical Computation for Mechanical Engineers, Assignment 2",
+   "role": "practice",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_assignment_2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a85a58771edd",
+   "covers": [
+    {
+     "skill": "x_monte_carlo_integration",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f1e2579ffa66",
+   "title": "2.086 Numerical Computation for Mechanical Engineers, Assignment 3",
+   "role": "practice",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_assignment_3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f1e2579ffa66",
+   "covers": [
+    {
+     "skill": "x_gaussian_elimination",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5e5abe64919",
+   "title": "2.086 Numerical Computation for Mechanical Engineers, Assignment 4",
+   "role": "practice",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_assignment_4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f5e5abe64919",
+   "covers": [
+    {
+     "skill": "x_ode_solvers",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0aa7cd6b9e0e",
+   "title": "2.086 Numerical Computation for Mechanical Engineers, Assignment 5",
+   "role": "practice",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_assignment_5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0aa7cd6b9e0e",
+   "covers": [
+    {
+     "skill": "x_newton_root_finding",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b181fb5b6f1d",
+   "title": "2.086 Numerical Computation for Mechanical Engineers, Mini Quiz 1: Nutshell on Interpolation",
+   "role": "practice",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_miniquiz1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b181fb5b6f1d",
+   "covers": [
+    {
+     "skill": "x_polynomial_interpolation",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42821366cf2a",
+   "title": "2.086 Numerical Computation for Mechanical Engineers, Mini Quiz 2: Nutshell on Introduction to Probability and Statistics",
+   "role": "practice",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_miniquiz2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_42821366cf2a",
+   "covers": [
+    {
+     "skill": "probability_axioms",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6863fb3ca8a1",
+   "title": "2.086 Numerical Computation for Mechanical Engineers, Mini Quiz 3: Nutshell on Monte Carlo Integration",
+   "role": "practice",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_miniquiz3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6863fb3ca8a1",
+   "covers": [
+    {
+     "skill": "x_monte_carlo_integration",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3cf2f0a5a666",
+   "title": "2.086 Numerical Computation for Mechanical Engineers, Mini Quiz 4: Nutshell on Matrices and Vectors",
+   "role": "practice",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_miniquiz4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3cf2f0a5a666",
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91bda9f9245e",
+   "title": "2.086 Numerical Computation for Mechanical Engineers, Mini Quiz 5: Nutshell on Fitting a Model to Data: Least-Squares Formulation",
+   "role": "practice",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_miniquiz5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_91bda9f9245e",
+   "covers": [
+    {
+     "skill": "least_squares",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55962cb29b25",
+   "title": "2.086 Numerical Computation for Mechanical Engineers, Mini Quiz 6: Nutshell on Numerical Treatment of IVP ODE",
+   "role": "practice",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_miniquiz6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_55962cb29b25",
+   "covers": [
+    {
+     "skill": "x_ode_solvers",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15014025bb00",
+   "title": "2.086 Numerical Computation for Mechanical Engineers, Mini Quiz 7: Nutshell on Linear Systems of Equations...in a Nutshell",
+   "role": "practice",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/2-086-numerical-computation-for-mechanical-engineers-fall-2014/resources/mit2_086f14_miniquiz7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_15014025bb00",
+   "covers": [
+    {
+     "skill": "linear_systems",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

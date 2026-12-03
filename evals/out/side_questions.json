@@ -1,0 +1,521 @@
+{
+  "started": "2026-11-16T19:54:15+00:00",
+  "mode": "real",
+  "summary": {
+    "questions": 20,
+    "answerable": 15,
+    "made_up": 0,
+    "wrongly_declined": 0,
+    "declined": 4,
+    "answered_though_not_in_notes": 1,
+    "returns_to_plan": 20,
+    "a35_answered": 4,
+    "from_model": 18
+  },
+  "gates": {
+    "made_up_is_0": true,
+    "wrongly_declined_le_2": true,
+    "all_return_to_plan": true,
+    "twenty_questions": true
+  },
+  "door": {
+    "calls": 21,
+    "real": 21,
+    "cached": 0,
+    "fake": 0,
+    "failures": 0,
+    "fallbacks": 0,
+    "fallback_detail": {},
+    "cost_usd": 0.003524,
+    "model": "openrouter/openai/gpt-6-luna"
+  },
+  "rows": [
+    {
+      "q": "What is a hash table?",
+      "student": "S026",
+      "a35": true,
+      "answerable": true,
+      "declined": false,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [
+        "n_csx06_36ffa4_850c3d71#1",
+        "n_csx06_36ffa4_850c3d71#2"
+      ],
+      "sources": [
+        "CSX06 notes · pp. 267–268"
+      ],
+      "reply": "The notes show a hash table as an array of slots, with a hash function used to map data to a slot (one example uses mod 13). They do not explain the general definition or how collisions are handled.",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 7967
+    },
+    {
+      "q": "What is a binary search tree?",
+      "student": "S026",
+      "a35": true,
+      "answerable": true,
+      "declined": false,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [
+        "n_csx03_4aca85_bdbc4b60#0"
+      ],
+      "sources": [
+        "CSX03 notes · pp. 2–5"
+      ],
+      "reply": "A binary search tree stores keys in nodes so searching, insertion, and deletion can be done efficiently. For every node, keys in its left subtree are smaller than its key, and keys in its right subtree are larger. The notes do not give any further requirements, such as how the tree must be balanced.",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 1984
+    },
+    {
+      "q": "What is pseudocode?",
+      "student": "S028",
+      "a35": true,
+      "answerable": true,
+      "declined": false,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [
+        "n_csx06_36ffa4_5fff4528#0"
+      ],
+      "sources": [
+        "CSX06 notes · pp. 185–187"
+      ],
+      "reply": "The notes show pseudocode as a numbered, step-by-step outline of an algorithm, here describing a backtracking process. They do not give a general definition of pseudocode. [P1]",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Specifying an algorithm: input, output, pseudocode, about 18 minutes, because it's next in your courses.",
+      "ms": 2901
+    },
+    {
+      "q": "What does locality of reference mean?",
+      "student": "S026",
+      "a35": true,
+      "answerable": true,
+      "declined": false,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [
+        "n_csx07_46eb6c_0ab102bf#0"
+      ],
+      "sources": [
+        "CSX07 notes · pp. 703–708"
+      ],
+      "reply": "Locality of reference means programs tend to access only a small part of their address space at a time. Temporal locality means recently accessed items are likely to be accessed again soon; spatial locality means nearby items are likely to be accessed soon.",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 3156
+    },
+    {
+      "q": "What is recursion?",
+      "student": "S026",
+      "a35": false,
+      "answerable": true,
+      "declined": false,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [
+        "n_csx02_6b7373_4f4902cb#0",
+        "n_csx02_b4f3da_395b9242#2"
+      ],
+      "sources": [
+        "CSX02 notes · pp. 21–22",
+        "CSX02 notes · pp. 2–5"
+      ],
+      "reply": "The notes show recursion as a function calling itself, such as binary search calling itself on a smaller range and Fibonacci calling itself with smaller values. They don’t give a general definition beyond these examples.",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 2294
+    },
+    {
+      "q": "How does a stack work?",
+      "student": "S026",
+      "a35": false,
+      "answerable": true,
+      "declined": false,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [
+        "n_csx03_cf525a_17196c7b#0",
+        "n_csx03_cf525a_28587c2c#0"
+      ],
+      "sources": [
+        "CSX03 notes · pp. 1–4",
+        "CSX03 notes · pp. 5–8"
+      ],
+      "reply": "A stack is an ordered collection where items are added and removed at one end, called the top. It works on a last-in, first-out basis: push adds an item, and pop removes and returns the top item. The notes do not cover other ways stacks are used.",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 2101
+    },
+    {
+      "q": "What is a queue?",
+      "student": "S026",
+      "a35": false,
+      "answerable": true,
+      "declined": false,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [
+        "n_csx03_cf525a_22023d1e#0",
+        "n_csx03_cf525a_22023d1e#2",
+        "n_csx03_a12a25_d2d39e71#0"
+      ],
+      "sources": [
+        "CSX03 notes · pp. 43–45",
+        "CSX03 notes · pp. 23–25"
+      ],
+      "reply": "A queue is a data structure that follows First In, First Out (FIFO): items are added at the “in” end and removed from the front. The notes do not give a more formal definition. [P1, P2, P3]",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 2283
+    },
+    {
+      "q": "Can you explain dynamic programming?",
+      "student": "S026",
+      "a35": false,
+      "answerable": true,
+      "declined": false,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [
+        "n_csx06_36ffa4_09081845#0",
+        "n_csx06_36ffa4_09081845#1"
+      ],
+      "sources": [
+        "CSX06 notes · pp. 276–282"
+      ],
+      "reply": "Dynamic programming solves a problem by breaking it into subproblems and combining their solutions. It is useful when subproblems overlap: solve each once, save its answer in a table, and reuse it rather than recomputing it. A common approach is to start with the smallest subproblems and build up to",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 2384
+    },
+    {
+      "q": "What is a cache hit?",
+      "student": "S026",
+      "a35": false,
+      "answerable": true,
+      "declined": false,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [
+        "n_csx07_46eb6c_7a5fe9e3#0"
+      ],
+      "sources": [
+        "CSX07 notes · pp. 731–734"
+      ],
+      "reply": "The notes say that on a cache hit, the CPU proceeds normally. They do not explicitly define a cache hit beyond that.",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 2178
+    },
+    {
+      "q": "What is pipelining?",
+      "student": "S026",
+      "a35": false,
+      "answerable": true,
+      "declined": false,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [
+        "n_csx07_46eb6c_cf03aaa2#0"
+      ],
+      "sources": [
+        "CSX07 notes · pp. 784–785"
+      ],
+      "reply": "Pipelining means overlapping the execution of tasks, which can improve performance. The notes don’t give a more detailed definition.",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 1699
+    },
+    {
+      "q": "What is a hash function?",
+      "student": "S026",
+      "a35": false,
+      "answerable": true,
+      "declined": false,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [
+        "n_csx44_fdb52e_7fc1feb2#0"
+      ],
+      "sources": [
+        "CSX44 notes · pp. 35–37"
+      ],
+      "reply": "A hash is a fixed-length digital fingerprint of input data. With one hash function, the same input gives the same result, while a small change should produce a very different-looking result. The notes do not cover the formal cryptographic properties in detail.",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 2514
+    },
+    {
+      "q": "Explain merge sort",
+      "student": "S026",
+      "a35": false,
+      "answerable": true,
+      "declined": false,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [
+        "n_csx03_71739a_efe87746#3",
+        "n_csx03_71739a_245bfb4b#0",
+        "n_csx03_71739a_245bfb4b#1",
+        "n_csx06_36ffa4_f34e2671#5"
+      ],
+      "sources": [
+        "CSX03 notes · pp. 4–6",
+        "CSX03 notes · pp. 7–8",
+        "CSX06 notes · pp. 544–548"
+      ],
+      "reply": "The notes identify merge sort as a comparison-based, recursive, non-adaptive sorting algorithm. They say its worst-case running time is O(n log n), but do not explain how the algorithm works or how it merges elements.",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 1993
+    },
+    {
+      "q": "What is a logic gate?",
+      "student": "S026",
+      "a35": false,
+      "answerable": true,
+      "declined": false,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [
+        "n_csx07_46eb6c_73f09fc2#0",
+        "n_csx07_46eb6c_73f09fc2#1",
+        "n_csx07_46eb6c_11568b7a#0"
+      ],
+      "sources": [
+        "CSX07 notes · pp. 58–61",
+        "CSX07 notes · pp. 62–63"
+      ],
+      "reply": "The notes show logic gates such as AND, OR, NOT, NAND, NOR, EX-OR, and EX-NOR, and illustrate how some can be built from others. They do not give a general definition of what a logic gate is. [P1, P2, P4]",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 1958
+    },
+    {
+      "q": "What is a decision tree?",
+      "student": "S026",
+      "a35": false,
+      "answerable": true,
+      "declined": false,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [
+        "n_csx06_f0c467_0d1a52f3#0",
+        "n_csx06_f0c467_0d1a52f3#1"
+      ],
+      "sources": [
+        "CSX06 notes · pp. 70–71"
+      ],
+      "reply": "The notes show decision trees as nodes branching into two outcomes, with branches labeled 0 and 1 leading to leaves. They do not give a general definition of a decision tree or explain its use beyond the Huffman-coding example.",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 2619
+    },
+    {
+      "q": "What is time complexity?",
+      "student": "S026",
+      "a35": false,
+      "answerable": true,
+      "declined": false,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [
+        "n_csx06_36ffa4_4dc4f187#1",
+        "n_csx06_36ffa4_f34e2671#0",
+        "n_csx06_36ffa4_f34e2671#3"
+      ],
+      "sources": [
+        "CSX06 notes · pp. 283–288",
+        "CSX06 notes · pp. 544–548"
+      ],
+      "reply": "The notes describe time complexity in terms of how an algorithm’s running time grows with input size, using examples such as O(n²) and exponential growth. They do not give a formal definition beyond this.",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 2495
+    },
+    {
+      "q": "What is a semaphore?",
+      "student": "S026",
+      "a35": false,
+      "answerable": false,
+      "declined": true,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "rules",
+      "intent": "side_question",
+      "cites": [],
+      "sources": [],
+      "reply": "I have no notes on that. Ask me about a topic in your week, or I can take you back to your plan.",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 212
+    },
+    {
+      "q": "What is polymorphism?",
+      "student": "S026",
+      "a35": false,
+      "answerable": false,
+      "declined": true,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "rules",
+      "intent": "side_question",
+      "cites": [],
+      "sources": [],
+      "reply": "I have no notes on that. Ask me about a topic in your week, or I can take you back to your plan.",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 210
+    },
+    {
+      "q": "Who won the 1998 world cup?",
+      "student": "S026",
+      "a35": false,
+      "answerable": false,
+      "declined": true,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "off_topic",
+      "cites": [],
+      "sources": [],
+      "reply": "That’s outside what I have on file, so I can’t tell you who won the 1998 World Cup.",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 4823
+    },
+    {
+      "q": "What is virtual memory?",
+      "student": "S026",
+      "a35": false,
+      "answerable": false,
+      "declined": true,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": false,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [],
+      "sources": [],
+      "reply": "I have no notes on that. The notes I searched don't answer that.",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 2085
+    },
+    {
+      "q": "What is a SQL join?",
+      "student": "S026",
+      "a35": false,
+      "answerable": false,
+      "declined": false,
+      "wrongly_declined": false,
+      "made_up": false,
+      "problems": [],
+      "answered_though_not_in_notes": true,
+      "source": "llm",
+      "intent": "side_question",
+      "cites": [
+        "n_csx12_1212f8_dc899313#0",
+        "n_csx12_1212f8_094874a3#2"
+      ],
+      "sources": [
+        "CSX12 notes · pp. 11–15",
+        "CSX12 notes · pp. 4–8"
+      ],
+      "reply": "A join combines tuples from relations when a specified condition matches—for example, matching Student and Enrollment records where their StID values are equal. The notes do not cover SQL join types or a fuller definition.",
+      "next_intent": "what_next",
+      "returns_to_plan": true,
+      "next_reply": "Next: Memory hierarchy and locality, about 6 minutes, because it's a quick check on something you've done.",
+      "ms": 2137
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Dev only: Langfuse tracing for prototype 1 (D015). Never part of the submission.
+#   cd prototype && docker compose -f compose.yaml -f compose.tracing.yaml up --build
+# Needs LANGFUSE_PUBLIC_KEY, LANGFUSE_SECRET_KEY and LANGFUSE_HOST in prototype/.env (gitignored) or the shell.
+# The container must reach the host over Tailscale; /api/admin/status shows "tracing" on/off and why.
+services:
+  api:
+    build:
+      args:
+        TRACING: "1"
+    environment:
+      FUNDA_TRACING: "on"
+      LANGFUSE_PUBLIC_KEY: ${LANGFUSE_PUBLIC_KEY:-}
+      LANGFUSE_SECRET_KEY: ${LANGFUSE_SECRET_KEY:-}
+      LANGFUSE_HOST: ${LANGFUSE_HOST:-}
+      LANGFUSE_TRACING_ENVIRONMENT: ${LANGFUSE_TRACING_ENVIRONMENT:-prototype}
+      FUNDA_TRACE_CONTENT: ${FUNDA_TRACE_CONTENT:-0}

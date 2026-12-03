@@ -1,0 +1,173 @@
+[
+  {
+    "version": 19,
+    "who": "You",
+    "kind": "set_hours",
+    "what": "Weekly hours: 8 to 6",
+    "control": "apply_undo",
+    "status": "applied",
+    "can_put_back": true
+  },
+  {
+    "version": 18,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your plan was re-checked",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 17,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your week changed (2 steps)",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 16,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your plan was re-checked",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 15,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your week changed (2 steps)",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 14,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your plan was re-checked",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 13,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your plan was re-checked",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 12,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your week changed (2 steps)",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 11,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your plan was re-checked",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 10,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your week changed (2 steps)",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 9,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your plan was re-checked",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 8,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your week changed (3 steps)",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 7,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your week changed (3 steps)",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 6,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your week changed (2 steps)",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 5,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your week changed (6 steps)",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 4,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your week changed (2 steps)",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 3,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your plan was re-checked",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 2,
+    "who": "From your answers",
+    "kind": "evidence",
+    "what": "Your week changed (2 steps)",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  },
+  {
+    "version": 1,
+    "who": "First plan",
+    "kind": "init",
+    "what": "Your first plan",
+    "control": "log_only",
+    "status": "applied",
+    "can_put_back": false
+  }
+]

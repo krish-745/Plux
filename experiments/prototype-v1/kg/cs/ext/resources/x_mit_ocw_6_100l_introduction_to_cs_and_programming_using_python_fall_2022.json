@@ -1,0 +1,2904 @@
+{
+ "course": {
+  "id": "x_mit_ocw_6_100l_introduction_to_cs_and_programming_using_python_fall_2022",
+  "name": "Introduction to CS and Programming using Python",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:6-100l-introduction-to-cs-and-programming-using-python-fall-2022"
+ },
+ "resources": [
+  {
+   "id": "r_0ca986aca316",
+   "title": "Introduction to CS and Programming using Python: Lecture 9: Lambda Functions, Tuples, and Lists",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=h5abkZ_Ch6c",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1115c1ac94b5",
+   "title": "Introduction to CS and Programming using Python: Lecture 4: Loops over Strings, Guess-and-Check, and Binary",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=fWNZAw5Bmco",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.4
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_151c6f5f12a4",
+   "title": "Introduction to CS and Programming using Python: Lecture 16: Recursion on Non-numerics",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=2XxGplWqXVQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_call_stack",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b4d76cd12e0",
+   "title": "Introduction to CS and Programming using Python: Lecture 14: Dictionaries",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=lTgLOuaQsvk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_dictionaries_key_value",
+     "w": 0.6
+    },
+    {
+     "skill": "x_hash_tables_lookup",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1da4140bd5e3",
+   "title": "Introduction to CS and Programming using Python: Lecture 6: Bisection Search",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=PJ_5VNvJGtA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_355fa84c2cd0",
+   "title": "Introduction to CS and Programming using Python: Lecture 5: Floats and Approximation Methods",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=OF2sr5e7PrY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_float_precision",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41f7a52bd302",
+   "title": "Introduction to CS and Programming using Python: Lecture 15: Recursion",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=Bbyp4VRbmyY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4e7619d2f30c",
+   "title": "Introduction to CS and Programming using Python: Lecture 24: Sorting Algorithms",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=R8Rw9mIa7JQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sort_properties",
+     "w": 0.4
+    },
+    {
+     "skill": "merge_sort",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d73370d2e95",
+   "title": "Introduction to CS and Programming using Python: Lecture 22: Big Oh and Theta",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=RJhoT5PEf_0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "big_o",
+     "w": 0.5
+    },
+    {
+     "skill": "big_theta",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_700214ab3600",
+   "title": "Introduction to CS and Programming using Python: Lecture 3: Iteration",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=lzYrMcI92kw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.4
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_72b7eaecaeb7",
+   "title": "Introduction to CS and Programming using Python: Lecture 12: List Comprehension, Functions as Objects, Testing, and Debugging",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=AZBxs3OvFrY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.4
+    },
+    {
+     "skill": "higher_order_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_909d9f3aa9e0",
+   "title": "Introduction to CS and Programming using Python: Lecture 2: Strings, Input/Output, and Branching",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=UdEX0E9lIQM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.4
+    },
+    {
+     "skill": "c_formatted_io",
+     "w": 0.3
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b4af49cc552d",
+   "title": "Introduction to CS and Programming using Python: Lecture 11: Aliasing and Cloning",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=hpsp-LQurco",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_list_aliasing_cloning",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba450b0bd27c",
+   "title": "Introduction to CS and Programming using Python: Lecture 25: Plotting",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=Jov7G7IpuLo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_matplotlib_seaborn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc0207d63e8c",
+   "title": "Introduction to CS and Programming using Python: Lecture 1: Introduction to CS and Programming Using Python",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=xAcTmDO6NTI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "programming_paradigms_overview",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d617857436c0",
+   "title": "Introduction to CS and Programming using Python: Lecture 20: Fitness Tracker Object-Oriented Programming Example",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=-wyc5FwzkcM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.6
+    },
+    {
+     "skill": "defining_classes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d9277957ad72",
+   "title": "Introduction to CS and Programming using Python: Lecture 10: Lists and Mutability",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=Z4bm7xzYpKM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_list_aliasing_cloning",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d93e5f0460e9",
+   "title": "Introduction to CS and Programming using Python: Lecture 18: More Python Class Methods",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=gLnCmUkgUQk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.6
+    },
+    {
+     "skill": "defining_classes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dba9ab62b39b",
+   "title": "Introduction to CS and Programming using Python: Lecture 19: Inheritance",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=rgM7Z9BNm1s",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "inheritance_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dfbe6e14cf5c",
+   "title": "Introduction to CS and Programming using Python: Lecture 23: Complexity Classes Examples",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=loX34ct0hxs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "big_o",
+     "w": 0.5
+    },
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e358eb6cfbc6",
+   "title": "Introduction to CS and Programming using Python: Lecture 8: Functions as Objects",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=0fEJFRKJN4U",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f112971a6bcc",
+   "title": "Introduction to CS and Programming using Python: Lecture 13: Exceptions and Assertions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=qT3_7FMuv-U",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "exceptions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f32249432299",
+   "title": "Introduction to CS and Programming using Python: Lecture 26: List Access, Hashing, Simulations, and Wrap-Up",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=4H0GXzQ41t0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_hash_tables_lookup",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f42b84abe1f4",
+   "title": "Introduction to CS and Programming using Python: Lecture 7: Decomposition, Abstraction, and Functions",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=Qf6OVR8MLnU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "procedural_data_abstraction",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f771f4b672ea",
+   "title": "Introduction to CS and Programming using Python: Lecture 17: Python Classes",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=tsMrUdynbQQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "defining_classes",
+     "w": 0.5
+    },
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9e748482641",
+   "title": "Introduction to CS and Programming using Python: Lecture 21: Timing Programs and Counting Operations",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=lvp4NfED6K4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "step_counting",
+     "w": 0.6
+    },
+    {
+     "skill": "big_o",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_701a1c166f40",
+   "title": "Lecture 1: Introduction",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-1-introduction/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_701a1c166f40",
+   "covers": [
+    {
+     "skill": "c_data_types",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d954bfcdf5e2",
+   "title": "Lecture 1: Introduction",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec01_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d954bfcdf5e2",
+   "covers": [
+    {
+     "skill": "c_data_types",
+     "w": 0.5
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93b4711e8c79",
+   "title": "Lecture 1: Introduction to CS and Programming Using Python transcript",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-1-version-2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_93b4711e8c79",
+   "covers": [
+    {
+     "skill": "programming_paradigms_overview",
+     "w": 0.3
+    },
+    {
+     "skill": "c_data_types",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_89fca6598a40",
+   "title": "Finger Exercises Lecture 01 Solutions",
+   "role": "practice",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex01_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_89fca6598a40",
+   "covers": [
+    {
+     "skill": "c_data_types",
+     "w": 0.4
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be2c735f7085",
+   "title": "Lecture 2: Strings, Input/Output, Branching",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-2-strings-inputoutput-branching/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_be2c735f7085",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "c_formatted_io",
+     "w": 0.3
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44f5bc27225e",
+   "title": "Lecture 2: Strings, Input/Output, and Branching",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec02_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_44f5bc27225e",
+   "covers": [
+    {
+     "skill": "c_data_types",
+     "w": 0.5
+    },
+    {
+     "skill": "c_program_structure",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb25d8baee11",
+   "title": "Lecture 6100 transcript",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-2-multi-version-4_1_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fb25d8baee11",
+   "covers": [
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.3
+    },
+    {
+     "skill": "c_formatted_io",
+     "w": 0.3
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36514ee3129d",
+   "title": "Finger Exercises Lecture 02 Solutions",
+   "role": "practice",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex02_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_36514ee3129d",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cdd2934e74a3",
+   "title": "Lecture 3: Iteration",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-3-iteration/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cdd2934e74a3",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d06c8454ec99",
+   "title": "Lecture 3: Iteration",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec03_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d06c8454ec99",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.4
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e33a0b846dff",
+   "title": "Lecture 3: Iteration transcript",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-3-multi_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e33a0b846dff",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.5
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa531fdee472",
+   "title": "Finger Exercises Lecture 03 Solutions",
+   "role": "practice",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex03_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aa531fdee472",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_95a94f24f58e",
+   "title": "Lecture 4: Loops over Strings, Guess-and-Check, Binary",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-4-loops-over-strings-guess-and-check-binary/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_95a94f24f58e",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.5
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a8923ad9ce0",
+   "title": "Lecture 4: Loops over Strings, Guess-and-Check, Binary",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec04_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5a8923ad9ce0",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.4
+    },
+    {
+     "skill": "c_break_continue",
+     "w": 0.4
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa8c590d4129",
+   "title": "Lecture 4: Loops over Strings, Guess-and-Check, and Binary transcript",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-4-multi_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aa8c590d4129",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.4
+    },
+    {
+     "skill": "c_for_loop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_642f391e2b3e",
+   "title": "Finger Exercises Lecture 04 Solutions",
+   "role": "practice",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex04_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_642f391e2b3e",
+   "covers": [
+    {
+     "skill": "c_while_do_while",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7bf13e435c6e",
+   "title": "Lecture 5: Floats and Approximation Methods",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-5-floats-and-approximation-methods/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7bf13e435c6e",
+   "covers": [
+    {
+     "skill": "x_float_precision",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_14f5954353cb",
+   "title": "Lecture 5: Floats and Approximation Methods",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec05_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_14f5954353cb",
+   "covers": [
+    {
+     "skill": "x_binary_integers_floats",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_10301c451ae0",
+   "title": "Lecture 5: Floats and Approximation Methods transcript",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-5-multi_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_10301c451ae0",
+   "covers": [
+    {
+     "skill": "x_binary_integers_floats",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_970896bc6703",
+   "title": "Finger Exercises Lecture 05 Solutions",
+   "role": "practice",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex05_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_970896bc6703",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a3474a94732",
+   "title": "Lecture 6: Bisection Search",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-6-bisection-search/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9a3474a94732",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d3c2e94b59d7",
+   "title": "Lecture 6: Bisection Search",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec06_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d3c2e94b59d7",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c07fd4f0a42e",
+   "title": "Lecture 6: Bisection Search transcript",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-6-multi-version-3_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c07fd4f0a42e",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2a7afeadb317",
+   "title": "Finger Exercises Lecture 06 Solutions",
+   "role": "practice",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex06_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2a7afeadb317",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c28e4eba2575",
+   "title": "Lecture 7: Decomposition, Abstraction, Functions",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-7-decomposition-abstraction-functions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c28e4eba2575",
+   "covers": [
+    {
+     "skill": "procedural_data_abstraction",
+     "w": 0.5
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_157cbf19aa82",
+   "title": "Lecture 7: Decomposition, Abstraction, Functions",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec07_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_157cbf19aa82",
+   "covers": [
+    {
+     "skill": "procedural_data_abstraction",
+     "w": 0.5
+    },
+    {
+     "skill": "adt_interface_vs_implementation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4fb8af7f9d6c",
+   "title": "Lecture 7: Decomposition, Abstraction, and Functions transcript",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-7-multi_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4fb8af7f9d6c",
+   "covers": [
+    {
+     "skill": "procedural_data_abstraction",
+     "w": 0.6
+    },
+    {
+     "skill": "adt_interface_vs_implementation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1991086935e1",
+   "title": "Finger Exercises Lecture 07 Solutions",
+   "role": "practice",
+   "ord": 31,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex07_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1991086935e1",
+   "covers": [
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d136cd294b93",
+   "title": "Lecture 8: Functions as Objects",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-8-functions-as-objects/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d136cd294b93",
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "c_scope_lifetime",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_79b4f3f9022b",
+   "title": "Lecture 8: Functions as Objects",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec08_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_79b4f3f9022b",
+   "covers": [
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bc67a3df0283",
+   "title": "Lecture 8: Functions as Objects transcript",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-8-version-2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bc67a3df0283",
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.6
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_188eec9bd3dd",
+   "title": "Finger Exercises Lecture 08 Solutions",
+   "role": "practice",
+   "ord": 35,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex08_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_188eec9bd3dd",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.5
+    },
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f874541f18f5",
+   "title": "Lecture 9: Lambda Functions, Tuples, and Lists",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-9-lambda-functions-tuples-and-lists/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f874541f18f5",
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1578dcab19eb",
+   "title": "Lecture 9: Lambda Functions, Tuples, and Lists",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec09_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1578dcab19eb",
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.6
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d0736648689",
+   "title": "Lecture 9: Lambda Functions, Tuples, and Lists transcript",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-9-version-2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9d0736648689",
+   "covers": [
+    {
+     "skill": "higher_order_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_afb1835f85e9",
+   "title": "Finger Exercises Lecture 09 Solutions",
+   "role": "practice",
+   "ord": 39,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex09_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_afb1835f85e9",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b8dcdda6e879",
+   "title": "Lecture 10: Lists, Mutability",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-10-lists-mutability/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b8dcdda6e879",
+   "covers": [
+    {
+     "skill": "x_list_aliasing_cloning",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_64cb83d00ece",
+   "title": "Lecture 10: Lists, Mutability",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec10_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_64cb83d00ece",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aed4b2257f28",
+   "title": "Lecture 10: Lists and Mutability transcript",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-10-version-3_1_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aed4b2257f28",
+   "covers": [
+    {
+     "skill": "x_tuples_immutability",
+     "w": 0.5
+    },
+    {
+     "skill": "x_list_aliasing_cloning",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1dacf8acf837",
+   "title": "Finger Exercises Lecture 10 Solutions",
+   "role": "practice",
+   "ord": 43,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex10_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1dacf8acf837",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.4
+    },
+    {
+     "skill": "c_break_continue",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_682151cdf757",
+   "title": "Lecture 11: Aliasing, Cloning",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-11-aliasing-cloning/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_682151cdf757",
+   "covers": [
+    {
+     "skill": "x_list_aliasing_cloning",
+     "w": 0.6
+    },
+    {
+     "skill": "x_list_comprehensions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8ec68387484c",
+   "title": "Lecture 11: Aliasing, Cloning",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec11_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8ec68387484c",
+   "covers": [
+    {
+     "skill": "x_list_aliasing_cloning",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f5fb87ab26e",
+   "title": "Lecture 11: Aliasing and Cloning transcript",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-11-version-2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4f5fb87ab26e",
+   "covers": [
+    {
+     "skill": "x_list_aliasing_cloning",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_edc7ff9cd669",
+   "title": "Finger Exercises Lecture 11 Solutions",
+   "role": "practice",
+   "ord": 47,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex11_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_edc7ff9cd669",
+   "covers": [
+    {
+     "skill": "c_1d_arrays",
+     "w": 0.5
+    },
+    {
+     "skill": "c_pass_by_reference",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_455771ad4225",
+   "title": "Lecture 12: List Comprehension, Functions as Objects, Testing, Debugging",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-12-list-comprehension-functions-as-objects-testing-debugging/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_455771ad4225",
+   "covers": [
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.4
+    },
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.3
+    },
+    {
+     "skill": "higher_order_functions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d69b28b6828a",
+   "title": "Lecture 12: List Comprehension, Functions as Objects, Testing, Debugging",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec12_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d69b28b6828a",
+   "covers": [
+    {
+     "skill": "x_list_comprehensions",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_11abba846219",
+   "title": "Lecture 12: List Comprehension, Functions as Objects, Testing, and Debugging transcript",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-12-multi-version-4_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_11abba846219",
+   "covers": [
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1595642fac09",
+   "title": "Finger Exercises Lecture 12 Solutions",
+   "role": "practice",
+   "ord": 51,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex12_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1595642fac09",
+   "covers": [
+    {
+     "skill": "c_for_loop",
+     "w": 0.4
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7319ffebd0a7",
+   "title": "Lecture 13: Exceptions, Assertions",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-13-exceptions-assertions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7319ffebd0a7",
+   "covers": [
+    {
+     "skill": "exceptions",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fdc6626d04f3",
+   "title": "Lecture 13: Exceptions, Assertions",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec13_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fdc6626d04f3",
+   "covers": [
+    {
+     "skill": "exceptions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c8ab0735f6a",
+   "title": "Lecture 13: Exceptions and Assertions transcript",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-13-version-2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1c8ab0735f6a",
+   "covers": [
+    {
+     "skill": "exceptions",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e303bd568aec",
+   "title": "Finger Exercises Lecture 13 Solutions",
+   "role": "practice",
+   "ord": 55,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex13_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e303bd568aec",
+   "covers": [
+    {
+     "skill": "exceptions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5df9b58d2547",
+   "title": "Lecture 14: Dictionaries",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-14-dictionaries/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5df9b58d2547",
+   "covers": [
+    {
+     "skill": "x_dictionaries_key_value",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03ce4642a923",
+   "title": "Lecture 14: Dictionaries",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec14_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_03ce4642a923",
+   "covers": [
+    {
+     "skill": "x_dictionaries_key_value",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b63a0998653f",
+   "title": "Lecture 14: Dictionaries transcript",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-14-multi_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b63a0998653f",
+   "covers": [
+    {
+     "skill": "x_dictionaries_key_value",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7c11c96b897",
+   "title": "Finger Exercises Lecture 14 Solutions",
+   "role": "practice",
+   "ord": 59,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex14_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a7c11c96b897",
+   "covers": [
+    {
+     "skill": "x_dictionaries_key_value",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8089d8f19712",
+   "title": "Lecture 15: Recursion",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-15-recursion/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8089d8f19712",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_vs_iteration",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8e478aa889f",
+   "title": "Lecture 15: Recursion",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec15_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e8e478aa889f",
+   "covers": [
+    {
+     "skill": "recursion_vs_iteration",
+     "w": 0.5
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c3a480f59d6",
+   "title": "Lecture 15: Recursion transcript",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-15-version-2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6c3a480f59d6",
+   "covers": [
+    {
+     "skill": "recursion_vs_iteration",
+     "w": 0.5
+    },
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_39f23e68d194",
+   "title": "Finger Exercises Lecture 15 Solutions",
+   "role": "practice",
+   "ord": 63,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex15_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_39f23e68d194",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b72ce0d876d4",
+   "title": "Lecture 16: Recursion on Non-Numerics",
+   "role": "teach",
+   "ord": 64,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-16-recursion-on-non-numerics/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b72ce0d876d4",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_vs_iteration",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_475bdb3df79a",
+   "title": "Lecture 16: Recursion on Non-Numerics",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec16_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_475bdb3df79a",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.6
+    },
+    {
+     "skill": "recursion_tracing",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c1a7270639a",
+   "title": "Lecture 16: Recursion on Non-numerics transcript",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-16-multi-version-2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0c1a7270639a",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.5
+    },
+    {
+     "skill": "recursion_vs_iteration",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3cbc50f824c4",
+   "title": "Finger Exercises Lecture 16 Solutions",
+   "role": "practice",
+   "ord": 67,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex16_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3cbc50f824c4",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c50012c2431",
+   "title": "Lecture 17: Python Classes",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-17-python-classes/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0c50012c2431",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.5
+    },
+    {
+     "skill": "defining_classes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ebc5293942e",
+   "title": "Lecture 17: Python Classes",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec17_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5ebc5293942e",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.5
+    },
+    {
+     "skill": "procedural_vs_oop",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3bf143db34c",
+   "title": "Lecture 17: Python Classes transcript",
+   "role": "teach",
+   "ord": 70,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-17-version-2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f3bf143db34c",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.6
+    },
+    {
+     "skill": "defining_classes",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55f8d40defcf",
+   "title": "Finger Exercises Lecture 17 Solutions",
+   "role": "practice",
+   "ord": 71,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex17_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_55f8d40defcf",
+   "covers": [
+    {
+     "skill": "defining_classes",
+     "w": 0.6
+    },
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c06bb991b3d4",
+   "title": "Lecture 18: More Python Class Methods",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-18-more-python-class-methods/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c06bb991b3d4",
+   "covers": [
+    {
+     "skill": "x_special_methods",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_db80b45d51dc",
+   "title": "Lecture 18: More Python Class Methods",
+   "role": "teach",
+   "ord": 73,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec18_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_db80b45d51dc",
+   "covers": [
+    {
+     "skill": "defining_classes",
+     "w": 0.6
+    },
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96ab739ee77f",
+   "title": "Lecture 18: More Python Class Methods transcript",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-18-multi-version-2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_96ab739ee77f",
+   "covers": [
+    {
+     "skill": "defining_classes",
+     "w": 0.5
+    },
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_549bb4fad579",
+   "title": "Finger Exercises Lecture 18 Solutions",
+   "role": "practice",
+   "ord": 75,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex18_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_549bb4fad579",
+   "covers": [
+    {
+     "skill": "x_special_methods",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_377f3206b847",
+   "title": "Lecture 19: Inheritance",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-19-inheritance/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_377f3206b847",
+   "covers": [
+    {
+     "skill": "inheritance_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_17f78422757d",
+   "title": "Lecture 19: Inheritance",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec19_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_17f78422757d",
+   "covers": [
+    {
+     "skill": "inheritance_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d32450da6568",
+   "title": "Lecture 19: Inheritance transcript",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-19-multi-version-2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d32450da6568",
+   "covers": [
+    {
+     "skill": "inheritance_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7562c0735af2",
+   "title": "Finger Exercises Lecture 19 Solutions",
+   "role": "practice",
+   "ord": 79,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex19_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7562c0735af2",
+   "covers": [
+    {
+     "skill": "inheritance_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "stack_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa9f6cb4f7a6",
+   "title": "Lecture 20: Fitness Tracker Object-Oriented Programming Example",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-20-fitness-tracker-object-oriented-programming-example/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fa9f6cb4f7a6",
+   "covers": [
+    {
+     "skill": "inheritance_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "getters_setters_invariants",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3b783bb9673",
+   "title": "Lecture 20: Fitness Tracker Object-Oriented Programming Example transcript",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-20-version-2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c3b783bb9673",
+   "covers": [
+    {
+     "skill": "getters_setters_invariants",
+     "w": 0.4
+    },
+    {
+     "skill": "inheritance_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c22a0068fcc9",
+   "title": "Lecture 20: Fitness Tracker Object Oriented Programming Example",
+   "role": "practice",
+   "ord": 82,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec20_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c22a0068fcc9",
+   "covers": [
+    {
+     "skill": "classes_objects_methods",
+     "w": 0.4
+    },
+    {
+     "skill": "defining_classes",
+     "w": 0.3
+    },
+    {
+     "skill": "getters_setters_invariants",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4e66fc569958",
+   "title": "Finger Exercises Lecture 20 Solutions",
+   "role": "practice",
+   "ord": 83,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex20_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4e66fc569958",
+   "covers": [
+    {
+     "skill": "inheritance_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "queue_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c07cc232165",
+   "title": "Lecture 21: Timing Programs, Counting Operations",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-21-timing-programs-counting-operations/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6c07cc232165",
+   "covers": [
+    {
+     "skill": "step_counting",
+     "w": 0.5
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_343f2e6f1764",
+   "title": "Lecture 21: Timing Programs, Counting Operations",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec21_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_343f2e6f1764",
+   "covers": [
+    {
+     "skill": "space_complexity",
+     "w": 0.4
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    },
+    {
+     "skill": "step_counting",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_941867fbbe3f",
+   "title": "Lecture 21: Timing Programs and Counting Operations transcript",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-21-version-2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_941867fbbe3f",
+   "covers": [
+    {
+     "skill": "step_counting",
+     "w": 0.5
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_09f594ff6564",
+   "title": "Lecture 22: Big Oh and Theta",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-22-big-oh-and-theta/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_09f594ff6564",
+   "covers": [
+    {
+     "skill": "big_theta",
+     "w": 0.5
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    },
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5df7f73d4ddf",
+   "title": "Lecture 22: Big Oh and Theta",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec22_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5df7f73d4ddf",
+   "covers": [
+    {
+     "skill": "big_o",
+     "w": 0.4
+    },
+    {
+     "skill": "big_theta",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_840ecbe4b121",
+   "title": "Lecture 22: Big Oh and Theta transcript",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-22-version-2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_840ecbe4b121",
+   "covers": [
+    {
+     "skill": "big_o",
+     "w": 0.4
+    },
+    {
+     "skill": "step_counting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ddfb5d1f3e22",
+   "title": "Finger Exercises Lecture 22 Solutions",
+   "role": "practice",
+   "ord": 90,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex22_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ddfb5d1f3e22",
+   "covers": [
+    {
+     "skill": "big_theta",
+     "w": 0.6
+    },
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_934806d34407",
+   "title": "Lecture 23: Complexity Classes Examples",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-23-complexity-classes-examples/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_934806d34407",
+   "covers": [
+    {
+     "skill": "big_theta",
+     "w": 0.4
+    },
+    {
+     "skill": "step_counting",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_search",
+     "w": 0.2
+    },
+    {
+     "skill": "binary_search",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a1e736c4eded",
+   "title": "Lecture 23: Complexity Classes Examples transcript",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-23-version-2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a1e736c4eded",
+   "covers": [
+    {
+     "skill": "big_theta",
+     "w": 0.5
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1185666b6a43",
+   "title": "Lecture 23: Complexity Classes Examples",
+   "role": "practice",
+   "ord": 93,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec23_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1185666b6a43",
+   "covers": [
+    {
+     "skill": "big_theta",
+     "w": 0.5
+    },
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.3
+    },
+    {
+     "skill": "step_counting",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5962a30b980c",
+   "title": "Finger Exercises Lecture 23 Solutions",
+   "role": "practice",
+   "ord": 94,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ex23_sol_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5962a30b980c",
+   "covers": [
+    {
+     "skill": "big_theta",
+     "w": 0.5
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    },
+    {
+     "skill": "step_counting",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_302b3e928a0f",
+   "title": "Lecture 24: Sorting Algorithms",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-24-sorting-algorithms/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_302b3e928a0f",
+   "covers": [
+    {
+     "skill": "bubble_sort",
+     "w": 0.3
+    },
+    {
+     "skill": "selection_sort",
+     "w": 0.3
+    },
+    {
+     "skill": "merge_sort",
+     "w": 0.3
+    },
+    {
+     "skill": "sort_properties",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41da3ddb62d5",
+   "title": "Lecture 24: Sorting Algorithms",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec24_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_41da3ddb62d5",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.5
+    },
+    {
+     "skill": "linear_search",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7edfcb4adaf8",
+   "title": "Lecture 24: Sorting Algorithms transcript",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-24-version-2_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7edfcb4adaf8",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.4
+    },
+    {
+     "skill": "linear_search",
+     "w": 0.2
+    },
+    {
+     "skill": "sort_properties",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2abf9bb6d80f",
+   "title": "Lecture 25: Plotting",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec25_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2abf9bb6d80f",
+   "covers": [
+    {
+     "skill": "da_matplotlib_seaborn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c1f3cd0a7c4",
+   "title": "Lecture 25: Plotting transcript",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-25-multi_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7c1f3cd0a7c4",
+   "covers": [
+    {
+     "skill": "da_matplotlib_seaborn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa510bd12730",
+   "title": "Lecture 26: List Access, Hashing, Simulations, and Wrap-Up",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/lecture-26-list-access-hashing-simulations-and-wrap-up/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aa510bd12730",
+   "covers": [
+    {
+     "skill": "x_hash_tables_lookup",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c96fe23176c3",
+   "title": "Lecture 26: List Access, Hashing, Simulations, and Wrap-Up",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_lec26_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c96fe23176c3",
+   "covers": [
+    {
+     "skill": "array_vs_linked_list",
+     "w": 0.6
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f498e05215d",
+   "title": "Lecture 26: List Access, Hashing, Simulations, and Wrap-Up transcript",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/6100l-lecture-26-multi_transcript_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8f498e05215d",
+   "covers": [
+    {
+     "skill": "array_vs_linked_list",
+     "w": 0.3
+    },
+    {
+     "skill": "big_o",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_86024be5c439",
+   "title": "Finger Exercises",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/pages/finger-exercises/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_86024be5c439",
+   "covers": [
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.5
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_471170ae8be4",
+   "title": "Problem Set 1",
+   "role": "practice",
+   "ord": 110,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ps1_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_471170ae8be4",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.4
+    },
+    {
+     "skill": "c_if_else",
+     "w": 0.3
+    },
+    {
+     "skill": "c_arithmetic_operators",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f75b35039eb",
+   "title": "Problem Set 2",
+   "role": "practice",
+   "ord": 111,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ps2_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0f75b35039eb",
+   "covers": [
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.5
+    },
+    {
+     "skill": "c_while_do_while",
+     "w": 0.3
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6d8455ae0ead",
+   "title": "Problem Set 3",
+   "role": "practice",
+   "ord": 112,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ps3_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6d8455ae0ead",
+   "covers": [
+    {
+     "skill": "x_dictionaries_key_value",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d78efe14b07",
+   "title": "Problem Set 4",
+   "role": "practice",
+   "ord": 113,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ps4_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1d78efe14b07",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.4
+    },
+    {
+     "skill": "defining_classes",
+     "w": 0.3
+    },
+    {
+     "skill": "c_string_char_arrays",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eb043b7ee3ca",
+   "title": "Problem Set 5",
+   "role": "practice",
+   "ord": 114,
+   "url": "https://ocw.mit.edu/courses/6-100l-introduction-to-cs-and-programming-using-python-fall-2022/resources/mit6_100l_f22_ps5_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eb043b7ee3ca",
+   "covers": [
+    {
+     "skill": "x_third_party_libraries",
+     "w": 0.6
+    },
+    {
+     "skill": "x_modules_imports",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

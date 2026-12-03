@@ -1,9 +1,9 @@
 {
  "version": "bank v34",
- "bank_sha": "ae5fa8e89454d394d4143bf059ca16b8a7b5777766588ab2a0500614777cbe56",
+ "bank_sha": "362c0f08631c4c9d8db12937481b1722df1ddbc9f3544dd9d96a32dead145a94",
  "tiers": {
-  "machine-checked": 6365,
-  "proposed": 4465
+  "machine-checked": 6346,
+  "proposed": 4484
  },
  "counts": {
   "common": [
@@ -107,13 +107,13 @@
     "source": "pyq",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 5
+    "items": 3
    },
    {
     "source": "pyq",
     "format": "numeric",
     "tier": "proposed",
-    "items": 265
+    "items": 267
    },
    {
     "source": "pyq",
@@ -137,13 +137,13 @@
     "source": "tutorial",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 2
+    "items": 1
    },
    {
     "source": "tutorial",
     "format": "numeric",
     "tier": "proposed",
-    "items": 32
+    "items": 33
    },
    {
     "source": "tutorial",
@@ -299,13 +299,13 @@
     "source": "assignment",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 4
+    "items": 1
    },
    {
     "source": "assignment",
     "format": "numeric",
     "tier": "proposed",
-    "items": 32
+    "items": 35
    },
    {
     "source": "assignment",
@@ -341,13 +341,13 @@
     "source": "pyq",
     "format": "mcq",
     "tier": "machine-checked",
-    "items": 39
+    "items": 32
    },
    {
     "source": "pyq",
     "format": "mcq",
     "tier": "proposed",
-    "items": 59
+    "items": 66
    },
    {
     "source": "pyq",
@@ -519,13 +519,13 @@
     "source": "pyq",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 19
+    "items": 14
    },
    {
     "source": "pyq",
     "format": "numeric",
     "tier": "proposed",
-    "items": 268
+    "items": 273
    },
    {
     "source": "pyq",
@@ -554,14 +554,8 @@
    {
     "source": "tutorial",
     "format": "numeric",
-    "tier": "machine-checked",
-    "items": 1
-   },
-   {
-    "source": "tutorial",
-    "format": "numeric",
     "tier": "proposed",
-    "items": 61
+    "items": 62
    },
    {
     "source": "tutorial",
@@ -579,12 +573,12 @@
  },
  "gates": {
   "G1": {
-   "fail": 1749,
-   "pass": 9081
+   "fail": 2076,
+   "pass": 8754
   },
   "G3": {
    "fail (both solvers against the key)": 9,
-   "pass": 2060
+   "pass": 2041
   },
   "G4": {
    "not run (hand-anchored key)": 347,
@@ -596,6 +590,32 @@
   "G7": "not built",
   "G8": "not built",
   "G9": "not built"
+ },
+ "g3_receipts": {
+  "legacy_receipts_matching_historical_bank": 2041,
+  "prompt_bound_receipts": 0,
+  "rejected_or_unmatched_receipts": 19,
+  "quarantined_item_ids": [
+   "q_csx02_ese2024_cf66a9_31",
+   "q_csx02_ese2024_cf66a9_42",
+   "q_hsx35_quiz_c92b4f_1",
+   "q_hsx35_quiz_c92b4f_2",
+   "q_hsx35_quiz_c92b4f_4",
+   "q_hsx35_quiz_c92b4f_5",
+   "q_hsx35_quiz_c92b4f_6",
+   "q_hsx35_quiz_c92b4f_7",
+   "q_hsx41_quiz_322434_11",
+   "q_hsx42_assignment2023_5e2382_1_2",
+   "q_hsx42_assignment2023_be7ab2_2_2",
+   "q_hsx42_assignment2023_be7ab2_2_3",
+   "q_mex13_tutorial_ce8fd1_6",
+   "q_mex17_other_319fae_12_2",
+   "q_mex17_other_319fae_12_23",
+   "q_mex17_other_319fae_12_29",
+   "q_mex17_other_319fae_12_30",
+   "q_mex17_other_319fae_12_32",
+   "q_phx01_tutorial_aba711_4"
+  ]
  },
  "quality_sample": {
   "sheet": "kg/audit/sheet.csv",
@@ -645,7 +665,7 @@
  },
  "generation_queue": {
   "cs": {
-   "skills_below_3": 809,
+   "skills_below_3": 810,
    "top": [
     {
      "skill": "cfg_design",
@@ -849,6 +869,13 @@
      "need": 1,
      "dependents": 2,
      "machine_checked": 1
+    },
+    {
+     "skill": "c_scope_lifetime",
+     "priority": 3,
+     "need": 1,
+     "dependents": 2,
+     "machine_checked": 2
     },
     {
      "skill": "cnf_gnf",
@@ -1339,13 +1366,6 @@
      "need": 1,
      "dependents": 1,
      "machine_checked": 0
-    },
-    {
-     "skill": "functional_dependencies",
-     "priority": 2,
-     "need": 1,
-     "dependents": 1,
-     "machine_checked": 0
     }
    ]
   },
@@ -1572,7 +1592,7 @@
    ]
   },
   "econ": {
-   "skills_below_3": 1059,
+   "skills_below_3": 1060,
    "top": [
     {
      "skill": "clrm_assumptions",
@@ -2478,7 +2498,7 @@
    ]
   },
   "me": {
-   "skills_below_3": 984,
+   "skills_below_3": 986,
    "top": [
     {
      "skill": "differential_mass_momentum",
@@ -3048,6 +3068,13 @@
      "machine_checked": 0
     },
     {
+     "skill": "simple_compound_gear_train_ratio",
+     "priority": 9,
+     "need": 3,
+     "dependents": 2,
+     "machine_checked": 2
+    },
+    {
      "skill": "solenoid_valve_actuation",
      "priority": 9,
      "need": 3,
@@ -3168,13 +3195,6 @@
     },
     {
      "skill": "adhesive_wear_archard",
-     "priority": 4,
-     "need": 2,
-     "dependents": 1,
-     "machine_checked": 0
-    },
-    {
-     "skill": "aero_drag_force",
      "priority": 4,
      "need": 2,
      "dependents": 1,

@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_distill_post_ilyas_response_3",
+  "name": "Distill: ilyas response 3",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--ilyas-response-3"
+ },
+ "resources": [
+  {
+   "id": "r_afdac2ac876e",
+   "title": "index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/distillpub/post--ilyas-response-3/blob/f953fff98d2f1fdecdff38f38a32063d120056e0/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_afdac2ac876e",
+   "covers": [
+    {
+     "skill": "x_non_robust_features",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

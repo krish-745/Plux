@@ -1,0 +1,44 @@
+{
+  "course_id": "CSX17",
+  "course_name": "Introduction to Data Science",
+  "course_type": "IDE",
+  "semester": 4,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "ds_python_intro", "name": "Introduction to data science and Python", "source": "syllabus", "children": [
+      {"id": "data_science_process", "name": "The data science process: question, data, model, communicate", "source": "syllabus"},
+      {"id": "python_basics", "name": "Python basics: types, control flow, functions, lists and dicts", "source": "syllabus", "requires": ["c_function_definition_call", "c_for_loop"]}
+    ]},
+    {"id": "ds_eda_tools", "name": "Exploratory data analysis and tools", "source": "syllabus", "children": [
+      {"id": "numpy_arrays", "name": "NumPy arrays and vectorised operations", "source": "syllabus", "requires": ["python_basics"]},
+      {"id": "pandas_dataframes", "name": "Pandas DataFrames: loading, selecting, grouping, merging", "source": "syllabus", "requires": ["numpy_arrays"]},
+      {"id": "data_cleaning_pandas", "name": "Cleaning data with pandas: missing values and types", "source": "syllabus", "requires": ["pandas_dataframes"]},
+      {"id": "matplotlib_plots", "name": "Plotting with Matplotlib: histograms, scatter, box plots", "source": "syllabus", "requires": ["numpy_arrays"]},
+      {"id": "scikit_learn_workflow", "name": "scikit-learn workflow: fit, predict, evaluate", "source": "syllabus", "requires": ["numpy_arrays"]}
+    ]},
+    {"id": "ds_probability_python", "name": "Python programming for statistics", "source": "syllabus", "children": [
+      {"ref": "random_variables"},
+      {"id": "simulating_distributions", "name": "Simulating probability distributions in Python", "source": "syllabus", "requires": ["numpy_arrays", "pmf_pdf"]},
+      {"id": "central_limit_theorem", "name": "Central limit theorem", "source": "syllabus", "requires": ["simulating_distributions", "normal_distribution"]}
+    ]},
+    {"id": "ds_inferential_statistics", "name": "Inferential statistics", "source": "syllabus", "children": [
+      {"id": "ds_population_sample", "name": "Population and sample", "source": "syllabus", "requires": ["central_limit_theorem"]},
+      {"ref": "estimation"},
+      {"ref": "hypothesis_testing"}
+    ]},
+    {"id": "ds_supervised", "name": "Supervised learning", "source": "syllabus", "children": [
+      {"id": "ds_linear_regression", "name": "Linear regression with scikit-learn", "source": "syllabus", "requires": ["scikit_learn_workflow", "matrix_operations"]},
+      {"id": "ds_knn", "name": "k-nearest neighbours", "source": "syllabus", "requires": ["scikit_learn_workflow"]},
+      {"id": "ds_naive_bayes", "name": "Naive Bayes", "source": "syllabus", "requires": ["scikit_learn_workflow", "conditional_probability_bayes"]},
+      {"id": "ds_decision_trees", "name": "Decision trees", "source": "syllabus", "requires": ["scikit_learn_workflow"]},
+      {"id": "ds_model_evaluation", "name": "Train/test split and evaluation metrics", "requires": ["ds_linear_regression"]}
+    ]},
+    {"id": "ds_unsupervised", "name": "Unsupervised learning", "source": "syllabus", "children": [
+      {"id": "ds_kmeans", "name": "k-means", "source": "syllabus", "requires": ["scikit_learn_workflow"]},
+      {"id": "ds_dbscan", "name": "DBSCAN", "source": "syllabus", "requires": ["ds_kmeans"]},
+      {"id": "ds_gmm", "name": "Gaussian mixture models", "source": "syllabus", "requires": ["ds_kmeans", "normal_distribution"]},
+      {"id": "ds_pca", "name": "Principal component analysis", "source": "syllabus", "requires": ["scikit_learn_workflow", "eigenvalues_eigenvectors"]}
+    ]}
+  ]
+}

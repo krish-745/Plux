@@ -1,0 +1,2252 @@
+{
+ "course": {
+  "id": "x_cp_algorithms_cp_algorithms",
+  "name": "Algorithms for Competitive Programming",
+  "url": null,
+  "licence": null,
+  "item": "cp_algorithms:cp-algorithms"
+ },
+ "resources": [
+  {
+   "id": "r_426a372bdb0c",
+   "title": "all submasks",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/all-submasks.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_426a372bdb0c",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aff42b261719",
+   "title": "big integer",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/big-integer.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_aff42b261719",
+   "covers": [
+    {
+     "skill": "x_big_integer_arithmetic",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30f69fbd33dd",
+   "title": "binary exp",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/binary-exp.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_30f69fbd33dd",
+   "covers": [
+    {
+     "skill": "x_binary_exponentiation",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_249ebb618ddd",
+   "title": "bit manipulation",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/bit-manipulation.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_249ebb618ddd",
+   "covers": [
+    {
+     "skill": "c_bitwise_operators",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_571d5013e4cb",
+   "title": "continued fractions",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/continued-fractions.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_571d5013e4cb",
+   "covers": [
+    {
+     "skill": "x_continued_fractions",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68546a5d2cff",
+   "title": "discrete log",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/discrete-log.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_68546a5d2cff",
+   "covers": [
+    {
+     "skill": "x_discrete_log",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c60452b3df9",
+   "title": "divisors",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/divisors.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1c60452b3df9",
+   "covers": [
+    {
+     "skill": "x_totient_divisor_sums",
+     "w": 0.6
+    },
+    {
+     "skill": "x_divisor_sums",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fe35da26490c",
+   "title": "extended euclid algorithm",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/extended-euclid-algorithm.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_fe35da26490c",
+   "covers": [
+    {
+     "skill": "x_extended_euclid",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffa0b61bd8d4",
+   "title": "factorial divisors",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/factorial-divisors.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ffa0b61bd8d4",
+   "covers": [
+    {
+     "skill": "x_factorial_valuation",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f38798102b63",
+   "title": "factorization",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/factorization.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f38798102b63",
+   "covers": [
+    {
+     "skill": "x_sieve_factorization",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2dcf18a4e869",
+   "title": "fft",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/fft.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2dcf18a4e869",
+   "covers": [
+    {
+     "skill": "x_fft_polynomial_multiplication",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_002cd49d587a",
+   "title": "linear diophantine equation",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/linear-diophantine-equation.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_002cd49d587a",
+   "covers": [
+    {
+     "skill": "x_linear_diophantine",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0328c9956fb4",
+   "title": "linear congruence equation",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/linear_congruence_equation.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0328c9956fb4",
+   "covers": [
+    {
+     "skill": "x_linear_diophantine",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96f9c528c46b",
+   "title": "montgomery multiplication",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/montgomery_multiplication.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_96f9c528c46b",
+   "covers": [
+    {
+     "skill": "x_montgomery_multiplication",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_994a8082a176",
+   "title": "phi function",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/phi-function.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_994a8082a176",
+   "covers": [
+    {
+     "skill": "x_totient_divisor_sums",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_604a22a98116",
+   "title": "polynomial",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/polynomial.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_604a22a98116",
+   "covers": [
+    {
+     "skill": "x_formal_power_series",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dff0ae505803",
+   "title": "primality tests",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/primality_tests.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_dff0ae505803",
+   "covers": [
+    {
+     "skill": "x_primality_testing",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e6cccf3f66a",
+   "title": "prime sieve linear",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/prime-sieve-linear.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2e6cccf3f66a",
+   "covers": [
+    {
+     "skill": "x_sieve_factorization",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_03d656650857",
+   "title": "primitive root",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/primitive-root.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_03d656650857",
+   "covers": [
+    {
+     "skill": "x_primitive_roots",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_565cc345afd4",
+   "title": "sieve of eratosthenes",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/algebra/sieve-of-eratosthenes.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_565cc345afd4",
+   "covers": [
+    {
+     "skill": "x_sieve_of_eratosthenes",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d26c773b247f",
+   "title": "binomial coefficients",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/combinatorics/binomial-coefficients.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d26c773b247f",
+   "covers": [
+    {
+     "skill": "x_binomial_pascal",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e14e256233b",
+   "title": "bishops on chessboard",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/combinatorics/bishops-on-chessboard.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9e14e256233b",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d918c766b5f6",
+   "title": "bracket sequences",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/combinatorics/bracket_sequences.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d918c766b5f6",
+   "covers": [
+    {
+     "skill": "x_catalan_bracket_sequences",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f00737c344d",
+   "title": "burnside",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/combinatorics/burnside.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6f00737c344d",
+   "covers": [
+    {
+     "skill": "x_burnside_lemma",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2ef8e56c922",
+   "title": "catalan numbers",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/combinatorics/catalan-numbers.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a2ef8e56c922",
+   "covers": [
+    {
+     "skill": "x_catalan_bracket_sequences",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b883bba1d900",
+   "title": "generating combinations",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/combinatorics/generating_combinations.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_b883bba1d900",
+   "covers": [
+    {
+     "skill": "x_stars_bars_k_combinations",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fb25f7b8c09e",
+   "title": "stars and bars",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/combinatorics/stars_and_bars.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_fb25f7b8c09e",
+   "covers": [
+    {
+     "skill": "x_stars_bars_k_combinations",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_66276bff9758",
+   "title": "disjoint set union",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/data_structures/disjoint_set_union.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_66276bff9758",
+   "covers": [
+    {
+     "skill": "disjoint_set_union",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c3c8918db7e",
+   "title": "fenwick",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/data_structures/fenwick.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6c3c8918db7e",
+   "covers": [
+    {
+     "skill": "x_fenwick_tree",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8fe853c35bfe",
+   "title": "segment tree",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/data_structures/segment_tree.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8fe853c35bfe",
+   "covers": [
+    {
+     "skill": "x_segment_tree",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c51ae141752",
+   "title": "sparse table",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/data_structures/sparse-table.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1c51ae141752",
+   "covers": [
+    {
+     "skill": "x_sparse_table",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74787644b643",
+   "title": "stack queue modification",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/data_structures/stack_queue_modification.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_74787644b643",
+   "covers": [
+    {
+     "skill": "stack_operations",
+     "w": 0.5
+    },
+    {
+     "skill": "queue_operations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aad177e5558d",
+   "title": "treap",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/data_structures/treap.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_aad177e5558d",
+   "covers": [
+    {
+     "skill": "x_treap",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5a841ed2e8e",
+   "title": "divide and conquer dp",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/dynamic_programming/divide-and-conquer-dp.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d5a841ed2e8e",
+   "covers": [
+    {
+     "skill": "x_divide_conquer_dp",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0890c7073400",
+   "title": "intro to dp",
+   "role": "teach",
+   "ord": 52,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/dynamic_programming/intro-to-dp.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0890c7073400",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.5
+    },
+    {
+     "skill": "memoization_vs_tabulation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c0758464d76f",
+   "title": "knapsack",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/dynamic_programming/knapsack.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c0758464d76f",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1e3c0124443f",
+   "title": "knuth optimization",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/dynamic_programming/knuth-optimization.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1e3c0124443f",
+   "covers": [
+    {
+     "skill": "x_range_dp_knuth",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_212eb90b87a4",
+   "title": "longest increasing subsequence",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/dynamic_programming/longest_increasing_subsequence.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_212eb90b87a4",
+   "covers": [
+    {
+     "skill": "x_longest_increasing_subsequence",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e39be9ecf8b9",
+   "title": "profile dynamics",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/dynamic_programming/profile-dynamics.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e39be9ecf8b9",
+   "covers": [
+    {
+     "skill": "x_broken_profile_dp",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8112996d459",
+   "title": "games on graphs",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/game_theory/games_on_graphs.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e8112996d459",
+   "covers": [
+    {
+     "skill": "x_win_lose_states",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67efb1abe537",
+   "title": "sprague grundy nim",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/game_theory/sprague-grundy-nim.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_67efb1abe537",
+   "covers": [
+    {
+     "skill": "x_sprague_grundy",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cc253323e649",
+   "title": "area of simple polygon",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/geometry/area-of-simple-polygon.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_cc253323e649",
+   "covers": [
+    {
+     "skill": "x_convex_hull_polygon_area",
+     "w": 0.5
+    },
+    {
+     "skill": "x_signed_area_orientation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22b7e5b8300b",
+   "title": "basic geometry",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/geometry/basic-geometry.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_22b7e5b8300b",
+   "covers": [
+    {
+     "skill": "x_vector_basics",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c80daaaa58a4",
+   "title": "check segments intersection",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/geometry/check-segments-intersection.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c80daaaa58a4",
+   "covers": [
+    {
+     "skill": "x_segment_intersection",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33886040684e",
+   "title": "convex hull",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/geometry/convex-hull.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_33886040684e",
+   "covers": [
+    {
+     "skill": "x_convex_hull",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_87abbf0f4a1d",
+   "title": "oriented triangle area",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/geometry/oriented-triangle-area.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_87abbf0f4a1d",
+   "covers": [
+    {
+     "skill": "x_signed_area_orientation",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0474d050a88b",
+   "title": "planar",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/geometry/planar.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_0474d050a88b",
+   "covers": [
+    {
+     "skill": "planar_graphs",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_08dd0b1e3944",
+   "title": "point in convex polygon",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/geometry/point-in-convex-polygon.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_08dd0b1e3944",
+   "covers": [
+    {
+     "skill": "x_point_in_convex_polygon",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e7d3e59d64d",
+   "title": "segments intersection",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/geometry/segments-intersection.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9e7d3e59d64d",
+   "covers": [
+    {
+     "skill": "x_segment_intersection",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da78775f3812",
+   "title": "01 bfs",
+   "role": "teach",
+   "ord": 86,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/01_bfs.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_da78775f3812",
+   "covers": [
+    {
+     "skill": "bfs",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f76cd2b9de2c",
+   "title": "2SAT",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/2SAT.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f76cd2b9de2c",
+   "covers": [
+    {
+     "skill": "x_two_sat",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7dba5ee7db73",
+   "title": "Assignment problem min flow",
+   "role": "teach",
+   "ord": 88,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/Assignment-problem-min-flow.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7dba5ee7db73",
+   "covers": [
+    {
+     "skill": "x_min_cost_flow",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c2e81b5fe9fd",
+   "title": "all pair shortest path floyd warshall",
+   "role": "teach",
+   "ord": 89,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/all-pair-shortest-path-floyd-warshall.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c2e81b5fe9fd",
+   "covers": [
+    {
+     "skill": "floyd_warshall",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e6c2557d32e",
+   "title": "bellman ford",
+   "role": "teach",
+   "ord": 90,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/bellman_ford.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2e6c2557d32e",
+   "covers": [
+    {
+     "skill": "bellman_ford",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_219106615203",
+   "title": "bipartite check",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/bipartite-check.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_219106615203",
+   "covers": [
+    {
+     "skill": "x_bipartite_check",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f24561256760",
+   "title": "breadth first search",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/breadth-first-search.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f24561256760",
+   "covers": [
+    {
+     "skill": "bfs",
+     "w": 0.8
+    },
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67d08ca9d48a",
+   "title": "bridge searching",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/bridge-searching.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_67d08ca9d48a",
+   "covers": [
+    {
+     "skill": "dfs",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_18b17560bdce",
+   "title": "cutpoints",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/cutpoints.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_18b17560bdce",
+   "covers": [
+    {
+     "skill": "x_articulation_points_bridges",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e3c9e7556bd9",
+   "title": "depth first search",
+   "role": "teach",
+   "ord": 97,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/depth-first-search.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e3c9e7556bd9",
+   "covers": [
+    {
+     "skill": "dfs",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3a575e168cc4",
+   "title": "dijkstra",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/dijkstra.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3a575e168cc4",
+   "covers": [
+    {
+     "skill": "dijkstra",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a8c64f7dc256",
+   "title": "dijkstra sparse",
+   "role": "teach",
+   "ord": 100,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/dijkstra_sparse.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a8c64f7dc256",
+   "covers": [
+    {
+     "skill": "dijkstra",
+     "w": 0.8
+    },
+    {
+     "skill": "priority_queue_adt",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f0b60f22161",
+   "title": "dinic",
+   "role": "teach",
+   "ord": 101,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/dinic.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_5f0b60f22161",
+   "covers": [
+    {
+     "skill": "flow_networks",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf4537d30a06",
+   "title": "edge vertex connectivity",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/edge_vertex_connectivity.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_bf4537d30a06",
+   "covers": [
+    {
+     "skill": "vertex_edge_connectivity",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_72b09fb4bc68",
+   "title": "edmonds karp",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/edmonds_karp.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_72b09fb4bc68",
+   "covers": [
+    {
+     "skill": "ford_fulkerson_edmonds_karp",
+     "w": 0.8
+    },
+    {
+     "skill": "flow_networks",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7004eb194871",
+   "title": "euler path",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/euler_path.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7004eb194871",
+   "covers": [
+    {
+     "skill": "x_eulerian_paths",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf5ffe090660",
+   "title": "finding cycle",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/finding-cycle.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_cf5ffe090660",
+   "covers": [
+    {
+     "skill": "dfs",
+     "w": 0.6
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da695cefd0d8",
+   "title": "finding negative cycle in graph",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/finding-negative-cycle-in-graph.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_da695cefd0d8",
+   "covers": [
+    {
+     "skill": "bellman_ford",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_09785cf0c0fd",
+   "title": "fixed length paths",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/fixed_length_paths.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_09785cf0c0fd",
+   "covers": [
+    {
+     "skill": "adjacency_matrix",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e216f4d86aa",
+   "title": "flow with demands",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/flow_with_demands.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_7e216f4d86aa",
+   "covers": [
+    {
+     "skill": "flow_networks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f2ae3e4b0e70",
+   "title": "hld",
+   "role": "teach",
+   "ord": 109,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/hld.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f2ae3e4b0e70",
+   "covers": [
+    {
+     "skill": "x_heavy_light_decomposition",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2c2d1ecfb01",
+   "title": "hungarian algorithm",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/hungarian-algorithm.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a2c2d1ecfb01",
+   "covers": [
+    {
+     "skill": "hungarian_algorithm",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_36061f055619",
+   "title": "kirchhoff theorem",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/kirchhoff-theorem.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_36061f055619",
+   "covers": [
+    {
+     "skill": "x_kirchhoff_spanning_trees",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_10446c13f311",
+   "title": "kuhn maximum bipartite matching",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/kuhn_maximum_bipartite_matching.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_10446c13f311",
+   "covers": [
+    {
+     "skill": "bipartite_matching",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9bba5c6a7d65",
+   "title": "lca",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/lca.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_9bba5c6a7d65",
+   "covers": [
+    {
+     "skill": "x_lca",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3aa52b8f9467",
+   "title": "lca binary lifting",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/lca_binary_lifting.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_3aa52b8f9467",
+   "covers": [
+    {
+     "skill": "x_lca",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_20c6012e7a69",
+   "title": "lca farachcoltonbender",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/lca_farachcoltonbender.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_20c6012e7a69",
+   "covers": [
+    {
+     "skill": "x_lca",
+     "w": 0.6
+    },
+    {
+     "skill": "x_sparse_table",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e94a6f784e73",
+   "title": "lca tarjan",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/lca_tarjan.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e94a6f784e73",
+   "covers": [
+    {
+     "skill": "disjoint_set_union",
+     "w": 0.5
+    },
+    {
+     "skill": "dfs",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_59c35957efd7",
+   "title": "min cost flow",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/min_cost_flow.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_59c35957efd7",
+   "covers": [
+    {
+     "skill": "x_min_cost_flow",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a68420a78326",
+   "title": "mpm",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/mpm.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a68420a78326",
+   "covers": [
+    {
+     "skill": "flow_networks",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_858f2b7b59a0",
+   "title": "mst kruskal",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/mst_kruskal.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_858f2b7b59a0",
+   "covers": [
+    {
+     "skill": "kruskal_mst",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_53383362270e",
+   "title": "mst kruskal with dsu",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/mst_kruskal_with_dsu.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_53383362270e",
+   "covers": [
+    {
+     "skill": "kruskal_mst",
+     "w": 0.5
+    },
+    {
+     "skill": "disjoint_set_union",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd2610a09617",
+   "title": "mst prim",
+   "role": "teach",
+   "ord": 121,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/mst_prim.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_dd2610a09617",
+   "covers": [
+    {
+     "skill": "prim_mst",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be9ed603d418",
+   "title": "push relabel faster",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/push-relabel-faster.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_be9ed603d418",
+   "covers": [
+    {
+     "skill": "push_relabel",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_864463255ca5",
+   "title": "push relabel",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/push-relabel.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_864463255ca5",
+   "covers": [
+    {
+     "skill": "push_relabel",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8b9335c8dd9d",
+   "title": "rmq linear",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/rmq_linear.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_8b9335c8dd9d",
+   "covers": [
+    {
+     "skill": "x_sparse_table",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5f15ba62566",
+   "title": "search for connected components",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/search-for-connected-components.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_d5f15ba62566",
+   "covers": [
+    {
+     "skill": "dfs",
+     "w": 0.5
+    },
+    {
+     "skill": "bfs",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15a0f8c853f1",
+   "title": "second best mst",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/second_best_mst.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_15a0f8c853f1",
+   "covers": [
+    {
+     "skill": "kruskal_mst",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ee71e407cff3",
+   "title": "strong orientation",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/strong-orientation.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ee71e407cff3",
+   "covers": [
+    {
+     "skill": "dfs",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa436123f19c",
+   "title": "strongly connected components",
+   "role": "teach",
+   "ord": 130,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/strongly-connected-components.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_aa436123f19c",
+   "covers": [
+    {
+     "skill": "dfs",
+     "w": 0.5
+    },
+    {
+     "skill": "topological_sort",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a77f0a8b2e2",
+   "title": "topological sort",
+   "role": "teach",
+   "ord": 131,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/topological-sort.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_1a77f0a8b2e2",
+   "covers": [
+    {
+     "skill": "topological_sort",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5f1155859b2",
+   "title": "tree painting",
+   "role": "teach",
+   "ord": 132,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/graph/tree_painting.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f5f1155859b2",
+   "covers": [
+    {
+     "skill": "x_heavy_light_decomposition",
+     "w": 0.5
+    },
+    {
+     "skill": "x_segment_tree",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e523e523d15b",
+   "title": "determinant gauss",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/linear_algebra/determinant-gauss.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_e523e523d15b",
+   "covers": [
+    {
+     "skill": "x_gaussian_elimination",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ccfa97aebba",
+   "title": "determinant kraut",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/linear_algebra/determinant-kraut.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2ccfa97aebba",
+   "covers": [
+    {
+     "skill": "x_gaussian_elimination",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_18a33f80251b",
+   "title": "linear system gauss",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/linear_algebra/linear-system-gauss.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_18a33f80251b",
+   "covers": [
+    {
+     "skill": "x_gaussian_elimination",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f5c592b07a7",
+   "title": "rank matrix",
+   "role": "teach",
+   "ord": 137,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/linear_algebra/rank-matrix.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_4f5c592b07a7",
+   "covers": [
+    {
+     "skill": "x_gaussian_elimination",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_070c74cc0598",
+   "title": "binary search",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/num_methods/binary_search.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_070c74cc0598",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1482c3575e8",
+   "title": "roots newton",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/num_methods/roots_newton.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c1482c3575e8",
+   "covers": [
+    {
+     "skill": "x_newton_root_finding",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c07b743a39ba",
+   "title": "simpson integration",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/num_methods/simpson-integration.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_c07b743a39ba",
+   "covers": [
+    {
+     "skill": "x_simpson_integration",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80b81b555c62",
+   "title": "simulated annealing",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/num_methods/simulated_annealing.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_80b81b555c62",
+   "covers": [
+    {
+     "skill": "x_simulated_annealing",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_383970eb3d8f",
+   "title": "ternary search",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/num_methods/ternary_search.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_383970eb3d8f",
+   "covers": [
+    {
+     "skill": "x_ternary_search",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ef34ee9c6e6b",
+   "title": "josephus problem",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/others/josephus_problem.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ef34ee9c6e6b",
+   "covers": [
+    {
+     "skill": "x_josephus_recurrence",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52fde60fbfc2",
+   "title": "maximum average segment",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/others/maximum_average_segment.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_52fde60fbfc2",
+   "covers": [
+    {
+     "skill": "x_max_subarray",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_04e3735a23af",
+   "title": "tortoise and hare",
+   "role": "teach",
+   "ord": 148,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/others/tortoise_and_hare.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_04e3735a23af",
+   "covers": [
+    {
+     "skill": "singly_linked_list",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71e3634dce1a",
+   "title": "schedule with completion duration",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/schedules/schedule-with-completion-duration.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_71e3634dce1a",
+   "covers": [
+    {
+     "skill": "x_deadline_scheduling",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_032aee3e66f6",
+   "title": "schedule two machines",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/schedules/schedule_two_machines.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_032aee3e66f6",
+   "covers": [
+    {
+     "skill": "x_johnsons_rule",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3fd84da078f",
+   "title": "k th",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/sequences/k-th.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f3fd84da078f",
+   "covers": [
+    {
+     "skill": "linear_time_selection",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_55f3d477fb6f",
+   "title": "mex",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/sequences/mex.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_55f3d477fb6f",
+   "covers": [
+    {
+     "skill": "x_mex",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2787553eb3a6",
+   "title": "rmq",
+   "role": "teach",
+   "ord": 156,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/sequences/rmq.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_2787553eb3a6",
+   "covers": [
+    {
+     "skill": "x_sparse_table",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3faff6e1d95",
+   "title": "aho corasick",
+   "role": "teach",
+   "ord": 157,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/string/aho_corasick.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_f3faff6e1d95",
+   "covers": [
+    {
+     "skill": "x_aho_corasick",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_91a18a380004",
+   "title": "expression parsing",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/string/expression_parsing.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_91a18a380004",
+   "covers": [
+    {
+     "skill": "stack_applications",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_df056c4a7c3b",
+   "title": "prefix function",
+   "role": "teach",
+   "ord": 162,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/string/prefix-function.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_df056c4a7c3b",
+   "covers": [
+    {
+     "skill": "kmp",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_565a3f1f81a1",
+   "title": "rabin karp",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/string/rabin-karp.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_565a3f1f81a1",
+   "covers": [
+    {
+     "skill": "rabin_karp",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6712f5dc423b",
+   "title": "string hashing",
+   "role": "teach",
+   "ord": 164,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/string/string-hashing.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_6712f5dc423b",
+   "covers": [
+    {
+     "skill": "x_polynomial_string_hashing",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a6bdc7d560e1",
+   "title": "suffix array",
+   "role": "teach",
+   "ord": 165,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/string/suffix-array.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_a6bdc7d560e1",
+   "covers": [
+    {
+     "skill": "x_suffix_array",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffcebd38db34",
+   "title": "z function",
+   "role": "teach",
+   "ord": 168,
+   "url": "https://github.com/cp-algorithms/cp-algorithms/blob/e742ddc318548b41baab2ce85982283a8560613f/src/string/z-function.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": "xsrc_ffcebd38db34",
+   "covers": [
+    {
+     "skill": "x_z_function",
+     "w": 1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

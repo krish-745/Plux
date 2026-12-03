@@ -1,0 +1,477 @@
+{
+ "course_id": "area_data_analysis",
+ "course_name": "Data analysis",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [
+  "data_analysis"
+ ],
+ "topics": [
+  {
+   "id": "x_linear_integer_optimisation",
+   "name": "Linear and integer optimisation",
+   "children": [
+    {
+     "id": "x_formulate_linear_models",
+     "name": "Formulating linear optimisation models"
+    },
+    {
+     "id": "x_graphical_linear_solution",
+     "name": "Graphical solution of linear optimisation",
+     "requires": [
+      "x_formulate_linear_models"
+     ]
+    },
+    {
+     "id": "x_linear_spreadsheet_solver",
+     "name": "Solving linear optimisation in a spreadsheet solver",
+     "requires": [
+      "x_formulate_linear_models"
+     ]
+    },
+    {
+     "id": "x_solver_results_interpretation",
+     "name": "Interpreting optimisation solver results",
+     "requires": [
+      "x_linear_spreadsheet_solver"
+     ]
+    },
+    {
+     "id": "x_sensitivity_shadow_prices",
+     "name": "Sensitivity analysis and shadow prices",
+     "requires": [
+      "x_solver_results_interpretation"
+     ]
+    },
+    {
+     "id": "x_weighted_objectives",
+     "name": "Weighted objectives in linear optimisation",
+     "requires": [
+      "x_formulate_linear_models"
+     ]
+    },
+    {
+     "id": "x_binary_integer_variables",
+     "name": "Binary and integer decision variables",
+     "requires": [
+      "x_formulate_linear_models"
+     ]
+    },
+    {
+     "id": "x_logical_constraints_ip",
+     "name": "Logical constraints in integer programs",
+     "requires": [
+      "x_binary_integer_variables"
+     ]
+    },
+    {
+     "id": "x_fixed_cost_ip",
+     "name": "Fixed costs with binary variables",
+     "requires": [
+      "x_binary_integer_variables"
+     ]
+    },
+    {
+     "id": "x_assignment_problems_ip",
+     "name": "Assignment problems in integer optimisation",
+     "requires": [
+      "x_binary_integer_variables"
+     ]
+    },
+    {
+     "id": "x_integer_scheduling_districting",
+     "name": "Integer optimisation for scheduling and districting",
+     "requires": [
+      "x_logical_constraints_ip"
+     ]
+    },
+    {
+     "id": "x_solver_heuristics_integer",
+     "name": "Integer optimisation and solver heuristics",
+     "requires": [
+      "x_binary_integer_variables"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_business_optimisation_applications",
+   "name": "Business applications of optimisation",
+   "children": [
+    {
+     "id": "x_ad_auctions",
+     "name": "How online advertising auctions work"
+    },
+    {
+     "id": "x_linear_ad_allocation",
+     "name": "Linear optimisation for ad allocation",
+     "requires": [
+      "x_linear_spreadsheet_solver"
+     ]
+    },
+    {
+     "id": "x_budget_constrained_selection",
+     "name": "Budget-constrained selection with a regression model",
+     "requires": [
+      "da_simple_multiple_regression"
+     ]
+    },
+    {
+     "id": "x_greedy_algorithms_limits",
+     "name": "Greedy algorithms and their limits"
+    },
+    {
+     "id": "x_greedy_budget_allocation",
+     "name": "Greedy allocation under budget constraints",
+     "requires": [
+      "x_greedy_algorithms_limits"
+     ]
+    },
+    {
+     "id": "x_network_flow_revenue",
+     "name": "Network flow revenue optimisation",
+     "requires": [
+      "x_min_cost_flow"
+     ]
+    },
+    {
+     "id": "x_fare_pricing_revenue_management",
+     "name": "Fare pricing and revenue management",
+     "requires": [
+      "x_network_flow_revenue"
+     ]
+    },
+    {
+     "id": "x_sports_team_performance",
+     "name": "Sports analytics for team performance",
+     "requires": [
+      "x_budget_constrained_selection"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_recommender_matching",
+   "name": "Recommender systems and matching",
+   "children": [
+    {
+     "id": "x_collaborative_filtering",
+     "name": "Collaborative filtering recommenders",
+     "requires": [
+      "dav_knn"
+     ]
+    },
+    {
+     "id": "x_content_based_filtering",
+     "name": "Content-based filtering from item features",
+     "requires": [
+      "dav_knn"
+     ]
+    },
+    {
+     "id": "x_recommender_tradeoffs",
+     "name": "Collaborative vs content-based filtering trade-offs",
+     "requires": [
+      "x_collaborative_filtering",
+      "x_content_based_filtering"
+     ]
+    },
+    {
+     "id": "x_optimisation_matchmaking",
+     "name": "Optimisation-based matchmaking",
+     "requires": [
+      "x_assignment_problems_ip"
+     ]
+    },
+    {
+     "id": "x_click_through_slates",
+     "name": "Click-through prediction and ad slates",
+     "requires": [
+      "dav_logistic_regression"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_cohort_health_risk",
+   "name": "Cohort studies and health risk factors",
+   "children": [
+    {
+     "id": "x_cohort_study_design",
+     "name": "Cohort study design for risk factors"
+    },
+    {
+     "id": "x_study_population_choice",
+     "name": "Choosing a representative study population",
+     "requires": [
+      "x_cohort_study_design"
+     ]
+    },
+    {
+     "id": "x_risk_factor_variables",
+     "name": "Independent and dependent variables in risk studies",
+     "requires": [
+      "x_cohort_study_design"
+     ]
+    },
+    {
+     "id": "x_risk_factor_analysis",
+     "name": "Risk factor analysis in cohort studies",
+     "requires": [
+      "x_risk_factor_variables"
+     ]
+    },
+    {
+     "id": "x_modifiable_risk_factors",
+     "name": "Modifiable versus fixed risk factors",
+     "requires": [
+      "x_risk_factor_variables"
+     ]
+    },
+    {
+     "id": "x_observational_health_evidence",
+     "name": "Evidence from observational health studies",
+     "requires": [
+      "x_cohort_study_design"
+     ]
+    },
+    {
+     "id": "x_cox_proportional_hazards",
+     "name": "Cox proportional hazards regression",
+     "requires": [
+      "x_survival_analysis"
+     ]
+    },
+    {
+     "id": "x_external_validation_populations",
+     "name": "External validation of predictive models across populations",
+     "requires": [
+      "ds_model_evaluation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_healthcare_cost_classification",
+   "name": "Predicting healthcare costs and classification",
+   "children": [
+    {
+     "id": "x_claims_data_limits",
+     "name": "Data limitations in claims data",
+     "requires": [
+      "data_cleaning_integration"
+     ]
+    },
+    {
+     "id": "x_claims_feature_engineering",
+     "name": "Feature engineering from raw claims data",
+     "requires": [
+      "x_claims_data_limits"
+     ]
+    },
+    {
+     "id": "x_model_interpretability",
+     "name": "Interpretability of predictive models",
+     "requires": [
+      "dav_decision_trees"
+     ]
+    },
+    {
+     "id": "x_asymmetric_error_costs",
+     "name": "Asymmetric error costs and loss matrices",
+     "requires": [
+      "dav_evaluation"
+     ]
+    },
+    {
+     "id": "x_regression_trees",
+     "name": "Regression trees for numeric prediction",
+     "requires": [
+      "dav_decision_trees"
+     ]
+    },
+    {
+     "id": "x_classification_trees_cases",
+     "name": "Classification trees for case prediction",
+     "requires": [
+      "dav_decision_trees"
+     ]
+    },
+    {
+     "id": "x_relevant_training_data",
+     "name": "Choosing relevant training data",
+     "requires": [
+      "ds_model_evaluation"
+     ]
+    },
+    {
+     "id": "x_labelled_feature_vectors",
+     "name": "Classification with labelled feature vectors",
+     "requires": [
+      "supervised_vs_unsupervised"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_question_answering",
+   "name": "Question answering systems",
+   "children": [
+    {
+     "id": "x_qa_challenges",
+     "name": "Natural language question answering challenges",
+     "requires": [
+      "x_nlp_basics"
+     ]
+    },
+    {
+     "id": "x_lexical_answer_types",
+     "name": "Lexical answer type detection",
+     "requires": [
+      "x_qa_challenges"
+     ]
+    },
+    {
+     "id": "x_question_analysis_candidates",
+     "name": "Question analysis and candidate answer generation",
+     "requires": [
+      "x_lexical_answer_types"
+     ]
+    },
+    {
+     "id": "x_answer_confidence_scoring",
+     "name": "Confidence scoring of candidate answers",
+     "requires": [
+      "x_question_analysis_candidates"
+     ]
+    },
+    {
+     "id": "x_precision_coverage_tradeoff",
+     "name": "Precision versus coverage trade-off",
+     "requires": [
+      "dav_evaluation"
+     ]
+    },
+    {
+     "id": "x_predictive_coding_legal",
+     "name": "Predictive coding for legal document review",
+     "requires": [
+      "text_mining_intro"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_visualisation_images_claims",
+   "name": "Visualisation, images and misleading claims",
+   "children": [
+    {
+     "id": "x_image_segmentation_clustering",
+     "name": "Image segmentation by clustering",
+     "requires": [
+      "dav_kmeans"
+     ]
+    },
+    {
+     "id": "x_geographic_trend_maps",
+     "name": "Visualising geographic trend data",
+     "requires": [
+      "da_chart_selection"
+     ]
+    },
+    {
+     "id": "x_interactive_web_visualisation",
+     "name": "Building an interactive web visualisation",
+     "requires": [
+      "x_dom_events"
+     ]
+    },
+    {
+     "id": "x_misleading_statistical_graphs",
+     "name": "Spotting misleading statistical graphs and claims",
+     "requires": [
+      "chart_choice_principles"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_advanced_pandas",
+   "name": "Advanced pandas",
+   "children": [
+    {
+     "id": "x_pandas_copy_on_write",
+     "name": "Copy-on-write semantics in pandas",
+     "requires": [
+      "pandas_dataframes"
+     ]
+    },
+    {
+     "id": "x_pandas_arrow_dtypes",
+     "name": "Arrow-backed data types in pandas",
+     "requires": [
+      "x_pandas_categorical_nullable"
+     ]
+    },
+    {
+     "id": "x_pandas_larger_than_memory",
+     "name": "Processing datasets larger than memory",
+     "requires": [
+      "pandas_dataframes"
+     ]
+    },
+    {
+     "id": "x_pandas_sparse_structures",
+     "name": "Sparse data structures in pandas",
+     "requires": [
+      "pandas_dataframes"
+     ]
+    },
+    {
+     "id": "x_pandas_rolling_windows",
+     "name": "Rolling window operations in pandas",
+     "requires": [
+      "x_pandas_time_series"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_predictive_modelling_practice",
+   "name": "Predictive modelling in practice",
+   "children": [
+    {
+     "id": "x_baseline_prediction_model",
+     "name": "Building a baseline prediction model",
+     "requires": [
+      "ds_model_evaluation"
+     ]
+    },
+    {
+     "id": "x_forecasting_from_polls",
+     "name": "Forecasting from polling data",
+     "requires": [
+      "x_baseline_prediction_model",
+      "da_forecast_accuracy"
+     ]
+    },
+    {
+     "id": "x_azure_ml_training",
+     "name": "Training models with the Azure ML SDK",
+     "requires": [
+      "scikit_learn_workflow"
+     ]
+    },
+    {
+     "id": "x_low_code_automl",
+     "name": "Low-code automated machine learning on cloud",
+     "requires": [
+      "scikit_learn_workflow"
+     ]
+    }
+   ]
+  }
+ ]
+}

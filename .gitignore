@@ -8,25 +8,38 @@
 .bias-local
 .coach-local.yaml
 
+# the model door's local cache and call log (prompts can hold institute text): never commit
+prototype/data/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# from wbs/4.1 (tech-1): raw sources, pipeline work files and private tables, never committed
 # pipeline intermediates (OCR output, chunks): never commit
 work/
-__pycache__/
-
 # raw source files (exam papers, notes, rules), the scraped open courseware corpus and its source archives
 # (13.5 GB + 8.5 GB), and local setup notes: never commit
 Internal Scrapped Data/
 External Scrapped Data/
 External Scrapped Data (source archives)/
 docs/SETUP-windows.md
-
 # real course code -> alias table: internal, never committed (share it privately; pipeline/codes.py)
 pipeline/course_aliases.json
 # reading material: other people's papers, not ours to ship
 kg/*.pdf
-
-
 # private source manifests: real institute-named hosts and snapshots (brain constraints.data.institute)
 docs/sources/private/
+# prototype 1 (T022): local envs, builds and pulled data
+.venv/
+node_modules/
+.next/
+prototype/data/
+prototype/*.log
+funda_planner.egg-info/
+
+# local-only notes (over the docs size limit)
+local/
 
 # new-data audit (Dec 2026): the 10 GB zip, its extract, the unused-file links and the reports: never commit
 Data_*.zip

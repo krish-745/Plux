@@ -1,0 +1,57 @@
+{
+ "course": {
+  "id": "x_links_hackerrank",
+  "name": "hackerrank (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:hackerrank"
+ },
+ "resources": [
+  {
+   "id": "r_073c3aa69030",
+   "title": "HackerRank Python practice track",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://www.hackerrank.com/domains/python",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c55b11275fe",
+   "title": "HackerRank SQL practice track",
+   "role": "platform",
+   "ord": 0,
+   "url": "https://www.hackerrank.com/domains/sql",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "sql_select_where",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_joins",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_aggregation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

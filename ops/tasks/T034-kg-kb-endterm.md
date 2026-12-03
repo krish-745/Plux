@@ -7,7 +7,7 @@ stream: 4
 feeds: [2, 3, 5, 6]
 assigned_by: product-lead
 links: [R-351, R-354, R-363, R-365, R-366, R-367, R-368, R-369, R-378, KG-07, KG-09, Q-EDGES, T041]
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 # T034: The knowledge graph and base for six deep goals
 
@@ -70,3 +70,32 @@ updated: 2026-11-29
 - The campus seed passes the anonymity check.
 
 **Not in scope:** new-course processing (on hold), the planner (stream 5), and Studio's interface (T039).
+
+## Notes
+
+- 2026-11-30 (tech-1): **A.1 done except G6.** Vectors at 768 ship on `wbs/4.1-knowledge-graphs` (197f18a7) as plain JSON in `seed_data/vectors/text-embedding-3-large@768/`, tagged with model and dimension; the seed is plain JSON in `seed_data/kg/` (40.5 MB with vectors under 0.25 GB, well inside 2 GB). The bake-off and I-405 at 768 sit next to the 256 numbers in I-405. Left: re-tune G6's duplicate threshold at 768.
+- 2026-11-30 (tech-1): **A.3:** the 438 broken goal edges and 84 goal skills in no graph are 0 and 0 in today's seed (the counts came from the 2026-11-19 seed cb07478). The D016 vs D018 skill size question is still open with the tech lead.
+- 2026-11-30 (tech-1): **B.8 and B.9, skills only.** From the map's cards: founder Market sizing (top-down, bottom-up, sanity check; refs TAM/SAM/SOM), design UX research (4), accessibility (+3) and agent experience (5). Founder 69 to 72 skills, design 71 to 83 (d70329ca, in the seed at 197f18a7). Material, tagging and questions wait for T041's hand-off.
+- 2026-11-30 (tech-1): `scripts/anonymity-check.sh` now reads the seed (plain JSON). An ME note's paper author line and an Econ OCR typo were fixed. It still flags "flourishing" in four Econ notes, a team first name inside an ordinary word; the check is left as it is for now.
+- 2026-11-30 (tech-1): **B.7 Quant goal.** `goal_quant` in the cs graph (D016: Quant reuses CS maths): 240 skills, 229 rated from existing cs and common skills plus 11 new under Mental arithmetic, Estimation, Market making, and Options and betting (55233b48).
+- 2026-11-30 (tech-1): **V6 corpus loaded.** T041's deep-goal resources are tagged into the graphs: founder +27, design +80, cs +156 (OCW 18.05 and 6.041SC learn and practice, Lane statistics, higher-studies books). The 593 OCW exercises are practice resources, not graded questions, per the source map. 288 new rows embedded at 768, 25,426 vectors (55233b48).
+- 2026-11-30 (tech-1): **UPSC held.** No UPSC material is loaded until its licence is cleared; item 10 waits.
+- 2026-11-30 (tech-1): **Q-FAMILY question bank.** `bank/` (spec `bank/SPEC.md`): code writes each stem and computes each key, no model calls. 564 items: probability 150, statistics 90, sequences 60, mental maths 120, options and Kelly 104, estimation 40 (World Bank WDI figures, CC BY 4.0, attribution stored per item). mcq and numeric, every key cross-checked by a second method, 2+ items per band per skill. They load into the cs graph as source `generated`, testing 20 Quant skills; migration 014 adds `kg_answer_grading` (tolerance, distractor reasons, data source). On 4.1 at ee9bf6c1. Raw difficulty is being re-scored per item (it was one value per band); calibration from real answers replaces it later (MOD-02).
+
+## PRD v2 delivery check
+
+**Graph readiness, depth and safe campus seed**
+
+**Rows:** R-230 R-234 R-354 R-363 R-365 R-366 R-367 R-368 R-369. **Owner:** tech-1; stream 3 extracts campus data, product lead signs declared goal depth.
+- Goal/boundary: recommended routes reflect reviewed edges, priced electives, and what the bank can check. Reuse T006/T015/T019/T041, the 16 frozen cards, graph reconciliation `e2ee53fa` and `kg/gates/` artifacts. Code loads and counts; humans verify edges/licences; model judgements alone don't authorize a release.
+- Paths/base: `kg/*`, `seed_data/*`, `bank/*`; each build track in T034 can deliver independently; consume T041 manifest and T057 trusted-bank projection; runtime/UI consume only typed seed. Campus data comes through tech-3's T034 §C handoff, not through a new fetch.
+- Check B→S+H: run `pytest kg/gates/test_g_edge.py kg/gates/test_g_tag.py` on reconciliation, then verify 45/50 direct requires per programme and 18/20 tag gate where applicable on exact seed; proposed edges do not drive gated UI until reviewed. Compute fixed goal-card denominators, ≥90% anchored skills; compare CSE elective coverage, ME→AI and Econ against graph counts (skill threshold 0.7 when applicable). Check Quant families against enumeration and actual mock; Designer/Founder/GATE label Deep only after KG-02 and ≥80% graded-card bar; Founder needs real evidence beyond 8/12 from lint. Verify UPSC negative marking against sourced format, no paper copy; GRE/SOP, approved neutral faculty match. Scan uncompressed campus seed; planted literal-name marker fails. A missing mock, missing card or proposed edge cannot be hidden by an overall average.
+- Handoff: Data/Mastery. Per-route manifests with goal-depth gaps, graph/bank SHAs and reviewed/unreviewed splits; unblock T070, T071, T072, T093. Fallback: run link-only and code-only fixtures without touching unavailable sources.
+
+## v34 academic-question recovery
+
+Run `python -m evals data_quality --out-dir <output-dir>` on the candidate being repaired. Open `data_quality.json` and read `evidence.question_followup.pyq_review_records` for the exact items and their source locators. The starting queues at `2086d6b0` are 126 objective past-paper items with a structurally valid unverified key, 422 with a key-only structural error and 698 with missing figure or setup. The audit classifies missing context first and orders each queue by core course and known exam year. Use its graph and programme fields for the branch handoff. Preserve the question ID, source hash and item locator. Record official or independently derived key evidence and restore the original figure or preceding part only where the source allows that use. Keep unresolved items proposed. Report candidates, verified recoveries, held items and the resulting branch coverage on the same seed. See T047 for new goal exercises and T057 for release proof.
+
+## v37 academic recovery
+
+The 126 objective items with a stored key received two blind solves. The review passed 88, disagreed with six keys, found eight prompts that need review and returned no verdict on 24. The source crosswalk found exact originals for 286 of the initial 1,246 queued items. The release integrates the checked prompt receipts, the context review, 115 exam years from six exact PDF matches, and five numeric key normalizations. The five keep proposed trust pending the required blind-solve receipts. The current queues contain 418 key-only failures, 688 missing-context items and 43 unverified objective keys. The status and source locator remain in the audit for each unresolved item.

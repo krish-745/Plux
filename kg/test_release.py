@@ -12,6 +12,16 @@ def test_manifest_is_stable_and_matches_the_latest_release():
     assert json.loads(last.read_text(encoding="utf-8"))["bank_sha"] == a["bank_sha"], "seeds changed: run build.py --release"
 
 
+def test_source_metadata_changes_the_bank_sha(tmp_path):
+    folder = tmp_path / "cs"
+    folder.mkdir()
+    sources = folder / "kg_question_sources.json"
+    sources.write_text('[{"question_id":"q1","year":2020}]', encoding="utf-8")
+    original = release.bank_sha(["cs"], tmp_path)
+    sources.write_text('[{"question_id":"q1","year":2021}]', encoding="utf-8")
+    assert release.bank_sha(["cs"], tmp_path) != original
+
+
 def test_tiers_follow_the_gates():
     m = release.manifest(1)
     total = sum(r["items"] for g in m["counts"].values() for r in g)
@@ -19,6 +29,50 @@ def test_tiers_follow_the_gates():
     assert m["tiers"]["machine-checked"] <= m["gates"]["G1"]["pass"]
     assert all(r["tier"] == "proposed" for g in m["counts"].values() for r in g if r["format"] not in release.OBJECTIVE)
     assert all(0 <= x["share"] <= 1 for x in m["go_no_go"]["goals"])
+
+
+def test_goal_coverage_counts_questions_owned_by_common(tmp_path, monkeypatch):
+    for graph in ("common", "cs", "design"):
+        (tmp_path / graph).mkdir()
+    common_questions = [
+        {"id": f"q{i}", "source": "generated", "format": "numeric", "question_text": "q", "stem_id": None}
+        for i in range(3)
+    ]
+    tables = {
+        ("common", "kg_questions"): common_questions,
+        ("common", "kg_edges"): [{"type": "tests", "src": q["id"], "dst": "shared"} for q in common_questions],
+        ("cs", "kg_goals"): [{"id": "cs_goal"}],
+        ("cs", "kg_edges"): [{"type": "needs", "src": "cs_goal", "dst": "shared", "w": 1}],
+        ("design", "kg_goals"): [{"id": "design_goal"}],
+        ("design", "kg_edges"): [{"type": "needs", "src": "design_goal", "dst": "shared", "w": 1}],
+    }
+    monkeypatch.setattr(release, "SEED", tmp_path)
+    monkeypatch.setattr(release, "read", lambda graph, table: tables.get((graph, table), []))
+    monkeypatch.setattr(release, "judge", lambda graph: (
+        (q, [], True, False, "machine-checked") for q in tables.get((graph, "kg_questions"), [])
+    ))
+    goals = release.manifest(1)["go_no_go"]["goals"]
+    assert {goal["goal"]: goal["units_with_3_machine_checked"] for goal in goals} == {
+        "cs_goal": 1, "design_goal": 0,
+    }
+
+
+def test_disputed_keys_are_listed_in_the_manifest_and_stamped_as_unservable():
+    from unittest.mock import MagicMock
+
+    import load_pg
+
+    manifest = release.manifest(39)
+    quarantined = release.g3_serving_quarantine()
+    assert len(quarantined) == 9
+    assert quarantined <= set(manifest["g3_receipts"]["quarantined_item_ids"])
+
+    conn = MagicMock()
+    load_pg.stamp(conn, load_pg.SEED_ORDER)
+    updates = conn.cursor.return_value.__enter__.return_value.executemany.call_args.args[1]
+    assert {row[4]: row[:2] for row in updates if row[4] in quarantined} == dict.fromkeys(
+        quarantined, ("proposed", True)
+    )
 
 
 def test_bands_frozen_when_items_are_added(monkeypatch):
@@ -34,3 +88,4 @@ def test_bands_frozen_when_items_are_added(monkeypatch):
     after = load_pg.frozen_ranks(raw)
     assert {k: after[k] for k in old} == {k: before[k] for k in old} == old
     assert all(1 <= after[f"new_{i}"] <= 10 for i in range(100))
+    assert load_pg.frozen_ranks({}, include_unrated=True) == bands

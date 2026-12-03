@@ -1329,7 +1329,7 @@
    "number": "39",
    "marks": 4,
    "paper_marks": 180,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"

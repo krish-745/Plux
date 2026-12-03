@@ -1,0 +1,49 @@
+{
+ "course": {
+  "id": "x_distill_post_circuits_zoom_in",
+  "name": "Distill: circuits zoom in",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--circuits-zoom-in"
+ },
+ "resources": [
+  {
+   "id": "r_2715dd26ba9f",
+   "title": "index template",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/distillpub/post--circuits-zoom-in/blob/21b6bfa581eff44187d9f7a6375e380537f54c91/index_template.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2715dd26ba9f",
+   "covers": [
+    {
+     "skill": "x_circuits_reverse_engineering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c812d1f67344",
+   "title": "index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/distillpub/post--circuits-zoom-in/blob/21b6bfa581eff44187d9f7a6375e380537f54c91/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c812d1f67344",
+   "covers": [
+    {
+     "skill": "x_circuits_reverse_engineering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

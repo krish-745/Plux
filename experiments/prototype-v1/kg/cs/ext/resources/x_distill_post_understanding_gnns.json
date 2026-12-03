@@ -1,0 +1,30 @@
+{
+ "course": {
+  "id": "x_distill_post_understanding_gnns",
+  "name": "Distill: understanding gnns",
+  "url": null,
+  "licence": null,
+  "item": "distill:post--understanding-gnns"
+ },
+ "resources": [
+  {
+   "id": "r_cdba11b41e9a",
+   "title": "index",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/distillpub/post--understanding-gnns/blob/917b5ea81966de18a08600a3acdb809b009ef478/public/index.html",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cdba11b41e9a",
+   "covers": [
+    {
+     "skill": "x_gnn_graph_convolutions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

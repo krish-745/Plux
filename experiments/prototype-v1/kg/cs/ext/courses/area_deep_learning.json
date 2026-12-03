@@ -1,0 +1,469 @@
+{
+ "course_id": "area_deep_learning",
+ "course_name": "Deep learning",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [
+  "deep_learning"
+ ],
+ "topics": [
+  {
+   "id": "x_interpreting_vision_networks",
+   "name": "Interpreting vision networks",
+   "children": [
+    {
+     "id": "x_feature_visualisation",
+     "name": "Feature visualisation by optimising inputs",
+     "requires": [
+      "backpropagation",
+      "cnn_architectures"
+     ]
+    },
+    {
+     "id": "x_early_vision_layers",
+     "name": "Early vision layers: edges, colour and texture",
+     "requires": [
+      "convolution_operation",
+      "edge_detection"
+     ]
+    },
+    {
+     "id": "x_deeper_vision_layers",
+     "name": "Deeper vision layers: parts and objects",
+     "requires": [
+      "x_early_vision_layers",
+      "cnn_architectures"
+     ]
+    },
+    {
+     "id": "x_activation_atlases",
+     "name": "Activation atlases and class attribution",
+     "requires": [
+      "x_feature_visualisation",
+      "clustering_segmentation"
+     ]
+    },
+    {
+     "id": "x_circuits_reverse_engineering",
+     "name": "Circuits: tracing connections between neurons",
+     "requires": [
+      "x_deeper_vision_layers",
+      "x_feature_visualisation"
+     ]
+    },
+    {
+     "id": "x_weight_visualisation",
+     "name": "Visualising weights and weight banding",
+     "requires": [
+      "cnn_architectures"
+     ]
+    },
+    {
+     "id": "x_convolution_equivariance",
+     "name": "Equivariance in convolutional networks",
+     "requires": [
+      "convolution_operation"
+     ]
+    },
+    {
+     "id": "x_saliency_attribution",
+     "name": "Saliency maps and gradient attribution",
+     "requires": [
+      "backpropagation"
+     ]
+    },
+    {
+     "id": "x_integrated_gradients",
+     "name": "Integrated gradients and baselines",
+     "requires": [
+      "x_saliency_attribution"
+     ]
+    },
+    {
+     "id": "x_saliency_sanity_checks",
+     "name": "Sanity checks for saliency methods",
+     "requires": [
+      "x_saliency_attribution"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_robustness_and_data",
+   "name": "Robustness and data quality",
+   "children": [
+    {
+     "id": "x_adversarial_examples",
+     "name": "Adversarial examples and perturbation attacks",
+     "requires": [
+      "backpropagation",
+      "loss_functions"
+     ]
+    },
+    {
+     "id": "x_non_robust_features",
+     "name": "Robust and non-robust features",
+     "requires": [
+      "x_adversarial_examples"
+     ]
+    },
+    {
+     "id": "x_label_noise_learning",
+     "name": "Learning from mislabelled data",
+     "requires": [
+      "loss_functions"
+     ]
+    },
+    {
+     "id": "x_out_of_distribution_generalisation",
+     "name": "Out-of-distribution generalisation",
+     "requires": [
+      "data_augmentation"
+     ]
+    },
+    {
+     "id": "x_dataset_annotation_curation",
+     "name": "Dataset annotation and curation"
+    }
+   ]
+  },
+  {
+   "id": "x_gaussian_processes",
+   "name": "Gaussian processes",
+   "children": [
+    {
+     "id": "x_gp_priors_over_functions",
+     "name": "Gaussian process priors over functions",
+     "requires": [
+      "x_probability_bayes"
+     ]
+    },
+    {
+     "id": "x_gp_regression_posterior",
+     "name": "Gaussian process regression and posterior inference",
+     "requires": [
+      "x_gp_priors_over_functions",
+      "least_squares_normal_equation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_deep_learning_tooling",
+   "name": "Deep learning frameworks and tooling",
+   "children": [
+    {
+     "id": "x_gpu_computation",
+     "name": "Running computation on GPUs"
+    },
+    {
+     "id": "x_autograd_leaf_tensors",
+     "name": "Autograd: leaf and non-leaf tensors",
+     "requires": [
+      "computational_graphs"
+     ]
+    },
+    {
+     "id": "x_custom_autograd_functions",
+     "name": "Custom autograd functions and double backward",
+     "requires": [
+      "x_autograd_leaf_tensors"
+     ]
+    },
+    {
+     "id": "x_custom_layers_modules",
+     "name": "Custom layers and model modules",
+     "requires": [
+      "mlp_architecture"
+     ]
+    },
+    {
+     "id": "x_parameter_initialisation",
+     "name": "Managing parameters and lazy initialisation",
+     "requires": [
+      "x_custom_layers_modules",
+      "vanishing_exploding_gradients"
+     ]
+    },
+    {
+     "id": "x_checkpoint_saving_loading",
+     "name": "Saving and loading models and checkpoints",
+     "requires": [
+      "x_custom_layers_modules"
+     ]
+    },
+    {
+     "id": "x_profiling_time_memory",
+     "name": "Profiling time and memory costs",
+     "requires": [
+      "x_gpu_computation"
+     ]
+    },
+    {
+     "id": "x_torch_compile",
+     "name": "Compiling models with torch.compile",
+     "requires": [
+      "computational_graphs"
+     ]
+    },
+    {
+     "id": "x_tensorboard_training",
+     "name": "Visualising training with TensorBoard"
+    }
+   ]
+  },
+  {
+   "id": "x_distributed_training",
+   "name": "Distributed training",
+   "children": [
+    {
+     "id": "x_data_parallel_gpus",
+     "name": "Data-parallel training across GPUs",
+     "requires": [
+      "x_gpu_computation"
+     ]
+    },
+    {
+     "id": "x_collective_communication",
+     "name": "Collective communication primitives (all-reduce)",
+     "requires": [
+      "x_data_parallel_gpus"
+     ]
+    },
+    {
+     "id": "x_distributed_data_parallel",
+     "name": "Distributed data-parallel (DDP) training",
+     "requires": [
+      "x_collective_communication"
+     ]
+    },
+    {
+     "id": "x_fully_sharded_training",
+     "name": "Fully sharded data-parallel (FSDP) training",
+     "requires": [
+      "x_distributed_data_parallel"
+     ]
+    },
+    {
+     "id": "x_tensor_pipeline_parallelism",
+     "name": "Tensor and pipeline parallelism",
+     "requires": [
+      "x_collective_communication"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_hyperparameter_experiments",
+   "name": "Hyperparameter tuning and experiments",
+   "children": [
+    {
+     "id": "x_hyperparameter_search",
+     "name": "Hyperparameter search: random and grid",
+     "requires": [
+      "lr_schedules"
+     ]
+    },
+    {
+     "id": "x_successive_halving",
+     "name": "Successive halving and early stopping in search",
+     "requires": [
+      "x_hyperparameter_search",
+      "early_stopping"
+     ]
+    },
+    {
+     "id": "x_statistical_significance",
+     "name": "Statistical significance of model results",
+     "requires": [
+      "x_probability_bayes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_recommender_systems",
+   "name": "Recommender systems",
+   "children": [
+    {
+     "id": "x_recsys_overview",
+     "name": "Recommender system goals and overview"
+    },
+    {
+     "id": "x_matrix_factorisation",
+     "name": "Matrix factorisation for recommendation",
+     "requires": [
+      "x_recsys_overview",
+      "linear_regression_gradient_descent"
+     ]
+    },
+    {
+     "id": "x_implicit_feedback_ranking",
+     "name": "Implicit feedback and personalised ranking",
+     "requires": [
+      "x_matrix_factorisation"
+     ]
+    },
+    {
+     "id": "x_factorization_machines",
+     "name": "Factorisation machines and click-through prediction",
+     "requires": [
+      "x_matrix_factorisation"
+     ]
+    },
+    {
+     "id": "x_neural_collaborative_filtering",
+     "name": "Neural collaborative filtering",
+     "requires": [
+      "x_matrix_factorisation",
+      "mlp_architecture"
+     ]
+    },
+    {
+     "id": "x_sequence_aware_recommendation",
+     "name": "Sequence-aware recommendation",
+     "requires": [
+      "x_recsys_overview",
+      "lstm"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_language_model_practice",
+   "name": "Language model practice",
+   "children": [
+    {
+     "id": "x_model_hub_sharing",
+     "name": "Sharing models on a hub and writing model cards",
+     "requires": [
+      "transformer_blocks"
+     ]
+    },
+    {
+     "id": "x_text_dataset_building",
+     "name": "Building custom text datasets",
+     "requires": [
+      "tokenization_bpe"
+     ]
+    },
+    {
+     "id": "x_padding_attention_masks",
+     "name": "Padding and attention masks in batches",
+     "requires": [
+      "self_attention"
+     ]
+    },
+    {
+     "id": "x_masked_lm_pretraining",
+     "name": "Masked language model pretraining",
+     "requires": [
+      "transformer_blocks"
+     ]
+    },
+    {
+     "id": "x_chat_template_formatting",
+     "name": "Chat templates for instruction-tuned models",
+     "requires": [
+      "llm_finetuning"
+     ]
+    },
+    {
+     "id": "x_llm_benchmark_evaluation",
+     "name": "Evaluating language models on benchmarks",
+     "requires": [
+      "x_statistical_significance",
+      "prompt_engineering"
+     ]
+    },
+    {
+     "id": "x_llm_inference_serving",
+     "name": "LLM inference serving and deployment",
+     "requires": [
+      "decoder_only_transformer"
+     ]
+    },
+    {
+     "id": "x_grpo_policy_optimisation",
+     "name": "Group relative policy optimisation",
+     "requires": [
+      "llm_finetuning",
+      "mdp_basics"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_generative_and_representation",
+   "name": "Generative models and representation learning",
+   "children": [
+    {
+     "id": "x_ca_local_update_rules",
+     "name": "Neural cellular automata: local update rules",
+     "requires": [
+      "convolution_operation"
+     ]
+    },
+    {
+     "id": "x_ca_training_by_regeneration",
+     "name": "Training cellular automata by regeneration",
+     "requires": [
+      "backpropagation",
+      "x_ca_local_update_rules"
+     ]
+    },
+    {
+     "id": "x_contrastive_representation_learning",
+     "name": "Similarity-based contrastive representation learning",
+     "requires": [
+      "loss_functions"
+     ]
+    },
+    {
+     "id": "x_neural_scaling_laws",
+     "name": "Neural scaling laws",
+     "requires": [
+      "x_validating_model_fits"
+     ]
+    },
+    {
+     "id": "x_approximate_inference_deep_learning",
+     "name": "Approximate inference for deep networks",
+     "requires": [
+      "elbo"
+     ]
+    },
+    {
+     "id": "x_conditional_generative_models",
+     "name": "Conditional generative models",
+     "requires": [
+      "generative_vs_discriminative",
+      "vae_variants"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x_graph_neural_networks",
+   "name": "Graph neural networks",
+   "children": [
+    {
+     "id": "x_gnn_message_passing",
+     "name": "Graph neural networks and message passing",
+     "requires": [
+      "mlp_architecture"
+     ]
+    },
+    {
+     "id": "x_gnn_graph_convolutions",
+     "name": "Graph convolutions in GNNs",
+     "requires": [
+      "x_gnn_message_passing"
+     ]
+    }
+   ]
+  }
+ ]
+}

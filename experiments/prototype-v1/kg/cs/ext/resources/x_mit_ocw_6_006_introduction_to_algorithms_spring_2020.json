@@ -1,0 +1,2256 @@
+{
+ "course": {
+  "id": "x_mit_ocw_6_006_introduction_to_algorithms_spring_2020",
+  "name": "Introduction to Algorithms",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:6-006-introduction-to-algorithms-spring-2020"
+ },
+ "resources": [
+  {
+   "id": "r_649a9bb211e2",
+   "title": "Introduction to Algorithms: Problem Session 8",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=UuxR0NCkg0k",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f2f9c1ce1b6",
+   "title": "Lecture 1: Introduction",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8f2f9c1ce1b6",
+   "covers": [
+    {
+     "skill": "algorithm_specification",
+     "w": 0.6
+    },
+    {
+     "skill": "big_o",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c1395e3cfbb",
+   "title": "Recitation 1",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r01/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0c1395e3cfbb",
+   "covers": [
+    {
+     "skill": "algorithm_specification",
+     "w": 0.6
+    },
+    {
+     "skill": "big_o",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cdb1ae863d20",
+   "title": "Introduction to Algorithms: Lecture 1: Algorithms and Computation",
+   "role": "video",
+   "ord": 5,
+   "url": "https://www.youtube.com/watch?v=ZA-tUyM_y7s",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "algorithm_specification",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b51140a7142",
+   "title": "Introduction to Algorithms: Problem Session 1 captions",
+   "role": "video",
+   "ord": 6,
+   "url": "https://www.youtube.com/watch?v=IPSaG9RRc-k",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.6
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e93ac2e86ce4",
+   "title": "Problem Session 1",
+   "role": "practice",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e93ac2e86ce4",
+   "covers": [
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.5
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "solution_sha256": "b418d0e4795d3762fced7bbe8e09c7f105d4cf45a878fdf455151369dd860c5d"
+  },
+  {
+   "id": "r_8a4659725b3f",
+   "title": "Lecture 2: Data Structures",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8a4659725b3f",
+   "covers": [
+    {
+     "skill": "adt_interface_vs_implementation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d2d1de82e873",
+   "title": "Recitation 2",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r02/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d2d1de82e873",
+   "covers": [
+    {
+     "skill": "adt_interface_vs_implementation",
+     "w": 0.4
+    },
+    {
+     "skill": "array_vs_linked_list",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5b3bf69d4a5",
+   "title": "Introduction to Algorithms: Lecture 2: Data Structures and Dynamic Arrays",
+   "role": "video",
+   "ord": 11,
+   "url": "https://www.youtube.com/watch?v=CHhwJjR0mZA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "adt_interface_vs_implementation",
+     "w": 0.6
+    },
+    {
+     "skill": "array_vs_linked_list",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43bb65068e91",
+   "title": "Introduction to Algorithms: Problem Session 2 captions",
+   "role": "video",
+   "ord": 12,
+   "url": "https://www.youtube.com/watch?v=KlQiwkhLBg0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "queue_operations",
+     "w": 0.3
+    },
+    {
+     "skill": "recurrence_from_code",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_855f6ec62242",
+   "title": "Problem Session 2",
+   "role": "practice",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_855f6ec62242",
+   "covers": [
+    {
+     "skill": "recursion_tree_method",
+     "w": 0.5
+    },
+    {
+     "skill": "master_theorem",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "solution_sha256": "e1a82b219cc9c9e25bf00e517a8944769eec73861b2d760e7e908bc14d79d76e"
+  },
+  {
+   "id": "r_d1286329a378",
+   "title": "Lecture 3: Sorting",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d1286329a378",
+   "covers": [
+    {
+     "skill": "merge_sort",
+     "w": 0.4
+    },
+    {
+     "skill": "insertion_sort",
+     "w": 0.3
+    },
+    {
+     "skill": "selection_sort",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e767e65d662",
+   "title": "Recitation 3",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r03/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2e767e65d662",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.5
+    },
+    {
+     "skill": "array_vs_linked_list",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ece8c352eb35",
+   "title": "Introduction to Algorithms: Lecture 3: Sets and Sorting",
+   "role": "video",
+   "ord": 17,
+   "url": "https://www.youtube.com/watch?v=oS9aPzUNG-s",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "adt_interface_vs_implementation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2614a0d555e6",
+   "title": "Introduction to Algorithms: Problem Session 3 captions",
+   "role": "video",
+   "ord": 18,
+   "url": "https://www.youtube.com/watch?v=g0bXSXuLVb0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hash_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "separate_chaining",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c61841dcfce",
+   "title": "Problem Session 3",
+   "role": "practice",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0c61841dcfce",
+   "covers": [
+    {
+     "skill": "separate_chaining",
+     "w": 0.5
+    },
+    {
+     "skill": "hash_functions",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "solution_sha256": "e395e2e33d3dcf525411a7de21ccdd4cd0367640c92b7e1fd3b153bff7135117"
+  },
+  {
+   "id": "r_cbc9a669f00c",
+   "title": "Lecture 4: Hashing",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cbc9a669f00c",
+   "covers": [
+    {
+     "skill": "hash_functions",
+     "w": 0.5
+    },
+    {
+     "skill": "separate_chaining",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f8a70c58da0",
+   "title": "Recitation 4",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r04/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0f8a70c58da0",
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1a04397dd2f3",
+   "title": "Introduction to Algorithms: Lecture 4: Hashing",
+   "role": "video",
+   "ord": 23,
+   "url": "https://www.youtube.com/watch?v=Nu8YGneFCWE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "binary_search",
+     "w": 0.4
+    },
+    {
+     "skill": "hash_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_467a1993fe58",
+   "title": "Introduction to Algorithms: Problem Session 4 captions",
+   "role": "video",
+   "ord": 24,
+   "url": "https://www.youtube.com/watch?v=MAyraVVYB64",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "binary_tree_representation",
+     "w": 0.4
+    },
+    {
+     "skill": "binary_heap",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d64fdeace3be",
+   "title": "Problem Session 4",
+   "role": "practice",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d64fdeace3be",
+   "covers": [
+    {
+     "skill": "avl_insert_delete",
+     "w": 0.5
+    },
+    {
+     "skill": "avl_rotations",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "solution_sha256": "92a69a25b4ebd727755082fef5118dafd470b0d085a1deb5fe74e7080a6c1572"
+  },
+  {
+   "id": "r_21b2a6d0fb0a",
+   "title": "Lecture 5: Linear Sorting",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_21b2a6d0fb0a",
+   "covers": [
+    {
+     "skill": "counting_sort",
+     "w": 0.4
+    },
+    {
+     "skill": "comparison_sort_lower_bound",
+     "w": 0.3
+    },
+    {
+     "skill": "hash_functions",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d20e8f1664eb",
+   "title": "Recitation 5",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r05/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d20e8f1664eb",
+   "covers": [
+    {
+     "skill": "comparison_sort_lower_bound",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b70309297849",
+   "title": "Introduction to Algorithms: Lecture 5: Linear Sorting",
+   "role": "video",
+   "ord": 29,
+   "url": "https://www.youtube.com/watch?v=yndgIDO0zQQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "comparison_sort_lower_bound",
+     "w": 0.4
+    },
+    {
+     "skill": "counting_sort",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0d7e460d7df8",
+   "title": "Introduction to Algorithms: Problem Session 5",
+   "role": "video",
+   "ord": 30,
+   "url": "https://www.youtube.com/watch?v=ZLdooNwP7Pw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "graph_terminology",
+     "w": 0.3
+    },
+    {
+     "skill": "bfs",
+     "w": 0.3
+    },
+    {
+     "skill": "dfs",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e02a4f853d40",
+   "title": "Problem Session 5",
+   "role": "practice",
+   "ord": 31,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e02a4f853d40",
+   "covers": [
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.4
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "solution_sha256": "7b8a469a6fea49d6369b3650c25efbf32bcab3231069afc0217e8f80b09cdb94"
+  },
+  {
+   "id": "r_b296cb999a10",
+   "title": "Lecture 6: Binary Trees, Part 1",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b296cb999a10",
+   "covers": [
+    {
+     "skill": "binary_tree_representation",
+     "w": 0.6
+    },
+    {
+     "skill": "tree_terminology",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6edc3510c48c",
+   "title": "Recitation 6",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r06/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6edc3510c48c",
+   "covers": [
+    {
+     "skill": "binary_tree_representation",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e0c535950cc7",
+   "title": "Introduction to Algorithms: Lecture 6: Binary Trees, Part 1",
+   "role": "video",
+   "ord": 35,
+   "url": "https://www.youtube.com/watch?v=76dhtgZt38A",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "binary_tree_representation",
+     "w": 0.5
+    },
+    {
+     "skill": "bst_search_insert",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a074644d6dba",
+   "title": "Problem Session 6",
+   "role": "practice",
+   "ord": 36,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a074644d6dba",
+   "covers": [
+    {
+     "skill": "topological_sort",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "solution_sha256": "bde04affbc8d4d9a060b3e842beb1d5e29d726ac7c7bce04b2c342a9a68399e9"
+  },
+  {
+   "id": "r_8c0248bb206f",
+   "title": "Lecture 7: Binary Trees, Part 2: AVL",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8c0248bb206f",
+   "covers": [
+    {
+     "skill": "avl_rotations",
+     "w": 0.4
+    },
+    {
+     "skill": "avl_insert_delete",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce306d568dcd",
+   "title": "Recitation 7",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r07/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ce306d568dcd",
+   "covers": [
+    {
+     "skill": "avl_insert_delete",
+     "w": 0.4
+    },
+    {
+     "skill": "avl_rotations",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb7969da3ae4",
+   "title": "Introduction to Algorithms: Lecture 7: Binary Trees, Part 2: AVL",
+   "role": "video",
+   "ord": 40,
+   "url": "https://www.youtube.com/watch?v=U1JYwHcFfso",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "tree_terminology",
+     "w": 0.5
+    },
+    {
+     "skill": "avl_insert_delete",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce0f5f3e97b6",
+   "title": "Problem Session 7 (transcript)",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_04_07_problem_session_7_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ce0f5f3e97b6",
+   "covers": [
+    {
+     "skill": "dijkstra",
+     "w": 0.4
+    },
+    {
+     "skill": "floyd_warshall",
+     "w": 0.3
+    },
+    {
+     "skill": "bellman_ford",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b34bdb976cf",
+   "title": "Problem Session 7",
+   "role": "practice",
+   "ord": 42,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5b34bdb976cf",
+   "covers": [
+    {
+     "skill": "dijkstra",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "solution_sha256": "f9ebaf2c92199a20bbc8e0eb2a7f2e6978efef3e47803742ec51fc6bcdf5b823"
+  },
+  {
+   "id": "r_e9a6cdd3ec69",
+   "title": "Lecture 8: Binary Heaps",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e9a6cdd3ec69",
+   "covers": [
+    {
+     "skill": "binary_heap",
+     "w": 0.6
+    },
+    {
+     "skill": "priority_queue_adt",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_22e08dfecc0a",
+   "title": "Recitation 8",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r08/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_22e08dfecc0a",
+   "covers": [
+    {
+     "skill": "priority_queue_adt",
+     "w": 0.5
+    },
+    {
+     "skill": "heap_sort",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7afb5ff63920",
+   "title": "Introduction to Algorithms: Lecture 8: Binary Heaps",
+   "role": "video",
+   "ord": 46,
+   "url": "https://www.youtube.com/watch?v=Xnpo1atN-Iw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "priority_queue_adt",
+     "w": 0.4
+    },
+    {
+     "skill": "binary_heap",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f80481bd77dd",
+   "title": "Problem Session 8 (transcript)",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_04_17_problem_session_8_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f80481bd77dd",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.5
+    },
+    {
+     "skill": "memoization_vs_tabulation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0deb62481570",
+   "title": "Problem Session 8",
+   "role": "practice",
+   "ord": 48,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0deb62481570",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "solution_sha256": "fed31f860e589f4fadce556ca90780ee788af9b4e33b0f6040b3a99307029afe"
+  },
+  {
+   "id": "r_db45282ccf19",
+   "title": "Lecture 9: Breadth-First Search",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_db45282ccf19",
+   "covers": [
+    {
+     "skill": "bfs",
+     "w": 0.5
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e1f5365299d",
+   "title": "Recitation 9",
+   "role": "teach",
+   "ord": 51,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r09/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6e1f5365299d",
+   "covers": [
+    {
+     "skill": "graph_terminology",
+     "w": 0.5
+    },
+    {
+     "skill": "graph_types",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e739c841fe8",
+   "title": "Introduction to Algorithms: Lecture 9: Breadth-First Search",
+   "role": "video",
+   "ord": 52,
+   "url": "https://www.youtube.com/watch?v=oFVYVzlvk9c",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "bfs",
+     "w": 0.4
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ba8a800ac342",
+   "title": "Problem Session 9 (transcript)",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_05_01_problem_session_9_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ba8a800ac342",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.4
+    },
+    {
+     "skill": "knapsack_01",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e874f6c6306d",
+   "title": "Problem Session 9",
+   "role": "practice",
+   "ord": 54,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_prob9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e874f6c6306d",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 0.6
+    },
+    {
+     "skill": "dp_principles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "solution_sha256": "3a75d0be09b45aef7bfe77310776c043098dd3daec0c8807b92adf067a132b85"
+  },
+  {
+   "id": "r_1130b0c7e033",
+   "title": "Lecture 10: Depth-First Search",
+   "role": "teach",
+   "ord": 56,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec10/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1130b0c7e033",
+   "covers": [
+    {
+     "skill": "dfs",
+     "w": 0.5
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5d2ef32872c6",
+   "title": "Recitation 10",
+   "role": "teach",
+   "ord": 57,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r10/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5d2ef32872c6",
+   "covers": [
+    {
+     "skill": "dfs",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_62b54674f051",
+   "title": "Introduction to Algorithms: Lecture 10: Depth-First Search",
+   "role": "video",
+   "ord": 58,
+   "url": "https://www.youtube.com/watch?v=IBfWDYSffUU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dfs",
+     "w": 0.7
+    },
+    {
+     "skill": "graph_terminology",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f5420032ed55",
+   "title": "Lecture 11: Weighted Shortest Paths",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec11/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f5420032ed55",
+   "covers": [
+    {
+     "skill": "graph_types",
+     "w": 0.5
+    },
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f779f44a1c2",
+   "title": "Recitation 11",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r11/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8f779f44a1c2",
+   "covers": [
+    {
+     "skill": "graph_types",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_73fd9c935753",
+   "title": "Introduction to Algorithms: Lecture 11: Weighted Shortest Paths",
+   "role": "video",
+   "ord": 61,
+   "url": "https://www.youtube.com/watch?v=5cF5Bgv59Sc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "bellman_ford",
+     "w": 0.4
+    },
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_90235febb335",
+   "title": "Lecture 12: Bellman-Ford",
+   "role": "teach",
+   "ord": 62,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec12/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_90235febb335",
+   "covers": [
+    {
+     "skill": "bellman_ford",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_da13e58d66ce",
+   "title": "Recitation 12",
+   "role": "teach",
+   "ord": 63,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r12/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_da13e58d66ce",
+   "covers": [
+    {
+     "skill": "bellman_ford",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9bee57158e9b",
+   "title": "Introduction to Algorithms: Lecture 12: Bellman-Ford",
+   "role": "video",
+   "ord": 64,
+   "url": "https://www.youtube.com/watch?v=f9cVS_URPc0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "bellman_ford",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ab30bcc723f",
+   "title": "Lecture 13: Dijkstra's Algorithm",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec13/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1ab30bcc723f",
+   "covers": [
+    {
+     "skill": "dijkstra",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_634bb72b0ac5",
+   "title": "Recitation 13",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r13/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_634bb72b0ac5",
+   "covers": [
+    {
+     "skill": "dijkstra",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_67adef74e0bc",
+   "title": "Introduction to Algorithms: Lecture 13: Dijkstra",
+   "role": "video",
+   "ord": 67,
+   "url": "https://www.youtube.com/watch?v=NSHizBK9JD8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dijkstra",
+     "w": 0.6
+    },
+    {
+     "skill": "bellman_ford",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_51f06b1e38f5",
+   "title": "Recitation 14",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r14/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_51f06b1e38f5",
+   "covers": [
+    {
+     "skill": "dijkstra",
+     "w": 0.3
+    },
+    {
+     "skill": "bellman_ford",
+     "w": 0.3
+    },
+    {
+     "skill": "bfs_unweighted_shortest_path",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5babcbb9a6c2",
+   "title": "Introduction to Algorithms: Lecture 14: APSP and Johnson",
+   "role": "video",
+   "ord": 70,
+   "url": "https://www.youtube.com/watch?v=EmSmaW-ud6A",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "floyd_warshall",
+     "w": 0.5
+    },
+    {
+     "skill": "bellman_ford",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4ffd3740ecac",
+   "title": "Lecture 15: Recursive Algorithms",
+   "role": "teach",
+   "ord": 71,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec15/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4ffd3740ecac",
+   "covers": [
+    {
+     "skill": "recursion_base_and_recursive_case",
+     "w": 0.5
+    },
+    {
+     "skill": "recursion_tracing",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3ceffe97f977",
+   "title": "Recitation 15",
+   "role": "teach",
+   "ord": 72,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r15/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3ceffe97f977",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.6
+    },
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d127f4acaa5a",
+   "title": "Introduction to Algorithms: Lecture 15: Dynamic Programming, Part 1: SRTBOT, Fib, DAGs, Bowling",
+   "role": "video",
+   "ord": 73,
+   "url": "https://www.youtube.com/watch?v=r4-cftqTcdI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.6
+    },
+    {
+     "skill": "memoization_vs_tabulation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_20b0853e7f19",
+   "title": "Recitation 16",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r16/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_20b0853e7f19",
+   "covers": [
+    {
+     "skill": "maximum_subarray",
+     "w": 0.6
+    },
+    {
+     "skill": "dp_principles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15cf95beedfc",
+   "title": "Introduction to Algorithms: Lecture 16: Dynamic Programming, Part 2: LCS, LIS, Coins",
+   "role": "video",
+   "ord": 75,
+   "url": "https://www.youtube.com/watch?v=KLBCUx1is2c",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.5
+    },
+    {
+     "skill": "longest_common_subsequence",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cda406f91836",
+   "title": "Lecture 16: Dynamic Programming Subproblems",
+   "role": "practice",
+   "ord": 76,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec16/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cda406f91836",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.6
+    },
+    {
+     "skill": "memoization_vs_tabulation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6e8920c63f7",
+   "title": "Lecture 17: Dynamic Programming, Part 3",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec17/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b6e8920c63f7",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.7
+    },
+    {
+     "skill": "memoization_vs_tabulation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_797c91dad88b",
+   "title": "Recitation 17",
+   "role": "teach",
+   "ord": 78,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r17/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_797c91dad88b",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8c90fb614411",
+   "title": "Introduction to Algorithms: Lecture 17: Dynamic Programming, Part 3: APSP, Parens, Piano",
+   "role": "video",
+   "ord": 79,
+   "url": "https://www.youtube.com/watch?v=TDo3r5M1LNo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.6
+    },
+    {
+     "skill": "bellman_ford",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_656c164095e3",
+   "title": "Recitation 18",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r18/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_656c164095e3",
+   "covers": [
+    {
+     "skill": "subset_sum_recursive",
+     "w": 0.6
+    },
+    {
+     "skill": "dp_principles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80ad15a14972",
+   "title": "Introduction to Algorithms: Lecture 18: Dynamic Programming, Part 4: Rods, Subset Sum, Pseudopolynomial",
+   "role": "video",
+   "ord": 83,
+   "url": "https://www.youtube.com/watch?v=i9OAOk0CUQE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.5
+    },
+    {
+     "skill": "subset_sum_recursive",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_be7e7b80c799",
+   "title": "Lecture 19: Complexity",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec19/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_be7e7b80c799",
+   "covers": [
+    {
+     "skill": "class_p",
+     "w": 0.4
+    },
+    {
+     "skill": "class_np",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ecb898389f7f",
+   "title": "Recitation 19",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_r19/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ecb898389f7f",
+   "covers": [
+    {
+     "skill": "knapsack_01",
+     "w": 0.6
+    },
+    {
+     "skill": "class_p",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea7e3b4a99eb",
+   "title": "Introduction to Algorithms: Lecture 19: Complexity",
+   "role": "video",
+   "ord": 86,
+   "url": "https://www.youtube.com/watch?v=JbafQJx1CIA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "class_p",
+     "w": 0.4
+    },
+    {
+     "skill": "class_np",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f762641b3b9",
+   "title": "Lecture 20: Course Review",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_lec20/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8f762641b3b9",
+   "covers": [
+    {
+     "skill": "class_np",
+     "w": 0.4
+    },
+    {
+     "skill": "np_hard",
+     "w": 0.3
+    },
+    {
+     "skill": "class_p",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9039ffce0ef",
+   "title": "Introduction to Algorithms: Lecture 20: Course Review",
+   "role": "video",
+   "ord": 88,
+   "url": "https://www.youtube.com/watch?v=2NMtS1ecb3o",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "big_o",
+     "w": 0.4
+    },
+    {
+     "skill": "case_analysis",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e3e9f2087238",
+   "title": "Introduction to Algorithms: Quiz 1 Review",
+   "role": "video",
+   "ord": 95,
+   "url": "https://www.youtube.com/watch?v=e98MPnMHLxE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "big_o",
+     "w": 0.4
+    },
+    {
+     "skill": "recursion_tree_method",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f76fe6eec868",
+   "title": "Introduction to Algorithms: Quiz 2 Review",
+   "role": "video",
+   "ord": 96,
+   "url": "https://www.youtube.com/watch?v=vCIa2h1C9UQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "bfs",
+     "w": 0.3
+    },
+    {
+     "skill": "dfs",
+     "w": 0.2
+    },
+    {
+     "skill": "dijkstra",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80acc9fba235",
+   "title": "Introduction to Algorithms: Quiz 3 Review",
+   "role": "video",
+   "ord": 97,
+   "url": "https://www.youtube.com/watch?v=wEKFGdo4Sck",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.7
+    },
+    {
+     "skill": "memoization_vs_tabulation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7784301c645c",
+   "title": "Problem Set 0",
+   "role": "practice",
+   "ord": 98,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps0-questions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7784301c645c",
+   "covers": [
+    {
+     "skill": "set_operations",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fc5ba3190ca",
+   "title": "Problem Set 1",
+   "role": "practice",
+   "ord": 99,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps1-questions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6fc5ba3190ca",
+   "covers": [
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.4
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    },
+    {
+     "skill": "big_theta",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_878cd27ce210",
+   "title": "Problem Set 2",
+   "role": "practice",
+   "ord": 100,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps2-questions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_878cd27ce210",
+   "covers": [
+    {
+     "skill": "master_theorem",
+     "w": 0.4
+    },
+    {
+     "skill": "recursion_tree_method",
+     "w": 0.3
+    },
+    {
+     "skill": "substitution_method",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_94e9a542acaa",
+   "title": "Problem Set 3",
+   "role": "practice",
+   "ord": 101,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps3-questions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_94e9a542acaa",
+   "covers": [
+    {
+     "skill": "separate_chaining",
+     "w": 0.5
+    },
+    {
+     "skill": "hash_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d11e8f837bda",
+   "title": "Problem Set 4",
+   "role": "practice",
+   "ord": 102,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps4-questions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d11e8f837bda",
+   "covers": [
+    {
+     "skill": "avl_rotations",
+     "w": 0.4
+    },
+    {
+     "skill": "avl_insert_delete",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a096b3d93f2b",
+   "title": "Problem Set 5",
+   "role": "practice",
+   "ord": 103,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps5_questions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a096b3d93f2b",
+   "covers": [
+    {
+     "skill": "adjacency_matrix",
+     "w": 0.5
+    },
+    {
+     "skill": "adjacency_list",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_013b65c079dc",
+   "title": "Problem Set 6",
+   "role": "practice",
+   "ord": 104,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps6_questions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_013b65c079dc",
+   "covers": [
+    {
+     "skill": "dijkstra",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a4073a882f1c",
+   "title": "Problem Set 7",
+   "role": "practice",
+   "ord": 105,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps7_questions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a4073a882f1c",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f7f78ce0a49",
+   "title": "Problem Set 8",
+   "role": "practice",
+   "ord": 106,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps8_questions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6f7f78ce0a49",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_57900c2d6383",
+   "title": "Problem Set 0 Solutions",
+   "role": "practice",
+   "ord": 107,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps0-solutions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_57900c2d6383",
+   "covers": [
+    {
+     "skill": "set_operations",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74d2c19ebd66",
+   "title": "Problem Set 1 Solutions",
+   "role": "practice",
+   "ord": 108,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps1-solutions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_74d2c19ebd66",
+   "covers": [
+    {
+     "skill": "growth_rate_ordering",
+     "w": 0.4
+    },
+    {
+     "skill": "big_o",
+     "w": 0.3
+    },
+    {
+     "skill": "big_theta",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1bc0619a61a0",
+   "title": "Problem Set 2 Solutions",
+   "role": "practice",
+   "ord": 109,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps2-solutions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1bc0619a61a0",
+   "covers": [
+    {
+     "skill": "master_theorem",
+     "w": 0.4
+    },
+    {
+     "skill": "recursion_tree_method",
+     "w": 0.3
+    },
+    {
+     "skill": "substitution_method",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_31d4089a6381",
+   "title": "Problem Set 3 Solutions",
+   "role": "practice",
+   "ord": 110,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps3-solutions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_31d4089a6381",
+   "covers": [
+    {
+     "skill": "separate_chaining",
+     "w": 0.5
+    },
+    {
+     "skill": "hash_functions",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_74cdf6ca66eb",
+   "title": "Problem Set 4 Solutions",
+   "role": "practice",
+   "ord": 111,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps4-solutions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_74cdf6ca66eb",
+   "covers": [
+    {
+     "skill": "avl_rotations",
+     "w": 0.4
+    },
+    {
+     "skill": "avl_insert_delete",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_93afaba0f49d",
+   "title": "Problem Set 5 Solutions",
+   "role": "practice",
+   "ord": 112,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps5_solutions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_93afaba0f49d",
+   "covers": [
+    {
+     "skill": "adjacency_matrix",
+     "w": 0.5
+    },
+    {
+     "skill": "adjacency_list",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a0ae3524e33",
+   "title": "Problem Set 6 Solutions",
+   "role": "practice",
+   "ord": 113,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps6_solutions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4a0ae3524e33",
+   "covers": [
+    {
+     "skill": "dijkstra",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6dd8b6cc7df6",
+   "title": "Problem Set 7 Solutions",
+   "role": "practice",
+   "ord": 114,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps7_solutions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6dd8b6cc7df6",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd48344b7dfb",
+   "title": "Problem Set 8 Solutions",
+   "role": "practice",
+   "ord": 115,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_ps8_solutions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cd48344b7dfb",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d6d5b03a6d7",
+   "title": "Quiz 1 Review",
+   "role": "practice",
+   "ord": 118,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_review1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1d6d5b03a6d7",
+   "covers": [
+    {
+     "skill": "divide_and_conquer_pattern",
+     "w": 0.3
+    },
+    {
+     "skill": "master_theorem",
+     "w": 0.2
+    },
+    {
+     "skill": "recursion_tree_method",
+     "w": 0.2
+    },
+    {
+     "skill": "brute_force",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "solution_sha256": "faed9aef267393371c2460fc09e26a39c82f6395de22bbe3aa1c4763f6694e38"
+  },
+  {
+   "id": "r_80987eb64686",
+   "title": "Quiz 2 Review",
+   "role": "practice",
+   "ord": 120,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_review2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_80987eb64686",
+   "covers": [
+    {
+     "skill": "bfs",
+     "w": 0.2
+    },
+    {
+     "skill": "dfs",
+     "w": 0.2
+    },
+    {
+     "skill": "topological_sort",
+     "w": 0.3
+    },
+    {
+     "skill": "bellman_ford",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "solution_sha256": "9f1ce467e07a3aef878e480484d0d0e9be0847420946069bc8ccf2070f9d7b89"
+  },
+  {
+   "id": "r_4d54eeb3ab2a",
+   "title": "Quiz 3 Review",
+   "role": "practice",
+   "ord": 122,
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/resources/mit6_006s20_review3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4d54eeb3ab2a",
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.6
+    },
+    {
+     "skill": "memoization_vs_tabulation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   },
+   "solution_sha256": "7d155a037ea36a8600fca18a235a005a03d23ffb2c7dc07e4e8a81f73d3c1459"
+  }
+ ]
+}

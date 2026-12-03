@@ -626,7 +626,7 @@
    "number": "4",
    "marks": 5,
    "paper_marks": 30,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"
@@ -1235,7 +1235,7 @@
    "number": "6(e)",
    "marks": 2,
    "paper_marks": 30,
-   "format": "numeric",
+   "format": "short",
    "review": {
     "status": "proposed",
     "tagged_by": "claude-sonnet"

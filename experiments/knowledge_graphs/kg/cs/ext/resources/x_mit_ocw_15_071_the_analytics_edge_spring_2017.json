@@ -1,0 +1,7657 @@
+{
+ "course": {
+  "id": "x_mit_ocw_15_071_the_analytics_edge_spring_2017",
+  "name": "The Analytics Edge",
+  "url": null,
+  "licence": null,
+  "item": "mit_ocw:15-071-the-analytics-edge-spring-2017"
+ },
+ "resources": [
+  {
+   "id": "r_062e63a590a8",
+   "title": "The Analytics Edge: Video 4: How Watson Works - Steps 1 and 2",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=_L315IjxyUM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f5fd621789e",
+   "title": "The Analytics Edge: Video 6: Summary Tables",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=B0d9FBokqvY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.6
+    },
+    {
+     "skill": "r_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_52586b6632f7",
+   "title": "The Analytics Edge: Video 2: Working with Data in R",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=oTnXMW4mx-c",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a13004eb7e4",
+   "title": "The Analytics Edge: Video 3: Data Analysis",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=jXu7NEuZED4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.5
+    },
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2b023bfbca6",
+   "title": "The Analytics Edge: Video 5: Adding Variables",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=HJGwmvpZOyI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b512c65ae01e",
+   "title": "The Analytics Edge: Video 2: Pie Charts",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=_EtlZAMQ2gc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d704a3bbb112",
+   "title": "The Analytics Edge: Video 8: Predictive Coding Today",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=_JGetImYLis",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.5
+    },
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fbd14ce3e7f7",
+   "title": "The Analytics Edge: Video 4: Creating Plots in R",
+   "role": "video",
+   "ord": 0,
+   "url": "https://www.youtube.com/watch?v=Q-nk311H-Fw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_r_visualization",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3315042dea2e",
+   "title": "The Analytics Edge: Welcome to Recitation 1",
+   "role": "video",
+   "ord": 2,
+   "url": "https://www.youtube.com/watch?v=ktGKsoTGIho",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e23df668acc3",
+   "title": "The Analytics Edge: Welcome to Recitation 2",
+   "role": "video",
+   "ord": 3,
+   "url": "https://www.youtube.com/watch?v=xAuh5VptDQ4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9262951a4f45",
+   "title": "The Analytics Edge: Welcome to Recitation 3",
+   "role": "video",
+   "ord": 4,
+   "url": "https://www.youtube.com/watch?v=VKFwl-T7Hs0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_657480f0f5a5",
+   "title": "The Analytics Edge: Welcome to Recitation 4",
+   "role": "video",
+   "ord": 5,
+   "url": "https://www.youtube.com/watch?v=WCb-_SRDzKE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.7
+    },
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3f36e51dbd01",
+   "title": "The Analytics Edge: Welcome to Recitation 5",
+   "role": "video",
+   "ord": 6,
+   "url": "https://www.youtube.com/watch?v=ww-S4khiumM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ce2f360824f",
+   "title": "The Analytics Edge: Welcome to Recitation 6",
+   "role": "video",
+   "ord": 7,
+   "url": "https://www.youtube.com/watch?v=o5bqy_5T07Y",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hierarchical_clustering",
+     "w": 0.5
+    },
+    {
+     "skill": "kmeans_intro",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4399bf55d9d",
+   "title": "The Analytics Edge: Welcome to Recitation 7",
+   "role": "video",
+   "ord": 8,
+   "url": "https://www.youtube.com/watch?v=1r6cLE2BoTA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.6
+    },
+    {
+     "skill": "da_r_visualization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1df5d5ae72d2",
+   "title": "The Analytics Edge: Welcome to Recitation 8",
+   "role": "video",
+   "ord": 9,
+   "url": "https://www.youtube.com/watch?v=kntypWFmyyM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_sensitivity_shadow_prices",
+     "w": 0.5
+    },
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_670a76b6eba4",
+   "title": "The Analytics Edge: Welcome to Recitation 9",
+   "role": "video",
+   "ord": 10,
+   "url": "https://www.youtube.com/watch?v=X3dLfxatijE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_integer_scheduling_districting",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_478a3fc2ff39",
+   "title": "1.3 Working with Data: An Introduction to R",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/working-with-data-an-introduction-to-r/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_478a3fc2ff39",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_602f7ce1082e",
+   "title": "1.3 Working with Data: An Introduction to R",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/working-with-data-an-introduction-to-r/quick-question-20/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_602f7ce1082e",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1a3afa114e2",
+   "title": "1.3 Working with Data: An Introduction to R",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/working-with-data-an-introduction-to-r/quick-question-28/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d1a3afa114e2",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa34c43e398f",
+   "title": "1.3 Working with Data: An Introduction to R",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/working-with-data-an-introduction-to-r/quick-question-4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aa34c43e398f",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9c4010d038e",
+   "title": "1.3 Working with Data: An Introduction to R",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/working-with-data-an-introduction-to-r/quick-question-40/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f9c4010d038e",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f86584d0e93",
+   "title": "1.3 Working with Data: An Introduction to R",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/working-with-data-an-introduction-to-r/quick-question-9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8f86584d0e93",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_14e6c78c670b",
+   "title": "1.3 Working with Data: An Introduction to R",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/working-with-data-an-introduction-to-r/video-4-loading-data-files/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_14e6c78c670b",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.5
+    },
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9148e6486acb",
+   "title": "1.3 Working with Data: An Introduction to R",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/working-with-data-an-introduction-to-r/video-5-data-analysis-summary-statistics-and-scatterplots/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9148e6486acb",
+   "covers": [
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.5
+    },
+    {
+     "skill": "r_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0d3aa2dce639",
+   "title": "1.3 Working with Data: An Introduction to R",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/working-with-data-an-introduction-to-r/video-6-data-analysis-plots-and-summary-tables/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0d3aa2dce639",
+   "covers": [
+    {
+     "skill": "distributions_outliers",
+     "w": 0.6
+    },
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_83a58f9c1793",
+   "title": "1.3 Working with Data: An Introduction to R",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/working-with-data-an-introduction-to-r/video-7-saving-with-script-files/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_83a58f9c1793",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ff044118a47d",
+   "title": "1.4 Understanding Food: Nutritional Education with Data  (Recitation)",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/understanding-food-nutritional-education-with-data-recitation/14-understanding-food-nutritional-education-with-data-recitation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ff044118a47d",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_24b6e13e4c8e",
+   "title": "1.4 Understanding Food: Nutritional Education with Data  (Recitation)",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/understanding-food-nutritional-education-with-data-recitation/video-2-working-with-data-in-r/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_24b6e13e4c8e",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e363d6b1ebc",
+   "title": "1.5 Assignment 1",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/assignment-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2e363d6b1ebc",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.5
+    },
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4162a2b44320",
+   "title": "1.5 Assignment 1",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/assignment-1/demographics-and-employment-in-the-united-states/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4162a2b44320",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.5
+    },
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6a5ecedd52b0",
+   "title": "1.5 Assignment 1",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/assignment-1/internet-privacy-poll/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6a5ecedd52b0",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.5
+    },
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eee0e72582a8",
+   "title": "1.5 Assignment 1",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/an-introduction-to-analytics/assignment-1/stock-dynamics/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eee0e72582a8",
+   "covers": [
+    {
+     "skill": "correlation_covariance",
+     "w": 0.4
+    },
+    {
+     "skill": "da_ts_components",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d0ba8c1348fc",
+   "title": "2.2 The Statistical Sommelier: An Introduction to Linear Regression",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/the-statistical-sommelier-an-introduction-to-linear-regression/quick-question-101/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d0ba8c1348fc",
+   "covers": [
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.6
+    },
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a97094e61c24",
+   "title": "2.2 The Statistical Sommelier: An Introduction to Linear Regression",
+   "role": "teach",
+   "ord": 45,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/the-statistical-sommelier-an-introduction-to-linear-regression/quick-question-46/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a97094e61c24",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.5
+    },
+    {
+     "skill": "correlation_covariance",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8341e92f95e5",
+   "title": "2.2 The Statistical Sommelier: An Introduction to Linear Regression",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/the-statistical-sommelier-an-introduction-to-linear-regression/quick-question-54/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8341e92f95e5",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.6
+    },
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5021dfdd7fca",
+   "title": "2.2 The Statistical Sommelier: An Introduction to Linear Regression",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/the-statistical-sommelier-an-introduction-to-linear-regression/quick-question-73/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5021dfdd7fca",
+   "covers": [
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1503f3218252",
+   "title": "2.2 The Statistical Sommelier: An Introduction to Linear Regression",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/the-statistical-sommelier-an-introduction-to-linear-regression/quick-question-78/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1503f3218252",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.6
+    },
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_529d9daa3955",
+   "title": "2.2 The Statistical Sommelier: An Introduction to Linear Regression",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/the-statistical-sommelier-an-introduction-to-linear-regression/quick-question-88/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_529d9daa3955",
+   "covers": [
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.6
+    },
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46dcb48b1af8",
+   "title": "2.2 The Statistical Sommelier: An Introduction to Linear Regression",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/the-statistical-sommelier-an-introduction-to-linear-regression/quick-question-96/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_46dcb48b1af8",
+   "covers": [
+    {
+     "skill": "correlation_covariance",
+     "w": 0.5
+    },
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aa42e769693f",
+   "title": "2.2 The Statistical Sommelier: An Introduction to Linear Regression",
+   "role": "teach",
+   "ord": 53,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/the-statistical-sommelier-an-introduction-to-linear-regression/video-4-linear-regression-in-r/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_aa42e769693f",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.7
+    },
+    {
+     "skill": "r_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eee1268dd411",
+   "title": "2.3 Moneyball: The Power of Sports Analytics",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/moneyball-the-power-of-sports-analytics/quick-question-106/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_eee1268dd411",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6b9f1713cc73",
+   "title": "2.3 Moneyball: The Power of Sports Analytics",
+   "role": "teach",
+   "ord": 60,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/moneyball-the-power-of-sports-analytics/quick-question-109/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6b9f1713cc73",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_851cb367b977",
+   "title": "2.3 Moneyball: The Power of Sports Analytics",
+   "role": "teach",
+   "ord": 61,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/moneyball-the-power-of-sports-analytics/quick-question-119/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_851cb367b977",
+   "covers": [
+    {
+     "skill": "x_budget_constrained_selection",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b21e5d0e7ad8",
+   "title": "2.5 Assignment 2",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/assignment-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b21e5d0e7ad8",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.5
+    },
+    {
+     "skill": "da_ts_components",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_912c23b0ea30",
+   "title": "2.5 Assignment 2",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/assignment-2/detecting-flu-epidemics-via-search-engine-query-data/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_912c23b0ea30",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.5
+    },
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_35613faa39cc",
+   "title": "2.5 Assignment 2",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/assignment-2/reading-test-scores/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_35613faa39cc",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.6
+    },
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6b1132f9c65a",
+   "title": "2.5 Assignment 2",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-regression/assignment-2/state-data/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6b1132f9c65a",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.4
+    },
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ebe5a623675",
+   "title": "3.2 Modeling the Expert: An Introduction to Logistic Regression",
+   "role": "teach",
+   "ord": 80,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/modeling-the-expert-an-introduction-to-logistic-regression/quick-question-144/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6ebe5a623675",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_794fa2333fa9",
+   "title": "3.2 Modeling the Expert: An Introduction to Logistic Regression",
+   "role": "teach",
+   "ord": 81,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/modeling-the-expert-an-introduction-to-logistic-regression/quick-question-152/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_794fa2333fa9",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7867d7315c6b",
+   "title": "3.2 Modeling the Expert: An Introduction to Logistic Regression",
+   "role": "teach",
+   "ord": 82,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/modeling-the-expert-an-introduction-to-logistic-regression/quick-question-167/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7867d7315c6b",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.7
+    },
+    {
+     "skill": "ds_model_evaluation",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7030bc48a734",
+   "title": "3.2 Modeling the Expert: An Introduction to Logistic Regression",
+   "role": "teach",
+   "ord": 83,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/modeling-the-expert-an-introduction-to-logistic-regression/quick-question-188/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7030bc48a734",
+   "covers": [
+    {
+     "skill": "ds_model_evaluation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0a5da86ae8db",
+   "title": "3.2 Modeling the Expert: An Introduction to Logistic Regression",
+   "role": "teach",
+   "ord": 84,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/modeling-the-expert-an-introduction-to-logistic-regression/quick-question-200/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0a5da86ae8db",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.6
+    },
+    {
+     "skill": "dav_evaluation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4e31839156f",
+   "title": "3.2 Modeling the Expert: An Introduction to Logistic Regression",
+   "role": "teach",
+   "ord": 85,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/modeling-the-expert-an-introduction-to-logistic-regression/quick-question-208/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e4e31839156f",
+   "covers": [
+    {
+     "skill": "dav_evaluation",
+     "w": 0.5
+    },
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0062534cbc18",
+   "title": "3.2 Modeling the Expert: An Introduction to Logistic Regression",
+   "role": "teach",
+   "ord": 87,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/modeling-the-expert-an-introduction-to-logistic-regression/video-4-logistic-regression-in-r/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0062534cbc18",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_af29aab325cc",
+   "title": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
+   "role": "teach",
+   "ord": 91,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/the-framingham-heart-study-evaluating-risk-factors-to-save-lives/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_af29aab325cc",
+   "covers": [
+    {
+     "skill": "x_cohort_study_design",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6b7af74b4fdb",
+   "title": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
+   "role": "teach",
+   "ord": 92,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/the-framingham-heart-study-evaluating-risk-factors-to-save-lives/quick-question-220/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6b7af74b4fdb",
+   "covers": [
+    {
+     "skill": "x_study_population_choice",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9991d822714b",
+   "title": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
+   "role": "teach",
+   "ord": 93,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/the-framingham-heart-study-evaluating-risk-factors-to-save-lives/quick-question-225/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9991d822714b",
+   "covers": [
+    {
+     "skill": "x_risk_factor_variables",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7e4e33a50e7",
+   "title": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
+   "role": "teach",
+   "ord": 94,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/the-framingham-heart-study-evaluating-risk-factors-to-save-lives/quick-question-233/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a7e4e33a50e7",
+   "covers": [
+    {
+     "skill": "dav_evaluation",
+     "w": 0.7
+    },
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2500e8a958d0",
+   "title": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
+   "role": "teach",
+   "ord": 95,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/the-framingham-heart-study-evaluating-risk-factors-to-save-lives/quick-question-243/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2500e8a958d0",
+   "covers": [
+    {
+     "skill": "x_external_validation_populations",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d2b59934e49e",
+   "title": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
+   "role": "teach",
+   "ord": 96,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/the-framingham-heart-study-evaluating-risk-factors-to-save-lives/quick-question-248/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d2b59934e49e",
+   "covers": [
+    {
+     "skill": "x_modifiable_risk_factors",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fbab725066ee",
+   "title": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
+   "role": "teach",
+   "ord": 98,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/the-framingham-heart-study-evaluating-risk-factors-to-save-lives/video-3-a-logistic-regression-model/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fbab725066ee",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68e48a842410",
+   "title": "3.3 The Framingham Heart Study: Evaluating Risk Factors to Save Lives",
+   "role": "teach",
+   "ord": 99,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/the-framingham-heart-study-evaluating-risk-factors-to-save-lives/video-4-validating-the-model/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_68e48a842410",
+   "covers": [
+    {
+     "skill": "x_cox_proportional_hazards",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb638a5bde33",
+   "title": "3.4 Election Forecasting: Predicting the Winner Before any Votes are Cast  (Recitation)",
+   "role": "teach",
+   "ord": 102,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/election-forecasting-predicting-the-winner-before-any-votes-are-cast-recitation/video-1-election-prediction/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bb638a5bde33",
+   "covers": [
+    {
+     "skill": "x_forecasting_from_polls",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_58acdace0535",
+   "title": "3.4 Election Forecasting: Predicting the Winner Before any Votes are Cast  (Recitation)",
+   "role": "teach",
+   "ord": 103,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/election-forecasting-predicting-the-winner-before-any-votes-are-cast-recitation/video-2-dealing-with-missing-data/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_58acdace0535",
+   "covers": [
+    {
+     "skill": "missing_values_outliers",
+     "w": 0.6
+    },
+    {
+     "skill": "ml_imputation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffeaa4c6718c",
+   "title": "3.4 Election Forecasting: Predicting the Winner Before any Votes are Cast  (Recitation)",
+   "role": "teach",
+   "ord": 104,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/election-forecasting-predicting-the-winner-before-any-votes-are-cast-recitation/video-3-a-sophisticated-baseline-method/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ffeaa4c6718c",
+   "covers": [
+    {
+     "skill": "x_baseline_prediction_model",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6fe9466f8026",
+   "title": "3.4 Election Forecasting: Predicting the Winner Before any Votes are Cast  (Recitation)",
+   "role": "teach",
+   "ord": 105,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/election-forecasting-predicting-the-winner-before-any-votes-are-cast-recitation/video-4-logistic-regression-models/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6fe9466f8026",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_588979435902",
+   "title": "3.4 Election Forecasting: Predicting the Winner Before any Votes are Cast  (Recitation)",
+   "role": "teach",
+   "ord": 106,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/election-forecasting-predicting-the-winner-before-any-votes-are-cast-recitation/video-5-test-set-predictions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_588979435902",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84f97cdb48bc",
+   "title": "3.5 Assignment 3",
+   "role": "teach",
+   "ord": 107,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/assignment-3/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_84f97cdb48bc",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_42ab48ad507b",
+   "title": "3.5 Assignment 3",
+   "role": "teach",
+   "ord": 108,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/logistic-regression/assignment-3/predicting-the-baseball-world-series-champion/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_42ab48ad507b",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8089512f0aac",
+   "title": "4.2 Judge, Jury, and Classifier: An Introduction to Trees",
+   "role": "teach",
+   "ord": 110,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/judge-jury-and-classifier-an-introduction-to-trees/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8089512f0aac",
+   "covers": [
+    {
+     "skill": "x_classification_trees_cases",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_98255cc720eb",
+   "title": "4.2 Judge, Jury, and Classifier: An Introduction to Trees",
+   "role": "teach",
+   "ord": 111,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/judge-jury-and-classifier-an-introduction-to-trees/quick-question-253/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_98255cc720eb",
+   "covers": [
+    {
+     "skill": "x_relevant_training_data",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a4bfbbbb514",
+   "title": "4.2 Judge, Jury, and Classifier: An Introduction to Trees",
+   "role": "teach",
+   "ord": 112,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/judge-jury-and-classifier-an-introduction-to-trees/quick-question-258/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5a4bfbbbb514",
+   "covers": [
+    {
+     "skill": "decision_tree_id3",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0d616b830c4c",
+   "title": "4.2 Judge, Jury, and Classifier: An Introduction to Trees",
+   "role": "teach",
+   "ord": 113,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/judge-jury-and-classifier-an-introduction-to-trees/quick-question-267/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0d616b830c4c",
+   "covers": [
+    {
+     "skill": "decision_tree_id3",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9b4216e7cd5",
+   "title": "4.2 Judge, Jury, and Classifier: An Introduction to Trees",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/judge-jury-and-classifier-an-introduction-to-trees/quick-question-281/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a9b4216e7cd5",
+   "covers": [
+    {
+     "skill": "tree_pruning",
+     "w": 0.4
+    },
+    {
+     "skill": "dav_evaluation",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ca17936ceab7",
+   "title": "4.2 Judge, Jury, and Classifier: An Introduction to Trees",
+   "role": "teach",
+   "ord": 115,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/judge-jury-and-classifier-an-introduction-to-trees/quick-question-297/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ca17936ceab7",
+   "covers": [
+    {
+     "skill": "random_forest",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_30c2c0a8055a",
+   "title": "4.2 Judge, Jury, and Classifier: An Introduction to Trees",
+   "role": "teach",
+   "ord": 116,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/judge-jury-and-classifier-an-introduction-to-trees/quick-question-306/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_30c2c0a8055a",
+   "covers": [
+    {
+     "skill": "tree_pruning",
+     "w": 0.5
+    },
+    {
+     "skill": "overfitting_underfitting",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_836260c01ad5",
+   "title": "4.2 Judge, Jury, and Classifier: An Introduction to Trees",
+   "role": "teach",
+   "ord": 117,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/judge-jury-and-classifier-an-introduction-to-trees/video-3-splitting-and-predictions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_836260c01ad5",
+   "covers": [
+    {
+     "skill": "split_criteria",
+     "w": 0.5
+    },
+    {
+     "skill": "decision_tree_id3",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_92b8e6db7736",
+   "title": "4.2 Judge, Jury, and Classifier: An Introduction to Trees",
+   "role": "teach",
+   "ord": 118,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/judge-jury-and-classifier-an-introduction-to-trees/video-4-cart-in-r/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_92b8e6db7736",
+   "covers": [
+    {
+     "skill": "decision_tree_id3",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_33ffec1326fd",
+   "title": "4.2 Judge, Jury, and Classifier: An Introduction to Trees",
+   "role": "teach",
+   "ord": 119,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/judge-jury-and-classifier-an-introduction-to-trees/video-5-random-forests/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_33ffec1326fd",
+   "covers": [
+    {
+     "skill": "random_forest",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_de57bc5f6e4a",
+   "title": "4.2 Judge, Jury, and Classifier: An Introduction to Trees",
+   "role": "teach",
+   "ord": 120,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/judge-jury-and-classifier-an-introduction-to-trees/video-6-cross-validation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_de57bc5f6e4a",
+   "covers": [
+    {
+     "skill": "random_forest",
+     "w": 0.4
+    },
+    {
+     "skill": "model_selection_criteria",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fae089f6e71d",
+   "title": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
+   "role": "teach",
+   "ord": 122,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/keeping-an-eye-on-healthcare-costs-the-d2hawkeye-story/quick-question-311/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fae089f6e71d",
+   "covers": [
+    {
+     "skill": "x_model_interpretability",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9f6265f22b0d",
+   "title": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
+   "role": "teach",
+   "ord": 123,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/keeping-an-eye-on-healthcare-costs-the-d2hawkeye-story/quick-question-316/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9f6265f22b0d",
+   "covers": [
+    {
+     "skill": "x_claims_data_limits",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4cf0db7c0ec0",
+   "title": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
+   "role": "teach",
+   "ord": 124,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/keeping-an-eye-on-healthcare-costs-the-d2hawkeye-story/quick-question-321/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4cf0db7c0ec0",
+   "covers": [
+    {
+     "skill": "x_claims_feature_engineering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_960e2d7a52dd",
+   "title": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
+   "role": "teach",
+   "ord": 125,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/keeping-an-eye-on-healthcare-costs-the-d2hawkeye-story/quick-question-326/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_960e2d7a52dd",
+   "covers": [
+    {
+     "skill": "x_asymmetric_error_costs",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5ca9f5b34426",
+   "title": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
+   "role": "teach",
+   "ord": 126,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/keeping-an-eye-on-healthcare-costs-the-d2hawkeye-story/quick-question-337/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5ca9f5b34426",
+   "covers": [
+    {
+     "skill": "decision_tree_id3",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37ff2620c11d",
+   "title": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
+   "role": "teach",
+   "ord": 127,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/keeping-an-eye-on-healthcare-costs-the-d2hawkeye-story/quick-question-342/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_37ff2620c11d",
+   "covers": [
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c1b58d2c316",
+   "title": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
+   "role": "teach",
+   "ord": 128,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/keeping-an-eye-on-healthcare-costs-the-d2hawkeye-story/quick-question-349/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7c1b58d2c316",
+   "covers": [
+    {
+     "skill": "dav_evaluation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b2f56e689c3d",
+   "title": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
+   "role": "teach",
+   "ord": 129,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/keeping-an-eye-on-healthcare-costs-the-d2hawkeye-story/quick-question-357/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b2f56e689c3d",
+   "covers": [
+    {
+     "skill": "x_asymmetric_error_costs",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c7b624820c62",
+   "title": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
+   "role": "teach",
+   "ord": 134,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/keeping-an-eye-on-healthcare-costs-the-d2hawkeye-story/video-6-claims-data-in-r/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c7b624820c62",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_02b53107f1f7",
+   "title": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
+   "role": "teach",
+   "ord": 135,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/keeping-an-eye-on-healthcare-costs-the-d2hawkeye-story/video-7-baseline-method-and-penalty-matrix/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_02b53107f1f7",
+   "covers": [
+    {
+     "skill": "x_asymmetric_error_costs",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e4e25eb939f0",
+   "title": "4.3 Keeping an Eye on Healthcare Costs: The D2Hawkeye Story",
+   "role": "teach",
+   "ord": 136,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/keeping-an-eye-on-healthcare-costs-the-d2hawkeye-story/video-8-predicting-healthcare-cost-in-r/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e4e25eb939f0",
+   "covers": [
+    {
+     "skill": "decision_tree_id3",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f1addd3217c",
+   "title": "4.4 Location, Location, Location: Regression Trees for Housing Data  (Recitation)",
+   "role": "teach",
+   "ord": 138,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/location-location-location-regression-trees-for-housing-data-recitation/video-1-boston-housing-data/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0f1addd3217c",
+   "covers": [
+    {
+     "skill": "x_regression_trees",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_00e34d737a88",
+   "title": "4.4 Location, Location, Location: Regression Trees for Housing Data  (Recitation)",
+   "role": "teach",
+   "ord": 139,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/location-location-location-regression-trees-for-housing-data-recitation/video-2-the-data/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_00e34d737a88",
+   "covers": [
+    {
+     "skill": "dm_prediction_regression",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2420835e0ed8",
+   "title": "4.4 Location, Location, Location: Regression Trees for Housing Data  (Recitation)",
+   "role": "teach",
+   "ord": 140,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/location-location-location-regression-trees-for-housing-data-recitation/video-3-geographical-predictions/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2420835e0ed8",
+   "covers": [
+    {
+     "skill": "dm_prediction_regression",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d8e504da112a",
+   "title": "4.4 Location, Location, Location: Regression Trees for Housing Data  (Recitation)",
+   "role": "teach",
+   "ord": 141,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/location-location-location-regression-trees-for-housing-data-recitation/video-4-regression-trees/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d8e504da112a",
+   "covers": [
+    {
+     "skill": "decision_tree_id3",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd0c6fd382ca",
+   "title": "4.4 Location, Location, Location: Regression Trees for Housing Data  (Recitation)",
+   "role": "teach",
+   "ord": 142,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/location-location-location-regression-trees-for-housing-data-recitation/video-5-putting-it-all-together/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bd0c6fd382ca",
+   "covers": [
+    {
+     "skill": "dm_prediction_regression",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5f64927c24a",
+   "title": "4.4 Location, Location, Location: Regression Trees for Housing Data  (Recitation)",
+   "role": "teach",
+   "ord": 143,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/location-location-location-regression-trees-for-housing-data-recitation/video-6-the-cp-parameter/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b5f64927c24a",
+   "covers": [
+    {
+     "skill": "tree_pruning",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_47dc16ab80cf",
+   "title": "4.4 Location, Location, Location: Regression Trees for Housing Data  (Recitation)",
+   "role": "teach",
+   "ord": 144,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/location-location-location-regression-trees-for-housing-data-recitation/video-7-cross-validation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_47dc16ab80cf",
+   "covers": [
+    {
+     "skill": "tree_pruning",
+     "w": 0.5
+    },
+    {
+     "skill": "model_selection_criteria",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_952e560c3b84",
+   "title": "4.5 Assignment 4",
+   "role": "teach",
+   "ord": 145,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/assignment-4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_952e560c3b84",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_200ecb8ab00b",
+   "title": "4.5 Assignment 4",
+   "role": "teach",
+   "ord": 146,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/assignment-4/state-data-revisted/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_200ecb8ab00b",
+   "covers": [
+    {
+     "skill": "dm_prediction_regression",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_530d3e37e73b",
+   "title": "4.5 Assignment 4",
+   "role": "teach",
+   "ord": 147,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/trees/assignment-4/understanding-why-people-vote/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_530d3e37e73b",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.5
+    },
+    {
+     "skill": "decision_tree_id3",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5d248bf1a46",
+   "title": "5.2 Turning Tweets into Knowledge: An Introduction to Text Analytics",
+   "role": "teach",
+   "ord": 149,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/turning-tweets-into-knowledge-an-introduction-to-text-analytics/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b5d248bf1a46",
+   "covers": [
+    {
+     "skill": "text_mining_intro",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4af29d39542a",
+   "title": "5.2 Turning Tweets into Knowledge: An Introduction to Text Analytics",
+   "role": "teach",
+   "ord": 150,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/turning-tweets-into-knowledge-an-introduction-to-text-analytics/quick-question-362/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4af29d39542a",
+   "covers": [
+    {
+     "skill": "text_mining_intro",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fdc163de83c2",
+   "title": "5.2 Turning Tweets into Knowledge: An Introduction to Text Analytics",
+   "role": "teach",
+   "ord": 151,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/turning-tweets-into-knowledge-an-introduction-to-text-analytics/quick-question-367/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fdc163de83c2",
+   "covers": [
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc2fff805846",
+   "title": "5.2 Turning Tweets into Knowledge: An Introduction to Text Analytics",
+   "role": "teach",
+   "ord": 152,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/turning-tweets-into-knowledge-an-introduction-to-text-analytics/quick-question-373/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fc2fff805846",
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8cdaddf3c657",
+   "title": "5.2 Turning Tweets into Knowledge: An Introduction to Text Analytics",
+   "role": "teach",
+   "ord": 153,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/turning-tweets-into-knowledge-an-introduction-to-text-analytics/quick-question-383/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8cdaddf3c657",
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8818843cfabe",
+   "title": "5.2 Turning Tweets into Knowledge: An Introduction to Text Analytics",
+   "role": "teach",
+   "ord": 154,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/turning-tweets-into-knowledge-an-introduction-to-text-analytics/quick-question-390/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8818843cfabe",
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3fb6141940e",
+   "title": "5.2 Turning Tweets into Knowledge: An Introduction to Text Analytics",
+   "role": "teach",
+   "ord": 155,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/turning-tweets-into-knowledge-an-introduction-to-text-analytics/quick-question-395/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f3fb6141940e",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.5
+    },
+    {
+     "skill": "da_text_mining",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f7ae3771c3cd",
+   "title": "5.2 Turning Tweets into Knowledge: An Introduction to Text Analytics",
+   "role": "teach",
+   "ord": 158,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/turning-tweets-into-knowledge-an-introduction-to-text-analytics/video-5-pre-processing-in-r/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f7ae3771c3cd",
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_83dcf3da8231",
+   "title": "5.2 Turning Tweets into Knowledge: An Introduction to Text Analytics",
+   "role": "teach",
+   "ord": 159,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/turning-tweets-into-knowledge-an-introduction-to-text-analytics/video-6-bag-of-words-in-r/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_83dcf3da8231",
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4e0370d12d4f",
+   "title": "5.3 Man vs. Machine: How IBM Built a Jeopardy Champion",
+   "role": "teach",
+   "ord": 161,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/man-vs-machine-how-ibm-built-a-jeopardy-champion/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4e0370d12d4f",
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fa4d33e295d1",
+   "title": "5.3 Man vs. Machine: How IBM Built a Jeopardy Champion",
+   "role": "teach",
+   "ord": 162,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/man-vs-machine-how-ibm-built-a-jeopardy-champion/quick-question-405/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fa4d33e295d1",
+   "covers": [
+    {
+     "skill": "ai_definitions",
+     "w": 0.5
+    },
+    {
+     "skill": "ai_application_case_studies",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f776b44559a4",
+   "title": "5.3 Man vs. Machine: How IBM Built a Jeopardy Champion",
+   "role": "teach",
+   "ord": 163,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/man-vs-machine-how-ibm-built-a-jeopardy-champion/quick-question-410/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f776b44559a4",
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bead14b49dca",
+   "title": "5.3 Man vs. Machine: How IBM Built a Jeopardy Champion",
+   "role": "teach",
+   "ord": 164,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/man-vs-machine-how-ibm-built-a-jeopardy-champion/quick-question-415/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_bead14b49dca",
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2bfc32da24c3",
+   "title": "5.3 Man vs. Machine: How IBM Built a Jeopardy Champion",
+   "role": "teach",
+   "ord": 165,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/man-vs-machine-how-ibm-built-a-jeopardy-champion/quick-question-420/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2bfc32da24c3",
+   "covers": [
+    {
+     "skill": "x_lexical_answer_types",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_425e65c77896",
+   "title": "5.3 Man vs. Machine: How IBM Built a Jeopardy Champion",
+   "role": "teach",
+   "ord": 166,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/man-vs-machine-how-ibm-built-a-jeopardy-champion/quick-question-428/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_425e65c77896",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.4
+    },
+    {
+     "skill": "random_forest",
+     "w": 0.3
+    },
+    {
+     "skill": "decision_tree_id3",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16b60acf92f9",
+   "title": "5.3 Man vs. Machine: How IBM Built a Jeopardy Champion",
+   "role": "teach",
+   "ord": 167,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/man-vs-machine-how-ibm-built-a-jeopardy-champion/video-2-the-game-of-jeopardy/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_16b60acf92f9",
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_818d96a55870",
+   "title": "5.3 Man vs. Machine: How IBM Built a Jeopardy Champion",
+   "role": "teach",
+   "ord": 169,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/man-vs-machine-how-ibm-built-a-jeopardy-champion/video-4-how-watson-works-steps-1-and-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_818d96a55870",
+   "covers": [
+    {
+     "skill": "x_question_analysis_candidates",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7acb9bd892d1",
+   "title": "5.3 Man vs. Machine: How IBM Built a Jeopardy Champion",
+   "role": "teach",
+   "ord": 170,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/man-vs-machine-how-ibm-built-a-jeopardy-champion/video-5-how-watson-works-steps-3-and-4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7acb9bd892d1",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63b54308af6e",
+   "title": "5.3 Man vs. Machine: How IBM Built a Jeopardy Champion",
+   "role": "teach",
+   "ord": 171,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/man-vs-machine-how-ibm-built-a-jeopardy-champion/video-6-the-results/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_63b54308af6e",
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2838562ae325",
+   "title": "5.4 Predictive Coding: Bringing Text Analytics to the Courtroom  (Recitation)",
+   "role": "teach",
+   "ord": 173,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/predictive-coding-bringing-text-analytics-to-the-courtroom-recitation/video-1-the-story-of-enron/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2838562ae325",
+   "covers": [
+    {
+     "skill": "x_predictive_coding_legal",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fc66d5ad5ddb",
+   "title": "5.4 Predictive Coding: Bringing Text Analytics to the Courtroom  (Recitation)",
+   "role": "teach",
+   "ord": 174,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/predictive-coding-bringing-text-analytics-to-the-courtroom-recitation/video-2-the-data-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fc66d5ad5ddb",
+   "covers": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a7e4f86d679",
+   "title": "5.4 Predictive Coding: Bringing Text Analytics to the Courtroom  (Recitation)",
+   "role": "teach",
+   "ord": 175,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/predictive-coding-bringing-text-analytics-to-the-courtroom-recitation/video-3-pre-processing/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4a7e4f86d679",
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_789ecb80b5cb",
+   "title": "5.4 Predictive Coding: Bringing Text Analytics to the Courtroom  (Recitation)",
+   "role": "teach",
+   "ord": 176,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/predictive-coding-bringing-text-analytics-to-the-courtroom-recitation/video-4-bag-of-words-2/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_789ecb80b5cb",
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8db07b530c47",
+   "title": "5.4 Predictive Coding: Bringing Text Analytics to the Courtroom  (Recitation)",
+   "role": "teach",
+   "ord": 177,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/predictive-coding-bringing-text-analytics-to-the-courtroom-recitation/video-5-building-models/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8db07b530c47",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.5
+    },
+    {
+     "skill": "da_text_mining",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cd65e4021ff7",
+   "title": "5.5 Assignment 5",
+   "role": "teach",
+   "ord": 180,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/assignment-5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_cd65e4021ff7",
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_441dbded6c49",
+   "title": "5.5 Assignment 5",
+   "role": "teach",
+   "ord": 181,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/assignment-5/automating-reviews-in-medicine/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_441dbded6c49",
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5e7b0fd3f475",
+   "title": "5.5 Assignment 5",
+   "role": "teach",
+   "ord": 182,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/text-analytics/assignment-5/detecting-vandalism-on-wikipedia/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5e7b0fd3f475",
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.6
+    },
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_57d5ee258fbd",
+   "title": "6.2 Recommendations Worth a Million: An Introduction to Clustering",
+   "role": "teach",
+   "ord": 186,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/recommendations-worth-a-million-an-introduction-to-clustering/quick-question-438/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_57d5ee258fbd",
+   "covers": [
+    {
+     "skill": "x_recommender_tradeoffs",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3f79043d5f2",
+   "title": "6.2 Recommendations Worth a Million: An Introduction to Clustering",
+   "role": "teach",
+   "ord": 187,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/recommendations-worth-a-million-an-introduction-to-clustering/quick-question-446/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f3f79043d5f2",
+   "covers": [
+    {
+     "skill": "ml_definition_tasks",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_71387ec3d5ec",
+   "title": "6.2 Recommendations Worth a Million: An Introduction to Clustering",
+   "role": "teach",
+   "ord": 188,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/recommendations-worth-a-million-an-introduction-to-clustering/quick-question-451/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_71387ec3d5ec",
+   "covers": [
+    {
+     "skill": "distance_metrics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_20070fdf423d",
+   "title": "6.2 Recommendations Worth a Million: An Introduction to Clustering",
+   "role": "teach",
+   "ord": 189,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/recommendations-worth-a-million-an-introduction-to-clustering/quick-question-458/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_20070fdf423d",
+   "covers": [
+    {
+     "skill": "hierarchical_clustering",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_436604ff8eb8",
+   "title": "6.2 Recommendations Worth a Million: An Introduction to Clustering",
+   "role": "teach",
+   "ord": 190,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/recommendations-worth-a-million-an-introduction-to-clustering/quick-question-466/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_436604ff8eb8",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_828098a47b19",
+   "title": "6.2 Recommendations Worth a Million: An Introduction to Clustering",
+   "role": "teach",
+   "ord": 191,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/recommendations-worth-a-million-an-introduction-to-clustering/quick-question-476/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_828098a47b19",
+   "covers": [
+    {
+     "skill": "hierarchical_clustering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b4fd9ad087e",
+   "title": "6.2 Recommendations Worth a Million: An Introduction to Clustering",
+   "role": "teach",
+   "ord": 196,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/recommendations-worth-a-million-an-introduction-to-clustering/video-6-getting-the-data/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2b4fd9ad087e",
+   "covers": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8250f6986c0e",
+   "title": "6.2 Recommendations Worth a Million: An Introduction to Clustering",
+   "role": "teach",
+   "ord": 197,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/recommendations-worth-a-million-an-introduction-to-clustering/video-7-hierarchical-clustering-in-r/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8250f6986c0e",
+   "covers": [
+    {
+     "skill": "hierarchical_clustering",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4f4350089efe",
+   "title": "6.3 Predictive Diagnosis: Discovering Patterns for Disease Detection",
+   "role": "teach",
+   "ord": 200,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/predictive-diagnosis-discovering-patterns-for-disease-detection/quick-question-481/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4f4350089efe",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.5
+    },
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e702b1f043cc",
+   "title": "6.3 Predictive Diagnosis: Discovering Patterns for Disease Detection",
+   "role": "teach",
+   "ord": 201,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/predictive-diagnosis-discovering-patterns-for-disease-detection/quick-question-486/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e702b1f043cc",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6caf3ebd993f",
+   "title": "6.3 Predictive Diagnosis: Discovering Patterns for Disease Detection",
+   "role": "teach",
+   "ord": 202,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/predictive-diagnosis-discovering-patterns-for-disease-detection/quick-question-494/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6caf3ebd993f",
+   "covers": [
+    {
+     "skill": "kmeans_init_choosing_k",
+     "w": 0.5
+    },
+    {
+     "skill": "hierarchical_clustering",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_569f75b9d6b9",
+   "title": "6.3 Predictive Diagnosis: Discovering Patterns for Disease Detection",
+   "role": "teach",
+   "ord": 203,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/predictive-diagnosis-discovering-patterns-for-disease-detection/quick-question-499/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_569f75b9d6b9",
+   "covers": [
+    {
+     "skill": "kmeans_init_choosing_k",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ff41201c13a",
+   "title": "6.4 Seeing the Big Picture: Segmenting Images to Create Data  (Recitation)",
+   "role": "teach",
+   "ord": 210,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/seeing-the-big-picture-segmenting-images-to-create-data-recitation/video-2-clustering-pixels/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9ff41201c13a",
+   "covers": [
+    {
+     "skill": "kmeans_intro",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_249ea64e9309",
+   "title": "6.4 Seeing the Big Picture: Segmenting Images to Create Data  (Recitation)",
+   "role": "teach",
+   "ord": 212,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/seeing-the-big-picture-segmenting-images-to-create-data-recitation/video-4-mri-image/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_249ea64e9309",
+   "covers": [
+    {
+     "skill": "hierarchical_clustering",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8bed9b0dcb1f",
+   "title": "6.4 Seeing the Big Picture: Segmenting Images to Create Data  (Recitation)",
+   "role": "teach",
+   "ord": 213,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/seeing-the-big-picture-segmenting-images-to-create-data-recitation/video-5-k-means-clustering/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8bed9b0dcb1f",
+   "covers": [
+    {
+     "skill": "kmeans_init_choosing_k",
+     "w": 0.6
+    },
+    {
+     "skill": "kmeans_intro",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f27bac311068",
+   "title": "6.4 Seeing the Big Picture: Segmenting Images to Create Data  (Recitation)",
+   "role": "teach",
+   "ord": 214,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/seeing-the-big-picture-segmenting-images-to-create-data-recitation/video-6-detecting-tumors/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f27bac311068",
+   "covers": [
+    {
+     "skill": "kmeans_intro",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_956074f50494",
+   "title": "6.5 Assignment 6",
+   "role": "teach",
+   "ord": 215,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/clustering/assignment-6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_956074f50494",
+   "covers": [
+    {
+     "skill": "kmeans_intro",
+     "w": 0.4
+    },
+    {
+     "skill": "da_text_mining",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5bd379c181c9",
+   "title": "7.2 Visualizing the World: An Introduction to Visualization",
+   "role": "teach",
+   "ord": 218,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/visualizing-the-world-an-introduction-to-visualization/quick-question-505/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5bd379c181c9",
+   "covers": [
+    {
+     "skill": "da_chart_selection",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6a29236d498",
+   "title": "7.2 Visualizing the World: An Introduction to Visualization",
+   "role": "teach",
+   "ord": 219,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/visualizing-the-world-an-introduction-to-visualization/quick-question-510/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c6a29236d498",
+   "covers": [
+    {
+     "skill": "exploration_vs_presentation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d638960f4b88",
+   "title": "7.2 Visualizing the World: An Introduction to Visualization",
+   "role": "teach",
+   "ord": 220,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/visualizing-the-world-an-introduction-to-visualization/quick-question-515/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d638960f4b88",
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_77ed47259b06",
+   "title": "7.2 Visualizing the World: An Introduction to Visualization",
+   "role": "teach",
+   "ord": 221,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/visualizing-the-world-an-introduction-to-visualization/quick-question-526/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_77ed47259b06",
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b73fa9d4900b",
+   "title": "7.2 Visualizing the World: An Introduction to Visualization",
+   "role": "teach",
+   "ord": 222,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/visualizing-the-world-an-introduction-to-visualization/quick-question-531/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_b73fa9d4900b",
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2242a53c9654",
+   "title": "7.3 The Analytical Policeman: Visualization for Law and Order",
+   "role": "teach",
+   "ord": 228,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/the-analytical-policeman-visualization-for-law-and-order/quick-question-545/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2242a53c9654",
+   "covers": [
+    {
+     "skill": "da_chart_selection",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f845b763d900",
+   "title": "7.3 The Analytical Policeman: Visualization for Law and Order",
+   "role": "teach",
+   "ord": 229,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/the-analytical-policeman-visualization-for-law-and-order/quick-question-550/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f845b763d900",
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a65cf1db14b",
+   "title": "7.3 The Analytical Policeman: Visualization for Law and Order",
+   "role": "teach",
+   "ord": 230,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/the-analytical-policeman-visualization-for-law-and-order/quick-question-559/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9a65cf1db14b",
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_321eddef1f33",
+   "title": "7.3 The Analytical Policeman: Visualization for Law and Order",
+   "role": "teach",
+   "ord": 231,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/the-analytical-policeman-visualization-for-law-and-order/quick-question-567/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_321eddef1f33",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6288f436207d",
+   "title": "7.3 The Analytical Policeman: Visualization for Law and Order",
+   "role": "teach",
+   "ord": 232,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/the-analytical-policeman-visualization-for-law-and-order/quick-question-575/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6288f436207d",
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0eca579e171b",
+   "title": "7.3 The Analytical Policeman: Visualization for Law and Order",
+   "role": "teach",
+   "ord": 234,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/the-analytical-policeman-visualization-for-law-and-order/video-3-a-line-plot/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0eca579e171b",
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_997f87aa045c",
+   "title": "7.3 The Analytical Policeman: Visualization for Law and Order",
+   "role": "teach",
+   "ord": 237,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/the-analytical-policeman-visualization-for-law-and-order/video-6-a-heatmap-on-the-united-states/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_997f87aa045c",
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6e970dd7915f",
+   "title": "7.4 The Good, the Bad, and the Ugly: Visualization Recitation  (Recitation)",
+   "role": "teach",
+   "ord": 239,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/the-good-the-bad-and-the-ugly-visualization-recitation-recitation/video-1-introduction/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6e970dd7915f",
+   "covers": [
+    {
+     "skill": "da_chart_selection",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0245e00018ee",
+   "title": "7.4 The Good, the Bad, and the Ugly: Visualization Recitation  (Recitation)",
+   "role": "teach",
+   "ord": 240,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/the-good-the-bad-and-the-ugly-visualization-recitation-recitation/video-2-pie-charts/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0245e00018ee",
+   "covers": [
+    {
+     "skill": "da_chart_selection",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ebcf331bf2e4",
+   "title": "7.4 The Good, the Bad, and the Ugly: Visualization Recitation  (Recitation)",
+   "role": "teach",
+   "ord": 241,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/the-good-the-bad-and-the-ugly-visualization-recitation-recitation/video-3-bar-charts-in-r/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ebcf331bf2e4",
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.5
+    },
+    {
+     "skill": "da_chart_selection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b9b86fbb829",
+   "title": "7.4 The Good, the Bad, and the Ugly: Visualization Recitation  (Recitation)",
+   "role": "teach",
+   "ord": 242,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/the-good-the-bad-and-the-ugly-visualization-recitation-recitation/video-4-a-better-visualization/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5b9b86fbb829",
+   "covers": [
+    {
+     "skill": "da_chart_selection",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fecc724e8132",
+   "title": "7.4 The Good, the Bad, and the Ugly: Visualization Recitation  (Recitation)",
+   "role": "teach",
+   "ord": 243,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/the-good-the-bad-and-the-ugly-visualization-recitation-recitation/video-5-world-maps-in-r/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_fecc724e8132",
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ea2bbcc1878",
+   "title": "7.4 The Good, the Bad, and the Ugly: Visualization Recitation  (Recitation)",
+   "role": "teach",
+   "ord": 244,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/the-good-the-bad-and-the-ugly-visualization-recitation-recitation/video-6-scales/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0ea2bbcc1878",
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_046aceb373cf",
+   "title": "7.4 The Good, the Bad, and the Ugly: Visualization Recitation  (Recitation)",
+   "role": "teach",
+   "ord": 245,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/the-good-the-bad-and-the-ugly-visualization-recitation-recitation/video-7-using-line-charts-instead/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_046aceb373cf",
+   "covers": [
+    {
+     "skill": "da_chart_selection",
+     "w": 0.5
+    },
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d14771534e9e",
+   "title": "7.5 Assignment 7",
+   "role": "teach",
+   "ord": 246,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/visualization/assignment-7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d14771534e9e",
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.5
+    },
+    {
+     "skill": "da_chart_selection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_50997e9e02a0",
+   "title": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
+   "role": "teach",
+   "ord": 252,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/airline-revenue-management-an-introduction-to-linear-optimization/quick-question-581/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_50997e9e02a0",
+   "covers": [
+    {
+     "skill": "x_linear_spreadsheet_solver",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ea8a53225581",
+   "title": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
+   "role": "teach",
+   "ord": 253,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/airline-revenue-management-an-introduction-to-linear-optimization/quick-question-590/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ea8a53225581",
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1cf449969961",
+   "title": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
+   "role": "teach",
+   "ord": 254,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/airline-revenue-management-an-introduction-to-linear-optimization/quick-question-598/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1cf449969961",
+   "covers": [
+    {
+     "skill": "x_linear_spreadsheet_solver",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4cf71ffb244f",
+   "title": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
+   "role": "teach",
+   "ord": 255,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/airline-revenue-management-an-introduction-to-linear-optimization/quick-question-606/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4cf71ffb244f",
+   "covers": [
+    {
+     "skill": "x_sensitivity_shadow_prices",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2bc2695b3169",
+   "title": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
+   "role": "teach",
+   "ord": 256,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/airline-revenue-management-an-introduction-to-linear-optimization/quick-question-614/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2bc2695b3169",
+   "covers": [
+    {
+     "skill": "x_linear_spreadsheet_solver",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b5bfdd0b6a9",
+   "title": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
+   "role": "teach",
+   "ord": 257,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/airline-revenue-management-an-introduction-to-linear-optimization/quick-question-620/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4b5bfdd0b6a9",
+   "covers": [
+    {
+     "skill": "x_sensitivity_shadow_prices",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76c6bd16791b",
+   "title": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
+   "role": "teach",
+   "ord": 259,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/airline-revenue-management-an-introduction-to-linear-optimization/video-4-solving-the-problem/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_76c6bd16791b",
+   "covers": [
+    {
+     "skill": "x_linear_spreadsheet_solver",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_08a89cb5b696",
+   "title": "8.2 Airline Revenue Management: An Introduction to Linear Optimization",
+   "role": "teach",
+   "ord": 262,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/airline-revenue-management-an-introduction-to-linear-optimization/video-7-connecting-flights/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_08a89cb5b696",
+   "covers": [
+    {
+     "skill": "x_linear_spreadsheet_solver",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8f2c9f576976",
+   "title": "8.3 Radiation Therapy: An Application of Linear Optimization",
+   "role": "teach",
+   "ord": 264,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/radiation-therapy-an-application-of-linear-optimization/quick-question-630/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8f2c9f576976",
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5c35f9f5159f",
+   "title": "8.3 Radiation Therapy: An Application of Linear Optimization",
+   "role": "teach",
+   "ord": 265,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/radiation-therapy-an-application-of-linear-optimization/quick-question-635/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5c35f9f5159f",
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6ec0ec7d27be",
+   "title": "8.3 Radiation Therapy: An Application of Linear Optimization",
+   "role": "teach",
+   "ord": 266,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/radiation-therapy-an-application-of-linear-optimization/quick-question-643/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6ec0ec7d27be",
+   "covers": [
+    {
+     "skill": "x_sensitivity_shadow_prices",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f6c2bcde939a",
+   "title": "8.3 Radiation Therapy: An Application of Linear Optimization",
+   "role": "teach",
+   "ord": 267,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/radiation-therapy-an-application-of-linear-optimization/quick-question-648/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f6c2bcde939a",
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6772184985ad",
+   "title": "8.3 Radiation Therapy: An Application of Linear Optimization",
+   "role": "teach",
+   "ord": 268,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/radiation-therapy-an-application-of-linear-optimization/quick-question-654/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6772184985ad",
+   "covers": [
+    {
+     "skill": "x_sensitivity_shadow_prices",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_43b0310edc54",
+   "title": "8.3 Radiation Therapy: An Application of Linear Optimization",
+   "role": "teach",
+   "ord": 269,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/radiation-therapy-an-application-of-linear-optimization/video-2-an-optimization-problem/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_43b0310edc54",
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_07585c349cc8",
+   "title": "8.3 Radiation Therapy: An Application of Linear Optimization",
+   "role": "teach",
+   "ord": 270,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/radiation-therapy-an-application-of-linear-optimization/video-3-solving-the-problem/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_07585c349cc8",
+   "covers": [
+    {
+     "skill": "x_linear_spreadsheet_solver",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d58f44287705",
+   "title": "8.4 Google AdWords: Optimizing Online Advertising  (Recitation)",
+   "role": "teach",
+   "ord": 275,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/google-adwords-optimizing-online-advertising-recitation/video-2-how-online-advertising-works/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d58f44287705",
+   "covers": [
+    {
+     "skill": "x_ad_auctions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5296a464e63",
+   "title": "8.4 Google AdWords: Optimizing Online Advertising  (Recitation)",
+   "role": "teach",
+   "ord": 277,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/google-adwords-optimizing-online-advertising-recitation/video-4-modeling-the-problem/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d5296a464e63",
+   "covers": [
+    {
+     "skill": "x_linear_ad_allocation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4a28e31d54be",
+   "title": "8.4 Google AdWords: Optimizing Online Advertising  (Recitation)",
+   "role": "teach",
+   "ord": 278,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/google-adwords-optimizing-online-advertising-recitation/video-5-solving-the-problem/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4a28e31d54be",
+   "covers": [
+    {
+     "skill": "x_linear_spreadsheet_solver",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f099ea29877",
+   "title": "8.4 Google AdWords: Optimizing Online Advertising  (Recitation)",
+   "role": "teach",
+   "ord": 279,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/google-adwords-optimizing-online-advertising-recitation/video-6-a-greedy-approach/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7f099ea29877",
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_574a6f9d8b8f",
+   "title": "8.4 Google AdWords: Optimizing Online Advertising  (Recitation)",
+   "role": "teach",
+   "ord": 280,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/google-adwords-optimizing-online-advertising-recitation/video-7-sensitivity-analysis/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_574a6f9d8b8f",
+   "covers": [
+    {
+     "skill": "x_sensitivity_shadow_prices",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_65d2cc7edb19",
+   "title": "8.5 Assignment 8",
+   "role": "teach",
+   "ord": 282,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/linear-optimization/assignment-8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_65d2cc7edb19",
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8baadce6a571",
+   "title": "9.2 Sports Scheduling: An Introduction to Integer Optimization",
+   "role": "teach",
+   "ord": 286,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/integer-optimization/sports-scheduling-an-introduction-to-integer-optimization/quick-question-665/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_8baadce6a571",
+   "covers": [
+    {
+     "skill": "x_integer_scheduling_districting",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d2eb9e47fdcf",
+   "title": "9.2 Sports Scheduling: An Introduction to Integer Optimization",
+   "role": "teach",
+   "ord": 287,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/integer-optimization/sports-scheduling-an-introduction-to-integer-optimization/quick-question-673/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d2eb9e47fdcf",
+   "covers": [
+    {
+     "skill": "x_binary_integer_variables",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ae9f2e557e0",
+   "title": "9.3 eHarmony: Maximizing the Probability of Love",
+   "role": "teach",
+   "ord": 294,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/integer-optimization/eharmony-maximizing-the-probability-of-love/quick-question-698/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2ae9f2e557e0",
+   "covers": [
+    {
+     "skill": "x_optimisation_matchmaking",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_46d19a683556",
+   "title": "9.3 eHarmony: Maximizing the Probability of Love",
+   "role": "teach",
+   "ord": 295,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/integer-optimization/eharmony-maximizing-the-probability-of-love/quick-question-703/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_46d19a683556",
+   "covers": [
+    {
+     "skill": "x_assignment_problems_ip",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6057949e59e6",
+   "title": "9.3 eHarmony: Maximizing the Probability of Love",
+   "role": "teach",
+   "ord": 296,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/integer-optimization/eharmony-maximizing-the-probability-of-love/quick-question-711/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6057949e59e6",
+   "covers": [
+    {
+     "skill": "dav_evaluation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_81ccc1e77b37",
+   "title": "9.5 Assignment 9",
+   "role": "teach",
+   "ord": 303,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/integer-optimization/assignment-9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_81ccc1e77b37",
+   "covers": [
+    {
+     "skill": "x_fixed_cost_ip",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a78357937ea3",
+   "title": "9.5 Assignment 9",
+   "role": "teach",
+   "ord": 304,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/pages/integer-optimization/assignment-9/gerrymandering-new-mexico/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a78357937ea3",
+   "covers": [
+    {
+     "skill": "x_integer_scheduling_districting",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1e05af60981",
+   "title": "Week 1 Introduction to R - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 310,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit1_introductionr/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c1e05af60981",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1eb408f8757",
+   "title": "Week 1 Recitation Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 311,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit1_recitation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d1eb408f8757",
+   "covers": [
+    {
+     "skill": "x_geographic_trend_maps",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ae50efbd892",
+   "title": "Week 2 Moneyball Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 312,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit2_moneyball/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2ae50efbd892",
+   "covers": [
+    {
+     "skill": "x_sports_team_performance",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2b0a24f8cb9c",
+   "title": "Week 2 Wine Regression Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 313,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit2_wineregression/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_2b0a24f8cb9c",
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f04542f52c2",
+   "title": "Week 3 Framingham Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 314,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit3_framingham/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7f04542f52c2",
+   "covers": [
+    {
+     "skill": "x_risk_factor_analysis",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c9b1d758767f",
+   "title": "Week 3 Modeling Expert Video 1",
+   "role": "teach",
+   "ord": 315,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit3_modelingexpert/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c9b1d758767f",
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_153477b63990",
+   "title": "Week 3 Recitation Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 316,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit3_recitation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_153477b63990",
+   "covers": [
+    {
+     "skill": "x_forecasting_from_polls",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_658dea75f3f9",
+   "title": "Week 4 D2Hawkeye Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 317,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit4_d2hawkeye/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_658dea75f3f9",
+   "covers": [
+    {
+     "skill": "da_etl",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_524434c1f182",
+   "title": "Week 4 Recitation Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 318,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit4_recitation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_524434c1f182",
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_033cb56b43a5",
+   "title": "Week 4 Supreme Court Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 319,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit4_supremecourt/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_033cb56b43a5",
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a10f2b3bbb47",
+   "title": "Week 5 Recitation Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 320,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit5_recitation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a10f2b3bbb47",
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6578a03ec7c3",
+   "title": "Week 5 Twitter Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 321,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit5_twitter/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_6578a03ec7c3",
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c153c77433d0",
+   "title": "Week 6 Heart Attacks Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 322,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit6_heartattacks/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_c153c77433d0",
+   "covers": [
+    {
+     "skill": "kmeans_intro",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a074fff26af",
+   "title": "Week 6 Image Segmentation Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 323,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit6_recitation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_9a074fff26af",
+   "covers": [
+    {
+     "skill": "x_image_segmentation_clustering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c7952d35775",
+   "title": "Week 6 Netflix Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 324,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit6_netflix/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_4c7952d35775",
+   "covers": [
+    {
+     "skill": "kmeans_intro",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5bc30fc81304",
+   "title": "Week 6 Watson Video 1 - 15.071 SPring 2017",
+   "role": "teach",
+   "ord": 325,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit5_watson/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_5bc30fc81304",
+   "covers": [
+    {
+     "skill": "x_qa_challenges",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76132f445125",
+   "title": "Week 7 Crime Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 326,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit7_crime/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_76132f445125",
+   "covers": [
+    {
+     "skill": "spatial_temporal_mining",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dce255c1dbd2",
+   "title": "Week 7 Recitation Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 327,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit7_recitation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_dce255c1dbd2",
+   "covers": [
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e4af9313319",
+   "title": "Week 7 WHO Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 328,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit7_who/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_3e4af9313319",
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.5
+    },
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0fbf8a5a77df",
+   "title": "Week 8 Radiation Therapy Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 329,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit8_radiationtherapy/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0fbf8a5a77df",
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e6c2836499c4",
+   "title": "Week 8 Recitation Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 330,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit8_recitation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_e6c2836499c4",
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68473afdc78c",
+   "title": "Week 9 eHarmony Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 331,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit9_eharmony/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_68473afdc78c",
+   "covers": [
+    {
+     "skill": "x_optimisation_matchmaking",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f8f0daa3a842",
+   "title": "Week 9 Recitation Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 332,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit9_recitation/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_f8f0daa3a842",
+   "covers": [
+    {
+     "skill": "x_integer_scheduling_districting",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ebc3c177dbdd",
+   "title": "Week 9 Revenue Management Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 333,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit8_revenuemanagement/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ebc3c177dbdd",
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b37f9b74f81",
+   "title": "Week 9 Sports Scheduling Video 1 - 15.071 Spring 2017",
+   "role": "teach",
+   "ord": 334,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/mit15_071s17_unit9_sportsscheduling/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_1b37f9b74f81",
+   "covers": [
+    {
+     "skill": "x_integer_scheduling_districting",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ac883ffffa69",
+   "title": "Lecture 1 slides",
+   "role": "teach",
+   "ord": 335,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/unit1_introductionr_allslides/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_ac883ffffa69",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d163e4de35a6",
+   "title": "D32g7Vv3_gA (transcript)",
+   "role": "teach",
+   "ord": 336,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/d32g7vv3_ga-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d163e4de35a6",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.6
+    },
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_daea6b26d693",
+   "title": "EtlZAMQ2gc (transcript)",
+   "role": "teach",
+   "ord": 337,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/etlzamq2gc-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_daea6b26d693",
+   "covers": [
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_79f1a128665a",
+   "title": "exav1FKMfbw (transcript)",
+   "role": "teach",
+   "ord": 338,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/exav1fkmfbw-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_79f1a128665a",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d1042c28f954",
+   "title": "L315IjxyUM (transcript)",
+   "role": "teach",
+   "ord": 340,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/l315ijxyum-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_d1042c28f954",
+   "covers": [
+    {
+     "skill": "x_qa_challenges",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a0e3146d7c25",
+   "title": "ozQJncmJYk (transcript)",
+   "role": "teach",
+   "ord": 341,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/ozqjncmjyk-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_a0e3146d7c25",
+   "covers": [
+    {
+     "skill": "da_r_visualization",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_16957e3f3b36",
+   "title": "SBWns1XNcuY (transcript)",
+   "role": "teach",
+   "ord": 342,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/sbwns1xncuy-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_16957e3f3b36",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.7
+    },
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7c4a04db83b0",
+   "title": "uxNfDiKmZ5M (transcript)",
+   "role": "teach",
+   "ord": 343,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/uxnfdikmz5m-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_7c4a04db83b0",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_807792cb4744",
+   "title": "The Analytics Edge: Video 1: Boston Housing Data",
+   "role": "video",
+   "ord": 344,
+   "url": "https://www.youtube.com/watch?v=xPneVSOZERk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f415ffa8c381",
+   "title": "The Analytics Edge: Video 1: Election Prediction",
+   "role": "video",
+   "ord": 345,
+   "url": "https://www.youtube.com/watch?v=9i1sOSIccgw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_forecasting_from_polls",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_777708dc1ff9",
+   "title": "The Analytics Edge: Video 1: Heart Attacks",
+   "role": "video",
+   "ord": 346,
+   "url": "https://www.youtube.com/watch?v=RS4Ol9PzxCM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "kmeans_intro",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3953edad3b52",
+   "title": "The Analytics Edge: Video 1: IBM Watson",
+   "role": "video",
+   "ord": 347,
+   "url": "https://www.youtube.com/watch?v=Mge-sj1UVFM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_qa_challenges",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_723bc6e76144",
+   "title": "The Analytics Edge: Video 1: Image Segmentation",
+   "role": "video",
+   "ord": 348,
+   "url": "https://www.youtube.com/watch?v=j1d4_wrUEVs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_image_segmentation_clustering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_56b8a3e733ec",
+   "title": "The Analytics Edge: Video 1: Introduction",
+   "role": "video",
+   "ord": 349,
+   "url": "https://www.youtube.com/watch?v=8p_4qP03AM0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cad3790001d1",
+   "title": "The Analytics Edge: Video 1: Introduction",
+   "role": "video",
+   "ord": 350,
+   "url": "https://www.youtube.com/watch?v=9aKidJvppF0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_integer_scheduling_districting",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d0e882bafa5",
+   "title": "The Analytics Edge: Video 1: Introduction",
+   "role": "video",
+   "ord": 351,
+   "url": "https://www.youtube.com/watch?v=AByfsx3Dkek",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_909410c1d5fa",
+   "title": "The Analytics Edge: Video 1: Introduction",
+   "role": "video",
+   "ord": 352,
+   "url": "https://www.youtube.com/watch?v=JAmiDL8pBhg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0bf6f2d2196",
+   "title": "The Analytics Edge: Video 1: Introduction",
+   "role": "video",
+   "ord": 353,
+   "url": "https://www.youtube.com/watch?v=UA3QA3KE4sw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f9e0fbc01297",
+   "title": "The Analytics Edge: Video 1: Introduction to Netflix",
+   "role": "video",
+   "ord": 354,
+   "url": "https://www.youtube.com/watch?v=WTuwV-rWxUc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "kmeans_intro",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4c8029b4eba0",
+   "title": "The Analytics Edge: Video 1: Predicting the Quality of Wine",
+   "role": "video",
+   "ord": 356,
+   "url": "https://www.youtube.com/watch?v=f-EN4QySwAs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_087908f26e96",
+   "title": "The Analytics Edge: Video 1: Predictive Policing",
+   "role": "video",
+   "ord": 357,
+   "url": "https://www.youtube.com/watch?v=vhkBbC9qp1M",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "spatial_temporal_mining",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_63e5eaa96919",
+   "title": "The Analytics Edge: Video 1: Replicating Expert Assessment",
+   "role": "video",
+   "ord": 358,
+   "url": "https://www.youtube.com/watch?v=wYcMru4gYF4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_15d40454f46e",
+   "title": "The Analytics Edge: Video 1: The Data",
+   "role": "video",
+   "ord": 359,
+   "url": "https://www.youtube.com/watch?v=NZbQZVMDeEc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.7
+    },
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_96a87c4e6b23",
+   "title": "The Analytics Edge: Video 1: The Framingham Heart Study",
+   "role": "video",
+   "ord": 360,
+   "url": "https://www.youtube.com/watch?v=O7AoQhYEdLA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_risk_factor_analysis",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_038fee673661",
+   "title": "The Analytics Edge: Video 1: The Power of Visualizations",
+   "role": "video",
+   "ord": 362,
+   "url": "https://www.youtube.com/watch?v=cYGYTNZTP7M",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.7
+    },
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bb31dbb51f2d",
+   "title": "The Analytics Edge: Video 1: The Problem",
+   "role": "video",
+   "ord": 363,
+   "url": "https://www.youtube.com/watch?v=SSzcvj2biAQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_integer_scheduling_districting",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0ece5b15a568",
+   "title": "The Analytics Edge: Video 1: The Story of D2Hawkeye",
+   "role": "video",
+   "ord": 364,
+   "url": "https://www.youtube.com/watch?v=D-9R7zfUTWw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_etl",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a841aead0094",
+   "title": "The Analytics Edge: Video 1: The Story of Enron",
+   "role": "video",
+   "ord": 365,
+   "url": "https://www.youtube.com/watch?v=hqiH39PShmA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d7b878670de",
+   "title": "The Analytics Edge: Video 1: The Story of Moneyball",
+   "role": "video",
+   "ord": 366,
+   "url": "https://www.youtube.com/watch?v=WacNWdXhvVM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4d433ce586bf",
+   "title": "The Analytics Edge: Video 1: The Supreme Court",
+   "role": "video",
+   "ord": 367,
+   "url": "https://www.youtube.com/watch?v=CLaRAzHxJGo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e5356ae74a3",
+   "title": "The Analytics Edge: Video 1: Twitter",
+   "role": "video",
+   "ord": 368,
+   "url": "https://www.youtube.com/watch?v=8fW7ooZLIuc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_aba92c1eab84",
+   "title": "The Analytics Edge: Video 1: Why R?",
+   "role": "video",
+   "ord": 369,
+   "url": "https://www.youtube.com/watch?v=d2CfWJkklvo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d4da58be5e14",
+   "title": "The Analytics Edge: Video 2: A Single Flight",
+   "role": "video",
+   "ord": 370,
+   "url": "https://www.youtube.com/watch?v=MK3DduTjcrA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_fare_pricing_revenue_management",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c401cb56a039",
+   "title": "The Analytics Edge: Video 2: An Optimization Problem",
+   "role": "video",
+   "ord": 372,
+   "url": "https://www.youtube.com/watch?v=EXYgISgOw0g",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_fcbaf384626c",
+   "title": "The Analytics Edge: Video 2: Building the Dataset",
+   "role": "video",
+   "ord": 373,
+   "url": "https://www.youtube.com/watch?v=iq7cPtJzgZM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c27530b22361",
+   "title": "The Analytics Edge: Video 2: CART",
+   "role": "video",
+   "ord": 374,
+   "url": "https://www.youtube.com/watch?v=W5zVgQ4SbX8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a9b08ba39196",
+   "title": "The Analytics Edge: Video 2: Claims Data",
+   "role": "video",
+   "ord": 375,
+   "url": "https://www.youtube.com/watch?v=WYrDTn37m-I",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_483d045b516b",
+   "title": "The Analytics Edge: Video 2: Clustering Pixels",
+   "role": "video",
+   "ord": 376,
+   "url": "https://www.youtube.com/watch?v=8jpO-p1YvdM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hierarchical_clustering",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_98421dd6abff",
+   "title": "The Analytics Edge: Video 2: Dealing with Missing Data",
+   "role": "video",
+   "ord": 377,
+   "url": "https://www.youtube.com/watch?v=isTQo2B_1Ng",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dav_missing_values",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_48aada90a4f0",
+   "title": "The Analytics Edge: Video 2: Example 1 - IBM Watson",
+   "role": "video",
+   "ord": 378,
+   "url": "https://www.youtube.com/watch?v=Vd6yR63nfHY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ai_application_case_studies",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a693e54ce833",
+   "title": "The Analytics Edge: Video 2: Getting Started in R",
+   "role": "video",
+   "ord": 379,
+   "url": "https://www.youtube.com/watch?v=E_KUHMuoPLE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0704157a368",
+   "title": "The Analytics Edge: Video 2: How Online Advertising Works",
+   "role": "video",
+   "ord": 380,
+   "url": "https://www.youtube.com/watch?v=zasCvIWLyRA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_ad_auctions",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e16540e842d0",
+   "title": "The Analytics Edge: Video 2: Making it to the Playoffs",
+   "role": "video",
+   "ord": 381,
+   "url": "https://www.youtube.com/watch?v=kYjwB3vfnZg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2393ec8b6eb7",
+   "title": "The Analytics Edge: Video 2: One-Variable Linear Regression",
+   "role": "video",
+   "ord": 382,
+   "url": "https://www.youtube.com/watch?v=wT3Y2K-fxXw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dav_simple_regression",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_76b0dd9f08c3",
+   "title": "The Analytics Edge: Video 2: Playoffs and Wins",
+   "role": "video",
+   "ord": 383,
+   "url": "https://www.youtube.com/watch?v=4YP38f2u36E",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34f8c6bd64da",
+   "title": "The Analytics Edge: Video 2: Recommendation Systems",
+   "role": "video",
+   "ord": 384,
+   "url": "https://www.youtube.com/watch?v=ee6E6aUGpm0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_collaborative_filtering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b06e8954a71",
+   "title": "The Analytics Edge: Video 2: Risk Factors",
+   "role": "video",
+   "ord": 385,
+   "url": "https://www.youtube.com/watch?v=X_reyHNRYws",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dav_logistic_regression",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c39c0936548c",
+   "title": "The Analytics Edge: Video 2: Text Analytics",
+   "role": "video",
+   "ord": 386,
+   "url": "https://www.youtube.com/watch?v=aktu4aRQ5X4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0fa11d522ac8",
+   "title": "The Analytics Edge: Video 2: The Data",
+   "role": "video",
+   "ord": 387,
+   "url": "https://www.youtube.com/watch?v=S-UZTbRqjeo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd79fa416d02",
+   "title": "The Analytics Edge: Video 2: The Data",
+   "role": "video",
+   "ord": 388,
+   "url": "https://www.youtube.com/watch?v=UVeZhQBNvkE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_etl",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c0d25eee918",
+   "title": "The Analytics Edge: Video 2: The Data",
+   "role": "video",
+   "ord": 389,
+   "url": "https://www.youtube.com/watch?v=vsAzc7GvQSs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dav_multiple_regression",
+     "w": 0.5
+    },
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_09ec689fe2c7",
+   "title": "The Analytics Edge: Video 2: The Optimization Problem",
+   "role": "video",
+   "ord": 391,
+   "url": "https://www.youtube.com/watch?v=dgjhoPD1FA0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_integer_scheduling_districting",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b6a6d72ded03",
+   "title": "The Analytics Edge: Video 2: The World Health Organization (WHO)",
+   "role": "video",
+   "ord": 392,
+   "url": "https://www.youtube.com/watch?v=kTOfGiScMsI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7264a388a38d",
+   "title": "The Analytics Edge: Video 2: Using Integer Optimization",
+   "role": "video",
+   "ord": 393,
+   "url": "https://www.youtube.com/watch?v=AlDhA-NY5IA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_optimisation_matchmaking",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9b40198cf72",
+   "title": "The Analytics Edge: Video 2: Visualizing Crime Over Time",
+   "role": "video",
+   "ord": 394,
+   "url": "https://www.youtube.com/watch?v=Kdbia6SXSFA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_chart_selection",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3abe656ae424",
+   "title": "The Analytics Edge: Video 3: A Line Plot",
+   "role": "video",
+   "ord": 395,
+   "url": "https://www.youtube.com/watch?v=4MhGi6JSGbA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_r_visualization",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7e6c7d77eff6",
+   "title": "The Analytics Edge: Video 3: A Logistic Regression Model",
+   "role": "video",
+   "ord": 396,
+   "url": "https://www.youtube.com/watch?v=0x4PfWpy-ls",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_04937b12948d",
+   "title": "The Analytics Edge: Video 3: A Sophisticated Baseline Method",
+   "role": "video",
+   "ord": 397,
+   "url": "https://www.youtube.com/watch?v=lm_qReHVm0A",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ds_model_evaluation",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b72d6d2eaf0f",
+   "title": "The Analytics Edge: Video 3: Bar Charts in R",
+   "role": "video",
+   "ord": 398,
+   "url": "https://www.youtube.com/watch?v=En0xvjBnmfU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41c4f454904c",
+   "title": "The Analytics Edge: Video 3: Creating the Dataset",
+   "role": "video",
+   "ord": 399,
+   "url": "https://www.youtube.com/watch?v=n19qLvOY-rc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_sentiment_analysis",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_414ad8f40c10",
+   "title": "The Analytics Edge: Video 3: Geographical Predictions",
+   "role": "video",
+   "ord": 401,
+   "url": "https://www.youtube.com/watch?v=jcvxkX2V-SM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.5
+    },
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3f081dbfaa6",
+   "title": "The Analytics Edge: Video 3: Hierarchical Clustering",
+   "role": "video",
+   "ord": 402,
+   "url": "https://www.youtube.com/watch?v=t8nLB1AmUgE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hierarchical_clustering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9a3127b2a3f0",
+   "title": "The Analytics Edge: Video 3: Logistic Regression",
+   "role": "video",
+   "ord": 403,
+   "url": "https://www.youtube.com/watch?v=U57wvHVpe-8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9c54abb22a6c",
+   "title": "The Analytics Edge: Video 3: Movie Data and Clustering",
+   "role": "video",
+   "ord": 404,
+   "url": "https://www.youtube.com/watch?v=xEjZjz7oxbI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "supervised_vs_unsupervised",
+     "w": 0.4
+    },
+    {
+     "skill": "kmeans_intro",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a961a75133c5",
+   "title": "The Analytics Edge: Video 3: Multiple Linear Regression",
+   "role": "video",
+   "ord": 405,
+   "url": "https://www.youtube.com/watch?v=5tCSR5L4nWI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_28fd1b7fb927",
+   "title": "The Analytics Edge: Video 3: Points Scored",
+   "role": "video",
+   "ord": 406,
+   "url": "https://www.youtube.com/watch?v=RmUVz9jEnzg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    },
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2e841a222a85",
+   "title": "The Analytics Edge: Video 3: Pre-Processing",
+   "role": "video",
+   "ord": 407,
+   "url": "https://www.youtube.com/watch?v=qhOVXxNXAug",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e8b5afac13a2",
+   "title": "The Analytics Edge: Video 3: Predicting Compatibility Scores",
+   "role": "video",
+   "ord": 408,
+   "url": "https://www.youtube.com/watch?v=pelPpuYUAho",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3e55fcac5860",
+   "title": "The Analytics Edge: Video 3: Predicting Heart Attacks using Clustering",
+   "role": "video",
+   "ord": 409,
+   "url": "https://www.youtube.com/watch?v=fsF79kN9G28",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "random_forest",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3b1cee04742b",
+   "title": "The Analytics Edge: Video 3: Predicting Runs",
+   "role": "video",
+   "ord": 410,
+   "url": "https://www.youtube.com/watch?v=mwL__eKs3fI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1308751fbe93",
+   "title": "The Analytics Edge: Video 3: Solving the Problem",
+   "role": "video",
+   "ord": 412,
+   "url": "https://www.youtube.com/watch?v=UjbutTp3z3I",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_linear_spreadsheet_solver",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b3de57eccf24",
+   "title": "The Analytics Edge: Video 3: Solving the Problem",
+   "role": "video",
+   "ord": 413,
+   "url": "https://www.youtube.com/watch?v=ayrdDJPAD5M",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d280728a2f1a",
+   "title": "The Analytics Edge: Video 3: Solving the Problem",
+   "role": "video",
+   "ord": 414,
+   "url": "https://www.youtube.com/watch?v=cT3KA-QLEI0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_binary_integer_variables",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f1cb62312892",
+   "title": "The Analytics Edge: Video 3: Splitting and Predictions",
+   "role": "video",
+   "ord": 415,
+   "url": "https://www.youtube.com/watch?v=3cN7bSffVm4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "tree_pruning",
+     "w": 0.6
+    },
+    {
+     "skill": "overfitting_underfitting",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_72a0cb5ee6bd",
+   "title": "The Analytics Edge: Video 3: The Problem Formulation",
+   "role": "video",
+   "ord": 416,
+   "url": "https://www.youtube.com/watch?v=6m4l2k9hBZw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_fare_pricing_revenue_management",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_643cb4f55df6",
+   "title": "The Analytics Edge: Video 3: The Variables",
+   "role": "video",
+   "ord": 417,
+   "url": "https://www.youtube.com/watch?v=HIIclMih_zQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_claims_feature_engineering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bccdc5a9ca77",
+   "title": "The Analytics Edge: Video 3: Vectors and Data Frames",
+   "role": "video",
+   "ord": 418,
+   "url": "https://www.youtube.com/watch?v=MvERdFp8mvI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5c430754727",
+   "title": "The Analytics Edge: Video 3: Watson's Database and Tools",
+   "role": "video",
+   "ord": 419,
+   "url": "https://www.youtube.com/watch?v=6Rl8scykyEQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_qa_challenges",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37a902119701",
+   "title": "The Analytics Edge: Video 3: What is Data Visualization?",
+   "role": "video",
+   "ord": 420,
+   "url": "https://www.youtube.com/watch?v=2wtc5Su-fZA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.6
+    },
+    {
+     "skill": "exploration_vs_presentation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_53fa86f446fd",
+   "title": "The Analytics Edge: Video 4: A Better Visualization",
+   "role": "video",
+   "ord": 421,
+   "url": "https://www.youtube.com/watch?v=4bsc1II5KK0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.6
+    },
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0c6400a8ca3d",
+   "title": "The Analytics Edge: Video 4: A Head and Neck Case",
+   "role": "video",
+   "ord": 422,
+   "url": "https://www.youtube.com/watch?v=98cyATFdwIk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f7222401691",
+   "title": "The Analytics Edge: Video 4: A Heatmap",
+   "role": "video",
+   "ord": 423,
+   "url": "https://www.youtube.com/watch?v=DU0_NM0mZPE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_r_visualization",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ed336cadac55",
+   "title": "The Analytics Edge: Video 4: Bag of Words",
+   "role": "video",
+   "ord": 424,
+   "url": "https://www.youtube.com/watch?v=EQYlOQjzYOA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_69f7806bbf1c",
+   "title": "The Analytics Edge: Video 4: Bag of Words",
+   "role": "video",
+   "ord": 425,
+   "url": "https://www.youtube.com/watch?v=e8yvJp0VqtI",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b0107e264ba1",
+   "title": "The Analytics Edge: Video 4: Basic Scatterplots Using ggplot",
+   "role": "video",
+   "ord": 426,
+   "url": "https://www.youtube.com/watch?v=nqqYjtK1zIk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.6
+    },
+    {
+     "skill": "r_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_abfd2a66ae14",
+   "title": "The Analytics Edge: Video 4: CART in R",
+   "role": "video",
+   "ord": 427,
+   "url": "https://www.youtube.com/watch?v=JvtqThS69bw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dc35c742df67",
+   "title": "The Analytics Edge: Video 4: Computing Distances",
+   "role": "video",
+   "ord": 428,
+   "url": "https://www.youtube.com/watch?v=R8SQafbqR1w",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "distance_metrics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1264d286c767",
+   "title": "The Analytics Edge: Video 4: Error Measures",
+   "role": "video",
+   "ord": 429,
+   "url": "https://www.youtube.com/watch?v=xeszYyi9ooM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dav_evaluation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e9d7c1c1f83d",
+   "title": "The Analytics Edge: Video 4: Example 3 - The Framingham Heart Study",
+   "role": "video",
+   "ord": 430,
+   "url": "https://www.youtube.com/watch?v=oAW8AgU0FE4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_68d053c76311",
+   "title": "The Analytics Edge: Video 4: Linear Regression in R",
+   "role": "video",
+   "ord": 431,
+   "url": "https://www.youtube.com/watch?v=Du0HgYO3E6U",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.7
+    },
+    {
+     "skill": "r_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e9ba2e656b0",
+   "title": "The Analytics Edge: Video 4: Loading Data Files",
+   "role": "video",
+   "ord": 432,
+   "url": "https://www.youtube.com/watch?v=Cfx7hyAoGL4",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2ace1fbdc942",
+   "title": "The Analytics Edge: Video 4: Logical Constraints",
+   "role": "video",
+   "ord": 433,
+   "url": "https://www.youtube.com/watch?v=05DWB1NzozM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_logical_constraints_ip",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_23071240ec01",
+   "title": "The Analytics Edge: Video 4: Logistic Regression in R",
+   "role": "video",
+   "ord": 434,
+   "url": "https://www.youtube.com/watch?v=JcKvI821H0c",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ef84e1cc216",
+   "title": "The Analytics Edge: Video 4: Logistic Regression Models",
+   "role": "video",
+   "ord": 435,
+   "url": "https://www.youtube.com/watch?v=uo0EmonbUhU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a19fd4015a8a",
+   "title": "The Analytics Edge: Video 4: Making Predictions",
+   "role": "video",
+   "ord": 436,
+   "url": "https://www.youtube.com/watch?v=E16wcCKx89w",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.5
+    },
+    {
+     "skill": "ds_model_evaluation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3aa89cb1014",
+   "title": "The Analytics Edge: Video 4: Modeling the Problem",
+   "role": "video",
+   "ord": 437,
+   "url": "https://www.youtube.com/watch?v=BvZlP1ZyToo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_linear_ad_allocation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_97a7945bc7ec",
+   "title": "The Analytics Edge: Video 4: MRI Image",
+   "role": "video",
+   "ord": 438,
+   "url": "https://www.youtube.com/watch?v=35kwBJQwmLg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hierarchical_clustering",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_86a0bc2dd0eb",
+   "title": "The Analytics Edge: Video 4: Regression Trees",
+   "role": "video",
+   "ord": 439,
+   "url": "https://www.youtube.com/watch?v=IZ0qGEZkTIw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_874c37e7aabf",
+   "title": "The Analytics Edge: Video 4: Solving the Problem",
+   "role": "video",
+   "ord": 440,
+   "url": "https://www.youtube.com/watch?v=wQvjFfMvXrk",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_linear_spreadsheet_solver",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8947e0b32c66",
+   "title": "The Analytics Edge: Video 4: The Solution",
+   "role": "video",
+   "ord": 442,
+   "url": "https://www.youtube.com/watch?v=lkrsGRNsoEU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_solver_results_interpretation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6b244df5d636",
+   "title": "The Analytics Edge: Video 4: Using the Models to Make Predictions",
+   "role": "video",
+   "ord": 444,
+   "url": "https://www.youtube.com/watch?v=j9sl8e7wLnc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c723f17053b",
+   "title": "The Analytics Edge: Video 4: Validating the Model",
+   "role": "video",
+   "ord": 445,
+   "url": "https://www.youtube.com/watch?v=n80gFc12u60",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_external_validation_populations",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_80fbb2e08c1c",
+   "title": "The Analytics Edge: Video 5: A Geographical Hot Spot Map",
+   "role": "video",
+   "ord": 446,
+   "url": "https://www.youtube.com/watch?v=plpDQpjB044",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_r_visualization",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8a57ea37fdd3",
+   "title": "The Analytics Edge: Video 5: Advanced Scatterplots Using ggplot",
+   "role": "video",
+   "ord": 447,
+   "url": "https://www.youtube.com/watch?v=pj_Ro7sFpUE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_eadee7a88889",
+   "title": "The Analytics Edge: Video 5: Building Models",
+   "role": "video",
+   "ord": 448,
+   "url": "https://www.youtube.com/watch?v=Cks6Wn29TLg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.5
+    },
+    {
+     "skill": "ds_model_evaluation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_250d70903163",
+   "title": "The Analytics Edge: Video 5: CART to Predict Cost",
+   "role": "video",
+   "ord": 449,
+   "url": "https://www.youtube.com/watch?v=Goi9xfybb80",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2d1cbada55f4",
+   "title": "The Analytics Edge: Video 5: Data Analysis - Summary Statistics and Scatterplots",
+   "role": "video",
+   "ord": 450,
+   "url": "https://www.youtube.com/watch?v=Goo1EUY-Y8M",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "descriptive_statistics",
+     "w": 0.6
+    },
+    {
+     "skill": "r_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7f1da6b52df4",
+   "title": "The Analytics Edge: Video 5: Example 4 - D2Hawkeye",
+   "role": "video",
+   "ord": 451,
+   "url": "https://www.youtube.com/watch?v=08Ih9GGB5-c",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dav_case_studies",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_79d3a2172149",
+   "title": "The Analytics Edge: Video 5: Hierarchical Clustering",
+   "role": "video",
+   "ord": 452,
+   "url": "https://www.youtube.com/watch?v=fuUC0WVeKsg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hierarchical_clustering",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6c3fbfc26112",
+   "title": "The Analytics Edge: Video 5: How Watson Works - Steps 3 and 4",
+   "role": "video",
+   "ord": 453,
+   "url": "https://www.youtube.com/watch?v=fQXFHIsvV-c",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_answer_confidence_scoring",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4b62ce6bdf32",
+   "title": "The Analytics Edge: Video 5: Interventions",
+   "role": "video",
+   "ord": 454,
+   "url": "https://www.youtube.com/watch?v=mi-pl3_fIfc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_observational_health_evidence",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_40f9042ada7c",
+   "title": "The Analytics Edge: Video 5: K-Means Clustering",
+   "role": "video",
+   "ord": 455,
+   "url": "https://www.youtube.com/watch?v=WIKsL9tPoAE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "kmeans_algorithm",
+     "w": 0.6
+    },
+    {
+     "skill": "kmeans_init_choosing_k",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d74e52ebe51",
+   "title": "The Analytics Edge: Video 5: Pre-Processing in R",
+   "role": "video",
+   "ord": 456,
+   "url": "https://www.youtube.com/watch?v=FqiB9tmtdSc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b319dca2ad50",
+   "title": "The Analytics Edge: Video 5: Putting it all Together",
+   "role": "video",
+   "ord": 457,
+   "url": "https://www.youtube.com/watch?v=cllmFIIbzrc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ds_model_evaluation",
+     "w": 0.4
+    },
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.3
+    },
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_606fa1f2e10b",
+   "title": "The Analytics Edge: Video 5: Random Forests",
+   "role": "video",
+   "ord": 458,
+   "url": "https://www.youtube.com/watch?v=ykiTs5MipJU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "random_forest",
+     "w": 0.7
+    },
+    {
+     "skill": "bagging",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3acd6e27c08",
+   "title": "The Analytics Edge: Video 5: Sensitivity Analysis",
+   "role": "video",
+   "ord": 459,
+   "url": "https://www.youtube.com/watch?v=8T248H2ax8c",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_weighted_objectives",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b1e34d8bfd28",
+   "title": "The Analytics Edge: Video 5: Solving the Problem",
+   "role": "video",
+   "ord": 460,
+   "url": "https://www.youtube.com/watch?v=akNw8CEHC_c",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_linear_spreadsheet_solver",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c3e7f8984d8b",
+   "title": "The Analytics Edge: Video 5: Test Set Predictions",
+   "role": "video",
+   "ord": 461,
+   "url": "https://www.youtube.com/watch?v=mw0jJm_3KXs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ds_model_evaluation",
+     "w": 0.5
+    },
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b5e5d63a12e",
+   "title": "The Analytics Edge: Video 5: The Edge",
+   "role": "video",
+   "ord": 463,
+   "url": "https://www.youtube.com/watch?v=EOWyWHTA_vQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_solver_heuristics_integer",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_12dedc36f62b",
+   "title": "The Analytics Edge: Video 5: Thresholding",
+   "role": "video",
+   "ord": 464,
+   "url": "https://www.youtube.com/watch?v=c_2RtTEkyo8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dav_evaluation",
+     "w": 0.6
+    },
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_84e427e6c532",
+   "title": "The Analytics Edge: Video 5: Understanding the Model",
+   "role": "video",
+   "ord": 465,
+   "url": "https://www.youtube.com/watch?v=xxjhXhhcg74",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.5
+    },
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ce7d02b4e57d",
+   "title": "The Analytics Edge: Video 5: Visualizing the Problem",
+   "role": "video",
+   "ord": 466,
+   "url": "https://www.youtube.com/watch?v=0RaZe62Rg2A",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_graphical_linear_solution",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_41fc4b7c908f",
+   "title": "The Analytics Edge: Video 5: Winning the World Series",
+   "role": "video",
+   "ord": 467,
+   "url": "https://www.youtube.com/watch?v=D2FQ-JnltPw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "correlation_covariance",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8031061b28de",
+   "title": "The Analytics Edge: Video 5: World Maps in R",
+   "role": "video",
+   "ord": 468,
+   "url": "https://www.youtube.com/watch?v=2rnsbodsJVc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.6
+    },
+    {
+     "skill": "r_basics",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7ecb4b60dbe0",
+   "title": "The Analytics Edge: Video 6: A Greedy Approach",
+   "role": "video",
+   "ord": 469,
+   "url": "https://www.youtube.com/watch?v=0fWDzzMSk8I",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_greedy_budget_allocation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8967d60cf873",
+   "title": "The Analytics Edge: Video 6: A Heatmap on the United States",
+   "role": "video",
+   "ord": 470,
+   "url": "https://www.youtube.com/watch?v=8hBr-bpykso",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_def588251c74",
+   "title": "The Analytics Edge: Video 6: Bag of Words in R",
+   "role": "video",
+   "ord": 471,
+   "url": "https://www.youtube.com/watch?v=JcAB1JeDs8Y",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_text_mining",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_daa5c418d10d",
+   "title": "The Analytics Edge: Video 6: Claims Data in R",
+   "role": "video",
+   "ord": 472,
+   "url": "https://www.youtube.com/watch?v=ag4Qe2uheP0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.6
+    },
+    {
+     "skill": "r_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1d304ae3e9b3",
+   "title": "The Analytics Edge: Video 6: Correlation and Multicollinearity",
+   "role": "video",
+   "ord": 473,
+   "url": "https://www.youtube.com/watch?v=gE1wRDQMR8E",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "correlation_covariance",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_24c5e15dfe63",
+   "title": "The Analytics Edge: Video 6: Cross-Validation",
+   "role": "video",
+   "ord": 474,
+   "url": "https://www.youtube.com/watch?v=CROEh9u0VLM",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "model_selection_criteria",
+     "w": 0.6
+    },
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c1646cbeab3c",
+   "title": "The Analytics Edge: Video 6: Data Analysis - Plots and Summary Tables",
+   "role": "video",
+   "ord": 475,
+   "url": "https://www.youtube.com/watch?v=FYXIRXnQ8Fc",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "exploratory_data_analysis",
+     "w": 0.6
+    },
+    {
+     "skill": "r_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9ff56af00729",
+   "title": "The Analytics Edge: Video 6: Detecting Tumors",
+   "role": "video",
+   "ord": 476,
+   "url": "https://www.youtube.com/watch?v=R250-aMpyAo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "kmeans_algorithm",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a3f0394b2b2a",
+   "title": "The Analytics Edge: Video 6: Evaluating the Model",
+   "role": "video",
+   "ord": 477,
+   "url": "https://www.youtube.com/watch?v=6m39f8lDONs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dav_evaluation",
+     "w": 0.6
+    },
+    {
+     "skill": "ds_model_evaluation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_813f04dc62a0",
+   "title": "The Analytics Edge: Video 6: Getting the Data",
+   "role": "video",
+   "ord": 478,
+   "url": "https://www.youtube.com/watch?v=UQHz2U1ik9c",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_data_types_repositories",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6dd36387cdf9",
+   "title": "The Analytics Edge: Video 6: ROC Curves",
+   "role": "video",
+   "ord": 480,
+   "url": "https://www.youtube.com/watch?v=D8HcmzYnBv0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dav_evaluation",
+     "w": 0.7
+    },
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f661e200417b",
+   "title": "The Analytics Edge: Video 6: Scales",
+   "role": "video",
+   "ord": 481,
+   "url": "https://www.youtube.com/watch?v=iR1nRg-jm1o",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "chart_choice_principles",
+     "w": 0.7
+    },
+    {
+     "skill": "da_chart_selection",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f037f34e439c",
+   "title": "The Analytics Edge: Video 6: Sensitivity Analysis",
+   "role": "video",
+   "ord": 482,
+   "url": "https://www.youtube.com/watch?v=aDdkt8rRWGs",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_sensitivity_shadow_prices",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5a3590e7bb1b",
+   "title": "The Analytics Edge: Video 6: The Analytics Edge",
+   "role": "video",
+   "ord": 483,
+   "url": "https://www.youtube.com/watch?v=7QJyMB9qGQg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_formulate_linear_models",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2bbef2bc1734",
+   "title": "The Analytics Edge: Video 6: The Analytics Edge in Sports",
+   "role": "video",
+   "ord": 484,
+   "url": "https://www.youtube.com/watch?v=1G6iJmM64LA",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dav_case_studies",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_6f7e09ef0966",
+   "title": "The Analytics Edge: Video 6: The CP Parameter",
+   "role": "video",
+   "ord": 485,
+   "url": "https://www.youtube.com/watch?v=5CExAUWzHEQ",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "tree_pruning",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_285e739e5c96",
+   "title": "The Analytics Edge: Video 6: The Results",
+   "role": "video",
+   "ord": 486,
+   "url": "https://www.youtube.com/watch?v=fEXkGiLYDug",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_precision_coverage_tradeoff",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2442824ad4c",
+   "title": "The Analytics Edge: Video 7: Baseline Method and Penalty Matrix",
+   "role": "video",
+   "ord": 488,
+   "url": "https://www.youtube.com/watch?v=12KzzzmaYrw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dav_evaluation",
+     "w": 0.6
+    },
+    {
+     "skill": "ds_model_evaluation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_599b92a60985",
+   "title": "The Analytics Edge: Video 7: Comparing Methods",
+   "role": "video",
+   "ord": 489,
+   "url": "https://www.youtube.com/watch?v=8ryWylXv0WE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.3
+    },
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.3
+    },
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7d947bbf0dc",
+   "title": "The Analytics Edge: Video 7: Connecting Flights",
+   "role": "video",
+   "ord": 490,
+   "url": "https://www.youtube.com/watch?v=DCcPG4aS5I0",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_network_flow_revenue",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_99e1e840566a",
+   "title": "The Analytics Edge: Video 7: Cross-Validation",
+   "role": "video",
+   "ord": 491,
+   "url": "https://www.youtube.com/watch?v=IXwPD4R6V6M",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "model_selection_criteria",
+     "w": 0.6
+    },
+    {
+     "skill": "tree_pruning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_98a19e33968a",
+   "title": "The Analytics Edge: Video 7: Hierarchical Clustering in R",
+   "role": "video",
+   "ord": 492,
+   "url": "https://www.youtube.com/watch?v=GPOUGpF-Sno",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "hierarchical_clustering",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c77c545223ae",
+   "title": "The Analytics Edge: Video 7: Interpreting the Model",
+   "role": "video",
+   "ord": 493,
+   "url": "https://www.youtube.com/watch?v=o8Zdk_3wVSo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_regression_diagnostics",
+     "w": 0.5
+    },
+    {
+     "skill": "dav_evaluation",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_56932939d2d9",
+   "title": "The Analytics Edge: Video 7: Making Predictions",
+   "role": "video",
+   "ord": 494,
+   "url": "https://www.youtube.com/watch?v=7MAVWhOUTGU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ds_model_evaluation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a7133a5c99c5",
+   "title": "The Analytics Edge: Video 7: Predicting Sentiment",
+   "role": "video",
+   "ord": 495,
+   "url": "https://www.youtube.com/watch?v=CaLv-IWX5vo",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.5
+    },
+    {
+     "skill": "da_sentiment_analysis",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1310183fc788",
+   "title": "The Analytics Edge: Video 7: Sensitivity Analysis",
+   "role": "video",
+   "ord": 497,
+   "url": "https://www.youtube.com/watch?v=1i5TDkri78Y",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_sensitivity_shadow_prices",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f57902091be5",
+   "title": "The Analytics Edge: Video 7: The Analytics Edge",
+   "role": "video",
+   "ord": 498,
+   "url": "https://www.youtube.com/watch?v=2Yl5IkDMoUU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_chart_selection",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_393ae7e75864",
+   "title": "The Analytics Edge: Video 7: The Model v. The Experts",
+   "role": "video",
+   "ord": 499,
+   "url": "https://www.youtube.com/watch?v=YaEufT_7EbU",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a5faf72504cb",
+   "title": "The Analytics Edge: Video 7: The ROC Curve",
+   "role": "video",
+   "ord": 500,
+   "url": "https://www.youtube.com/watch?v=xglWbWk_swE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dav_evaluation",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b09955ecf1e",
+   "title": "The Analytics Edge: Video 7: Using Line Charts Instead",
+   "role": "video",
+   "ord": 501,
+   "url": "https://www.youtube.com/watch?v=JtIa7ofeXIY",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ggplot2_grammar",
+     "w": 0.7
+    },
+    {
+     "skill": "da_r_visualization",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_670d7fc3834a",
+   "title": "The Analytics Edge: Video 8: Comparing the Model to the Experts",
+   "role": "video",
+   "ord": 502,
+   "url": "https://www.youtube.com/watch?v=xYnq8nVcN4g",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_simple_multiple_regression",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e7d9b28f4fa4",
+   "title": "The Analytics Edge: Video 8: Conclusion",
+   "role": "video",
+   "ord": 503,
+   "url": "https://www.youtube.com/watch?v=eUZHMoJ1EJE",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_sentiment_analysis",
+     "w": 0.5
+    },
+    {
+     "skill": "da_text_mining",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b9ea62e54c5d",
+   "title": "The Analytics Edge: Video 8: Extensions and the Edge",
+   "role": "video",
+   "ord": 504,
+   "url": "https://www.youtube.com/watch?v=EGDQfE7MREw",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_click_through_slates",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ebb9971b510e",
+   "title": "The Analytics Edge: Video 8: Predicting Healthcare Costs in R",
+   "role": "video",
+   "ord": 505,
+   "url": "https://www.youtube.com/watch?v=iJvEgQkLjow",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.6
+    },
+    {
+     "skill": "tree_pruning",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1ced3037dafc",
+   "title": "The Analytics Edge: Video 8: The Analytics Edge",
+   "role": "video",
+   "ord": 506,
+   "url": "https://www.youtube.com/watch?v=m0Yce2rtZJ8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "da_logistic_classification",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_260cb72a8688",
+   "title": "The Analytics Edge: Video 8: The Analytics Edge of Recommendation Systems",
+   "role": "video",
+   "ord": 507,
+   "url": "https://www.youtube.com/watch?v=sJalJ1A9NDg",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_recommender_tradeoffs",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3c2c347f9938",
+   "title": "The Analytics Edge: Video 8: The Edge of Revenue Management",
+   "role": "video",
+   "ord": 508,
+   "url": "https://www.youtube.com/watch?v=S0g0ad4zX7A",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "x_fare_pricing_revenue_management",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_13bc0c91acbf",
+   "title": "The Analytics Edge: Video 9: Results",
+   "role": "video",
+   "ord": 509,
+   "url": "https://www.youtube.com/watch?v=xyZEB6vkPb8",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dav_evaluation",
+     "w": 0.6
+    },
+    {
+     "skill": "ds_decision_trees",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0744a2b4fa40",
+   "title": "Y8dMlEv-epg (transcript)",
+   "role": "teach",
+   "ord": 519,
+   "url": "https://ocw.mit.edu/courses/15-071-the-analytics-edge-spring-2017/resources/y8dmlev-epg-1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": "xsrc_0744a2b4fa40",
+   "covers": [
+    {
+     "skill": "r_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "course": {
+  "id": "x_lib_docs_cpython",
+  "name": "Python tutorial (docs.python.org)",
+  "url": null,
+  "licence": null,
+  "item": "lib_docs:cpython"
+ },
+ "resources": [
+  {
+   "id": "r_e322d827e777",
+   "title": "classes",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/classes.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_e322d827e777",
+   "covers": [
+    {
+     "skill": "x_inheritance",
+     "w": 0.5
+    },
+    {
+     "skill": "x_classes_attributes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_3d0ca7d818cf",
+   "title": "controlflow",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/controlflow.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_3d0ca7d818cf",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5f1a618b4c6a",
+   "title": "datastructures",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/datastructures.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_5f1a618b4c6a",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_5b2b278a22c1",
+   "title": "errors",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/errors.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_5b2b278a22c1",
+   "covers": [
+    {
+     "skill": "x_exceptions_tracebacks",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_73c4aa79d2d3",
+   "title": "floatingpoint",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/floatingpoint.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_73c4aa79d2d3",
+   "covers": [
+    {
+     "skill": "x_float_precision",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_091ac1cde4f3",
+   "title": "inputoutput",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/inputoutput.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_091ac1cde4f3",
+   "covers": [
+    {
+     "skill": "c_formatted_io",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf1674daf956",
+   "title": "introduction",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/introduction.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_cf1674daf956",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_acae97e5bf4e",
+   "title": "modules",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/modules.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_acae97e5bf4e",
+   "covers": [
+    {
+     "skill": "x_modules_imports",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_10bf5a884b91",
+   "title": "stdlib",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/stdlib.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_10bf5a884b91",
+   "covers": [
+    {
+     "skill": "x_stdlib_modules",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0f12435384e9",
+   "title": "stdlib2",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/stdlib2.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_0f12435384e9",
+   "covers": [
+    {
+     "skill": "x_stdlib_modules",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e5d8ff6d632",
+   "title": "venv",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://github.com/python/cpython/blob/0ada998ebbf392238719358432cd723a622fcd5e/Doc/tutorial/venv.rst",
+   "licence": "PSF-2.0",
+   "from_source": "xsrc_9e5d8ff6d632",
+   "covers": [
+    {
+     "skill": "x_virtual_environments",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

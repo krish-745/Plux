@@ -1,0 +1,89 @@
+/// <reference lib="webworker" />
+// Speech to text in the browser (Part 5 v4 §5.4, v3 §5.1): Whisper-tiny Hinglish (default), Whisper-Hindi2Hinglish-Swift,
+// Whisper small.en or Moonshine base, q8, from our own origin only. Audio never leaves the device; only the transcript goes to the server. The four env settings
+// below are what keep Transformers.js off the internet: without them it would fetch models from Hugging Face and WASM
+// from a CDN. Every clip passes the guard (guard.ts) before and after the model.
+import { env, pipeline, type AutomaticSpeechRecognitionPipeline } from "@huggingface/transformers"
+
+import { clipStats, guardAudio, guardText } from "./guard"
+
+env.allowLocalModels = true
+env.allowRemoteModels = false
+env.localModelPath = "/speech/models/"
+env.useBrowserCache = true
+if (env.backends.onnx.wasm) env.backends.onnx.wasm.wasmPaths = "/speech/ort/"
+
+type Engine = "whisper_hinglish" | "whisper_swift" | "whisper_small_en" | "moonshine"
+type In =
+  | { type: "load"; engine: Engine; model: string; fake?: boolean }
+  | { type: "transcribe"; id: number; audio: Float32Array }
+
+// pipeline()'s full union type is too large for the compiler; this task's signature is all we use
+const makeAsr = pipeline as unknown as (
+  task: "automatic-speech-recognition",
+  model: string,
+  opts: Record<string, unknown>
+) => Promise<AutomaticSpeechRecognitionPipeline>
+
+// Whisper Hinglish writes Roman Hinglish under the English token; "hi" gives worse or Devanagari output (§5.12).
+// no_repeat_ngram_size and repetition_penalty are v2's advice against loops; Transformers.js 3.8.1's generate takes
+// both through its GenerationConfig. The guard's repeat collapse is the backstop if a loop still gets through.
+const WHISPER_OPTS = {
+  language: "en",
+  task: "transcribe",
+  return_timestamps: false,
+  no_repeat_ngram_size: 3,
+  repetition_penalty: 1.1,
+}
+
+// Whisper-Hindi2Hinglish-Swift (Oriserve, whisper-base) also decodes under "en", as its model card says: tried on the
+// same clips, "hi" garbled English ("Ainary search tree?") while "en" kept both languages right.
+// Whisper small.en (OpenAI) is English only: Transformers.js refuses language or task for it. Hinglish comes out
+// mangled ("Haan confirm" as "How confirm?"), and it runs about three times slower than Swift.
+const EN_ONLY_OPTS = { return_timestamps: false, no_repeat_ngram_size: 3, repetition_penalty: 1.1 }
+
+const OPTS: Record<Engine, object | null> = {
+  whisper_hinglish: WHISPER_OPTS,
+  whisper_swift: WHISPER_OPTS,
+  whisper_small_en: EN_ONLY_OPTS,
+  moonshine: null,
+}
+
+let asr: AutomaticSpeechRecognitionPipeline | null = null
+let engine: Engine = "whisper_hinglish"
+let fake = false
+const post = (m: unknown) => (self as unknown as DedicatedWorkerGlobalScope).postMessage(m)
+
+self.onmessage = async (e: MessageEvent<In>) => {
+  const m = e.data
+  try {
+    if (m.type === "load") {
+      fake = !!m.fake
+      engine = m.engine
+      if (!fake && !asr) {
+        asr = await makeAsr("automatic-speech-recognition", m.model, {
+          dtype: "q8",
+          device: "wasm",
+          progress_callback: (p: { status: string; progress?: number; file?: string }) =>
+            post({ type: "progress", status: p.status, progress: p.progress ?? null, file: p.file ?? null }),
+        })
+      }
+      post({ type: "ready" })
+    } else if (m.type === "transcribe") {
+      if (fake) return post({ type: "transcript", id: m.id, text: "what should I do next", dropped: null })
+      if (!asr) throw new Error("speech isn't loaded")
+      const stats = clipStats(m.audio)
+      const early = guardAudio(stats)
+      if (early) return post({ type: "transcript", id: m.id, text: "", dropped: early })
+      const opts = OPTS[engine]
+      const out = (await (opts
+        ? (asr as unknown as (a: Float32Array, o: object) => Promise<unknown>)(m.audio, opts)
+        : asr(m.audio))) as { text: string } | { text: string }[]
+      const raw = Array.isArray(out) ? out.map((x) => x.text).join(" ") : out.text
+      const g = guardText(raw, stats)
+      post({ type: "transcript", id: m.id, text: g.text, dropped: g.dropped })
+    }
+  } catch (err) {
+    post({ type: "error", id: (m as { id?: number }).id ?? null, message: (err as Error).message })
+  }
+}

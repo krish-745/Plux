@@ -1,0 +1,739 @@
+[
+ {
+  "id": "n_csx08_b402bc_a490bd85",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Value alignment and beneficial machines",
+  "pages": [
+   14,
+   15
+  ],
+  "covers": [
+   {
+    "skill": "ai_ethics_societal",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_e3f24ad1",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Philosophical and historical foundations of AI",
+  "pages": [
+   16,
+   17,
+   18,
+   19
+  ],
+  "covers": [
+   {
+    "skill": "ai_history",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_44e2c49a",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "AI applications across industries and defence",
+  "pages": [
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_4e6027e8",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Chess and Go game-playing AI",
+  "pages": [
+   38,
+   39,
+   40
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_7dc9b3d5",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Poker, Atari and StarCraft AI",
+  "pages": [
+   41,
+   42,
+   43
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_6fd99ec1",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Jeopardy, self-driving and other applications",
+  "pages": [
+   44,
+   45,
+   46,
+   47,
+   48
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_733c462a",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Chess and checkers game-playing quiz",
+  "pages": [
+   66,
+   67,
+   68,
+   69
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_18e8502a",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "AlphaGo versus Lee Sedol",
+  "pages": [
+   70,
+   71
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_05bf631e",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Go, poker and Jeopardy quiz",
+  "pages": [
+   72,
+   73,
+   74,
+   75,
+   76
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_da39704c",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Autonomous cars and the DARPA Grand Challenge",
+  "pages": [
+   77,
+   78,
+   79
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_d45ec8da",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Checkers solved by Chinook",
+  "pages": [
+   80,
+   81
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_cb588c1d",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Other AI applications list",
+  "pages": [
+   82
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_d1f15032",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Chess, Go and poker state of the art",
+  "pages": [
+   87,
+   88,
+   89,
+   90
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_6c0390c7",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Atari, StarCraft, Jeopardy and self-driving examples",
+  "pages": [
+   91,
+   92,
+   93,
+   94
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_1243732e",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Types of learning: supervised, unsupervised, classification",
+  "pages": [
+   105,
+   106,
+   107,
+   108,
+   109,
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116
+  ],
+  "covers": [
+   {
+    "skill": "supervised_vs_unsupervised",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_00aeadcf",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Why agents learn and learning architecture",
+  "pages": [
+   117,
+   118
+  ],
+  "covers": [
+   {
+    "skill": "supervised_vs_unsupervised",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_6d1215f3",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Classification and regression worked examples",
+  "pages": [
+   119
+  ],
+  "covers": [
+   {
+    "skill": "supervised_vs_unsupervised",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_1c115afc",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Supervised learning setup and curve fitting",
+  "pages": [
+   120,
+   121,
+   122
+  ],
+  "covers": [
+   {
+    "skill": "supervised_vs_unsupervised",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_d3a1c2dd",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Fitting polynomial curves to noisy data",
+  "pages": [
+   123
+  ],
+  "covers": [
+   {
+    "skill": "overfitting_underfitting",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_af269ee0",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Generalisation, Ockham's razor and cross-validation",
+  "pages": [
+   124
+  ],
+  "covers": [
+   {
+    "skill": "overfitting_underfitting",
+    "w": 0.5
+   },
+   {
+    "skill": "train_test_split_cv",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_e0c183d0",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "The bias-variance trade-off in models",
+  "pages": [
+   125
+  ],
+  "covers": [
+   {
+    "skill": "overfitting_underfitting",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_59f8db84",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Cross-validation and bias-variance trade-off",
+  "pages": [
+   126
+  ],
+  "covers": [
+   {
+    "skill": "train_test_split_cv",
+    "w": 0.7
+   },
+   {
+    "skill": "overfitting_underfitting",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_6055d147",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "4-fold cross-validation and over-fitting",
+  "pages": [
+   127,
+   128
+  ],
+  "covers": [
+   {
+    "skill": "train_test_split_cv",
+    "w": 0.4
+   },
+   {
+    "skill": "overfitting_underfitting",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_ea2d0654",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Applications of AI and state of the art",
+  "pages": [
+   129
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_f2d3a415",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Chess: DeepBlue beats Kasparov",
+  "pages": [
+   130
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_5ab96d8a",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Go: AlphaGo and AlphaZero",
+  "pages": [
+   130
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.7
+   },
+   {
+    "skill": "neural_network_intro",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_17886be7",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Go wrap-up and poker introduction",
+  "pages": [
+   131
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_95a63e50",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Poker: imperfect information and strategy",
+  "pages": [
+   132
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_713d4ea1",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Pluribus poker and counterfactual reasoning",
+  "pages": [
+   133
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_6973c342",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Atari games and Starcraft II intro",
+  "pages": [
+   134
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 0.7
+   },
+   {
+    "skill": "cnn_intro",
+    "w": 0.3
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_61225018",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Starcraft II wrap-up and Jeopardy intro",
+  "pages": [
+   135
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_0b224b67",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Watson's DeepQA and self-driving cars",
+  "pages": [
+   136
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx08_b402bc_97102490",
+  "course_id": "CSX08",
+  "from_source": "src_b402bca9106d",
+  "title": "Self-driving cars and other applications",
+  "pages": [
+   137
+  ],
+  "covers": [
+   {
+    "skill": "ai_applications",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

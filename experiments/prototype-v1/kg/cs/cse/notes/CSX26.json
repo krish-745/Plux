@@ -1,0 +1,362 @@
+[
+ {
+  "id": "n_csx26_f09640_3c7ace7e",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "Computer vision tasks and applications",
+  "pages": [
+   1,
+   2,
+   3
+  ],
+  "covers": [
+   {
+    "skill": "transfer_learning_vision",
+    "w": 0.4
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx26_f09640_994e9068",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "Parameter explosion of dense nets on images",
+  "pages": [
+   4
+  ],
+  "covers": [
+   {
+    "skill": "big_data_motivation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx26_f09640_6bab5778",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "Vertical edge detection by convolution",
+  "pages": [
+   6
+  ],
+  "covers": [
+   {
+    "skill": "convolution_operation",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx26_f09640_d753ea25",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "Edge polarity and dark-to-light example",
+  "pages": [
+   7,
+   8
+  ],
+  "covers": [
+   {
+    "skill": "convolution_operation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx26_f09640_90f82c47",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "Padding and strided convolution",
+  "pages": [
+   9,
+   10,
+   11,
+   12
+  ],
+  "covers": [
+   {
+    "skill": "convolution_operation",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx26_f09640_a5f032ab",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "One-dimensional convolution with padding and stride",
+  "pages": [
+   13
+  ],
+  "covers": [
+   {
+    "skill": "convolution_operation",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx26_f09640_a31b2844",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "Convolving RGB images in one layer",
+  "pages": [
+   14,
+   15,
+   16,
+   17
+  ],
+  "covers": [
+   {
+    "skill": "convolution_operation",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx26_f09640_555f1f51",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "Max and average pooling",
+  "pages": [
+   18,
+   19,
+   20
+  ],
+  "covers": [
+   {
+    "skill": "pooling",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx26_f09640_83a293ff",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "Why convolutions: sharing and sparsity",
+  "pages": [
+   21
+  ],
+  "covers": [
+   {
+    "skill": "convolution_operation",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx26_f09640_9012cdff",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "Example CNN architecture and X pattern",
+  "pages": [
+   22,
+   23
+  ],
+  "covers": [
+   {
+    "skill": "cnn_architectures",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx26_f09640_43567e2a",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "Worked convolution layer calculation",
+  "pages": [
+   24
+  ],
+  "covers": [
+   {
+    "skill": "convolution_operation",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx26_f09640_2c869224",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "ReLU activation layer",
+  "pages": [
+   25
+  ],
+  "covers": [
+   {
+    "skill": "activation_functions",
+    "w": 0.9
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx26_f09640_75d55105",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "Pooling layer and row to vector",
+  "pages": [
+   26
+  ],
+  "covers": [
+   {
+    "skill": "pooling",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx26_f09640_a0a5592e",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "Pooling layer on feature maps",
+  "pages": [
+   27
+  ],
+  "covers": [
+   {
+    "skill": "pooling",
+    "w": 0.8
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx26_f09640_052865c3",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "Stacking convolution, ReLU and pooling",
+  "pages": [
+   28
+  ],
+  "covers": [
+   {
+    "skill": "cnn_architectures",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx26_f09640_7558269a",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "Fully connected layer and flattening",
+  "pages": [
+   29
+  ],
+  "covers": [
+   {
+    "skill": "mlp_architecture",
+    "w": 0.6
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_csx26_f09640_977d6422",
+  "course_id": "CSX26",
+  "from_source": "src_f096409635d7",
+  "title": "Training a CNN with gradient descent",
+  "pages": [
+   30
+  ],
+  "covers": [
+   {
+    "skill": "backpropagation",
+    "w": 0.4
+   },
+   {
+    "skill": "loss_functions",
+    "w": 0.3
+   },
+   {
+    "skill": "stochastic_gradient_descent",
+    "w": 0.2
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

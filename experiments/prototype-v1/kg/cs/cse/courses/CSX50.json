@@ -1,0 +1,51 @@
+{
+  "course_id": "CSX50",
+  "course_name": "Statistical Machine Learning",
+  "course_type": "DE",
+  "semester": 8,
+  "ltpc": "3-0-0-3",
+  "credits": 3,
+  "topics": [
+    {"id": "statistical_theory", "name": "Statistical theory", "source": "syllabus", "children": [
+      {"id": "risk_loss_decision", "name": "Loss, risk and statistical decision theory", "requires": ["expectation_variance"]},
+      {"ref": "maximum_likelihood"},
+      {"id": "bayes_minimax_estimators", "name": "Bayes and minimax estimators", "source": "syllabus", "requires": ["risk_loss_decision", "conditional_probability_bayes"]},
+      {"id": "parametric_vs_nonparametric", "name": "Parametric vs. non-parametric methods", "source": "syllabus", "requires": ["ml_definition_tasks"]},
+      {"id": "bayesian_vs_nonbayesian_ml", "name": "Bayesian vs. non-Bayesian approaches", "source": "syllabus", "requires": ["bayes_minimax_estimators"]}
+    ]},
+    {"id": "convexity_optimization", "name": "Convexity and optimisation", "source": "syllabus", "children": [
+      {"ref": "convex_functions"},
+      {"id": "conjugate_functions", "name": "Convex conjugate functions", "source": "syllabus", "requires": ["convex_functions"]},
+      {"ref": "constrained_optimization_kkt"},
+      {"id": "lagrangian_duality", "name": "Lagrangian duality", "requires": ["constrained_optimization_kkt", "conjugate_functions"]}
+    ]},
+    {"id": "parametric_methods", "name": "Parametric methods", "source": "syllabus", "children": [
+      {"id": "model_selection_criteria", "name": "Model selection: AIC, BIC and cross-validation", "source": "syllabus", "requires": ["maximum_likelihood", "train_test_split_cv"]},
+      {"id": "glm", "name": "Generalised linear models", "source": "syllabus", "requires": ["sigmoid_log_loss", "poisson_distribution"]},
+      {"id": "mixture_models_em", "name": "Mixture models and EM", "source": "syllabus", "requires": ["maximum_likelihood", "kmeans_algorithm"]},
+      {"id": "probabilistic_graphical_models", "name": "Graphical models: Bayesian networks and Markov random fields", "source": "syllabus", "requires": ["conditional_probability_bayes", "graph_terminology"]},
+      {"id": "hidden_markov_models", "name": "Hidden Markov models: forward-backward and Viterbi", "source": "syllabus", "requires": ["probabilistic_graphical_models", "memoization_vs_tabulation"]},
+      {"id": "structured_prediction", "name": "Structured prediction and CRFs", "source": "syllabus", "requires": ["hidden_markov_models"]}
+    ]},
+    {"id": "sparsity", "name": "Sparsity and high-dimensional data", "source": "syllabus", "children": [
+      {"id": "high_dimensional_curse", "name": "High-dimensional data and the curse of dimensionality", "source": "syllabus", "requires": ["overfitting_underfitting"]},
+      {"id": "lasso_sparse_recovery", "name": "Lasso, sparse recovery and coordinate descent", "source": "syllabus", "requires": ["regularization_l1_l2", "high_dimensional_curse"]}
+    ]},
+    {"id": "nonparametric_methods", "name": "Non-parametric methods", "source": "syllabus", "children": [
+      {"id": "kernel_density_estimation", "name": "Kernel density estimation", "source": "syllabus", "requires": ["parametric_vs_nonparametric", "pmf_pdf"]},
+      {"id": "nonparametric_regression", "name": "Non-parametric regression: kernel smoothing and splines", "source": "syllabus", "requires": ["kernel_density_estimation", "linear_regression"]},
+      {"id": "nonparametric_classification", "name": "Non-parametric classification", "source": "syllabus", "requires": ["knn", "kernel_density_estimation"]},
+      {"id": "manifold_spectral_methods", "name": "Manifold and spectral methods: Isomap, LLE, spectral embedding", "source": "syllabus", "requires": ["pca", "eigenvalues_eigenvectors"]},
+      {"id": "bootstrap_subsampling", "name": "Bootstrap and subsampling", "source": "syllabus", "requires": ["sampling_distributions"]},
+      {"id": "nonparametric_bayes", "name": "Non-parametric Bayes: Dirichlet and Gaussian processes", "source": "syllabus", "requires": ["bayesian_vs_nonbayesian_ml", "kernel_trick"]}
+    ]},
+    {"id": "other_learning_methods", "name": "Other learning methods", "source": "syllabus", "children": [
+      {"ref": "semi_supervised_learning"},
+      {"id": "rl_foundations_sml", "name": "Reinforcement learning: MDPs and value iteration", "source": "syllabus", "requires": ["conditional_probability_bayes", "memoization_vs_tabulation"]},
+      {"id": "minimum_description_length", "name": "Minimum description length", "source": "syllabus", "requires": ["model_selection_criteria"]},
+      {"id": "online_learning", "name": "Online learning and regret", "source": "syllabus", "requires": ["stochastic_gradient_descent"]},
+      {"id": "pac_learning", "name": "PAC learning and VC dimension", "source": "syllabus", "requires": ["probability_inequalities", "overfitting_underfitting"]},
+      {"id": "active_learning", "name": "Active learning", "source": "syllabus", "requires": ["semi_supervised_learning"]}
+    ]}
+  ]
+}

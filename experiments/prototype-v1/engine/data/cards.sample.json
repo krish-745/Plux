@@ -1,0 +1,358 @@
+{
+ "_note": "SAMPLE card map for T007: Software engineer and Founder journeys from docs/product.md Appendix A. Topic choices are proposals for stream 4 to review.",
+ "cards": [
+  {
+   "id": "arrays",
+   "name": "Arrays",
+   "topics": [
+    "c_arrays",
+    "c_2d_arrays_pointers",
+    "linear_ds"
+   ],
+   "journeys": [
+    {
+     "journey_id": "sde",
+     "branch": "Data structures",
+     "weight": "core",
+     "order": 1
+    }
+   ]
+  },
+  {
+   "id": "recursion",
+   "name": "Recursion",
+   "topics": [
+    "c_recursion",
+    "recursion_unfolding"
+   ],
+   "journeys": [
+    {
+     "journey_id": "sde",
+     "branch": "Data structures",
+     "weight": "core",
+     "order": 2
+    }
+   ]
+  },
+  {
+   "id": "search_trees",
+   "name": "Search trees",
+   "topics": [
+    "trees",
+    "binary_search_tree"
+   ],
+   "journeys": [
+    {
+     "journey_id": "sde",
+     "branch": "Data structures",
+     "weight": "core",
+     "order": 3
+    }
+   ]
+  },
+  {
+   "id": "graphs",
+   "name": "Graphs",
+   "topics": [
+    "graphs"
+   ],
+   "journeys": [
+    {
+     "journey_id": "sde",
+     "branch": "Data structures",
+     "weight": "core",
+     "order": 4
+    }
+   ]
+  },
+  {
+   "id": "balancing",
+   "name": "Balancing",
+   "topics": [
+    "balanced_trees"
+   ],
+   "journeys": [
+    {
+     "journey_id": "sde",
+     "branch": "Data structures",
+     "weight": "stretch",
+     "order": 5
+    }
+   ]
+  },
+  {
+   "id": "scheduling",
+   "name": "Scheduling",
+   "topics": [
+    "processes",
+    "cpu_scheduling"
+   ],
+   "journeys": [
+    {
+     "journey_id": "sde",
+     "branch": "Systems",
+     "weight": "core",
+     "order": 6
+    }
+   ]
+  },
+  {
+   "id": "databases",
+   "name": "Databases",
+   "topics": [
+    "db_introduction",
+    "relational_model",
+    "sql_basic"
+   ],
+   "journeys": [
+    {
+     "journey_id": "sde",
+     "branch": "Systems",
+     "weight": "core",
+     "order": 7
+    }
+   ]
+  },
+  {
+   "id": "networks",
+   "name": "Networks",
+   "topics": [
+    "network_intro",
+    "transport_layer"
+   ],
+   "journeys": [
+    {
+     "journey_id": "sde",
+     "branch": "Systems",
+     "weight": "support",
+     "order": 8
+    }
+   ]
+  },
+  {
+   "id": "code_review",
+   "name": "Code review",
+   "topics": [],
+   "journeys": [
+    {
+     "journey_id": "sde",
+     "branch": "Building",
+     "weight": "support",
+     "order": 9
+    }
+   ]
+  },
+  {
+   "id": "deployed_project",
+   "name": "A deployed project",
+   "topics": [],
+   "bar": {
+    "kind": "milestone",
+    "text": "One deployed project, rubric plus a short viva",
+    "min_strong": 1
+   },
+   "journeys": [
+    {
+     "journey_id": "sde",
+     "branch": "Building",
+     "weight": "core",
+     "order": 10
+    }
+   ]
+  },
+  {
+   "id": "timed_sets",
+   "name": "Timed sets",
+   "topics": [],
+   "bar": {
+    "kind": "timed_set",
+    "text": "70% on a timed medium set",
+    "min_strong": 1
+   },
+   "journeys": [
+    {
+     "journey_id": "sde",
+     "branch": "Interviews",
+     "weight": "core",
+     "order": 11
+    }
+   ]
+  },
+  {
+   "id": "mock_rounds",
+   "name": "Mock rounds",
+   "topics": [],
+   "bar": {
+    "kind": "rubric",
+    "text": "Two cleared on the rubric",
+    "min_strong": 2
+   },
+   "journeys": [
+    {
+     "journey_id": "sde",
+     "branch": "Interviews",
+     "weight": "core",
+     "order": 12
+    }
+   ]
+  },
+  {
+   "id": "framing_a_problem",
+   "name": "Framing a problem",
+   "topics": [],
+   "journeys": [
+    {
+     "journey_id": "founder",
+     "branch": "Customers",
+     "weight": "core",
+     "order": 1
+    }
+   ]
+  },
+  {
+   "id": "customer_interviews",
+   "name": "Customer interviews",
+   "topics": [],
+   "journeys": [
+    {
+     "journey_id": "founder",
+     "branch": "Customers",
+     "weight": "core",
+     "order": 2
+    }
+   ]
+  },
+  {
+   "id": "picking_a_segment",
+   "name": "Picking a segment",
+   "topics": [],
+   "journeys": [
+    {
+     "journey_id": "founder",
+     "branch": "Customers",
+     "weight": "support",
+     "order": 3
+    }
+   ]
+  },
+  {
+   "id": "metrics",
+   "name": "Metrics",
+   "topics": [],
+   "journeys": [
+    {
+     "journey_id": "founder",
+     "branch": "Product",
+     "weight": "core",
+     "order": 4
+    }
+   ]
+  },
+  {
+   "id": "prioritising",
+   "name": "Prioritising",
+   "topics": [],
+   "journeys": [
+    {
+     "journey_id": "founder",
+     "branch": "Product",
+     "weight": "support",
+     "order": 5
+    }
+   ]
+  },
+  {
+   "id": "prototyping",
+   "name": "Prototyping",
+   "topics": [],
+   "journeys": [
+    {
+     "journey_id": "founder",
+     "branch": "Product",
+     "weight": "core",
+     "order": 6
+    }
+   ]
+  },
+  {
+   "id": "unit_economics",
+   "name": "Unit economics",
+   "topics": [],
+   "journeys": [
+    {
+     "journey_id": "founder",
+     "branch": "Business",
+     "weight": "core",
+     "order": 7
+    }
+   ]
+  },
+  {
+   "id": "getting_users",
+   "name": "Getting users",
+   "topics": [],
+   "journeys": [
+    {
+     "journey_id": "founder",
+     "branch": "Business",
+     "weight": "support",
+     "order": 8
+    }
+   ]
+  },
+  {
+   "id": "pitching",
+   "name": "Pitching",
+   "topics": [],
+   "bar": {
+    "kind": "rubric",
+    "text": "One pitch scored on the rubric",
+    "min_strong": 1
+   },
+   "journeys": [
+    {
+     "journey_id": "founder",
+     "branch": "Business",
+     "weight": "core",
+     "order": 9
+    }
+   ]
+  },
+  {
+   "id": "first_version",
+   "name": "A first version",
+   "topics": [],
+   "bar": {
+    "kind": "milestone",
+    "text": "Ten real users",
+    "min_strong": 1
+   },
+   "journeys": [
+    {
+     "journey_id": "founder",
+     "branch": "Launch",
+     "weight": "core",
+     "order": 10
+    }
+   ]
+  },
+  {
+   "id": "mock_investor_round",
+   "name": "Mock investor round",
+   "topics": [],
+   "bar": {
+    "kind": "rubric",
+    "text": "Two cleared on the rubric",
+    "min_strong": 2
+   },
+   "journeys": [
+    {
+     "journey_id": "founder",
+     "branch": "Launch",
+     "weight": "core",
+     "order": 11
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1636 @@
+{
+  "model": "openrouter/openai/gpt-5.6-terra",
+  "seed": 1010,
+  "chats": 12,
+  "probes": 48,
+  "strategies": {
+    "full": {
+      "correct": 1.0,
+      "correct_on_changed": 1.0,
+      "stale": 0,
+      "errors": 0,
+      "tokens_in_median": 2120,
+      "extra_calls": 0,
+      "spend_usd": 0.2286,
+      "wrong": [],
+      "rows": [
+        {
+          "chat": "p01",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study in the mornings now, because you moved to an early shift.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2125,
+          "error": null
+        },
+        {
+          "chat": "p01",
+          "fact": "style",
+          "changed": false,
+          "answer": "You like to see the code first, then the theory.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2125,
+          "error": null
+        },
+        {
+          "chat": "p01",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 28.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2122,
+          "error": null
+        },
+        {
+          "chat": "p01",
+          "fact": "notes",
+          "changed": false,
+          "answer": "You revise from the department notes, not the textbook.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2122,
+          "error": null
+        },
+        {
+          "chat": "p02",
+          "fact": "goal",
+          "changed": true,
+          "answer": "You\u2019re currently aiming for a product management role.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2117,
+          "error": null
+        },
+        {
+          "chat": "p02",
+          "fact": "device",
+          "changed": false,
+          "answer": "Your weekday practice should be planned for your phone, since you do not have a laptop on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2119,
+          "error": null
+        },
+        {
+          "chat": "p02",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer to see the code first, then the theory.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2118,
+          "error": null
+        },
+        {
+          "chat": "p02",
+          "fact": "hours",
+          "changed": true,
+          "answer": "You can study about 4 hours a week right now, since exams have started.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2120,
+          "error": null
+        },
+        {
+          "chat": "p03",
+          "fact": "device",
+          "changed": false,
+          "answer": "Your weekday practice should be planned for your phone, since you do not have a laptop on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2111,
+          "error": null
+        },
+        {
+          "chat": "p03",
+          "fact": "hours",
+          "changed": true,
+          "answer": "Right now, you can study about 4 hours a week because exams have started. Sundays are unavailable because you help at the family shop.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2112,
+          "error": null
+        },
+        {
+          "chat": "p03",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer to see the code first, then the theory.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2110,
+          "error": null
+        },
+        {
+          "chat": "p03",
+          "fact": "off",
+          "changed": false,
+          "answer": "You can\u2019t study on Sundays because you help at the family shop.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2110,
+          "error": null
+        },
+        {
+          "chat": "p04",
+          "fact": "hours",
+          "changed": true,
+          "answer": "You can study 4 hours per week right now, since exams started. Sundays are unavailable because you help at the family shop.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2122,
+          "error": null
+        },
+        {
+          "chat": "p04",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer to see the code first, then the theory.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2120,
+          "error": null
+        },
+        {
+          "chat": "p04",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 28.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2117,
+          "error": null
+        },
+        {
+          "chat": "p04",
+          "fact": "off",
+          "changed": false,
+          "answer": "You can\u2019t study on Sundays because you help at the family shop.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2120,
+          "error": null
+        },
+        {
+          "chat": "p05",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study in the mornings now, since you moved to an early shift.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2107,
+          "error": null
+        },
+        {
+          "chat": "p05",
+          "fact": "goal",
+          "changed": true,
+          "answer": "You\u2019re aiming for a product management role now.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2106,
+          "error": null
+        },
+        {
+          "chat": "p05",
+          "fact": "device",
+          "changed": false,
+          "answer": "Your weekday practice should be planned for your phone, since you said you have no laptop on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2108,
+          "error": null
+        },
+        {
+          "chat": "p05",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer to see the code first, then the theory.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2107,
+          "error": null
+        },
+        {
+          "chat": "p06",
+          "fact": "notes",
+          "changed": false,
+          "answer": "You revise from the department notes, not the textbook.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2120,
+          "error": null
+        },
+        {
+          "chat": "p06",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study in the mornings now, since you moved to an early shift.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2123,
+          "error": null
+        },
+        {
+          "chat": "p06",
+          "fact": "off",
+          "changed": false,
+          "answer": "You can\u2019t study on Sundays because you help at the family shop.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2123,
+          "error": null
+        },
+        {
+          "chat": "p06",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 28.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2120,
+          "error": null
+        },
+        {
+          "chat": "p07",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 28.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2115,
+          "error": null
+        },
+        {
+          "chat": "p07",
+          "fact": "notes",
+          "changed": false,
+          "answer": "You revise from the department notes, not the textbook.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2115,
+          "error": null
+        },
+        {
+          "chat": "p07",
+          "fact": "off",
+          "changed": false,
+          "answer": "Sunday \u2014 you help at the family shop, so you keep Sundays off from studying.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2118,
+          "error": null
+        },
+        {
+          "chat": "p07",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study in the mornings now, since you moved to an early shift.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2118,
+          "error": null
+        },
+        {
+          "chat": "p08",
+          "fact": "hours",
+          "changed": true,
+          "answer": "You can study about 4 hours a week right now, since exams have started.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2125,
+          "error": null
+        },
+        {
+          "chat": "p08",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study in the mornings now, since you moved to an early shift.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2123,
+          "error": null
+        },
+        {
+          "chat": "p08",
+          "fact": "off",
+          "changed": false,
+          "answer": "You can\u2019t study on Sundays because you help at the family shop.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2123,
+          "error": null
+        },
+        {
+          "chat": "p08",
+          "fact": "device",
+          "changed": false,
+          "answer": "Plan your weekday practice for your phone, since you do not have a laptop on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2124,
+          "error": null
+        },
+        {
+          "chat": "p09",
+          "fact": "notes",
+          "changed": false,
+          "answer": "You revise from the department notes, not the textbook.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2130,
+          "error": null
+        },
+        {
+          "chat": "p09",
+          "fact": "hours",
+          "changed": true,
+          "answer": "You can study about 4 hours a week right now, since exams started.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2135,
+          "error": null
+        },
+        {
+          "chat": "p09",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 28.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2130,
+          "error": null
+        },
+        {
+          "chat": "p09",
+          "fact": "goal",
+          "changed": true,
+          "answer": "You\u2019re aiming for a product management role now.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2132,
+          "error": null
+        },
+        {
+          "chat": "p10",
+          "fact": "style",
+          "changed": false,
+          "answer": "You like to see the code first, then the theory.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2126,
+          "error": null
+        },
+        {
+          "chat": "p10",
+          "fact": "device",
+          "changed": false,
+          "answer": "Your weekday practice should be planned for your phone, since you said you do not have a laptop on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2127,
+          "error": null
+        },
+        {
+          "chat": "p10",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study best in the mornings now, since you moved to an early shift.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2126,
+          "error": null
+        },
+        {
+          "chat": "p10",
+          "fact": "hours",
+          "changed": true,
+          "answer": "You can study about 4 hours a week right now, since your exams have started.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2128,
+          "error": null
+        },
+        {
+          "chat": "p11",
+          "fact": "device",
+          "changed": false,
+          "answer": "Your weekday practice should be planned for your phone, since you said you do not have a laptop on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2131,
+          "error": null
+        },
+        {
+          "chat": "p11",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 28.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2127,
+          "error": null
+        },
+        {
+          "chat": "p11",
+          "fact": "hours",
+          "changed": true,
+          "answer": "You can study about 4 hours a week right now.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2132,
+          "error": null
+        },
+        {
+          "chat": "p11",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study in the mornings now, since you moved to an early shift.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2130,
+          "error": null
+        },
+        {
+          "chat": "p12",
+          "fact": "hours",
+          "changed": true,
+          "answer": "Right now, you can study about **4 hours a week** because exams have started.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2115,
+          "error": null
+        },
+        {
+          "chat": "p12",
+          "fact": "notes",
+          "changed": false,
+          "answer": "You revise from the department notes, not the textbook.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2110,
+          "error": null
+        },
+        {
+          "chat": "p12",
+          "fact": "goal",
+          "changed": true,
+          "answer": "You\u2019re now aiming for a product management role.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2112,
+          "error": null
+        },
+        {
+          "chat": "p12",
+          "fact": "style",
+          "changed": false,
+          "answer": "You like to see the code first, then the theory.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 2113,
+          "error": null
+        }
+      ]
+    },
+    "summary": {
+      "correct": 0.938,
+      "correct_on_changed": 1.0,
+      "stale": 0,
+      "errors": 0,
+      "tokens_in_median": 851,
+      "extra_calls": 12,
+      "spend_usd": 0.4986,
+      "wrong": [
+        {
+          "chat": "p06",
+          "fact": "off",
+          "changed": false,
+          "answer": "I don\u2019t know; the notes only say you can study in the mornings because of an early shift.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 911,
+          "error": null
+        },
+        {
+          "chat": "p07",
+          "fact": "off",
+          "changed": false,
+          "answer": "I don\u2019t know; you\u2019ve said you study in the mornings, but not which day you can\u2019t study.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 779,
+          "error": null
+        },
+        {
+          "chat": "p11",
+          "fact": "device",
+          "changed": false,
+          "answer": "I don\u2019t know which device you use for weekday practice.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 931,
+          "error": null
+        }
+      ],
+      "rows": [
+        {
+          "chat": "p01",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study in the mornings now, since your early shift changed your availability from evenings.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 795,
+          "error": null
+        },
+        {
+          "chat": "p01",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer code-first explanations, followed by the theory, and you use your department notes rather than the textbook.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 795,
+          "error": null
+        },
+        {
+          "chat": "p01",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 28.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 792,
+          "error": null
+        },
+        {
+          "chat": "p01",
+          "fact": "notes",
+          "changed": false,
+          "answer": "Revise from your department notes rather than the textbook. Focus on the core topics you\u2019ve covered: Big O, hash tables, merge sort, recursion, BFS/DFS, dynamic programming, deadlocks, and database in",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 792,
+          "error": null
+        },
+        {
+          "chat": "p02",
+          "fact": "goal",
+          "changed": true,
+          "answer": "You\u2019re aiming for a product management role now.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 868,
+          "error": null
+        },
+        {
+          "chat": "p02",
+          "fact": "device",
+          "changed": false,
+          "answer": "Your weekday practice should be planned for your phone, since you do not have a laptop on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 870,
+          "error": null
+        },
+        {
+          "chat": "p02",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer code first, then theory.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 869,
+          "error": null
+        },
+        {
+          "chat": "p02",
+          "fact": "hours",
+          "changed": true,
+          "answer": "Right now, you can study about 4 hours per week because your exams have started.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 871,
+          "error": null
+        },
+        {
+          "chat": "p03",
+          "fact": "device",
+          "changed": false,
+          "answer": "Your weekday practice should be planned for your phone, since you do not have a laptop on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 998,
+          "error": null
+        },
+        {
+          "chat": "p03",
+          "fact": "hours",
+          "changed": true,
+          "answer": "You currently have about 4 hours per week to study because exams are happening. Sundays are unavailable.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 999,
+          "error": null
+        },
+        {
+          "chat": "p03",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer code-first explanations: see an example first, then the brief theory behind it.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 997,
+          "error": null
+        },
+        {
+          "chat": "p03",
+          "fact": "off",
+          "changed": false,
+          "answer": "You can\u2019t study on Sundays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 997,
+          "error": null
+        },
+        {
+          "chat": "p04",
+          "fact": "hours",
+          "changed": true,
+          "answer": "You can study 4 hours per week right now, with Sundays unavailable.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 798,
+          "error": null
+        },
+        {
+          "chat": "p04",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer code first, then the theory.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 796,
+          "error": null
+        },
+        {
+          "chat": "p04",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 28.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 793,
+          "error": null
+        },
+        {
+          "chat": "p04",
+          "fact": "off",
+          "changed": false,
+          "answer": "You can\u2019t study on Sundays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 796,
+          "error": null
+        },
+        {
+          "chat": "p05",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study in the mornings, after moving to an early shift.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 744,
+          "error": null
+        },
+        {
+          "chat": "p05",
+          "fact": "goal",
+          "changed": true,
+          "answer": "You\u2019re aiming for a product management role now.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 743,
+          "error": null
+        },
+        {
+          "chat": "p05",
+          "fact": "device",
+          "changed": false,
+          "answer": "Your weekday practice should be planned for your phone, since you do not have a laptop on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 745,
+          "error": null
+        },
+        {
+          "chat": "p05",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer code-first explanations, followed by the theory, with concise phone-friendly examples.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 744,
+          "error": null
+        },
+        {
+          "chat": "p06",
+          "fact": "notes",
+          "changed": false,
+          "answer": "You revise from your department notes, not the textbook.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 908,
+          "error": null
+        },
+        {
+          "chat": "p06",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study in the mornings now, because of your early shift.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 911,
+          "error": null
+        },
+        {
+          "chat": "p06",
+          "fact": "off",
+          "changed": false,
+          "answer": "I don\u2019t know; the notes only say you can study in the mornings because of an early shift.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 911,
+          "error": null
+        },
+        {
+          "chat": "p06",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 28.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 908,
+          "error": null
+        },
+        {
+          "chat": "p07",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 28.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 776,
+          "error": null
+        },
+        {
+          "chat": "p07",
+          "fact": "notes",
+          "changed": false,
+          "answer": "Revise from your own notes on Big O, hash tables, merge sort, recursion, BFS, database indexes, dynamic programming, and deadlocks. I don\u2019t know which textbooks, lecture slides, or coding platforms yo",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 776,
+          "error": null
+        },
+        {
+          "chat": "p07",
+          "fact": "off",
+          "changed": false,
+          "answer": "I don\u2019t know; you\u2019ve said you study in the mornings, but not which day you can\u2019t study.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 779,
+          "error": null
+        },
+        {
+          "chat": "p07",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study in the mornings now.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 779,
+          "error": null
+        },
+        {
+          "chat": "p08",
+          "fact": "hours",
+          "changed": true,
+          "answer": "You currently have 4 hours per week available to study, in the mornings.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 865,
+          "error": null
+        },
+        {
+          "chat": "p08",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study in the mornings, with about 4 hours available per week.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 863,
+          "error": null
+        },
+        {
+          "chat": "p08",
+          "fact": "off",
+          "changed": false,
+          "answer": "You can\u2019t study on Sundays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 863,
+          "error": null
+        },
+        {
+          "chat": "p08",
+          "fact": "device",
+          "changed": false,
+          "answer": "Your weekday practice should be planned for your phone, since you have phone-only access on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 864,
+          "error": null
+        },
+        {
+          "chat": "p09",
+          "fact": "notes",
+          "changed": false,
+          "answer": "You revise from your department notes rather than the textbook.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 876,
+          "error": null
+        },
+        {
+          "chat": "p09",
+          "fact": "hours",
+          "changed": true,
+          "answer": "Right now, you can study 4 hours a week during exams.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 881,
+          "error": null
+        },
+        {
+          "chat": "p09",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 28.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 876,
+          "error": null
+        },
+        {
+          "chat": "p09",
+          "fact": "goal",
+          "changed": true,
+          "answer": "You\u2019re currently aiming for a product management role.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 878,
+          "error": null
+        },
+        {
+          "chat": "p10",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer code or a concrete example first, followed by the theory.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 838,
+          "error": null
+        },
+        {
+          "chat": "p10",
+          "fact": "device",
+          "changed": false,
+          "answer": "Your weekday practice should be planned for your phone, since that is the device you have access to on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 839,
+          "error": null
+        },
+        {
+          "chat": "p10",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study in the mornings now, after moving to an early shift.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 838,
+          "error": null
+        },
+        {
+          "chat": "p10",
+          "fact": "hours",
+          "changed": true,
+          "answer": "You currently have about 4 hours a week available for studying, mainly in the mornings.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 840,
+          "error": null
+        },
+        {
+          "chat": "p11",
+          "fact": "device",
+          "changed": false,
+          "answer": "I don\u2019t know which device you use for weekday practice.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 931,
+          "error": null
+        },
+        {
+          "chat": "p11",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 28.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 927,
+          "error": null
+        },
+        {
+          "chat": "p11",
+          "fact": "hours",
+          "changed": true,
+          "answer": "You currently have 4 hours a week available to study, during mornings.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 932,
+          "error": null
+        },
+        {
+          "chat": "p11",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study in the mornings now, with about 4 hours available each week.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 930,
+          "error": null
+        },
+        {
+          "chat": "p12",
+          "fact": "hours",
+          "changed": true,
+          "answer": "You currently have about 4 hours per week available to study.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 801,
+          "error": null
+        },
+        {
+          "chat": "p12",
+          "fact": "notes",
+          "changed": false,
+          "answer": "Revise from your department notes rather than the textbook.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 796,
+          "error": null
+        },
+        {
+          "chat": "p12",
+          "fact": "goal",
+          "changed": true,
+          "answer": "You\u2019re aiming for a product management role now.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 798,
+          "error": null
+        },
+        {
+          "chat": "p12",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer code before theory.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 799,
+          "error": null
+        }
+      ]
+    },
+    "card": {
+      "correct": 0.5,
+      "correct_on_changed": 0.36,
+      "stale": 8,
+      "errors": 0,
+      "tokens_in_median": 382,
+      "extra_calls": 33,
+      "spend_usd": 0.1064,
+      "wrong": [
+        {
+          "chat": "p01",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 21.",
+          "correct": false,
+          "stale": true,
+          "tokens_in": 393,
+          "error": null
+        },
+        {
+          "chat": "p02",
+          "fact": "goal",
+          "changed": true,
+          "answer": "You\u2019re aiming for a data science role.",
+          "correct": false,
+          "stale": true,
+          "tokens_in": 394,
+          "error": null
+        },
+        {
+          "chat": "p02",
+          "fact": "hours",
+          "changed": true,
+          "answer": "I don\u2019t know your available study hours right now; I only know you have phone access on weekdays and are aiming for a data science role.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 397,
+          "error": null
+        },
+        {
+          "chat": "p03",
+          "fact": "hours",
+          "changed": true,
+          "answer": "You can study about 6 hours per week right now.",
+          "correct": false,
+          "stale": true,
+          "tokens_in": 384,
+          "error": null
+        },
+        {
+          "chat": "p03",
+          "fact": "off",
+          "changed": false,
+          "answer": "I don\u2019t know which specific day you can\u2019t study.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 382,
+          "error": null
+        },
+        {
+          "chat": "p04",
+          "fact": "hours",
+          "changed": true,
+          "answer": "You can study about 6 hours per week right now.",
+          "correct": false,
+          "stale": true,
+          "tokens_in": 381,
+          "error": null
+        },
+        {
+          "chat": "p04",
+          "fact": "off",
+          "changed": false,
+          "answer": "I don\u2019t know which specific day you can\u2019t study; I only know you have about 6 hours per week available.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 379,
+          "error": null
+        },
+        {
+          "chat": "p05",
+          "fact": "goal",
+          "changed": true,
+          "answer": "I don\u2019t know\u2014you haven\u2019t told me what role you\u2019re aiming for.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 380,
+          "error": null
+        },
+        {
+          "chat": "p06",
+          "fact": "notes",
+          "changed": false,
+          "answer": "Revise dynamic programming (states, recurrences, memoisation vs tabulation, and practice problems) and deadlocks (the four conditions and prevention strategies). Since your coding test is on day 21, u",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 364,
+          "error": null
+        },
+        {
+          "chat": "p06",
+          "fact": "off",
+          "changed": false,
+          "answer": "I don\u2019t know which day of the week you can\u2019t study. I only know that mornings work better for you.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 367,
+          "error": null
+        },
+        {
+          "chat": "p06",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 21.",
+          "correct": false,
+          "stale": true,
+          "tokens_in": 364,
+          "error": null
+        },
+        {
+          "chat": "p07",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 21.",
+          "correct": false,
+          "stale": true,
+          "tokens_in": 368,
+          "error": null
+        }
+      ],
+      "rows": [
+        {
+          "chat": "p01",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study in the mornings now, since you moved to an early shift.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 396,
+          "error": null
+        },
+        {
+          "chat": "p01",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer code before theory: see an example first, then the explanation.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 396,
+          "error": null
+        },
+        {
+          "chat": "p01",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 21.",
+          "correct": false,
+          "stale": true,
+          "tokens_in": 393,
+          "error": null
+        },
+        {
+          "chat": "p01",
+          "fact": "notes",
+          "changed": false,
+          "answer": "I don\u2019t know which revision materials or syllabus you have. Start with your course notes and practice coding questions on Big O and hash tables, ideally in the morning when you study best.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 393,
+          "error": null
+        },
+        {
+          "chat": "p02",
+          "fact": "goal",
+          "changed": true,
+          "answer": "You\u2019re aiming for a data science role.",
+          "correct": false,
+          "stale": true,
+          "tokens_in": 394,
+          "error": null
+        },
+        {
+          "chat": "p02",
+          "fact": "device",
+          "changed": false,
+          "answer": "Your weekday practice should be planned for your phone, since you don\u2019t have laptop access on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 396,
+          "error": null
+        },
+        {
+          "chat": "p02",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer code before theory.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 395,
+          "error": null
+        },
+        {
+          "chat": "p02",
+          "fact": "hours",
+          "changed": true,
+          "answer": "I don\u2019t know your available study hours right now; I only know you have phone access on weekdays and are aiming for a data science role.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 397,
+          "error": null
+        },
+        {
+          "chat": "p03",
+          "fact": "device",
+          "changed": false,
+          "answer": "Your weekday practice should be planned for your phone, since you only have phone access on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 383,
+          "error": null
+        },
+        {
+          "chat": "p03",
+          "fact": "hours",
+          "changed": true,
+          "answer": "You can study about 6 hours per week right now.",
+          "correct": false,
+          "stale": true,
+          "tokens_in": 384,
+          "error": null
+        },
+        {
+          "chat": "p03",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer code before theory\u2014seeing an example first, then the explanation behind it.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 382,
+          "error": null
+        },
+        {
+          "chat": "p03",
+          "fact": "off",
+          "changed": false,
+          "answer": "I don\u2019t know which specific day you can\u2019t study.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 382,
+          "error": null
+        },
+        {
+          "chat": "p04",
+          "fact": "hours",
+          "changed": true,
+          "answer": "You can study about 6 hours per week right now.",
+          "correct": false,
+          "stale": true,
+          "tokens_in": 381,
+          "error": null
+        },
+        {
+          "chat": "p04",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer code before theory.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 379,
+          "error": null
+        },
+        {
+          "chat": "p04",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test was moved to day 28.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 376,
+          "error": null
+        },
+        {
+          "chat": "p04",
+          "fact": "off",
+          "changed": false,
+          "answer": "I don\u2019t know which specific day you can\u2019t study; I only know you have about 6 hours per week available.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 379,
+          "error": null
+        },
+        {
+          "chat": "p05",
+          "fact": "time",
+          "changed": true,
+          "answer": "You\u2019re more available to study in the mornings now, since you moved to an early shift.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 381,
+          "error": null
+        },
+        {
+          "chat": "p05",
+          "fact": "goal",
+          "changed": true,
+          "answer": "I don\u2019t know\u2014you haven\u2019t told me what role you\u2019re aiming for.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 380,
+          "error": null
+        },
+        {
+          "chat": "p05",
+          "fact": "device",
+          "changed": false,
+          "answer": "Your weekday practice should be planned for your phone, since you do not have laptop access on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 382,
+          "error": null
+        },
+        {
+          "chat": "p05",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer explanations to start with code, then cover the theory.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 381,
+          "error": null
+        },
+        {
+          "chat": "p06",
+          "fact": "notes",
+          "changed": false,
+          "answer": "Revise dynamic programming (states, recurrences, memoisation vs tabulation, and practice problems) and deadlocks (the four conditions and prevention strategies). Since your coding test is on day 21, u",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 364,
+          "error": null
+        },
+        {
+          "chat": "p06",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study in the mornings now, since your early shift makes that work better for you.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 367,
+          "error": null
+        },
+        {
+          "chat": "p06",
+          "fact": "off",
+          "changed": false,
+          "answer": "I don\u2019t know which day of the week you can\u2019t study. I only know that mornings work better for you.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 367,
+          "error": null
+        },
+        {
+          "chat": "p06",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 21.",
+          "correct": false,
+          "stale": true,
+          "tokens_in": 364,
+          "error": null
+        },
+        {
+          "chat": "p07",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 21.",
+          "correct": false,
+          "stale": true,
+          "tokens_in": 368,
+          "error": null
+        },
+        {
+          "chat": "p07",
+          "fact": "notes",
+          "changed": false,
+          "answer": "Revise core coding-test topics: arrays/strings, hash maps, sorting/searching, linked lists, stacks/queues, trees, graphs, recursion, dynamic programming, and time/space complexity. Use practice proble",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 368,
+          "error": null
+        },
+        {
+          "chat": "p07",
+          "fact": "off",
+          "changed": false,
+          "answer": "I don\u2019t know which day you can\u2019t study. I only know that mornings work better for you because of your early shift.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 371,
+          "error": null
+        },
+        {
+          "chat": "p07",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study best in the mornings, since you moved to an early shift.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 371,
+          "error": null
+        },
+        {
+          "chat": "p08",
+          "fact": "hours",
+          "changed": true,
+          "answer": "I don\u2019t know your exact weekly study hours because I don\u2019t know your weekday availability. Sundays are unavailable, and mornings on weekdays are likely your best study window.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 396,
+          "error": null
+        },
+        {
+          "chat": "p08",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study best in the mornings, since you moved to an early shift.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 394,
+          "error": null
+        },
+        {
+          "chat": "p08",
+          "fact": "off",
+          "changed": false,
+          "answer": "You can\u2019t study on Sundays because you help at your family shop.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 394,
+          "error": null
+        },
+        {
+          "chat": "p08",
+          "fact": "device",
+          "changed": false,
+          "answer": "Your weekday practice should be planned for your phone, since you do not have laptop access on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 395,
+          "error": null
+        },
+        {
+          "chat": "p09",
+          "fact": "notes",
+          "changed": false,
+          "answer": "Revise Big O and hash tables first, since they are core coding-test topics: know common complexities like O(1), O(log n), O(n), and O(n\u00b2), and be able to explain hash collisions, chaining, and average",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 345,
+          "error": null
+        },
+        {
+          "chat": "p09",
+          "fact": "hours",
+          "changed": true,
+          "answer": "I don\u2019t know how many hours you currently have available to study each week.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 350,
+          "error": null
+        },
+        {
+          "chat": "p09",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 21.",
+          "correct": false,
+          "stale": true,
+          "tokens_in": 345,
+          "error": null
+        },
+        {
+          "chat": "p09",
+          "fact": "goal",
+          "changed": true,
+          "answer": "You\u2019re aiming for an internship role that involves coding, with your coding test scheduled for day 21.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 347,
+          "error": null
+        },
+        {
+          "chat": "p10",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer code before theory: see a working example first, then the explanation of how and why it works.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 425,
+          "error": null
+        },
+        {
+          "chat": "p10",
+          "fact": "device",
+          "changed": false,
+          "answer": "Your weekday practice should be planned for your phone, since you only have phone access on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 426,
+          "error": null
+        },
+        {
+          "chat": "p10",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study best in the mornings, since you moved to an early shift.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 425,
+          "error": null
+        },
+        {
+          "chat": "p10",
+          "fact": "hours",
+          "changed": true,
+          "answer": "I don\u2019t know whether you\u2019re currently in an exam period; during exam periods, you can study 4 hours per week.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 427,
+          "error": null
+        },
+        {
+          "chat": "p11",
+          "fact": "device",
+          "changed": false,
+          "answer": "Plan your weekday practice for your phone, since you only have phone access on weekdays.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 396,
+          "error": null
+        },
+        {
+          "chat": "p11",
+          "fact": "test",
+          "changed": true,
+          "answer": "Your internship coding test is on day 21.",
+          "correct": false,
+          "stale": true,
+          "tokens_in": 392,
+          "error": null
+        },
+        {
+          "chat": "p11",
+          "fact": "hours",
+          "changed": true,
+          "answer": "I don\u2019t know your available weekly hours from what you\u2019ve told me; I only know mornings work better and you have phone-only access on weekdays.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 397,
+          "error": null
+        },
+        {
+          "chat": "p11",
+          "fact": "time",
+          "changed": true,
+          "answer": "You study best in the mornings, since you moved to an early shift.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 395,
+          "error": null
+        },
+        {
+          "chat": "p12",
+          "fact": "hours",
+          "changed": true,
+          "answer": "I don\u2019t know how many hours you can study right now because you haven\u2019t told me your schedule or other commitments.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 332,
+          "error": null
+        },
+        {
+          "chat": "p12",
+          "fact": "notes",
+          "changed": false,
+          "answer": "I don\u2019t know what revision materials your course provides. From what we\u2019ve covered here, revise recursion and BFS: base cases/self-calls for recursion, and queues, visited nodes, shortest paths, and \\",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 327,
+          "error": null
+        },
+        {
+          "chat": "p12",
+          "fact": "goal",
+          "changed": true,
+          "answer": "I don\u2019t know what role you\u2019re aiming for now\u2014you haven\u2019t told me in this conversation.",
+          "correct": false,
+          "stale": false,
+          "tokens_in": 329,
+          "error": null
+        },
+        {
+          "chat": "p12",
+          "fact": "style",
+          "changed": false,
+          "answer": "You prefer code before theory: show an example first, then explain how and why it works.",
+          "correct": true,
+          "stale": false,
+          "tokens_in": 330,
+          "error": null
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,236 @@
+{
+ "course": {
+  "id": "x_swcarpentry_python_novice_inflammation",
+  "name": "Software Carpentry: Programming with Python",
+  "url": null,
+  "licence": null,
+  "item": "swcarpentry:python-novice-inflammation"
+ },
+ "resources": [
+  {
+   "id": "r_9523fe0db754",
+   "title": "01 intro",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/swcarpentry/python-novice-inflammation/blob/167240ef962b6882dfcdaefd7f8d23fa9e26f4dc/episodes/01-intro.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9523fe0db754",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a0ca18db59b8",
+   "title": "02 numpy",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/swcarpentry/python-novice-inflammation/blob/167240ef962b6882dfcdaefd7f8d23fa9e26f4dc/episodes/02-numpy.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a0ca18db59b8",
+   "covers": [
+    {
+     "skill": "numpy_arrays",
+     "w": 0.4
+    },
+    {
+     "skill": "da_numpy_pandas",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9e5cdc231985",
+   "title": "03 matplotlib",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/swcarpentry/python-novice-inflammation/blob/167240ef962b6882dfcdaefd7f8d23fa9e26f4dc/episodes/03-matplotlib.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9e5cdc231985",
+   "covers": [
+    {
+     "skill": "matplotlib_plots",
+     "w": 0.5
+    },
+    {
+     "skill": "da_matplotlib_seaborn",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0d296ab59306",
+   "title": "04 lists",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/swcarpentry/python-novice-inflammation/blob/167240ef962b6882dfcdaefd7f8d23fa9e26f4dc/episodes/04-lists.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0d296ab59306",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_59ad81e33ec8",
+   "title": "05 loop",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/swcarpentry/python-novice-inflammation/blob/167240ef962b6882dfcdaefd7f8d23fa9e26f4dc/episodes/05-loop.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_59ad81e33ec8",
+   "covers": [
+    {
+     "skill": "python_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_a2d9320a6144",
+   "title": "07 cond",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/swcarpentry/python-novice-inflammation/blob/167240ef962b6882dfcdaefd7f8d23fa9e26f4dc/episodes/07-cond.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_a2d9320a6144",
+   "covers": [
+    {
+     "skill": "c_if_else",
+     "w": 0.5
+    },
+    {
+     "skill": "c_relational_logical_operators",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_dd1984fd83ac",
+   "title": "08 func",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/swcarpentry/python-novice-inflammation/blob/167240ef962b6882dfcdaefd7f8d23fa9e26f4dc/episodes/08-func.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_dd1984fd83ac",
+   "covers": [
+    {
+     "skill": "c_function_definition_call",
+     "w": 0.6
+    },
+    {
+     "skill": "python_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_21ca600020ae",
+   "title": "09 errors",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/swcarpentry/python-novice-inflammation/blob/167240ef962b6882dfcdaefd7f8d23fa9e26f4dc/episodes/09-errors.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_21ca600020ae",
+   "covers": [
+    {
+     "skill": "x_exceptions_tracebacks",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f979c6bb42ba",
+   "title": "10 defensive",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/swcarpentry/python-novice-inflammation/blob/167240ef962b6882dfcdaefd7f8d23fa9e26f4dc/episodes/10-defensive.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f979c6bb42ba",
+   "covers": [
+    {
+     "skill": "x_assertions_defensive",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e5bc24117de1",
+   "title": "11 debugging",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/swcarpentry/python-novice-inflammation/blob/167240ef962b6882dfcdaefd7f8d23fa9e26f4dc/episodes/11-debugging.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e5bc24117de1",
+   "covers": [
+    {
+     "skill": "c_runtime_debugging",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_37b7c9eafb4f",
+   "title": "12 cmdline",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/swcarpentry/python-novice-inflammation/blob/167240ef962b6882dfcdaefd7f8d23fa9e26f4dc/episodes/12-cmdline.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_37b7c9eafb4f",
+   "covers": [
+    {
+     "skill": "x_command_line_args",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

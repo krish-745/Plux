@@ -1,0 +1,9 @@
+{
+  "graph": "cs",
+  "title": "Algorithm (CSX06): credits 4.5 to 4, and a clearer topic name",
+  "author": "tech-lead",
+  "ops": [
+    {"op": "set_course", "id": "CSX06", "credits": 4},
+    {"op": "rename", "id": "hashing", "name": "Hashing and hash tables"}
+  ]
+}

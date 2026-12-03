@@ -1,0 +1,22 @@
+{
+  "q_csx19_ese_fc7618_5": {
+    "normalized": "14",
+    "previous": "14 ns"
+  },
+  "q_csx19_ese_fe54b6_9_a": {
+    "normalized": "14",
+    "previous": "14 bits"
+  },
+  "q_csx19_ese_fe54b6_9_b": {
+    "normalized": "14",
+    "previous": "14 bits"
+  },
+  "q_csx20_ese2013_19d33e_1_a_i": {
+    "normalized": "4094",
+    "previous": "4094 hosts (4096 addresses less the network and broadcast addresses)"
+  },
+  "q_csx31_mse2010_d20da1_6_b": {
+    "normalized": "37",
+    "previous": "37 weeks"
+  }
+}

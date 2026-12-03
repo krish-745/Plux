@@ -1,0 +1,16 @@
+irt|bar_plus_elo@0.85|fixed|wheel_spin        FP 0.066 share 0.478 checks 6.68 diagOK 0.585 reviews 3.8 lapsed 0.395 goal 0.303 end 0.651 flags 0.62 svw 1
+irt|bar_plus_elo@0.85|fixed|engine_2of3       FP 0.072 share 0.559 checks 6.79 diagOK 0.585 reviews 3.8 lapsed 0.403 goal 0.313 end 0.657 flags 6.29 svw 1
+irt|bar_plus_elo@0.85|hlr|wheel_spin          FP 0.066 share 0.478 checks 6.68 diagOK 0.585 reviews 14.3 lapsed 0.07 goal 0.525 end 0.696 flags 0.62 svw 1
+irt|bar_plus_elo@0.85|hlr|engine_2of3         FP 0.072 share 0.559 checks 6.79 diagOK 0.585 reviews 14.1 lapsed 0.081 goal 0.564 end 0.709 flags 6.49 svw 1
+irt|elo@0.75|fixed|wheel_spin                 FP 0.481 share 0.823 checks 3.27 diagOK 0.585 reviews 5.3 lapsed 0.751 goal 0.091 end 0.583 flags 0.59 svw 1
+irt|elo@0.75|fixed|engine_2of3                FP 0.467 share 0.901 checks 3.46 diagOK 0.585 reviews 5.2 lapsed 0.738 goal 0.098 end 0.581 flags 3.79 svw 1
+irt|elo@0.75|hlr|wheel_spin                   FP 0.481 share 0.823 checks 3.27 diagOK 0.585 reviews 17.4 lapsed 0.32 goal 0.404 end 0.671 flags 0.59 svw 1
+irt|elo@0.75|hlr|engine_2of3                  FP 0.467 share 0.901 checks 3.46 diagOK 0.585 reviews 17.6 lapsed 0.329 goal 0.423 end 0.677 flags 4.1 svw 1
+fixed|bar_plus_elo@0.85|fixed|wheel_spin      FP 0.057 share 0.465 checks 6.8 diagOK 0.36 reviews 3.6 lapsed 0.385 goal 0.292 end 0.652 flags 0.63 svw 1
+fixed|bar_plus_elo@0.85|fixed|engine_2of3     FP 0.103 share 0.556 checks 6.92 diagOK 0.36 reviews 3.6 lapsed 0.411 goal 0.321 end 0.655 flags 6.36 svw 1
+fixed|bar_plus_elo@0.85|hlr|wheel_spin        FP 0.057 share 0.465 checks 6.8 diagOK 0.36 reviews 14 lapsed 0.053 goal 0.521 end 0.695 flags 0.63 svw 1
+fixed|bar_plus_elo@0.85|hlr|engine_2of3       FP 0.103 share 0.556 checks 6.92 diagOK 0.36 reviews 14.0 lapsed 0.084 goal 0.572 end 0.707 flags 6.58 svw 1
+fixed|elo@0.75|fixed|wheel_spin               FP 0.464 share 0.799 checks 3.54 diagOK 0.36 reviews 4.9 lapsed 0.739 goal 0.098 end 0.587 flags 0.62 svw 1
+fixed|elo@0.75|fixed|engine_2of3              FP 0.449 share 0.876 checks 3.46 diagOK 0.36 reviews 5.1 lapsed 0.741 goal 0.086 end 0.582 flags 3.97 svw 1
+fixed|elo@0.75|hlr|wheel_spin                 FP 0.464 share 0.799 checks 3.54 diagOK 0.36 reviews 16.9 lapsed 0.298 goal 0.413 end 0.672 flags 0.62 svw 1
+fixed|elo@0.75|hlr|engine_2of3                FP 0.449 share 0.876 checks 3.46 diagOK 0.36 reviews 17.7 lapsed 0.328 goal 0.421 end 0.677 flags 4.26 svw 1

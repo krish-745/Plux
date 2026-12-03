@@ -1,0 +1,729 @@
+{
+ "stems": [
+  {
+   "id": "q_csx31_mse2010_d20da1_s6",
+   "from_source": "src_d20da1d60278",
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "q_csx31_mse2014_2104a3_s1",
+   "from_source": "src_2104a34914fc",
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ],
+ "questions": [
+  {
+   "id": "q_csx31_mse2010_d20da1_1_a",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "1(A)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "software_crisis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_1_b",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "1(B)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "software_crisis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_1_c",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "1(C)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "software_crisis",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_1_d",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "1(D)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "process_models",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_1_e",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "1(E)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "process_models",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_2_a",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "2(A)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "process_models",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_2_b",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "2(B)",
+   "marks": 3,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "process_models",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_2_c",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "2(C)",
+   "marks": 3,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "process_models",
+     "w": 0.5
+    },
+    {
+     "skill": "software_estimation",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_2_d",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "2(D)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "process_models",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_3_a",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "3(A)",
+   "marks": 1.5,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "project_scheduling",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_3_b",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "3(B)",
+   "marks": 1.5,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "project_scheduling",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_3_c",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "3(C)",
+   "marks": 4,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "software_estimation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_3_d",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "3(D)",
+   "marks": 1.5,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "requirements_elicitation",
+     "w": 0.5
+    },
+    {
+     "skill": "srs_specification",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_3_e",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "3(E)",
+   "marks": 1.5,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "requirements_elicitation",
+     "w": 0.5
+    },
+    {
+     "skill": "srs_specification",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_4_a",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "4(A)",
+   "marks": 6,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "process_models",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_5_a",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "5(A)",
+   "marks": 3,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "software_estimation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_5_b",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "5(B)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "software_estimation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_5_c",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "5(C)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "software_estimation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_5_d",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "5(D)",
+   "marks": 3,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "software_estimation",
+     "w": 0.5
+    },
+    {
+     "skill": "project_scheduling",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_6_a",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "6(A)",
+   "marks": 5,
+   "paper_marks": 60,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx31_mse2010_d20da1_s6",
+   "tests": [
+    {
+     "skill": "project_scheduling",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_6_b",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "6(B)",
+   "marks": 2,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx31_mse2010_d20da1_s6",
+   "tests": [
+    {
+     "skill": "project_scheduling",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2010_d20da1_6_c",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_d20da1d60278",
+   "exam": "MSE",
+   "year": 2010,
+   "number": "6(C)",
+   "marks": 3,
+   "paper_marks": 60,
+   "format": "numeric",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx31_mse2010_d20da1_s6",
+   "tests": [
+    {
+     "skill": "project_scheduling",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2014_2104a3_1_a",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_2104a34914fc",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "1(a)",
+   "marks": 6,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx31_mse2014_2104a3_s1",
+   "tests": [
+    {
+     "skill": "requirements_elicitation",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2014_2104a3_1_b",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_2104a34914fc",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "1(b)",
+   "marks": 12,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx31_mse2014_2104a3_s1",
+   "tests": [
+    {
+     "skill": "use_case_modeling",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2014_2104a3_1_c",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_2104a34914fc",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "1(c)",
+   "marks": 2,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "stem": "q_csx31_mse2014_2104a3_s1",
+   "tests": [
+    {
+     "skill": "requirements_elicitation",
+     "w": 0.5
+    },
+    {
+     "skill": "srs_specification",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2014_2104a3_2_a",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_2104a34914fc",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "2(a)",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "process_models",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2014_2104a3_2_b",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_2104a34914fc",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "2(b)",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "process_models",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2014_2104a3_3_b",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_2104a34914fc",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "3(b)",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "software_estimation",
+     "w": 0.5
+    },
+    {
+     "skill": "project_scheduling",
+     "w": 0.5
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2014_2104a3_4_a",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_2104a34914fc",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "4(a)",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "software_reliability",
+     "w": 1
+    }
+   ]
+  },
+  {
+   "id": "q_csx31_mse2014_2104a3_4_b",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_2104a34914fc",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "4(b)",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "tests": [
+    {
+     "skill": "uml_class_diagrams",
+     "w": 1
+    }
+   ]
+  }
+ ],
+ "unmatched": [
+  {
+   "id": "q_csx31_mse2014_2104a3_3_a",
+   "course_id": "CSX31",
+   "source_kind": "pyq",
+   "from_source": "src_2104a34914fc",
+   "exam": "MSE",
+   "year": 2014,
+   "number": "3(a)",
+   "marks": 5,
+   "paper_marks": 50,
+   "format": "short",
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-sonnet"
+   },
+   "missing": "project manager responsibilities"
+  }
+ ]
+}

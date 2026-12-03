@@ -1,0 +1,158 @@
+{
+ "course": {
+  "id": "x_links_nptel",
+  "name": "nptel (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:nptel"
+ },
+ "resources": [
+  {
+   "id": "r_3ec9526d8d82",
+   "title": "NPTEL: Data Science for Engineers (IIT Madras)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://nptel.ac.in/courses/106106179",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "matrix_operations",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_systems",
+     "w": 0.2
+    },
+    {
+     "skill": "maximum_likelihood",
+     "w": 0.2
+    },
+    {
+     "skill": "constrained_optimization_kkt",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_676d5d24f31d",
+   "title": "NPTEL: Deep Learning (IIT Ropar)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://nptel.ac.in/courses/106106184",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "mlp_architecture",
+     "w": 0.4
+    },
+    {
+     "skill": "cnn_architectures",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7aff3b339246",
+   "title": "NPTEL: Programming, Data Structures and Algorithms using Python (Chennai Mathematical Institute)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://nptel.ac.in/courses/106106145",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "dp_principles",
+     "w": 0.3
+    },
+    {
+     "skill": "binary_search",
+     "w": 0.2
+    },
+    {
+     "skill": "merge_sort",
+     "w": 0.2
+    },
+    {
+     "skill": "bfs",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bf2eb533ef6f",
+   "title": "NPTEL: Introduction to Machine Learning (IIT Madras)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://nptel.ac.in/courses/106106139",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "ml_definition_tasks",
+     "w": 0.3
+    },
+    {
+     "skill": "linear_regression_gradient_descent",
+     "w": 0.2
+    },
+    {
+     "skill": "max_margin_classifier",
+     "w": 0.2
+    },
+    {
+     "skill": "kmeans_algorithm",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ecd515eac63b",
+   "title": "NPTEL: Introduction to Database Systems (IIT Madras)",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://nptel.ac.in/courses/106106220",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "normal_forms_1nf_3nf",
+     "w": 0.3
+    },
+    {
+     "skill": "sql_indexing",
+     "w": 0.2
+    },
+    {
+     "skill": "acid_properties",
+     "w": 0.2
+    },
+    {
+     "skill": "relations_keys",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

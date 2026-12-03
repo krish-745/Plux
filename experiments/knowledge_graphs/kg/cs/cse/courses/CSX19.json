@@ -1,0 +1,73 @@
+{
+  "course_id": "CSX19",
+  "course_name": "Operating System",
+  "course_type": "Core",
+  "semester": 5,
+  "ltpc": "3-0-3-4.5",
+  "credits": 4.5,
+  "topics": [
+    {"id": "os_basics", "name": "Basics of operating systems", "source": "syllabus", "children": [
+      {"ref": "io_subsystem_design"},
+      {"id": "os_objectives", "name": "Definition and objectives of an operating system", "source": "syllabus"},
+      {"id": "os_types", "name": "Batch, time-sharing, real-time and distributed systems", "source": "syllabus", "requires": ["os_objectives"]},
+      {"id": "system_calls_dual_mode", "name": "System calls and user vs. kernel mode", "requires": ["os_objectives", "interrupts"]}
+    ]},
+    {"id": "processes", "name": "Processes", "source": "syllabus", "children": [
+      {"id": "process_concept", "name": "Process, PCB and state transitions", "source": "syllabus", "requires": ["os_objectives"]},
+      {"id": "context_switching", "name": "Context switching", "source": "syllabus", "requires": ["process_concept", "computer_registers"]},
+      {"id": "process_creation", "name": "Process creation and termination: fork, exec, wait", "requires": ["process_concept", "system_calls_dual_mode"]},
+      {"id": "cpu_scheduling", "name": "CPU scheduling algorithms", "source": "syllabus", "children": [
+        {"id": "scheduling_criteria", "name": "Scheduling criteria: waiting, turnaround and response time", "requires": ["process_concept"]},
+        {"id": "fcfs_sjf_srtf", "name": "FCFS, SJF and SRTF", "requires": ["scheduling_criteria"]},
+        {"id": "priority_round_robin", "name": "Priority and round-robin scheduling", "requires": ["scheduling_criteria"]},
+        {"id": "multilevel_queue_scheduling", "name": "Multilevel and multilevel-feedback queues", "requires": ["priority_round_robin"]}
+      ]},
+      {"id": "ipc", "name": "Inter-process communication: pipes, shared memory, message passing", "source": "syllabus", "requires": ["process_creation"]}
+    ]},
+    {"id": "process_synchronization", "name": "Process synchronisation", "source": "syllabus", "children": [
+      {"id": "critical_section_problem", "name": "Race conditions and the critical-section problem", "requires": ["process_concept"]},
+      {"id": "peterson_hardware_sync", "name": "Peterson's solution and hardware atomic instructions", "requires": ["critical_section_problem"]},
+      {"id": "mutex_semaphores", "name": "Mutex locks and semaphores", "requires": ["critical_section_problem"]},
+      {"id": "monitors_condition_variables", "name": "Monitors and condition variables", "requires": ["mutex_semaphores"]},
+      {"id": "classic_sync_problems", "name": "Producer-consumer, readers-writers and dining philosophers", "requires": ["mutex_semaphores"]}
+    ]},
+    {"id": "threads", "name": "Threads", "source": "syllabus", "children": [
+      {"id": "threads_vs_processes", "name": "Threads vs. processes, user and kernel threads", "source": "syllabus", "requires": ["process_concept"]},
+      {"id": "pthreads", "name": "Thread libraries: POSIX threads", "source": "syllabus", "requires": ["threads_vs_processes", "c_pointer_basics"]},
+      {"id": "thread_synchronization", "name": "Synchronising threads with locks and condition variables", "source": "syllabus", "requires": ["pthreads", "monitors_condition_variables"]}
+    ]},
+    {"id": "deadlocks", "name": "Deadlock", "source": "syllabus", "children": [
+      {"id": "deadlock_conditions", "name": "Necessary conditions and resource-allocation graphs", "source": "syllabus", "requires": ["mutex_semaphores", "graph_terminology"]},
+      {"id": "deadlock_prevention", "name": "Deadlock prevention", "source": "syllabus", "requires": ["deadlock_conditions"]},
+      {"id": "bankers_algorithm", "name": "Deadlock avoidance with the banker's algorithm", "source": "syllabus", "requires": ["deadlock_conditions"]},
+      {"id": "deadlock_detection_recovery", "name": "Deadlock detection and recovery", "requires": ["deadlock_conditions"]}
+    ]},
+    {"id": "memory_management", "name": "Memory management", "source": "syllabus", "children": [
+      {"ref": "cache_basics"},
+      {"ref": "amat"},
+      {"id": "logical_physical_addresses", "name": "Logical and physical addresses, address binding", "source": "syllabus", "requires": ["memory_hierarchy"]},
+      {"id": "contiguous_allocation", "name": "Contiguous allocation: first, best and worst fit, fragmentation", "source": "syllabus", "requires": ["logical_physical_addresses"]},
+      {"id": "paging", "name": "Paging and address translation", "source": "syllabus", "requires": ["logical_physical_addresses", "base_conversion"]},
+      {"id": "tlb", "name": "TLB and effective access time", "requires": ["paging", "cache_basics"]},
+      {"id": "page_table_structures", "name": "Hierarchical, hashed and inverted page tables", "source": "syllabus", "requires": ["paging", "hash_functions"]},
+      {"id": "segmentation", "name": "Segmentation", "source": "syllabus", "requires": ["logical_physical_addresses"]}
+    ]},
+    {"id": "virtual_memory", "name": "Virtual memory", "source": "syllabus", "children": [
+      {"id": "demand_paging", "name": "Demand paging and page faults", "source": "syllabus", "requires": ["paging"]},
+      {"id": "page_replacement", "name": "Page replacement: FIFO, optimal, LRU and Belady's anomaly", "source": "syllabus", "requires": ["demand_paging"]},
+      {"id": "frame_allocation_thrashing", "name": "Frame allocation, working sets and thrashing", "source": "syllabus", "requires": ["page_replacement"]}
+    ]},
+    {"id": "file_systems", "name": "File systems", "source": "syllabus", "children": [
+      {"id": "file_operations_access", "name": "File concepts, operations and access methods", "source": "syllabus", "requires": ["c_file_open_close"]},
+      {"id": "directory_structure", "name": "Directory structures, mounting and sharing", "source": "syllabus", "requires": ["file_operations_access", "tree_terminology"]},
+      {"id": "file_allocation_methods", "name": "File system implementation: contiguous, linked and indexed allocation", "source": "syllabus", "requires": ["file_operations_access"]},
+      {"id": "free_space_management", "name": "Free-space management", "requires": ["file_allocation_methods"]},
+      {"id": "protection_access_matrix", "name": "Protection: domains and the access matrix"}
+    ]},
+    {"id": "disk_management", "name": "Disk management", "source": "syllabus", "children": [
+      {"id": "disk_structure", "name": "Disk structure: seek time, rotational latency, transfer time", "source": "syllabus"},
+      {"id": "disk_scheduling", "name": "Disk scheduling: FCFS, SSTF, SCAN, C-SCAN, LOOK", "source": "syllabus", "requires": ["disk_structure"]},
+      {"id": "raid", "name": "RAID levels", "requires": ["disk_structure"]}
+    ]}
+  ]
+}

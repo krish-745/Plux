@@ -1,0 +1,38 @@
+{
+ "course": {
+  "id": "x_links_hellointerview",
+  "name": "hellointerview (outside links)",
+  "url": null,
+  "licence": null,
+  "item": "links:hellointerview"
+ },
+ "resources": [
+  {
+   "id": "r_48d832764e02",
+   "title": "Hello Interview",
+   "role": "teach",
+   "ord": 0,
+   "url": "https://www.hellointerview.com/learn/system-design/in-a-hurry/introduction",
+   "licence": "proprietary",
+   "from_source": null,
+   "covers": [
+    {
+     "skill": "scalability_patterns",
+     "w": 0.3
+    },
+    {
+     "skill": "cap_theorem",
+     "w": 0.3
+    },
+    {
+     "skill": "replication_redundancy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}
