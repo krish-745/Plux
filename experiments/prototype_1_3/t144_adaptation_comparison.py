@@ -24,11 +24,9 @@ WEEK_DAYS = 7.0
 def _focus(buddy: Buddy, profile: StudentProfile, plan: dict, trigger: str) -> set[str]:
     goal = buddy.kg.goals[profile.goal_id]
     current = plan["semesters"].get(str(profile.current_semester), [])
-    if trigger == "days_to_exam":
-        top_weight = max((goal.weights.get(topic, 0) for topic in goal.targets), default=0)
-        targets = [topic for topic in goal.targets if goal.weights.get(topic, 0) == top_weight]
-    else:
-        targets = profile.last_mock_misses
+    top_weight = max((goal.weights.get(topic, 0) for topic in goal.targets), default=0)
+    exam_targets = [topic for topic in goal.targets if goal.weights.get(topic, 0) == top_weight]
+    targets = exam_targets if trigger == "days_to_exam" else [*profile.last_mock_misses, *exam_targets]
     core = {topic for course in current if buddy.kg.courses[course].course_type == "Core"
             for topic in buddy.kg.courses[course].teaches}
     return {parent for topic in (set(targets) | core) & buddy.kg.micro.keys()
