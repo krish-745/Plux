@@ -3,8 +3,14 @@
 import json
 from pathlib import Path
 
+from bank.scripts.design_ranges.check import RULES, evaluate
+
 ROOT = Path(__file__).resolve().parents[2]
-ASSET_FILES = sorted((ROOT / "bank/scripts").glob("*/*.json"))
+SCRIPTS = ROOT / "bank/scripts"
+TASK_DIR = SCRIPTS / "design_ranges"
+DESIGN_GRAPH = ROOT / "kg/design"
+TASK_FILES = tuple(TASK_DIR.glob("tasks.json"))
+ASSET_FILES = sorted(path for path in SCRIPTS.glob("*/*.json") if path.name != "schema.json")
 
 
 def topic_ids(topics):
@@ -100,3 +106,36 @@ def test_t179_skill_map_matches_asset_annotations():
             assert {row["id"]: row["skill_ids"] for row in rows} == rule["asset_skill_ids"]
         else:
             assert all(row["skill_ids"] == rule["skill_ids"] for row in rows)
+
+def test_design_range_assets_have_designer_skills():
+    authored = {
+        skill
+        for course in (DESIGN_GRAPH / "ext/courses").glob("*.json")
+        for skill in topic_ids(json.loads(course.read_text())["topics"])
+    }
+    seeded = {skill["id"] for skill in json.loads((ROOT / "seed_data/kg/design/kg_skills.json").read_text())}
+    designer = next(goal for goal in json.loads((DESIGN_GRAPH / "goals.json").read_text()) if goal["id"] == "goal_designer")
+    available = authored & seeded & {link["skill"] for link in designer["skills"]}
+    assert TASK_FILES
+    for path in TASK_FILES:
+        tasks = json.loads(path.read_text())
+        assert len(tasks) == len({task["id"] for task in tasks}) == 8
+        for task in tasks:
+            skills = task["skill_ids"]
+            assert skills and len(set(skills)) == len(skills), task["id"]
+            assert set(skills) <= available, (task["id"], set(skills) - available)
+            assert task["goal_ids"] == ["goal_designer"]
+            assert task["kind"] == "design_tool" and task["modality"] == "M12"
+            assert task["checks"] and set(task["checks"]) <= RULES.keys()
+
+
+def test_each_task_has_a_passing_reference():
+    tasks = json.loads((TASK_DIR / "tasks.json").read_text())
+    for task in tasks:
+        reusable = task.get("reusable", False)
+        reference = "component" if reusable else "card"
+        design = json.loads((TASK_DIR / "fixtures" / f"{reference}.json").read_text())
+        assert evaluate(
+            design, required=task["checks"], reusable=reusable,
+            require_body=task.get("require_body", False),
+        )["passed"], task["id"]
