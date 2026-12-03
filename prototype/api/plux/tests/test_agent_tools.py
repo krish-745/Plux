@@ -10,6 +10,7 @@ stands in, and agent_context.gather is stubbed so no turn reads a record.
 from __future__ import annotations
 
 import json
+from types import SimpleNamespace
 
 import pytest
 
@@ -29,6 +30,41 @@ PROFILE = {"goal": "GOAL_QUANT", "programme": None, "semesters_done": None, "hou
 TRIES = {"update_profile": PROFILE, "propose_change": SWITCH, "forget": {"id": 1},
          "remember": {"type": "about", "name": "likes-quant", "description": "likes quant", "body": None},
          "start_check": {"kind": "placement", "card": None}}
+
+
+def test_search_notes_uses_the_student_profile_and_one_turn_vector(monkeypatch):
+    from prototype.api import engine, retrieval_port, retrieve
+
+    profile = object()
+    vector = ("test-model", "[1.0]")
+    embeds = []
+    lookups = []
+
+    def embed(text):
+        embeds.append(text)
+        return vector
+
+    def passages(student, text, k, qvec, off_record):
+        lookups.append((student, text, k, qvec, off_record))
+        return [{"id": "n_example", "text": "A term from the note.", "sources": [{"label": "Example note"}]}]
+
+    monkeypatch.setattr(engine, "world", lambda: SimpleNamespace(profile=lambda sid: profile))
+    monkeypatch.setattr(retrieve._kb, "question_vector", embed)
+    monkeypatch.setattr(retrieval_port, "passages", passages)
+    ctx = tools.Ctx("test-student", "main", False, {}, [], text="Explain a heap")
+    for query in (ctx.text, ctx.text, "heap invariant"):
+        result = tools.run("search_notes", {"query": query, "card": None}, ctx)
+        assert result == {"notes": [{"id": "n_example", "title": "Example note",
+                                     "text": "A term from the note."}], "untrusted": True}
+
+    assert embeds == [ctx.text]
+    assert lookups == [(profile, ctx.text, 3, vector, False)] * 2 + [(profile, "heap invariant", 3, False, False)]
+    assert ctx.cites == ["n_example"] * 3
+
+    private = tools.Ctx("test-student", "offrecord", False, {}, [], text=ctx.text)
+    tools.run("search_notes", {"query": private.text, "card": None}, private)
+    assert lookups[-1] == (profile, private.text, 3, False, True)
+    assert embeds == [ctx.text]
 
 
 class Script:

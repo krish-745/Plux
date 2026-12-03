@@ -246,15 +246,15 @@ def _note_rows(ids: list[str], graphs: list[str]) -> list[dict]:
             for i in ids if i in found and found[i]["graph"] in vis]
 
 
-def _ground_candidates(graphs: list[str], text: str, k: int, qv=None):
+def _ground_candidates(graphs: list[str], text: str, k: int, qv=None, *, off_record: bool = False):
     from kb.ground import ground
 
-    return ground(graphs, text, k=max(10, 3 * k), qv=qv)
+    return ground(graphs, text, k=max(10, 3 * k), qv=qv, record_event=not off_record)
 
 
 def _kb_passages(graphs: list[str], text: str, k: int, budget_tokens: int | None,
-                 prefer: list[str] | None = None, qv=None) -> list[dict]:
-    grounded = _ground_candidates(graphs, text, k, qv)
+                 prefer: list[str] | None = None, qv=None, *, off_record: bool = False) -> list[dict]:
+    grounded = _ground_candidates(graphs, text, k, qv, off_record=off_record)
     rows = grounded.passages
     pref = _note_rows([i for i in (prefer or []) if i not in {r["id"] for r in rows}], graphs)
     got = _cosines([r["id"] for r in rows + pref], grounded.query_vector)
@@ -271,7 +271,7 @@ def _kb_passages(graphs: list[str], text: str, k: int, budget_tokens: int | None
     # a page to cite); links after, kb's order kept within each
     first = set(prefer or [])
     rows = sorted(rows, key=lambda r: (r["id"] not in first, r["kind"] != "note"))
-    if rerank_on() and len(pref) + len(rows) > k and len(pref) < k:
+    if not off_record and rerank_on() and len(pref) + len(rows) > k and len(pref) < k:
         summaries = _summaries([r["id"] for r in rows[:RERANK_MAX] if r["kind"] != "note"])
         rows = sorted(rerank(text, rows, summaries), key=lambda r: (r["id"] not in first, r["kind"] != "note"))
     return _shape((pref + rows)[:k], budget_tokens)
@@ -300,14 +300,16 @@ def _shape(rows: list[dict], budget_tokens: int | None = None) -> list[dict]:
 
 
 def passages(student: Any, text: str, k: int = 5, budget_tokens: int | None = None,
-             qvec: list[float] | tuple[str, str] | bool | None = None, prefer: list[str] | None = None) -> list[dict]:
+             qvec: list[float] | tuple[str, str] | bool | None = None, prefer: list[str] | None = None, *,
+             off_record: bool = False) -> list[dict]:
     from prototype.api import rag, retrieve
 
     graphs = retrieve.graphs_for(student)
     if os.environ.get("RETRIEVAL", "kb").strip().lower() != "rag":
         try:
             qv = None if qvec is None else kb_qv(qvec) or False
-            return _kb_passages(graphs, text, k, budget_tokens, prefer, qv)
+            return _kb_passages(graphs, text, k, budget_tokens, prefer, False if off_record else qv,
+                                off_record=off_record)
         except Exception as e:  # noqa: BLE001  a kb error must not break a turn: the old word-match path answers
             log.warning("kb passages failed; falling back to rag", exc_info=True)
             degraded.note("retrieval", f"kb_error:{type(e).__name__}")  # audit P2: recorded, not only logged

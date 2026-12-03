@@ -36,6 +36,18 @@ def test_off_topic_question_gets_no_passages_without_vectors(monkeypatch):
     assert retrieval_port.passages(CS, "zzqx flurbington", 3) == []
 
 
+def test_off_record_note_search_does_not_log_the_question(monkeypatch):
+    from kb import ground
+
+    monkeypatch.setenv("RETRIEVAL", "kb")
+    logged = []
+    monkeypatch.setattr(ground, "_store_event", lambda *args: logged.append(args))
+    assert retrieval_port.passages(CS, "zzqx flurbington", 3, off_record=True) == []
+    assert not logged
+    assert retrieval_port.passages(CS, "zzqx flurbington", 3) == []
+    assert len(logged) == 1
+
+
 def test_world_cup_resource_is_excluded_from_cs_retrieval(monkeypatch):
     monkeypatch.setenv("RETRIEVAL", "kb")
     resource_id = "r_346f842e2437"

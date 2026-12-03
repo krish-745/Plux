@@ -84,7 +84,8 @@ def _store_event(query_sha: str, graphs: list[str], reason: str, ms: dict, turn_
 
 
 def ground(graphs: str | list[str], text: str, frontier: list[str] | None = None, k: int = 5,
-           turn_id: int | None = None, qv: tuple[str, str] | None | bool = None) -> Grounding:
+           turn_id: int | None = None, qv: tuple[str, str] | None | bool = None, *,
+           record_event: bool = True) -> Grounding:
     """Nodes, skills and cited passages for the student's words. `graphs`: the graphs the student may see.
     `frontier`: their frontier skill ids, best first; a node both searched for and on the frontier rises.
     `turn_id`: stored with a fallback event so the trace can join it to the turn.
@@ -113,7 +114,7 @@ def ground(graphs: str | list[str], text: str, frontier: list[str] | None = None
     if not reason and not qv:
         reason = "no_vector"
     ms = {name: round(1000 * (b - a)) for name, a, b in zip(("embed", "nodes", "passages"), marks, marks[1:])}
-    if reason:
+    if reason and record_event:
         sha = hashlib.sha256((text or "").encode("utf-8")).hexdigest()
         log.info("retrieval_fallback %s", json.dumps({"query_sha": sha, "graphs": graphs, "reason": reason}))
         try:
