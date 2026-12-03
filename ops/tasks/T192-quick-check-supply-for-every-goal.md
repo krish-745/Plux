@@ -2,7 +2,7 @@
 id: T192
 type: task
 owner: product-lead
-status: open
+status: done
 stream: 4
 approver: tech-1
 links: [T103, T125, T135, T196]
@@ -27,3 +27,5 @@ updated: 2026-12-02
 **Codex:** the product lead runs Codex lanes on this (rules in `AGENTS.md`; branch from the base, never `codex/...`). Codex never writes `frontend/` code.
 
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/4.5-quick-check-supply`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+3 Dec: done. Bank v47 reached 253/253 Software and 316/316 AI weighted units with 3+ machine-checked questions; the Mechanical switcher follows those routes (no ME-only goal units). Served items without key, hints or solution were quarantined (v47 served-item audit). Carried in v51 (signed) and v52.
