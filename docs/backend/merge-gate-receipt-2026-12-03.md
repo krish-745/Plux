@@ -32,7 +32,12 @@ Hand-diff of `prototype/api/onboarding.py` against Codex's `5df5de7a`:
 Codex's own blocked-answer logic, if any, lives elsewhere; not diffed.
 
 ## 3. Fake-mode evals (B-1.7)
-See the section below (filled in after the runs).
+Run with the fake model from a throwaway copy of the tree inside the container, with `funda_conv` replaced by `funda_t_q2` in the copy only. No `.sqlite` file appeared in the worktree.
+| Eval | Gate line |
+| --- | --- |
+| `evals.behaviour` | 21 of 21 right -> PASS |
+| `evals.memory` | updates, time, privacy_zero, poisoning_zero, forget_zero, student_wins_zero, across_sessions: all PASS |
+| `evals.routing` | 38 of 38 right; plan as notes 0; unclear acted on 0 -> PASS |
 
 ## 4. Open, not mine
 Vector-gap approval; the `prototype/web` type check; the full suites (the merger's regression); the section 2 failures.
