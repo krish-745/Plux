@@ -23,7 +23,7 @@ import numpy as np
 
 from kb import vectors
 from prototype.api import db
-from prototype.api.llm import get_llm
+from prototype.api.llm import get_llm, note_off
 from prototype.api.modeldoor import ModelDoor
 
 log = logging.getLogger(__name__)
@@ -150,6 +150,7 @@ def _ask(body: str) -> str | None:
     """The model's reply through the 6.1 door (cached, so a preview and its apply get the same picks), or None."""
     llm = get_llm()
     if llm is None:
+        note_off("course_map")
         return None
     # a whole course in one reply needs far more room and time than a chat turn
     door = ModelDoor(replace(llm.ds, llm_max_tokens=8000, llm_timeout=120.0), llm.door.store,

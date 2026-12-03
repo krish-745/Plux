@@ -219,6 +219,20 @@ def off_course_draft(counts, monkeypatch):
     assert _off(counts, "course_draft") == 1
 
 
+def off_course_map(counts, monkeypatch):
+    import numpy as np
+
+    from prototype.api import course_map
+
+    skill = {"id": "sorting", "name": "Sorting", "aliases": [], "topics": []}
+    monkeypatch.setattr(course_map, "_pool", lambda _graph: [skill])
+    monkeypatch.setattr(course_map, "_embed", lambda texts: np.ones((len(texts), 1)))
+    result = course_map.map_topics("cs", "Algorithms", [("sorting_topic", "Sorting")])
+    assert result["sorting_topic"]["skills"] == ["sorting"]
+    assert result["sorting_topic"]["how"] == "exact name"
+    assert _off(counts, "course_map") == 1
+
+
 def off_preflight(counts, monkeypatch):
     got = llm.preflight(force=True)
     assert got == {"ok": False, "error": "LLM_MODEL is not set"}
