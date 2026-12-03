@@ -2,7 +2,7 @@
 
 ## Summary
 - **Family:** `gate_numeric6` (CS knowledge graph)
-- **Generator:** [generate.py](file:///C:/Users/rahul/Downloads/funda-41-ainum/bank/families/gate_numeric6/generate.py)
+- **Generator:** [generate.py](generate.py)
 - **Output:** `bank/out/gate_numeric6.jsonl`
 - **Total items:** 120 (60 `numeric`, 60 `mcq`) across 20 skills (6 items per skill: 2 `easy`, 2 `medium`, 2 `hard`).
 - **Deterministic seed:** `0`

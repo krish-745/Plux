@@ -1,0 +1,95 @@
+{
+  "label": {
+    "value": "Founder numbers case",
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:59,74",
+    "chosen_because": "Use the declared goal's assessment format for the timed mock."
+  },
+  "time_limit_s": {
+    "value": 900,
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:59,74",
+    "chosen_because": "Use the PRD's 15-minute machine-gradable numbers case. Interview and 3-minute pitch sit in practice."
+  },
+  "level_bearing": {
+    "value": true,
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:59,74",
+    "chosen_because": "Only code-gradable sections can contribute to a level. A short form reports its supply gaps."
+  },
+  "sections": {
+    "value": [
+      {
+        "name": {
+          "value": "Numbers case",
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:59,74",
+          "chosen_because": "The PRD sets 15 minutes. Recommend five keyed numeric outputs covering sizing, runway and unit economics."
+        },
+        "modality": {
+          "value": "objective",
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:59,74",
+          "chosen_because": "Use keyed bank items and deterministic server scoring."
+        },
+        "time_limit_s": {
+          "value": 900,
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:59,74",
+          "chosen_because": "The PRD sets 15 minutes. Recommend five keyed numeric outputs covering sizing, runway and unit economics."
+        },
+        "slots": {
+          "value": [
+            {
+              "item_count": 5,
+              "marks": 1,
+              "formats": [
+                "numeric"
+              ],
+              "negative_fraction_by_format": {
+                "numeric": "0"
+              }
+            }
+          ],
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:59,74",
+          "chosen_because": "The PRD sets 15 minutes. Recommend five keyed numeric outputs covering sizing, runway and unit economics."
+        },
+        "topic_quotas": {
+          "value": {
+            "group_by": "named",
+            "groups": {
+              "economics": ["fnd_ltv_cac_ratio", "fnd_unit_economics_cac", "fnd_unit_economics_ltv", "fnd_pricing_models_freemium_subscription_usage"],
+              "runway": ["fnd_burn_rate_and_runway"],
+              "sizing": ["fnd_bottom_up_sizing", "fnd_top_down_sizing", "fnd_pre_post_money_valuation"]
+            },
+            "units": [
+              "fnd_bottom_up_sizing",
+              "fnd_top_down_sizing",
+              "fnd_burn_rate_and_runway",
+              "fnd_ltv_cac_ratio",
+              "fnd_unit_economics_cac",
+              "fnd_unit_economics_ltv",
+              "fnd_pricing_models_freemium_subscription_usage",
+              "fnd_pre_post_money_valuation"
+            ]
+          },
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:59,74",
+          "chosen_because": "Allocate seats by the sum of current needs weights among eligible goal units, independent of checked-item availability."
+        },
+        "band_mix": {
+          "value": {
+            "easy": 3,
+            "medium": 5,
+            "hard": 2
+          },
+          "source": "docs/prd_v2/03g-studio-and-deep-goals.md:59,74",
+          "chosen_because": "Use a provisional difficulty progression. Apply largest-remainder rounding to the requested mix."
+        }
+      }
+    ],
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:59,74",
+    "chosen_because": "Keep section order and scoring rules in the blueprint."
+  },
+  "practice": {
+    "value": [
+      "Customer interview",
+      "Investor pitch"
+    ],
+    "source": "docs/prd_v2/03g-studio-and-deep-goals.md:59,74",
+    "chosen_because": "Keep rubric and open work as Practised, with no level contribution."
+  }
+}

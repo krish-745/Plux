@@ -1,0 +1,45 @@
+{
+  "q_csx02_ese2024_cf66a9_39": {
+    "graph": "common",
+    "kind": "multipart_program_output",
+    "note": "The source prints 125,65. A comma-delimited program output is short practice, not a single numeric scalar.",
+    "physical_pdf_page": 7,
+    "previous_prompt_sha256": "5cbcc682f52c9a60c74603a08f13251b34f4c7ff7d9ccc3f981768e4cc130e8d",
+    "previous_solution_sha256": "3e7b8c2020c4bdb807f1174a97b9fe866e3ae539987cecf42fdb3b72dee140d0",
+    "replacement_prompt_sha256": "9f61582770a60ce1607f0f07c5e6ba0e59f27642be7d32e96ed6f7ec8a826de5",
+    "replacement_solution_sha256": "3e7b8c2020c4bdb807f1174a97b9fe866e3ae539987cecf42fdb3b72dee140d0",
+    "source_sha256": "cf66a962f5eaf06fab8a00910c8613dcc406c40a177b65ce78777086db94ce3e"
+  },
+  "q_csx03_quiz2026_3fbfab_i_6": {
+    "graph": "common",
+    "kind": "marked_answer_in_prompt",
+    "note": "The solved source marks option A. Removed the marked inline copy and kept the four unmarked options.",
+    "physical_pdf_page": 1,
+    "previous_prompt_sha256": "452a91d7628c2a9e030683e1139b9ae01b2b79ca81900e0dbd5f5696d2b43488",
+    "previous_solution_sha256": "9a1e7336a0bd82134c77b9b6ead93d6c696812ae159a3cb7ec3533664b42ea1c",
+    "replacement_prompt_sha256": "fc421f8e25bca1b10b03486492af79fd58f97da3649f43ae988b1dd1ab249043",
+    "replacement_solution_sha256": "9a1e7336a0bd82134c77b9b6ead93d6c696812ae159a3cb7ec3533664b42ea1c",
+    "source_sha256": "3fbfab624abd788c738ed15d8ca350326e9dd6c60cc453623e40cb0de28bbc2a"
+  },
+  "q_csx03_quiz2026_3fbfab_ii_2": {
+    "graph": "common",
+    "kind": "integer_division_convention",
+    "note": "The source prints 24. Added the integer-division convention needed to reach that result. The numeric key is stored as 24.0 so the grader rejects the exact-arithmetic result 24.33.",
+    "physical_pdf_page": 2,
+    "previous_prompt_sha256": "a31ff989a44b12f4c85aa8f1207d75eb44a1e2adf8c2e06810759431602d31e7",
+    "previous_solution_sha256": "0f69b0ae0a8ddcee3fa85589d5ffc0156b3a741d2f9b7d1172968791a64c8fd0",
+    "replacement_prompt_sha256": "487ed8f4deee173380a246561e400095f33564ade0a7b12a30837ef6356fb545",
+    "replacement_solution_sha256": "2bc6e7a0edb7dbbc508f4a4e28f939682602e67d0451096e636c7598470307ab",
+    "source_sha256": "3fbfab624abd788c738ed15d8ca350326e9dd6c60cc453623e40cb0de28bbc2a"
+  },
+  "q_csx20_other_3eb3fa_8": {
+    "graph": "cs",
+    "kind": "incorrect_subnet_key",
+    "note": "Only /27 produces distinct IPv4 network addresses for the two hosts. Verified from the packaged prompt using integer masking and ipaddress.",
+    "previous_prompt_sha256": "9e06beaa05457700b1e615234148fc75d44d6f6d5710e6e6ee5968d0d7462019",
+    "previous_solution_sha256": "0d559564243cdc5603802d704841838b419266d98ec30ca320ea57ac3cc633f1",
+    "replacement_prompt_sha256": "10730669b9b158855fb201ed22998b43c891114b4acc79d52554c2b79aa6cc8a",
+    "replacement_solution_sha256": "1a5feb6d1b9060bbc30a080e5690400b26b7fc47ed30ea3367aa6a8b3fa2c257",
+    "source_sha256": "3eb3fa9f8ede44fadba722315c6f61ba1fa774291f304bfa2cfaf7606e7eda91"
+  }
+}
