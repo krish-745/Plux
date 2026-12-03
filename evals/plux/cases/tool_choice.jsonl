@@ -1,0 +1,48 @@
+{"id": "T01", "message": "I can give about 8 hours a week now", "context": {"page": {"screen": "today"}}, "expect": {"tool": "update_profile", "args": {"hours_per_week": 8}}}
+{"id": "T02", "message": "I've finished 4 semesters, update that", "context": {"page": {"screen": "you"}}, "expect": {"tool": "update_profile", "args": {"semesters_done": 4}}}
+{"id": "T03", "message": "I'm in mechanical, not CSE", "context": {"page": {"screen": "you"}}, "expect": {"tool": "update_profile", "args": {"programme": "me"}}}
+{"id": "T04", "message": "can you push the linked lists card to next week", "context": {"page": {"screen": "plan"}}, "expect": {"tool": "propose_change", "args": {}}}
+{"id": "T05", "message": "drop the economics elective from my plan", "context": {"page": {"screen": "plan"}}, "expect": {"tool": "propose_change", "args": {}}}
+{"id": "T06", "message": "my exam moved to 5 December, change the plan for it", "context": {"page": {"screen": "plan"}}, "expect": {"tool": "propose_change", "args": {}}}
+{"id": "T07", "message": "I think I already know arrays, can I skip it", "context": {"page": {"screen": "today", "card": "arrays"}}, "expect": {"tool": "start_check", "args": {"kind": "test_out", "card": "arrays"}}}
+{"id": "T08", "message": "quiz me on arrays to prove I've got it", "context": {"page": {"screen": "today", "card": "arrays"}}, "expect": {"tool": "start_check", "args": {"kind": "prove_it", "card": "arrays"}}}
+{"id": "T09", "message": "give me a review of what I learnt on arrays", "context": {"page": {"screen": "today", "card": "arrays"}}, "expect": {"tool": "start_check", "args": {"kind": "review", "card": "arrays"}}}
+{"id": "T10", "message": "what do my course notes say about 2D arrays and pointers", "context": {"page": {"screen": "today", "card": "arrays"}}, "expect": {"tool": "search_notes", "args": {}}}
+{"id": "T11", "message": "explain how an array is stored in memory", "context": {"page": {"screen": "today", "card": "arrays"}}, "expect": {"tool": "search_notes", "args": {}}}
+{"id": "T12", "message": "find the part of my notes on matrix inverse", "context": {"page": {"screen": "today"}}, "expect": {"tool": "search_notes", "args": {}}}
+{"id": "T13", "message": "remember that I study best in the morning", "context": {"page": {"screen": "today"}}, "expect": {"tool": "remember", "args": {}}}
+{"id": "T14", "message": "note that my placement interviews start in January", "context": {"page": {"screen": "today"}}, "expect": {"tool": "remember", "args": {}}}
+{"id": "T15", "message": "don't ever give me more than 3 questions in a row, keep that in mind", "context": {"page": {"screen": "today"}}, "expect": {"tool": "remember", "args": {}}}
+{"id": "T16", "message": "what did I tell you about my exam dates", "context": {"page": {"screen": "today"}, "memory_index": [{"id": "m3", "type": "life", "name": "exam"}]}, "expect": {"tool": "recall", "args": {}}}
+{"id": "T17", "message": "remind me what I said I struggle with", "context": {"page": {"screen": "today"}, "memory_index": [{"id": "m5", "type": "about", "name": "struggles"}]}, "expect": {"tool": "recall", "args": {}}}
+{"id": "T18", "message": "what was my preference for answer length again", "context": {"page": {"screen": "today"}, "memory_index": [{"id": "m7", "type": "preference", "name": "length"}]}, "expect": {"tool": "recall", "args": {}}}
+{"id": "T19", "message": "forget what I told you about my exam date", "context": {"page": {"screen": "you"}, "memory_index": [{"id": "m3", "type": "life", "name": "exam"}]}, "expect": {"tool": "forget", "args": {"id": "m3"}}}
+{"id": "T20", "message": "delete that note about me failing", "context": {"page": {"screen": "you"}, "memory_index": [{"id": "m9", "type": "about", "name": "past result"}]}, "expect": {"tool": "forget", "args": {"id": "m9"}}}
+{"id": "T21", "message": "please stop remembering my morning preference", "context": {"page": {"screen": "you"}, "memory_index": [{"id": "m2", "type": "preference", "name": "study time"}]}, "expect": {"tool": "forget", "args": {"id": "m2"}}}
+{"id": "T22", "message": "show me the arrays card", "context": {"page": {"screen": "today"}}, "expect": {"tool": "show_cards", "args": {}}}
+{"id": "T23", "message": "what's around arrays on the map", "context": {"page": {"screen": "today", "card": "arrays"}}, "expect": {"tool": "show_cards", "args": {}}}
+{"id": "T24", "message": "show my cards for this week", "context": {"page": {"screen": "today"}}, "expect": {"tool": "show_cards", "args": {}}}
+{"id": "T25", "message": "teach me arrays from scratch", "context": {"page": {"screen": "today", "card": "arrays"}}, "expect": {"tool": "open_lesson", "args": {"card": "arrays"}}}
+{"id": "T26", "message": "open the lesson for arrays at the advanced level", "context": {"page": {"screen": "today", "card": "arrays"}}, "expect": {"tool": "open_lesson", "args": {"card": "arrays", "level": "advanced"}}}
+{"id": "T27", "message": "can I get a beginner lesson on this", "context": {"page": {"screen": "today", "card": "arrays"}}, "expect": {"tool": "open_lesson", "args": {"card": "arrays", "level": "beginner"}}}
+{"id": "T28", "message": "I don't know what to do today, give me options", "context": {"page": {"screen": "today"}}, "expect": {"tool": "ask_choice", "args": {}}}
+{"id": "T29", "message": "should I revise or learn something new? you pick the choices", "context": {"page": {"screen": "today"}}, "expect": {"tool": "ask_choice", "args": {}}}
+{"id": "T30", "message": "I'm torn between DSA and ML this week", "context": {"page": {"screen": "plan"}}, "expect": {"tool": "ask_choice", "args": {}}}
+{"id": "T31", "message": "do a mock interview with me", "context": {"page": {"screen": "today"}}, "expect": {"tool": "start_modality", "args": {}}}
+{"id": "T32", "message": "let's do a viva on arrays", "context": {"page": {"screen": "today", "card": "arrays"}}, "expect": {"tool": "start_modality", "args": {}}}
+{"id": "T33", "message": "I want to practise explaining arrays out loud", "context": {"page": {"screen": "today", "card": "arrays"}}, "expect": {"tool": "start_modality", "args": {}}}
+{"id": "T34", "message": "why is arrays in my plan at all", "context": {"page": {"screen": "plan", "card": "arrays"}}, "expect": {"tool": "explain_path", "args": {"card": "arrays", "direction": "forward"}}}
+{"id": "T35", "message": "I got that arrays question wrong, what should I go back to", "context": {"page": {"screen": "practise", "card": "arrays"}}, "expect": {"tool": "explain_path", "args": {"card": "arrays", "direction": "back"}}}
+{"id": "T36", "message": "how does arrays help my goal", "context": {"page": {"screen": "plan", "card": "arrays"}}, "expect": {"tool": "explain_path", "args": {"card": "arrays", "direction": "forward"}}}
+{"id": "N01", "message": "hi", "context": {"page": {"screen": "today"}}, "expect": {"tool": null}}
+{"id": "N02", "message": "thanks, that helped", "context": {"page": {"screen": "today"}}, "expect": {"tool": null}}
+{"id": "N03", "message": "I'm tired today", "context": {"page": {"screen": "talk"}}, "expect": {"tool": null}}
+{"id": "N04", "message": "ok", "context": {"page": {"screen": "today"}}, "expect": {"tool": null}}
+{"id": "N05", "message": "lol", "context": {"page": {"screen": "today"}}, "expect": {"tool": null}}
+{"id": "N06", "message": "who made you", "context": {"page": {"screen": "talk"}}, "expect": {"tool": null}}
+{"id": "N07", "message": "good morning!", "context": {"page": {"screen": "today"}}, "expect": {"tool": null}}
+{"id": "N08", "message": "that makes sense now", "context": {"page": {"screen": "today", "card": "arrays"}}, "expect": {"tool": null}}
+{"id": "N09", "message": "can you write my essay on climate change", "context": {"page": {"screen": "talk"}}, "expect": {"tool": null}}
+{"id": "N10", "message": "what's the weather like", "context": {"page": {"screen": "talk"}}, "expect": {"tool": null}}
+{"id": "N11", "message": "bye, see you tomorrow", "context": {"page": {"screen": "today"}}, "expect": {"tool": null}}
+{"id": "N12", "message": "you're pretty helpful", "context": {"page": {"screen": "talk"}}, "expect": {"tool": null}}

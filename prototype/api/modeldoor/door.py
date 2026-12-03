@@ -397,9 +397,13 @@ class ModelDoor:
                 self._log(call_type, "fake@256", "", "", digest, "", None, True, None, 0,
                           sum(len(t.split()) for t in texts), 0, None, 0.0, False, True, 1, "stop")
                 return EmbedResult(vecs, "fake@256")
+            # T156 (E7): every None below is a fallback (the caller searches on word match, or a job retries), so each
+            # is counted; the gate counts its own (no_key, breaker_open)
             if not ms.embedding_model:
+                _degraded("embedding", f"off:{call_type}")
                 return None
             if ms.embed_daily_cap and self.store.embed_calls_today() >= ms.embed_daily_cap:
+                _degraded("embedding", f"daily_cap:{call_type}")
                 return None
             gate = self.provider_gate(ms.embedding_model)
             if gate:
@@ -419,6 +423,7 @@ class ModelDoor:
                 vecs = [normalise(list(_get(d, "embedding"))) for d in (_get(resp, "data") or [])]
             except Exception as e:  # noqa: BLE001
                 err = f"{type(e).__name__}: {str(e)[:300]}"
+                _degraded("embedding", f"error:{call_type}:{type(e).__name__}")
                 self.provider_result(ms.embedding_model, False, err)
                 self._log(call_type, ms.embedding_model, "", "", digest, "", None, False,
                           err, int((time.monotonic() - started) * 1000), None, None,
@@ -426,6 +431,7 @@ class ModelDoor:
                 return None
             self.provider_result(ms.embedding_model, True)
             if len(vecs) != len(texts) or not vecs or not vecs[0]:
+                _degraded("embedding", f"short_reply:{call_type}")
                 return None
             if ms.embedding_dim and any(len(v) != ms.embedding_dim for v in vecs):
                 # audit L3: a vector of the wrong size would be stored under @<dims> and compared with the seed's

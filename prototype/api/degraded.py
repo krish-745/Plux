@@ -24,7 +24,7 @@ log = logging.getLogger("funda.degraded")
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS p1_degraded (
   id      bigserial PRIMARY KEY,
-  kind    text NOT NULL,          -- retrieval | embedding | memory | job | slots | params | cost | redacted
+  kind    text NOT NULL,          -- retrieval | embedding | memory | job | slots | params | cost | redacted | model
   reason  text NOT NULL,          -- a short code, never student text
   n       int NOT NULL,
   since   timestamptz NOT NULL,
@@ -35,7 +35,8 @@ CREATE INDEX IF NOT EXISTS p1_degraded_until ON p1_degraded (until);
 TABLES = ("p1_degraded",)
 
 FLUSH_S = 60.0
-KINDS = ("retrieval", "embedding", "memory", "job", "slots", "params", "cost", "redacted")
+KINDS = ("retrieval", "embedding", "memory", "job", "slots", "params", "cost", "redacted", "model")
+# "model": T156, a template or rule stood in because no model is set at all (no door to log it to); reason off:<call>
 
 _lock = threading.Lock()
 _counts: Counter = Counter()
