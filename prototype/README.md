@@ -14,17 +14,18 @@ The plan is `docs/architecture/PrototypePlan_v1.md`.
 
 ## Run it
 
-You need Docker, and `prototype/.env`: copy `prototype/.env.example` and fill in `LLM_API_KEY`. Every model and embedding call goes through LiteLLM, and the provider is OpenRouter.
+You need Docker and a model key. Copy `prototype/.env.example` to `prototype/.env` and put your key in `LLM_API_KEY`. Every model and embedding call goes through LiteLLM; the example file points it at OpenRouter.
 
-**The models it was tuned on:**
+**Four settings decide which models run** (PS section 5). Each one overrides whatever the example file says, and nothing in the code hard-codes a model, a key or an endpoint:
 
-| Setting | Value |
-| --- | --- |
-| `LLM_MODEL` | `openrouter/openai/gpt-5.6-terra` |
-| `EMBEDDING_MODEL` | `openrouter/openai/text-embedding-3-large` |
-| `EMBEDDING_DIMENSIONS` | `768` |
+| Setting | In `.env.example` | What it does |
+| --- | --- | --- |
+| `LLM_MODEL` | `openrouter/openai/gpt-5.6-terra` | The chat model. Empty: the app runs with template wording and no model calls |
+| `LLM_API_KEY` | empty | The provider key. Never committed |
+| `LLM_API_BASE` | empty | A different endpoint, such as a local server. Empty: LiteLLM uses the provider's own |
+| `EMBEDDING_MODEL` | `openrouter/openai/text-embedding-3-large` | The embedder. Empty: word match only |
 
-The graph's vectors at that size ship in `seed_data/vectors/`, so a first start embeds nothing. The search floors in `prototype/api/retrieval_floors.json` were measured on that model. Another LiteLLM model works (the door drops parameters a model rejects), but the floors must then be measured again (`python -m evals.retrieval_port --write`). Model calls can be faked offline with `LLM_FAKE=1`.
+`EMBEDDING_DIMENSIONS=768` cuts the vectors to the size we shipped. The graph's vectors at that size are in `seed_data/vectors/`, so a first start embeds nothing new. The search floors in `prototype/api/retrieval_floors.json` were measured on that model; another model works, but measure the floors again (`python -m evals.retrieval_port --write`). `LLM_FAKE=1` fakes every model call offline. `prototype/.env.example` lists the other settings.
 
 ```sh
 docker compose up --build   # at the repo root: the PS's single command (it includes prototype/compose.yaml)
@@ -33,11 +34,15 @@ sh prototype/up.sh down     # stop, keep data
 sh prototype/up.sh reset    # stop and wipe; the next start re-seeds
 ```
 
-Then open:
+The first start builds the images, loads the graph and makes the first plans, so allow a few minutes. Then open:
 
 - the app: http://localhost:3000
-- the API docs: http://localhost:8000/docs
+- the API docs: http://localhost:8001/docs
 - the database viewer: http://localhost:8080 (server `db`, user and password `funda`)
+
+**The data.** The database starts with the graph, 63 synthetic students, their plans, and a set of demo memories and session notes. It lives in the `db` container's volume, so it survives `down` and a restart. Two ways to start over: `sh prototype/up.sh reset` wipes the whole volume and the next start re-seeds. The Reset button on Admin → System keeps the containers and empties the prototype's own tables (students' plans, chats, memories, notes, onboarding, the clock), then restores the 63 students, the first plans, catalogue edits and the demo memories. The graph stays.
+
+**Admin.** `/admin` has pages for students, onboarding, situations, time (move the simulated clock), data, coverage, checks, cost, twins and system (models, tracing, speech downloads).
 
 For development without Docker for the app: `docker compose -f prototype/compose.yaml up -d db`, then
 `uvicorn prototype.api.main:app --port 8000` from the repo root, and `npm run dev` in `prototype/web`.
@@ -150,7 +155,7 @@ Code decides what goes into each call. The model never fetches its own context, 
 
 | Call type | When | What it receives | Size |
 | --- | --- | --- | --- |
-| `reply` | A Professor turn that code couldn't answer from a template alone | Rules, tone, student card, memory index, summary, recent turns, then this turn: live plan, page, facts or note passages, up to 3 memory bodies, the message | Target `min(CHAT_CONTEXT_TARGET` 9,000, model window − reply cap − 512); usually 1,900 to 3,000 |
+| `reply` | A Professor turn that code couldn't answer from a template alone | Rules, tone, student card, memory index, summary, recent turns, then this turn: live plan, page, facts or note passages, up to 3 memory bodies, the message | Target `min(CHAT_CONTEXT_TARGET` 50,000, model window − reply cap − 512); usually 1,900 to 3,000 |
 | `turn` | The same turn when the model supports tools | As `reply`, plus tool results (`search_notes`, `look_up`, `recall`, `check_change`) | At most 3 calls and 4 tools; each result cut to 1,500 tokens |
 | `side_question` | A side question (/btw, a practice board, "what is X") | The thread's context, up to 5 note passages, the last 5 side questions | Passages capped by `CHAT_PASSAGE_TOKENS` 2,000; about 2,900 |
 | `route` | Rules didn't match the message | The student's message only | Under 200 |
