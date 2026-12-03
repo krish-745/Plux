@@ -115,3 +115,36 @@ def test_weak_and_strong_answers_change_the_next_activity(pg, monkeypatch):
             assert revised["held"][child] == [parent]
             assert revised["next_action"]["skill_id"] == parent
             assert revised["next_action"]["kind"] == "repair"
+
+
+def test_year_and_week_show_vacation_exam_and_one_time_budget(pg):
+    onboarding = Onboarding(Engine(pg))
+    at = T0.replace(month=12, day=7)
+    onboarding.save_facts(
+        "calendar-student", at, programme="cse", semester=5, hours_per_week=3, session_minutes=25,
+        goals=[("goal_software_engineer", True)],
+        constraints={
+            "semester_plan": {"cpi": 6.7, "goal_cpi_target": 7.5, "split_preset": "GOAL_SPRINT"},
+            "academic_calendar": {"cohort": "continuing_ug"},
+            "weekly_plan": {
+                "items": [{"id": "make-it-fit", "kind": "exam", "minutes": 100, "exam_date": "2026-12-11"}],
+                "available_minutes_by_date": {"2026-12-11": 60, "2026-12-12": 120},
+                "other_study_minutes_by_date": {"2026-12-07": 20},
+            },
+        },
+    )
+    term = onboarding.semester_plan("calendar-student", at)
+    terms = term["academic_year"]["terms"]
+    assert set(terms) == {"spring_2026", "summer_2026", "autumn_2026"}
+    assert terms["autumn_2026"]["windows"]["first_day_of_instruction"] == "2026-07-28"
+    assert terms["autumn_2026"]["course_ids"] == term["semesters"][5]
+    assert term["advising_policy"]["mode"] == "PROTECTED_GROWTH"
+
+    weekly = onboarding.weekly_plan("calendar-student", at)["plan"]
+    assert weekly["required_minutes_scheduled"] == 60 and weekly["required_shortfall_minutes"] == 40
+    assert weekly["calendar_week"][4]["phase"] == "EXAM_WINDOW" and weekly["calendar_week"][4]["vacation"]
+    assert weekly["split"]["applied_preset"] == "BALANCED"
+    assert weekly["spent_minutes"] == 20
+    assert weekly["minutes"] <= 160
+    assert weekly["split"]["academic_minutes"] == 0
+    assert all(b.get("study_date") == "2026-12-11" for b in weekly["blocks"] if b["kind"] == "exam")

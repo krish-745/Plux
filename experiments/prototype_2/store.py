@@ -672,7 +672,9 @@ def save_week(conn, student: str, week_start, version: int, at: datetime, plan: 
     )
 
 
-def week_answer_minutes(conn, student: str, start: datetime, end: datetime) -> int:
+def week_answer_minutes(
+    conn, student: str, start: datetime, end: datetime, *, offered_since: datetime | None = None,
+) -> int:
     """Count each weekly answer once even when it updates multiple skills."""
     seconds, = conn.execute(
         """SELECT COALESCE(sum(seconds), 0) FROM (
@@ -686,7 +688,7 @@ def week_answer_minutes(conn, student: str, start: datetime, end: datetime) -> i
                        AND w.plan->'blocks' @> jsonb_build_array(jsonb_build_object(
                            'item_id', p2_answer_log.question_id, 'source', 'kg_questions'))
                  )
-           ) answers""", (student, start, end, student, start)
+           ) answers""", (student, start, end, student, offered_since or start)
     ).fetchone()
     return ceil(seconds / 60)
 

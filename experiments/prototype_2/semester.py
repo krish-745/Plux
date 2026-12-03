@@ -1,7 +1,7 @@
 """Postgres inputs and verified CP-SAT course plans for Prototype 2."""
 
 from dataclasses import asdict
-from datetime import datetime
+from datetime import date, datetime
 from itertools import product
 from typing import Literal
 
@@ -12,13 +12,18 @@ from experiments.prototype_1.graph import Goal, KnowledgeGraph
 from experiments.prototype_1.rules import REAL_RULES
 from experiments.prototype_1.schemas import MinorChoiceGroup, SkillKTState, StudentProfile
 from experiments.prototype_1.verify import verify_plan
-from experiments.prototype_2 import minor_catalogue, store
+from experiments.prototype_2 import calendar_plan, minor_catalogue, split_allocator, store
 from experiments.prototype_2.engine import utc
 
 class SemesterConstraints(BaseModel):
     """Stored under p2_student_profile.constraints['semester_plan']."""
 
     cpi: float | None = Field(default=None, ge=0, le=10)
+    spi_last: float | None = Field(default=None, ge=0, le=10)
+    goal_cpi_target: float | None = Field(default=None, ge=0, le=10)
+    split_preset: split_allocator.Preset = "BALANCED"
+    goal_sprint_windows: list[tuple[date, date]] = Field(default_factory=list)
+    registered_courses: dict[int, list[str]] = Field(default_factory=dict)
     consecutive_low_cpi_semesters: int = Field(default=0, ge=0)
     last_semester: int = Field(default=8, ge=1, le=12)
     failed_courses: dict[str, int] = Field(default_factory=dict)
@@ -38,6 +43,11 @@ class SemesterConstraints(BaseModel):
 
     @model_validator(mode="after")
     def validate_terms(self):
+        if any(start > end for start, end in self.goal_sprint_windows):
+            raise ValueError("goal sprint start must not be after its end")
+        if any(not 1 <= term <= 12 or len(set(codes)) != len(codes)
+               for term, codes in self.registered_courses.items()):
+            raise ValueError("registrations need a valid semester and unique course codes")
         terms = [*self.failed_courses.values(), *self.first_failed_semesters.values(), *self.summer_recovery, *self.approved_overloads, *self.repeat_pass_terms.values()]
         terms.extend(term for offerings in self.offered_semesters.values() for term in offerings)
         terms.extend(self.approved_minor_additions)
@@ -50,6 +60,9 @@ class SemesterConstraints(BaseModel):
             raise ValueError("each approved minor addition needs a minor ID")
         if any(term % 2 for term in self.summer_recovery):
             raise ValueError("summer recovery follows an even semester")
+        if any(sum(route == "supplementary_exam" for route in courses.values()) > ordinance.MAX_SUMMER_COURSES
+               for courses in self.summer_recovery.values()):
+            raise ValueError("confirmed supplementary exams exceed the summer recovery limit")
         if any(term > self.failed_courses.get(code, 0) for code, term in self.first_failed_semesters.items()):
             raise ValueError("first failure must be at or before the most recent failure")
         if not self.repeat_pass_terms.keys() <= self.failed_courses.keys() & self.passed_courses:
@@ -274,6 +287,7 @@ def transcripts(conn, student: str, at: datetime, programme: str | None) -> dict
 
 def semester_plan(onboarding, student: str, at: datetime, *, placements: dict[str, int] | None = None) -> dict:
     """Build and verify the remaining course schedule using facts known at at."""
+    calendar_day = calendar_plan.local(at).date()
     at = utc(at)
     engine = onboarding.eng
     facts = store.facts_at(engine.conn, student, at)
@@ -281,6 +295,7 @@ def semester_plan(onboarding, student: str, at: datetime, *, placements: dict[st
     if not profile.programme or profile.semester is None:
         raise ValueError("save a programme and semester before generating a semester plan")
     options = SemesterConstraints.model_validate(profile.constraints.get("semester_plan", {}))
+    calendar = calendar_plan.CalendarOptions.model_validate(profile.constraints.get("academic_calendar", {}))
     if options.admitted_minor_id and not engine.conn.execute(
         "SELECT 1 FROM p2_minor WHERE minor_id = %s", (options.admitted_minor_id,)
     ).fetchone():
@@ -312,6 +327,10 @@ def semester_plan(onboarding, student: str, at: datetime, *, placements: dict[st
     )
     graph, cores, slot_terms, labels, minor_data = _catalogue(
         engine.conn, engine.kg, profile.programme, options, weights, goal_id, set(failed), recorded_minor_courses)
+    for codes in options.registered_courses.values():
+        unknown_registration = set(codes) - graph.courses.keys()
+        if unknown_registration:
+            raise ValueError(f"unknown registered courses: {sorted(unknown_registration)}")
     minimum_pass = ordinance.PASS_GRADE_POINT / 10
     completed = {code: grade for code, grade in grades.items() if round(grade, 6) >= minimum_pass}
     completed.update({code: completed.get(code, minimum_pass) for code in options.passed_courses})
@@ -330,6 +349,11 @@ def semester_plan(onboarding, student: str, at: datetime, *, placements: dict[st
                         and any(failure < term <= cleared for failure, cleared in first_year_holds))}
     completed.update(dict.fromkeys(assumed, minimum_pass))
     unknown = (set(profile.not_passed) | (grades.keys() - completed.keys())) - completed.keys() - failed.keys()
+    open_backlogs = set(failed) - completed.keys()
+    first_year_backlogs = sum(0 < (cores.get(code) or 13) <= ordinance.FIRST_YEAR_LAST_SEM for code in open_backlogs)
+    policy = split_allocator.advising_policy(
+        options.cpi, options.goal_cpi_target, profile.semester, len(open_backlogs), first_year_backlogs,
+    )
     elective_ids = {code for code, course in graph.courses.items() if course.elective_slot}
     course_pairs = [
         (a, b) for a, b in options.mutex_course_pairs
@@ -368,11 +392,40 @@ def semester_plan(onboarding, student: str, at: datetime, *, placements: dict[st
     )
     rules = {
         **REAL_RULES, "keep_curriculum_terms": True, "planned_load_only": True, "prefer_programme": True,
+        "current_term_load_preference": {
+            "credits": policy["preferred_credits"], "contact_hours": policy["preferred_contact_hours"],
+        },
     }
-    requests = [macro.Request(code, term) for code, term in sorted((placements or {}).items())]
+    confirmed = {code: term for term, codes in options.registered_courses.items() if term >= profile.semester
+                 for code in codes if code not in completed}
+    requests = [macro.Request(code, term) for code, term in sorted({**(placements or {}), **confirmed}.items())]
     result = macro.solve_macro(planning_profile, goal, graph, states, requests, rules)
     plan = asdict(result)
     plan["standing"] = ordinance.standing(options.cpi, options.consecutive_low_cpi_semesters)
+    plan["advising_policy"] = policy
+    registration_conflicts = {
+        code: term for code, term in confirmed.items() if code not in result.semesters.get(term, ())
+    }
+    if registration_conflicts:
+        raise ValueError(f"registered courses conflict with the verified semester plan: {registration_conflicts}")
+    summer_repeats = result.programme.get("backlog_recovery", {}).get("summer", {})
+    verified_recovery = {
+        term: {code: route for code, route in courses.items() if code in open_backlogs
+               and (route == "supplementary_exam" or summer_repeats.get(code) == term)}
+        for term, courses in options.summer_recovery.items()
+    }
+    snapshot = calendar_plan.term_snapshot(
+        calendar_day, profile.semester, calendar, result.semesters, options.registered_courses, verified_recovery,
+    )
+    plan["calendar_snapshot"] = snapshot.to_json()
+    plan["academic_year"] = calendar_plan.academic_year(snapshot, calendar, calendar_day)
+    goal_skills = engine.kg.goal_needs(goal_id) if goal_map else {}
+    year_courses = {code for term in plan["academic_year"]["terms"].values() for code in term["course_ids"]}
+    course_goal_value = {}
+    for code in sorted(year_courses):
+        shared = sorted(goal_skills.keys() & set(engine.kg.course_skills(code)))
+        course_goal_value[code] = {"feeds_goal": bool(shared), "skill_ids": shared}
+    plan["academic_year"]["course_goal_value"] = course_goal_value
     dropped_pairs = [pair for pair in course_pairs
                      if macro.course_pair_group(pair, preference=True) in result.dropped_requests]
     verified_profile = planning_profile.model_copy(update={

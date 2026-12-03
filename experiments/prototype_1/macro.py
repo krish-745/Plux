@@ -326,6 +326,7 @@ class _Model:
         planned_or_deferred = set(cands) | recovery.affected.keys() | summer_repeats.keys()
         if rules.get("planned_load_only"):
             planned_or_deferred = set(kg.courses)
+        preference_penalties = []
         for s in sems:
             fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s, planned_or_deferred)
             exempt_repeats = recovery.pending.intersection(profile.approved_backlog_cap_exemptions.get(s, ()))
@@ -342,6 +343,20 @@ class _Model:
                 tenths = sum(round(kg.courses[c].weekly_workload_hrs * 10) * x[c, s] for c in load_courses)
                 tenths += sum(round(kg.courses[c].weekly_workload_hrs * 10) * left[c] for c in home)
                 m.Add(tenths + round(fx_hr * 10) <= round(hrs_cap * 10)).OnlyEnforceIf(group(f"CONTACT_HOURS_CAP_S{s}"))
+            preferences = rules.get("current_term_load_preference", {})
+            if s == profile.current_semester:
+                for name, attribute, fixed in (
+                    ("credits", "credits", fx_cr), ("contact_hours", "weekly_workload_hrs", fx_hr),
+                ):
+                    target = preferences.get(name)
+                    if target is None:
+                        continue
+                    weights = {c: round(getattr(kg.courses[c], attribute) * 10) for c in load_courses + home}
+                    load = sum(weights[c] * x[c, s] for c in load_courses)
+                    load += sum(weights[c] * left[c] for c in home) + round(fixed * 10)
+                    excess = m.NewIntVar(0, sum(weights.values()) * 2 + round(fixed * 10), f"preferred_{name}_{s}")
+                    m.Add(excess >= load - round(target * 10))
+                    preference_penalties.append(excess)
         if profile.remaining_open_electives is not None:
             electives = [c for c in cands if kg.courses[c].course_type == "Open_Elective"
                          and c not in own and not (c in recovery.pending and kg.courses[c].elective_slot)]
@@ -382,6 +397,7 @@ class _Model:
         # most coverage first; then earlier semesters; ties broken by course code order
         m.Maximize(
             sum((value[c] * (n + 1) * 10 - (s - sems[0]) * 10 - i) * x[c, s] for i, c in enumerate(cands) for s in sems)
+            - sum(preference_penalties)
         )
 
     def solve(self, active: list[str], first: bool = False) -> tuple[bool, cp_model.CpSolver]:
