@@ -1796,5 +1796,10 @@
 {"id":"yacc_bison","name":"Using Yacc/Bison and ANTLR","aliases":["GNU Bison","parser generator"],"course_id":"CSX22","source":"syllabus"},
 {"id":"zipf_heaps_laws","name":"Zipf's and Heaps' laws","aliases":["vocabulary growth law"],"course_id":"CSX34","source":"syllabus"},
 {"id":"zookeeper","name":"Distributed coordination service (ZooKeeper)","aliases":["Apache ZooKeeper","distributed coordination service","ZK"],"course_id":"CSX52","source":"syllabus"},
-{"id":"zwave","name":"Z-Wave","aliases":[],"course_id":"CSX27","source":"syllabus"}
+{"id":"zwave","name":"Z-Wave","aliases":[],"course_id":"CSX27","source":"syllabus"},
+{"id":"x_fermi_uncertainty_ranges","name":"Propagating uncertainty ranges in Fermi estimates","aliases":[],"course_id":"x_l1_quant","source":"inferred"},
+{"id":"x_market_making_adverse_selection","name":"Adverse selection and break-even spreads","aliases":[],"course_id":"x_l1_quant","source":"inferred"},
+{"id":"x_option_static_replication","name":"Static replication with calls, puts and cash","aliases":[],"course_id":"x_l1_quant","source":"inferred"},
+{"id":"x_quant_heteroscedasticity_robust_inference","name":"Heteroscedasticity-robust inference for returns regressions","aliases":[],"course_id":"x_l1_quant","source":"inferred"},
+{"id":"x_quant_ols_gauss_markov","name":"Gauss–Markov assumptions for least squares","aliases":[],"course_id":"x_l1_quant","source":"inferred"}
 ]

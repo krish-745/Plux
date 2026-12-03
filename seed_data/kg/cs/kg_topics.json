@@ -491,5 +491,8 @@
 {"id":"x_l2_version_control","kind":"topic","name":"Version Control"},
 {"id":"x_l2_visualization","kind":"topic","name":"Visualization"},
 {"id":"x_l2_web_fundamentals","kind":"topic","name":"Web Fundamentals"},
-{"id":"x_l2_web_security","kind":"topic","name":"Web Security"}
+{"id":"x_l2_web_security","kind":"topic","name":"Web Security"},
+{"id":"x_l2_combinatorics_ev","kind":"topic","name":"Combinatorics and Expected Value"},
+{"id":"x_l2_options_basics","kind":"topic","name":"Options Basics"},
+{"id":"x_l2_quant_econometrics","kind":"topic","name":"Econometrics for Quantitative Research"}
 ]

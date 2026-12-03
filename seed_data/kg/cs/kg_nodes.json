@@ -26118,5 +26118,13 @@
 {"id":"yacc_bison","kind":"skill","origin":null,"graph":"cs"},
 {"id":"zipf_heaps_laws","kind":"skill","origin":null,"graph":"cs"},
 {"id":"zookeeper","kind":"skill","origin":null,"graph":"cs"},
-{"id":"zwave","kind":"skill","origin":null,"graph":"cs"}
+{"id":"zwave","kind":"skill","origin":null,"graph":"cs"},
+{"id":"x_fermi_uncertainty_ranges","kind":"skill","origin":null,"graph":"cs"},
+{"id":"x_l2_combinatorics_ev","kind":"topic","origin":"external","graph":"cs"},
+{"id":"x_l2_options_basics","kind":"topic","origin":"external","graph":"cs"},
+{"id":"x_l2_quant_econometrics","kind":"topic","origin":"external","graph":"cs"},
+{"id":"x_market_making_adverse_selection","kind":"skill","origin":null,"graph":"cs"},
+{"id":"x_option_static_replication","kind":"skill","origin":null,"graph":"cs"},
+{"id":"x_quant_heteroscedasticity_robust_inference","kind":"skill","origin":null,"graph":"cs"},
+{"id":"x_quant_ols_gauss_markov","kind":"skill","origin":null,"graph":"cs"}
 ]

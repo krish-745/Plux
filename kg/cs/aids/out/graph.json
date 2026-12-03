@@ -141871,6 +141871,174 @@
       "w": 0.2
     },
     {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "best_linear_predictor",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "da_forecast_accuracy",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "forecast_evaluation",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "point_interval_forecasts",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "state_space_kalman",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "hotelling_test",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "data_transformation_normalization",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "feature_selection_methods",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "regression_metrics",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "linear_inverse_problems",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "linear_systems",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "fourier_transform_basics",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "frequency_domain_filtering",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "simplex_algorithm",
+      "w": 0.7
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "dm_prediction_regression",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "kmeans_algorithm",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "matrix_factorization_embeddings",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "vector_algebra",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "spectral_partitioning",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "graph_partitioning",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "graph_colouring",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "graph_isomorphism",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "handshaking_degree",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "kruskal_mst",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "prim_mst",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "red_black_trees",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "linear_time_selection",
+      "w": 0.4
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "binary_tree_representation",
+      "w": 0.4
+    },
+    {
       "from": "goal_gate_cs",
       "type": "needs",
       "to": "acid_properties",

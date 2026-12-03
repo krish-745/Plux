@@ -1021,6 +1021,58 @@ def record_bank_release(conn, version, manifest):
                  (version, manifest["bank_sha"], json.dumps(manifest)))
 
 
+def activate_quant_bank(conn, path=SEED):
+    """Upgrade the pinned integration v46 seed without replacing live graph or student data."""
+    import release
+
+    version, manifest_path = release.latest()
+    if version != 56 or not path.is_dir():
+        return
+    prior = _json(release.OUT / "bank_v46.json")
+    active = conn.execute("SELECT version, sha FROM bank_releases ORDER BY version DESC LIMIT 1").fetchone()
+    if active != (46, prior["bank_sha"]):
+        return
+    manifest = _json(manifest_path)
+    graphs = sorted(folder.name for folder in path.iterdir() if folder.is_dir())
+    if manifest["bank_sha"] != release.bank_sha(graphs, path):
+        return
+
+    area = "x_l1_quant"
+    topics = release.read("cs", "kg_topics", path)
+    skills = [row for row in release.read("cs", "kg_skills", path) if row["course_id"] == area]
+    edges = release.read("cs", "kg_edges", path)
+    topic_ids = {edge["src"] for edge in edges if edge["dst"] == area and edge["type"] == "part_of"}
+    skill_ids = {row["id"] for row in skills}
+    ids = topic_ids | skill_ids
+
+    def quant_edge(edge):
+        src, dst, kind = edge["src"], edge["dst"], edge["type"]
+        if kind == "needs":
+            return src == "goal_quant"
+        if kind == "requires":
+            return src in skill_ids
+        return kind == "part_of" and (dst in topic_ids or (dst == area and src in topic_ids))
+
+    rows = {
+        "kg_nodes": [row for row in release.read("cs", "kg_nodes", path) if row["id"] in ids],
+        "kg_topics": [row for row in topics if row["id"] in topic_ids],
+        "kg_skills": skills,
+        "kg_edges": [edge for edge in edges if quant_edge(edge)],
+    }
+    with conn.cursor() as cur:
+        for table, _, cols in SEED_TABLES:
+            if table not in rows:
+                continue
+            conflict = ("(src, dst, type) DO UPDATE SET w = EXCLUDED.w"
+                        if table == "kg_edges" else "(id) DO NOTHING")
+            cur.execute(f"INSERT INTO {table} ({cols}) SELECT {cols}"
+                        f" FROM json_populate_recordset(NULL::{table}, %s::json) ON CONFLICT {conflict}",
+                        (json.dumps(rows[table]),))
+    # v56 keeps v46 membership. The serving changes are key parsing and Quant graph links.
+    conn.execute("UPDATE kg_questions SET bank_version = %s WHERE bank_version = 46", (version,))
+    record_bank_release(conn, version, manifest)
+
+
 
 def stamp(conn, graphs, path=SEED):
     """Bank trust (R-026, R-039, kb/migrations/019), worked out from the seed files and the gates, never stored in the
