@@ -63,6 +63,7 @@ from prototype.api import (
     retrieve,
     rewards,
     challenges,
+    uploads,
     strength,
     timemachine,
     views,
@@ -160,6 +161,9 @@ if config.studio_enabled():
 
 if config.sharing_enabled():
     app.include_router(sharing.router)  # T178: no share route unless explicitly enabled
+
+if config.note_uploads_enabled():
+    app.include_router(uploads.router)  # T175: local-only Notebook uploads, separately gated
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 

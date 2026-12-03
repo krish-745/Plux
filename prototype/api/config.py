@@ -149,6 +149,11 @@ def sharing_enabled() -> bool:
     return _flag("FUNDA_SHARING", "0")
 
 
+def note_uploads_enabled() -> bool:
+    """Student Notebook uploads are an opt-in experiment, off unless explicitly enabled."""
+    return _flag("FUNDA_NOTE_UPLOADS")
+
+
 @dataclass(frozen=True)
 class DoorSettings:
     llm_model: str
