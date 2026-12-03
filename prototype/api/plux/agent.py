@@ -171,6 +171,10 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | DbLedger | N
     if failed:
         out.fallback_used = True
         out.sentences = [fixed["template"] if fixed else _fallback_line(lane, page)]
+        try:  # the exchange is kept; the turn's staged writes are dropped (R08)
+            ledger.commit([], turn=_turn_row(inp, out, "template"))
+        except Exception:  # noqa: BLE001
+            pass
     else:
         vctx = {"tool_results": results + ([fixed["facts"]] if fixed else []) + ([{"notes": notes}] if notes else []),
                 "student_text": inp.text}
@@ -187,7 +191,13 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | DbLedger | N
                 out.sentences.append(validate.BACK_OFF)
         if not out.sentences:
             out.sentences = [NO_NOTES if lane == "side" else _fallback_line(lane, page)]
-        out.writes = ledger.commit(tc.staged)
+        try:  # B-2a.7: the turn's rows and writes in one transaction; a failure leaves none of them
+            out.writes = ledger.commit(tc.staged, turn=_turn_row(inp, out, "llm"))
+        except Exception:  # noqa: BLE001 - the student never sees this; nothing was saved
+            from prototype.api import degraded
+            degraded.note("ledger", "commit_failed")
+            out.writes, out.fallback_used = [], True
+            out.sentences, tc.shows = [_fallback_line(lane, page)], []
         for w in out.writes:  # a card the student decides on (proposals.create's card), shown under the reply
             card = (w.get("result") or {}).get("card")
             if w["kind"] == "change" and card:
@@ -196,6 +206,13 @@ def run_turn(inp: TurnIn, model: Any = None, ledger: MemoryLedger | DbLedger | N
         out.cites = sorted({c for s in out.sentences for c in CITE.findall(s)} & citable) or tc.cites
     out.ms = int((time.monotonic() - started) * 1000)
     return out
+
+
+def _turn_row(inp: TurnIn, out: TurnOut, source: str) -> dict:
+    return {"student_id": inp.student_id, "session_id": inp.session_id, "text": inp.text or "",
+            "intent": f"plux:{out.path}", "reply": " ".join(out.sentences), "source": source, "ms": out.ms,
+            "detail": {"lane": out.lane, "path": out.path, "calls": [c["name"] for c in out.calls],
+                       "blocked": [b["validator"] for b in out.blocked]}}
 
 
 def _default_model(lane: str):

@@ -31,8 +31,10 @@ class MemoryLedger:
     def memories(self, student_id: str) -> list[dict]:
         return [m for m in self._mem.get(student_id, []) if m["status"] == "active"]
 
-    def commit(self, writes: list[dict]) -> list[dict]:
+    def commit(self, writes: list[dict], turn: dict | None = None) -> list[dict]:
         with self._lock:
+            if turn:
+                self.turns = getattr(self, "turns", []) + [turn]
             out = []
             for w in writes:
                 w = dict(w)
@@ -83,15 +85,30 @@ class DbLedger:
     def memories(self, student_id: str) -> list[dict]:
         return self.stores.memories(student_id) or []
 
-    def commit(self, writes: list[dict]) -> list[dict]:
-        if not writes:
+    def commit(self, writes: list[dict], turn: dict | None = None) -> list[dict]:
+        """The turn's two rows (the student's words and the reply), then every staged write, in one transaction.
+        Anything that raises rolls all of it back: no turn row, card, memory or job is left."""
+        if not writes and not turn:
             return []
         from prototype.api import db
         out: list[dict] = []
         with db.cursor() as cur, cur.connection.transaction():
+            if turn:
+                self._turn_rows(cur, turn)
             for w in writes:
                 out.append({**w, "result": self._one(w)})
         return out
+
+    @staticmethod
+    def _turn_rows(cur, t: dict) -> None:
+        from psycopg.types.json import Jsonb
+        session = t.get("session_id") or "plux"
+        cur.execute("INSERT INTO p1_turns (student_id, session_id, role, text, intent, kind) "
+                    "VALUES (%s,%s,'student',%s,%s,'main')", (t["student_id"], session, t["text"], t["intent"]))
+        cur.execute("INSERT INTO p1_turns (student_id, session_id, role, text, intent, source, reply, latency_ms, kind) "
+                    "VALUES (%s,%s,'professor',%s,%s,%s,%s,%s,'main')",
+                    (t["student_id"], session, t["reply"], t["intent"], t["source"], Jsonb(t.get("detail") or {}),
+                     t.get("ms")))
 
     def _one(self, w: dict) -> dict:
         from prototype.api import forget, memory_store, proposals

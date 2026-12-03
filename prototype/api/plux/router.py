@@ -11,6 +11,7 @@ from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from .agent import TurnIn, run_turn
+from . import validate
 from .ledger import DbLedger
 from .stores import BaseStores
 
@@ -51,6 +52,7 @@ def events(body: TurnBody) -> Iterator[str]:
     if body.off_record:
         yield from _off_record(body)
         return
+    validate.use_db(True)  # the app's claim check reads the graph tables
     ctx = {"page": body.page, "btw": body.lane == "side", **({"tap": body.tap} if body.tap else {})}
     try:
         out = run_turn(TurnIn(student_id=body.student_id, text=body.text, context=ctx, lane=body.lane,
