@@ -82,7 +82,7 @@ services:
     volumes: [engine:/data]
     depends_on:
       db: {condition: service_healthy}
-    ports: ["8001:8000"]
+    ports: ["127.0.0.1:8001:8000"]  # this machine only (T112): the web app reaches the api inside the network
 
   # Part 5 v3: the Professor's voice (Indus Pocket TTS, CPU). No ports published: only the api reaches it, and it
   # reaches nothing. The api does not depend on it; without it the app shows captions only.
@@ -110,12 +110,15 @@ services:
       API_URL: http://api:8000
       NEXT_TELEMETRY_DISABLED: "1"
     depends_on: [api]
-    ports: ["3000:3000"]
+    ports: ["127.0.0.1:3000:3000"]  # this machine only (T112)
 
   adminer:
-    image: adminer:4
+    # pinned by digest (Adminer 4.17.1; linux/amd64 and linux/arm64 in the index)
+    image: adminer:4@sha256:c1c24d89d06fcb8fc0fb5a049240dc292ff4a121ae05d7e74d64b58c421d2921
     environment:
       ADMINER_DEFAULT_SERVER: db
+      # the bundled plugin stops the browser's version check to www.adminer.org (PS section 6, T112)
+      ADMINER_PLUGINS: version-noverify
     depends_on: [db]
     ports: ["127.0.0.1:8080:8080"]  # this machine only
 

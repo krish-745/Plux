@@ -122,7 +122,7 @@ def _count_in_fresh_process(model):
     import subprocess
     import sys
 
-    env = {k: v for k, v in os.environ.items() if k != "TIKTOKEN_CACHE_DIR"}
+    env = {k: v for k, v in os.environ.items() if k not in ("TIKTOKEN_CACHE_DIR", "CUSTOM_TIKTOKEN_CACHE_DIR")}
     env.update(LITELLM_LOCAL_MODEL_COST_MAP="True", HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", LITELLM_TELEMETRY_GROUPS="")
     return subprocess.run([sys.executable, "-c", _COUNT, model], capture_output=True, text=True, env=env, timeout=100)
 
@@ -134,10 +134,10 @@ def test_token_counter_for_the_providers_model_fetches_nothing():
     assert done.returncode == 0 and "egress" not in done.stderr, done.stderr[-300:]
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "FOUND by T112a: token_counter(model='gpt-4o') fetches the o200k_base encoding from openaipublic.blob.core.windows.net "
-    "because no encoding is bundled or baked. Narrow: only matters if the app counts tokens for an OpenAI-named model. "
-    "Remove this mark when TIKTOKEN_CACHE_DIR is set and the encoding is baked into the image."))
-def test_token_counter_for_an_openai_named_model_fetches_an_encoding():
-    done = _count_in_fresh_process("gpt-4o")
+@pytest.mark.parametrize("model", ["gpt-4o", "gpt-5", "openai/gpt-5.1", "azure/gpt-5-mini"])
+def test_token_counter_for_an_openai_named_model_fetches_nothing(model):
+    """The judged family is GPT 5.x. LiteLLM points TIKTOKEN_CACHE_DIR at its own bundled folder (unless
+    CUSTOM_TIKTOKEN_CACHE_DIR is set), and the pinned wheel bundles o200k_base and cl100k_base, so no encoding is
+    fetched. Checked in the built image with `docker run --network none` on 3 Dec (T112)."""
+    done = _count_in_fresh_process(model)
     assert done.returncode == 0 and "egress" not in done.stderr, done.stderr[-300:]

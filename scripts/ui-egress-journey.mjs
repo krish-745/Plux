@@ -1,6 +1,8 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 
+const EDITED = "S026"  // a seed student, as in prototype/api/tests/test_viewer_edits.py
+
 async function onboardAndAsk(page, web, steps) {
   const button = (name) => page.getByRole("button", { name, exact: true })
   const next = () => button("Continue").click()
@@ -63,8 +65,31 @@ async function openAdminer(page, adminer, db, steps) {
   await page.getByRole("button", { name: "Login", exact: true }).click()
   await page.getByRole("link", { name: "SQL command", exact: true }).waitFor()
   steps.push("Adminer database viewer opened")
+  // A judge's edit through the viewer: the engine trigger queues it and the next request re-plans (T112, PS section 6).
+  await page.getByRole("link", { name: "SQL command", exact: true }).click()
+  // Adminer's highlighting editor hides the textarea it submits, so set the textarea's value directly.
+  await page.locator('textarea[name="query"]').evaluate((area, sql) => { area.value = sql },
+    "UPDATE engine.students SET profile_json = jsonb_set(profile_json::jsonb, '{weekly_hours_available}', " +
+    `to_jsonb(5::float8))::text WHERE student_id = '${EDITED}'`)
+  await page.getByRole("button", { name: "Execute", exact: true }).click()
+  await page.getByText(/Query executed OK, 1 row affected/).waitFor()
+  steps.push("profile edited in Adminer")
   // Allow checks scheduled just after viewer startup to issue their requests.
   await page.waitForTimeout(3000)
+}
+
+async function afterTheEdit(page, web, steps) {
+  // The edited student's page is the next request: it applies the viewer edit and re-plans.
+  const student = await page.goto(`${web}/s/${EDITED}`)
+  assert(student?.ok(), "Edited student's page did not load")
+  await page.waitForLoadState("networkidle")
+  steps.push("edited student re-opened")
+  for (const path of ["/admin", "/admin/students", "/admin/data", "/admin/system"]) {
+    const response = await page.goto(`${web}${path}`)
+    assert(response?.ok(), `${path} returned ${response?.status()}`)
+    await page.waitForLoadState("networkidle")
+  }
+  steps.push("admin pages opened")
 }
 
 export async function browserJourney(chromium, web, adminer, netLog, db) {
@@ -94,6 +119,7 @@ export async function browserJourney(chromium, web, adminer, netLog, db) {
       failures.push(`Student journey: ${error.message}`)
     }
     await openAdminer(await context.newPage(), adminer, db, steps)
+    await afterTheEdit(await context.newPage(), web, steps)
   } catch (error) {
     failures.push(`Adminer journey: ${error.message}`)
   } finally {

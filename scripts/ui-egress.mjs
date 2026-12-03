@@ -145,7 +145,7 @@ RUN apt-get update`)
     serviceIds.set(name, id)
     docker(["start", id])
     const observer = docker(["run", "--pull", "never", "-d", "--no-healthcheck", "--network", `container:${id}`,
-      "--cap-drop", "ALL", "--cap-add", "NET_RAW", "--user", "0", "--entrypoint", "python",
+      "--cap-drop", "ALL", "--cap-add", "NET_RAW", "--cap-add", "NET_ADMIN", "--user", "0", "--entrypoint", "python",
       config.services.api.image, "-u", "-c", capture])
     observers.set(name, observer)
     await until(() => docker(["logs", observer]).split(/\r?\n/).includes("ready"), `${name} packet capture`, 10_000)
