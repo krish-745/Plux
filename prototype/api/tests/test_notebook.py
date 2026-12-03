@@ -69,7 +69,26 @@ def test_concurrent_saves_keep_every_version(client, notebook_urls):
     assert history[1:] == sorted(changes, key=lambda row: row["version"])
 
 
-def test_forget_all_deletes_every_version_for_one_student(client, notebook_urls):
+def test_forget_all_keeps_notebook_by_default_while_clearing_memories(client, notebook_urls):
+    owner_url, _ = notebook_urls
+    block = _save(client, owner_url)
+    _save(client, owner_url, block_id=block["block_id"], content={"text": "New version of private note"})
+    history_url = f"{owner_url}/{block['block_id']}/versions"
+    before_blocks = _get(client, owner_url)
+    before_history = _get(client, history_url)
+    sid = owner_url.split("/")[3]
+    created = client.post(f"/api/students/{sid}/memory", json={"type": "learning", "description": "Likes short steps."})
+    assert created.status_code == 200, created.text
+
+    response = client.post(owner_url.removesuffix("/notebook") + "/memory/forget-all")
+
+    assert response.status_code == 200, response.text
+    assert client.get(f"/api/students/{sid}/memory").json()["active"] == []
+    assert _get(client, owner_url) == before_blocks
+    assert _get(client, history_url) == before_history
+
+
+def test_forget_all_deletes_every_version_when_requested(client, notebook_urls):
     from prototype.api import db
 
     owner_url, other_url = notebook_urls
@@ -77,7 +96,8 @@ def test_forget_all_deletes_every_version_for_one_student(client, notebook_urls)
     _save(client, owner_url, block_id=owner["block_id"], content={"text": "New version of private note"})
     other = _save(client, other_url)
 
-    response = client.post(owner_url.removesuffix("/notebook") + "/memory/forget-all")
+    response = client.post(owner_url.removesuffix("/notebook") + "/memory/forget-all",
+                           params={"include_notebook": "true"})
     assert response.status_code == 200, response.text
     assert _get(client, owner_url) == []
     assert client.get(f"{owner_url}/{owner['block_id']}/versions").status_code == 404
@@ -124,3 +144,33 @@ def test_notebook_never_writes_evidence_skill_state_or_plans(client, notebook_ur
     assert history[0]["content"]["correct_answer"] == "4"
 
     assert snapshot() == before
+
+
+
+def test_notebook_storage_isolation_guard():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[3]
+    allowed = {
+        "prototype/api/notebook.py",
+        "prototype/api/forget.py",
+        "prototype/api/db.py",
+        "prototype/api/main.py",
+    }
+    module_refs = (
+        "p1_notebook_versions",
+        "prototype.api.notebook",
+        "from prototype.api import notebook",
+        "import notebook",
+    )
+    violations = []
+    for tree in ("prototype/api", "experiments/prototype_1_3", "app"):
+        for path in (root / tree).rglob("*.py"):
+            relative = path.relative_to(root).as_posix()
+            if relative in allowed or "/tests/" in f"/{relative}/":
+                continue
+            text = path.read_text(encoding="utf-8")
+            if any(marker in text for marker in module_refs):
+                violations.append(relative)
+
+    assert violations == []
