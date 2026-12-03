@@ -1,14 +1,19 @@
 """Read the engine's progress for the show_cards tool."""
 from __future__ import annotations
 
+from prototype import api
+
 
 def read_cards(student_id: str, ids: list[str], overview: bool) -> dict:
-    from prototype.api import engine, flags, kg_read, views
-
-    world = engine.current_world()
+    # A running engine is already imported. Loading it here can consume the
+    # remaining time for the model to answer after the tool call.
+    engine = getattr(api, "engine", None)
+    world = engine.current_world() if engine is not None else None
     result = {"shown": ids}
     if world is None:
         return result
+
+    from prototype.api import flags, kg_read, views
 
     with world.lock:
         try:

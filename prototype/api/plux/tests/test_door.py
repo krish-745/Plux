@@ -8,6 +8,7 @@ import pytest
 
 from prototype.api.config import get_door_settings
 from prototype.api.modeldoor import ModelDoor
+from prototype.api.modeldoor import door as door_module
 from prototype.api.modeldoor.store import Store
 from prototype.api.plux.agent import TurnIn, run_turn
 from prototype.api.plux.door import DoorModel
@@ -34,6 +35,9 @@ def door(monkeypatch, tmp_path):
     monkeypatch.setenv("LLM_MODEL", "provider/test-model")
     monkeypatch.setenv("LLM_API_KEY", "test")
     monkeypatch.delenv("LLM_FAKE", raising=False)
+    # The scripted completion has no provider capabilities or shared database slots.
+    monkeypatch.setattr(door_module, "_check_params", lambda model, kwargs: None)
+    monkeypatch.setenv("LLM_CONCURRENCY", "0")
     stores = []
 
     def make(fake_completion):
@@ -57,6 +61,7 @@ def test_tool_call_then_text(door):
         seen.append(kw)
         return script.pop(0)
     out = _turn("show my cards", DoorModel("turn", door(fake)), {"page": {"screen": "today"}})
+    assert not out.fallback_used
     assert [c["name"] for c in out.calls] == ["show_cards"] and out.sentences == ["Here are your cards."]
     assert seen[0]["parallel_tool_calls"] is False and seen[0]["tool_choice"] == "auto"
     assert {t["function"]["name"] for t in seen[0]["tools"]} == set(out.offered)
