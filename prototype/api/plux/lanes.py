@@ -52,6 +52,8 @@ TOOL_LANES: dict[str, tuple[set[str], bool]] = {
 def choose(context: dict, text: str = "", hint: str | None = None) -> str:
     """The lane for this turn. `hint` is TurnIn.lane from the dock: only main or side are accepted (04c §8 A7)."""
     page = context.get("page") or {}
+    if context.get("off_record"):
+        return "offrecord"
     if context.get("event"):
         return "system"
     if agent_tools():  # no talk or roleplay route: those are the agent's add-ons (agent.py)
@@ -59,13 +61,11 @@ def choose(context: dict, text: str = "", hint: str | None = None) -> str:
             return "main"
         if context.get("btw") or hint == "side" or text.lstrip().lower().startswith("/btw"):
             return "side"
-        return "offrecord" if context.get("off_record") else "main"
+        return "main"
     if phase_l() and page.get("modality_session") and page.get("kind") in ROLEPLAY_KINDS:
         return "roleplay"
     if context.get("btw") or hint == "side" or text.lstrip().lower().startswith("/btw"):
         return "side"
-    if context.get("off_record"):
-        return "offrecord"
     if phase_l() and (page.get("screen") == "talk" or no_goal(context)):
         return "talk"
     return "main"
@@ -81,12 +81,14 @@ def has_goal(context: dict) -> bool:
 
 
 def offered(lane: str, untrusted: bool = False, has_goal: bool = True) -> set[str]:
+    if lane == "offrecord":
+        return set()
     out = {n for n, (ls, keep) in TOOL_LANES.items() if lane in ls and (keep or not untrusted)}
     return out - TALK_NEEDS_NO_GOAL if lane == "talk" and has_goal else out
 
 
 # the one agent's extra tools (tools.AGENT_TOOLS): read-only, kept on an untrusted turn
-AGENT_EXTRA = {"rehearse_switch": {"main", "offrecord"}}
+AGENT_EXTRA = {"rehearse_switch": {"main"}}
 
 
 def agent_offered(lane: str, untrusted: bool = False, roleplay: bool = False) -> set[str]:
