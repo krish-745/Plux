@@ -104,6 +104,29 @@ CREATE TABLE IF NOT EXISTS p1_flags (
 );
 """
 
+COURSE_SCHEMA = """
+CREATE TABLE IF NOT EXISTS p1_unmapped_topics (
+  topic_id     text PRIMARY KEY,
+  graph        text NOT NULL,
+  course_id    text NOT NULL,
+  mapping_state text NOT NULL DEFAULT 'unmapped' CHECK (mapping_state = 'unmapped'),
+  reason       text NOT NULL,
+  review_state text NOT NULL DEFAULT 'pending' CHECK (review_state IN ('pending', 'reviewed')),
+  change_id    bigint NOT NULL REFERENCES p1_course_changes(id),
+  updated_at   timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE p1_unmapped_topics ADD COLUMN IF NOT EXISTS mapping_state text NOT NULL DEFAULT 'unmapped'
+  CHECK (mapping_state = 'unmapped');
+CREATE TABLE IF NOT EXISTS p1_course_availability (
+  course_id   text PRIMARY KEY,
+  graph       text NOT NULL,
+  available   boolean NOT NULL,
+  snapshot    jsonb NOT NULL,
+  change_id   bigint REFERENCES p1_course_changes(id),
+  updated_at  timestamptz NOT NULL DEFAULT now()
+);
+"""
+
 P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags", "p1_shown", "p1_onboarding", "p1_events",
              "p1_sessions", "p1_change_feedback", "p1_flag_events", "p1_outside", "p1_outside_checks",
              "p1_sim_batches", "p1_week_log", "p1_quant_mock", "p1_gate_mock",  # 2.5 live sim, codex outside + mocks
@@ -116,9 +139,10 @@ P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags",
              "p1_rapid_fire", "p1_rapid_fire_done")  # T153: engine2's rapid-fire check (made on first use)
 # T153 (DECISIONS Reset-1): the rest of the reset. Every p1_/p2_ table sits in exactly one of these groups or in
 # P1_TABLES; tests/test_reset_all.py fails on a new table nobody placed.
-ADMIN_TABLES = ("p1_admin_edits", "p1_retired_questions", "p1_edit_queue")  # emptied by reset.py once undone in kg_*
-P1_KEPT = {"p1_course_changes": "emptied by reset.py, after its sets are undone in kg_*",
-           "p1_note_fts": "word index over kg_notes, re-synced by course_changes.refresh_readers"}
+# The change log and both tables that reference it must be truncated together.
+ADMIN_TABLES = ("p1_admin_edits", "p1_retired_questions", "p1_edit_queue",
+                "p1_course_changes", "p1_unmapped_topics", "p1_course_availability")
+P1_KEPT = {"p1_note_fts": "word index over kg_notes, re-synced by course_changes.refresh_readers"}
 P2_TABLES = ("p2_attempt_events", "p2_trigger_log", "p2_review_shadow", "p2_shadow_verdicts", "p2_evidence_factors",
              "p2_answer_log", "p2_topic_state", "p2_unit_state", "p2_course_grade", "p2_student",
              "p2_item_param", "p2_item_seed", "p2_item_version", "p2_fsrs_params", "p2_config")  # config refills lazily
@@ -165,6 +189,7 @@ def migrate() -> None:
         conn.execute(retrieve.SCHEMA)  # A3: S3's foreign-key indexes (IF NOT EXISTS), for tech-1 to lift
         from prototype.api import course_changes  # 6.5: the course-data change log (kept on lab reset)
         conn.execute(course_changes.SCHEMA)
+        conn.execute(COURSE_SCHEMA)
         from prototype.api import degraded  # 6.4 audit leaks: p1_degraded
 
         conn.execute(degraded.SCHEMA)

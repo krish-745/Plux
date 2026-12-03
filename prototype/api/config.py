@@ -170,7 +170,7 @@ def get_door_settings() -> DoorSettings:
         llm_max_retries=int(env("LLM_MAX_RETRIES", "2")),
         llm_daily_cap=int(env("LLM_DAILY_CAP", "500")),
         llm_reasoning_effort=effort if effort in EFFORTS else "",
-        llm_effort_by_call=_effort_map(env("LLM_EFFORT_BY_CALL", "turn=low,side_question=low,reply=low,explain=low,hint=low,route=low,guard=low,rerank=low,onboard_fill=low,memory_extract=low,chat_summarize=low,admin_digest=low,course_draft=low,preflight=low")),
+        llm_effort_by_call=_effort_map(env("LLM_EFFORT_BY_CALL", "turn=low,side_question=low,reply=low,explain=low,hint=low,route=low,guard=low,rerank=low,onboard_fill=low,memory_extract=low,chat_summarize=low,admin_digest=low,course_draft=low,course_map=low,preflight=low")),
         llm_model_by_call=_model_map(env("LLM_MODEL_BY_CALL", "")),
         llm_send_temperature=p1.llm_send_temperature,
         openrouter_data_collection=env("OPENROUTER_DATA_COLLECTION", "deny"),
