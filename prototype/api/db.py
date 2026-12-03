@@ -101,6 +101,30 @@ CREATE TABLE IF NOT EXISTS p1_flags (
   note text,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS p1_challenge_days (
+  student_id text NOT NULL,
+  day integer NOT NULL,
+  goal_id text NOT NULL,
+  cards jsonb NOT NULL,
+  results jsonb NOT NULL DEFAULT '{}'::jsonb,
+  judgments jsonb NOT NULL DEFAULT '{}'::jsonb,
+  stopped boolean NOT NULL DEFAULT false,
+  PRIMARY KEY (student_id, day)
+);
+CREATE TABLE IF NOT EXISTS p1_challenge_ghosts (
+  student_id text NOT NULL,
+  day integer NOT NULL,
+  run_id uuid NOT NULL,
+  cards jsonb NOT NULL,
+  card_set text[] NOT NULL,
+  started_at timestamptz NOT NULL,
+  best_seconds double precision,
+  result jsonb,
+  PRIMARY KEY (student_id, run_id)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS p1_challenge_ghost_active
+  ON p1_challenge_ghosts (student_id, day) WHERE result IS NULL;
+CREATE INDEX IF NOT EXISTS p1_challenge_ghost_history ON p1_challenge_ghosts (student_id, day);
 """
 
 P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags", "p1_shown", "p1_onboarding", "p1_events",
@@ -111,7 +135,7 @@ P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags",
              "p1_memory_log", "p1_memory_tombstones", "p1_instructions", "p1_vectors",  # memory version 2
              "p1_proposals", "p1_plan_meta", "p1_nudges", "p1_tool_calls",  # Part 4
              "p1_spoken", "p1_voice_pending",  # Part 5
-             "p1_degraded", "p1_reward_purchases")
+             "p1_degraded", "p1_reward_purchases", "p1_challenge_days", "p1_challenge_ghosts")
 
 
 def connect(autocommit: bool = True) -> psycopg.Connection:

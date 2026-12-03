@@ -4,9 +4,10 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from psycopg import sql
+from psycopg.types.json import Jsonb
 
 from experiments.prototype_1_3.schemas import EvidenceEvent
-from prototype.api import db, forget
+from prototype.api import db, forget, rewards
 from prototype.api.engine import world
 from prototype.api.engine2 import events_v2
 
@@ -66,7 +67,9 @@ def test_rewards_route_shape(client):
     r = client.get(REWARDS)
     assert r.status_code == 200, r.text
     body = r.json()
-    assert set(body) == {"stamps", "chalk", "wallet", "streak", "comeback", "shop", "bought"}
+    assert set(body) == {"stamps", "chalk", "wallet", "streak", "comeback", "shop", "bought", "stop_line"}
+    assert body["stop_line"] == {"past": False, "spent_minutes": 0, "budget_minutes": 30,
+                                 "ordinary_points_halved": False}
     assert body["chalk"] == {"total": 0, "tier": 0, "stars": 0, "next": 100, "to_next": 100, "part": 0}
     assert {i["id"]: i["price"] for i in body["shop"]} == {
         "hint": 15, "second-look": 40, "pack": 150, "freeze": 200, "character": 500, "theme": 300,
@@ -112,15 +115,14 @@ def test_no_reward_path_writes_evidence_skill_state_or_plan(client):
     assert client.get(f"/api/students/{SID}/progress").json()["points"] == points
 
 
-def test_forget_all_clears_purchases(client):
+def test_forget_all_preserves_purchase_ledger(client):
     _seed_checks()
     assert client.post(f"{REWARDS}/shop/hint").status_code == 200
     before = client.get(REWARDS).json()
     assert before["bought"]
     forget.forget_all(SID)
     after = client.get(REWARDS).json()
-    assert after["bought"] == []
-    assert after["chalk"] == before["chalk"]
+    assert after == before
 
 
 def test_hint_and_shown_history_do_not_mint_first_try_stamps(client):
@@ -139,3 +141,49 @@ def test_hint_and_shown_history_do_not_mint_first_try_stamps(client):
     after = client.get(REWARDS).json()
     assert after["stamps"]["First try"] == before["stamps"]["First try"] - 2
     assert after["chalk"]["total"] < before["chalk"]["total"]
+
+
+def test_stop_half_only_discounts_logged_ordinary_checks_after_the_budget(client, monkeypatch):
+    w = world()
+    goal = w.kg.goals[w.profile(SID).goal_id]
+    node = next(node for node in goal.targets if node in w.kg.micro)
+    # A timed exam, an over-time mock with ordinary evidence weight but no
+    # block telemetry, and the next student day all keep their full rewards.
+    items = [
+        (1, "first", "diagnostic_quiz", 0.01, 30),
+        (2, "past-stop", "diagnostic_quiz", 0.02, 8),
+        (3, "exam", "final_exam", 0.04, 30),
+        (4, "mock-over-time", "diagnostic_quiz", 0.06, 30),
+        (5, "next-day", "diagnostic_quiz", 1.01, 8),
+    ]
+    with db.cursor() as cur:
+        for eid, item, signal, when, minutes in items:
+            event = EvidenceEvent(event_id=eid, student_id=SID, node_id=node, item_id=item, signal_type=signal,
+                                  raw_score=100, timestamp_days=when, time_spent_mins=minutes)
+            cur.execute("INSERT INTO engine.evidence_log (event_id, student_id, payload_json) VALUES (%s,%s,%s)",
+                        (eid, SID, event.model_dump_json()))
+            if eid in (1, 2, 5):
+                cur.execute("INSERT INTO p1_events (student_id, t_days, kind, data) VALUES (%s,%s,'answer_given',%s)",
+                            (SID, int(when), Jsonb({"item": item, "seconds": 60 * minutes, "correct": True})))
+    w.set_clock(SID, 0.01)
+    monkeypatch.setenv("P1_STOP_HALF", "0")
+    first = client.get(REWARDS).json()
+    assert first["stop_line"] == {"past": True, "spent_minutes": 30, "budget_minutes": 30,
+                                   "ordinary_points_halved": False}
+    monkeypatch.delenv("P1_STOP_HALF")
+    at_line = client.get(REWARDS).json()
+    assert at_line["chalk"] == first["chalk"]
+    assert at_line["stop_line"] == {**first["stop_line"], "ordinary_points_halved": True}
+    w.set_clock(SID, 0.5)
+    before = _snapshot()
+    assert rewards._ordinary_practice_budget(SID, w.store.events(SID), 0.5) == ({2}, 38.0)
+    halved = client.get(REWARDS).json()
+    assert halved["stop_line"] == {**at_line["stop_line"], "spent_minutes": 38}
+    monkeypatch.setenv("P1_STOP_HALF", "0")
+    full = client.get(REWARDS).json()
+    assert first["chalk"]["total"] < halved["chalk"]["total"] < full["chalk"]["total"]
+    assert halved["stamps"] == full["stamps"] and halved["streak"] == full["streak"]
+    assert _snapshot() == before
+    w.set_clock(SID, 1.5)
+    assert client.get(REWARDS).json()["stop_line"] == {"past": False, "spent_minutes": 8, "budget_minutes": 30,
+                                                       "ordinary_points_halved": False}

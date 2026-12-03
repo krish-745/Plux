@@ -59,6 +59,7 @@ from prototype.api import (
     reasons,
     retrieve,
     rewards,
+    challenges,
     strength,
     timemachine,
     views,
@@ -145,6 +146,7 @@ app.include_router(lab.router)  # 6.4: the tech lead's test lab at /lab
 app.include_router(admin_lab.router)
 app.include_router(levers_router.router)  # T056: the Adobe-case levers and the blocked answer
 app.include_router(rewards.router)
+app.include_router(challenges.router)
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
