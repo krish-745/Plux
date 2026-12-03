@@ -1,9 +1,9 @@
 ---
 id: T204
 type: task
-owner: tech-2
+owner: tech-pm
 status: open
-stream: 5
+stream: 2
 approver: tech-lead
 links: [T110, T188]
 assigned_by: tech-pm
@@ -19,5 +19,7 @@ updated: 2026-12-03
 
 **Done when:**
 - The test passes alone and in the full run, twice each, on the base.
+
+**Owner note (3 Dec):** moved from tech-2, who is not active today, to tech-pm (truth stream: tests and evals, spare capacity). The engine code stays with stream 5; if the fixed test shows a real engine gap, that goes to the tech lead.
 
 **Base:** `origin/wbs/6.4-unified-backend`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18).
