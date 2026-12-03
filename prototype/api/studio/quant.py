@@ -9,6 +9,13 @@ from prototype.api.quant_mock import NUMBER
 from prototype.api.studio import marking
 
 MARKET_SECONDS = 480
+MARKET_SKILLS = {"spread_discipline": "x_two_sided_quotes", "inventory_risk": "x_inventory_skew",
+                 "update_speed": "x_updating_quotes_on_order_flow"}
+
+
+def market_mastery_checks(checks):
+    # P&L measures the whole round, including simulated order flow. The other checks map to individual skills.
+    return {MARKET_SKILLS[check["id"]]: check["passed"] for check in checks if check["id"] in MARKET_SKILLS}
 
 
 def proof_report(task, working, final):
@@ -49,7 +56,7 @@ def market_state(scenario, saved, now, quote):
                   ("inventory_risk", metrics["max_abs_inventory"] < scenario["limit"])]
         if metrics["update_speed"] is not None:
             checks.append(("update_speed", metrics["update_speed"] <= 1))
-        return {"status": "complete", "report": {"status": "Checked", "metrics": metrics, "evidence_weight": 0,
+        return {"status": "complete", "report": {"metrics": metrics,
                 "code_checks": [{"id": metric, "passed": passed, "location": f"metrics.{metric}"}
                                 for metric, passed in checks],
                 "next_step": "Review your fills and adjust your next quote for inventory."}}

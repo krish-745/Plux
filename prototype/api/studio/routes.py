@@ -9,10 +9,12 @@ from fastapi import APIRouter, HTTPException, Query
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, StringConstraints
 
+from experiments.prototype_1_3.orchestrator import PlanInvalid
 from prototype.api import db, notebook
+from prototype.api.engine import world
 from prototype.api.gate_mock import _student
 from prototype.api.quant_mock import Quote, _scenarios
-from prototype.api.studio.quant import MARKET_SECONDS, market_state, proof_report
+from prototype.api.studio.quant import MARKET_SECONDS, market_mastery_checks, market_state, proof_report
 from prototype.api.studio import classifier, marking
 from prototype.api.studio.catalog import TASKS, Task
 
@@ -192,10 +194,22 @@ def _market(sid: str, project_id: UUID, quote: Quote | None = None, *, start=Fal
         saved = row["market_state"] or {"started_at": now, "quotes": []}
         state = market_state(_scenarios()[task.title], saved, now, quote)
         report = state.get("report")
+        if report is not None:
+            if row["report"] is not None:
+                return {**state, "report": row["report"]}
+            # Serialize award attempts for different projects of the same student's scenario.
+            conn.execute("SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))", (f"studio-market:{sid}:{task.id}",))
+            checks = market_mastery_checks(report["code_checks"])
+            minutes = max(0, now - saved["started_at"]) / 60
+            try:
+                counted = world().submit_market_assessment(sid, task.id, str(project_id), checks, minutes)
+            except PlanInvalid as exc:
+                raise HTTPException(503, "The market result could not be applied. Retry the final quote.") from exc
+            report.update(status="Counts" if counted else "Checked", evidence_weight=int(counted))
         if row["market_state"] is None or quote is not None or report != row["report"]:
             conn.execute("UPDATE p1_studio_projects SET market_state = %s, report = %s WHERE student_id = %s AND id = %s",
                          (Jsonb(saved), Jsonb(report) if report is not None else None, sid, project_id))
-        if report is not None and row["report"] is None:
+        if report is not None:
             _save_report_card(conn, sid, project_id, task, report)
         return state
 

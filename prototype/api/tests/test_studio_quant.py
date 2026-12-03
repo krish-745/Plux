@@ -4,6 +4,44 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 
+def test_market_assessment_counts_each_published_scenario_once(monkeypatch):
+    from contextlib import nullcontext
+    from threading import RLock
+    from types import SimpleNamespace
+
+    from experiments.prototype_1_3 import kt_engine, settings
+    from experiments.prototype_1_3.event_store import Store
+    from experiments.prototype_1_3.schemas import Calibration
+    from prototype.api.engine import World
+    from prototype.api.studio.quant import market_mastery_checks
+
+    checks = market_mastery_checks([
+        {"id": "pnl", "passed": False}, {"id": "spread_discipline", "passed": True},
+        {"id": "inventory_risk", "passed": False}, {"id": "update_speed", "passed": True},
+    ])
+    events = []
+    store = SimpleNamespace(events=lambda sid: list(events), write_batch=nullcontext)
+    world = SimpleNamespace(lock=RLock(), store=store, _at=lambda sid: 0.0,
+                            buddy=SimpleNamespace(process_events=events.extend))
+    assess = World.submit_market_assessment
+    assert assess(world, "S026", "scenario-1", "project-1", checks, 8)
+    assert assess(world, "S026", "scenario-1", "project-1", checks, 8)
+    assert not assess(world, "S026", "scenario-1", "project-2", checks, 8)
+    assert {e.node_id: e.raw_score for e in events} == {
+        "x_two_sided_quotes": 100, "x_inventory_skew": 0, "x_updating_quotes_on_order_flow": 100,
+    }
+    assert len(events) == 3
+    assert all(e.signal_type == "tma_project" and e.proof.eligible and e.proof.strong for e in events)
+    for preset in ("d019", "confident"):
+        monkeypatch.setattr(settings, "ACTIVE", settings.PRESETS[preset])
+        for event in events:
+            calibration = Calibration()
+            before = kt_engine.init_skill(event.node_id, calibration)
+            after = Store._apply(before, event, calibration)
+            assert after.proof_checks == before.proof_checks + 1
+            assert after.proof_latest_pass == bool(event.raw_score)
+
+
 def test_checked_final_does_not_promote_proof_reasoning():
     from fractions import Fraction
 
@@ -42,6 +80,7 @@ def test_market_round_suppresses_private_state_and_refuses_a_late_quote():
 def test_quant_studio_projects_check_exact_final_and_play_the_published_game(client, monkeypatch):
     from bank.games.market_making.engine import Game
     from prototype.api.quant_mock import _scenarios
+    from prototype.api.engine import world
     from prototype.api.studio import routes
 
     app = FastAPI()
@@ -72,12 +111,17 @@ def test_quant_studio_projects_check_exact_final_and_play_the_published_game(cli
         other = project.replace("S026", "S028")
         assert studio.get(f"{other}/market").status_code == 404
         game = Game(_scenarios()[market[0]["title"]])
+        before = len(world().store.events("S026"))
         for step in range(game.scenario["turns"]):
             quote = {"step": step, "type": "quote", "bid": 98, "ask": 102, "size": 1}
             state = studio.post(f"{project}/market/quote", json=quote).raise_for_status().json()
             game.quote(98, 102, 1)
         assert state["status"] == "complete" and state["report"]["metrics"] == game.scores()
+        assert state["report"]["status"] == "Counts" and state["report"]["evidence_weight"] == 1
         assert studio.post(f"{project}/market/quote", json=quote).raise_for_status().json() == state
+        evidence = world().store.events("S026")[before:]
+        assert {e.node_id for e in evidence} == {"x_two_sided_quotes", "x_inventory_skew"}
+        assert len(evidence) == 2 and all(e.proof.eligible for e in evidence)
         projects = studio.get(f"{root}/projects").raise_for_status().json()["projects"]
         assert {p["id"] for p in projects if p["report"]} >= {str(proof_id), str(market_id)}
         blocks = client.get("/api/students/S026/notebook").raise_for_status().json()

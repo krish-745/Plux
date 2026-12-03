@@ -604,6 +604,37 @@ class World:
                         "delta": None, "invalid": str(e)}
             return _plain(out)
 
+    def submit_market_assessment(self, sid: str, scenario: str, project: str,
+                                 checks: dict[str, bool], minutes: float) -> bool:
+        """Record a server-scored Studio scenario once, using the standard mastery and replanning path."""
+        with self.lock:
+            prefix = f"studio_market:{scenario}:"
+            item_id = f"{prefix}{project}"
+            previous = next((event for event in self.store.events(sid)
+                             if event.item_id and event.item_id.startswith(prefix)), None)
+            if previous is not None:
+                return previous.item_id == item_id
+
+            now = self._at(sid)
+            events = []
+            for skill, passed in checks.items():
+                proof = AssessmentProof(question_id=f"{prefix}{skill}", trust="machine-checked",
+                                        eligible=True, strong=True, unseen=True, confident_eligible=True)
+                events.append(EvidenceEvent(event_id=0, student_id=sid, node_id=skill,
+                                            item_id=item_id, signal_type="tma_project",
+                                            raw_score=100 if passed else 0, time_spent_mins=minutes,
+                                            expected_time_mins=8, timestamp_days=now, proof=proof))
+            if not events:
+                return False
+            try:
+                with self.store.write_batch():
+                    self.buddy.process_events(events)
+            except Exception:
+                if isinstance(self.store, P1Store):
+                    self.store.forget_cached(sid)
+                raise
+            return True
+
     def simulate_week(self, sid: str, quality: str, seed: int = 0) -> dict:
         """Answer this week's items as a strong or weak student would (PS section 7), then move the clock a week.
         The simulator's own logic, with a fixed seed so a rerun gives the same answers."""
