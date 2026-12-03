@@ -1,0 +1,230 @@
+{
+  "mode": "fake",
+  "cases": [
+    {
+      "case": 1,
+      "title": "Reduce study time",
+      "status": "blocked",
+      "reason": "Mandatory and exam load, residual shortfall and per-card deferral cost still need a persisted fixture.",
+      "evidence": [
+        {
+          "snapshot_sha256": "03cad57677152d70c3dcaecb298a7046b0818dcfe6804dc555069dd939960675",
+          "result_sha256": "262e5830421a04e4dac357e86981e47187ea153a535baa4f0e752b9210694907",
+          "reason": "an admin changed weekly study time from 3 to 1.5 hours",
+          "verifier_violations": [],
+          "planned_minutes": [
+            179,
+            89
+          ],
+          "deferred": [
+            "amat",
+            "c_bitwise_operators",
+            "c_function_definition_call",
+            "c_if_else",
+            "c_pointer_basics",
+            "grammars_derivations",
+            "probability_axioms",
+            "riemann_integral",
+            "set_operations"
+          ]
+        }
+      ],
+      "tests": [
+        "prototype/api/tests/test_study_hours_edit.py::test_study_hours_only_admin_edit_is_visible_in_the_plan_and_change_card"
+      ],
+      "failed_or_missing_tests": []
+    },
+    {
+      "case": 2,
+      "title": "Reduce credits or elective slots",
+      "status": "blocked",
+      "reason": "T033 requires verified programme credit and elective-slot rules.",
+      "evidence": [
+        {
+          "snapshot_sha256": "e0860f6dd4edd66e944eed8fbc27124f70beb33515665c048cf3260098fc3eef",
+          "result_sha256": "8550d5e61370f11791cf205072f8561cb15a7508d7b4b7034bcdf3b742442af9",
+          "reason": "the credits lever needs the minimum remaining credits and elective slots from the rule table (T033), which the prototype does not hold yet"
+        }
+      ],
+      "tests": [
+        "prototype/api/tests/test_levers_router.py::test_credits_lever_needs_the_rule_rows"
+      ],
+      "failed_or_missing_tests": []
+    },
+    {
+      "case": 3,
+      "title": "Change CGPA eligibility",
+      "status": "blocked",
+      "reason": "T033 requires a verified threshold, comparator, applicability and effective term.",
+      "evidence": [],
+      "tests": [],
+      "failed_or_missing_tests": []
+    },
+    {
+      "case": 4,
+      "title": "Change a course offering",
+      "status": "blocked",
+      "reason": "Needs cited offerings and a persisted offering edit replayed across all affected learners.",
+      "evidence": [
+        {
+          "snapshot_sha256": "66ec9139970aed3459b70a3468f307e1e21fa336d7ce2c92682475b32cda2901",
+          "result_sha256": "d2f7dd791c5f3bce3fa93da88e0a2de92033b8f7f7afeda5e18978a29f5f1557",
+          "reason": "Edit: CSX21 placed in semester 5. Plan: nothing else changed.",
+          "verifier_violations": [],
+          "scope": "One learner's placement trial and rejected out-of-range semester."
+        }
+      ],
+      "tests": [
+        "prototype/api/tests/test_levers_router.py::test_offering_lever_valid_and_blocked"
+      ],
+      "failed_or_missing_tests": []
+    },
+    {
+      "case": 5,
+      "title": "Enter a low assessment score",
+      "status": "pass",
+      "reason": "admin set event 9 to 10.0",
+      "evidence": [
+        {
+          "snapshot_sha256": "1b94ed427b6536d1c7dccc306b11bd1c262f8a1d3479dea268ad47dfe33784d7",
+          "result_sha256": "5297c533f06e69547bf01bb2b51e1ab812f43d69db1e71eaf5a5475ef35b9911",
+          "reason": "admin set event 9 to 10.0",
+          "verifier_violations": [],
+          "score": 10,
+          "proven": false,
+          "mastery": 0.976096133982046,
+          "week_topics": [
+            "memory_hierarchy",
+            "adhoc_routing",
+            "limit_epsilon_delta",
+            "set_operations",
+            "c_data_types",
+            "c_pointer_basics",
+            "c_malloc_calloc",
+            "continuity_one_var",
+            "strings_languages",
+            "c_free_and_leaks",
+            "probability_axioms",
+            "grammars_derivations",
+            "riemann_integral",
+            "c_program_structure",
+            "c_function_definition_call",
+            "adt_interface_vs_implementation",
+            "c_if_else",
+            "matrix_operations",
+            "algorithm_specification",
+            "amortized_analysis",
+            "c_bitwise_operators"
+          ]
+        }
+      ],
+      "tests": [
+        "prototype/api/tests/test_assessment_score_replay.py::test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snapshot",
+        "prototype/api/tests/test_assessment_score_replay.py::test_lower_and_stronger_score_corrections_from_one_snapshot"
+      ],
+      "failed_or_missing_tests": []
+    },
+    {
+      "case": 6,
+      "title": "Enter stronger assessment evidence",
+      "status": "pass",
+      "reason": "admin set event 9 to 95.0",
+      "evidence": [
+        {
+          "snapshot_sha256": "1b94ed427b6536d1c7dccc306b11bd1c262f8a1d3479dea268ad47dfe33784d7",
+          "result_sha256": "29f002c083cc5ac79628d4b6ba748bea1e3124a5d8e46c91a6f2cfcc1862be52",
+          "reason": "admin set event 9 to 95.0",
+          "verifier_violations": [],
+          "score": 95,
+          "proven": true,
+          "mastery": 0.9998993492179884,
+          "week_topics": [
+            "cache_basics",
+            "adhoc_routing",
+            "limit_epsilon_delta",
+            "set_operations",
+            "amat",
+            "c_data_types",
+            "c_pointer_basics",
+            "c_malloc_calloc",
+            "continuity_one_var",
+            "strings_languages",
+            "graph_terminology",
+            "c_free_and_leaks",
+            "probability_axioms",
+            "grammars_derivations",
+            "riemann_integral",
+            "c_program_structure",
+            "c_function_definition_call",
+            "adt_interface_vs_implementation",
+            "c_if_else",
+            "matrix_operations",
+            "algorithm_specification",
+            "amortized_analysis",
+            "c_bitwise_operators"
+          ]
+        }
+      ],
+      "tests": [
+        "prototype/api/tests/test_assessment_score_replay.py::test_score_correction_crosses_proof_and_moves_a_dependent_from_the_same_snapshot",
+        "prototype/api/tests/test_assessment_score_replay.py::test_lower_and_stronger_score_corrections_from_one_snapshot"
+      ],
+      "failed_or_missing_tests": []
+    },
+    {
+      "case": 7,
+      "title": "Change the goal",
+      "status": "pass",
+      "reason": "goal changed from AI engineer to Software engineer",
+      "evidence": [
+        {
+          "snapshot_sha256": "ec5df5e2f13a56f82a318fd288f24f128d2d240c51b7e45935f9c2fbb668d660",
+          "result_sha256": "d76f72989101efe01082926ecc3bb2c982d9a7c59a0c84637c24833ed022498d",
+          "reason": "goal changed from AI engineer to Software engineer",
+          "return_reason": "goal changed from Software engineer to AI engineer",
+          "verifier_violations": [],
+          "scope": "AI engineer and software engineer. Higher-studies runway and dates need sourced inputs."
+        }
+      ],
+      "tests": [
+        "prototype/api/tests/test_goal_graphs_progress.py::test_goal_round_trip_preserves_the_learner_record"
+      ],
+      "failed_or_missing_tests": []
+    },
+    {
+      "case": 8,
+      "title": "Build a first plan or report infeasibility",
+      "status": "pass",
+      "reason": "The academic rules conflict for this request.",
+      "evidence": [
+        {
+          "snapshot_sha256": "645665b71c101dc361c2bb70419bfe95e165a714a7b140c8ad608c3abb0317df",
+          "result_sha256": "42f2d0077834b24a680f428ce52a88950c53d8f079266cc0bfae69457241630d",
+          "reason": "The academic rules conflict for this request.",
+          "verifier_violations": [],
+          "missing_source": {
+            "blocked_by": "missing_source",
+            "rule_text": "the credits lever needs the minimum remaining credits and elective slots from the rule table (T033), which the prototype does not hold yet",
+            "nearest": null
+          },
+          "conflict": {
+            "blocked_by": "TOTAL_CREDIT_CAP_S8",
+            "rule_text": "The academic rules conflict for this request.",
+            "nearest": null
+          },
+          "timeout": {
+            "blocked_by": "planning_timeout",
+            "rule_text": "The planner ran out of time. Try again.",
+            "nearest": null
+          },
+          "nearest": "CSX21 stays in semester 5",
+          "scope": "Synthetic conflicting cap, injected timeout and the runtime\u2019s missing-source response."
+        }
+      ],
+      "tests": [
+        "prototype/api/tests/test_levers_router.py::test_first_plan_and_an_infeasible_move_have_distinct_outcomes"
+      ],
+      "failed_or_missing_tests": []
+    }
+  ]
+}
