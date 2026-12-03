@@ -1,5 +1,6 @@
 """Shared checks and writer for generated item families (bank/SPEC.md)."""
 import json
+import re
 from fractions import Fraction
 from functools import cache
 from pathlib import Path
@@ -29,6 +30,32 @@ def leaf_skills(graph: str = "cs") -> frozenset:
         rows = json.loads((ROOT / "seed_data" / "kg" / g / "kg_skills.json").read_text(encoding="utf-8"))
         ids |= {s["id"] for s in rows}
     return frozenset(ids)
+
+
+def is_noncs_quick_family(family: str) -> bool:
+    return bool(re.fullmatch(r"quick_noncs_c[0-9]{2}", family or ""))
+
+
+def is_quick_family(family: str) -> bool:
+    return (family or "").startswith("quick_")
+
+
+def item_graph(item: dict) -> str:
+    """Quick checks for shared leaves belong to common, including older CS families."""
+    family = item.get("family")
+    if not is_quick_family(family):
+        return graph_of(family)
+    skills = {test.get("skill") for test in item.get("tests") or []}
+    if skills and skills <= leaf_skills("common"):
+        return "common"
+    if not is_noncs_quick_family(family):
+        return graph_of(family)
+    if skills and skills <= leaf_skills("cs"):
+        return "cs"
+    owners = [graph for graph in ("me", "econ", "founder", "design") if skills <= leaf_skills(graph)]
+    if skills and len(owners) == 1:
+        return owners[0]
+    raise ValueError("tests must target leaf skills in a single graph")
 
 
 @cache
@@ -74,13 +101,17 @@ def check_item(it: dict) -> list[str]:
     tests = it.get("tests") or []
     if not 1 <= len(tests) <= 4 or sum(t.get("w", 0) for t in tests) > 1 + 1e-9:
         e.append("tests: 1 to 4 skills, weights summing to at most 1")
-    e += [f"unknown skill {t.get('skill')}" for t in tests if t.get("skill") not in leaf_skills(graph_of(it.get("family")))]
+    try:
+        graph = item_graph(it)
+    except ValueError as exc:
+        return [*e, str(exc)]
+    e += [f"unknown skill {t.get('skill')}" for t in tests if t.get("skill") not in leaf_skills(graph)]
     if "signals" in it:
         signals = it["signals"]
         if it.get("format") != "mcq" or not isinstance(signals, list) or len(signals) != 4:
             e.append("signals: MCQ only, four entries in option order")
         else:
-            edges = prerequisites(graph_of(it.get("family")))
+            edges = prerequisites(graph)
             for i, signal in enumerate(signals):
                 if signal is not None and (not isinstance(signal, str) or
                     it.get("answer") == "ABCD"[i] or not any((t.get("skill"), signal) in edges for t in tests)):

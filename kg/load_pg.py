@@ -74,21 +74,51 @@ def _json(p):
 
 
 BANK = HERE.parent / "bank" / "out"
+HELD_GENERATED_ITEMS = HERE / "gates" / "held_generated_items.json"
 # The archive audit used v35 before the priority branch assigned it a different payload.
 PYQ_ONLY_V35_SHA = "5c9f7941b931e3acd8851b9242f3b2d3a1012352ad148c1ea7f6363c96f432dc"
+# A retained database may have loaded the local T104 candidate before hardening.
+INITIAL_V39_SHA = "aa499536e5ca10beb8f02a8af0adef0e0f8f517a65849109b73d4909dfd48335"
 FIRST_PRIORITY_FAMILIES = ("priority_software", "priority_ai")
 
 
-def bank_items():
-    """Generated questions (bank/SPEC.md: code writes the stem and computes the key) of the families that belong to the
-    active graph (bank.common.FAMILY_GRAPH). Each is checked again against the bank contract; one bad item stops the load."""
+def held_generated_ids():
+    """Generated items kept out of the shipped bank until reviewed (Merge-7)."""
+    return set(_json(HELD_GENERATED_ITEMS).get("ids", []))
+
+
+def bank_items(graph=None, *, include_common=False):
+    """Return validated generated questions owned by the requested graph (the active graph by default)."""
     if not BANK.is_dir():
         return []
     sys.path.insert(0, str(HERE.parent))
-    from bank.common import check_item, graph_of
-    items = [json.loads(line) for p in sorted(BANK.glob("*.jsonl")) if graph_of(p.stem) == GRAPH
-             for line in p.read_text(encoding="utf-8").splitlines() if line]
-    errors = [f"{it.get('id')}: {e}" for it in items for e in check_item(it)]
+    from bank.common import check_item, graph_of, is_quick_family, item_graph
+    graph = graph or GRAPH
+    held = held_generated_ids()
+    items, errors = [], []
+    for path in sorted(BANK.glob("*.jsonl")):
+        routed = is_quick_family(path.stem)
+        if not routed and graph_of(path.stem) != graph:
+            continue
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line:
+                continue
+            item = json.loads(line)
+            if item.get("id") in held:
+                continue
+            if routed:
+                if item.get("family") != path.stem:
+                    errors.append(f"{item.get('id')}: family does not match {path.name}")
+                    continue
+                try:
+                    owner = item_graph(item)
+                except ValueError as exc:
+                    errors.append(f"{item.get('id')}: {exc}")
+                    continue
+                if owner != graph and not (include_common and owner == "common"):
+                    continue
+            errors.extend(f"{item.get('id')}: {e}" for e in check_item(item))
+            items.append(item)
     if errors:
         raise SystemExit(f"bank/out: {len(errors)} problems, first: {errors[:5]}")
     return items
@@ -128,16 +158,18 @@ def hints():
     return {qid: (h["nudge"], h["step"]) for qid, h in sources().items()}
 
 
-def frozen_ranks(raw):
+def frozen_ranks(raw, *, include_unrated=False):
     """R-133 (PRD v2 04f §5): an item keeps the 1 to 10 band the latest bank release gave it, so adding items never
     moves an existing item's band; only items new since that release are ranked (against everything, by
-    difficulty_ranks). FUNDA_REBAND=1 re-ranks everything, for a deliberate re-banding in a new release."""
+    difficulty_ranks). Graph views can include published bands without the original ratings files.
+    FUNDA_REBAND=1 re-ranks everything, for a deliberate re-banding in a new release."""
     fresh = difficulty_ranks(raw)
     rel = sorted((HERE / "releases").glob("bank_v*.json"), key=lambda p: int(p.stem.split("_v")[1]))
     if os.environ.get("FUNDA_REBAND") or not rel:
         return fresh
     prev = json.loads(rel[-1].read_text(encoding="utf-8"))["bands"]
-    return {k: prev.get(k, v) for k, v in fresh.items()}
+    ranks = {k: prev.get(k, v) for k, v in fresh.items()}
+    return prev | ranks if include_unrated else ranks
 
 
 def ratings():
@@ -190,7 +222,8 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
                 progs[c].add(p["program_id"])
     qtext, ntext, answers = _text("questions"), _text("notes"), _text("answers")
     ntext.update(bank_notes()[2])
-    bank = bank_items()
+    # The raw CS build includes common; load() filters rows already loaded there.
+    bank = bank_items(include_common=GRAPH == "cs")
     hint = hints()
     # generated items carry their raw score on the same 4-part rubric as the model ratings, so they rank on one scale
     diff = frozen_ranks({**ratings(), **{it["id"]: it["difficulty_raw"] for it in bank}})
@@ -387,46 +420,54 @@ def load(conn, data, sources, reset=False, *, commit=True):
 # already has other rows (stream 3). documents rows leave out dev_path and course_raw (raw paths and codes).
 SEED = HERE.parent / "seed_data" / "kg"
 SEED_ORDER = ("common", "cs", "me", "econ", "founder", "design")
+# Sort text keys bytewise in every export, regardless of the database's locale.
 SEED_TABLES = [  # (table, export query, columns on import); order respects the foreign keys
     ("documents", "SELECT sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"
                   " FROM documents WHERE id IN (SELECT document_id FROM kg_notes WHERE id IN {own}"
                   " UNION SELECT document_id FROM kg_question_sources WHERE question_id IN {own}"
                   " UNION SELECT document_id FROM kg_resources WHERE id IN {own})"
-                  " ORDER BY sha256",
+                  ' ORDER BY sha256 COLLATE "C"',
      "sha256, title, doc_type, bucket, department, course_code, exam_year, semester, exam_kind, page_count"),
     ("kg_nodes", "SELECT id, kind, origin, graph FROM kg_nodes WHERE graph = '{g}'"
-                 " AND origin IS DISTINCT FROM 'upload' ORDER BY id", "id, kind, origin, graph"),
+                 ' AND origin IS DISTINCT FROM \'upload\' ORDER BY id COLLATE "C"', "id, kind, origin, graph"),
     ("kg_courses", "SELECT id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer"
-                   " FROM kg_courses WHERE id IN {own} ORDER BY id",
+                   ' FROM kg_courses WHERE id IN {own} ORDER BY id COLLATE "C"',
      "id, name, course_code, programmes, semester, course_type, credits, has_lab, url, licence, ltpc, summer"),
-    ("kg_programme_slots", "SELECT programme, slot, course_id, graph FROM kg_programme_slots WHERE graph = '{g}' ORDER BY 1, 2, 3",
+    ("kg_programme_slots", "SELECT programme, slot, course_id, graph FROM kg_programme_slots WHERE graph = '{g}'"
+                           ' ORDER BY programme COLLATE "C", slot COLLATE "C", course_id COLLATE "C"',
      "programme, slot, course_id, graph"),
-    ("kg_topics", "SELECT id, kind, name FROM kg_topics WHERE id IN {own} ORDER BY id", "id, kind, name"),
-    ("kg_skills", "SELECT id, name, aliases, course_id, source FROM kg_skills WHERE id IN {own} ORDER BY id",
+    ("kg_topics", 'SELECT id, kind, name FROM kg_topics WHERE id IN {own} ORDER BY id COLLATE "C"', "id, kind, name"),
+    ("kg_skills", 'SELECT id, name, aliases, course_id, source FROM kg_skills WHERE id IN {own} ORDER BY id COLLATE "C"',
      "id, name, aliases, course_id, source"),
-    ("kg_goals", "SELECT id, name FROM kg_goals WHERE id IN {own} ORDER BY id", "id, name"),
+    ("kg_goals", 'SELECT id, name FROM kg_goals WHERE id IN {own} ORDER BY id COLLATE "C"', "id, name"),
     ("kg_questions", "SELECT id, kind, source, format, question_text, difficulty, stem_id FROM kg_questions"
-                     " WHERE id IN {own} ORDER BY kind DESC, id",  # stems first: questions point at them
+                     ' WHERE id IN {own} ORDER BY kind COLLATE "C" DESC, id COLLATE "C"',  # stems first
      "id, kind, source, format, question_text, difficulty, stem_id"),
     ("kg_question_sources", "SELECT s.question_id, d.sha256, s.exam, s.year, s.number, s.marks, s.paper_marks"
-                            " FROM kg_question_sources s JOIN documents d ON d.id = s.document_id WHERE s.question_id IN {own} ORDER BY 1",
+                            " FROM kg_question_sources s JOIN documents d ON d.id = s.document_id"
+                            ' WHERE s.question_id IN {own} ORDER BY s.question_id COLLATE "C"',
      "question_id, sha256, exam, year, number, marks, paper_marks"),
-    ("kg_answers", "SELECT question_id, options, answer, solution FROM kg_answers WHERE question_id IN {own} ORDER BY 1",
+    ("kg_answers", "SELECT question_id, options, answer, solution FROM kg_answers"
+                   ' WHERE question_id IN {own} ORDER BY question_id COLLATE "C"',
      "question_id, options, answer, solution"),
     ("kg_answer_grading", "SELECT question_id, tolerance, log_tolerance, distractor_reasons, checked_by, source, signals"
-                          " FROM kg_answer_grading WHERE question_id IN {own} ORDER BY 1",
+                          ' FROM kg_answer_grading WHERE question_id IN {own} ORDER BY question_id COLLATE "C"',
      "question_id, tolerance, log_tolerance, distractor_reasons, checked_by, source, signals"),
-    ("kg_hints", "SELECT question_id, nudge, step FROM kg_hints WHERE question_id IN {own} ORDER BY 1",
+    ("kg_hints", 'SELECT question_id, nudge, step FROM kg_hints WHERE question_id IN {own} ORDER BY question_id COLLATE "C"',
      "question_id, nudge, step"),
     ("kg_notes", "SELECT n.id, n.name, d.sha256, n.pages, n.note_text FROM kg_notes n"
-                 " JOIN documents d ON d.id = n.document_id WHERE n.id IN {own} ORDER BY 1", "id, name, sha256, pages, note_text"),
-    ("kg_note_parts", "SELECT note_id, ord, pages, part_text FROM kg_note_parts WHERE note_id IN {own} ORDER BY 1, 2",
+                 ' JOIN documents d ON d.id = n.document_id WHERE n.id IN {own} ORDER BY n.id COLLATE "C"',
+     "id, name, sha256, pages, note_text"),
+    ("kg_note_parts", 'SELECT note_id, ord, pages, part_text FROM kg_note_parts WHERE note_id IN {own}'
+                      ' ORDER BY note_id COLLATE "C", ord',
      "note_id, ord, pages, part_text"),
     ("kg_resources", "SELECT r.id, r.name, d.sha256, r.role, r.ord, r.url, r.licence, r.solution_sha256, r.summary, r.duration_s"
-                     " FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id WHERE r.id IN {own} ORDER BY 1",
+                     ' FROM kg_resources r LEFT JOIN documents d ON d.id = r.document_id'
+                     ' WHERE r.id IN {own} ORDER BY r.id COLLATE "C"',
      "id, name, sha256, role, ord, url, licence, solution_sha256, summary, duration_s"),
     ("kg_edges", "SELECT src, dst, type, w FROM kg_edges WHERE graph = '{g}' AND src NOT IN (SELECT id FROM kg_nodes"
-                 " WHERE origin = 'upload') ORDER BY type, src, dst", "src, dst, type, w"),
+                 " WHERE origin = 'upload')"
+                 ' ORDER BY type COLLATE "C", src COLLATE "C", dst COLLATE "C"', "src, dst, type, w"),
 ]
 BY_SHA = {"kg_question_sources": "document_id", "kg_notes": "document_id", "kg_resources": "document_id"}  # sha256 column -> uuid on import
 REQUIRED_TEXT = {"kg_notes": ("id", "note_text"), "kg_questions": ("id", "question_text")}
@@ -508,7 +549,7 @@ def read_seed(path=SEED):
     return graphs
 
 
-def load_seed(conn, path=SEED, reset=False, only=None):
+def load_seed(conn, path=SEED, reset=False, only=None, *, commit=True):
     """Fill the database from the seed in one transaction: every graph in it, or those named in `only`. Without reset a
     graph already loaded is refused (admin edits); with reset it is replaced. Returns {graph: {table: rows}}."""
     blocks = read_seed(path)
@@ -522,13 +563,26 @@ def load_seed(conn, path=SEED, reset=False, only=None):
         _clear(conn, False, g)
         counts[g] = _load_block(conn, blocks[g])
     stamp(conn, graphs, path)
-    conn.commit()
+    if commit:
+        conn.commit()
     return counts
 
 
-def load_new_course_notes(conn, path=SEED):
-    """Add packaged CS course notes to an initialized graph while preserving existing rows."""
-    folder = path / "cs"
+def remove_held_generated_items(conn):
+    """Remove held items imported before the packaging guard, including their bank rows and edges."""
+    held = held_generated_ids()
+    if not held:
+        return 0
+    return conn.execute(
+        """DELETE FROM kg_nodes n USING kg_questions q
+           WHERE n.id = q.id AND q.source = 'generated' AND n.id = ANY(%s)""",
+        (sorted(held),),
+    ).rowcount
+
+
+def load_new_course_notes(conn, path=SEED, *, graph="cs"):
+    """Add packaged course notes to an initialized graph while preserving existing rows."""
+    folder = path / graph
     documents = {r["sha256"]: r for r in _json(folder / "documents.json")
                  if r["doc_type"] == "project_note" and r["course_code"]}
     candidates = {r["id"]: r for r in _json(folder / "kg_notes.json") if r["sha256"] in documents}
@@ -632,8 +686,16 @@ def _load_priority_items(conn, path, families, new_ids, version):
 
 
 def apply_g3_quarantine(conn):
-    """Upgrade v33's question metadata in place. v34 changes trust policy only."""
+    """Disable current key disputes and retain the legacy v33-to-v34 trust upgrade."""
     import release
+
+    # All ordinary serving paths already use needs_figure as their displayability guard.
+    serving = sorted(release.g3_serving_quarantine())
+    conn.execute(
+        """UPDATE kg_questions SET trust = 'proposed', needs_figure = true
+           WHERE id = ANY(%s) AND (trust <> 'proposed' OR NOT needs_figure)""",
+        (serving,),
+    )
 
     old, new = 33, 34
     previous = _json(release.OUT / f"bank_v{old}.json")
@@ -752,13 +814,162 @@ def apply_pyq_review(conn, path=SEED):
     return added
 
 
+def apply_pyq_repairs(conn, path=SEED):
+    """Upgrade matching v37 rows to v38 without replacing admin edits or historical receipts."""
+    import hashlib
+    import release
+    from keygates import prompt_fingerprint
+
+    old, new = 37, 38
+    previous = _json(release.OUT / f"bank_v{old}.json")
+    current = _json(release.OUT / f"bank_v{new}.json")
+    if not current or not path.is_dir():
+        return 0
+    conn.execute("SELECT pg_advisory_xact_lock(hashtext('funda:priority-bank-batch'))")
+    if not conn.execute(
+        """SELECT 1 FROM bank_releases WHERE version = %s AND sha = %s
+           AND EXISTS (SELECT 1 FROM kg_questions WHERE bank_version = %s)
+           AND NOT EXISTS (SELECT 1 FROM bank_releases WHERE version = %s AND sha <> %s)
+           FOR UPDATE""",
+        (old, previous["bank_sha"], old, new, current["bank_sha"]),
+    ).fetchone():
+        return 0
+    graphs = sorted(folder.name for folder in path.iterdir() if folder.is_dir())
+    seed_sha = release.bank_sha(graphs, path)
+    version, latest_path = release.latest()
+    if seed_sha != current["bank_sha"] and (version != 39 or seed_sha != _json(latest_path)["bank_sha"]):
+        return 0
+
+    repairs = _json(HERE / "gates" / "pyq_repairs_v38.json")
+    if not repairs:
+        return 0
+    changed = 0
+    for graph in sorted({evidence["graph"] for evidence in repairs.values()}):
+        questions = {row["id"]: row for row in release.read(graph, "kg_questions", path)}
+        answers = {row["question_id"]: row for row in release.read(graph, "kg_answers", path)}
+        for item_id, evidence in repairs.items():
+            if evidence["graph"] != graph:
+                continue
+            question, answer = questions[item_id], answers[item_id]
+            stem = questions.get(question["stem_id"])
+            if prompt_fingerprint(question, answer, stem) != evidence["replacement_prompt_sha256"]:
+                raise ValueError(f"v38 replacement prompt differs from its receipt: {item_id}")
+            if hashlib.sha256((answer["solution"] or "").encode()).hexdigest() != evidence["replacement_solution_sha256"]:
+                raise ValueError(f"v38 replacement solution differs from its receipt: {item_id}")
+            prior = conn.execute(
+                """SELECT q.format, q.question_text, s.question_text, a.options, a.answer, a.solution
+                   FROM kg_questions q
+                   JOIN kg_answers a ON a.question_id = q.id
+                   LEFT JOIN kg_questions s ON q.stem_id = s.id
+                   JOIN kg_question_sources qs ON qs.question_id = q.id
+                   JOIN documents d ON d.id = qs.document_id
+                   WHERE q.id = %s AND q.source = 'pyq' AND q.bank_version = %s
+                     AND q.trust = 'proposed' AND d.sha256 = %s
+                   FOR UPDATE OF q, a""",
+                (item_id, old, evidence["source_sha256"]),
+            ).fetchone()
+            if prior is None:
+                continue
+            fmt, text, parent_text, options, key, solution = prior
+            digest = prompt_fingerprint(
+                {"format": fmt, "question_text": text}, {"options": options, "answer": key},
+                {"question_text": parent_text},
+            )
+            if digest != evidence["previous_prompt_sha256"]:
+                continue
+            if hashlib.sha256((solution or "").encode()).hexdigest() != evidence["previous_solution_sha256"]:
+                continue
+            conn.execute(
+                "UPDATE kg_questions SET format = %s, question_text = %s, bank_version = %s WHERE id = %s",
+                (question["format"], question["question_text"], new, item_id),
+            )
+            conn.execute(
+                "UPDATE kg_answers SET options = %s, answer = %s, solution = %s WHERE question_id = %s",
+                (answer["options"], answer["answer"], answer["solution"], item_id),
+            )
+            changed += 1
+    changed += conn.execute(
+        "UPDATE kg_questions SET bank_version = %s WHERE bank_version = %s AND NOT (id = ANY(%s))",
+        (new, old, sorted(repairs)),
+    ).rowcount
+    if changed:
+        record_bank_release(conn, new, current)
+    return changed
+
+
+def apply_t123_pyq_repairs(conn, path=SEED):
+    """Repair matching pre-v42 PYQs without changing active bank membership."""
+    import release
+    from g1_shape import context_fingerprint, context_review_matches
+    from keygates import prompt_fingerprint
+
+    repairs = _json(HERE / "gates" / "pyq_repairs_t123.json")
+    if not repairs:
+        return
+    rows = conn.execute(
+        """SELECT q.id, n.graph, q.format, q.question_text, s.question_text,
+                  q.needs_figure, a.answer, a.options
+           FROM kg_questions q JOIN kg_nodes n ON n.id = q.id
+           JOIN kg_answers a ON a.question_id = q.id
+           LEFT JOIN kg_questions s ON s.id = q.stem_id
+           WHERE q.id = ANY(%s) AND q.bank_version <= 41 AND q.source = 'pyq'
+             AND q.kind = 'question'
+           ORDER BY q.id FOR UPDATE OF q, a""",
+        (sorted(repairs.keys() - release.g3_serving_quarantine()),),
+    ).fetchall()
+    if not rows or not path.is_dir():
+        return
+    version, manifest = release.latest()
+    graphs = sorted(folder.name for folder in path.iterdir() if folder.is_dir())
+    if version < 43 or release.bank_sha(graphs, path) != _json(manifest)["bank_sha"]:
+        return
+
+    grading = {row["question_id"]: row for graph in {r["graph"] for r in repairs.values()}
+               for row in release.read(graph, "kg_answer_grading", path)}
+    for item, graph, fmt, question_text, stem_text, needs_figure, answer, options in rows:
+        evidence = repairs[item]
+        if graph != evidence["graph"] or not conn.execute(
+            """SELECT 1 FROM kg_question_sources s JOIN documents d ON d.id = s.document_id
+               WHERE s.question_id = %s AND d.sha256 = %s AND s.number = %s""",
+            (item, evidence["source_sha256"], evidence["source_question_number"]),
+        ).fetchone():
+            continue
+        if evidence["kind"] == "context_review":
+            stem_text = stem_text or ""
+            question = {"id": item, "source": "pyq"}
+            if (not needs_figure or context_fingerprint(question_text, stem_text) != evidence["context_sha256"]
+                    or not context_review_matches(question, question_text, stem_text)):
+                continue
+            conn.execute("UPDATE kg_questions SET needs_figure = false WHERE id = %s", (item,))
+        else:
+            digest = prompt_fingerprint(
+                {"format": fmt, "question_text": question_text},
+                {"answer": answer, "options": options},
+                {"question_text": stem_text},
+            )
+            if digest != evidence["prompt_sha256"]:
+                continue
+            after = evidence["after"]
+            if fmt != after["format"]:
+                conn.execute("UPDATE kg_questions SET format = %s WHERE id = %s", (after["format"], item))
+            if (answer, options) != (after["answer"], after["options"]):
+                conn.execute("UPDATE kg_answers SET answer = %s, options = %s WHERE question_id = %s",
+                             (after["answer"], after["options"], item))
+        conn.execute("DELETE FROM kg_answer_grading WHERE question_id = %s", (item,))
+        if item in grading:
+            cols = next(cols for table, _, cols in SEED_TABLES if table == "kg_answer_grading")
+            _load_block(conn, [("kg_answer_grading", cols.split(", "), json.dumps([grading[item]]), 1)])
+
+
 def fill_verified_source_metadata(conn):
     # Algorithms Lecture 9: exact source SHA-256 and 32 physical PDF pages.
     conn.execute(
         "UPDATE documents SET page_count = 32 WHERE sha256 = %s AND COALESCE(page_count, 0) = 0",
         ("98a65423a8eb54cb6ca708ca50455ce230d7ec8b9e8127652d5cc51d2a3b7eeb",),
     )
-    for sha, evidence in _json(HERE / "gates" / "pyq_source_metadata.json").items():
+    dates = _json(HERE / "gates" / "pyq_source_metadata.json")
+    dates.update(_json(HERE / "gates" / "pyq_archive_exam_dates.json"))
+    for sha, evidence in dates.items():
         conn.execute(
             """UPDATE documents
                SET exam_year = COALESCE(exam_year, %s),
@@ -773,6 +984,35 @@ def fill_verified_source_metadata(conn):
                  AND d.exam_year = %s AND s.year IS NULL""",
             (evidence["year"], sha, evidence["year"]),
         )
+
+
+def activate_bank_v39(conn, path=SEED):
+    """Advance the packaged v38 membership after the verified repairs and metadata fill."""
+    import release
+
+    version, path_to_manifest = release.latest()
+    if version != 39 or not path.is_dir():
+        return
+    receipts = dict(conn.execute("SELECT version, sha FROM bank_releases WHERE version >= 38"))
+    current = _json(path_to_manifest)
+    active = receipts.get(39)
+    if any(v > version for v in receipts) or active not in (None, INITIAL_V39_SHA, current["bank_sha"]):
+        return
+    previous = _json(release.OUT / "bank_v38.json")
+    from_v38 = receipts.get(38) == previous["bank_sha"] and conn.execute(
+        "SELECT 1 FROM kg_questions WHERE bank_version = 38 LIMIT 1"
+    ).fetchone()
+    if not from_v38 and active != INITIAL_V39_SHA:
+        return
+    graphs = sorted(p.name for p in path.iterdir() if p.is_dir())
+    if release.bank_sha(graphs, path) != current["bank_sha"]:
+        return
+    if from_v38:
+        members = [q["id"] for graph in graphs for q in release.read(graph, "kg_questions", path)
+                   if q["kind"] == "question"]
+        conn.execute("UPDATE kg_questions SET bank_version = 39 WHERE bank_version = 38 AND id = ANY(%s)", (members,))
+    if active != current["bank_sha"]:
+        record_bank_release(conn, version, current)
 
 
 def record_bank_release(conn, version, manifest):
@@ -792,7 +1032,8 @@ def stamp(conn, graphs, path=SEED):
         version = None
     raw = {it["id"]: it["difficulty_raw"] for p in sorted(BANK.glob("*.jsonl"))
            for it in map(json.loads, p.read_text(encoding="utf-8").splitlines())}
-    found = [(tier, "needs_figure" in fails, version, raw.get(q["id"]), q["id"])
+    quarantined = release.g3_serving_quarantine()
+    found = [(tier, "needs_figure" in fails or q["id"] in quarantined, version, raw.get(q["id"]), q["id"])
              for g in graphs for q, fails, _, _, tier in release.judge(g, path)]
     with conn.cursor() as cur:
         cur.executemany("UPDATE kg_questions SET trust = %s, needs_figure = %s, bank_version = %s, raw_difficulty = %s"

@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import time
 from contextlib import contextmanager
 from dataclasses import dataclass
+from decimal import Decimal
 from fractions import Fraction
 from functools import cache, cached_property
 from typing import Annotated, Literal
@@ -17,7 +17,7 @@ from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StringConstraints
 
 from bank.games.market_making.engine import Game
-from prototype.api import db, grading
+from prototype.api import db, mock_bank
 from prototype.api.config import ROOT
 from prototype.api.engine import world
 
@@ -35,6 +35,8 @@ class Form:
     label: str
     sections: tuple[dict, ...]
     scenario: dict
+    release: mock_bank.ActiveBank
+    built: dict
 
     @cached_property
     def objective(self) -> tuple[dict, ...]:
@@ -43,19 +45,7 @@ class Form:
     @cached_property
     def fingerprint(self) -> str:
         # Bump the rules version when an adapter or M20 engine change alters playback or scoring.
-        content = [1, self.name, self.label, self.sections, self.scenario,
-                   [_items()[item["id"]] for item in self.objective]]
-        return hashlib.sha256(json.dumps(content, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-
-
-@cache
-def _items() -> dict:
-    rows = {}
-    for family in ("mental_maths_sprint", "probability", "sequences"):
-        for line in (BANK / "out" / f"{family}.jsonl").read_text(encoding="utf-8").splitlines():
-            row = json.loads(line)
-            rows[row["id"]] = row
-    return rows
+        return self.release.fingerprint([2, self.built, self.scenario])
 
 
 @cache
@@ -64,11 +54,12 @@ def _scenarios() -> dict[str, dict]:
     return {scenario["description"]: scenario for scenario in json.loads(path.read_text(encoding="utf-8"))}
 
 
-@cache
 def _form(form_id: FormId) -> Form:
-    raw = json.loads((BANK / "mocks" / "out" / f"quant_form_{form_id}.json").read_text(encoding="utf-8"))
+    release = mock_bank.active_bank()
+    raw = release.form("goal_quant", int(form_id) - 1)
     sections = tuple(raw["sections"])
-    return Form(raw["name"], raw["label"], sections, _scenarios()[sections[-1]["scenario_ref"]])
+    scenario = _scenarios().get(sections[-1].get("scenario_ref"), {})
+    return Form(f"Quant Online Test Form {form_id}", "reported format", sections, scenario, release, raw)
 
 
 class Action(BaseModel):
@@ -111,18 +102,24 @@ def _student(sid: str):
 def _section_summary(section: dict, scenario: dict) -> dict:
     summary = {"name": section["name"], "modality": section.get("modality"),
                "questions": len(section["items"]), "time_limit_s": section.get("time_limit_s")}
-    if section.get("modality") == "M20":
-        summary["turns"] = scenario["turns"]
+    if section.get("modality") == "market_game":
+        summary.update(modality="M20", turns=scenario.get("turns", 0))
     return summary
 
 
-def _current_step(form: Form, attempt: dict, now: float) -> int:
-    actions = attempt["actions"]
-    step = actions[-1]["step"] + 1 if actions else 0
-    sprint = form.sections[0]
-    if now >= attempt["started_at"] + sprint["time_limit_s"]:
-        return max(step, len(sprint["items"]))
-    return step
+def _current_round(form: Form, attempt: dict, now: float):
+    actions = {action["step"]: action["at"] for action in attempt["actions"]}
+    entered = attempt["started_at"]
+    start = 0
+    for index, section in enumerate(form.sections):
+        count = form.scenario["turns"] if section["modality"] == "market_game" else len(section["items"])
+        deadline = entered + section["time_limit_s"]
+        missing = next((step for step in range(start, start + count) if step not in actions), None)
+        if missing is not None and now < deadline:
+            return missing, index, deadline
+        entered = deadline if missing is not None else actions[start + count - 1]
+        start += count
+    return start, None, entered
 
 
 def _answer_value(item: dict, response: int | str | None) -> int | Fraction | None:
@@ -143,31 +140,29 @@ def _answer_value(item: dict, response: int | str | None) -> int | Fraction | No
     raise ValueError("enter a number as an integer, decimal or fraction")
 
 
-def _objective_score(form: Form, actions: list[dict]) -> list[dict]:
-    answers = {entry["step"]: entry["response"] for entry in actions if entry["type"] == "answer"}
+def _grade(form: Form, actions: list[dict], *, full_market: bool):
+    answers = {form.objective[entry["step"]]["id"]: entry["response"]
+               for entry in actions if entry["type"] == "answer"}
+    quotes = [(entry["bid"], entry["ask"], entry["size"]) for entry in actions if entry["type"] == "quote"]
+    return form.release.grade("goal_quant", form.built["seed"], answers, market_quotes=quotes if full_market else None)
+
+
+def _objective_score(form: Form, results: dict) -> list[dict]:
     result = []
-    step = 0
     for section in form.sections[:-1]:
-        points = right = wrong = skipped = 0
+        points, right, wrong, skipped = Fraction(), 0, 0, 0
         for spec in section["items"]:
-            item = _items()[spec["id"]]
-            answer = _answer_value(item, answers.get(step))
-            step += 1
-            if answer is None:
+            correct = results[spec["id"]]
+            if correct is None:
                 skipped += 1
-                continue
-            if item["format"] == "mcq":
-                key = grading.parse_key("mcq", item["answer"], item["options"])
-                correct = grading.grade(key, answer)
-            else:
-                correct = answer == Fraction(item["answer"])
-            if correct:
+            elif correct:
                 points += spec["marks"]
                 right += 1
             else:
-                points -= spec["negative"]
+                points -= Fraction(spec["negative"])
                 wrong += 1
-        result.append({"name": section["name"], "points": points, "right": right, "wrong": wrong,
+        result.append({"name": section["name"], "points": int(points) if points.denominator == 1 else str(points),
+                       "right": right, "wrong": wrong,
                        "skipped": skipped, "max_points": sum(item["marks"] for item in section["items"])})
     return result
 
@@ -184,31 +179,25 @@ def _game(form: Form, actions: list[dict]) -> tuple[Game, list[dict]]:
 def _state(form: Form, attempt: dict | None, now: float) -> dict:
     public = {"name": form.name, "label": form.label,
               "sections": [_section_summary(section, form.scenario) for section in form.sections]}
+    if form.built["status"] != "full":
+        return {**public, "status": form.built["status"], "short_slots": form.built["short_slots"]}
     if attempt is None:
         return {**public, "status": "ready"}
 
     _check_form(form, attempt)
-    step = _current_step(form, attempt, now)
-    section_start = 0
-    for section_index, section in enumerate(form.sections[:-1]):
-        section_size = len(section["items"])
-        if step < section_start + section_size:
-            index = step - section_start
-            item = _items()[section["items"][index]["id"]]
-            return {
-                **public, "status": "question", "step": step, "section": section_index,
-                "position": index + 1,
-                "remaining_s": max(0, attempt["started_at"] + section["time_limit_s"] - now)
-                if "time_limit_s" in section else None,
-                "question": {"format": item["format"],
-                             "text": item["question_text"], "options": item.get("options")},
-            }
-        section_start += section_size
-
+    step, section_index, deadline = _current_round(form, attempt, now)
+    if section_index is not None and section_index < len(form.sections) - 1:
+        item = form.release.question(form.objective[step]["id"])
+        text = "\n\n".join(part for part in (item["stem"], item["text"]) if part)
+        return {**public, "status": "question", "step": step, "section": section_index,
+                "position": step - sum(len(s["items"]) for s in form.sections[:section_index]) + 1,
+                "remaining_s": max(0, deadline - now),
+                "question": {"format": item["format"], "text": text, "options": item["options"]}}
     game, fills = _game(form, attempt["actions"])
-    if game.turn == form.scenario["turns"]:
-        return {**public, "status": "complete", "objective_scores": _objective_score(form, attempt["actions"]),
-                "market_score": game.scores()}
+    if section_index is None:
+        grade = _grade(form, attempt["actions"], full_market=game.turn == form.scenario["turns"])
+        return {**public, "status": "complete", "objective_scores": _objective_score(form, grade["results"]),
+                "market_score": grade["market_metrics"]}
     return {**public, "status": "market", "step": step, "section": len(form.sections) - 1,
             "market": {"turn": game.turn + 1, "turns": form.scenario["turns"],
                        "inventory": game.inventory, "inventory_limit": form.scenario["limit"],
@@ -220,15 +209,17 @@ def _check_form(form: Form, attempt: dict) -> None:
         raise HTTPException(409, "this Quant mock changed after the attempt started")
 
 
-def _validate_action(form: Form, action: Step) -> None:
+def _validate_action(form: Form, action: Step) -> dict:
     objective = form.objective
     if action.step < len(objective) and isinstance(action, Answer):
-        _answer_value(_items()[objective[action.step]["id"]], action.response)
-        return
+        value = _answer_value(form.release.question(objective[action.step]["id"]), action.response)
+        if isinstance(value, Fraction):
+            value = str(Decimal(value.numerator) / Decimal(value.denominator))
+        return {"response": value}
     if len(objective) <= action.step < len(objective) + form.scenario["turns"] and isinstance(action, Quote):
         if action.bid >= action.ask:
             raise ValueError("the bid must be below the ask")
-        return
+        return {}
     raise ValueError("this step does not accept that action")
 
 
@@ -242,8 +233,8 @@ def form_list(sid: str) -> list[dict]:
 @router.get("/{form_id}")
 def get_attempt(sid: str, form_id: FormId) -> dict:
     """Read an attempt without starting the sprint or advancing its saved progress."""
-    form = _form(form_id)
     with _student(sid), db.cursor() as cur:
+        form = _form(form_id)
         cur.execute("SELECT started_at, form_fingerprint, actions FROM p1_quant_mock WHERE student_id = %s AND form_id = %s",
                     (sid, int(form_id)))
         attempt = cur.fetchone()
@@ -253,8 +244,10 @@ def get_attempt(sid: str, form_id: FormId) -> dict:
 @router.post("/{form_id}")
 def start_attempt(sid: str, form_id: FormId) -> dict:
     """Start once. Repeating the request resumes the same attempt and clock."""
-    form = _form(form_id)
     with _student(sid), db.connect(autocommit=False) as conn:
+        form = _form(form_id)
+        if form.built["status"] != "full":
+            raise HTTPException(409, _state(form, None, 0))
         conn.execute(
             "INSERT INTO p1_quant_mock (student_id, form_id, started_at, form_fingerprint) "
             "VALUES (%s, %s, %s, %s) ON CONFLICT DO NOTHING",
@@ -270,11 +263,13 @@ def start_attempt(sid: str, form_id: FormId) -> dict:
 @router.post("/{form_id}/action")
 def submit(sid: str, form_id: FormId, action: Step) -> dict:
     """Accept one answer, skip or quote for the current step. Identical retries return the saved state."""
-    form = _form(form_id)
     params = (sid, int(form_id))
     entry = action.model_dump()
     # Serialise concurrent requests for this attempt. A failed validation rolls back without advancing.
     with _student(sid), db.connect(autocommit=False) as conn:
+        form = _form(form_id)
+        if form.built["status"] != "full":
+            raise HTTPException(409, _state(form, None, 0))
         attempt = conn.execute(
             "SELECT started_at, form_fingerprint, actions FROM p1_quant_mock WHERE student_id = %s AND form_id = %s FOR UPDATE", params,
         ).fetchone()
@@ -282,15 +277,16 @@ def submit(sid: str, form_id: FormId, action: Step) -> dict:
             raise HTTPException(409, "start the Quant mock first")
         _check_form(form, attempt)
         now = _now()
-        if entry in attempt["actions"]:
-            return _state(form, attempt, now)
-        if action.step != _current_step(form, attempt, now):
-            raise HTTPException(409, "the Quant mock moved on; reload to get the current step")
         try:
-            _validate_action(form, action)
+            entry.update(_validate_action(form, action))
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
-        attempt["actions"].append(entry)
+        if any({k: v for k, v in old.items() if k != "at"} == entry for old in attempt["actions"]):
+            return _state(form, attempt, now)
+        step, section_index, _ = _current_round(form, attempt, now)
+        if action.step != step or section_index is None:
+            raise HTTPException(409, "the Quant mock moved on; reload to get the current step")
+        attempt["actions"].append({**entry, "at": now})
         conn.execute("UPDATE p1_quant_mock SET actions = %s WHERE student_id = %s AND form_id = %s",
                      (Jsonb(attempt["actions"]), *params))
         return _state(form, attempt, now)

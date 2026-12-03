@@ -24,11 +24,10 @@ COPY kg ./kg
 COPY seed_data ./seed_data
 COPY kb/migrations ./kb/migrations
 COPY kb/src ./kb/src
-# R-363: server-only Quant forms, objective answer bank and simulation.
-COPY bank/mocks/out/quant_form_*.json ./bank/mocks/out/
-COPY bank/out/mental_maths_sprint.jsonl bank/out/probability.jsonl bank/out/sequences.jsonl ./bank/out/
-# Raw difficulty for the packaged Software and AI priority question families.
-COPY bank/out/priority_software.jsonl bank/out/priority_ai.jsonl bank/out/priority_remaining.jsonl ./bank/out/
+# Server-only release-backed forms and level policy.
+COPY bank/mocks/__init__.py bank/mocks/bands.py bank/mocks/build.py bank/mocks/supply.py ./bank/mocks/
+COPY bank/mocks/blueprints ./bank/mocks/blueprints
+COPY bank/out/*.jsonl ./bank/out/
 COPY bank/games/market_making/engine.py bank/games/market_making/scenarios.json ./bank/games/market_making/
 COPY prototype/__init__.py ./prototype/__init__.py
 COPY prototype/api ./prototype/api

@@ -10247,6 +10247,168 @@
     ],
     "crypto_hash_properties": [
       "n_csx44_fdb52e_7fc1feb2"
+    ],
+    "strings_languages": [
+      "note_course_automata_finite_state"
+    ],
+    "dfa": [
+      "note_course_automata_finite_state"
+    ],
+    "nfa_to_dfa": [
+      "note_course_automata_finite_state"
+    ],
+    "dfa_minimization": [
+      "note_course_automata_finite_state"
+    ],
+    "digital_image_representation": [
+      "note_course_cv_image_filters"
+    ],
+    "image_capture_sampling": [
+      "note_course_cv_image_filters"
+    ],
+    "image_convolution": [
+      "note_course_cv_image_filters"
+    ],
+    "edge_detection": [
+      "note_course_cv_image_filters"
+    ],
+    "first_shell_script": [
+      "note_course_it_workshop_shell"
+    ],
+    "unix_filesystem_basics": [
+      "note_course_it_workshop_shell"
+    ],
+    "shell_commands_utilities": [
+      "note_course_it_workshop_shell"
+    ],
+    "shell_control_structures": [
+      "note_course_it_workshop_shell"
+    ],
+    "shell_debugging_errors": [
+      "note_course_it_workshop_shell"
+    ],
+    "ml_definition_tasks": [
+      "note_course_ml_linear_regression"
+    ],
+    "least_squares_normal_equation": [
+      "note_course_ml_linear_regression"
+    ],
+    "linear_regression_gradient_descent": [
+      "note_course_ml_linear_regression"
+    ],
+    "nonlinear_regression": [
+      "note_course_ml_validation_polynomial_models"
+    ],
+    "ipv4_subnetting_cidr": [
+      "note_course_networks_ipv4_forwarding"
+    ],
+    "ip_forwarding_datagram": [
+      "note_course_networks_ipv4_forwarding"
+    ],
+    "lan_ethernet_switching": [
+      "note_course_networks_ipv4_forwarding"
+    ],
+    "reliable_data_transfer": [
+      "note_course_networks_reliable_transport"
+    ],
+    "delay_throughput": [
+      "note_course_networks_reliable_transport"
+    ],
+    "tcp_connection_management": [
+      "note_course_networks_reliable_transport"
+    ],
+    "tcp_flow_control": [
+      "note_course_networks_reliable_transport"
+    ],
+    "tcp_congestion_control": [
+      "note_course_networks_reliable_transport"
+    ],
+    "lp_formulation": [
+      "note_course_optimization_linear_programming"
+    ],
+    "lp_graphical_method": [
+      "note_course_optimization_linear_programming"
+    ],
+    "lp_standard_form": [
+      "note_course_optimization_linear_programming"
+    ],
+    "primal_dual": [
+      "note_course_optimization_linear_programming"
+    ],
+    "process_concept": [
+      "note_course_os_scheduling"
+    ],
+    "context_switching": [
+      "note_course_os_scheduling"
+    ],
+    "scheduling_criteria": [
+      "note_course_os_scheduling"
+    ],
+    "fcfs_sjf_srtf": [
+      "note_course_os_scheduling"
+    ],
+    "priority_round_robin": [
+      "note_course_os_scheduling"
+    ],
+    "logical_physical_addresses": [
+      "note_course_os_virtual_memory"
+    ],
+    "paging": [
+      "note_course_os_virtual_memory"
+    ],
+    "tlb": [
+      "note_course_os_virtual_memory"
+    ],
+    "demand_paging": [
+      "note_course_os_virtual_memory"
+    ],
+    "page_table_structures": [
+      "note_course_os_virtual_memory"
+    ],
+    "cia_triad": [
+      "note_course_security_access_controls"
+    ],
+    "access_control_models": [
+      "note_course_security_access_controls"
+    ],
+    "secure_programming": [
+      "note_course_security_access_controls"
+    ],
+    "risk_analysis": [
+      "note_course_security_access_controls"
+    ],
+    "boosting": [
+      "note_priority_ai_boosting"
+    ],
+    "da_logistic_classification": [
+      "note_priority_ai_da_logistic_classification"
+    ],
+    "dropout": [
+      "note_priority_ai_dropout"
+    ],
+    "early_stopping": [
+      "note_priority_ai_early_stopping"
+    ],
+    "feature_selection_methods": [
+      "note_priority_ai_feature_selection_methods"
+    ],
+    "knn": [
+      "note_priority_ai_knn"
+    ],
+    "matrix_factorization_embeddings": [
+      "note_priority_ai_matrix_factorization_embeddings"
+    ],
+    "naive_bayes_ai": [
+      "note_priority_ai_naive_bayes_ai"
+    ],
+    "nlp_named_entity_recognition": [
+      "note_priority_ai_nlp_named_entity_recognition"
+    ],
+    "pca": [
+      "note_priority_ai_pca"
+    ],
+    "acid_properties": [
+      "note_priority_software_acid_properties"
     ]
   },
   "question_to_skills": {

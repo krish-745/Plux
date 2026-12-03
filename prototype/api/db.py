@@ -93,6 +93,17 @@ CREATE TABLE IF NOT EXISTS p1_gate_mock (
   result jsonb,
   PRIMARY KEY (student_id, form_id)
 );
+CREATE TABLE IF NOT EXISTS p1_goal_mock (
+  student_id text NOT NULL,
+  goal text NOT NULL,
+  attempt_id uuid NOT NULL,
+  started_at double precision NOT NULL,
+  fingerprint text NOT NULL,
+  responses jsonb NOT NULL DEFAULT '{}'::jsonb,
+  result jsonb,
+  reason text,
+  PRIMARY KEY (student_id, goal)
+);
 CREATE TABLE IF NOT EXISTS p1_flags (
   id bigserial PRIMARY KEY,
   student_id text,
@@ -129,7 +140,7 @@ CREATE INDEX IF NOT EXISTS p1_challenge_ghost_history ON p1_challenge_ghosts (st
 
 P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags", "p1_shown", "p1_onboarding", "p1_events",
              "p1_sessions", "p1_change_feedback", "p1_flag_events", "p1_outside", "p1_outside_checks",
-             "p1_sim_batches", "p1_week_log", "p1_quant_mock", "p1_gate_mock",  # 2.5 live sim, codex outside + mocks
+             "p1_sim_batches", "p1_week_log", "p1_quant_mock", "p1_gate_mock", "p1_goal_mock",
              "p1_threads", "p1_session_notes", "p1_jobs",  # Part 2: threads, session notes, background jobs
              "p1_notebook_versions",  # T167: the student's notebook and version history
              "p1_memory_log", "p1_memory_tombstones", "p1_instructions", "p1_vectors",  # memory version 2
@@ -227,24 +238,33 @@ def load_graphs(graphs: list[str]) -> dict:
 
 
 def ensure_ready() -> dict:
-    """Load every graph that isn't in the database yet (common first). Returns {graph: {table: rows}}."""
+    """Load missing graphs and activate the packaged bank in the same transaction."""
     migrate()
-    missing = [g for g in GRAPHS if not graph_loaded(g)]
-    counts = load_graphs(missing) if missing else {}
-    if len(missing) != len(GRAPHS):
-        loader = _load_pg("cs")
-        with psycopg.connect(get_p1_settings().database_url, autocommit=False) as conn:
+    loader = _load_pg("cs")
+    with psycopg.connect(get_p1_settings().database_url, autocommit=False) as conn:
+        conn.execute("SELECT pg_advisory_xact_lock(hashtext('funda:bank-startup'))")
+        loaded = {g for g, in conn.execute("SELECT DISTINCT graph FROM kg_nodes")}
+        missing = [g for g in GRAPHS if g not in loaded]
+        counts = loader.load_seed(conn, SEED, only=missing, commit=False) if missing else {}
+        if len(missing) != len(GRAPHS):
             loader.apply_g3_quarantine(conn)
-            # A fresh CS graph receives the authored notes through load_seed.
-            added_notes = loader.load_new_course_notes(conn, SEED) if "cs" not in missing else 0
+            # Fresh graphs receive the authored notes through load_seed.
+            for graph in ("cs", "me", "econ"):
+                if graph not in missing:
+                    added_notes = loader.load_new_course_notes(conn, SEED, graph=graph)
+                    if added_notes:
+                        counts.setdefault(graph, {})["kg_notes"] = added_notes
             added_questions = loader.load_priority_bank_batch(conn, SEED)
             added_questions += loader.apply_pyq_review(conn, SEED)
             added_questions += loader.load_priority_bank_batch(conn, SEED, version=37)
+            loader.apply_pyq_repairs(conn, SEED)
+            loader.apply_t123_pyq_repairs(conn, SEED)
             loader.fill_verified_source_metadata(conn)
-        if added_notes or added_questions:
-            cs_counts = counts.setdefault("cs", {})
-            cs_counts["kg_notes"] = cs_counts.get("kg_notes", 0) + added_notes
-            cs_counts["kg_questions"] = cs_counts.get("kg_questions", 0) + added_questions
+            loader.remove_held_generated_items(conn)
+            loader.activate_bank_v39(conn, SEED)
+            if added_questions:
+                cs_counts = counts.setdefault("cs", {})
+                cs_counts["kg_questions"] = cs_counts.get("kg_questions", 0) + added_questions
     return counts
 
 

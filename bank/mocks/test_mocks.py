@@ -1,127 +1,165 @@
+from collections import Counter
+from dataclasses import replace
+from fractions import Fraction
 import json
-from pathlib import Path
+from types import SimpleNamespace
 
-from bank.common import OUT as BANK_OUT, band, check_item
-from bank.mocks.gate import FORM_QUOTAS, TECH_SECTIONS, build_forms as build_gate_forms
-from bank.mocks.quant import build_forms as build_quant_forms
+import pytest
 
-MOCKS_OUT = Path(__file__).resolve().parent / "out"
-SEED_CS = Path(__file__).resolve().parents[2] / "seed_data" / "kg" / "cs"
+from kg import release
+from prototype.api import grading
 
-
-def _load_all_bank_items():
-    by_id = {}
-    for p in BANK_OUT.glob("*.jsonl"):
-        for line in p.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                it = json.loads(line)
-                by_id[it["id"]] = it
-    return by_id
+from bank.mocks.bands import advanced_allowed, band_of, band_receipts, level_policy
+from bank.mocks.build import _grade_item, _match, build_form, grade_form, load_blueprint
+from bank.mocks.supply import BLUEPRINTS, Item, _blocked_ids, _item, load_supply
 
 
-def test_gate_mocks():
-    forms = build_gate_forms(0)
-    assert forms == build_gate_forms(0)
-    assert len(forms) == 3
-
-    seed_qs = {q["id"]: q for q in json.loads((SEED_CS / "kg_questions.json").read_text(encoding="utf-8"))}
-    bank_items = _load_all_bank_items()
-    valid_ids = set(seed_qs) | set(bank_items)
-
-    seen_across_forms = set()
-    for idx, form in enumerate(forms, 1):
-        assert form["label"] == "reported format"
-        assert form["total_marks"] == 100
-        assert form["gaps"]
-        secs = {s["name"]: s["items"] for s in form["sections"]}
-        assert set(secs) == {"General Aptitude", "Technical"}
-
-        ga = secs["General Aptitude"]
-        tech = secs["Technical"]
-        assert len(ga) == 10
-        assert sum(1 for x in ga if x["marks"] == 1) == 5
-        assert sum(1 for x in ga if x["marks"] == 2) == 5
-        assert len(tech) == 55
-        assert sum(1 for x in tech if x["marks"] == 1) == 25
-        assert sum(1 for x in tech if x["marks"] == 2) == 30
-
-        all_items = ga + tech
-        assert len(all_items) == 65
-        assert sum(x["marks"] for x in all_items) == 100
-        ids = [x["id"] for x in all_items]
-        assert len(ids) == len(set(ids))
-        for x in all_items:
-            assert x["id"] in valid_ids
-            if x["format"] == "mcq":
-                assert abs(x["negative"] - round(x["marks"] / 3, 4)) < 1e-6
-            else:
-                assert x["format"] in ("msq", "numeric")
-                assert x["negative"] == 0
-
-        for sec in TECH_SECTIONS:
-            expected_n = sum(FORM_QUOTAS[idx - 1][sec])
-            assert form["section_counts"][sec] == expected_n
-        seen_across_forms.update(ids)
-
-        written = (MOCKS_OUT / f"gate_form_{idx}.json").read_bytes()
-        expected = (json.dumps(form, indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
-        assert written == expected
-
-    # Zero overlap across the 3 forms (195 unique items)
-    assert len(seen_across_forms) == 195
+@pytest.fixture(scope="module")
+def supply():
+    return load_supply()
 
 
-def test_quant_mocks_and_sprint():
-    forms, sprint_items = build_quant_forms(0)
-    assert (forms, sprint_items) == build_quant_forms(0)
-    assert len(forms) == 3
-    assert len(sprint_items) == 240
-    assert len({it["id"] for it in sprint_items}) == 240
-    assert len({it["question_text"] for it in sprint_items}) == 240
+def test_release_forms(supply):
+    declared = set(supply.goals)
+    assert declared == {p.stem for p in BLUEPRINTS.glob("goal_*.json")}
+    assert supply.bank_sha == json.loads(release.latest()[1].read_text())["bank_sha"]
+    for goal in declared:
+        blueprint = load_blueprint(goal)
+        form = build_form(goal, 0, supply)
+        assert form == build_form(goal, 0, supply)
+        assert form["bank_sha"] == supply.bank_sha
+        assert form["time_limit_s"] == blueprint["time_limit_s"]
+        assert form["practice"] == blueprint["practice"]
+        if not blueprint["level_bearing"]:
+            assert form["status"] == "practice_only"
+        if form["short_slots"]:
+            assert form["status"] == "short_slots"
+            assert not form["level_bearing"]
+        else:
+            assert form["status"] == ("full" if blueprint["level_bearing"] else "practice_only")
 
-    for it in sprint_items:
-        assert it["family"] == "mental_maths_sprint"
-        assert it["format"] == "mcq"
-        assert check_item(it) == []
+        seen = set()
+        for section, spec in zip(form["sections"], blueprint["sections"], strict=True):
+            assert section["name"] == spec["name"]
+            items = section["items"]
+            missing = [s for s in form["short_slots"] if s["section"] == section["name"]]
+            market_items = int("scenario_ref" in section)
+            slots = [rule for rule in spec["slots"] for _ in range(rule["item_count"])]
+            if section["modality"] == "practice":
+                assert not items and not missing
+                continue
+            assert len(items) + len(missing) + market_items == len(slots)
+            assert section["max_marks"] == sum(s["marks"] for s in slots)
+            if section["band_quotas"]:
+                assert Counter(s["band"] for s in items + missing) == section["band_quotas"]
+            if section["topic_quotas"] and not market_items:
+                assert Counter(s["topic"] for s in items + missing) == section["topic_quotas"]
+            assert sum(s["marks"] for s in items + missing) == section["max_marks"]
+            for slot in missing:
+                rule = slots[slot["slot"] - 1]
+                assert slot["marks"] == rule["marks"] and slot["formats"] == rule["formats"]
+            for row in items:
+                qid = row["id"]
+                assert qid not in seen
+                seen.add(qid)
+                item = supply.items[qid]
+                assert item.key.gradable
+                assert row["format"] == item.format
+                assert set(row) == {"id", "slot", "format", "band", "topic", "marks", "negative"}
+                rule = slots[row["slot"] - 1]
+                assert row["format"] in rule["formats"] and row["marks"] == rule["marks"]
+                assert Fraction(row["negative"]) == Fraction(rule["negative_fraction_by_format"][item.format]) * row["marks"]
 
-    probs = {json.loads(l)["id"]: json.loads(l) for l in (BANK_OUT / "probability.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}
-    seqs = {json.loads(l)["id"]: json.loads(l) for l in (BANK_OUT / "sequences.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}
-    sprint_by_id = {it["id"]: it for it in sprint_items}
-    scenario_path = MOCKS_OUT.parents[1] / "games" / "market_making" / "scenarios.json"
-    scenarios = {s["description"]: s for s in json.loads(scenario_path.read_text(encoding="utf-8"))}
-    scenario_refs = set()
 
-    seen_across_forms = set()
-    for idx, form in enumerate(forms, 1):
-        secs = {s["name"]: s for s in form["sections"]}
-        assert set(secs) == {"Mental Maths Sprint", "Probability and Expected Value", "Sequences", "Market-Making Round"}
-        sp = secs["Mental Maths Sprint"]["items"]
-        pr = secs["Probability and Expected Value"]["items"]
-        sq = secs["Sequences"]["items"]
-        mm = secs["Market-Making Round"]
+def test_gate_pattern_and_quant_sprint(supply):
+    gate = build_form("goal_gate_cs", 0, supply)
+    assert sum(s["expected_items"] for s in gate["sections"]) == 65
+    assert gate["max_marks"] == 100 and gate["time_limit_s"] == 180 * 60
+    assert [(s["expected_items"], s["max_marks"]) for s in gate["sections"]] == [(10, 15), (9, 13), (46, 72)]
+    for section in gate["sections"]:
+        for item in section["items"]:
+            assert Fraction(item["negative"]) == (Fraction(item["marks"], 3) if item["format"] == "mcq" else 0)
+            assert supply.items[item["id"]].source in {"generated", "derived"}
+    quant = build_form("goal_quant", 0, supply)
+    assert [s["expected_items"] for s in quant["sections"]] == [80, 15, 10, 1]
+    sprint = quant["sections"][0]
+    assert sprint["time_limit_s"] == 480 and sprint["navigation"] == "forward_only"
+    assert all(supply.items[r["id"]].option_count == 4 and Fraction(r["negative"]) == 1 for r in sprint["items"])
 
-        assert len(sp) == 80 and all(x["id"] in sprint_by_id and x["marks"] == 1 and x["negative"] == 1 for x in sp)
-        assert len(pr) == 15 and all(x["id"] in probs for x in pr)
-        assert sum(1 for x in pr if band(probs[x["id"]]["difficulty_raw"]) in ("medium", "hard")) >= 12
-        assert len(sq) == 10 and all(x["id"] in seqs for x in sq)
-        assert mm["modality"] == "M20" and mm["items"] == [] and "placeholder" not in mm
-        scenario_ref = mm["scenario_ref"]
-        assert scenarios[scenario_ref]["turns"] > 0
-        scenario_refs.add(scenario_ref)
 
-        ids = [x["id"] for x in sp + pr + sq]
-        assert len(ids) == 105 and len(set(ids)) == 105
-        seen_across_forms.update(ids)
+def test_form_changes_by_seed_and_weights(supply):
+    baseline = build_form("goal_gate_cs", 0, supply)
+    assert baseline["sections"] != build_form("goal_gate_cs", 1, supply)["sections"]
+    assert baseline["sections"] != build_form("goal_gate_cs", 0, replace(supply, bank_sha="other"))["sections"]
+    goal = "goal_quant"
+    needs = {**supply.needs, goal: {**supply.needs[goal], "x_speed_arithmetic": 0.4, "x_fractions_and_percentages": 1}}
+    changed = build_form(goal, 0, replace(supply, needs=needs))
+    assert changed["sections"][0]["topic_quotas"] == {"x_fractions_and_percentages": 57, "x_speed_arithmetic": 23}
+    assert _match({0: ["a", "b"], 1: ["a", "c"], 2: ["a", "c"]}).keys() == {0, 1, 2}
 
-        written = (MOCKS_OUT / f"quant_form_{idx}.json").read_bytes()
-        expected = (json.dumps(form, indent=2, ensure_ascii=False, sort_keys=True) + "\n").encode("utf-8")
-        assert written == expected
 
-    # Zero overlap across the 3 forms (315 unique items)
-    assert len(seen_across_forms) == 315
-    assert len(scenario_refs) == len(forms)
+def test_policy_and_distinct_support(supply):
+    receipts = band_receipts(supply)
+    policy = level_policy()
+    assert [band_of(i, policy["crosswalk"]) for i in range(1, 11)] == ["easy"] * 3 + ["medium"] * 3 + ["hard"] * 4
+    assert receipts["bank_sha"] == supply.bank_sha
+    for goal, receipt in receipts["goals"].items():
+        assert set(receipt["units"]) == set(supply.needs[goal])
+        for unit in receipt["units"].values():
+            for band, count in unit["counts"].items():
+                assert unit["band_allowed"][band] == (count >= 2)
+            applicable = policy["level_bands"].get(unit["target_level"], ())
+            assert unit["level_allowed"] == (sum(unit["counts"][b] for b in applicable) >= 2)
 
-    # Verify mental_maths_sprint.jsonl matches written bytes
-    written_sprint = (BANK_OUT / "mental_maths_sprint.jsonl").read_bytes()
-    expected_sprint = "".join(json.dumps(it, ensure_ascii=False, sort_keys=True) + "\n" for it in sorted(sprint_items, key=lambda x: x["id"])).encode("utf-8")
-    assert written_sprint == expected_sprint
+    goal, unit = next((g, u) for g, needs in supply.needs.items() for u, w in needs.items() if w == 1)
+    item = Item("numeric", grading.parse_key("numeric", "4", None), 10, 0, None, 0)
+    one = replace(supply, items={"one": item}, tests={"one": {unit}})
+    assert not band_receipts(one)["goals"][goal]["units"][unit]["level_allowed"]
+    two = replace(one, items={"one": item, "two": item}, tests={"one": {unit}, "two": {unit}})
+    receipt = band_receipts(two)["goals"][goal]["units"][unit]
+    assert receipt["level_allowed"]
+
+    def attempt(qid, modality="practice", band="hard", in_window=True):
+        return SimpleNamespace(question_id=qid, modality=modality, band=band, in_window=in_window,
+                               weight=1, correct=True)
+
+    for passes in ([attempt("one"), attempt("two")],
+                   [attempt("one"), attempt("one", "timed")],
+                   [attempt("one", "timed"), attempt("two", in_window=False)],
+                   [attempt("one"), attempt("two", "timed", band="medium")]):
+        assert not advanced_allowed(passes, intermediate=True, unit_receipt=receipt)
+    passes = [attempt("one", "mixed"), attempt("two")]
+    assert advanced_allowed(passes, intermediate=True, unit_receipt=receipt)
+    assert not advanced_allowed(passes, intermediate=False, unit_receipt=receipt)
+    alternate = {**policy, "advanced": {**policy["advanced"], "hard_passes": 1, "timed_band": "any"}}
+    assert advanced_allowed([attempt("one"), attempt("two", "timed", band="medium")],
+                            intermediate=True, unit_receipt=receipt, policy=alternate)
+
+
+def test_eligibility_and_explicit_tolerance(tmp_path):
+    for name, qid in (("held_generated_items", "held"), ("g3_serving_quarantine", "g3"),
+                      ("served_completeness_quarantine", "missing")):
+        (tmp_path / f"{name}.json").write_text(json.dumps({"ids": [qid]}))
+    assert _blocked_ids(tmp_path, {"g3_receipts": {"quarantined_item_ids": ["manifest"]}}) == {
+        "held", "g3", "missing", "manifest"}
+    assert _item({"format": "numeric"}, {"answer": "1; 2"}, 5, {}) is None
+    item = _item({"format": "numeric"}, {"answer": "100"}, 5, {"tolerance": 0.1})
+    assert _grade_item(item, "100.1")
+    assert not _grade_item(item, "100.11")
+    assert not _grade_item(item, "100 and extra")
+    log = replace(item, absolute_tolerance=None, log_tolerance=0.3)
+    assert _grade_item(log, "190")
+    assert not _grade_item(log, "210")
+
+
+def test_server_rebuild_scores_without_client_keys(supply):
+    goal = "goal_gate_cs"
+    form = build_form(goal, 0, supply)
+    row = next(r for s in form["sections"] for r in s["items"] if r["format"] == "mcq")
+    qid = row["id"]
+    right, = supply.items[qid].key.correct
+    assert grade_form(goal, 0, supply, {qid: right})["marks"] == str(row["marks"])
+    wrong = (right + 1) % supply.items[qid].option_count
+    assert Fraction(grade_form(goal, 0, supply, {qid: wrong})["marks"]) == -Fraction(row["negative"])
+    with pytest.raises(ValueError, match="outside this form"):
+        grade_form(goal, 0, supply, {"not_on_form": 0})
