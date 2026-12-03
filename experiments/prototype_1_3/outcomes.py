@@ -24,5 +24,24 @@ def unpublished_note(rule: str, subject: str) -> dict:
     return {"type": "not_published", "rule": rule, "rule_text": _unpublished_text(subject)}
 
 
+def target_passed_note() -> dict:
+    return {
+        "type": "target_passed",
+        "rule": "target_passed",
+        "rule_text": "The goal target date has passed. This plan continues your programme path.",
+        "nearest": "Continue the programme path and choose a new target date.",
+        "ask": "Please set a new target date.",
+    }
+
+
+def empty_plan_note() -> dict:
+    return {
+        "type": "no_plan_items",
+        "rule": "no_plan_items",
+        "rule_text": "No programme or study steps are available in this plan yet.",
+        "ask": "Please confirm your goal and target date so the plan can be updated.",
+    }
+
+
 def _unpublished_text(subject: str) -> str:
     return f"The planning rules for {subject} are not published."

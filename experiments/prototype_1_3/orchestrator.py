@@ -21,7 +21,14 @@ from experiments.prototype_1_3.event_store import Store
 from experiments.prototype_1_3.graph import Course, Goal, KnowledgeGraph
 from experiments.prototype_1_3.narrate import narrate
 from experiments.prototype_1_3.normalizer import normalize_signal
-from experiments.prototype_1_3.outcomes import blocked_answer, missing_rule, planning_answer, unpublished_note
+from experiments.prototype_1_3.outcomes import (
+    blocked_answer,
+    empty_plan_note,
+    missing_rule,
+    planning_answer,
+    target_passed_note,
+    unpublished_note,
+)
 from experiments.prototype_1_3.rules import DEFAULT_RULES, T3_UNLOCK_MODES
 from experiments.prototype_1_3.schemas import EvidenceEvent, PlanDelta, SkillKTState, StudentProfile
 from experiments.prototype_1_3.verify import verify_plan
@@ -129,6 +136,10 @@ class Buddy:
         release = self.rules.get("academic_rules")
         registration = Registration(self.kg, p, release) if release else None
         notes = self._goal_notes(goal)
+        if p.weeks_to_target is not None and p.weeks_to_target < 0:
+            notes.append(target_passed_note())
+        if not any(mres.semesters.values()) and not week.get("self_study") and not notes:
+            notes.append(empty_plan_note())
         plan = {
             **({"academic_rules": release.report(mres.excluded)} if release else {}),
             **({"notes": notes} if notes else {}),
