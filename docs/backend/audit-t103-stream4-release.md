@@ -145,3 +145,7 @@ Serial batch ten passed all 66 tests on the branch. Its pinned-base counterpart 
 The detached `420052dc` merge preview matched the preflight tree. All 53 incoming Python files parsed, and four focused checks passed in 16.85 seconds. Those checks covered the v38 manifest, Plux fake-mode turn, lane defaults and fallback call-type registration. Five further checks passed against a fresh scratch database in 209.00 seconds. They covered the fallback counters, embedding failure accounting, retrieval fallback and a course change that takes effect and reverts. The preview scratch database was dropped.
 
 Serial batch twelve passed all 43 branch tests and all 38 pinned-base tests. Batch thirteen passed all 47 tests on each tree. Batch fourteen finished with 20 passes and 28 skips on each tree.
+
+Batch fifteen reached its 12-minute limit on both trees. It logged 43 passes on the branch and 7 on the pinned base. Both runs hit the same five flagging fixture errors because their scratch database names lacked the `funda_test` prefix. The final replay uses fresh scratch databases with that prefix. Test IDs left without outcomes by the timeout go into the serial retry queue.
+
+Batch sixteen finished with 193 passes on each tree and the same two study-hours edit failures. Both tests still read the removed SQLite `World.path` attribute.
