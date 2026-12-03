@@ -1,0 +1,7 @@
+/* Studio: the glass controls section (GlassLab.tsx). */
+.gl-grid { display: grid; grid-template-columns: max-content repeat(5, max-content); align-items: center; gap: var(--sp-12) var(--sp-16); margin-top: var(--sp-16); }
+.gl-key { background: var(--primary); color: var(--primary-ink); }
+.gl-slide { width: 240px; }
+.gl-select { width: 220px; }
+.gl-hint { color: var(--faint); font-size: var(--t-small); }
+@media (max-width: 720px) { .gl-grid { grid-template-columns: max-content repeat(2, max-content); } }

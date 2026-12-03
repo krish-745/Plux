@@ -15,7 +15,8 @@ import { Select, SelectContent, SelectItem, SelectLabel, SelectTrigger, SelectVa
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack, SliderValue } from '@ui-sdk/react/slider'
 import { Switch, SwitchThumb } from '@ui-sdk/react/switch'
 import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs'
-import { Toast, ToastDescription, ToastRegion, ToastTitle, toast } from '@ui-sdk/react/toast'
+import { toast } from '@/base/glass'
+import GlassLab from './GlassLab'
 import { Toggle } from '@ui-sdk/react/toggle'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@ui-sdk/react/tooltip'
 import { HandWrite } from '../base/HandWrite'
@@ -282,6 +283,8 @@ export default function SystemLab() {
               <Toggle className="pill small">Off</Toggle>
             </div>
           </section>
+
+          <GlassLab />
 
           <section className="ds-sec">
             <h2>Controls</h2>
@@ -639,14 +642,6 @@ export default function SystemLab() {
         </div>
       </div>
 
-      <ToastRegion className="ui-toasts">
-        {() => (
-          <Toast className="ui-toast">
-            <ToastTitle render={<b />} />
-            <ToastDescription render={<small />} />
-          </Toast>
-        )}
-      </ToastRegion>
     </div>
   )
 }
