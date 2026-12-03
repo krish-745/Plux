@@ -29,6 +29,7 @@ from experiments.prototype_1_3.orchestrator import PlanInvalid
 from prototype.api import (
     config,  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
     academic_record,
+    transcript_routes,
     admin,
     admin_edit,
     digest,
@@ -125,6 +126,7 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Funda prototype 1.1", lifespan=lifespan)
 app.include_router(academic_record.router)
+app.include_router(transcript_routes.router)  # T205 upload and confirm
 app.include_router(onboarding.router)
 app.include_router(outside.router)
 app.include_router(behaviour.router)  # p1.1 C2
