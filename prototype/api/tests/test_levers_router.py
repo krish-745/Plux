@@ -14,9 +14,12 @@ from experiments.prototype_1_3 import transcript_rules as tr, verify
 from prototype.api import admin
 from prototype.api.engine import world
 
-SID = "S014"  # registered courses: CSX10 and CSX21. Only CSX21 depends on CEX01.
+SID = "S014"
+COURSE_SID = "S030"  # CSE semester 5, taking CSX21, which depends on CEX01.
+GRADE_SID = "S026"  # CSE semester 5, with lessons and bridge checks for CSX20.
+OTHER_SID = "S028"  # CSE semester 3, taking CSX10, which does not depend on CEX01.
 PRE = "CEX01"
-DEPENDANT, OTHER = "CSX21", "CSX10"
+REGISTERED_COURSE, GRADED_COURSE, OTHER = "CSX21", "CSX20", "CSX10"
 
 
 def week_minutes(plan: dict, course: str) -> dict[str, int]:
@@ -24,12 +27,12 @@ def week_minutes(plan: dict, course: str) -> dict[str, int]:
             if b.get("course") == course}
 
 
-def twin(w, grade: float) -> dict:
-    """A copy of the student with every prerequisite of the dependant at a neutral grade except PRE, then re-planned."""
-    cid = admin._copy(w, SID, "tw")
+def twin(w, grade: float, sid: str = GRADE_SID) -> dict:
+    """Replan a student copy after varying PRE and setting the other prerequisites of GRADED_COURSE to neutral."""
+    cid = admin._copy(w, sid, "tw")
     try:
         p = w.profile(cid)
-        done = {c: (0.8 if c in w.kg.courses[DEPENDANT].prereqs else g) for c, g in p.completed_courses.items()}
+        done = {c: (0.8 if c in w.kg.courses[GRADED_COURSE].prereqs else g) for c, g in p.completed_courses.items()}
         done[PRE] = grade
         w.store.update_profile(p.model_copy(update={"completed_courses": done}))
         w.admin_replan([cid], "admin edited the profile: completed_courses")  # no replay: only the rule moves
@@ -47,7 +50,7 @@ def lessons(plan: dict, course: str) -> dict[str, tuple[int, int | None]]:
 def test_twin_lower_prerequisite_grade_gives_more_minutes_and_nothing_else_moves(client) -> None:
     w = world()
     base, low, high = twin(w, 0.8), twin(w, 0.6), twin(w, 0.95)
-    b, lo, hi = (lessons(p, DEPENDANT) for p in (base, low, high))
+    b, lo, hi = (lessons(p, GRADED_COURSE) for p in (base, low, high))
     assert b and lo and hi
     assert {pct for _, pct in b.values()} == {None}  # a neutral grade changes nothing
     assert {pct for _, pct in lo.values()} == {CONFIG.low_boost_pct}
@@ -56,14 +59,17 @@ def test_twin_lower_prerequisite_grade_gives_more_minutes_and_nothing_else_moves
     # takes more minutes after the lower grade than after the higher one
     common = set(lo) & set(hi)
     assert common and all(lo[t][0] > hi[t][0] for t in common)
-    for arm in (low, high):  # every other course's block, present in both weeks, has the same minutes
-        o_base, o_arm = week_minutes(base, OTHER), week_minutes(arm, OTHER)
+    # Apply the same grade edits to an earlier course that does not have this prerequisite.
+    o_base = week_minutes(twin(w, 0.8, OTHER_SID), OTHER)
+    for grade in (0.6, 0.95):
+        o_arm = week_minutes(twin(w, grade, OTHER_SID), OTHER)
         same = set(o_base) & set(o_arm)
         assert same and {t: o_base[t] for t in same} == {t: o_arm[t] for t in same}
     assert any(f"{PRE} grade 0.6" in blk["time_change"]["because"][0] for blk in low["week"]["blocks"]
                if "time_change" in blk)
     assert low["week"]["minutes"] <= low["week"]["budget_minutes"]
-    assert any(blk["reason"] == "BRIDGE_VERIFY" and blk.get("course") == DEPENDANT for blk in high["week"]["blocks"])
+    assert any(blk["reason"] == "BRIDGE_VERIFY" and blk.get("course") == GRADED_COURSE
+               for blk in high["week"]["blocks"])
 
 
 def test_same_snapshot_same_plan_twice(client) -> None:
@@ -73,9 +79,9 @@ def test_same_snapshot_same_plan_twice(client) -> None:
 
 def test_a_grade_never_makes_a_topic_proven(client) -> None:
     w = world()
-    before = {k: v.proficiency_demonstrated for k, v in w.store.states(SID).items()}
+    before = {k: v.proficiency_demonstrated for k, v in w.store.states(GRADE_SID).items()}
     twin(w, 0.99)
-    assert {k: v.proficiency_demonstrated for k, v in w.store.states(SID).items()} == before
+    assert {k: v.proficiency_demonstrated for k, v in w.store.states(GRADE_SID).items()} == before
     assert tr.band(0.99) == "high"  # and a high grade only shortens the lesson; the check stays in the week
 
 
@@ -120,23 +126,25 @@ def test_score_lever_low_then_stronger_evidence(client) -> None:
 
 
 def test_offering_lever_valid_and_blocked(client, record_property) -> None:
+    sid = COURSE_SID
+
     def replay():
         assert client.post("/api/admin/reset").status_code == 200
         w = world()
-        sem = w.profile(SID).current_semester
-        before = w.latest(SID)
-        path = f"/api/engine2/{SID}/levers/offering"
-        placed = client.post(path, json={"course": DEPENDANT, "value": sem}).raise_for_status().json()
-        assert f"{DEPENDANT} placed in semester {sem}" in placed["card"]
-        blocked = client.post(path, json={"course": DEPENDANT, "value": 99})
+        sem = w.profile(sid).current_semester
+        before = w.latest(sid)
+        path = f"/api/engine2/{sid}/levers/offering"
+        placed = client.post(path, json={"course": REGISTERED_COURSE, "value": sem}).raise_for_status().json()
+        assert f"{REGISTERED_COURSE} placed in semester {sem}" in placed["card"]
+        blocked = client.post(path, json={"course": REGISTERED_COURSE, "value": 99})
         assert blocked.status_code == 409
         body = blocked.json()
         assert body["error"] == "blocked" and set(body["detail"]) == {"blocked_by", "rule_text", "nearest"}
         assert set(body) == {"error", "detail"}
         assert client.post(path, json={"course": "NOPE", "value": 5}).status_code == 422
         plan = placed["plan"]
-        violations = verify.verify_plan(plan, w.profile(SID), w.kg, w.states(SID), w.buddy.rules)
-        assert violations == [] and w.latest(SID) == before
+        violations = verify.verify_plan(plan, w.profile(sid), w.kg, w.states(sid), w.buddy.rules)
+        assert violations == [] and w.latest(sid) == before
         return receipt(
             before, (plan, body), placed["card"], verifier_violations=violations,
             scope="One learner's placement trial and rejected out-of-range semester.",
@@ -147,8 +155,8 @@ def test_offering_lever_valid_and_blocked(client, record_property) -> None:
     record_property("adobe_4", first)
 
 
-def _missing_credit_source(client):
-    response = client.post(f"/api/engine2/{SID}/levers/credits", json={"value": 2, "elective_slots": 0})
+def _missing_credit_source(client, sid=SID):
+    response = client.post(f"/api/engine2/{sid}/levers/credits", json={"value": 2, "elective_slots": 0})
     assert response.status_code == 503
     body = response.json()
     assert body["error"] == "blocked" and set(body) == {"error", "detail"}
@@ -158,39 +166,41 @@ def _missing_credit_source(client):
 
 
 def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkeypatch, record_property) -> None:
+    sid = COURSE_SID
+
     def persisted(w):
         conn = w.store.db  # the engine store is Postgres behind pgshim (6.4), which takes these queries as written
-        (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id=?", (SID,)).fetchone()
+        (profile,) = conn.execute("SELECT profile_json FROM students WHERE student_id=?", (sid,)).fetchone()
         ledger = conn.execute(
-            "SELECT payload_json FROM evidence_log WHERE student_id=? ORDER BY event_id", (SID,),
+            "SELECT payload_json FROM evidence_log WHERE student_id=? ORDER BY event_id", (sid,),
         ).fetchall()
         plan = conn.execute(
-            "SELECT version,plan_json FROM plan_versions WHERE student_id=? ORDER BY version DESC LIMIT 1", (SID,),
+            "SELECT version,plan_json FROM plan_versions WHERE student_id=? ORDER BY version DESC LIMIT 1", (sid,),
         ).fetchone()
         return profile, ledger, (plan[0], json.loads(plan[1])) if plan else None
 
     def replay():
         assert client.post("/api/admin/reset").status_code == 200
         w = world()
-        profile = w.profile(SID)
+        profile = w.profile(sid)
         semester = profile.current_semester
-        assert DEPENDANT in profile.registered_courses and semester < profile.last_semester
-        path = f"/api/engine2/{SID}"
+        assert REGISTERED_COURSE in profile.registered_courses and semester < profile.last_semester
+        path = f"/api/engine2/{sid}"
 
         with w.lock:
-            w.store.db.execute("DELETE FROM plan_versions WHERE student_id = ?", (SID,))
+            w.store.db.execute("DELETE FROM plan_versions WHERE student_id = ?", (sid,))
             w.store.db.commit()
         empty = client.get(f"{path}/plan-or-blocked").raise_for_status().json()
         assert empty["status"] == "no_plan_yet" and empty["first_step"]["action"] == "choose_goal"
         baseline = persisted(w)
         assert "plan" not in empty and baseline[-1] is None
 
-        goal_path = f"/api/students/{SID}/goal"
-        alternate = "GOAL_SDE" if profile.goal_id == "GOAL_AI" else "GOAL_AI"
+        goal_path = f"/api/students/{sid}/goal"
+        alternate = next(goal for goal in sorted(w.kg.goals) if goal != profile.goal_id)
         with monkeypatch.context() as fixture:
             fixture.setitem(w.buddy.rules, "max_total_credits_per_sem", 1)
             blocked = client.post(goal_path, json={"goal_id": alternate})
-            assert blocked.status_code == 409
+            assert blocked.status_code == 409, blocked.text
             conflict = blocked.json()
             assert conflict["error"] == "blocked" and set(conflict) == {"error", "detail"}
             assert "TOTAL_CREDIT_CAP_S" in conflict["detail"]["blocked_by"]
@@ -206,28 +216,29 @@ def test_first_plan_and_an_infeasible_move_have_distinct_outcomes(client, monkey
             assert timeout["detail"]["blocked_by"] == "planning_timeout" and timeout["detail"]["nearest"] is None
             assert persisted(w) == baseline
 
-        missing = _missing_credit_source(client)
+        missing = _missing_credit_source(client, sid)
         assert persisted(w) == baseline
         first = client.post(goal_path, json={"goal_id": profile.goal_id})
         assert first.status_code == 200, first.text
+        assert first.json()["control"] == "log_only" and first.json()["undo"] is None
         ready = client.get(f"{path}/plan-or-blocked").raise_for_status().json()
         stored = persisted(w)
         version, plan = stored[-1]
         assert stored[:-1] == baseline[:-1]
         assert ready["status"] == "plan" and (ready["version"], ready["plan"]) == (version, plan)
-        violations = verify.verify_plan(plan, profile, w.kg, w.states(SID), w.buddy.rules)
+        violations = verify.verify_plan(plan, profile, w.kg, w.states(sid), w.buddy.rules)
         assert violations == [] and w.buddy.llm is None
 
         def move_registered_course():
-            return client.post(f"{path}/levers/offering", json={"course": DEPENDANT, "value": semester + 1})
+            return client.post(f"{path}/levers/offering", json={"course": REGISTERED_COURSE, "value": semester + 1})
 
         refused = move_registered_course()
         assert refused.status_code == 409
         placement = refused.json()
         assert placement["error"] == "blocked" and set(placement) == {"error", "detail"}
         assert placement["detail"]["blocked_by"] and str(semester + 1) in placement["detail"]["rule_text"]
-        assert placement["detail"]["nearest"] == f"{DEPENDANT} stays in semester {semester}"
-        assert DEPENDANT in plan["semesters"][str(semester)]
+        assert placement["detail"]["nearest"] == f"{REGISTERED_COURSE} stays in semester {semester}"
+        assert REGISTERED_COURSE in plan["semesters"][str(semester)]
         assert move_registered_course().json() == placement and persisted(w) == stored
         return receipt(
             baseline, (stored, empty, conflict, timeout, missing, placement), conflict["detail"]["rule_text"],
