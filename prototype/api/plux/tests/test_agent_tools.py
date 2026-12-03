@@ -100,8 +100,19 @@ def _user(messages) -> dict:
 
 
 # -- the flag ----------------------------------------------------------------------------------------------
-def test_flag_off_keeps_the_lanes_path(monkeypatch):
+def test_the_switch_is_on_when_unset_and_off_for_0(monkeypatch):
     monkeypatch.delenv(lanes.AGENT_FLAG, raising=False)
+    assert lanes.agent_tools() is True
+    for v in ("", "1", "true", "on"):
+        monkeypatch.setenv(lanes.AGENT_FLAG, v)
+        assert lanes.agent_tools() is True, v
+    for v in ("0", "false", "off", "OFF"):
+        monkeypatch.setenv(lanes.AGENT_FLAG, v)
+        assert lanes.agent_tools() is False, v
+
+
+def test_flag_off_keeps_the_lanes_path(monkeypatch):
+    monkeypatch.setenv(lanes.AGENT_FLAG, "0")
     monkeypatch.setenv(lanes.FLAG, "1")
     monkeypatch.setattr(roleplay, "STORE", roleplay.Store())
     assert lanes.choose({"page": {"screen": "talk"}}) == "talk"
@@ -112,8 +123,8 @@ def test_flag_off_keeps_the_lanes_path(monkeypatch):
 
 
 def test_with_no_flag_at_all_talk_and_roleplay_fall_back_to_main(monkeypatch):
-    for k in (lanes.AGENT_FLAG, lanes.FLAG):
-        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv(lanes.AGENT_FLAG, "0")
+    monkeypatch.delenv(lanes.FLAG, raising=False)
     assert lanes.choose({"page": {"screen": "talk"}}) == "main"
     assert lanes.choose({"page": {"modality_session": "x", "kind": "M5"}}) == "main"
     assert lanes.choose({"goal": None}) == "main"
@@ -586,3 +597,14 @@ def test_whatever_the_page_says_a_live_role_play_offers_no_write_tool(on, page):
                                                                          {"text": "Go on."}), led)
     assert out.mode == "roleplay" and out.offered == ["end_roleplay"] and out.lane == "main"
     assert out.calls[0]["result"]["error"] == "not_found" and not led.rows
+
+
+def test_compose_and_env_example_ship_the_agent_on_and_lanes_off():
+    import pathlib
+
+    root = pathlib.Path(__file__).resolve().parents[3]
+    compose = (root / "compose.yaml").read_text()
+    env = (root / ".env.example").read_text()
+    assert "PLUX_AGENT_TOOLS: ${PLUX_AGENT_TOOLS:-1}" in compose
+    assert "PLUX_LANES_L: ${PLUX_LANES_L:-0}" in compose
+    assert "# PLUX_AGENT_TOOLS=1" in env and "# PLUX_LANES_L=0" in env
