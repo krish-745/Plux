@@ -90,7 +90,7 @@ def test_undo_clears_and_held_out_stays_sealed(setup):
     app = review.App(config, "tech-pm", repo)
     key = app.listing("sealed")["items"][0]["key"]
     app.rate({"set": "sealed", "key": key, "label": "fail"})
-    assert (repo / "packs/sealed/review/tech-pm.jsonl").exists()
+    assert (repo / "packs/sealed/review/sealed/tech-pm.jsonl").exists()
     assert not (repo / "evals/labels/ratings/sealed").exists()
     app.rate({"set": "sealed", "key": key, "label": ""})
     assert app.listing("sealed")["items"][0]["label"] == ""

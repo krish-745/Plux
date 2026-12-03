@@ -46,7 +46,7 @@ def load_config(path: Path = CONFIG) -> dict:
 # ---------- one rater's labels ----------
 
 def store_path(entry: dict, rater: str, repo: Path = REPO) -> Path:
-    folder = repo / entry["store"] if entry.get("store") else repo / STORE.relative_to(REPO) / entry["id"]
+    folder = (repo / entry["store"] if entry.get("store") else repo / STORE.relative_to(REPO)) / entry["id"]
     return folder / f"{rater}.jsonl"
 
 
