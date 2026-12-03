@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Founder first-version page",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "blocks"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/headline"
+          },
+          {
+            "$ref": "#/$defs/value"
+          },
+          {
+            "$ref": "#/$defs/cta"
+          },
+          {
+            "$ref": "#/$defs/form"
+          },
+          {
+            "$ref": "#/$defs/confirmation"
+          },
+          {
+            "$ref": "#/$defs/list"
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "copy": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "page_view",
+          "cta_click",
+          "submit",
+          "done"
+        ]
+      }
+    },
+    "headline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "text"
+      ],
+      "properties": {
+        "kind": {
+          "const": "headline"
+        },
+        "text": {
+          "$ref": "#/$defs/copy"
+        },
+        "events": {
+          "$ref": "#/$defs/events"
+        }
+      }
+    },
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "text"
+      ],
+      "properties": {
+        "kind": {
+          "const": "value"
+        },
+        "text": {
+          "$ref": "#/$defs/copy"
+        }
+      }
+    },
+    "cta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "text"
+      ],
+      "properties": {
+        "kind": {
+          "const": "cta"
+        },
+        "text": {
+          "$ref": "#/$defs/copy"
+        },
+        "events": {
+          "$ref": "#/$defs/events"
+        }
+      }
+    },
+    "form": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "submit_label",
+        "fields"
+      ],
+      "properties": {
+        "kind": {
+          "const": "form"
+        },
+        "submit_label": {
+          "$ref": "#/$defs/copy"
+        },
+        "fields": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/field"
+          }
+        },
+        "events": {
+          "$ref": "#/$defs/events"
+        }
+      }
+    },
+    "confirmation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "text"
+      ],
+      "properties": {
+        "kind": {
+          "const": "confirmation"
+        },
+        "text": {
+          "$ref": "#/$defs/copy"
+        },
+        "events": {
+          "$ref": "#/$defs/events"
+        }
+      }
+    },
+    "list": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "items"
+      ],
+      "properties": {
+        "kind": {
+          "const": "list"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/copy"
+          }
+        }
+      }
+    },
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "label",
+        "type",
+        "required"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "label": {
+          "$ref": "#/$defs/copy"
+        },
+        "type": {
+          "enum": [
+            "text",
+            "date",
+            "choice"
+          ]
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "error": {
+          "$ref": "#/$defs/copy"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/copy"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "type": {
+            "const": "choice"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "options"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "options"
+          ]
+        }
+      }
+    }
+  }
+}

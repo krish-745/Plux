@@ -55,7 +55,7 @@ def inputs_of(w, sid: str) -> dict:
     """The profile and plan inputs needed by the change log and its inverses."""
     p = w.profile(sid)
     _, plan = w.latest(sid)
-    snapshot = {"weekly_hours_available": p.weekly_hours_available, "goal_id": p.goal_id,
+    snapshot = {"weekly_hours_available": p.weekly_hours_available, "goal_id": p.goal_id, "goal_ids": p.goal_ids,
                 "locked_out_nodes": sorted(p.locked_out_nodes or []), "decisions": dict(plan.get("decisions") or {})}
     if p.placement_requests:
         snapshot["placement_requests"] = p.placement_requests
@@ -236,7 +236,11 @@ def inverse_of(sid: str, version: int) -> tuple[str, dict] | tuple[None, str]:
     if k == "set_hours":
         return "set_hours", {"hours_per_week": b.get("weekly_hours_available")}
     if k == "change_goal":
-        return "change_goal", {"goal_id": b.get("goal_id")}
+        inverse = {"goal_id": b.get("goal_id")}
+        if "goal_ids" in b and "goal_ids" in p:
+            inverse["goal_ids"] = b["goal_ids"]
+            inverse["if_goal_ids"] = m["inputs_after"]["goal_ids"]
+        return "change_goal", inverse
     if k == "set_placement":
         course = p["course"]
         return "set_placement", {"course": course, "semester": b.get("placement_requests", {}).get(course)}

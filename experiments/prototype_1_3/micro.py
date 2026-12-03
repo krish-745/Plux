@@ -487,10 +487,8 @@ def build_week(
     order = list(reviews) + [k for _, path in paths for k in path if k in chosen]
     order += [k for k in needed if k in chosen and k not in order]
     order = list(dict.fromkeys(order))
-    blocks, interest = apply_interest(prereqs_first([chosen[k] for k in order], kg), kg, profile.interests)
     week = {
-        "blocks": exam_order(blocks, kg, first=reviews),
-        "interest": interest,  # a separate signal from the evidence fields below (IVE-01)
+        "blocks": exam_order([chosen[k] for k in order], kg, first=reviews),
         "minutes": used,
         "budget_minutes": budget,
         "deferred": deferred,
@@ -505,10 +503,30 @@ def build_week(
     }
     if reviews:  # only under the D017 ladder, so baseline plans keep their shape
         week["reviews_due"] = reviews
-    return week
+    return order_week_by_interest(week, kg, profile.interests)
 
 
 FREE_REASONS = ("COURSE_PATH", "GOAL_PATH")  # lesson blocks nothing forces into a slot; checks, repairs, reviews stay put
+
+
+def order_week_by_interest(week: dict, kg: KnowledgeGraph, interests: list[str]) -> dict:
+    """Rank scheduled lessons within exam priority, retaining the order before interest edits."""
+    blocks = week["blocks"]
+    base_order = week.get("interest", {}).get("base_order")
+    if base_order:
+        by_topic = {block["micro"]: block for block in blocks}
+        blocks = [by_topic[topic] for topic in base_order]
+    ordered, interest = apply_interest(blocks, kg, interests)
+    if ordered != blocks:
+        ordered = exam_order(ordered, kg, first=week.get("reviews_due", ()))
+        old_positions = {block["micro"]: i for i, block in enumerate(blocks)}
+        interest["moved_earlier"] = [
+            block["micro"] for i, block in enumerate(ordered)
+            if block["micro"] in interest["declared"] and i < old_positions[block["micro"]]
+        ]
+    if ordered != blocks:
+        interest["base_order"] = [block["micro"] for block in blocks]
+    return {**week, "blocks": ordered, "interest": interest}
 
 
 def apply_interest(blocks: list[dict], kg: KnowledgeGraph, interests: list[str]) -> tuple[list[dict], dict]:

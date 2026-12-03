@@ -1,0 +1,16 @@
+[
+  {"id":"card-ok","base":"card"},
+  {"id":"component-ok","base":"component"},
+  {"id":"body-contrast","base":"card","at":["frames",0,"layers",1,"color"],"value":"muted","fails":["contrast"]},
+  {"id":"target-width","base":"card","at":["frames",0,"layers",3,"width"],"value":23.99,"fails":["target_size"]},
+  {"id":"off-grid-gap","base":"card","at":["frames",0,"spacing",2],"value":9.01,"fails":["spacing"]},
+  {"id":"short-body-line","base":"card","at":["frames",0,"layers",1,"text"],"value":"Collect your supplies.","fails":["line_length"]},
+  {"id":"tight-leading","base":"card","at":["frames",0,"layers",1,"line_height"],"value":1.29,"fails":["line_height"]},
+  {"id":"tight-type-step","base":"card","at":["frames",0,"layers",2,"size"],"value":19,"fails":["type_scale"]},
+  {"id":"raw-divider-color","base":"card","at":["frames",0,"layers",4,"fill"],"value":"#106448","fails":["palette"]},
+  {"id":"extra-left-edge","base":"card","at":["frames",0,"layers",4,"x"],"value":32,"fails":["alignment"]},
+  {"id":"detached-copy","base":"component","at":["frames",2,"layers",0],"value":{"id":"continue","kind":"target","x":16,"y":16,"width":96,"height":32,"fill":"disabled"},"fails":["instance_screens"]},
+  {"id":"moved-variant-layer","base":"component","at":["components",0,"variants","hover","layers",0,"x"],"value":12,"fails":["variant_structure"]},
+  {"id":"disabled-contrast","base":"component","at":["components",0,"variants","disabled","layers",0,"color"],"value":"faint","fails":["contrast","variant_ranges"]},
+  {"id":"missing-error","base":"component","at":["components",0,"variants","error"],"fails":["variants","variant_structure","variant_ranges"]}
+]

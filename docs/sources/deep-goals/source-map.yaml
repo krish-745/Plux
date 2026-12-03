@@ -32,9 +32,9 @@ sources:
     url: https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/
     licence: CC BY-NC-SA 4.0
     status: ship_nc
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML + PDF problem sets, exams
-    items: "problem sets and exams, each with solutions (not counted)"
+    items: "53"   # real count at collection
     answers: yes
     available: yes
     method: A
@@ -47,9 +47,9 @@ sources:
     url: https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/
     licence: CC BY-NC-SA 4.0
     status: ship_nc
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML + PDF, recitation and tutorial problems with solutions
-    items: "~25 problem sets and recitations with solutions (not counted)"
+    items: "219"   # real count at collection
     answers: yes
     available: yes
     method: A
@@ -61,11 +61,11 @@ sources:
     url: https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/
     licence: CC BY-NC-SA 4.0
     status: ship_nc
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML + PDF lectures, optional problem sets with solutions, exams
-    items: "syllabus covers forwards, futures and options valuation; problem sets and exams with solutions"
+    items: "4"   # real count at collection
     answers: yes
-    available: yes
+    available: partial
     method: A
     effort_h: 2
     risk: low
@@ -164,7 +164,7 @@ sources:
     publisher: Bell System Technical Journal; IEEE DOI 10.1109/TIT.1956.1056803
     url: https://doi.org/10.1109/TIT.1956.1056803
     licence: "publisher copyright"
-    status: link
+    status: not_usable   # share check failed: check 3: paywalled publisher
     verified_by: search
     format: PDF via DOI
     items: 1 paper
@@ -210,9 +210,9 @@ sources:
     url: https://www.w3.org/TR/WCAG22/
     licence: W3C Document License
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML
-    items: "86 success criteria, incl. 1.4.3 contrast and 2.5.8 target size"
+    items: "4 SC (1.4.3,1.4.6,1.4.11,2.5.8)"   # real count at collection
     answers: n/a
     available: yes
     method: D
@@ -254,9 +254,9 @@ sources:
     url: https://design-system.service.gov.uk/
     licence: Open Government Licence v3.0
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML
-    items: "~35 components and ~30 patterns, each with when-to-use and research notes"
+    items: "51"   # real count at collection
     answers: n/a
     available: yes
     method: D
@@ -269,14 +269,29 @@ sources:
     url: https://www.gov.uk/service-manual/user-research
     licence: Open Government Licence v3.0
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML
-    items: "~25 guides (planning, recruiting, running sessions, analysis)"
+    items: "32"   # real count at collection
     answers: n/a
     available: yes
     method: D
     effort_h: 2
     risk: low
+  govuk_making_prototypes:
+    title: "Making prototypes"
+    publisher: Government Digital Service
+    url: https://www.gov.uk/service-manual/design/making-prototypes
+    licence: Open Government Licence v3.0
+    status: ship
+    verified_by: page
+    format: HTML
+    items: 1
+    answers: n/a
+    available: yes
+    method: D
+    effort_h: 0.2
+    risk: low
+    note: "Text-only learning note with attribution and a source snapshot hash at learn/first-version.md."
   eighteenf_methods:
     title: "18F Methods / 18F Guides"
     publisher: GSA 18F
@@ -291,6 +306,21 @@ sources:
     method: B
     effort_h: 1
     risk: med
+  penpot_vector_basics:
+    title: "Make your mark"
+    publisher: "Penpot"
+    url: https://penpot.app/courses/block-1/make-your-mark/
+    licence: CC BY 4.0
+    status: ship
+    verified_by: page
+    format: HTML
+    items: 1
+    answers: n/a
+    available: yes
+    method: D
+    effort_h: 0.2
+    risk: low
+    note: "Text-only learning note with attribution and a source snapshot hash at learn/design-tool.md."
   material3:
     title: "Material Design 3 guidelines"
     publisher: Google
@@ -401,11 +431,11 @@ sources:
     url: https://github.com/google-research-datasets/uicrit
     licence: CC BY 4.0 (repo)
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: JSON + screenshots
-    items: "11,344 critiques on ~1,000 mobile screens"
+    items: "11430"   # real count at collection
     answers: "partial (critiques as labels)"
-    available: "yes (repo archived, read-only since Jan 2026)"
+    available: yes
     method: B
     effort_h: 1
     risk: med
@@ -493,9 +523,9 @@ sources:
     url: https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/
     licence: CC BY-NC-SA 4.0
     status: ship_nc
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML assignments
-    items: "12 assignments, no solutions"
+    items: "12 assignments, 19 lecture PDFs, 10 forms"   # real count at collection
     answers: no
     available: yes
     method: A
@@ -532,6 +562,36 @@ sources:
     effort_h: 1
     risk: med
     note: "Use as the template for our case format; few cases fit."
+  ee_customer_acquisition:
+    title: "Branding, Marketing & Customer Communication"
+    publisher: "Entrepreneurship Essentials"
+    url: https://www.entrepreneurshipessentials.com/read/m8-branding-marketing/
+    licence: CC BY 4.0
+    status: ship
+    verified_by: page
+    format: HTML
+    items: 1
+    answers: n/a
+    available: yes
+    method: D
+    effort_h: 0.2
+    risk: low
+    note: "Text-only learning note with attribution and a source snapshot hash at learn/getting-users.md."
+  ee_pitching:
+    title: "Storytelling & Persuasive Communication"
+    publisher: "Entrepreneurship Essentials"
+    url: https://www.entrepreneurshipessentials.com/read/m8-storytelling/
+    licence: CC BY 4.0
+    status: ship
+    verified_by: page
+    format: HTML
+    items: 1
+    answers: n/a
+    available: yes
+    method: D
+    effort_h: 0.2
+    risk: low
+    note: "Text-only learning note with attribution and a source snapshot hash at learn/pitching.md."
   yc_library:
     title: "YC Startup School and Startup Library"
     publisher: Y Combinator
@@ -635,8 +695,8 @@ sources:
   open_market_data:
     title: "Open figures for market sizing and Fermi reference values (World Bank Open Data, data.gov.in under GODL-India)"
     publisher: World Bank; Government of India
-    url: https://data.worldbank.org/
-    licence: "World Bank CC BY 4.0 (reported); GODL-India for data.gov.in (reported)"
+    url: https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators
+    licence: "WDI catalog lists CC BY 4.0 with the World Bank's additional terms; GODL-India for data.gov.in (reported)"
     status: verify
     verified_by: search
     format: CSV / API
@@ -646,7 +706,7 @@ sources:
     method: F
     effort_h: 3
     risk: med
-    note: "Each sizing or estimation item stores the figure, its table and year, so code can score within a tolerance band."
+    note: "On 2026-12-01 the WDI catalog licence and publisher terms were checked, and the World Bank API confirmed that all ten indicator IDs in the authored estimation notes belong to WDI. The notes record upstream providers. Provider-specific terms and the proposed data.gov.in collection are still pending. Publisher terms: https://datacatalog.worldbank.org/public-licenses#cc. Each sizing item stores the figure, its table and year for tolerance-based scoring."
 
   # ---------- UPSC ----------
   upsc_question_papers:
@@ -745,11 +805,11 @@ sources:
     url: https://prsindia.org/
     licence: CC BY 4.0
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML, PDF
-    items: "thousands of bill and policy summaries"
+    items: "26"   # real count at collection
     answers: n/a
-    available: yes
+    available: partial
     method: D
     effort_h: 4
     risk: med
@@ -866,7 +926,7 @@ sources:
     publisher: community site
     url: https://gateoverflow.in/
     licence: unclear (403)
-    status: link
+    status: not_usable   # share check failed: check 1: community site, not the rights holder
     verified_by: none
     format: HTML
     items: n/a
@@ -883,11 +943,11 @@ sources:
     url: https://hefferon.net/linearalgebra/
     licence: "GNU FDL or CC BY-SA 3.0 US, user's choice (hefferon.net/source.html)"
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: PDF + LaTeX source; worked answers to every exercise in a separate answer book
-    items: "several hundred exercises (not counted)"
+    items: "901"   # real count at collection
     answers: yes
-    available: yes
+    available: partial
     method: C
     effort_h: 1.5
     risk: low
@@ -898,9 +958,9 @@ sources:
     url: https://discrete.openmathbooks.org/
     licence: CC BY-NC-SA 4.0
     status: ship_nc
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML + PDF (PreTeXt)
-    items: "750+ exercises, many with solutions and hints"
+    items: "750+ exercises (row figure, not counted)"   # real count at collection
     answers: partial
     available: yes
     method: C
@@ -913,11 +973,11 @@ sources:
     url: https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/
     licence: CC BY-NC-SA 4.0
     status: ship_nc
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: PDF text, problem sets, exams
-    items: "text + problem sets (solutions not confirmed)"
+    items: "37"   # real count at collection
     answers: partial
-    available: yes
+    available: partial
     method: A
     effort_h: 2
     risk: low
@@ -928,9 +988,9 @@ sources:
     url: https://jeffe.cs.illinois.edu/teaching/algorithms/
     licence: "CC BY 4.0 (textbook); lecture notes CC BY-NC-SA 4.0"
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: PDF
-    items: "exercises per chapter, no official solutions"
+    items: "26"   # real count at collection
     answers: no
     available: yes
     method: C
@@ -943,9 +1003,9 @@ sources:
     url: https://opendatastructures.org/
     licence: CC BY 2.5 CA
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML + PDF, with code
-    items: "exercises per chapter (answers not confirmed)"
+    items: "~172 exercises"   # real count at collection
     answers: unknown
     available: yes
     method: C
@@ -958,9 +1018,9 @@ sources:
     url: https://onlinestatbook.com/
     licence: public domain (stated on the page)
     status: ship
-    verified_by: page
+    verified_by: page   # collected 2026-11-30
     format: HTML + PDF
-    items: "exercises per chapter (answers not confirmed)"
+    items: "19 exercise sections (692-page PDF)"   # real count at collection
     answers: unknown
     available: yes
     method: C
@@ -1031,7 +1091,7 @@ sources:
     url: null
     locator: "<institute-host>/… (private manifest)"
     licence: public pages; anonymised on load
-    status: link
+    status: not_usable   # share check failed: personal data of staff, no public URL
     verified_by: none
     format: HTML
     items: "research areas, open positions, courses taught"
@@ -1076,12 +1136,12 @@ gen:
   pitch_panel:       {cards: [pitching, mock_investor_round], items: "2 investor characters + 10 probe scripts", check: "M19: code checks the pitch covers the 6 required parts; quality stays Practised"}
   viva_briefs:       {cards: [design_tool, case_study, first_version], items: 12, check: "M8 viva question sets per artefact type; outside evidence counts after the viva (STU-04)"}
   sop_prompts:       {cards: [h_research_and_sop], items: 10, check: "SOP and paper-summary prompts; code checks structure and word limits; content kappa-gated"}
-  notes_estimation:     {cards: [q_estimation], items: "6 notes", check: "Fermi method notes we write; every figure cited to open_market_data"}
-  notes_market_making:  {cards: [q_market_making], items: "5 notes", check: "notes we write from the game's own rules (M20); no open course teaches this"}
+  notes_estimation:     {cards: [q_estimation], items: "6 notes", artifact: "bank/notes/estimation/", check: "Original Fermi method notes with attributed World Bank figures"}
+  notes_market_making:  {cards: [q_market_making], items: "5 notes", artifact: "bank/notes/market_making/", check: "Original notes from the game's own M20 rules"}
   notes_csat:           {cards: [u_csat], items: "8 notes", check: "reasoning and comprehension notes we write; numeracy reuses the quant notes"}
   notes_upsc_interview: {cards: [u_interview], items: "3 notes", check: "format notes from the official notification only; candidate reports labelled reported"}
-  notes_gate_aptitude:  {cards: [h_gate_cs], items: "4 notes", check: "general aptitude and engineering-maths notes we write; CS topics come from the seed"}
-  notes_ax:             {cards: [d_agent_experience], items: "5 notes", check: "agent-experience notes we write (capabilities, confirm and undo, failure and hand-off, uncertainty, conversation); cite PAIR and HAX as links, copy no text"}
+  notes_gate_aptitude:  {cards: [h_gate_cs], items: "4 notes", artifact: "bank/notes/gate_aptitude/", check: "Original general-aptitude notes with worked examples"}
+  notes_ax:             {cards: [d_agent_experience], items: "5 notes", artifact: "bank/notes/agent_experience/", check: "Original agent-experience notes with PAIR and HAX cited as reference links"}
 
 # Labelled sets that only people can make (for STU-03 kappa gates and planted lists).
 needs_a_person:
@@ -1119,16 +1179,16 @@ goals:
     size_days: 4
     cards:
       visual_hierarchy:    {state: existing, learn: [material3, govuk_design_system], prove: [planted_screens], studio: [M12], proof: known}
-      layout_spacing:      {state: existing, learn: [material3], prove: [planted_screens], studio: [M12], proof: code}
+      layout_spacing:      {state: existing, learn: [govuk_design_system, material3], prove: [planted_screens], studio: [M12], proof: code}
       colour_contrast:     {state: existing, learn: [wcag22], prove: [planted_screens, design_mcq], studio: [M12], proof: code}
       laws_of_ux:          {state: existing, learn: [laws_of_ux, nng_heuristics], prove: [design_mcq], proof: code}
       usability_testing:   {state: existing, learn: [govuk_service_manual_research, eighteenf_methods], prove: [research_plans, planted_screens], studio: [M13], proof: known}
       wireframing:         {state: existing, learn: [govuk_design_system], prove: [flows], studio: [M14], proof: code}
-      design_tool:         {state: existing, learn: [material3], prove: [viva_briefs], studio: [M8], proof: viva, note: "outside work in a design tool, confirmed by viva"}
+      design_tool:         {state: existing, learn: [penpot_vector_basics, material3], prove: [viva_briefs], studio: [M8], proof: viva, note: "outside work in a design tool, confirmed by viva"}
       case_study:          {state: existing, learn: [ocw_tech_comm, govuk_service_manual_research], links: [openstax_writing_guide], prove: [viva_briefs], studio: [M8], proof: kappa}
       design_critique:     {state: existing, learn: [nng_heuristics, uicrit], prove: [planted_screens], studio: [M13], proof: known, note: "recall vs the planted list; severity stays kappa-gated"}
       customer_interviews: {state: existing, learn: [govuk_service_manual_research], prove: [interview_scripts, sim_customers], studio: [M17], proof: known}
-      framing_a_problem:     {state: existing, learn: [eighteenf_methods], prove: [decision_cases], studio: [M18], proof: kappa}
+      framing_a_problem:     {state: existing, learn: [govuk_service_manual_research, eighteenf_methods], prove: [decision_cases], studio: [M18], proof: kappa}
       prototyping:         {state: existing, learn: [govuk_design_system], prove: [flows], studio: [M14], proof: code}
       d_ux_research:       {state: proposed, subskills: [planning, recruiting, synthesis, research ops], learn: [govuk_service_manual_research, eighteenf_methods], prove: [research_plans, design_mcq], proof: known}
       d_accessibility:     {state: proposed, subskills: [contrast, target size, focus order, error identification], learn: [wcag22, wai_easy_checks, act_rules], prove: [design_mcq, planted_screens], studio: [M12], proof: code}
@@ -1141,15 +1201,15 @@ goals:
     size_days: "3 to 4"
     cards:
       framing_a_problem:     {state: existing, learn: [ocw_15_390, steve_blank], links: [openstax_entrepreneurship], prove: [decision_cases], studio: [M18], proof: kappa}
-      customer_interviews: {state: existing, learn: [steve_blank, yc_library], prove: [interview_scripts, sim_customers], studio: [M17], proof: known}
+      customer_interviews: {state: existing, learn: [govuk_service_manual_research, steve_blank, yc_library], prove: [interview_scripts, sim_customers], studio: [M17], proof: known}
       picking_a_segment:     {state: existing, learn: [ocw_15_390], links: [openstax_entrepreneurship], prove: [sim_customers, decision_cases], proof: known}
       metrics:             {state: existing, learn: [yc_library, ocw_15_390], links: [openstax_entrepreneurship], prove: [numbers_cases], studio: [M16], proof: code}
       prioritising:        {state: existing, learn: [ocw_15_390], links: [openstax_entrepreneurship], prove: [numbers_cases, decision_cases], proof: code}
       prototyping:         {state: existing, learn: [govuk_design_system], prove: [flows], studio: [M14], proof: code}
       unit_economics:      {state: existing, subskills: [CAC, LTV, payback, runway, pricing], learn: [ocw_15_401, ocw_15_390], links: [openstax_principles_finance], prove: [numbers_cases], studio: [M16], proof: code}
-      getting_users:       {state: existing, learn: [paul_graham_essays, yc_library], prove: [numbers_cases], proof: code, note: "funnel and channel maths"}
-      pitching:            {state: existing, learn: [yc_library, cs183b], prove: [pitch_panel], studio: [M19], proof: kappa, note: "Practised only by design"}
-      first_version:       {state: existing, learn: [yc_library], prove: [viva_briefs], studio: [M8], proof: viva}
+      getting_users:       {state: existing, learn: [ee_customer_acquisition, paul_graham_essays, yc_library], prove: [numbers_cases], proof: code, note: "funnel and channel maths"}
+      pitching:            {state: existing, learn: [ee_pitching, yc_library, cs183b], prove: [pitch_panel], studio: [M19], proof: kappa, note: "Practised only by design"}
+      first_version:       {state: existing, learn: [govuk_making_prototypes, yc_library], prove: [viva_briefs], studio: [M8], proof: viva}
       mock_investor_round: {state: existing, learn: [yc_library], prove: [pitch_panel], studio: [M19], proof: kappa}
       f_market_sizing:     {state: proposed, subskills: [top-down, bottom-up, TAM SAM SOM], learn: [ocw_15_390, open_market_data, notes_estimation], links: [openstax_entrepreneurship], prove: [fam_estimation, numbers_cases], studio: [M16], proof: code}
     mock: {name: "Founder day", spec: "15-min numbers case, hidden-fact customer interview, 3-min pitch", from: [numbers_cases, sim_customers]}
@@ -1190,8 +1250,8 @@ verdict:
 # Per goal, computed by check_map.py (sources and specs can be shared between goals, so rows overlap).
 budget:
   quant:          {collect_h: 17.7, gen_items: 435, person_items: 0,   size_days: 3}
-  designer:       {collect_h: 17.1, gen_items: 242, person_items: 92,  size_days: 4}
-  founder:        {collect_h: 13.6, gen_items: 182, person_items: 70,  size_days: "3 to 4"}
+  designer:       {collect_h: 17.3, gen_items: 242, person_items: 92,  size_days: 4}
+  founder:        {collect_h: 16.2, gen_items: 182, person_items: 70,  size_days: "3 to 4"}
   upsc:           {collect_h: 18.0, gen_items: 555, person_items: 100, size_days: 3}
   higher_studies: {collect_h: 19.2, gen_items: 125, person_items: 50,  size_days: 3}
 fit_before_6_dec: >-
@@ -1202,8 +1262,8 @@ fit_before_6_dec: >-
   Practised either way, so no verdict changes.
 
 totals:
-  sources: 68
-  by_status: {ship: 12, ship_nc: 7, verify: 14, link: 32, not_usable: 3}
+  sources: 72
+  by_status: {ship: 16, ship_nc: 7, verify: 14, link: 29, not_usable: 6}
   gen_items: "1,397 fixed items, plus 30 notes we write, the mental-maths generator, the market-making engine, 3 quant forms and 3 GATE forms"
   needs_a_person: "312 labels or checks; 0 permission asks"
   missing: "0 cards without a learn source and a prove source or spec. 14 sources are verify (not downloadable until a person reads the licence). 10 card entries have only viva or rubric proof by design (they count as Practised): designer design_tool, case_study, framing_a_problem; founder framing_a_problem, pitching, first_version, mock_investor_round; upsc u_mains_writing, u_interview; higher_studies h_research_and_sop"

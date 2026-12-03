@@ -2,6 +2,7 @@ from collections import Counter
 from dataclasses import replace
 from fractions import Fraction
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -9,6 +10,7 @@ import pytest
 from kg import release
 from prototype.api import grading
 
+from bank.scripts.framing_cases.check import load_cases, reference_answer
 from bank.mocks.bands import advanced_allowed, band_of, band_receipts, level_policy
 from bank.mocks.build import _grade_item, _match, build_form, grade_form, load_blueprint
 from bank.mocks.supply import BLUEPRINTS, Item, _blocked_ids, _item, load_supply
@@ -62,13 +64,56 @@ def test_release_forms(supply):
                 qid = row["id"]
                 assert qid not in seen
                 seen.add(qid)
-                item = supply.items[qid]
-                assert item.key.gradable
-                assert row["format"] == item.format
-                assert set(row) == {"id", "slot", "format", "band", "topic", "marks", "negative"}
+                fields = {"id", "slot", "format", "band", "topic", "marks", "negative"}
+                if goal == "goal_designer":
+                    fields |= {"goal_ids", "skill_ids"}
+                    assert row["goal_ids"] == [goal] and row["skill_ids"]
+                assert set(row) == fields
+                if section["modality"] != "framing":
+                    item = supply.items[qid]
+                    assert item.key.gradable
+                    assert row["format"] == item.format
                 rule = slots[row["slot"] - 1]
                 assert row["format"] in rule["formats"] and row["marks"] == rule["marks"]
-                assert Fraction(row["negative"]) == Fraction(rule["negative_fraction_by_format"][item.format]) * row["marks"]
+                assert Fraction(row["negative"]) == Fraction(rule["negative_fraction_by_format"][row["format"]]) * row["marks"]
+
+
+def test_canvas_blueprints_reference_goal_linked_tasks():
+    registry = Path(__file__).resolve().parents[1] / "scripts" / "design_ranges" / "tasks.json"
+    tasks = {task["id"]: task for task in json.loads(registry.read_text(encoding="utf-8"))}
+    for path in sorted(BLUEPRINTS.glob("goal_*.json")):
+        declarations = load_blueprint(path.stem).get("canvas_range_checks", [])
+        if path.stem == "goal_designer":
+            assert declarations
+        seen = set()
+        for entry in declarations:
+            task_id = entry["id"]
+            assert task_id in tasks and task_id not in seen
+            assert tasks[task_id]["skill_ids"] and path.stem in tasks[task_id]["goal_ids"]
+            assert type(entry["marks"]) is int and entry["marks"] > 0
+            seen.add(task_id)
+
+
+@pytest.mark.parametrize("seed", range(3))
+def test_designer_mock_scores_quick_checks_and_framing(supply, seed):
+    goal = "goal_designer"
+    form = build_form(goal, seed, supply)
+    assert form["status"] == "full" and form["short_slots"] == []
+    quick, framing = form["sections"]
+    assert Counter(row["band"] for row in quick["items"]) == {"medium": 6, "hard": 6}
+    assert all(row["id"].startswith("g_quick_fd_") and row["format"] == "mcq" for row in quick["items"])
+    prompt = framing["case"]
+    assert "answer_key" not in prompt and prompt["practice"]["scored"] is False
+    assert prompt["goal_ids"] == [goal]
+    case = next(case for case in load_cases() if case["id"] == prompt["id"])
+    reference = reference_answer(case)
+    responses = {row["id"]: next(iter(supply.items[row["id"]].key.correct)) for row in quick["items"]}
+    responses.update({row["id"]: reference[row["format"]] for row in framing["items"]})
+    assert len(responses) == form["max_marks"] == 15
+    assert grade_form(goal, seed, supply, responses)["marks"] == "15"
+    assert grade_form(goal, seed, supply, {})["marks"] == "0"
+    responses[framing["items"][-1]["id"]] = "Free-text rewrite"
+    assert grade_form(goal, seed, supply, responses)["marks"] == "14"
 
 
 def test_gate_pattern_and_quant_sprint(supply):
@@ -137,11 +182,12 @@ def test_policy_and_distinct_support(supply):
 
 
 def test_eligibility_and_explicit_tolerance(tmp_path):
-    for name, qid in (("held_generated_items", "held"), ("g3_serving_quarantine", "g3"),
-                      ("served_completeness_quarantine", "missing")):
+    for name, qid in (("held_generated_items", "held"), ("g3_serving_quarantine", "g3")):
         (tmp_path / f"{name}.json").write_text(json.dumps({"ids": [qid]}))
+    (tmp_path / "served_completeness_quarantine.json").write_text(
+        json.dumps({"groups": [{"ids": ["missing"]}, {"ids": ["missing", "another"]}]}))
     assert _blocked_ids(tmp_path, {"g3_receipts": {"quarantined_item_ids": ["manifest"]}}) == {
-        "held", "g3", "missing", "manifest"}
+        "held", "g3", "missing", "another", "manifest"}
     assert _item({"format": "numeric"}, {"answer": "1; 2"}, 5, {}) is None
     item = _item({"format": "numeric"}, {"answer": "100"}, 5, {"tolerance": 0.1})
     assert _grade_item(item, "100.1")

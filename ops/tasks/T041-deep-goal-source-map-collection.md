@@ -2,17 +2,18 @@
 id: T041
 type: task
 owner: tech-3
-status: open
+status: superseded
+superseded_by: [T124]
 stream: 3
 feeds: [4, 1, 2]
 assigned_by: product-lead
 priority: high
 links: [R-378, KG-07, KG-09, T034, T040, T035, Q-HOST]
-updated: 2026-11-29
+updated: 2026-12-01
 ---
 # T041: Collect the deep-goal sources from the map
 
-> **Product decision, 2026-12-03:** All data for the final product knowledge graph has already been obtained. No further data collection is planned. Do not block deep-goal work on T124, a new approved source list, or the collection and hand-off steps below. Use the data already available, retaining applicable source, licence and privacy restrictions. The original collection plan below is historical.
+> **Superseded on 2 Dec 2026 by [T124](T124-one-source-path-with-rights-checked.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** Quant, Designer, Founder, UPSC and higher studies need learn notes, graded proof and goal-format mocks (`docs/prd_v2/03g-studio-and-deep-goals.md` §4, `docs/prd_v2/02-scope-and-students.md` §2.3 depth rule). The map of what to collect, card by card, is `docs/sources/deep-goals/source-map.yaml`. Nothing in it has been downloaded yet. This task collects it, so that T034 can load it.
 
@@ -76,3 +77,15 @@ T034 loads them into the goal graphs (its steps 7 to 11) and builds the GEN fami
 - campus data (T034 step 13);
 - the planner;
 - new-course processing (on hold).
+
+## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — source-use decisions, independent of private-fetch blockers
+
+**Licence-aware deep-goal source collection**
+
+**Rows:** R-378. **Owner:** tech-3; product lead resolves disputed licence uses, tech-1 loads legally usable material.
+- Goal/boundary: every frozen card has lawful learn/prove/mock or a generation spec. Reuse source-map check passed at `038f7c7b`; mapping is not collection or licence authorization. Respect link-only and no permission asks per Nov 29; treat noncommercial restrictions against engineering's commercial-use gate as unresolved for redistribution. No non-notes external payload, including derivatives, embeddings and batch gates unless allowed by the stricter policy.
+- Paths/base: `docs/sources/*`; T009 source registry, T004 OCR follow-up, T033 citations; T034 consumes versioned manifest. No new network fetch approved here.
+- Check B→S: `python docs/sources/deep-goals/check_map.py` plus inspect `coverage.md` per card. Verify source-use decisions for display, local grade, remote generate/embed and ship (or explicit prohibited); planted link-only/verify/restricted marker absent from ship and fake provider captures. Run anonymity check on tracked and uncompressed exports.
+- Handoff: Data. Licensed/link-only/unavailable mapping with named code specs, masked hashes and caveats. Fallback: generate original synthetic specs or preserve official source links without copying content.

@@ -3,7 +3,8 @@
 Called by `uv run --project kb python kg/build.py --load [--reset]` after every build check has passed.
 - Fills the kg_* tables only when they are empty, so admin edits survive a restart; --reset empties and reloads them.
 - One transaction: a failed load leaves the database as it was.
-- Text (question, note, answers) comes from work/06_text/ when it exists; without it the text columns stay empty.
+- Text (question, note, answers) comes from work/06_text/ when it exists, with the packaged extraction available
+  for a clean checkout.
 - Difficulty is the 1 to 10 rank of the model rating in work/10_difficulty/ratings.json (pipeline/DIFFICULTY.md);
   questions with no rating (stems) get none.
 """
@@ -29,7 +30,19 @@ TEXT = WORK / "06_text"
 
 def _text(name):
     p = TEXT / f"{name}.json"
-    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    if p.exists():
+        return json.loads(p.read_text(encoding="utf-8"))
+    table, id_field, value_field = {
+        "questions": ("kg_questions", "id", "question_text"),
+        "notes": ("kg_notes", "id", "note_text"),
+        "answers": ("kg_answers", "question_id", None),
+    }[name]
+    return {row[id_field]: row[value_field] if value_field else row for row in _packaged_rows(table)}
+
+
+def _packaged_rows(table, *, shared=True):
+    graphs = ("common", GRAPH) if shared and GRAPH in ("cs", "me", "econ") else (GRAPH,)
+    return [row for graph in graphs for row in _json(SEED / graph / f"{table}.json")]
 
 
 def difficulty_ranks(ratings, levels=10):
@@ -237,10 +250,14 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
             raise ValueError("Recovered note text is missing from the seed")
     # The raw CS build includes common; load() filters rows already loaded there.
     bank = bank_items(include_common=GRAPH == "cs")
-    hint = hints()
+    hint = {r["question_id"]: (r["nudge"], r["step"]) for r in _packaged_rows("kg_hints")}
+    hint.update(hints())
     # generated items carry their raw score on the same 4-part rubric as the model ratings, so they rank on one scale
-    diff = frozen_ranks({**ratings(), **{it["id"]: it["difficulty_raw"] for it in bank}})
+    diff = frozen_ranks({**ratings(), **{it["id"]: it["difficulty_raw"] for it in bank}},
+                        include_unrated=not (WORK / "10_difficulty" / "ratings.json").exists())
     aliases = skill_aliases()
+    source_sha = {s["id"]: s["sha256"] for s in sources}
+    published_year = {(r["question_id"], r["sha256"]): r["year"] for r in _packaged_rows("kg_question_sources")}
 
     # origin (D016): internal or external on every node except skills and goals (None)
     ext_course = {c["course_id"] for c in courses if c.get("origin") == "external"}
@@ -274,7 +291,10 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
             nodes.append((q["id"], "question", "internal"))
             questions_r.append((q["id"], "question", q["source_kind"], q["format"], qtext.get(q["id"]), diff.get(q["id"]), q.get("stem")))
             if q["source_kind"] != "derived":
-                qsources_r.append((q["id"], q["from_source"], q.get("exam"), q.get("year"), q.get("number"),
+                year = q.get("year")
+                if year is None:
+                    year = published_year.get((q["id"], source_sha[q["from_source"]]))
+                qsources_r.append((q["id"], q["from_source"], q.get("exam"), year, q.get("number"),
                                    q.get("marks"), q.get("paper_marks")))
             a = answers.get(q["id"])
             if a and a.get("answer") is not None:
@@ -319,7 +339,8 @@ def rows(courses, graph, programs, sources, qfiles, nfiles, goals):
     xsources = ext_sources(ROOT)
     sha_of = {s["id"]: s["sha256"] for s in xsources}
     rp = WORK / "ext" / "06_text" / "resources.json"  # outside 06_text: link.py rewrites that folder
-    rtext = json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else {}
+    rtext = (json.loads(rp.read_text(encoding="utf-8")) if rp.exists() else
+             {r["id"]: r["summary"] for r in _packaged_rows("kg_resources")})
     resources_r = []
     for f in load_resources(ROOT).values():
         c = f["course"]
@@ -384,9 +405,14 @@ def load(conn, data, sources, reset=False, *, commit=True):
         data = {k: v if k in ("documents", "slots") else [r for r in v if not (r[0] in have and r[1] in have)] if k == "edges"
                 else [r for r in v if r[0] not in have] for k, v in data.items()}
     # documents: add only the missing ones, never change an existing row (stream 3 owns the table)
-    with conn.cursor() as cur:
-        cur.executemany("INSERT INTO documents (sha256, title, doc_type, course_code, page_count, bucket)"
-                        " VALUES (%s, %s, %s, %s, %s, 'kg_seed') ON CONFLICT (sha256) DO NOTHING", data["documents"])
+    published = {r["sha256"]: r for r in _packaged_rows("documents")}
+    documents = [
+        {**published.get(sha, {}), "sha256": sha, "title": title, "doc_type": kind, "course_code": course,
+         "page_count": pages or published.get(sha, {}).get("page_count", pages), "bucket": "kg_seed"}
+        for sha, title, kind, course, pages in data["documents"]
+    ]
+    cols = SEED_TABLES[0][2].split(", ")
+    _load_block(conn, [("documents", cols, json.dumps(documents), len(documents))])
     doc = dict(conn.execute("SELECT sha256, id FROM documents WHERE sha256 = ANY(%s)",
                             ([d[0] for d in data["documents"]],)).fetchall())
     doc_of = {s["id"]: doc[s["sha256"]] for s in sources}
@@ -417,9 +443,19 @@ def load(conn, data, sources, reset=False, *, commit=True):
     copy("kg_resources", ("id", "name", "role", "ord", "url", "licence", "document_id", "solution_sha256", "summary", "duration_s", "nc", "attribution"),
          [(*r[:6], by_sha.get(r[6]), *r[7:]) for r in data.get("resources", [])])
     copy("kg_edges", ("src", "dst", "type", "w"), data["edges"])
-    if WORK.parent.is_dir():  # page-level parts of grouped notes (kg/note_parts.py), from the pipeline's chunk folders
+    if any(WORK.parent.glob("*/04_chunks")):
         from note_parts import fill
         fill(conn, WORK.parent, [GRAPH])
+    else:
+        published_notes = {r["id"]: (r["sha256"], r["pages"], r["note_text"])
+                           for r in _packaged_rows("kg_notes", shared=False)}
+        sha_by_source = {s["id"]: s["sha256"] for s in sources}
+        unchanged = {nid for nid, _, source, pages, txt in data["notes"]
+                     if txt and published_notes.get(nid) == (sha_by_source[source], pages, txt)}
+        copy("kg_note_parts", ("note_id", "ord", "pages", "part_text"), [
+            (r["note_id"], r["ord"], r["pages"], r["part_text"])
+            for r in _packaged_rows("kg_note_parts", shared=False) if r["note_id"] in unchanged
+        ])
     if commit:
         conn.commit()
     return {k: len(v) for k, v in data.items()}
@@ -700,11 +736,11 @@ def _load_priority_items(conn, path, families, new_ids, version):
 
 
 def apply_g3_quarantine(conn):
-    """Disable current key disputes and retain the legacy v33-to-v34 trust upgrade."""
+    """Apply serving quarantines and retain the legacy v33-to-v34 trust upgrade."""
     import release
 
     # All ordinary serving paths already use needs_figure as their displayability guard.
-    serving = sorted(release.g3_serving_quarantine())
+    serving = sorted(release.serving_quarantine())
     conn.execute(
         """UPDATE kg_questions SET trust = 'proposed', needs_figure = true
            WHERE id = ANY(%s) AND (trust <> 'proposed' OR NOT needs_figure)""",
@@ -777,10 +813,11 @@ def apply_pyq_review(conn, path=SEED):
     verified = set(current["g3_receipts"]["prompt_bound_item_ids"])
     context = set(current["context_reviewed_item_ids"])
     review = verified | context
+    quarantined = release.serving_quarantine()
     changed = 0
     for graph in SEED_ORDER:
         questions = {q["id"]: q for q in release.read(graph, "kg_questions", path)}
-        ids = review & questions.keys()
+        ids = (review & questions.keys()) - quarantined
         if not ids:
             continue
         answers = {a["question_id"]: a for a in release.read(graph, "kg_answers", path)}
@@ -920,6 +957,7 @@ def apply_t123_pyq_repairs(conn, path=SEED):
     repairs = _json(HERE / "gates" / "pyq_repairs_t123.json")
     if not repairs:
         return
+    quarantined = release.serving_quarantine()
     rows = conn.execute(
         """SELECT q.id, n.graph, q.format, q.question_text, s.question_text,
                   q.needs_figure, a.answer, a.options
@@ -929,7 +967,7 @@ def apply_t123_pyq_repairs(conn, path=SEED):
            WHERE q.id = ANY(%s) AND q.bank_version <= 41 AND q.source = 'pyq'
              AND q.kind = 'question'
            ORDER BY q.id FOR UPDATE OF q, a""",
-        (sorted(repairs.keys() - release.g3_serving_quarantine()),),
+        (sorted(repairs),),
     ).fetchall()
     if not rows or not path.is_dir():
         return
@@ -942,6 +980,12 @@ def apply_t123_pyq_repairs(conn, path=SEED):
                for row in release.read(graph, "kg_answer_grading", path)}
     for item, graph, fmt, question_text, stem_text, needs_figure, answer, options in rows:
         evidence = repairs[item]
+        if item in quarantined:
+            # A historical key normalization can update a held row in place.
+            # Require the serving guard and leave its format and hold intact.
+            if (not needs_figure or evidence["kind"] != "key_normalization"
+                    or evidence["before"]["format"] != evidence["after"]["format"]):
+                continue
         if graph != evidence["graph"] or not conn.execute(
             """SELECT 1 FROM kg_question_sources s JOIN documents d ON d.id = s.document_id
                WHERE s.question_id = %s AND d.sha256 = %s AND s.number = %s""",
@@ -1045,7 +1089,7 @@ def stamp(conn, graphs, path=SEED):
         version = None
     raw = {it["id"]: it["difficulty_raw"] for p in sorted(BANK.glob("*.jsonl"))
            for it in map(json.loads, p.read_text(encoding="utf-8").splitlines())}
-    quarantined = release.g3_serving_quarantine()
+    quarantined = release.serving_quarantine()
     found = [(tier, "needs_figure" in fails or q["id"] in quarantined, version, raw.get(q["id"]), q["id"])
              for g in graphs for q, fails, _, _, tier in release.judge(g, path)]
     with conn.cursor() as cur:

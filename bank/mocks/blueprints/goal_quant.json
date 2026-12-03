@@ -129,7 +129,8 @@
               "x_distributions_normal_bernoulli_poisson"
             ],
             "id_prefixes": [
-              "g_probability_"
+              "g_probability_",
+              "g_quick_probdist_"
             ]
           },
           "source": "docs/prd_v2/03g-studio-and-deep-goals.md:72",

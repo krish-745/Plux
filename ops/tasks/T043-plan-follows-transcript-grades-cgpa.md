@@ -2,7 +2,8 @@
 id: T043
 type: task
 owner: tech-2
-status: open
+status: superseded
+superseded_by: [T133]
 stream: 5
 feeds: [2, 1, 7]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [T037, T033, T044, JDG-04, JDG-17]
 updated: 2026-12-01
 ---
 # T043: The plan changes with the student's transcript: course grades, CGPA, time and weights
+
+> **Superseded on 2 Dec 2026 by [T133](T133-a-grade-is-not-mastery.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why:** a student gives us a transcript. Today PRD v2 uses grades in two small places only: a CGPA floor the plan must respect (`08` T3) and a grade that moves a skill's starting estimate (`04e` §2, `config.py`). It says nothing about a low grade in one course changing the time, order or weight of that course or its dependants in the semester plan. The PRD marks the 3-semester replan as not built (`02` §2.6, T037 step 2). This task closes that gap.
 
@@ -30,3 +33,17 @@ updated: 2026-12-01
 - No rule reads a grade as proof: a grade never moves a card to Proven.
 
 **Not in scope:** minors and seat allocation (T044), the 3-semester simulator itself (T037 step 2; this task uses its output when it lands).
+
+**Note (tech-2, 2026-12-01):** rules, study-time lever and twin checks on `wbs/5.5-t043-grade-rules` (11 planner tests). Open, outside stream 5: `app/graph/store.py: mastered_skills` treats a grade of 0.7 or more as mastered, and `app/planner/problem.py:197` then prunes the course as tested out. That breaks this task's bar "a grade never moves a card to Proven". Needs the tech lead (app/graph owner). Twins use the seed student stu-a, not the cohort.
+
+## PRD v2 delivery check
+
+**Delivery prerequisites and decisions** — [T054](T054-contracts-freeze-and-daily-integration.md) pin, [T014](T014-half-credits-in-plan-schema.md) half-credit and [T033](T033-minors-rules-online-credit.md)/[T044](T044-minors-cpi-eligibility-and-seats.md) where authoritative rules apply
+
+**Transcript-aware planning and CPI runway**
+
+**Rows:** R-142. **Owner:** tech-2; tech lead approves academic math, tech-pm verifies.
+- Goal/boundary: a low prerequisite grade may increase prep, not undo credit; target CPI shows required SPI or unreachable; rules and arithmetic in code. Reuse student profile update, T014 half-credit check and T043 twins.
+- Paths/base: `app/planner/*`, `app/validator/*` or actual prototype-1 engine agreed in T054, no status/UI edits. T033 verified rules and T044 applicability; T072 consumes runway.
+- Check S: same transcript except each grade/CPI boundary, remaining credits and hours; verify lower grade adds relevant prep and higher doesn't add remediation. Check half-credit exact reconstruction, repeated/failed course no duplicate credit, missing CPI distinct from zero, impossible target does not announce a valid route. Use a hand-computed tiny term example and independently verify output.
+- Handoff: Personalisation. Typed runway and grade/credit provenance for T056/T072. Fallback: controlled arithmetic replay without official rule claims.

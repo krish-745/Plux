@@ -760,13 +760,31 @@ class World:
             p = self.profile(sid)
             before = p.model_copy(deep=True)
             batched = ("set_placement", "record_assessment", "undo_assessment", "set_exam_date")
+            ordered_goal = kind == "change_goal" and "goal_ids" in payload
             try:
                 if kind == "reject_course":
                     out = self.buddy.reject_course(sid, str(payload["code"]))
                 elif kind == "restore_course":
                     out = self.buddy.restore_course(sid, str(payload["code"]))
                 elif kind == "change_goal":
-                    out = self.buddy.change_goal(sid, str(payload["goal_id"]), require_route=True)
+                    goal_id = str(payload["goal_id"])
+                    if ordered_goal:
+                        with self.store.write_batch():
+                            if goal_id == p.goal_id:
+                                out = {"changed": False, "version": self.latest(sid)[0]}
+                            else:
+                                out = self.buddy.change_goal(sid, goal_id, require_route=True)
+                            if "error" not in out and p.goal_ids == payload.get("if_goal_ids", p.goal_ids):
+                                current = self.profile(sid)
+                                if current.goal_ids != payload["goal_ids"]:
+                                    self.store.update_profile(current.model_copy(update={"goal_ids": payload["goal_ids"]}))
+                    else:
+                        out = self.buddy.change_goal(sid, goal_id, require_route=True)
+                elif kind == "set_interests":
+                    with self.store.write_batch():
+                        if p.interests != payload["micro_ids"]:
+                            self.store.update_profile(p.model_copy(update={"interests": payload["micro_ids"]}))
+                        out = self.buddy.reorder_week(sid)
                 elif kind == "choose_option":
                     out = self.buddy.choose_option(sid, str(payload["choice"]), payload.get("topic"))
                 elif kind == "clear_option":
@@ -798,7 +816,7 @@ class World:
                 else:
                     raise KeyError(f"unknown change {kind}")
             except (PlanInvalid, ValueError, KeyError, macro.RulesInfeasible, macro.PlanningTimeout) as e:
-                if kind not in batched and kind != "set_hours":
+                if kind not in batched and kind not in ("set_hours", "set_interests") and not ordered_goal:
                     self.store.update_profile(before)  # older changes roll back the profile here
                 if isinstance(e, (macro.RulesInfeasible, macro.PlanningTimeout)):
                     return self._refused(planning_answer(e))
@@ -1011,6 +1029,11 @@ def _plain(out: dict) -> dict:
 
 _world: World | None = None
 _world_lock = threading.Lock()
+
+
+def current_world() -> World | None:
+    """Return the running engine without starting it or seeding its store."""
+    return _world
 
 
 def world() -> World:
