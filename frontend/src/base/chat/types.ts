@@ -33,8 +33,22 @@ export type Answer =
   | { steps: Record<string, { picks: string[]; own?: string }> }
 
 /** Cards Plux can put in the conversation. Each one draws itself from its args (cards.tsx). */
-export type ToolName = 'ask' | 'steps' | 'progress' | 'summary' | 'did'
+export type ToolName = 'ask' | 'calls' | 'steps' | 'progress' | 'summary' | 'did'
 
+/** One thing Plux looks at or does. `fails` makes the first try fail (Retry brings it back); `asks` waits for Allow. */
+export type Call = {
+  id: string
+  icon: string
+  /** While it runs: "Reading your courses". */
+  doing: string
+  /** Once it's done: "Read your courses". */
+  done: string
+  /** What it found: "5 courses". */
+  meta?: string
+  ms: number
+  fails?: { title: string; why: string }
+  asks?: { title: string; note: string; no: string }
+}
 export type ToolPart = { type: 'tool'; id: string; name: ToolName; args: Record<string, unknown>; result?: unknown }
 export type TextPart = { type: 'text'; text: string }
 export type Part = TextPart | ToolPart

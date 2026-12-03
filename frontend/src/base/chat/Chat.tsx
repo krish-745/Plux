@@ -8,12 +8,12 @@
  *     <ChatThread placeholder="Reply to Plux" empty="Ask about anything on the page." />
  *   </ChatProvider>
  */
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ActionBarPrimitive, AttachmentPrimitive, ComposerPrimitive, MessagePrimitive, SuggestionPrimitive, ThreadPrimitive, useAuiState } from '@assistant-ui/react'
 import Icon, { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { GlassSwap } from '@/base/glass/glass-layer'
-import { canGather, gatherPage } from '@/base/glass/glass-gather'
+import { GlassButton } from '@/base/glass'
 import { AskBody, type Foot } from './Ask'
 import { TOOL_CARDS, ToolFallback } from './cards'
 import { useChat } from './runtime'
@@ -28,13 +28,13 @@ export const OUT_MS = 140
 
 export function ChatThread({ placeholder = 'Reply to Plux', empty, className }: { placeholder?: string; empty?: ReactNode; className?: string }) {
   return (
-    <ThreadPrimitive.Root className={cx('ch', className)}>
-      <ThreadPrimitive.Viewport className="ch-log" aria-label="Conversation with Plux">
-        <ThreadPrimitive.Empty>{empty && <p className="ch-empty">{empty}</p>}</ThreadPrimitive.Empty>
+    <ThreadPrimitive.Root className={cx('cht', className)}>
+      <ThreadPrimitive.Viewport className="cht-log" aria-label="Conversation with Plux">
+        <ThreadPrimitive.Empty>{empty && <p className="cht-empty">{empty}</p>}</ThreadPrimitive.Empty>
         <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage, UserEditComposer: EditComposer }} />
         <Typing />
       </ThreadPrimitive.Viewport>
-      <div className="ch-foot-area">
+      <div className="cht-foot-area">
         <Suggestions />
         <Dock placeholder={placeholder} />
       </div>
@@ -47,9 +47,9 @@ function Typing() {
   const { typing } = useChat()
   if (!typing) return null
   return (
-    <div className="ch-msg ch-a ch-typing" role="status" aria-label="Plux is writing">
-      <MascotIcon size={22} className="ch-face" />
-      <span className="ch-dots" aria-hidden="true">
+    <div className="cht-msg cht-a cht-typing" role="status" aria-label="Plux is writing">
+      <MascotIcon size={22} className="cht-face" />
+      <span className="cht-dots" aria-hidden="true">
         <i />
         <i />
         <i />
@@ -60,13 +60,13 @@ function Typing() {
 
 function UserMessage() {
   return (
-    <MessagePrimitive.Root className="ch-msg ch-u">
+    <MessagePrimitive.Root className="cht-msg cht-u">
       <MessagePrimitive.Attachments components={{ Attachment: FileChip }} />
-      <div className="ch-bubble">
+      <div className="cht-bubble">
         <MessagePrimitive.Parts components={{ Text: TextPart }} />
       </div>
-      <ActionBarPrimitive.Root className="ch-acts" hideWhenRunning autohide="always">
-        <ActionBarPrimitive.Edit className="ch-act" aria-label="Edit">
+      <ActionBarPrimitive.Root className="cht-acts" hideWhenRunning autohide="always">
+        <ActionBarPrimitive.Edit className="cht-act" aria-label="Edit">
           <Icon name="pen" size={14} />
           <span>Edit</span>
         </ActionBarPrimitive.Edit>
@@ -77,15 +77,15 @@ function UserMessage() {
 
 function AssistantMessage() {
   return (
-    <MessagePrimitive.Root className="ch-msg ch-a">
-      <MascotIcon size={22} className="ch-face" />
-      <div className="ch-a-body">
-        <MessagePrimitive.Parts components={{ Text: TextPart, tools: { by_name: TOOL_CARDS, Fallback: ToolFallback } }} />
-        <ActionBarPrimitive.Root className="ch-acts" hideWhenRunning autohide="not-last">
-          <ActionBarPrimitive.Copy className="ch-act" aria-label="Copy">
+    <MessagePrimitive.Root className="cht-msg cht-a">
+      <MascotIcon size={22} className="cht-face" />
+      <div className="cht-a-body">
+        <MessagePrimitive.Parts components={{ Text: SaidPart, tools: { by_name: TOOL_CARDS, Fallback: ToolFallback } }} />
+        <ActionBarPrimitive.Root className="cht-acts" hideWhenRunning autohide="not-last">
+          <ActionBarPrimitive.Copy className="cht-act" aria-label="Copy">
             <CopyLabel />
           </ActionBarPrimitive.Copy>
-          <ActionBarPrimitive.Reload className="ch-act" aria-label="Try again">
+          <ActionBarPrimitive.Reload className="cht-act" aria-label="Try again">
             <Icon name="cycle" size={14} />
             <span>Again</span>
           </ActionBarPrimitive.Reload>
@@ -109,7 +109,27 @@ function CopyLabel() {
 }
 
 function TextPart({ text }: { text: string }) {
-  return <p className="ch-text">{text}</p>
+  return <p className="cht-text">{text}</p>
+}
+
+/** Plux's words arrive a word at a time, each out of a soft blur. Screen readers get the line whole. */
+function SaidPart({ text }: { text: string }) {
+  const words = text.split(/(\s+)/)
+  let n = 0
+  return (
+    <p className="cht-text cht-said">
+      <span className="tw:sr-only">{text}</span>
+      {words.map((w, i) =>
+        /^\s+$/.test(w) ? (
+          w
+        ) : (
+          <span key={i} aria-hidden="true" style={{ '--w': n++ } as CSSProperties}>
+            {w}
+          </span>
+        )
+      )}
+    </p>
+  )
 }
 
 /** A file on a sent message. */
@@ -125,13 +145,13 @@ function ComposerFile() {
 function FileBody({ removable }: { removable: boolean }) {
   const kind = useAuiState((s) => s.attachment.type)
   return (
-    <AttachmentPrimitive.Root className="ch-file">
+    <AttachmentPrimitive.Root className="cht-file">
       <Icon name={kind === 'image' ? 'camera' : 'notes'} size={16} />
-      <span className="ch-file-name">
+      <span className="cht-file-name">
         <AttachmentPrimitive.Name />
       </span>
       {removable && (
-        <AttachmentPrimitive.Remove className="ch-file-x" aria-label="Remove file">
+        <AttachmentPrimitive.Remove className="cht-file-x" aria-label="Remove file">
           <Icon name="close" size={12} />
         </AttachmentPrimitive.Remove>
       )}
@@ -143,7 +163,7 @@ function Suggestions() {
   const { ask, running } = useChat()
   if (ask || running) return null
   return (
-    <div className="ch-suggest">
+    <div className="cht-suggest">
       <ThreadPrimitive.Suggestions components={{ Suggestion: SuggestionChip }} />
     </div>
   )
@@ -151,7 +171,7 @@ function Suggestions() {
 
 function SuggestionChip() {
   return (
-    <SuggestionPrimitive.Trigger send className="pill small ch-suggestion">
+    <SuggestionPrimitive.Trigger send className="pill small cht-suggestion">
       <SuggestionPrimitive.Title />
     </SuggestionPrimitive.Trigger>
   )
@@ -159,12 +179,12 @@ function SuggestionChip() {
 
 function EditComposer() {
   return (
-    <ComposerPrimitive.Root className="ch-msg ch-u ch-edit">
-      <label className="mv-sr" htmlFor="ch-edit-input">
+    <ComposerPrimitive.Root className="cht-msg cht-u cht-edit">
+      <label className="mv-sr" htmlFor="cht-edit-input">
         Edit your message
       </label>
-      <ComposerPrimitive.Input id="ch-edit-input" className="ch-edit-input" autoFocus />
-      <div className="ch-edit-acts">
+      <ComposerPrimitive.Input id="cht-edit-input" className="cht-edit-input" autoFocus />
+      <div className="cht-edit-acts">
         <ComposerPrimitive.Cancel className="pill small ghosted">Cancel</ComposerPrimitive.Cancel>
         <ComposerPrimitive.Send className="pill small accent">Send</ComposerPrimitive.Send>
       </div>
@@ -215,23 +235,19 @@ function Dock({ placeholder }: { placeholder: string }) {
   useLayoutEffect(() => {
     const el = surface.current
     if (!el) return
-    const live = el.querySelector<HTMLElement>('.ch-layer:not(.leaving)')
+    const live = el.querySelector<HTMLElement>('.cht-layer:not(.leaving)')
     const h = live ? live.offsetHeight : el.offsetHeight
     const was = last.current
     last.current = { key, h }
     if (!was || was.key === key || reducedMotion()) return
     if (Math.abs(was.h - h) > 1) el.animate([{ height: `${was.h}px` }, { height: `${h}px` }], { duration: MORPH_MS, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' })
-    if (ask && canGather()) {
-      const r = el.getBoundingClientRect()
-      gatherPage({ x: r.left + r.width / 2, y: r.top + Math.min(r.height / 2, 60) }, { skip: (e) => e === el, span: 360 })
-    }
-  }, [key, ask])
+  }, [key])
   /* Keep the height current as a form grows (a search filtering, a step with more rows), so the next morph starts true. */
   useEffect(() => {
     const el = surface.current
     if (!el || typeof ResizeObserver === 'undefined') return
     const ro = new ResizeObserver(() => {
-      const live = el.querySelector<HTMLElement>('.ch-layer:not(.leaving)')
+      const live = el.querySelector<HTMLElement>('.cht-layer:not(.leaving)')
       if (last.current && live) last.current.h = live.offsetHeight
     })
     ro.observe(el)
@@ -242,13 +258,13 @@ function Dock({ placeholder }: { placeholder: string }) {
     spec ? <AskLayer spec={spec} onFoot={out ? noop : onFoot} onAnswer={out ? noop : answer} foot={f} go={out ? noop : () => go.current()} /> : <Compose placeholder={placeholder} />
 
   return (
-    <div ref={surface} className={cx('ch-dock', { asking: !!ask })} data-kind={ask?.kind ?? 'compose'}>
+    <div ref={surface} className={cx('cht-dock', { asking: !!ask })} data-kind={ask?.kind ?? 'compose'}>
       {leaving && (
-        <div key={leaving.key} className="ch-layer leaving" inert aria-hidden="true">
+        <div key={leaving.key} className="cht-layer leaving" inert aria-hidden="true">
           {draw(leaving.spec, leaving.foot, true)}
         </div>
       )}
-      <div key={key} className="ch-layer">
+      <div key={key} className="cht-layer">
         {draw(ask, foot, false)}
       </div>
     </div>
@@ -258,24 +274,24 @@ function Dock({ placeholder }: { placeholder: string }) {
 function Compose({ placeholder }: { placeholder: string }) {
   const { running } = useChat()
   return (
-    <ComposerPrimitive.Root className="ch-compose">
+    <ComposerPrimitive.Root className="cht-compose">
       <ComposerPrimitive.Attachments components={{ Attachment: ComposerFile }} />
-      <label className="mv-sr" htmlFor="ch-input">
+      <label className="mv-sr" htmlFor="cht-input">
         {placeholder}
       </label>
-      <ComposerPrimitive.Input id="ch-input" className="ch-input-text" placeholder={placeholder} rows={1} autoFocus={false} />
-      <div className="ch-bar">
-        <ComposerPrimitive.AddAttachment className="ch-icon" aria-label="Add a file" data-tip="Add a file">
+      <ComposerPrimitive.Input id="cht-input" className="cht-input-text" placeholder={placeholder} rows={1} autoFocus={false} />
+      <div className="cht-bar">
+        <ComposerPrimitive.AddAttachment className="cht-icon" aria-label="Add a file" data-tip="Add a file">
           <Icon name="plus" size={18} />
         </ComposerPrimitive.AddAttachment>
-        <span className="ch-bar-note">Files stay on this device</span>
+        <span className="cht-bar-note">Files stay on this device</span>
         {running ? (
-          <ComposerPrimitive.Cancel className="pill small ch-key" aria-label="Stop">
+          <ComposerPrimitive.Cancel className="pill small cht-key" aria-label="Stop">
             <Icon name="pause" size={16} />
           </ComposerPrimitive.Cancel>
         ) : (
-          <ComposerPrimitive.Send className="pill accent small ch-key" aria-label="Send">
-            <Icon name="send" size={16} />
+          <ComposerPrimitive.Send asChild>
+            <GlassButton material="tinted" size="sm" className="cht-key cht-key-round" aria-label="Send" icon={<Icon name="send" size={16} />} />
           </ComposerPrimitive.Send>
         )}
       </div>
@@ -292,25 +308,25 @@ function AskLayer({ spec, onFoot, onAnswer, foot, go }: { spec: AskSpec; onFoot:
     return () => removeEventListener('keydown', k)
   }, [spec.skip, onAnswer])
   return (
-    <div className="ch-ask-wrap" role="group" aria-label={`Plux asks: ${spec.title}`}>
+    <div className="cht-ask-wrap" role="group" aria-label={`Plux asks: ${spec.title}`}>
       <AskBody spec={spec} onFoot={onFoot} onAnswer={onAnswer} />
-      <div className="ch-bar">
+      <div className="cht-bar">
         {foot?.keys ? (
-          <span className="ch-keys" aria-hidden="true">
+          <span className="cht-keys" aria-hidden="true">
             <kbd>↑</kbd>
             <kbd>↓</kbd> to move
           </span>
         ) : (
-          <span className="ch-bar-note">{foot?.hint}</span>
+          <span className="cht-bar-note">{foot?.hint}</span>
         )}
         {spec.skip && (
           <button type="button" className="pill small ghosted" onClick={() => onAnswer({ skipped: true })}>
             Skip
           </button>
         )}
-        <button type="button" className="pill accent small ch-key" disabled={!foot?.ready} onClick={go}>
-          <GlassSwap>{foot?.label ?? 'Send'}</GlassSwap>
-        </button>
+        <GlassButton material="tinted" size="sm" className="cht-key" disabled={!foot?.ready} onClick={go}>
+          {foot?.label ?? 'Send'}
+        </GlassButton>
       </div>
     </div>
   )

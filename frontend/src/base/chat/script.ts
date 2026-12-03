@@ -3,7 +3,7 @@
  * every card and every form kind once. Sample facts (course names, counts) are illustrative and labelled so in the
  * Studio. A real flow (the onboarding) writes its own Script with the same shape.
  */
-import type { Answer, AskSpec, Beat, ChatMsg, Opt, Script, ToolPart } from './types'
+import type { Answer, Call, AskSpec, Beat, ChatMsg, Opt, Script, ToolPart } from './types'
 
 /** The answer a card was given, found by its id. */
 export function answerOf(msgs: readonly ChatMsg[], id: string): unknown {
@@ -122,6 +122,14 @@ function firstOf(msgs: readonly ChatMsg[]) {
   return labelsOf(answerOf(msgs, 'first'), COURSES)[0] ?? 'Data Structures'
 }
 
+/** What Plux looks at before it drafts a week: one line fails once, one waits for the student. */
+export const TERM_CALLS: Call[] = [
+  { id: 'courses', icon: 'book', doing: 'Reading your courses', done: 'Read your courses', meta: '5 courses', ms: 700 },
+  { id: 'exams', icon: 'clock', doing: 'Checking the exam calendar', done: 'Checked the exam calendar', meta: '2 exams', ms: 900, fails: { title: 'Couldn’t read the exam calendar', why: 'It didn’t load in time. Try again.' } },
+  { id: 'hours', icon: 'list', doing: 'Finding free hours', done: 'Found free hours', meta: '9 a week', ms: 600 },
+  { id: 'today', icon: 'flag', doing: 'Putting a draft on Today', done: 'Put a draft on Today', ms: 500, asks: { title: 'Put a draft week on Today?', note: 'Only you see it, and you can take it back.', no: 'Left Today as it was' } }
+]
+
 export const demoScript: Script = {
   open: [{ say: 'What are you studying this term? A course name is enough.' }],
   suggestions: (msgs) => (msgs.some((m) => m.role === 'user') ? [] : SAMPLE_SUGGESTIONS),
@@ -132,18 +140,25 @@ export const demoScript: Script = {
       const files = input.files?.length ?? 0
       return [
         ...(files ? [{ say: `Got ${files === 1 ? 'your file' : `${files} files`}. I read them here; nothing leaves this device.` }] : []),
-        { tool: 'steps', args: { title: 'Reading your term', steps: ['5 courses', '2 exams in the next 3 weeks', 'About 9 free hours a week'], done: 'Week drafted', took: 3 } },
-        { wait: 2200 },
+        { say: 'Let me look at your term.' },
+        { tool: 'calls', args: { id: 'term', calls: TERM_CALLS } }
+      ]
+    }
+    const { id, value } = input
+    if (input.tool === 'calls') {
+      const ok = (value as { allowed?: boolean }).allowed
+      if (id !== 'term') return [{ say: ok ? 'All four done. The draft is on Today.' : 'Done. Today is as you left it.' }]
+      return [
+        { say: `Two exams in the next three weeks, and about 9 free hours a week. ${ok ? 'A draft is on Today.' : 'Today is as you left it.'}` },
         { say: 'Your week needs a name. Call it something you’ll recognise.' },
         ask(SAMPLE_ASKS.field)
       ]
     }
-    const { id, value } = input
     if (input.tool === 'summary') {
       const kept = (value as { picks?: string[] }).picks ?? []
       return [
         { say: `Building ${nameOf(msgs)}. It takes a few seconds.` },
-        { tool: 'progress', args: { title: 'items added', rows: WEEK.filter((w) => kept.includes(w.id)).map((w) => ({ id: w.id, label: w.label.replace(/^\d+ /, ''), total: Number(w.label.match(/^\d+/)?.[0] ?? 8) })) } },
+        { tool: 'progress', args: { title: 'items added', rows: WEEK.filter((w) => kept.includes(w.id)).map((w) => ({ id: w.id, label: w.label.replace(/^\d+ (.)/, (_, c: string) => c.toUpperCase()), total: Number(w.label.match(/^\d+/)?.[0] ?? 8) })) } },
         { wait: 600 + kept.length * 700 },
         { tool: 'did', args: { doing: 'Putting it on Today', done: `${nameOf(msgs)} is on Today`, href: 'today' } },
         { say: `Done. ${firstOf(msgs)} first, tomorrow at 9. Start there?` }

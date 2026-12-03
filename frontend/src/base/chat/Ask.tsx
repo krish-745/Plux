@@ -7,6 +7,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
+import { GlassCheckbox } from '@/base/glass'
 import type { Answer, AskSpec, Opt, StepQ } from './types'
 
 export type Foot = {
@@ -25,7 +26,7 @@ type FormProps<K extends AskSpec['kind']> = { spec: Extract<AskSpec, { kind: K }
 /** Rows that take the arrow keys: up and down move, Home and End jump. */
 function rove(e: KeyboardEvent<HTMLElement>, list: HTMLElement | null) {
   if (!list || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return
-  const rows = [...list.querySelectorAll<HTMLElement>('[data-row]:not([disabled])')]
+  const rows = [...list.querySelectorAll<HTMLElement>('[data-row]:not([disabled]), .cht-check [role=checkbox]')]
   if (!rows.length) return
   const at = rows.indexOf(document.activeElement as HTMLElement)
   const to = e.key === 'Home' ? 0 : e.key === 'End' ? rows.length - 1 : Math.max(0, Math.min(rows.length - 1, at + (e.key === 'ArrowDown' ? 1 : -1)))
@@ -45,28 +46,43 @@ function numberKey(e: KeyboardEvent<HTMLElement>, count: number, press: (i: numb
 
 function Head({ title, note, extra }: { title: string; note?: string; extra?: ReactNode }) {
   return (
-    <header className="ch-ask-head">
+    <header className="cht-ask-head">
       <div>
-        <h3 className="ch-ask-title">{title}</h3>
-        {note && <p className="ch-ask-note">{note}</p>}
+        <h3 className="cht-ask-title">{title}</h3>
+        {note && <p className="cht-ask-note">{note}</p>}
       </div>
       {extra}
     </header>
   )
 }
 
-/** One option row: a radio or a checkbox, with its number key and its hint. */
+/**
+ * One option row: its number key, its label and hint, and its mark on the right. Pick-one's mark is a radio dot;
+ * pick-many's is the glass checkbox (GlassCheckbox, the design system's own), so both rows line up the same way.
+ */
 function Row({ opt, i, on, multi, onPress }: { opt: Opt; i: number; on: boolean; multi?: boolean; onPress: () => void }) {
+  if (multi)
+    return (
+      <div className={cx('cht-row cht-check', { on })} style={{ '--i': i } as CSSProperties} onClick={onPress}>
+        <kbd className="cht-row-key" aria-hidden="true">{i + 1}</kbd>
+        <span className="cht-row-text">
+          <b>{opt.label}</b>
+          {opt.hint && <small>{opt.hint}</small>}
+        </span>
+        {/* The box answers its own click and keys; the row's click covers the rest of the row. */}
+        <span className="cht-check-box" onClick={(e) => e.stopPropagation()}>
+          <GlassCheckbox size="sm" checked={on} onChange={() => onPress()} label="" aria-label={opt.label} />
+        </span>
+      </div>
+    )
   return (
-    <button type="button" data-row="" role={multi ? 'checkbox' : 'radio'} aria-checked={on} className={cx('ch-row', { on })} style={{ '--i': i } as CSSProperties} onClick={onPress}>
-      <kbd className="ch-row-key" aria-hidden="true">{i + 1}</kbd>
-      <span className="ch-row-text">
+    <button type="button" data-row="" role="radio" aria-checked={on} className={cx('cht-row', { on })} style={{ '--i': i } as CSSProperties} onClick={onPress}>
+      <kbd className="cht-row-key" aria-hidden="true">{i + 1}</kbd>
+      <span className="cht-row-text">
         <b>{opt.label}</b>
         {opt.hint && <small>{opt.hint}</small>}
       </span>
-      <span className={cx('ch-row-mark', multi ? 'box' : 'dot')} aria-hidden="true">
-        {on && multi && <Icon name="check" size={14} />}
-      </span>
+      <span className="cht-row-mark dot" aria-hidden="true" />
     </button>
   )
 }
@@ -80,15 +96,15 @@ export function FieldForm({ spec, onFoot, onAnswer }: FormProps<'field'>) {
   useEffect(() => onFoot({ label: 'Save', ready, go }))
   useEffect(() => field.current?.focus({ preventScroll: true }), [])
   return (
-    <div className="ch-ask">
+    <div className="cht-ask">
       <Head title={spec.title} note={spec.note} />
-      <label className="ch-label" htmlFor={id}>
+      <label className="cht-label" htmlFor={id}>
         {spec.label}
       </label>
       <input
         id={id}
         ref={field}
-        className="ui-input ch-input"
+        className="ui-input cht-input"
         value={value}
         placeholder={spec.placeholder}
         autoComplete="off"
@@ -110,13 +126,13 @@ export function PickForm({ spec, onFoot, onAnswer }: FormProps<'pick'>) {
   const chosen = spec.options.find((o) => o.id === pick)
   const go = () => pick && onAnswer({ pick })
   useEffect(() => onFoot({ label: chosen ? `Start with ${chosen.label}` : 'Pick one', ready: !!chosen, go }))
-  useEffect(() => list.current?.querySelector<HTMLElement>('[data-row]')?.focus({ preventScroll: true }), [])
+  useEffect(() => list.current?.querySelector<HTMLElement>('[data-row], .cht-check [role=checkbox]')?.focus({ preventScroll: true }), [])
   return (
-    <div className="ch-ask">
+    <div className="cht-ask">
       <Head title={spec.title} note={spec.note} />
       <div
         ref={list}
-        className="ch-rows"
+        className="cht-rows"
         role="radiogroup"
         aria-label={spec.title}
         onKeyDown={(e) => {
@@ -149,9 +165,9 @@ export function MultiForm({ spec, onFoot, onAnswer }: FormProps<'multi'>) {
   useEffect(() => onFoot({ label: n ? `Add ${n === 1 ? 'this one' : `these ${n}`}` : 'Pick any', ready: n > 0, go, hint: n ? `${n} of ${spec.options.length}` : undefined }))
   useEffect(() => search.current?.focus({ preventScroll: true }), [])
   return (
-    <div className="ch-ask">
+    <div className="cht-ask">
       <Head title={spec.title} note={spec.note} />
-      <div className="ch-search">
+      <div className="cht-search">
         <Icon name="magnifier" size={16} />
         <label className="mv-sr" htmlFor={id}>
           {spec.search}
@@ -166,7 +182,7 @@ export function MultiForm({ spec, onFoot, onAnswer }: FormProps<'multi'>) {
           onKeyDown={(e) => {
             if (e.key === 'ArrowDown') {
               e.preventDefault()
-              list.current?.querySelector<HTMLElement>('[data-row]')?.focus()
+              list.current?.querySelector<HTMLElement>('[data-row], .cht-check [role=checkbox]')?.focus()
             }
             if (e.key === 'Enter') {
               e.preventDefault()
@@ -176,7 +192,7 @@ export function MultiForm({ spec, onFoot, onAnswer }: FormProps<'multi'>) {
           }}
         />
       </div>
-      <div ref={list} className="ch-rows ch-rows-scroll" role="group" aria-label={spec.title} onKeyDown={(e) => {
+      <div ref={list} className="cht-rows cht-rows-scroll" role="group" aria-label={spec.title} onKeyDown={(e) => {
         rove(e, list.current)
         numberKey(e, shown.length, (i) => shown[i] && toggle(shown[i].id))
       }}>
@@ -184,7 +200,7 @@ export function MultiForm({ spec, onFoot, onAnswer }: FormProps<'multi'>) {
           <Row key={o.id} opt={o} i={i} multi on={picks.includes(o.id)} onPress={() => toggle(o.id)} />
         ))}
         {!shown.length && (
-          <p className="ch-none" role="status">
+          <p className="cht-none" role="status">
             Nothing called “{q.trim()}”. Check the spelling, or clear the search.
           </p>
         )}
@@ -217,21 +233,21 @@ export function StepsForm({ spec, onFoot, onAnswer }: FormProps<'steps'>) {
     else move(1)
   }
   useEffect(() => onFoot({ label: last ? 'Done' : 'Next', ready, go, keys: true }))
-  useEffect(() => list.current?.querySelector<HTMLElement>('[data-row]')?.focus({ preventScroll: true }), [at])
+  useEffect(() => list.current?.querySelector<HTMLElement>('[data-row], .cht-check [role=checkbox]')?.focus({ preventScroll: true }), [at])
   const ownIndex = q.options.length
   return (
-    <div className="ch-ask">
+    <div className="cht-ask">
       <Head
         title={q.q}
         extra={
-          <span className="ch-step-nav">
-            <button type="button" className="ch-icon" aria-label="Previous question" disabled={at === 0} onClick={() => move(-1)}>
+          <span className="cht-step-nav">
+            <button type="button" className="cht-icon" aria-label="Previous question" disabled={at === 0} onClick={() => move(-1)}>
               <Icon name="chev" size={16} className="flip" />
             </button>
-            <span className="ch-count" aria-live="polite">
+            <span className="cht-count" aria-live="polite">
               {at + 1} of {total}
             </span>
-            <button type="button" className="ch-icon" aria-label="Next question" disabled={last || !ready} onClick={() => move(1)}>
+            <button type="button" className="cht-icon" aria-label="Next question" disabled={last || !ready} onClick={() => move(1)}>
               <Icon name="chev" size={16} />
             </button>
           </span>
@@ -240,7 +256,7 @@ export function StepsForm({ spec, onFoot, onAnswer }: FormProps<'steps'>) {
       <div
         key={q.id}
         ref={list}
-        className="ch-rows ch-step"
+        className="cht-rows cht-step"
         data-dir={dir}
         role={q.multi ? 'group' : 'radiogroup'}
         aria-label={q.q}
@@ -257,8 +273,8 @@ export function StepsForm({ spec, onFoot, onAnswer }: FormProps<'steps'>) {
           <Row key={o.id} opt={o} i={i} multi={q.multi} on={mine.picks.includes(o.id)} onPress={() => press(o.id)} />
         ))}
         {q.own && (
-          <label className={cx('ch-row ch-own', { on: !!mine.own?.trim() })} style={{ '--i': ownIndex } as CSSProperties}>
-            <kbd className="ch-row-key" aria-hidden="true">{ownIndex + 1}</kbd>
+          <label className={cx('cht-row cht-own', { on: !!mine.own?.trim() })} style={{ '--i': ownIndex } as CSSProperties}>
+            <kbd className="cht-row-key" aria-hidden="true">{ownIndex + 1}</kbd>
             <span className="mv-sr">Your own answer</span>
             <input data-row="" value={mine.own ?? ''} placeholder="Type your own" autoComplete="off" onChange={(e) => set({ picks: q.multi ? mine.picks : [], own: e.target.value })} />
           </label>
