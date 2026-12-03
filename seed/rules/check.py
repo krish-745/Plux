@@ -19,6 +19,7 @@ NP = "not published"
 RULE_STATUS = {"published", "team-confirmed", NP}
 SLOT_KIND = {"required", "choose"}
 ELECTIVE_TYPE = {"DE", "IDE", "HSS", "SPEC"}
+COURSE_TYPE = ELECTIVE_TYPE | {"Core", "minor"}
 ELECTIVE_SLOT = re.compile(r"^((DE|IDE|HSS)-[IVX]+|SPEC:.+)$")
 # DQ-12: the four rules Adobe's guidelines name, each present or marked "not published"
 DQ12 = {"credit limit": {"credit_max_sem"}, "minor eligibility": {"minor_cgpa"},
@@ -146,6 +147,31 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
         if len(ts) > 1 and not seen:  # a person must note and sign off a source typo before release
             waiting.append(f"course {code} has {len(ts)} titles in the PDFs: {sorted(ts)}")
 
+    # T033 step 3: the new course columns (course_columns.jsonl). Unchecked rows are counted, not release-blocking:
+    # they stay proposed until a person checks them, and the kg load reads verified_by.
+    courses = load("course_columns.jsonl", here) if (here / "course_columns.jsonl").exists() else []
+    cids = set()
+    for c in courses:
+        cid = (c.get("course_code"), c.get("programme"))
+        for f in ("course_code", "title", "programme", "course_type", "mode", "semester", "semester_offered",
+                  "source", "page", "as_of", "verified_by"):
+            if f not in c:
+                errors.append(f"course {cid}: missing {f}")
+        if cid in cids:
+            errors.append(f"course {cid}: duplicate (course_code, programme)")
+        cids.add(cid)
+        if not COURSE.match(str(c.get("course_code"))):
+            errors.append(f"course {cid}: bad course code")
+        if c.get("course_type") not in COURSE_TYPE:
+            errors.append(f"course {cid}: course_type {c.get('course_type')!r}")
+        if c.get("semester_offered") not in ("odd", "even", "both", NP):
+            errors.append(f"course {cid}: semester_offered {c.get('semester_offered')!r}")
+        if not all(isinstance(x, int) and 1 <= x <= 8 for x in c.get("semester") or []):
+            errors.append(f"course {cid}: semester {c.get('semester')!r}")
+        if c.get("source") not in sources:
+            errors.append(f"course {cid}: source {c.get('source')!r} not in sources.csv")
+    unchecked = sum(1 for c in courses if not c.get("verified_by"))
+
     # DQ-12
     kinds = {r["kind"] for r in rules}
     for name, need in DQ12.items():
@@ -153,7 +179,7 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
             errors.append(f"DQ-12: no row for {name}")
 
     # Anonymity: no real address anywhere in these tables (sources.csv masks the host)
-    for f in ("minor.jsonl", "rule.jsonl", "sources.csv", "open_elective.jsonl"):
+    for f in ("minor.jsonl", "rule.jsonl", "sources.csv", "open_elective.jsonl", "course_columns.jsonl"):
         if not (here / f).exists():
             continue
         for i, line in enumerate((here / f).read_text().splitlines(), 1):
@@ -170,7 +196,12 @@ def check(release: bool = False, here: Path = HERE) -> tuple[list[str], list[str
 
     if release:
         errors += [f"DQ-06: {w} has no verified_by" for w in waiting]
+    if courses:
+        waiting_courses[:] = [unchecked, len(courses)]
     return errors, waiting
+
+
+waiting_courses: list[int] = []
 
 
 def main() -> int:
@@ -182,6 +213,8 @@ def main() -> int:
     if not errors:
         print(f"PASS {len(load('minor.jsonl'))} minors, {len(load('rule.jsonl'))} rules, "
               f"{len(load('open_elective.jsonl'))} elective rows, DQ-12 4 of 4")
+        if waiting_courses:
+            print(f"INFO course_columns: {waiting_courses[1] - waiting_courses[0]} of {waiting_courses[1]} rows hand-checked")
     return 1 if errors else 0
 
 
