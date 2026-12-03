@@ -13,6 +13,7 @@ import csv
 import io
 import json
 import os
+import re
 import secrets
 import subprocess
 import sys
@@ -97,6 +98,34 @@ def _questions(repo: Path, sha: str) -> dict[str, dict]:
     return rows
 
 
+def risk_flags(content: dict) -> list[str]:
+    """Cheap signs a multiple-choice draft may be wrong. They order the review; they never decide it."""
+    flags = []
+    options = [o.strip() for o in content.get("options") or []]
+    prompt = (content.get("prompt") or "").strip()
+    if options:
+        lengths = sorted(len(o) for o in options)
+        if lengths[-1] > 1.8 * max(lengths[len(lengths) // 2], 1):
+            flags.append("one option is much longer than the rest")
+        words = [set(o.lower().split()) for o in options]
+        for a in range(len(words)):
+            for b in range(a + 1, len(words)):
+                small = min(len(words[a]), len(words[b])) or 1
+                if len(words[a] & words[b]) / small >= 0.8:
+                    flags.append("two options say nearly the same thing")
+                    break
+            else:
+                continue
+            break
+        if any(re.search(r"\b(all|none|both) of (the )?(above|these)\b", o, re.I) for o in options):
+            flags.append("uses all/none of the above")
+    if re.search(r"\b(not|except|incorrect|false)\b", prompt, re.I):
+        flags.append("asks for the wrong or NOT option")
+    if len(prompt) < 40:
+        flags.append("very short question")
+    return flags
+
+
 def edge_key(row: dict) -> str:
     return f"{row['programme']}|{row['from_skill']}|{row['to_skill']}"
 
@@ -112,8 +141,13 @@ def load_items(entry: dict, repo: Path = REPO) -> list[dict]:
             return []
         rows = [r for r in read_jsonl(path) if r["split"] == entry.get("split", "tune")
                 and r["set_id"] == entry.get("set_id", r["set_id"]) and r["type"] == entry.get("type", r["type"])]
-        return [{"key": r["item_id"], "type": r["type"], "view": {"kind": "pack", "type": r["type"],
-                 "content": r["blinded_content"]}, "record": {k: r[k] for k in CORE}} for r in rows]
+        items = [{"key": r["item_id"], "type": r["type"], "view": {"kind": "pack", "type": r["type"],
+                  "content": r["blinded_content"]}, "record": {k: r[k] for k in CORE}} for r in rows]
+        if entry.get("order") == "risk":
+            for item in items:
+                item["view"]["flags"] = risk_flags(item["view"]["content"])
+            items.sort(key=lambda i: (-len(i["view"]["flags"]), i["key"]))
+        return items
     rows = _read_sheet(repo / entry["sheet"])
     sha = rows[0]["release_sha"] if rows else ""
     names = _names(repo, sha) if rows else {}

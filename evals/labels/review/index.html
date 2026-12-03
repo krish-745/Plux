@@ -63,6 +63,14 @@ h1 { font-size: 22px; letter-spacing: -.015em; margin: 0; }
 .links a { color: var(--brand); font-weight: 560; text-decoration: none; border: 1px solid var(--g200); border-radius: var(--pill); padding: 4px 12px; background: var(--white); }
 .links a:hover { background: var(--n50); }
 .group { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--g500); font-weight: 650; margin: 14px 8px 2px; }
+.bcard { margin-bottom: 14px; padding: 16px 20px; }
+.bcard.picked { border-color: var(--pine); }
+.bnum { font-size: 12px; color: var(--g500); margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.pill.small { padding: 6px 14px; font-size: 14px; }
+.pill.accent { background: var(--brand); color: var(--white); border-color: var(--brand); }
+.pill.accent:hover { background: var(--brand-hover); }
+.pill.accent .kbd { background: transparent; color: var(--white); border-color: rgb(255 255 255 / .5); }
+.flag { background: var(--butter); color: var(--maroon); border-radius: var(--r-sm); padding: 6px 10px; font-size: 13px; font-weight: 560; }
 .text.muted { color: var(--g500); font-style: italic; }
 .opts { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
 .opts li { border: 1px solid var(--g100); border-radius: var(--r-sm); padding: 8px 12px; background: var(--n50); }
@@ -120,7 +128,7 @@ textarea.ui-input { width: 100%; min-height: 56px; resize: vertical; margin-top:
 <script>
 "use strict";
 const TOKEN = "__TOKEN__";
-const state = { session: null, set: null, items: [], i: 0, onlyOpen: false, totals: {} };
+const state = { session: null, set: null, items: [], i: 0, onlyOpen: false, batch: false, totals: {} };
 const $ = (tag, attrs = {}, ...kids) => {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs)) {
@@ -224,6 +232,7 @@ const NAMES = { prompt: "Student wrote", reply: "Buddy replied", candidate_reply
   memory: "Memory note", review_note: "What to check", entry: "Where it came in", messages: "Messages, in order", options: "Options" };
 function viewPack(v) {
   const out = [];
+  if (v.flags && v.flags.length) out.push($("div", { class: "field flag" }, "Check closely: " + v.flags.join("; ")));
   const order = ["entry", "messages", "prompt", "options", "reply", "candidate_reply", "candidate_span", "memory", "review_note"];
   const keys = [...order.filter(k => k in v.content), ...Object.keys(v.content).filter(k => !order.includes(k))];
   for (const k of keys) {
@@ -268,6 +277,44 @@ function viewRecord(v) {
       ? $("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, t + " ↗") : null))));
   return out;
 }
+const BATCH = 10;
+const pending = {};
+function itemView(v) {
+  return v.kind === "pack" ? viewPack(v) : v.kind === "edge" ? viewEdge(v) : v.kind === "record" ? viewRecord(v) : viewTag(v);
+}
+function renderBatch(main, s) {
+  const start = state.i - (state.i % BATCH);
+  const page = state.items.slice(start, start + BATCH);
+  const total = state.items.length;
+  main.append($("div", { class: "ask" }, s.question, " Pick an answer on each card, then press Enter to save this screen."));
+  page.forEach((it, n) => {
+    const chosen = pending[it.key] ?? it.label;
+    const hint = s.hints && s.hints[it.type];
+    main.append($("div", { class: "card bcard" + (chosen ? " picked" : "") },
+      $("div", { class: "bnum" }, `${start + n + 1} of ${total}`, it.label ? " · saved" : "", hint ? " · " + hint : ""),
+      itemView(it.view),
+      $("div", { class: "choices" }, s.choices.map(c => $("button", {
+        class: "pill small", "aria-pressed": chosen === c.value ? "true" : "false",
+        onclick: () => { pending[it.key] = c.value; renderMain(); } }, c.text)))));
+  });
+  const changed = page.filter(it => pending[it.key] && pending[it.key] !== it.label).length;
+  main.append($("div", { class: "dock row" },
+    $("button", { class: "pill ghost", disabled: start === 0, onclick: () => go(Math.max(0, start - BATCH)) }, "← Back 10"),
+    $("button", { class: "pill accent", onclick: saveBatch }, `Save ${changed} and go on `, $("span", { class: "kbd" }, "Enter")),
+    $("button", { class: "pill ghost", onclick: () => go(Math.min(total - 1, start + BATCH)) }, "Next 10 →"),
+    $("span", { class: "status", id: "status" }, `${page.filter(it => pending[it.key] ?? it.label).length} of ${page.length} answered`)));
+}
+async function saveBatch() {
+  const start = state.i - (state.i % BATCH);
+  const page = state.items.slice(start, start + BATCH);
+  for (const it of page) {
+    const value = pending[it.key];
+    if (value && value !== it.label && !(await send(it, value, it.note || ""))) return;
+    delete pending[it.key];
+  }
+  renderSets();
+  if (start + BATCH < state.items.length) go(start + BATCH); else { renderMain(); setStatus("", "Saved. End of the set"); }
+}
 function renderMain() {
   const main = document.getElementById("main"); main.replaceChildren();
   const s = entry();
@@ -278,9 +325,11 @@ function renderMain() {
   if (!total) return main.append($("p", { class: "empty" }, "This set has no items. Build it first: ", $("code", {}, s.build || "")));
   const it = state.items[state.i];
   main.append($("div", { class: "tools" },
+    $("label", {}, $("input", { type: "checkbox", checked: state.batch, onchange: e => { state.batch = e.target.checked; renderMain(); } }), " Batch: 10 per screen "),
     $("label", {}, $("input", { type: "checkbox", checked: state.onlyOpen, onchange: e => { state.onlyOpen = e.target.checked; } }), " Skip labelled items when moving"),
     $("span", {}, "· Go to "), $("input", { class: "ui-input", type: "number", min: 1, max: total, value: state.i + 1,
       onchange: e => go(Math.min(total, Math.max(1, +e.target.value)) - 1) })));
+  if (state.batch && s.choices.length) return renderBatch(main, s);
   const hint = (s.hints && s.hints[it.type]) || s.question;
   main.append($("div", { class: "ask" }, hint));
   const v = it.view;
@@ -336,6 +385,12 @@ function move(step, afterAnswer = false) {
 document.addEventListener("keydown", e => {
   if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT" || e.ctrlKey || e.metaKey || e.altKey) return;
   const s = entry(); if (!s || !state.items.length) return;
+  if (state.batch) {
+    if (e.key === "Enter") { e.preventDefault(); saveBatch(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); go(Math.min(state.items.length - 1, state.i - (state.i % BATCH) + BATCH)); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); go(Math.max(0, state.i - (state.i % BATCH) - BATCH)); }
+    return;
+  }
   const choice = s.choices.find(c => c.key === e.key);
   if (choice) { e.preventDefault(); answer(choice.value); }
   else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { e.preventDefault(); move(1); }

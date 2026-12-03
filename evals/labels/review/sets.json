@@ -65,7 +65,7 @@
       "batches": "evals/t190/out/pack/tune/batches.jsonl",
       "ratings_out": "evals/t190/out/pack/tune/ratings.jsonl",
       "build": "python -m evals.t190.run --rater-handle tech-pm --rater-handle product-lead",
-      "question": "Would you ship this as practice? Clear wording, exactly one correct option, no trick.",
+      "question": "Riskiest drafts first. Would you ship this as practice? Clear wording, exactly one correct option, no trick. You don't need all 494: unreviewed drafts stay machine-checked.",
       "choices": [
         {
           "value": "approve",
@@ -78,7 +78,8 @@
           "key": "2"
         }
       ],
-      "group": "T196 · two raters, agreement"
+      "group": "T196 · two raters, agreement",
+      "order": "risk"
     },
     {
       "id": "t145-pilot",
