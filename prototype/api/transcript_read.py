@@ -147,7 +147,6 @@ def check_rows(raw_rows: list[dict], catalogue: dict[str, dict]) -> list[Row]:
             suggestion = f" Did you mean {code}?" if code else ""
             code, how = str(r.get("course_code", "")).strip().upper(), "none"
             notes.append("Not in our catalogue, please check." + suggestion)
-        notes += r.get("_notes", [])
         grade_raw = str(r.get("grade", "")).strip()
         points = grade_to_points(grade_raw)
         no_point = NO_POINT_GRADES.get(grade_raw.upper())
@@ -167,26 +166,6 @@ def check_rows(raw_rows: list[dict], catalogue: dict[str, dict]) -> list[Row]:
         out.append(Row(term=term, course_code=code, course_name=name, credits=credits, grade_raw=grade_raw,
                        grade_points=points, result=result, in_catalogue=bool(how != "none"),
                        confidence="high" if not notes else "low", notes=notes))
-    return out
-
-
-def verify_with_text(raw_rows: list[dict], text: str) -> list[dict]:
-    """Check each model-read grade against a clean PDF's own text on that course's line.
-
-    If they disagree and the line holds exactly one known letter grade, the text wins and the row is flagged.
-    """
-    known = set(LETTER_POINTS) | set(NO_POINT_GRADES)
-    lines = [(re.sub(r"\s", "", ln.upper()), ln.upper()) for ln in text.splitlines()]
-    out = []
-    for r in raw_rows:
-        code = re.sub(r"\s", "", str(r.get("course_code", "")).upper())
-        grade = str(r.get("grade", "")).strip().upper()
-        hits = [ln for squashed, ln in lines if code and code in squashed]
-        tokens = {t for ln in hits for t in re.findall(r"(?<![A-Z])([A-Z]{1,2}\+?)(?![A-Z+])", ln) if t in known}
-        if len(hits) == 1 and len(tokens) == 1 and grade not in tokens:
-            (fixed,) = tokens
-            r = r | {"grade": fixed, "_notes": [f"Grade read as {grade}, the PDF text says {fixed}; please check"]}
-        out.append(r)
     return out
 
 
@@ -363,11 +342,6 @@ def read_transcript(data: bytes, mime: str | None = None, *, current_semester: i
                 p, c, k = _usage(resp)
                 pt, ct = pt + p, ct + c
                 cost = None if (cost is None or k is None) else cost + k
-            if is_pdf:
-                try:  # noqa: SIM105
-                    raw = verify_with_text(raw, pdf_text(data))
-                except Exception:  # noqa: BLE001, S110 - a PDF without a text layer keeps the model's read
-                    pass
             result = done("vision", raw, pages=len(pages), prompt_tokens=pt, completion_tokens=ct, cost_usd=cost)
             if result.rows:
                 return result

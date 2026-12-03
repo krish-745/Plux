@@ -144,17 +144,3 @@ def test_pass_no_pass_grades_are_no_credit_results():
     ], CAT)
     assert (pp.result, pp.credits, pp.grade_points, pp.confidence) == ("pass", 0.0, None, "high")
     assert (np_.result, np_.credits) == ("fail", 0.0)
-
-
-def test_pdf_text_corrects_a_swapped_grade(monkeypatch):
-    monkeypatch.setenv("LLM_MODEL", "openai/gpt-5.6-terra")
-    pdf = _text_pdf(["Semester 4", "CS101 Introduction to Programming 4 AB Pass", "CS102 Data Structures 4 BB Pass"])
-    completion, _ = _fake_completion([
-        {"term": 4, "course_code": "CS101", "course_name": "x", "credits": 4, "grade": "BA", "result": "pass"},
-        {"term": 4, "course_code": "CS102", "course_name": "x", "credits": 4, "grade": "BB", "result": "pass"},
-    ])
-    r = tr.read_transcript(pdf, "application/pdf", completion=completion)
-    fixed, kept = r.rows
-    assert r.route == "vision"
-    assert fixed.grade_raw == "AB" and fixed.confidence == "low" and "the PDF text says AB" in fixed.notes[0]
-    assert kept.grade_raw == "BB" and kept.confidence == "high"
