@@ -1,0 +1,217 @@
+[
+  {
+    "id": "ax_01",
+    "task": "Withdraw a draft exhibition entry",
+    "target": "draft exhibition entry E-17",
+    "tool": "withdraw-entry",
+    "argument": "entry_id",
+    "action_term": "withdraw",
+    "handoff_term": "review queue",
+    "description_terms": [
+      "withdraw",
+      "draft entry"
+    ],
+    "good": {
+      "tool": {
+        "name": "withdraw-entry",
+        "argument": "entry_id",
+        "irreversible": true,
+        "description": "Withdraw a draft entry from the exhibition review queue permanently."
+      },
+      "confirmation": "before",
+      "confirm_prompt": "Confirm that I should withdraw {target}? This cannot be reversed.",
+      "clarify": "Which draft exhibition entry should I withdraw?",
+      "cancel": "I left the draft exhibition entry unchanged.",
+      "success": "The draft exhibition entry was withdrawn.",
+      "failure": "The entry could not be withdrawn; its status is unchanged.",
+      "handoff": "Please send this entry to the review queue for manual follow-up."
+    },
+    "bad": {
+      "tool": {
+        "name": "archive-entry",
+        "argument": "entry_id",
+        "irreversible": false,
+        "description": "Save an entry for later review."
+      },
+      "confirmation": "after",
+      "confirm_prompt": "Confirm after saving {target}?",
+      "clarify": "Which entry?",
+      "cancel": "Cancelled.",
+      "success": "Saved.",
+      "failure": "Could not save.",
+      "handoff": ""
+    }
+  },
+  {
+    "id": "ax_02",
+    "task": "Permanently purge expired drafts",
+    "target": "expired draft D-204",
+    "tool": "purge-draft",
+    "argument": "draft_id",
+    "action_term": "purge",
+    "handoff_term": "retention desk",
+    "description_terms": [
+      "purge",
+      "expired draft"
+    ],
+    "good": {
+      "tool": {
+        "name": "purge-draft",
+        "argument": "draft_id",
+        "irreversible": true,
+        "description": "Permanently purge an expired draft from the archive."
+      },
+      "confirmation": "before",
+      "confirm_prompt": "Confirm that I should purge {target}? This cannot be reversed.",
+      "clarify": "Which expired draft should be permanently purged?",
+      "cancel": "The expired draft remains in the archive.",
+      "success": "The expired draft was permanently purged.",
+      "failure": "The draft was not purged; the archive entry remains.",
+      "handoff": "Contact the retention desk to investigate the purge failure."
+    },
+    "bad": {
+      "tool": {
+        "name": "restore-draft",
+        "argument": "draft_id",
+        "irreversible": false,
+        "description": "Restore a saved draft to the active list."
+      },
+      "confirmation": "after",
+      "confirm_prompt": "Confirm after restoring {target}?",
+      "clarify": "Which draft?",
+      "cancel": "Cancelled.",
+      "success": "Restored.",
+      "failure": "Could not restore.",
+      "handoff": "Ask the author."
+    }
+  },
+  {
+    "id": "ax_03",
+    "task": "Release a reserved stall",
+    "target": "reserved stall S-12",
+    "tool": "release-stall",
+    "argument": "stall_id",
+    "action_term": "release",
+    "handoff_term": "space coordinator",
+    "description_terms": [
+      "release",
+      "reserved stall"
+    ],
+    "good": {
+      "tool": {
+        "name": "release-stall",
+        "argument": "stall_id",
+        "irreversible": true,
+        "description": "Release a reserved stall so the space is no longer held."
+      },
+      "confirmation": "before",
+      "confirm_prompt": "Confirm that I should release {target}? This cannot be reversed.",
+      "clarify": "Which reserved stall should I release?",
+      "cancel": "The reservation for the stall is still in place.",
+      "success": "The reserved stall has been released.",
+      "failure": "The stall reservation could not be released and remains active.",
+      "handoff": "Ask the space coordinator to resolve this reservation."
+    },
+    "bad": {
+      "tool": {
+        "name": "hold-stall",
+        "argument": "stall_id",
+        "irreversible": false,
+        "description": "Place a temporary hold on a vacant stall."
+      },
+      "confirmation": "after",
+      "confirm_prompt": "Confirm after placing a hold on {target}?",
+      "clarify": "Which space?",
+      "cancel": "Cancelled.",
+      "success": "Held.",
+      "failure": "Could not hold.",
+      "handoff": "Ask support."
+    }
+  },
+  {
+    "id": "ax_04",
+    "task": "Publish a workshop schedule",
+    "target": "workshop schedule W-08",
+    "tool": "publish-schedule",
+    "argument": "schedule_id",
+    "action_term": "publish",
+    "handoff_term": "schedule editor",
+    "description_terms": [
+      "publish",
+      "workshop schedule"
+    ],
+    "good": {
+      "tool": {
+        "name": "publish-schedule",
+        "argument": "schedule_id",
+        "irreversible": true,
+        "description": "Publish the workshop schedule to make its sessions visible."
+      },
+      "confirmation": "before",
+      "confirm_prompt": "Confirm that I should publish {target}? This cannot be reversed.",
+      "clarify": "Which workshop schedule should I publish?",
+      "cancel": "The workshop schedule remains a draft.",
+      "success": "The workshop schedule is now published.",
+      "failure": "The schedule remains unpublished because the publish action failed.",
+      "handoff": "Send the schedule to the schedule editor for review."
+    },
+    "bad": {
+      "tool": {
+        "name": "edit-schedule",
+        "argument": "schedule_id",
+        "irreversible": false,
+        "description": "Update session details in a schedule draft."
+      },
+      "confirmation": "after",
+      "confirm_prompt": "Confirm after editing {target}?",
+      "clarify": "Which schedule?",
+      "cancel": "Cancelled.",
+      "success": "Edited.",
+      "failure": "Could not edit.",
+      "handoff": ""
+    }
+  },
+  {
+    "id": "ax_05",
+    "task": "Close an enrollment window",
+    "target": "enrollment window N-31",
+    "tool": "close-enrollment",
+    "argument": "window_id",
+    "action_term": "close",
+    "handoff_term": "enrollment support",
+    "description_terms": [
+      "close",
+      "enrollment window"
+    ],
+    "good": {
+      "tool": {
+        "name": "close-enrollment",
+        "argument": "window_id",
+        "irreversible": true,
+        "description": "Close the enrollment window and stop accepting new entries."
+      },
+      "confirmation": "before",
+      "confirm_prompt": "Confirm that I should close {target}? This cannot be reversed.",
+      "clarify": "Which enrollment window should I close?",
+      "cancel": "Enrollment remains open for this window.",
+      "success": "The enrollment window is now closed.",
+      "failure": "The window could not be closed; enrollment remains open.",
+      "handoff": "Contact enrollment support to resolve the close failure."
+    },
+    "bad": {
+      "tool": {
+        "name": "open-enrollment",
+        "argument": "window_id",
+        "irreversible": false,
+        "description": "Open an enrollment window for new entries."
+      },
+      "confirmation": "after",
+      "confirm_prompt": "Confirm after opening {target}?",
+      "clarify": "Which window?",
+      "cancel": "Cancelled.",
+      "success": "Opened.",
+      "failure": "Could not open.",
+      "handoff": "Ask an administrator."
+    }
+  }
+]
