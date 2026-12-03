@@ -5,6 +5,8 @@ A resources file holds one external course (an MIT course, a book, a repo) and i
    "resources": [{"id": "r_...", "title", "role", "ord", "url", "licence", "from_source": "src_..." | null,
                   "covers": [{"skill", "w"}], "review": {"status", ...}, optional "solution_sha256", optional "duration_s" (a video's seconds)}]}
 Files we hold point at ext/sources.json through from_source (same shape as sources.json); links and videos have none.
+Held rows also carry ZIP member provenance and licence metadata from pipeline/ext_apply.py. The sha256 identifies
+the member's raw bytes; status is ship, ship_nc, link, or verify when archive or licence evidence is incomplete.
 New skills live in course-shaped area files (ext/courses/area_*.json, "origin": "external"), read by build() as usual.
 pipeline/link.py owns */notes and */questions and deletes what it did not write, so external data never uses them.
 """

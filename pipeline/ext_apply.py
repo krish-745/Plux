@@ -7,8 +7,11 @@ pipeline/ext_check.py are used). Rewrites, from scratch:
 - kg/<graph>/ext/sources.json: the files we hold, by sha256
 - work/<graph>/ext/06_text/resources.json: video summaries (from the tagger, else our own catalogue summary)
 - work/<graph>/ext/missing.jsonl: files that teach something no skill covers yet (input for new skills)
+Use --refresh-registry to apply the checked archive index to an existing sources.json without retagging.
 Titles that look like an institute course code (CS229) are written with a space (CS 229), so kg/ never holds one.
 """
+import argparse
+import csv
 import hashlib, json, re, sys
 from collections import defaultdict
 from pathlib import Path
@@ -23,6 +26,7 @@ _dp = Path(__file__).resolve().parent.parent / "work" / "ext" / "video_durations
 DURATIONS = json.loads(_dp.read_text()) if _dp.exists() else {}
 
 LEDGER = REPO / "work" / "ext" / "ledger.jsonl"
+ARCHIVE_INDEX = REPO / "pipeline" / "ext_archive_index.csv"
 DIR = WORK / "ext"
 CODE = re.compile(r"(?<![0-9A-Za-z])(CE|CH|CS|EE|HS|IK|MA|ME|PH)(\d{3,4})(?![0-9A-Za-z])")
 
@@ -33,6 +37,36 @@ def scrub(s):
 
 def scrub_url(u):
     return CODE.sub(lambda m: m.group(1) + "%3" + m.group(2)[0] + m.group(2)[1:], u) if u else u
+
+
+def load_archive_index(path=ARCHIVE_INDEX):
+    """Load one checked member per held digest, including its manifest metadata."""
+    with path.open(encoding="utf-8", newline="") as stream:
+        return {row["sha256"]: row for row in csv.DictReader(stream)}
+
+
+def source_with_provenance(source, member, ledger=None):
+    member = member or {}
+    ledger = ledger or {}
+    licence = member.get("licence_id") or ledger.get("licence")
+    status = "verify"
+    if member and licence:
+        status = member.get("status") or ledger.get("status") or status
+    return {
+        **source,
+        "archive": member.get("archive"),
+        "archive_path": member.get("archive_path"),
+        "doc_type": member.get("doc_type") or source["kind"],
+        "licence_id": licence,
+        "status": status,
+        "nc": status == "ship_nc" or member.get("nc") == "true",
+        "attribution": member.get("attribution") or None,
+        "sub_area": member.get("sub_area") or None,
+    }
+
+
+def write_sources(path, sources):
+    path.write_text(json.dumps(sorted(sources, key=lambda s: s["id"]), indent=1) + "\n", encoding="utf-8")
 
 
 def answers():
@@ -57,7 +91,17 @@ def answers():
     return res
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--refresh-registry", action="store_true",
+                        help="join existing held sources to the checked archive index")
+    args = parser.parse_args(argv)
+    index = load_archive_index()
+    registry = KG / "ext" / "sources.json"
+    if args.refresh_registry:
+        sources = json.loads(registry.read_text(encoding="utf-8"))
+        write_sources(registry, (source_with_provenance(row, index.get(row["sha256"])) for row in sources))
+        return
     ans = answers()
     ledger = [json.loads(l) for l in LEDGER.read_text(encoding="utf-8").splitlines()]
     courses, sources, summaries, missing = defaultdict(list), {}, {}, []
@@ -77,8 +121,9 @@ def main():
         if r["sha256"]:
             rid = resource_id(GRAPH, r["sha256"][:12])
             src = f"xsrc_{r['sha256'][:12]}"
-            sources[src] = {"id": src, "sha256": r["sha256"], "kind": r["doc_type"], "course_id": None,
-                            "label": scrub(r["title"])[:200], "pages": None}
+            source = {"id": src, "sha256": r["sha256"], "kind": r["doc_type"], "course_id": None,
+                      "label": scrub(r["title"])[:200], "pages": None}
+            sources[src] = source_with_provenance(source, index.get(r["sha256"]), r)
         else:
             rid = resource_id(GRAPH, hashlib.sha1(r["url"].encode()).hexdigest()[:12])
             src = None
@@ -104,8 +149,7 @@ def main():
         name, item = names[cid]
         f = {"course": {"id": cid, "name": scrub(name), "url": None, "licence": None, "item": item}, "resources": rs}
         (out / f"{cid}.json").write_text(json.dumps(f, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    (KG / "ext" / "sources.json").write_text(json.dumps(sorted(sources.values(), key=lambda s: s["id"]), indent=1) + "\n",
-                                             encoding="utf-8")
+    write_sources(registry, sources.values())
     (DIR / "06_text").mkdir(parents=True, exist_ok=True)
     (DIR / "06_text" / "resources.json").write_text(json.dumps(summaries, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     with open(DIR / "missing.jsonl", "w", encoding="utf-8") as f:
