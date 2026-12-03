@@ -2,7 +2,7 @@
 id: T220
 type: decision-packet
 owner: tech-lead
-status: open
+status: done
 stream: 6
 approver: tech-lead
 links: [T212, T216, 03b, 04d, DSY-01]
@@ -41,3 +41,5 @@ Run by: ext_orch
 - **Not measured yet:** the retrieval gold before and after (needs the DB), and the 50-item teaching-link judge pass.
 
 **Done when:** the tech lead picks an option here; then a build ticket follows. Nothing is built before that.
+
+**Decided (tech lead, 4 Dec): option B.** Answers come mostly from the institute's notes, lectures and PDFs when the chat needs internal material. External sources on the same topic may be added, always labelled as not from the institute's notes, with the sources listed.
