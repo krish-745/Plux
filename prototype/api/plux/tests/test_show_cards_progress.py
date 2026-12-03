@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import sys
 import threading
 from collections import Counter
 
@@ -11,6 +12,7 @@ from experiments.prototype_1_3 import settings
 from experiments.prototype_1_3.event_store import Store
 from experiments.prototype_1_3.graph import KnowledgeGraph, mock_seed
 from experiments.prototype_1_3.schemas import Calibration, EvidenceEvent
+from prototype import api
 from prototype.api import context, engine, flags, views
 from prototype.api.plux import agent_context, lanes, tools
 from prototype.api.plux.agent import TurnIn, run_turn
@@ -66,6 +68,12 @@ def test_show_cards_does_not_start_the_engine(monkeypatch):
     monkeypatch.setattr(engine, "_world", None)
     assert tools.run("show_cards", {}, _ctx()) == {"shown": []}
     assert engine.current_world() is None
+
+
+def test_show_cards_without_importing_the_engine(monkeypatch):
+    monkeypatch.delattr(api, "engine")
+    monkeypatch.setitem(sys.modules, engine.__name__, None)
+    assert tools.run("show_cards", {}, _ctx()) == {"shown": []}
 
 
 def test_tally_matches_readiness(seeded):
