@@ -85,6 +85,11 @@ def test_no_gap_below_the_thresholds():
     assert practice_gap.practice_exam_gap([]) == []
 
 
+def test_gap_needs_three_exam_answers():
+    assert _run(5, 5, 0, 2) == []  # 2 wrong exam answers: no gap
+    assert len(_run(5, 5, 1, 3)) == 1  # 3 answers, 1/3 = 0.33: a gap
+
+
 def test_gap_disappears_when_exam_accuracy_recovers():
     evs = [_ev("active_exercise", True) for _ in range(6)] + [_ev("final_exam", False) for _ in range(5)]
     assert len(practice_gap.practice_exam_gap(evs)) == 1

@@ -13,6 +13,7 @@ PRACTICE_MIN_N = 5
 PRACTICE_ACC_AT = 0.80
 EXAM_LATEST_N = 5
 EXAM_ACC_AT = 0.40
+GAP_MIN_EXAM_N = 3  # fewer exam answers than this on a skill never make a gap
 RIGHT_AT = 70.0  # a score at or above this is a right answer (the engine's PASS_AT, 0.70)
 _NOT_PRACTICE = {"final_exam", "board_practice", "module_completion"}
 
@@ -34,7 +35,7 @@ def practice_exam_gap(events) -> list[dict]:
     out = []
     for skill in sorted(exam):
         p, x = practice.get(skill, []), exam[skill][-EXAM_LATEST_N:]
-        if len(p) < PRACTICE_MIN_N:
+        if len(p) < PRACTICE_MIN_N or len(x) < GAP_MIN_EXAM_N:
             continue
         pa, xa = _acc(p), _acc(x)
         if pa >= PRACTICE_ACC_AT and xa <= EXAM_ACC_AT:
