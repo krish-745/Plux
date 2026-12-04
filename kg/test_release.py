@@ -57,6 +57,30 @@ def test_graph_only_seed_change_changes_graph_sha_not_bank_sha():
         assert release.graph_sha(["cs"], seed=seed) != graph_before
 
 
+def test_summary_only_review_metadata_change_changes_graph_sha_not_bank_sha():
+    with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
+        temp_path = Path(temp)
+        seed = temp_path / "seed"
+        graph = seed / "cs"
+        graph.mkdir(parents=True)
+        for name in (*release.BANK_FILES, *release.GRAPH_FILES):
+            (graph / f"{name}.json").write_text("[]\n", encoding="utf-8")
+        summary_file = temp_path / "summaries.jsonl"
+        summary_file.write_text(
+            '{"id":"skill_a","summary":"A summary.","status":"proposed","by":""}\n', encoding="utf-8"
+        )
+
+        bank_before = release.bank_sha(["cs"], seed=seed)
+        graph_before = release.graph_sha(["cs"], seed=seed, summary_file=summary_file)
+        summary_file.write_text(
+            '{"id":"skill_a","summary":"A summary.","status":"approved","by":"tech-pm"}\n',
+            encoding="utf-8",
+        )
+
+        assert release.bank_sha(["cs"], seed=seed) == bank_before
+        assert release.graph_sha(["cs"], seed=seed, summary_file=summary_file) != graph_before
+
+
 def test_write_cuts_on_graph_sha_change_and_is_idempotent(monkeypatch):
     with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
         temp_path = Path(temp)
