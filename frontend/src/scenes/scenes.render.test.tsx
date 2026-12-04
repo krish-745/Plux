@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import LearnBoard from '@/base/LearnBoard'
 import { journey } from '@/base/journey'
@@ -8,6 +8,8 @@ import { resetAll } from '@/mvp/log'
 import { isSaved } from '@/mvp/notebook'
 import { strengthOf, verdict } from './arc'
 import LessonsScreen from './LessonsScreen'
+import { STOCK } from './stock'
+import { componentOf } from './components'
 
 beforeEach(() => {
   sessionStorage.setItem('funda-board-intro', '1')
@@ -110,15 +112,173 @@ describe('a lesson runs on the original Board', () => {
       </Mvp.Provider>
     )
     await run(30000)
-    const rows = screen.getAllByRole('link').filter((l) => l.classList.contains('board-row'))
-    expect(rows.map((r) => r.getAttribute('href'))).toContain('#board/sql')
-    expect(rows.find((r) => r.getAttribute('aria-current') === 'page')?.getAttribute('href')).toBe('#board/bst')
+    /* The drawer is the chat kit's thread list (assistant-ui): one row per lesson, the open one active. */
+    const list = document.querySelector('.boards .cht-threads')!
+    const rows = [...list.querySelectorAll('.cht-thread')]
+    expect(rows.map((r) => r.querySelector('.cht-thread-last')?.textContent)).toContain(STOCK.find((s) => s.card === 'sql')!.title)
+    expect(list.querySelector('.cht-thread[data-active] .cht-thread-last')?.textContent).toBe(STOCK.find((s) => s.card === 'bst')!.title)
+    expect(list.querySelectorAll('.cht-threads-group-h').length).toBeGreaterThan(0)
     const field = screen.getByRole('textbox', { name: 'Your message' }) as HTMLInputElement
     await act(async () => void fireEvent.change(field, { target: { value: 'right of 6' } }))
     await act(async () => void fireEvent.submit(field.form!))
     await run(4000)
     expect(screen.getByText(/First try, no hints/)).toBeTruthy()
   }, 20000)
+
+  it('keeps a side question in the board’s thread, drawn by the chat kit, and sends with its send key', async () => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card="bst" />
+      </Mvp.Provider>
+    )
+    await run(30000)
+    const field = screen.getByRole('textbox', { name: 'Your message' }) as HTMLTextAreaElement
+    expect(field.tagName).toBe('TEXTAREA')
+    expect(document.querySelector('.dock .send-slot .cht-key')).toBeTruthy()
+    await act(async () => void fireEvent.change(field, { target: { value: '/btw is a heap the same?' } }))
+    await act(async () => void fireEvent.submit(field.form!))
+    await run(500)
+    const panel = document.querySelector('.btw')!
+    expect(panel.querySelector('.cht-msg.cht-u')?.textContent).toContain('is a heap the same?')
+    expect(panel.querySelector('.cht-msg.cht-a')?.textContent).toContain('A heap only promises')
+    /* T221: the side answer cites its source as the kit's citation, not a bare [1]. */
+    expect(panel.querySelector('.cht-cite')?.getAttribute('aria-label')).toBe('Source 1: Your class notes: heaps')
+  }, 20000)
+
+  it('asks about a drawn part: the part goes along as context, Plux points at it, the answer cites the lesson', async () => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card="bst" />
+      </Mvp.Provider>
+    )
+    await run(30000)
+    // Never while answering: a question about the drawing could give the answer away.
+    expect(document.querySelector('.mv-scene [data-ask]')).toBeNull()
+    await click('Right of 1')
+    let part: Element | null = null
+    for (let t = 0; t < 100 && !part; t++) {
+      await run(100)
+      part = document.querySelector('.mv-scene .sb-node[data-ask]')
+    }
+    expect(part).toBeTruthy()
+    const label = part!.getAttribute('aria-label')!.replace('Ask about ', '')
+    await act(async () => void fireEvent.click(part!))
+    await run(500)
+    const panel = document.querySelector('.btw')!
+    expect(panel.querySelector('.cht-ctx-name')?.textContent).toBe(`${label} on the board`)
+    expect(panel.querySelector('.cht-msg.cht-u')?.textContent).toContain(`What is ${label} here?`)
+    expect(panel.querySelector('.cht-cite')?.getAttribute('aria-label')).toBe(`Source 1: ${STOCK.find((s) => s.card === 'bst')!.title}`)
+    expect(document.querySelector('.mv-scene .sb-node.mark')).toBeTruthy()
+  }, 30000)
+})
+
+describe('Make me notes beside the lesson (NAV-05, NB-09)', () => {
+  const openNotes = async (card: string) => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card={card} />
+      </Mvp.Provider>
+    )
+    await run(30000)
+    /* Miss the opening check (the notes pane stays shut while a check is answered alone), with a wrong answer the
+       component itself names. */
+    const sc = STOCK.find((x) => x.card === card)!
+    const c = componentOf<unknown>(sc.kind)
+    const ask = sc.beats.find((x) => x.ask)!.ask!
+    const wrong = c.options(sc.data as never, ask).find((o) => o.id !== c.answer(sc.data as never, ask))!
+    await click(wrong.label)
+    await run(1500)
+    await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Words and notes' })))
+    return screen.getByRole('region', { name: 'Make me notes' })
+  }
+  it('drafts from the class notes only, every line cited, and Keep files them; Not now files nothing', async () => {
+    const pane = await openNotes('bst')
+    await act(async () => void fireEvent.click(within(pane).getByRole('button', { name: /Make me notes/ })))
+    expect(pane.querySelector('.cht-cite')).toBeTruthy()
+    await act(async () => void fireEvent.click(within(pane).getByRole('button', { name: 'Not now' })))
+    expect(isSaved('notes-cn-ds-11')).toBe(false)
+    await act(async () => void fireEvent.click(within(pane).getByRole('button', { name: /Make me notes/ })))
+    await act(async () => void fireEvent.click(within(pane).getByRole('button', { name: 'Keep in Notebook' })))
+    expect(isSaved('notes-cn-ds-11')).toBe(true)
+    expect(within(pane).getByText(/in the Notebook/)).toBeTruthy()
+  }, 30000)
+  it('a topic with no class notes says so, and offers nothing made up', async () => {
+    const pane = await openNotes('sql')
+    expect(within(pane).getByText(/No class notes for this topic yet/)).toBeTruthy()
+    expect(within(pane).queryByRole('button', { name: /Make me notes/ })).toBeNull()
+  }, 30000)
+})
+
+describe('reduced motion (04b §A.6)', () => {
+  /* Plays the taught part of a lesson and collects every part that was ever marked, with reduced motion on or off. */
+  const markedDuring = async (reduce: boolean) => {
+    const was = globalThis.matchMedia
+    globalThis.matchMedia = ((q: string) => ({ matches: reduce && q.includes('reduce'), media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false })) as unknown as typeof matchMedia
+    const seen = new Set<string>()
+    try {
+      render(
+        <Mvp.Provider value>
+          <LearnBoard card="bst" />
+        </Mvp.Provider>
+      )
+      await run(30000)
+      await click('Right of 1')
+      for (let t = 0; t < 200; t++) {
+        await run(100)
+        document.querySelectorAll('.mv-scene .sb-part.mark').forEach((el) => seen.add(el.innerHTML))
+      }
+    } finally {
+      cleanup()
+      globalThis.matchMedia = was
+    }
+    return seen.size
+  }
+  it('holds a steady mark on each part being drawn, in place of the pencil travelling', async () => {
+    const moving = await markedDuring(false)
+    const still = await markedDuring(true)
+    expect(still).toBeGreaterThan(moving)
+  }, 60000)
+})
+
+describe('Plux gets quieter, Catch it (R-223, R-224)', () => {
+  const open = async (card: string) => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card={card} />
+      </Mvp.Provider>
+    )
+    await run(30000)
+  }
+
+  it('on an Intermediate card Plux plants one slip; catching it counts, then the student answers', async () => {
+    expect(skill('recursion').proof).toBe('fading')
+    await open('recursion')
+    expect(screen.getByRole('group', { name: 'Catch it?' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Talk me through it' })).toBeTruthy()
+    await click('That’s wrong')
+    await run(4000)
+    expect(screen.queryByRole('group', { name: 'Catch it?' })).toBeNull()
+    expect(screen.getByText(/Caught it/)).toBeTruthy()
+  }, 20000)
+
+  it('a slip that gets through is owned and corrected, and the lesson teaches', async () => {
+    await open('recursion')
+    await click('Looks right')
+    await run(3000)
+    expect(screen.getByText(/I slipped on purpose/)).toBeTruthy()
+  }, 20000)
+
+  it('Talk me through it undoes the quiet; a card still in progress opens with the usual check', async () => {
+    await open('recursion')
+    await click('Talk me through it')
+    await run(4000)
+    expect(screen.queryByRole('group', { name: 'Catch it?' })).toBeNull()
+    expect(screen.getByText(/Before I teach it, one question/)).toBeTruthy()
+    cleanup()
+    expect(skill('bst').proof).toBe('practising')
+    await open('bst')
+    expect(screen.queryByRole('group', { name: 'Catch it?' })).toBeNull()
+  }, 30000)
 })
 
 describe('evidence', () => {

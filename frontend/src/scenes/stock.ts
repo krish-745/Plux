@@ -322,6 +322,71 @@ export const STOCK: Scene[] = [
       { id: 'trace', label: 'Traces each pass', any: ['trace', 'each', 'one at a time', 'step', 'by hand'] },
       { id: 'range', label: 'Knows where range stops', any: ['before', 'stops', 'exclusive', 'excludes', 'not included'] }
     ] }
+  }),
+  s({
+    card: 'bfs', kind: 'graph', title: 'Who does breadth-first visit next?',
+    data: { nodes: ['A', 'B', 'C', 'D', 'E', 'F', 'G'], edges: [['A', 'B'], ['A', 'C'], ['B', 'D'], ['B', 'E'], ['C', 'F'], ['E', 'F'], ['D', 'G']], start: 'A', order: 'bfs' },
+    beats: [
+      { say: 'Graph traversal is in every placement test, and breadth-first is the one people rush.' },
+      { say: 'Seven places and the roads between them. We start at A and take neighbours in A to Z order.', draw: ['nA', 'eA_B', 'eA_C', 'nB', 'nC', 'eB_D', 'eB_E', 'eC_F', 'nD', 'nE', 'nF', 'eE_F', 'eD_G', 'nG', 'seq'] },
+      { say: 'The rule: breadth-first finishes every node one step from <f ref="nA">A</f> before it goes two steps. A queue keeps that order.', mark: ['nA'] },
+      { say: 'A goes first, then B. Who comes next?', ask: { q: 'next', at: [2], prompt: 'A, then B. Tap the node visited next.', claimed: 'nC' } }
+    ],
+    rule: 'Finish one *level* before the next: a *queue*.',
+    variant: { data: { nodes: ['P', 'Q', 'R', 'S', 'T', 'U'], edges: [['P', 'Q'], ['P', 'R'], ['Q', 'S'], ['R', 'T'], ['R', 'U'], ['S', 'T']], start: 'P', order: 'bfs' }, title: 'Which node is visited 4th?', ask: { q: 'kth', at: [4], prompt: 'Tap the node breadth-first visits 4th.' }, say: 'A new map. On your own this time.' },
+    sayBack: { prompt: 'In one line: how does breadth-first pick the next node?', checklist: [
+      { id: 'queue', label: 'Uses a queue, first in first out', any: ['queue', 'first in', 'fifo', 'in line', 'oldest'] },
+      { id: 'level', label: 'Nearest level first', any: ['level', 'layer', 'one step', 'nearest', 'closest', 'neighbour', 'neighbor'] }
+    ] }
+  }),
+  s({
+    card: 'sorting', kind: 'sort', title: 'One pass of bubble sort',
+    data: { algo: 'bubble', nums: [5, 2, 8, 1, 9, 3] },
+    beats: [
+      { say: 'Sorting traces turn up in every DSA quiz, and a single pass is where the marks slip.' },
+      { say: 'Six numbers, and bubble sort about to make its first pass.', draw: ['algo', 'l0', 'c0', 'c1', 'c2', 'c3', 'c4', 'c5'] },
+      { say: 'The rule: walk left to right and swap any two neighbours that are out of order. The biggest rides all the way to the end.', mark: ['c4'] },
+      { say: 'Run pass 1 in your head.', ask: { q: 'pass', at: [1], prompt: 'What does the array look like after pass 1?', claimed: 'a:2,5,1,8,3,9' } }
+    ],
+    rule: 'Swap *neighbours* out of order. The *biggest* rides right.',
+    variant: { data: { algo: 'bubble', nums: [4, 7, 3, 6, 1] }, title: 'What’s left after pass 2?', ask: { q: 'pass', at: [2], prompt: 'Pick the array after pass 2.' }, say: 'New numbers, two passes, no help.' },
+    sayBack: { prompt: 'In one line: what does one pass of bubble sort do?', checklist: [
+      { id: 'adj', label: 'Compares neighbours', any: ['neighbour', 'neighbor', 'adjacent', 'next to', 'pair'] },
+      { id: 'swap', label: 'Swaps when out of order', any: ['swap', 'out of order', 'bigger', 'larger', 'exchange'] },
+      { id: 'end', label: 'The biggest ends up last', any: ['end', 'last', 'right', 'biggest', 'largest'] }
+    ] }
+  }),
+  s({
+    card: 'probability', kind: 'probtree', title: 'What are the chances you’re late?',
+    data: { first: [{ label: 'Rain', p: '3/10' }, { label: 'Dry', p: '7/10' }], second: [[{ label: 'Late', p: '1/2' }, { label: 'On time', p: '1/2' }], [{ label: 'Late', p: '1/5' }, { label: 'On time', p: '4/5' }]] },
+    beats: [
+      { say: 'A probability tree is a sure question in the stats quiz, and the two steps get mixed up every time.' },
+      { say: 'First, does it rain? Then, are you late? Each branch carries its chance.', draw: ['root', 'ea0', 'pa0', 'a0', 'ea1', 'pa1', 'a1', 'eb0_0', 'pb0_0', 'b0_0', 'eb0_1', 'pb0_1', 'b0_1', 'eb1_0', 'pb1_0', 'b1_0', 'eb1_1', 'pb1_1', 'b1_1'] },
+      { say: 'The rule: multiply along a path. When an outcome sits on more than one path, like <f ref="b0_0">Late</f>, add the paths.' },
+      { say: 'So how likely is it that you’re late?', ask: { q: 'event', at: [0], prompt: 'What’s the chance you’re late?', claimed: 'f:29/100' } }
+    ],
+    rule: 'Multiply *along* a path, add *across* paths.',
+    variant: { data: { first: [{ label: 'Bus', p: '2/3' }, { label: 'Auto', p: '1/3' }], second: [[{ label: 'Late', p: '1/4' }, { label: 'On time', p: '3/4' }], [{ label: 'Late', p: '1/2' }, { label: 'On time', p: '1/2' }]] }, title: 'Bus or auto: how likely is late?', ask: { q: 'event', at: [0], prompt: 'What’s the chance you’re late?' }, say: 'A new commute. On your own.' },
+    sayBack: { prompt: 'In one line: how do you get a chance from a tree?', checklist: [
+      { id: 'mul', label: 'Multiplies along a path', any: ['multiply', 'times', 'product', '×', 'along'] },
+      { id: 'add', label: 'Adds the paths that fit', any: ['add', 'sum', 'plus', 'across', 'both paths'] }
+    ] }
+  }),
+  s({
+    card: 'precision', kind: 'confusion', title: 'How precise is the spam filter?',
+    data: { pos: 'Spam', tp: 40, fp: 10, fn: 20, tn: 130 },
+    beats: [
+      { say: 'Every ML interview asks for precision off a confusion matrix, and recall is the answer people give by mistake.' },
+      { say: 'A spam filter ran on 200 emails. Here’s what it flagged against what really was spam.', draw: ['hp', 'hn', 'rp', 'rn', 'tp', 'fn', 'fp', 'tn'] },
+      { say: 'The rule: precision only looks at the <f ref="hp">flagged column</f>. Of everything flagged, how much really was spam?', mark: ['tp', 'fp'] },
+      { say: 'Work it out.', ask: { q: 'precision', prompt: 'What’s the filter’s precision?', claimed: 'v:0.8' } }
+    ],
+    rule: 'Precision: of what you *flagged*, how much was *right*.',
+    variant: { data: { pos: 'Fraud', tp: 18, fp: 12, fn: 6, tn: 164 }, title: 'How precise is the fraud check?', ask: { q: 'precision', prompt: 'What’s the precision?' }, say: 'A fraud check this time. No help.' },
+    sayBack: { prompt: 'In one line: what does precision measure?', checklist: [
+      { id: 'flag', label: 'Out of what was flagged', any: ['flagged', 'predicted', 'said yes', 'called', 'positive'] },
+      { id: 'right', label: 'How many were right', any: ['right', 'correct', 'true positive', 'really', 'actually'] }
+    ] }
   })
 ]
 

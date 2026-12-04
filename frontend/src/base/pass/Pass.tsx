@@ -5,20 +5,34 @@
 import { useEffect, useMemo, useState } from 'react'
 import Lanyard from './Lanyard'
 import './Lanyard.css'
-import { back, fontsReady, front, strap, type CardFace } from './badge'
+import { back, fontsReady, front, strap, type BackFace, type CardFace } from './badge'
 
-export default function Pass({ face }: { face: CardFace }) {
+export interface PassProps {
+  face: CardFace
+  /** what the back prints (You: Plux's side and a few counts) */
+  rear?: BackFace
+  /** controlled turn: true shows the back */
+  turned?: boolean
+  onTurn?: (turned: boolean) => void
+  /** the card's size in the scene (default 0.62) */
+  size?: number
+  strapLength?: number
+  className?: string
+}
+
+export default function Pass({ face, rear: rearFace, turned, onTurn, size = 0.62, strapLength = 0.42, className }: PassProps) {
   const [fonts, setFonts] = useState(false)
   useEffect(() => {
     void fontsReady().then(() => setFonts(true))
   }, [])
   const key = JSON.stringify(face)
   const img = useMemo(() => (fonts ? front(face) : undefined), [key, fonts])
-  const rear = useMemo(() => (fonts ? back() : undefined), [fonts])
+  const rearKey = JSON.stringify(rearFace ?? {})
+  const rear = useMemo(() => (fonts ? back(rearFace) : undefined), [rearKey, fonts])
   const band = useMemo(() => (fonts ? strap() : undefined), [fonts])
 
   return (
-    <div className="v2-pass">
+    <div className={className ?? 'v2-pass'}>
       {img && (
         <Lanyard
           frontImage={img}
@@ -28,8 +42,10 @@ export default function Pass({ face }: { face: CardFace }) {
           finish="matte"
           metal="graphite"
           strapColor="#161616"
-          size={0.62}
-          strapLength={0.42}
+          size={size}
+          strapLength={strapLength}
+          turned={turned}
+          onTurn={onTurn}
           breeze={0.35}
         />
       )}

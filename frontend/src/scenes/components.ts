@@ -1,9 +1,10 @@
 /**
- * The Board's component library (SCP-12, BRD-21): fifteen components, each with its answers computed in code (BRD-12).
+ * The Board's component library (SCP-12, BRD-21, R-140): nineteen components, each with its answers computed in code (BRD-12).
  * Layout is code too, in a 640 × 380 frame, so a scene never carries coordinates and nothing overlaps.
  */
 import { fmt, isInt, isNum, isObj, isStr, numeric, vid } from './kit'
 import { H, W, type Ask, type Component, type Kind, type Part } from './types'
+import { confusion, graph, graphReveal, probtree, sort, type GraphData } from './checked'
 import { argument, cases, chart, code, flow, quote, timeline } from './wide'
 
 export { fmt }
@@ -583,12 +584,13 @@ export const matrix: Component<MatrixData> = {
   }
 }
 
-export const COMPONENTS: Record<Kind, Component<never>> = { tree, funnel, stack, table, equation, contrast, schedule, matrix, timeline, quote, argument, cases, flow, chart, code } as unknown as Record<Kind, Component<never>>
+export const COMPONENTS: Record<Kind, Component<never>> = { tree, funnel, stack, table, equation, contrast, schedule, matrix, timeline, quote, argument, cases, flow, chart, code, graph, sort, probtree, confusion } as unknown as Record<Kind, Component<never>>
 export const componentOf = <D>(k: Kind) => COMPONENTS[k] as unknown as Component<D>
 /** Labels that depend on the question: the matrix shows "?" only in the asked cell, and its value once answered;
- *  the tree writes the new key into its spot once answered. */
+ *  the tree writes the new key into its spot once answered; a graph's `next` question writes what's visited so far. */
 export const reveal = (k: Kind, data: unknown, ask: Ask, answered: boolean): Record<string, string> => {
   if (k === 'tree') { const d = data as TreeData; return answered ? { [descend(buildTree(d.keys), d.insert).slot]: String(d.insert) } : {} }
+  if (k === 'graph') return graphReveal(data as GraphData, ask, answered)
   if (k !== 'matrix' || !ask.at) return {}
   const d = data as MatrixData
   const out: Record<string, string> = {}

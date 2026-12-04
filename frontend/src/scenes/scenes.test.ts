@@ -13,8 +13,8 @@ describe('every stock scene', () => {
     const r = validateScene(s)
     expect(r.ok ? [] : r.errors).toEqual([])
   })
-  it('covers seventeen cards, each once, with every component used', () => {
-    expect(new Set(STOCK.map((s) => s.card)).size).toBe(17)
+  it('covers twenty-one cards, each once, with every component used', () => {
+    expect(new Set(STOCK.map((s) => s.card)).size).toBe(21)
     expect(new Set(STOCK.map((s) => s.kind)).size).toBe(Object.keys(COMPONENTS).length)
   })
   it('lays every part inside the board', () => {
@@ -122,6 +122,11 @@ describe('loading a lesson', () => {
     expect(calls).toBe(2)
     expect(r?.origin).toBe('stock')
     expect(r?.errors.length).toBeGreaterThan(0)
+  })
+  it('BRD-20: names each step it takes: write, check, one repair, then the checked lesson', async () => {
+    const steps: string[] = []
+    await loadScene('bst', student, async () => ({ v: 1, kind: 'tree' }), (s) => steps.push(s))
+    expect(steps).toEqual(['write', 'check', 'repair', 'check', 'fallback'])
   })
   it('falls back when the generator throws', async () => {
     const r = await loadScene('metrics', student, async () => { throw new Error('timeout') })

@@ -160,6 +160,10 @@ button.cht-cite[data-popup-open], button.cht-cite[aria-expanded='true'] { backgr
 /* ---------- Threads ---------- */
 .cht-threads { display: flex; flex-direction: column; gap: 4px; }
 .cht-threads-list { display: flex; flex-direction: column; margin: 0 -8px; }
+/* Grouped lists (the Board's drawer): a quiet heading per group, then its rows. */
+.cht-threads-group { display: flex; flex-direction: column; gap: 2px; margin-top: 12px; }
+.cht-threads-group-h { margin: 0 0 2px 2px; color: var(--faint); font: 600 12.5px/17px var(--ui); }
+.cht-threads-foot { margin: 14px 2px 0; color: var(--faint); font-size: 12.5px; line-height: 17px; text-wrap: pretty; }
 .cht-thread { position: relative; display: flex; align-items: center; gap: 4px; padding-right: 4px; border-radius: 12px; transition: background-color 150ms ease; }
 .cht-thread[data-active], .cht-thread:has([aria-current='true']) { background: var(--cht-tint-hi); }
 @media (hover: hover) and (pointer: fine) { .cht-thread:not([data-active]):hover { background: var(--cht-tint); } }
