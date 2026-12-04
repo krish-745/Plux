@@ -4,9 +4,11 @@
 #   scripts/decisions-index.sh          rewrite the index
 #   scripts/decisions-index.sh --check  fail if the index is out of date (run at standup and before pushing ops/)
 set -euo pipefail
+# Windows: python3 may be the Microsoft Store stub, which hangs; use python there
+PY=python3; case "$(command -v python3 2>/dev/null)" in *WindowsApps*) PY=python;; esac
 cd "$(git rev-parse --show-toplevel)"
 out=docs/references/decisions.md
-new=$(python3 - <<'EOF'
+new=$("$PY" - <<'EOF'
 import glob, re
 rows = []
 for f in sorted(glob.glob("ops/decisions/D*.md")):

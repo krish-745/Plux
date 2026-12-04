@@ -11,9 +11,11 @@
 #   WARN  an open branch that does not follow wbs/<stream>.<package>-<slug>
 #   WARN  a path no stream owns (add it to ops/streams.yaml)
 set -uo pipefail
+# Windows: python3 may be the Microsoft Store stub, which hangs; use python there
+PY=python3; case "$(command -v python3 2>/dev/null)" in *WindowsApps*) PY=python;; esac
 cd "$(git rev-parse --show-toplevel)"
 git fetch -q --prune origin 2>/dev/null || echo "warn: fetch failed, using local refs"
-python3 - <<'EOF'
+"$PY" - <<'EOF'
 import fnmatch, re, subprocess, sys
 from collections import defaultdict
 import yaml
