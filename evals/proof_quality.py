@@ -1,7 +1,13 @@
-"""Measure first-proof accuracy on the live D019 planner with development profiles."""
+"""Measure first-proof accuracy on a D019 replay with development profiles.
+
+T144 comparison output is written even when the protocol is incomplete.
+A comparison exits 2 if any candidate is INCOMPLETE or NOT_BUILT and exits 0 when all
+candidate decisions are defined (PASS or FAIL). Raw shard output has no verdict.
+"""
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -13,6 +19,8 @@ from unittest.mock import patch
 
 import yaml
 
+from evals import proof_quality_t144 as t144
+from evals.proof_quality_trace import write_trace_sidecar
 from evals.metamorphic.run import (
     _clone_student,
     _drop_student,
@@ -25,13 +33,13 @@ from experiments.prototype_1_3.real_run import ACTIVITY_SIGNAL, DAYS_PER_WEEK, d
 from experiments.prototype_1_3.realdata import leaf_truth
 
 ROOT = Path(__file__).resolve().parents[1]
-SIMULATORS = ("sim1", "sim1b")
-TRUE_MASTERY_BAR = 0.80
-FALSE_PROVEN_LIMIT = 0.05
-DEVELOPMENT_SIZE = 132
-SEEDS = (0, 1, 2)
-WEEKS = 8
-HALF_REPEAT_ARM = "half_repeat_weight"
+SIMULATORS = t144.SIMULATORS
+TRUE_MASTERY_BAR = t144.TRUE_MASTERY_BAR
+FALSE_PROVEN_LIMIT = t144.FALSE_PROVEN_LIMIT
+DEVELOPMENT_SIZE = t144.DEVELOPMENT_SIZE
+SEEDS = t144.SEEDS
+WEEKS = t144.WEEKS
+HALF_REPEAT_ARM = t144.HALF_REPEAT_ARM
 
 
 def make_student(w, truth, seed, simulator):
@@ -147,7 +155,7 @@ class HalfRepeatProofs:
 class FirstProofs:
     """Observe persisted evidence in order and count a topic's first proof once."""
 
-    def __init__(self, store, compare_repeat_weight=False):
+    def __init__(self, store, compare_repeat_weight=False, *, compare_t144=False, trace_records=None):
         self.append = store.append_event
         self.answers = deque()
         self.checks = Counter()
@@ -155,7 +163,15 @@ class FirstProofs:
         self.events = 0
         self.eligible = 0
         self.persisted = []
-        self.candidate = HalfRepeatProofs(store) if compare_repeat_weight else None
+        self.candidate = HalfRepeatProofs(store) if compare_repeat_weight or compare_t144 else None
+        self.gates = t144.ShadowGates() if compare_t144 else None
+        self.confident = t144.ConfidentProofs(store) if compare_t144 else None
+        self.attempted, self.eligible_topics = set(), set()
+        self.expected_pool_items = 0
+        self.trace = hashlib.sha256() if compare_t144 else None
+        self.trace_records = trace_records
+        if trace_records is not None:
+            trace_records.append({"type": "calibration", "calibration": store.calib.model_dump(mode="json")})
 
     def record(self, event):
         item_id, truth_at_transition = self.answers.popleft()
@@ -167,10 +183,37 @@ class FirstProofs:
         if recorded.signal_type == "diagnostic_quiz":
             self.checks[recorded.node_id] += 1
         self.eligible += bool(recorded.proof and recorded.proof.eligible)
-        if not previous.proficiency_demonstrated and current.proficiency_demonstrated:
-            self.first.setdefault(recorded.node_id, (truth_at_transition, self.checks[recorded.node_id]))
+        first_reference_proof = (
+            not previous.proficiency_demonstrated and current.proficiency_demonstrated
+            and recorded.node_id not in self.first
+        )
+        if first_reference_proof:
+            self.first[recorded.node_id] = (truth_at_transition, self.checks[recorded.node_id])
         if self.candidate is not None:
             self.candidate.record(recorded, previous, truth_at_transition, self.checks[recorded.node_id])
+        if self.gates is not None:
+            self.attempted.add(recorded.node_id)
+            if recorded.proof is None:
+                raise ValueError("T144 practice answer is missing persisted proof eligibility.")
+            if recorded.proof.eligible:
+                self.eligible_topics.add(recorded.node_id)
+            self.gates.record(recorded, current, truth_at_transition, self.checks[recorded.node_id])
+            self.confident.record(recorded, truth_at_transition, self.checks[recorded.node_id])
+            trace_row = (
+                recorded.node_id, recorded.item_id, recorded.signal_type, recorded.timestamp_days,
+                recorded.raw_score, recorded.attempts, recorded.time_spent_mins, recorded.expected_time_mins,
+                recorded.proof.model_dump(), truth_at_transition,
+            )
+            self.trace.update((json.dumps(("answer", trace_row), sort_keys=True) + "\n").encode())
+            if self.trace_records is not None:
+                self.trace_records.append({
+                    "type": "answer",
+                    "event": recorded.model_dump(mode="json", exclude={"student_id", "event_id"}),
+                    "simulated_mastery": truth_at_transition,
+                    "diagnostic_checks": self.checks[recorded.node_id],
+                    "d019_proven": bool(current.proficiency_demonstrated),
+                    "d019_first_proof": first_reference_proof,
+                })
         return recorded, previous, current
 
     def result(self):
@@ -179,6 +222,27 @@ class FirstProofs:
             "eligible_evidence": self.eligible,
             **proof_counts(self.first),
         }
+
+    def t144_result(self):
+        return {
+            "arms": t144.score_first_proofs(self.attempted, self.eligible_topics, {
+                t144.REFERENCE: self.first,
+                HALF_REPEAT_ARM: self.candidate.first,
+                t144.CONFIDENT_ELO: self.confident.first,
+                **self.gates.first,
+            }),
+            "expected_pool_items": self.expected_pool_items,
+            "submitted_pool_items": self.events,
+            "trace_sha256": self.trace.hexdigest(),
+        }
+
+    def record_pool(self, graded):
+        if self.trace is not None:
+            ids = [row["item"]["id"] for row in graded]
+            self.expected_pool_items += len(ids)
+            self.trace.update((json.dumps(("pool", ids)) + "\n").encode())
+            if self.trace_records is not None:
+                self.trace_records.append({"type": "pool", "item_ids": ids})
 
 
 def graded_block(w, sid, block, student, observer):
@@ -209,23 +273,39 @@ def graded_block(w, sid, block, student, observer):
     return graded, truth_after
 
 
-def replay(w, engine2, sid, truth, seed, simulator, weeks, *, compare_repeat_weight=False):
+class MissingReplayPlan(RuntimeError):
+    """The world has no issued plan for this particular T144 replay."""
+
+
+def _latest_replay_plan(w, learner):
+    try:
+        return w.latest(learner)[1]
+    except KeyError as error:
+        if error.args != (learner,):
+            raise
+        raise MissingReplayPlan("T144 replay has no saved plan") from error
+
+
+def replay(w, engine2, sid, truth, seed, simulator, weeks, *, compare_repeat_weight=False, compare_t144=False,
+           trace_records=None):
     from experiments.prototype_1_3 import verify
 
     learner = _clone_student(w, sid, "proofeval")
     try:
         student = make_student(w, truth, seed, simulator)
-        observer = FirstProofs(w.store, compare_repeat_weight)
-        shadow = None if compare_repeat_weight else ShadowProofs(engine2, student)
+        observer = FirstProofs(w.store, compare_repeat_weight, compare_t144=compare_t144,
+                               trace_records=trace_records)
+        shadow = None if compare_repeat_weight or compare_t144 else ShadowProofs(engine2, student)
         invalid = 0
         # The cloned plan was issued at the source learner's clock.
         issued_states = w.states(learner)
         with patch.object(w.store, "append_event", observer.record):
             for _ in range(weeks):
                 # As in e12, the answers for each week come from the plan issued at its start.
-                _, plan = w.latest(learner)
+                plan = _latest_replay_plan(w, learner) if compare_t144 else w.latest(learner)[1]
                 for block in plan["week"]["blocks"]:
                     graded, truth_after = graded_block(w, learner, block, student, observer)
+                    observer.record_pool(graded)
                     if graded:
                         result = w.submit_block(learner, block["micro"], graded)
                         if observer.answers:
@@ -244,8 +324,11 @@ def replay(w, engine2, sid, truth, seed, simulator, weeks, *, compare_repeat_wei
                                 shadow.record(event)
                         observer.persisted.clear()
                 w.advance(learner, DAYS_PER_WEEK)
-        _, plan = w.latest(learner)
+        plan = _latest_replay_plan(w, learner) if compare_t144 else w.latest(learner)[1]
         violations = verify.verify_plan(plan, w.profile(learner), w.kg, issued_states, w.buddy.rules)
+        verification = {"invalid_plans": invalid, "final_verifier_violations": violations}
+        if compare_t144:
+            return {**observer.t144_result(), **verification}
         current = observer.result()
         other = {"d": shadow.result()} if shadow is not None else {
             HALF_REPEAT_ARM: {
@@ -253,20 +336,23 @@ def replay(w, engine2, sid, truth, seed, simulator, weeks, *, compare_repeat_wei
                 **observer.candidate.result(),
             },
         }
-        return {
-            "arms": {"c": current, **other},
-            "invalid_plans": invalid, "final_verifier_violations": violations,
-        }
+        return {"arms": {"c": current, **other}, **verification}
     finally:
         _drop_student(w, learner)
 
 
-def dev_rows(w, engine2, profiles, seeds, weeks, *, compare_repeat_weight=False):
+def dev_rows(w, engine2, profiles, seeds, weeks, *, compare_repeat_weight=False, registration=None,
+             fixture_hashes=None, trace_dir=None):
     from experiments.prototype_1_3.macro import PlanningTimeout, RulesInfeasible
     from experiments.prototype_1_3.orchestrator import PlanInvalid
 
     for sid, path in profiles:
-        visible = yaml.safe_load(path.read_text(encoding="utf-8"))
+        payload = t144.visible_fixture_bytes(path) if registration is not None else path.read_bytes()
+        if registration is not None:
+            visible_sha = hashlib.sha256(payload).hexdigest()
+            if visible_sha != fixture_hashes[sid]:
+                raise ValueError(f"T144 visible fixture changed before replay: {sid}")
+        visible = yaml.safe_load(payload)
         hidden_path = path.parent.parent / "hidden" / f"{sid}.yaml"
         truth = yaml.safe_load(hidden_path.read_text(encoding="utf-8"))
         try:
@@ -279,11 +365,22 @@ def dev_rows(w, engine2, profiles, seeds, weeks, *, compare_repeat_weight=False)
                 row = {"student": sid, "seed": seed, "simulator": simulator, "weeks": weeks}
                 if compare_repeat_weight:
                     row["compare_repeat_weight"] = True
+                if registration is not None:
+                    row.update(registration)
+                    row["visible_fixture_sha256"] = visible_sha
+                records = [] if trace_dir is not None else None
                 if reason is not None:
-                    yield {**row, "blocked": reason}
+                    row["blocked"] = reason
                 else:
-                    yield {**row, **replay(w, engine2, sid, truth, seed, simulator, weeks,
-                                           compare_repeat_weight=compare_repeat_weight)}
+                    try:
+                        row.update(replay(w, engine2, sid, truth, seed, simulator, weeks,
+                                          compare_repeat_weight=compare_repeat_weight,
+                                          compare_t144=registration is not None, trace_records=records))
+                    except MissingReplayPlan as error:
+                        row["blocked"] = str(error)
+                if trace_dir is not None:
+                    row.update(write_trace_sidecar(trace_dir, row, records))
+                yield row
 
 
 def _group_metrics(group, arm, *, paired):
@@ -323,6 +420,8 @@ def _verdict(complete, results):
 
 
 def summarize(rows):
+    if any(row.get("protocol") == "T144" for row in rows):
+        return t144.comparison_bundle(rows, dict(discover_dev_students()))
     groups = defaultdict(list)
     seen = set()
     weeks = {row["weeks"] for row in rows}
@@ -405,23 +504,38 @@ def summarize(rows):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--students", nargs="+", help="Limit the replay to these development profile IDs.")
+    parser.add_argument("--students", nargs="+", help="Development profile IDs or a count of sorted profiles.")
     parser.add_argument("--seeds", nargs="+", default=SEEDS, type=int)
     parser.add_argument("--weeks", default=WEEKS, type=int)
     parser.add_argument("--shard", nargs=2, default=(0, 1), type=int, metavar=("INDEX", "COUNT"))
     parser.add_argument("--report", type=Path, nargs="+", help="Summarize replay JSONL from one or more shards.")
-    parser.add_argument("--compare-repeat-weight", action="store_true",
-                        help="Score persisted answers with half repeat Elo weight instead of the Engine 2 shadow.")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--compare-repeat-weight", action="store_true",
+                       help="Score persisted answers with half repeat Elo weight instead of the Engine 2 shadow.")
+    modes.add_argument("--compare-t144", action="store_true", help="Replay the registered T144 shadow arms.")
+    parser.add_argument("--bank-revision", help="Expected loaded question bank revision for T144 (e.g. v37).")
+    parser.add_argument("--comparison-out", type=Path, help="Write the T144 comparison JSON instead of replay JSONL.")
+    parser.add_argument("--trace-dir", type=Path, help="Write one compressed evidence sidecar per T144 replay.")
     args = parser.parse_args(argv)
+    if args.trace_dir is not None and (not args.compare_t144 or args.report):
+        parser.error("--trace-dir requires a --compare-t144 replay.")
+    if args.comparison_out and not (args.compare_t144 or args.report):
+        parser.error("--comparison-out requires --compare-t144 or --report.")
     if args.report:
         rows = [json.loads(line) for path in args.report for line in path.read_text().splitlines()]
-        print(json.dumps(summarize(rows), indent=2))
-        return
+        return _write_report(summarize(rows), args.comparison_out)
+    if args.compare_t144 and not (args.bank_revision or "").strip():
+        parser.error("--compare-t144 requires --bank-revision for the seeded bank.")
     index, count = args.shard
     if args.weeks < 1 or not 0 <= index < count or len(args.seeds) != len(set(args.seeds)):
         parser.error("Use a positive week count, a valid zero-based shard and distinct seeds.")
     profiles = dict(discover_dev_students())
     requested = set(args.students or profiles)
+    if args.students and len(args.students) == 1 and args.students[0].isascii() and args.students[0].isdecimal():
+        limit = int(args.students[0])
+        if not 1 <= limit <= len(profiles):
+            parser.error("Student count must be within the development cohort.")
+        requested = set(sorted(profiles)[:limit])
     if unknown := requested - profiles.keys():
         parser.error(f"Use development profile IDs. Unknown: {', '.join(sorted(unknown))}")
     selected = [(sid, profiles[sid]) for sid in sorted(requested)[index::count]]
@@ -437,10 +551,29 @@ def main(argv=None):
         FUNDA_TRACING="off", LLM_FAKE="1", LLM_MODEL="", LLM_API_KEY="", EMBEDDING_MODEL="",
         LITELLM_LOCAL_MODEL_COST_MAP="True", HARNESS_PATH=str(ROOT),
     )
+    if args.compare_t144:
+        os.environ["GENERATE_QUESTION"] = "off"
+        fixture_hashes, roster_sha = t144.visible_fixtures(profiles)
+        runtime = t144.runtime_provenance()
     os.environ.pop("T020_GUESS", None)
     with tempfile.TemporaryDirectory(prefix="funda-proof-eval-") as data_dir:
         os.environ["P1_DATA_DIR"] = data_dir
         w = build_world()
+        if args.compare_t144:
+            registration = {
+                "protocol": "T144",
+                **t144.loaded_bank(args.bank_revision.strip()),
+                **runtime,
+                "visible_roster_sha256": roster_sha,
+            }
+            rows = dev_rows(w, None, selected, args.seeds, args.weeks, registration=registration,
+                            fixture_hashes=fixture_hashes, trace_dir=args.trace_dir)
+            if args.comparison_out:
+                return _write_report(t144.comparison_bundle(list(rows), profiles), args.comparison_out)
+            else:
+                for row in rows:
+                    print(json.dumps(row, sort_keys=True), flush=True)
+            return
         if args.compare_repeat_weight:
             for row in dev_rows(w, None, selected, args.seeds, args.weeks, compare_repeat_weight=True):
                 print(json.dumps(row, sort_keys=True), flush=True)
@@ -453,5 +586,15 @@ def main(argv=None):
                 print(json.dumps(row, sort_keys=True), flush=True)
 
 
+def _write_report(report, path):
+    payload = json.dumps(report, indent=2, sort_keys=True) + "\n"
+    if path is None:
+        print(payload, end="")
+    else:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(payload, encoding="utf-8")
+    return 2 if {"INCOMPLETE", t144.NOT_BUILT}.intersection(report.get("candidate_status", {}).values()) else 0
+
+
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

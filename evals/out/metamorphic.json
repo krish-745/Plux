@@ -1,4 +1,6 @@
 {
+  "historical": true,
+  "superseded_by": "evals/metamorphic/run.py fail-closed (T144)",
   "suite": "metamorphic_levers",
   "requirement": "R-050",
   "status": "PASS",

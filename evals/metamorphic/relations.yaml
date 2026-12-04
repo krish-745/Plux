@@ -36,6 +36,8 @@ relations:
     expected: >
       A valid replanned schedule without the removed course and a valid swap
       (replacement course added) with a recorded trade-off in the plan delta.
+    inapplicable:
+      no_rejectable_course: The baseline schedule contains no non-compulsory, non-registered course.
     params: {}
 
   - id: goal_switch
