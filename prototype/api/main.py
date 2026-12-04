@@ -53,6 +53,7 @@ from prototype.api import (
     lab,
     livesim,
     onboarding,
+    onboarding_v4,
     outside,
     progress,
     mock,
@@ -83,6 +84,18 @@ from prototype.api.llm import get_llm, note_off, preflight
 from prototype.api.modeldoor import effort_override
 
 log = logging.getLogger("funda.api")
+
+
+def _warm_onboarding() -> None:
+    """Build the onboarding question index once at start-up: cold, the chat's first strengths list took over 30 s
+    (the web app's proxy gives up at 30 s). Never raises."""
+    try:
+        from prototype.api import onboarding_v4
+        from prototype.api.engine import world
+
+        onboarding_v4.teachable(world(), None)
+    except Exception:  # noqa: BLE001 - a warm-up never stops the app
+        logging.getLogger("funda.onboarding").warning("onboarding warm-up failed", exc_info=True)
 
 
 def _warm_search() -> None:
@@ -128,6 +141,7 @@ async def lifespan(app: FastAPI):
     jobs.enqueue("spoken_cleanup", "daily", delay_s=3600)  # Part 5: spoken lines live a day
     jobs.enqueue("idle_sweep", "every", delay_s=60)  # 04i §2: close idle chats about every 10 minutes
     threading.Thread(target=_warm_search, daemon=True).start()  # 6.4, 1 Dec: the first student's search isn't the cold one
+    threading.Thread(target=_warm_onboarding, daemon=True).start()  # the chat onboarding's strengths list
     from prototype.api.speech import config as speech_cfg
 
     threading.Thread(target=speech_cfg.startup_check, daemon=True).start()  # v4 §5.3: Indus asked for but not there
@@ -142,6 +156,7 @@ app.include_router(calendar_routes.router)
 app.include_router(calendar_routes.admin_router)
 app.include_router(academic_record.router)  # T198 academic record (Plan: degree view, CGPA runway)
 app.include_router(onboarding.router)
+app.include_router(onboarding_v4.router)  # the chat onboarding (frontend riff onboarding/v5)
 app.include_router(outside.router)
 app.include_router(behaviour.router)  # p1.1 C2
 app.include_router(habits.router)  # T227 (G-5): weekly habit rollup, opt-in
