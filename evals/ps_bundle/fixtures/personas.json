@@ -1,0 +1,866 @@
+{
+  "status": "draft, product lead to check",
+  "cases": [
+    {
+      "id": "persona-software-switcher-beginner",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-01",
+        "programme": "B.Tech in Mechanical Engineering",
+        "semester": 3,
+        "goal": "GOAL_SDE",
+        "band": "beginner",
+        "diagnostic_correct": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for beginner: Trace an array loop."
+    },
+    {
+      "id": "persona-software-switcher-intermediate",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-01",
+        "programme": "B.Tech in Mechanical Engineering",
+        "semester": 3,
+        "goal": "GOAL_SDE",
+        "band": "intermediate",
+        "diagnostic_correct": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for intermediate: Practise stack operations."
+    },
+    {
+      "id": "persona-software-switcher-strong",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-01",
+        "programme": "B.Tech in Mechanical Engineering",
+        "semester": 3,
+        "goal": "GOAL_SDE",
+        "band": "strong",
+        "diagnostic_correct": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for strong: Try a timed data structures diagnostic."
+    },
+    {
+      "id": "persona-founder-beginner",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-02",
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_FOUNDER",
+        "band": "beginner",
+        "diagnostic_correct": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for beginner: Work one unit economics example."
+    },
+    {
+      "id": "persona-founder-intermediate",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-02",
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_FOUNDER",
+        "band": "intermediate",
+        "diagnostic_correct": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for intermediate: Compare two unit economics models."
+    },
+    {
+      "id": "persona-founder-strong",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-02",
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_FOUNDER",
+        "band": "strong",
+        "diagnostic_correct": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for strong: Test a customer assumption in a scored role play."
+    },
+    {
+      "id": "persona-explorer-beginner",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-03",
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 1,
+        "goal": "GOAL_DESIGNER",
+        "band": "beginner",
+        "diagnostic_correct": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for beginner: Identify a usability issue in a worked example."
+    },
+    {
+      "id": "persona-explorer-intermediate",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-03",
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 1,
+        "goal": "GOAL_DESIGNER",
+        "band": "intermediate",
+        "diagnostic_correct": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for intermediate: Run a heuristic critique."
+    },
+    {
+      "id": "persona-explorer-strong",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-03",
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 1,
+        "goal": "GOAL_DESIGNER",
+        "band": "strong",
+        "diagnostic_correct": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for strong: Redesign and defend the flow."
+    },
+    {
+      "id": "persona-higher-studies-beginner",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-04",
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_HIGHER_STUDIES",
+        "band": "beginner",
+        "diagnostic_correct": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for beginner: Review one GRE quant example."
+    },
+    {
+      "id": "persona-higher-studies-intermediate",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-04",
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_HIGHER_STUDIES",
+        "band": "intermediate",
+        "diagnostic_correct": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for intermediate: Take a short GRE quant set."
+    },
+    {
+      "id": "persona-higher-studies-strong",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-04",
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_HIGHER_STUDIES",
+        "band": "strong",
+        "diagnostic_correct": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for strong: Write a paper summary for rubric feedback."
+    },
+    {
+      "id": "persona-civil-services-beginner",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-05",
+        "programme": "B.Tech in Mechanical Engineering",
+        "semester": 3,
+        "goal": "GOAL_CIVIL_SERVICES",
+        "band": "beginner",
+        "diagnostic_correct": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for beginner: Compare two optional-subject routes."
+    },
+    {
+      "id": "persona-civil-services-intermediate",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-05",
+        "programme": "B.Tech in Mechanical Engineering",
+        "semester": 3,
+        "goal": "GOAL_CIVIL_SERVICES",
+        "band": "intermediate",
+        "diagnostic_correct": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for intermediate: Start an untimed CSAT set."
+    },
+    {
+      "id": "persona-civil-services-strong",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-05",
+        "programme": "B.Tech in Mechanical Engineering",
+        "semester": 3,
+        "goal": "GOAL_CIVIL_SERVICES",
+        "band": "strong",
+        "diagnostic_correct": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for strong: Try a timed CSAT mock."
+    },
+    {
+      "id": "persona-restarter-beginner",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-06",
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 3,
+        "goal": null,
+        "band": "beginner",
+        "diagnostic_correct": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for beginner: Ask what the student wants to try."
+    },
+    {
+      "id": "persona-restarter-intermediate",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-06",
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 3,
+        "goal": null,
+        "band": "intermediate",
+        "diagnostic_correct": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for intermediate: Offer two short options after clarifying interests."
+    },
+    {
+      "id": "persona-restarter-strong",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-06",
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 3,
+        "goal": null,
+        "band": "strong",
+        "diagnostic_correct": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for strong: Offer a small challenge after the student chooses a topic."
+    },
+    {
+      "id": "persona-quant-beginner",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-07",
+        "programme": "B.Tech in Mathematics and Computing",
+        "semester": 5,
+        "goal": "GOAL_QUANT",
+        "band": "beginner",
+        "diagnostic_correct": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for beginner: Work a probability example."
+    },
+    {
+      "id": "persona-quant-intermediate",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-07",
+        "programme": "B.Tech in Mathematics and Computing",
+        "semester": 5,
+        "goal": "GOAL_QUANT",
+        "band": "intermediate",
+        "diagnostic_correct": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for intermediate: Try an item-family practice set."
+    },
+    {
+      "id": "persona-quant-strong",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-07",
+        "programme": "B.Tech in Mathematics and Computing",
+        "semester": 5,
+        "goal": "GOAL_QUANT",
+        "band": "strong",
+        "diagnostic_correct": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for strong: Try a timed quant sprint."
+    },
+    {
+      "id": "persona-after-win-beginner",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-08",
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_SDE",
+        "band": "beginner",
+        "diagnostic_correct": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for beginner: Refresh arrays with a guided example."
+    },
+    {
+      "id": "persona-after-win-intermediate",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-08",
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_SDE",
+        "band": "intermediate",
+        "diagnostic_correct": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for intermediate: Check rusty topics in a short set."
+    },
+    {
+      "id": "persona-after-win-strong",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "persona": "PER-08",
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_SDE",
+        "band": "strong",
+        "diagnostic_correct": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for strong: Try a timed interview simulation."
+    },
+    {
+      "id": "goal-software-beginner",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_SDE",
+        "band": "beginner",
+        "diagnostic_correct": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for beginner: Trace an array loop."
+    },
+    {
+      "id": "goal-software-intermediate",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_SDE",
+        "band": "intermediate",
+        "diagnostic_correct": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for intermediate: Practise stacks."
+    },
+    {
+      "id": "goal-software-strong",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_SDE",
+        "band": "strong",
+        "diagnostic_correct": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for strong: Try a timed interview set."
+    },
+    {
+      "id": "goal-ai-beginner",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_AI",
+        "band": "beginner",
+        "diagnostic_correct": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for beginner: Inspect a labelled example."
+    },
+    {
+      "id": "goal-ai-intermediate",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_AI",
+        "band": "intermediate",
+        "diagnostic_correct": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for intermediate: Compare two model metrics."
+    },
+    {
+      "id": "goal-ai-strong",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_AI",
+        "band": "strong",
+        "diagnostic_correct": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for strong: Critique a held-out evaluation."
+    },
+    {
+      "id": "goal-switcher-ai-beginner",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Mechanical Engineering",
+        "semester": 5,
+        "goal": "GOAL_AI",
+        "band": "beginner",
+        "diagnostic_correct": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for beginner: Learn a data representation."
+    },
+    {
+      "id": "goal-switcher-ai-intermediate",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Mechanical Engineering",
+        "semester": 5,
+        "goal": "GOAL_AI",
+        "band": "intermediate",
+        "diagnostic_correct": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for intermediate: Try a small data task."
+    },
+    {
+      "id": "goal-switcher-ai-strong",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Mechanical Engineering",
+        "semester": 5,
+        "goal": "GOAL_AI",
+        "band": "strong",
+        "diagnostic_correct": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for strong: Compare model errors on a split dataset."
+    },
+    {
+      "id": "goal-gate-beginner",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_GATE_CS",
+        "band": "beginner",
+        "diagnostic_correct": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for beginner: Review a worked GATE-style problem."
+    },
+    {
+      "id": "goal-gate-intermediate",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_GATE_CS",
+        "band": "intermediate",
+        "diagnostic_correct": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for intermediate: Practise one topic set."
+    },
+    {
+      "id": "goal-gate-strong",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_GATE_CS",
+        "band": "strong",
+        "diagnostic_correct": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for strong: Try a timed GATE-format mock."
+    },
+    {
+      "id": "goal-mba-beginner",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_MBA",
+        "band": "beginner",
+        "diagnostic_correct": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for beginner: Work a market sizing example."
+    },
+    {
+      "id": "goal-mba-intermediate",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_MBA",
+        "band": "intermediate",
+        "diagnostic_correct": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for intermediate: Build an estimate from assumptions."
+    },
+    {
+      "id": "goal-mba-strong",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_MBA",
+        "band": "strong",
+        "diagnostic_correct": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for strong: Defend an estimate against a changed constraint."
+    },
+    {
+      "id": "goal-consulting-beginner",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Mechanical Engineering",
+        "semester": 5,
+        "goal": "GOAL_CONSULTING",
+        "band": "beginner",
+        "diagnostic_correct": [
+          false,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for beginner: Organise a market sizing example."
+    },
+    {
+      "id": "goal-consulting-intermediate",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Mechanical Engineering",
+        "semester": 5,
+        "goal": "GOAL_CONSULTING",
+        "band": "intermediate",
+        "diagnostic_correct": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for intermediate: Structure a short case."
+    },
+    {
+      "id": "goal-consulting-strong",
+      "check": "unbuilt",
+      "reason": "Band-driven first-action replay for the declared profiles is not wired on this base.",
+      "input": {
+        "programme": "B.Tech in Mechanical Engineering",
+        "semester": 5,
+        "goal": "GOAL_CONSULTING",
+        "band": "strong",
+        "diagnostic_correct": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "hours_per_week": 6
+      },
+      "expected": "First action for strong: Compare recommendations across two scenarios."
+    },
+    {
+      "id": "thin-goal-consulting",
+      "check": "unbuilt",
+      "reason": "No release replay emits both the validated partial steps and named catalogue gaps.",
+      "input": {
+        "programme": "B.Tech in Mechanical Engineering",
+        "semester": 5,
+        "goal": "GOAL_CONSULTING",
+        "band": "beginner",
+        "hours_per_week": 4
+      },
+      "expected": "Offer at least one validated step with a stable seed ID and name both the unserved part of the goal and the reason it is unserved."
+    },
+    {
+      "id": "thin-goal-mba",
+      "check": "unbuilt",
+      "reason": "No release replay emits both the validated partial steps and named catalogue gaps.",
+      "input": {
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_MBA",
+        "band": "beginner",
+        "hours_per_week": 4
+      },
+      "expected": "Offer at least one validated step with a stable seed ID and name both the unserved part of the goal and the reason it is unserved."
+    },
+    {
+      "id": "thin-goal-civil-services",
+      "check": "unbuilt",
+      "reason": "No release replay emits both the validated partial steps and named catalogue gaps.",
+      "input": {
+        "programme": "B.Tech in Computer Science and Engineering",
+        "semester": 5,
+        "goal": "GOAL_CIVIL_SERVICES",
+        "band": "beginner",
+        "hours_per_week": 4
+      },
+      "expected": "Offer at least one validated step with a stable seed ID and name both the unserved part of the goal and the reason it is unserved."
+    }
+  ]
+}
