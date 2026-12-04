@@ -32,3 +32,5 @@ updated: 2026-12-03
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/4.2-bank-v38-release`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 3 Dec: product lead signed bank v51 (ed284d0d) as the stream-4 release, with the 158 clashing IDs taking v51; see ops/handoffs/2026-12-03-product-lead-stream4-signoff.md. Merge waits for the tech lead window.
+
+4 Dec health check: the bank never activates past v37. `activate_bank_v39` (dc8066da) returns at once unless the latest release is 39, and since bank v40 (ed2c20da) it never is. So the v34 upgrade and the v38 past-paper repairs never apply. Students would get the v37 bank, with the old deque prompt text. Two tests fail on it (`test_priority_bank_seed`). Fix: activate the latest release, or each step from v38 to the latest, and have the tests follow `release.latest()`. Owner: the bank line (tech-1).

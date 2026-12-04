@@ -30,6 +30,15 @@ On the base (`wbs/6.4-unified-backend`), and on main through this release:
 - T183 survey summary: on the base (0112954b), with the survey's impact on PRD v2 and real vs synthetic deltas for DQ-16. The usefulness check still needs people to run it.
 - Board demo: a one-page demo of the generative Board on the real agent (`demo/board-1page`, `/demo/board` behind `FUNDA_DEMO_BOARD=1`). For the tech lead to try; not for the product.
 
+## Health check 4 Dec
+
+From a full test run on the base (679f1a33). The bank activation finding is on T104 and the retrieval test finding is on T123.
+- **Quant-mock output missing:** `bank/mocks/out/quant_form_1.json` isn't in the checkout, so 12 tests fail with FileNotFoundError: `test_quant_mock`, `test_programme_goal_matrix` and `test_learner_runtime`. One cause: the generated file needs to be tracked or built in the test image. No ticket owns it yet.
+- **Not traced yet:**
+  - `test_pg_graph`: after an admin edits a course's credits, the next plan's semesters differ from what the test expects.
+  - `test_sources`: the economics seed returns an empty list.
+  - `test_s6_flags`: 5 tests error during setup; these may come from the same bank activation gap as T104.
+
 ## Knowledge graph data decision
 
 On 2026-12-03, the product lead confirmed that all data for the final product knowledge graph has already been obtained and no more data will be collected. Continue knowledge graph and deep-goal work with the available data; do not wait for T124, a new approved source list, or further collection. Existing source, licence and privacy restrictions still apply. See T124 and T126.
