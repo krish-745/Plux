@@ -24,6 +24,7 @@ Results print to the terminal and go to `evals/out/results.json` (gitignored) so
 | `registry.py` | `python -m evals lab [--suite ID]` and `python -m evals mechanisms` share the fake-mode gates. Exit 0 means all selected required gates pass, 1 means non-green, and 2 means a blocking mechanism failed. Database gates are optional. Select `--suite metamorphic` to run the long suite with local Postgres | Eval lab |
 | `bundle.py` | Each registry run writes `bundle.json`, `scorecard.md`, and `manifest.json` to `evals/out/bundle/<run_id>/`. `latest.json` points to the last published bundle. Both commands accept `--out DIR` | Admin eval lab |
 | `baseline/` | Frozen synthetic cases for the rule-aware sample planner and the engine-only diagnosis. `python -m evals.baseline.freeze --check` verifies fixture hashes. T143 supplies the 10b requirement | Eval comparison |
+| `agent/noncreep_forget.py` | T141: E2 no-creep and E3 forget on the base's real memory code, 3 runs x 3 cases. `python -m evals.agent.noncreep_forget`; reply rows are NOT_BUILT until PLUX_AGENT is wired. Needs the compose db for e3 | tech-pm |
 | `judge/`, `compare/` | T090's judge calibration (`python -m evals.judge`) and model-by-effort grid (`python -m evals.compare --fake`; live is refused without approval). `compare/prd_map.py` maps its six call types to PRD 6.4's seven; six PRD types are still uncovered | tech-pm |
 | `tracing.py`, `langfuse/` | Optional Langfuse traces of every run (dev only). Tests in `tests/test_tracing.py` | Every stream, once each opts in |
 
