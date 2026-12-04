@@ -47,7 +47,7 @@ def read(graph, name, seed=SEED):
 
 def bank_sha(graphs, seed=SEED):
     h = hashlib.sha256()
-    for g in graphs:
+    for g in sorted(graphs):
         for name in BANK_FILES:
             p = seed / g / f"{name}.json"
             if p.exists():

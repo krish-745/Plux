@@ -172,6 +172,41 @@ def test_graph_only_seed_change_changes_graph_sha_not_bank_sha():
         assert release.graph_sha(["cs"], seed=seed) != graph_before
 
 
+def test_question_source_identity_is_part_of_bank_fingerprint():
+    with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
+        temp_path = Path(temp)
+        seed = temp_path / "seed"
+        graph = seed / "cs"
+        graph.mkdir(parents=True)
+        for name in (*release.BANK_FILES, *release.GRAPH_FILES):
+            (graph / f"{name}.json").write_text("[]\n", encoding="utf-8")
+
+        bank_before = release.bank_sha(["cs"], seed=seed)
+        graph_before = release.graph_sha(["cs"], seed=seed)
+
+        (graph / "kg_question_sources.json").write_text(
+            '[{"question_id":"q1","sha256":"' + "a" * 64 + '"}]\n', encoding="utf-8"
+        )
+        assert release.bank_sha(["cs"], seed=seed) != bank_before
+        assert release.graph_sha(["cs"], seed=seed) == graph_before
+
+
+def test_bank_sha_is_independent_of_graph_argument_order():
+    with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
+        seed = Path(temp) / "seed"
+        for graph, question_id in (("cs", "q_cs"), ("common", "q_common")):
+            folder = seed / graph
+            folder.mkdir(parents=True)
+            (folder / "kg_questions.json").write_text(
+                json.dumps([{"id": question_id, "kind": "question"}]) + "\n", encoding="utf-8"
+            )
+
+        assert (
+            release.bank_sha(["cs", "common"], seed=seed)
+            == release.bank_sha(["common", "cs"], seed=seed)
+        )
+
+
 def test_summary_only_review_metadata_change_changes_graph_sha_not_bank_sha():
     with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
         temp_path = Path(temp)
