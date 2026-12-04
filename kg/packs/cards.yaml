@@ -1,0 +1,184 @@
+# Card-to-unit crosswalk. Card IDs come from the source map. Units are KG skill IDs.
+# Resources are existing ext resource IDs, and note groups are source-map keys.
+quant:
+  probability:
+    units: [probability_axioms, conditional_probability_bayes, binomial_distribution]
+    resources: [x_r_deep_goals_ocw_18_05_lec02]
+  statistics:
+    units: [descriptive_statistics, confidence_intervals, x_hypothesis_testing, linear_regression_intro]
+    resources: [x_r_deep_goals_lane_online_stats_text, x_r_deep_goals_ocw_18_05_lec20]
+  linear_algebra:
+    units: [linear_systems, vector_space_axioms, matrix_operations, matrix_of_linear_map, eigenvalues_eigenvectors]
+    resources: [x_r_deep_goals_hefferon_linear_algebra_text]
+  q_mental_arithmetic:
+    units: [x_speed_arithmetic, x_fractions_and_percentages, x_number_sequence_patterns]
+    notes: [q_mental_arithmetic]
+  q_combinatorics_ev:
+    units: [permutations_combinations, inclusion_exclusion, discrete_expectation_linearity]
+    resources: [x_r_deep_goals_ocw_18_05_lec02, x_r_deep_goals_ocw_18_05_lec06a]
+  q_estimation:
+    units: [x_estimation_sanity_checks, x_fermi_estimation]
+    notes: [notes_estimation]
+  q_market_making:
+    units: [x_two_sided_quotes, x_inventory_skew, x_updating_quotes_on_order_flow]
+    notes: [notes_market_making]
+    asset: market_game
+  q_options_and_betting:
+    units: [x_option_payoffs_and_profit, x_put_call_parity, x_kelly_sizing]
+    worked_bank: true
+designer:
+  visual_hierarchy:
+    units: [des_hierarchy_with_type, des_visual_hierarchy_contrast, des_visual_hierarchy_proximity]
+    resources: [des_r_45c9bf9d1671, des_r_1444e8463f22]
+  layout_spacing:
+    units: [des_layout_and_spacing_alignment, des_layout_and_spacing_whitespace, des_layout_and_spacing_grids]
+    resources: [des_r_7d7586ecea39, des_r_6774747762fe]
+  colour_contrast:
+    units: [des_wcag_contrast_ratios]
+    resources: [des_r_1444e8463f22]
+    studio_assets: [planted_screens]
+  laws_of_ux:
+    units: [des_fitts_s_law, des_hick_s_law, des_jakob_s_law, des_miller_s_law]
+    notes: [laws_of_ux]
+    candidate: Laws of UX (rights approval for the original site)
+  usability_testing:
+    units: [des_test_scripts, des_task_success_rate, des_think_aloud]
+    resources: [des_r_72c3b470c316]
+  wireframing:
+    units: [des_user_flows, des_low_fidelity_sketches]
+    resources: [des_r_e7f03e008507, des_r_17c64e9401b9]
+    asset: flows
+  design_tool:
+    units: [des_figma_frames, des_auto_layout, des_working_in_a_design_tool_styles]
+    candidate: openly licensed design-tool practice guide
+    practice: viva
+    prove_defer: Checking a synthetic record cannot establish how the learner built frames, responsive layouts and styles in their design file.
+    human_gate: STU-04 project viva on the learner's design file and export.
+  case_study:
+    units: [des_a_case_study_problem, des_a_case_study_process, des_a_case_study_outcome, des_a_case_study_storytelling]
+    resources: [des_r_b9511bb01ea3]
+    practice: viva
+    prove_defer: Section checks cannot establish whether the case study supports its outcome claim or explains the reasoning behind the design.
+    human_gate: STU-03 human-labelled case-study rubric and STU-04 portfolio viva for outside work.
+  design_critique:
+    units: [des_design_critique_round_iterating, des_giving_and_receiving_feedback, des_defending_decisions]
+    candidate: UICrit rights and approved planted-screen issue lists
+  customer_interviews:
+    units: [des_open_ended_questions, des_avoiding_leading_questions]
+    resources: [des_r_266881115d4f]
+    asset: interview
+  framing_a_problem:
+    units: [des_problem_statements, des_assumption_mapping, des_how_might_we_questions]
+    resources: [des_r_abc9c1b02c32]
+    studio_assets: [design_framing]
+    assessment_scope: Evidence-grounded problem, assumption and How Might We choices in bounded M18 cases.
+    human_gate: STU-03 human-labelled rubric for the quality of open-ended framing and justification.
+  prototyping:
+    units: [des_interactive_prototypes, des_testing_with_prototypes]
+    resources: [des_r_17c64e9401b9]
+    asset: flows
+  d_ux_research:
+    units: [des_research_planning, des_recruiting_and_sampling, des_synthesising_findings, des_research_ops]
+    resources: [des_r_a46825a760d0, des_r_62e19cf2d530]
+  d_accessibility:
+    units: [des_wcag_contrast_ratios, des_target_size, des_focus_order, des_error_identification]
+    resources: [des_r_1444e8463f22, des_r_a2bff8e97a2b]
+  d_agent_experience:
+    units: [des_tool_and_capability_descriptions, des_confirm_and_undo, des_failure_and_hand_off, des_showing_uncertainty, des_conversation_design]
+    notes: [notes_ax]
+founder:
+  framing_a_problem:
+    units: [fnd_problem_statements, fnd_assumption_mapping, fnd_problem_solution_fit]
+    resources: [fnd_r_6e5d7d223ae5, fnd_r_f6075f192f47]
+    studio_assets: [founder_cases]
+  customer_interviews:
+    units: [fnd_open_ended_questions, fnd_avoiding_leading_questions, fnd_follow_ups]
+    resources: [fnd_r_266881115d4f]
+    asset: interview
+  picking_a_segment:
+    units: [fnd_market_segmentation, fnd_beachhead_market, fnd_picking_a_segment_personas]
+    resources: [fnd_r_9b10901d69f5, fnd_r_c9472b061240]
+  metrics:
+    units: [fnd_aarrr_funnel, fnd_metrics_activation, fnd_retention_and_cohorts, fnd_north_star_metric]
+    worked_bank: true
+  prioritising:
+    units: [fnd_prioritising_rice, fnd_prioritising_moscow, fnd_impact_vs_effort]
+    worked_bank: true
+  prototyping:
+    units: [fnd_paper_prototypes, fnd_clickable_mockups_figma]
+    resources: [fnd_r_345c3f7edff1, fnd_r_1c829966e62c]
+    asset: flows
+  unit_economics:
+    units: [fnd_unit_economics_cac, fnd_unit_economics_ltv, fnd_ltv_cac_ratio, fnd_burn_rate_and_runway, fnd_payback_period]
+    resources: [fnd_r_13a0e32d3b07, fnd_r_8ce4e8ec84c4]
+  getting_users:
+    units: [fnd_channel_selection, fnd_referral_loops, fnd_cold_outreach]
+    resources: [fnd_r_ffb74bcca2a3, fnd_r_13a0e32d3b07]
+  pitching:
+    units: [fnd_pitching_storytelling, fnd_pitch_deck_structure]
+    resources: [fnd_r_accbc4053d92, fnd_r_eef22b317826]
+    practice: pitch
+    prove_defer: Deck order can be checked mechanically, while narrative quality and delivery require judgement. The M19 pitch remains practice.
+    human_gate: STU-03 human-labelled pitch rubric for narrative and delivery.
+  first_version:
+    units: [fnd_a_first_version_iterating, fnd_a_first_version_onboarding, fnd_scoping_an_mvp]
+    resources: [fnd_r_fa2c6dca7e01]
+    practice: viva
+    prove_defer: A synthetic scenario cannot establish whether the learner shipped, observed onboarding and iterated on an actual MVP.
+    human_gate: STU-04 project viva on the MVP and iteration evidence.
+  mock_investor_round:
+    units: [fnd_pitching_to_a_panel, fnd_handling_q_and_a, fnd_common_investor_questions]
+    notes: [mock_investor_round]
+    practice: pitch
+    candidate: openly licensed investor Q&A workshop
+    prove_defer: Coverage of anticipated questions cannot establish whether the learner answers follow-up probes accurately and persuasively.
+    human_gate: STU-03 human-labelled investor-panel and Q&A rubric.
+  f_market_sizing:
+    units: [fnd_tam_sam_som, fnd_bottom_up_sizing, fnd_top_down_sizing]
+    resources: [fnd_r_321d31318499]
+upsc:
+  u_gs_prelims:
+    units: [government_unitary_federal, unconditional_conditional_grants, balanced_surplus_deficit_budget, direct_indirect_taxes, national_local_public_goods, carbon_pricing_global_warming, emissions_cap_permit_price, social_private_costs_benefits]
+    candidate: PRS Legislative Research plus a rights-checked GS outline
+    links: [upsc_question_papers, upsc_answer_keys, nios_material, ncert_textbooks]
+    studio_assets: [gs_prelims]
+    assessment_scope: Original known-answer items for polity, public finance and environment within GS prelims.
+  u_csat:
+    units: [x_numerical_aptitude, x_analytical_reasoning, x_data_interpretation, x_speed_arithmetic, x_fractions_and_percentages, reading_comprehension]
+    notes: [notes_csat]
+    candidate: dated open CSAT comprehension and reasoning materials
+  u_mains_writing:
+    units: [reading_comprehension, summarisation_precis]
+    candidate: dated open technical-writing course plus reviewed original mains prompts
+    links: [upsc_question_papers]
+    studio_practice_assets: [mains_writing]
+    assessment_scope: M23 word limit, structure and prompted coverage.
+    prove_defer: M23 remains Practised pending agreement with human ratings of content.
+    human_gate: STU-03 κ-gated human-labelled M23 content rubric.
+  u_interview:
+    notes: [notes_upsc_interview]
+    candidate: official Civil Services Examination notification as a link and original UPSC board scenarios
+    links: [upsc_notification]
+    prove_defer: A scripted checklist cannot assess judgement, candour under pressure or responsiveness to an interview board's follow-up questions.
+    human_gate: STU-03 human-labelled UPSC board interview rubric on observed responses.
+ms:
+  h_gre_quant:
+    units: [x_numerical_aptitude, x_fractions_and_percentages, x_number_sequence_patterns, area_volume_applications, linear_systems, x_data_interpretation]
+    notes: [q_mental_arithmetic, notes_csat]
+    asset: gre_quant
+  h_research_and_sop:
+    units: [statement_of_purpose, reading_comprehension, summarisation_precis]
+    notes: [h_research_and_sop]
+    practice: sop
+    candidate: open paper-reading and technical-writing course
+    studio_practice_assets: [sop_structure]
+    assessment_scope: SOP and paper-summary word limits, section structure and prompted coverage.
+    prove_defer: Proving research interpretation, faculty fit and writing quality requires agreement with human ratings.
+    human_gate: STU-03 κ-gated human-labelled rubric for interpretation, research fit and writing quality.
+gate:
+  h_gate_cs:
+    all_goal_units: true
+    resources: [x_r_deep_goals_hefferon_linear_algebra_text, x_r_deep_goals_levin_discrete_math_text, x_r_deep_goals_erickson_algorithms_text]
+    notes: [notes_gate_aptitude]
+    links: [gate_official_papers, gate_syllabus]
+    asset: mock

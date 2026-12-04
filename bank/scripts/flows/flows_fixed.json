@@ -8,6 +8,11 @@
       "des_prototyping_transitions",
       "des_interactive_prototypes"
     ],
+    "skill_ids": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
     "start": "list",
     "screens": [
       {
@@ -129,6 +134,11 @@
     "product": "Pebble",
     "level": "easy",
     "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "skill_ids": [
       "des_user_flows",
       "des_prototyping_transitions",
       "des_interactive_prototypes"
@@ -258,6 +268,11 @@
       "des_prototyping_transitions",
       "des_interactive_prototypes"
     ],
+    "skill_ids": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
     "start": "list",
     "screens": [
       {
@@ -379,6 +394,11 @@
     "product": "Moss",
     "level": "easy",
     "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "skill_ids": [
       "des_user_flows",
       "des_prototyping_transitions",
       "des_interactive_prototypes"
@@ -508,6 +528,11 @@
       "des_prototyping_transitions",
       "des_interactive_prototypes"
     ],
+    "skill_ids": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
     "start": "list",
     "screens": [
       {
@@ -629,6 +654,11 @@
     "product": "Thimble",
     "level": "medium",
     "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "skill_ids": [
       "des_user_flows",
       "des_prototyping_transitions",
       "des_interactive_prototypes"
@@ -758,6 +788,11 @@
       "des_prototyping_transitions",
       "des_interactive_prototypes"
     ],
+    "skill_ids": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
     "start": "list",
     "screens": [
       {
@@ -879,6 +914,11 @@
     "product": "Acorn",
     "level": "medium",
     "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "skill_ids": [
       "des_user_flows",
       "des_prototyping_transitions",
       "des_interactive_prototypes"
@@ -1008,6 +1048,11 @@
       "des_prototyping_transitions",
       "des_interactive_prototypes"
     ],
+    "skill_ids": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
     "start": "list",
     "screens": [
       {
@@ -1129,6 +1174,11 @@
     "product": "Tide",
     "level": "medium",
     "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "skill_ids": [
       "des_user_flows",
       "des_prototyping_transitions",
       "des_interactive_prototypes"
@@ -1258,6 +1308,11 @@
       "des_prototyping_transitions",
       "des_interactive_prototypes"
     ],
+    "skill_ids": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
     "start": "list",
     "screens": [
       {
@@ -1379,6 +1434,11 @@
     "product": "Nectar",
     "level": "hard",
     "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "skill_ids": [
       "des_user_flows",
       "des_prototyping_transitions",
       "des_interactive_prototypes"
@@ -1508,6 +1568,11 @@
       "des_prototyping_transitions",
       "des_interactive_prototypes"
     ],
+    "skill_ids": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
     "start": "list",
     "screens": [
       {
@@ -1633,6 +1698,11 @@
       "des_prototyping_transitions",
       "des_interactive_prototypes"
     ],
+    "skill_ids": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
     "start": "list",
     "screens": [
       {
@@ -1754,6 +1824,11 @@
     "product": "Harbor",
     "level": "hard",
     "skills": [
+      "des_user_flows",
+      "des_prototyping_transitions",
+      "des_interactive_prototypes"
+    ],
+    "skill_ids": [
       "des_user_flows",
       "des_prototyping_transitions",
       "des_interactive_prototypes"

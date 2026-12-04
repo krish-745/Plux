@@ -1,0 +1,1102 @@
+{
+  "bank_sha": "1a7c2c386edb1b2d7146c0ed17e6af5547a9d189495948fc686cd41b22b52f5b",
+  "bank_version": 51,
+  "cards": {
+    "customer_interviews": {
+      "declared_proof": "known",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "fnd_r_266881115d4f"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "code_or_known_answer",
+        "sources": [
+          "local:interview:customer_interviews"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "fnd_avoiding_leading_questions": [
+          {
+            "count": 12,
+            "sample_items": [
+              "g_founder_mcq_0001",
+              "g_founder_mcq_0002",
+              "g_founder_mcq_0003"
+            ],
+            "source": "bank:founder_mcq"
+          }
+        ],
+        "fnd_follow_ups": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c08_fnd_follow_ups_01",
+              "g_quick_rest_c08_fnd_follow_ups_02",
+              "g_quick_rest_c08_fnd_follow_ups_03"
+            ],
+            "source": "bank:quick_rest_c08"
+          }
+        ],
+        "fnd_open_ended_questions": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c09_fnd_open_ended_questions_01",
+              "g_quick_rest_c09_fnd_open_ended_questions_02",
+              "g_quick_rest_c09_fnd_open_ended_questions_03"
+            ],
+            "source": "bank:quick_rest_c09"
+          }
+        ]
+      }
+    },
+    "f_market_sizing": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "fnd_r_321d31318499"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [
+        "openstax_entrepreneurship"
+      ],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:founder_numeric",
+          "bank:numbers_cases"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "fnd_bottom_up_sizing": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_numbers_cases_0017",
+              "g_numbers_cases_0018",
+              "g_numbers_cases_0020"
+            ],
+            "source": "bank:numbers_cases"
+          }
+        ],
+        "fnd_tam_sam_som": [
+          {
+            "count": 8,
+            "sample_items": [
+              "g_numbers_cases_0017",
+              "g_numbers_cases_0018",
+              "g_numbers_cases_0019"
+            ],
+            "source": "bank:numbers_cases"
+          }
+        ],
+        "fnd_top_down_sizing": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_founder_numeric_0013",
+              "g_founder_numeric_0014",
+              "g_founder_numeric_0015"
+            ],
+            "source": "bank:founder_numeric"
+          }
+        ]
+      }
+    },
+    "first_version": {
+      "declared_proof": "viva",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "fnd_r_fa2c6dca7e01"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "candidate": "viva_briefs",
+        "human_gate": "STU-04 project viva on the MVP and iteration evidence.",
+        "practice_sources": [
+          "local:viva"
+        ],
+        "reason": "A synthetic scenario cannot establish whether the learner shipped, observed onboarding and iterated on an actual MVP.",
+        "status": "deferred"
+      },
+      "units": {
+        "fnd_a_first_version_iterating": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c07_fnd_a_first_version_iterating_01",
+              "g_quick_rest_c07_fnd_a_first_version_iterating_02",
+              "g_quick_rest_c07_fnd_a_first_version_iterating_03"
+            ],
+            "source": "bank:quick_rest_c07"
+          }
+        ],
+        "fnd_a_first_version_onboarding": [
+          {
+            "count": 12,
+            "sample_items": [
+              "g_founder_numeric2_0109",
+              "g_founder_numeric2_0110",
+              "g_founder_numeric2_0111"
+            ],
+            "source": "bank:founder_numeric2"
+          }
+        ],
+        "fnd_scoping_an_mvp": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c10_fnd_scoping_an_mvp_01",
+              "g_quick_rest_c10_fnd_scoping_an_mvp_02",
+              "g_quick_rest_c10_fnd_scoping_an_mvp_03"
+            ],
+            "source": "bank:quick_rest_c10"
+          }
+        ]
+      }
+    },
+    "framing_a_problem": {
+      "declared_proof": "kappa",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "fnd_r_6e5d7d223ae5",
+          "fnd_r_f6075f192f47"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [
+        "openstax_entrepreneurship"
+      ],
+      "prove": {
+        "evidence": "code_graded_studio_asset",
+        "sources": [
+          "studio:founder_cases:case_01",
+          "studio:founder_cases:case_05",
+          "studio:founder_cases:case_06",
+          "studio:founder_cases:case_07",
+          "studio:founder_cases:case_12",
+          "studio:founder_cases:case_19"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "fnd_assumption_mapping": [
+          {
+            "count": 12,
+            "sample_items": [
+              "g_founder_numeric2_0145",
+              "g_founder_numeric2_0146",
+              "g_founder_numeric2_0147"
+            ],
+            "source": "bank:founder_numeric2"
+          }
+        ],
+        "fnd_problem_solution_fit": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c09_fnd_problem_solution_fit_01",
+              "g_quick_rest_c09_fnd_problem_solution_fit_02",
+              "g_quick_rest_c09_fnd_problem_solution_fit_03"
+            ],
+            "source": "bank:quick_rest_c09"
+          }
+        ],
+        "fnd_problem_statements": [
+          {
+            "count": 12,
+            "sample_items": [
+              "g_founder_mcq_0031",
+              "g_founder_mcq_0032",
+              "g_founder_mcq_0033"
+            ],
+            "source": "bank:founder_mcq"
+          }
+        ]
+      }
+    },
+    "getting_users": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "fnd_r_13a0e32d3b07",
+          "fnd_r_ffb74bcca2a3"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:founder_numeric",
+          "bank:founder_numeric2"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "fnd_channel_selection": [
+          {
+            "count": 12,
+            "sample_items": [
+              "g_founder_numeric2_0049",
+              "g_founder_numeric2_0050",
+              "g_founder_numeric2_0051"
+            ],
+            "source": "bank:founder_numeric2"
+          }
+        ],
+        "fnd_cold_outreach": [
+          {
+            "count": 12,
+            "sample_items": [
+              "g_founder_numeric2_0073",
+              "g_founder_numeric2_0074",
+              "g_founder_numeric2_0075"
+            ],
+            "source": "bank:founder_numeric2"
+          }
+        ],
+        "fnd_referral_loops": [
+          {
+            "count": 7,
+            "sample_items": [
+              "g_founder_numeric_0016",
+              "g_founder_numeric_0017",
+              "g_founder_numeric_0018"
+            ],
+            "source": "bank:founder_numeric"
+          }
+        ]
+      }
+    },
+    "metrics": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "bank:founder_numeric",
+          "bank:numbers_cases"
+        ],
+        "status": "covered",
+        "use": "worked_solutions"
+      },
+      "link_refs": [
+        "openstax_entrepreneurship"
+      ],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:founder_numeric",
+          "bank:numbers_cases"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "fnd_aarrr_funnel": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_numbers_cases_0013",
+              "g_numbers_cases_0014",
+              "g_numbers_cases_0015"
+            ],
+            "source": "bank:numbers_cases"
+          }
+        ],
+        "fnd_metrics_activation": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_numbers_cases_0013",
+              "g_numbers_cases_0014",
+              "g_numbers_cases_0015"
+            ],
+            "source": "bank:numbers_cases"
+          }
+        ],
+        "fnd_north_star_metric": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_founder_numeric_0028",
+              "g_founder_numeric_0029",
+              "g_founder_numeric_0030"
+            ],
+            "source": "bank:founder_numeric"
+          }
+        ],
+        "fnd_retention_and_cohorts": [
+          {
+            "count": 8,
+            "sample_items": [
+              "g_numbers_cases_0009",
+              "g_numbers_cases_0010",
+              "g_numbers_cases_0011"
+            ],
+            "source": "bank:numbers_cases"
+          }
+        ]
+      }
+    },
+    "mock_investor_round": {
+      "declared_proof": "kappa",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "note_investor_round"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "candidate": "pitch_panel",
+        "human_gate": "STU-03 human-labelled investor-panel and Q&A rubric.",
+        "practice_sources": [
+          "local:pitch"
+        ],
+        "reason": "Coverage of anticipated questions cannot establish whether the learner answers follow-up probes accurately and persuasively.",
+        "status": "deferred"
+      },
+      "units": {
+        "fnd_common_investor_questions": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c07_fnd_common_investor_questions_01",
+              "g_quick_rest_c07_fnd_common_investor_questions_02",
+              "g_quick_rest_c07_fnd_common_investor_questions_03"
+            ],
+            "source": "bank:quick_rest_c07"
+          }
+        ],
+        "fnd_handling_q_and_a": [],
+        "fnd_pitching_to_a_panel": []
+      }
+    },
+    "picking_a_segment": {
+      "declared_proof": "known",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "fnd_r_9b10901d69f5",
+          "fnd_r_c9472b061240"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [
+        "openstax_entrepreneurship"
+      ],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:founder_mcq",
+          "bank:founder_numeric2",
+          "bank:quick_noncs_c03"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "fnd_beachhead_market": [
+          {
+            "count": 11,
+            "sample_items": [
+              "g_founder_mcq_0013",
+              "g_founder_mcq_0014",
+              "g_founder_mcq_0015"
+            ],
+            "source": "bank:founder_mcq"
+          }
+        ],
+        "fnd_market_segmentation": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_noncs_c03_fnd_market_segmentation_01",
+              "g_quick_noncs_c03_fnd_market_segmentation_02",
+              "g_quick_noncs_c03_fnd_market_segmentation_03"
+            ],
+            "source": "bank:quick_noncs_c03"
+          }
+        ],
+        "fnd_picking_a_segment_personas": [
+          {
+            "count": 12,
+            "sample_items": [
+              "g_founder_numeric2_0097",
+              "g_founder_numeric2_0098",
+              "g_founder_numeric2_0099"
+            ],
+            "source": "bank:founder_numeric2"
+          }
+        ]
+      }
+    },
+    "pitching": {
+      "declared_proof": "kappa",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "fnd_r_accbc4053d92"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "candidate": "pitch_panel",
+        "human_gate": "STU-03 human-labelled pitch rubric for narrative and delivery.",
+        "practice_sources": [
+          "local:pitch"
+        ],
+        "reason": "Deck order can be checked mechanically, while narrative quality and delivery require judgement. The M19 pitch remains practice.",
+        "status": "deferred"
+      },
+      "units": {
+        "fnd_pitch_deck_structure": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c09_fnd_pitch_deck_structure_01",
+              "g_quick_rest_c09_fnd_pitch_deck_structure_02",
+              "g_quick_rest_c09_fnd_pitch_deck_structure_03"
+            ],
+            "source": "bank:quick_rest_c09"
+          }
+        ],
+        "fnd_pitching_storytelling": []
+      }
+    },
+    "prioritising": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "bank:founder_mcq",
+          "bank:founder_numeric2",
+          "bank:numbers_cases"
+        ],
+        "status": "covered",
+        "use": "worked_solutions"
+      },
+      "link_refs": [
+        "openstax_entrepreneurship"
+      ],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:founder_mcq",
+          "bank:founder_numeric2",
+          "bank:numbers_cases"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "fnd_impact_vs_effort": [
+          {
+            "count": 5,
+            "sample_items": [
+              "g_founder_mcq_0025",
+              "g_founder_mcq_0026",
+              "g_founder_mcq_0027"
+            ],
+            "source": "bank:founder_mcq"
+          },
+          {
+            "count": 6,
+            "sample_items": [
+              "g_numbers_cases_0023",
+              "g_numbers_cases_0034",
+              "g_numbers_cases_0035"
+            ],
+            "source": "bank:numbers_cases"
+          }
+        ],
+        "fnd_prioritising_moscow": [
+          {
+            "count": 12,
+            "sample_items": [
+              "g_founder_numeric2_0013",
+              "g_founder_numeric2_0014",
+              "g_founder_numeric2_0015"
+            ],
+            "source": "bank:founder_numeric2"
+          }
+        ],
+        "fnd_prioritising_rice": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_founder_mcq_0043",
+              "g_founder_mcq_0044",
+              "g_founder_mcq_0045"
+            ],
+            "source": "bank:founder_mcq"
+          },
+          {
+            "count": 6,
+            "sample_items": [
+              "g_numbers_cases_0021",
+              "g_numbers_cases_0022",
+              "g_numbers_cases_0024"
+            ],
+            "source": "bank:numbers_cases"
+          }
+        ]
+      }
+    },
+    "prototyping": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "fnd_r_1c829966e62c",
+          "fnd_r_345c3f7edff1"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:quick_rest_c07",
+          "bank:quick_rest_c09"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "fnd_clickable_mockups_figma": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c07_fnd_clickable_mockups_figma_01",
+              "g_quick_rest_c07_fnd_clickable_mockups_figma_02",
+              "g_quick_rest_c07_fnd_clickable_mockups_figma_03"
+            ],
+            "source": "bank:quick_rest_c07"
+          }
+        ],
+        "fnd_paper_prototypes": [
+          {
+            "count": 3,
+            "sample_items": [
+              "g_quick_rest_c09_fnd_paper_prototypes_01",
+              "g_quick_rest_c09_fnd_paper_prototypes_02",
+              "g_quick_rest_c09_fnd_paper_prototypes_03"
+            ],
+            "source": "bank:quick_rest_c09"
+          }
+        ]
+      }
+    },
+    "unit_economics": {
+      "declared_proof": "code",
+      "labelled_by": null,
+      "learn": {
+        "sources": [
+          "fnd_r_13a0e32d3b07",
+          "fnd_r_8ce4e8ec84c4"
+        ],
+        "status": "covered"
+      },
+      "link_refs": [
+        "openstax_principles_finance"
+      ],
+      "prove": {
+        "evidence": "checked_bank",
+        "sources": [
+          "bank:numbers_cases"
+        ],
+        "status": "covered"
+      },
+      "units": {
+        "fnd_burn_rate_and_runway": [
+          {
+            "count": 8,
+            "sample_items": [
+              "g_numbers_cases_0005",
+              "g_numbers_cases_0006",
+              "g_numbers_cases_0007"
+            ],
+            "source": "bank:numbers_cases"
+          }
+        ],
+        "fnd_ltv_cac_ratio": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_numbers_cases_0027",
+              "g_numbers_cases_0036",
+              "g_numbers_cases_0037"
+            ],
+            "source": "bank:numbers_cases"
+          }
+        ],
+        "fnd_payback_period": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_numbers_cases_0025",
+              "g_numbers_cases_0032",
+              "g_numbers_cases_0033"
+            ],
+            "source": "bank:numbers_cases"
+          }
+        ],
+        "fnd_unit_economics_cac": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_numbers_cases_0001",
+              "g_numbers_cases_0016",
+              "g_numbers_cases_0028"
+            ],
+            "source": "bank:numbers_cases"
+          }
+        ],
+        "fnd_unit_economics_ltv": [
+          {
+            "count": 6,
+            "sample_items": [
+              "g_numbers_cases_0002",
+              "g_numbers_cases_0029",
+              "g_numbers_cases_0030"
+            ],
+            "source": "bank:numbers_cases"
+          }
+        ]
+      }
+    }
+  },
+  "external_source_status": "existing_kg_metadata_only_t124_manifest_pending",
+  "goal": "founder",
+  "labels": {
+    "labelled_by": null,
+    "slots": {
+      "case_reviews": {
+        "entries": [],
+        "labelled_by": null,
+        "required": 20
+      },
+      "pitch_labels": {
+        "entries": [],
+        "labelled_by": null,
+        "required": 50
+      }
+    }
+  },
+  "links": {
+    "openstax_entrepreneurship": {
+      "access_date": "2026-11-29",
+      "licence": "CC BY-NC-SA 4.0 (preface; search results said CC BY)",
+      "locator": null,
+      "mode": "link_only",
+      "path": "docs/sources/deep-goals/source-map.yaml",
+      "redistributed": false,
+      "url": "https://openstax.org/books/entrepreneurship/pages/preface"
+    },
+    "openstax_principles_finance": {
+      "access_date": "2026-11-29",
+      "licence": "1e CC BY 4.0; 2e CC BY-NC-SA 4.0",
+      "locator": null,
+      "mode": "link_only",
+      "path": "docs/sources/deep-goals/source-map.yaml",
+      "redistributed": false,
+      "url": "https://openstax.org/books/principles-finance/pages/preface"
+    }
+  },
+  "mock": {
+    "blueprint": "mock:goal_founder",
+    "candidate": "T195 studio assets and T196 human labels",
+    "forms": [
+      {
+        "sections": [
+          {
+            "items": 5,
+            "name": "Numbers case"
+          }
+        ],
+        "seed": 0,
+        "short_slots": []
+      },
+      {
+        "sections": [
+          {
+            "items": 5,
+            "name": "Numbers case"
+          }
+        ],
+        "seed": 1,
+        "short_slots": []
+      },
+      {
+        "sections": [
+          {
+            "items": 5,
+            "name": "Numbers case"
+          }
+        ],
+        "seed": 2,
+        "short_slots": []
+      }
+    ],
+    "reason": "The original checked section exists; the full staged studio mock has unverified practice steps.",
+    "selection": "generated_v51_only",
+    "status": "deferred"
+  },
+  "schema_version": 1,
+  "sources": {
+    "bank:founder_mcq": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "founder_mcq",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/founder_mcq.jsonl"
+    },
+    "bank:founder_numeric": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "founder_numeric",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/founder_numeric.jsonl"
+    },
+    "bank:founder_numeric2": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "founder_numeric2",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/founder_numeric2.jsonl"
+    },
+    "bank:numbers_cases": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "numbers_cases",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/numbers_cases.jsonl"
+    },
+    "bank:quick_noncs_c03": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "quick_noncs_c03",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_noncs_c03.jsonl"
+    },
+    "bank:quick_rest_c07": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "quick_rest_c07",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_rest_c07.jsonl"
+    },
+    "bank:quick_rest_c08": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "quick_rest_c08",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_rest_c08.jsonl"
+    },
+    "bank:quick_rest_c09": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "quick_rest_c09",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_rest_c09.jsonl"
+    },
+    "bank:quick_rest_c10": {
+      "access_date": "2026-12-03",
+      "bank_version": 51,
+      "family": "quick_rest_c10",
+      "kind": "bank_family",
+      "licence": "project-original",
+      "path": "bank/out/quick_rest_c10.jsonl"
+    },
+    "fnd_r_13a0e32d3b07": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "CC BY-NC-SA 4.0",
+      "map_key": "ocw_15_390",
+      "noncommercial": true,
+      "path": "kg/founder/ext/resources/fnd_x_mit_ocw_15_390_new_enterprises_spring_2013.json",
+      "sha256": "b891ece5cf6fa73446a00960eb24ce8688740c88247d29a968d4d70e8584b0b2",
+      "title": "Go-to-market plan",
+      "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-7/"
+    },
+    "fnd_r_1c829966e62c": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "CC BY-NC-SA 4.0",
+      "map_key": "ocw_15_390",
+      "noncommercial": true,
+      "path": "kg/founder/ext/resources/fnd_x_mit_ocw_15_390_new_enterprises_spring_2013.json",
+      "sha256": "78f010903128a5e2de27c4bbdb9e073ffbbf90d5cd4e344f1806586d726aa0d3",
+      "title": "How do you design and build your product? i.e., let’s build something!",
+      "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec17/"
+    },
+    "fnd_r_266881115d4f": {
+      "access_date": "2025-07-23",
+      "kind": "resource",
+      "licence": "OGL v3.0",
+      "map_key": "govuk_service_manual_research",
+      "noncommercial": false,
+      "path": "kg/founder/ext/resources/fnd_x_govuk_service_manual.json",
+      "sha256": "2e31f1de094104fd77be1c8acd88f06f09b7b4ec766920f5d3d32d548d165534",
+      "title": "Using in-depth interviews",
+      "url": "https://www.gov.uk/service-manual/user-research/using-in-depth-interviews"
+    },
+    "fnd_r_321d31318499": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "CC BY-NC-SA 4.0",
+      "map_key": "ocw_15_390",
+      "noncommercial": true,
+      "path": "kg/founder/ext/resources/fnd_x_mit_ocw_15_390_new_enterprises_spring_2013.json",
+      "sha256": "7d535baeacdd5fd2e27f88528c28cca20b1e8a1e570017bbbc555c1b3dc4f6c7",
+      "title": "Market definition and sizing",
+      "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-4/"
+    },
+    "fnd_r_345c3f7edff1": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "OGL v3.0",
+      "map_key": "govuk_design_system",
+      "noncommercial": false,
+      "path": "kg/founder/ext/resources/fnd_x_deep_goals_govuk_design_system.json",
+      "sha256": "ffd3c826d87ea10807ef8abf575fdfbec19a18c3d0992c760cb09b690efb743f",
+      "title": "Question pages",
+      "url": "https://design-system.service.gov.uk/patterns/question-pages/"
+    },
+    "fnd_r_6e5d7d223ae5": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "CC BY-NC-SA 4.0",
+      "map_key": "ocw_15_390",
+      "noncommercial": true,
+      "path": "kg/founder/ext/resources/fnd_x_mit_ocw_15_390_new_enterprises_spring_2013.json",
+      "sha256": "93b4fad371dbb2ac42bea192b193d90147a2d77777c6df08e7122775558c2bf2",
+      "title": "Course introduction and objectives & viable business ideas",
+      "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec01/"
+    },
+    "fnd_r_8ce4e8ec84c4": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "CC BY-NC-SA 4.0",
+      "map_key": "ocw_15_390",
+      "noncommercial": true,
+      "path": "kg/founder/ext/resources/fnd_x_mit_ocw_15_390_new_enterprises_spring_2013.json",
+      "sha256": "8f7719210cf53a845de1ddceb9bd3a15fe14a3c668e2289fbd5c5912e14b8bee",
+      "title": "Financial and staffing plan",
+      "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-9/"
+    },
+    "fnd_r_9b10901d69f5": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "CC BY-NC-SA 4.0",
+      "map_key": "ocw_15_390",
+      "noncommercial": true,
+      "path": "kg/founder/ext/resources/fnd_x_mit_ocw_15_390_new_enterprises_spring_2013.json",
+      "sha256": "9b10901d69f51aa08e8932c8f07c17c2db0f9adf62033ebb0dcdbf3af17a08a4",
+      "title": "Market segmentation & how to do primary customer research",
+      "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec07/"
+    },
+    "fnd_r_accbc4053d92": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "CC BY-NC-SA 4.0",
+      "map_key": "ocw_15_390",
+      "noncommercial": true,
+      "path": "kg/founder/ext/resources/fnd_x_mit_ocw_15_390_new_enterprises_spring_2013.json",
+      "sha256": "42e4d16da15574240e71dfea2170637ced19ea0f98c2d2b4770ab68b0109ff4b",
+      "title": "Scaling the business, team section & how to present a business plan",
+      "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec21/"
+    },
+    "fnd_r_c9472b061240": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "CC BY-NC-SA 4.0",
+      "map_key": "ocw_15_390",
+      "noncommercial": true,
+      "path": "kg/founder/ext/resources/fnd_x_mit_ocw_15_390_new_enterprises_spring_2013.json",
+      "sha256": "7d85142090bed3f96553a7c41f138889eac4925067efbfa15cf09f4a4e5e428a",
+      "title": "Target customer and value proposition",
+      "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/pages/assignments/assignment-3/"
+    },
+    "fnd_r_f6075f192f47": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "CC BY-NC-SA 4.0",
+      "map_key": "ocw_15_390",
+      "noncommercial": true,
+      "path": "kg/founder/ext/resources/fnd_x_mit_ocw_15_390_new_enterprises_spring_2013.json",
+      "sha256": "e8c743472856f779f5cb9b332383eb266161b59d7c171314782a288f026878e8",
+      "title": "Idea generation",
+      "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec02/"
+    },
+    "fnd_r_fa2c6dca7e01": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "CC BY-NC-SA 4.0",
+      "map_key": "ocw_15_390",
+      "noncommercial": true,
+      "path": "kg/founder/ext/resources/fnd_x_mit_ocw_15_390_new_enterprises_spring_2013.json",
+      "sha256": "fa2c6dca7e0125d8776aca50a724217d600bf203891a17b1c8dc5c19bea92c77",
+      "title": "Product development",
+      "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec19/"
+    },
+    "fnd_r_ffb74bcca2a3": {
+      "access_date": "2026-11-30",
+      "kind": "resource",
+      "licence": "CC BY-NC-SA 4.0",
+      "map_key": "ocw_15_390",
+      "noncommercial": true,
+      "path": "kg/founder/ext/resources/fnd_x_mit_ocw_15_390_new_enterprises_spring_2013.json",
+      "sha256": "4d78f108a2a2423316dcc7ff0f3f9f7221d522e74f4c151b4ad5dbe1158ebcf2",
+      "title": "How does your customer acquire your product",
+      "url": "https://ocw.mit.edu/courses/15-390-new-enterprises-spring-2013/resources/mit15_390s13_lec12/"
+    },
+    "local:interview:customer_interviews": {
+      "access_date": "2026-12-03",
+      "asset_ids": [
+        "iscript_01",
+        "iscript_02",
+        "iscript_03",
+        "iscript_04",
+        "iscript_05",
+        "iscript_06",
+        "iscript_07",
+        "iscript_08",
+        "iscript_09",
+        "iscript_10",
+        "iscript_11",
+        "iscript_12",
+        "iscript_13",
+        "iscript_14",
+        "iscript_15"
+      ],
+      "count": 15,
+      "kind": "practice_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/interview/scripts.json",
+      "verifier": "bank/scripts/interview/score.py"
+    },
+    "local:pitch": {
+      "access_date": "2026-12-03",
+      "count": 10,
+      "kind": "practice_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/pitch/panel.json",
+      "verifier": "bank/scripts/pitch/check.py"
+    },
+    "local:viva": {
+      "access_date": "2026-12-03",
+      "count": 12,
+      "kind": "practice_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/viva/briefs.json",
+      "verifier": "bank/scripts/viva/check.py"
+    },
+    "mock:goal_founder": {
+      "access_date": "2026-12-03",
+      "kind": "mock_blueprint",
+      "licence": "project-original",
+      "path": "bank/mocks/blueprints/goal_founder.json"
+    },
+    "note_investor_round": {
+      "access_date": "2026-12-03",
+      "kind": "note",
+      "licence": "CC BY 4.0",
+      "path": "kg/packs/notes/investor_round.md",
+      "title": "Practicing a clear product pitch"
+    },
+    "studio:founder_cases:case_01": {
+      "access_date": "2026-12-03",
+      "asset_group": "founder_cases",
+      "asset_id": "case_01",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/founder_cases/cases_09.json",
+      "skill_ids": [
+        "fnd_problem_statements"
+      ],
+      "verifier": "bank/scripts/founder_cases/check.py"
+    },
+    "studio:founder_cases:case_05": {
+      "access_date": "2026-12-03",
+      "asset_group": "founder_cases",
+      "asset_id": "case_05",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/founder_cases/cases_09.json",
+      "skill_ids": [
+        "fnd_problem_solution_fit"
+      ],
+      "verifier": "bank/scripts/founder_cases/check.py"
+    },
+    "studio:founder_cases:case_06": {
+      "access_date": "2026-12-03",
+      "asset_group": "founder_cases",
+      "asset_id": "case_06",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/founder_cases/cases_10.json",
+      "skill_ids": [
+        "fnd_problem_solution_fit"
+      ],
+      "verifier": "bank/scripts/founder_cases/check.py"
+    },
+    "studio:founder_cases:case_07": {
+      "access_date": "2026-12-03",
+      "asset_group": "founder_cases",
+      "asset_id": "case_07",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/founder_cases/cases_10.json",
+      "skill_ids": [
+        "fnd_assumption_mapping"
+      ],
+      "verifier": "bank/scripts/founder_cases/check.py"
+    },
+    "studio:founder_cases:case_12": {
+      "access_date": "2026-12-03",
+      "asset_group": "founder_cases",
+      "asset_id": "case_12",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/founder_cases/cases_11.json",
+      "skill_ids": [
+        "fnd_problem_solution_fit"
+      ],
+      "verifier": "bank/scripts/founder_cases/check.py"
+    },
+    "studio:founder_cases:case_19": {
+      "access_date": "2026-12-03",
+      "asset_group": "founder_cases",
+      "asset_id": "case_19",
+      "kind": "studio_code_asset",
+      "licence": "project-original",
+      "path": "bank/scripts/founder_cases/cases_12.json",
+      "skill_ids": [
+        "fnd_problem_solution_fit"
+      ],
+      "verifier": "bank/scripts/founder_cases/check.py"
+    }
+  }
+}

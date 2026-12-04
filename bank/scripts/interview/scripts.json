@@ -63,6 +63,53 @@
         "url": "https://steveblank.com/books-for-startups/",
         "licence": "cited, not quoted"
       }
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Question 3: leading",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What stood out to you when you were last planning a week of meals?"
+        }
+      },
+      {
+        "criterion": "Question 5: hypothetical",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you do the last time you were planning a week of meals?"
+        }
+      },
+      {
+        "criterion": "Question 6: pitching",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: How did you handle planning a week of meals the last time?"
+        }
+      },
+      {
+        "criterion": "Question 8: compound",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you spend the last time you were planning a week of meals?"
+        }
+      },
+      {
+        "criterion": "Question 9: closed",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What tools, if any, did you use while planning a week of meals last time?"
+        }
+      }
     ]
   },
   {
@@ -128,6 +175,53 @@
         "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
         "url": "https://steveblank.com/books-for-startups/",
         "licence": "cited, not quoted"
+      }
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Question 3: leading",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What stood out to you when you were last checking stock before a market day?"
+        }
+      },
+      {
+        "criterion": "Question 5: hypothetical",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you do the last time you were checking stock before a market day?"
+        }
+      },
+      {
+        "criterion": "Question 6: pitching",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: How did you handle checking stock before a market day the last time?"
+        }
+      },
+      {
+        "criterion": "Question 8: compound",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you spend the last time you were checking stock before a market day?"
+        }
+      },
+      {
+        "criterion": "Question 9: closed",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What tools, if any, did you use while checking stock before a market day last time?"
+        }
       }
     ]
   },
@@ -195,6 +289,53 @@
         "url": "https://steveblank.com/books-for-startups/",
         "licence": "cited, not quoted"
       }
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Question 3: leading",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What stood out to you when you were last choosing a recent cycling route?"
+        }
+      },
+      {
+        "criterion": "Question 5: hypothetical",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you do the last time you were choosing a recent cycling route?"
+        }
+      },
+      {
+        "criterion": "Question 6: pitching",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: How did you handle choosing a recent cycling route the last time?"
+        }
+      },
+      {
+        "criterion": "Question 8: compound",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you spend the last time you were choosing a recent cycling route?"
+        }
+      },
+      {
+        "criterion": "Question 9: closed",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What tools, if any, did you use while choosing a recent cycling route last time?"
+        }
+      }
     ]
   },
   {
@@ -260,6 +401,53 @@
         "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
         "url": "https://steveblank.com/books-for-startups/",
         "licence": "cited, not quoted"
+      }
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Question 3: leading",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What stood out to you when you were last receiving a shop delivery?"
+        }
+      },
+      {
+        "criterion": "Question 5: hypothetical",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you do the last time you were receiving a shop delivery?"
+        }
+      },
+      {
+        "criterion": "Question 6: pitching",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: How did you handle receiving a shop delivery the last time?"
+        }
+      },
+      {
+        "criterion": "Question 8: compound",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you spend the last time you were receiving a shop delivery?"
+        }
+      },
+      {
+        "criterion": "Question 9: closed",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What tools, if any, did you use while receiving a shop delivery last time?"
+        }
       }
     ]
   },
@@ -327,6 +515,53 @@
         "url": "https://steveblank.com/books-for-startups/",
         "licence": "cited, not quoted"
       }
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Question 3: leading",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What stood out to you when you were last arranging a craft session?"
+        }
+      },
+      {
+        "criterion": "Question 5: hypothetical",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you do the last time you were arranging a craft session?"
+        }
+      },
+      {
+        "criterion": "Question 6: pitching",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: How did you handle arranging a craft session the last time?"
+        }
+      },
+      {
+        "criterion": "Question 8: compound",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you spend the last time you were arranging a craft session?"
+        }
+      },
+      {
+        "criterion": "Question 9: closed",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What tools, if any, did you use while arranging a craft session last time?"
+        }
+      }
     ]
   },
   {
@@ -392,6 +627,53 @@
         "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
         "url": "https://steveblank.com/books-for-startups/",
         "licence": "cited, not quoted"
+      }
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Question 8: leading",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What stood out to you when you were last organising a shared meal?"
+        }
+      },
+      {
+        "criterion": "Question 10: hypothetical",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you do the last time you were organising a shared meal?"
+        }
+      },
+      {
+        "criterion": "Question 1: pitching",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: How did you handle organising a shared meal the last time?"
+        }
+      },
+      {
+        "criterion": "Question 3: compound",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you spend the last time you were organising a shared meal?"
+        }
+      },
+      {
+        "criterion": "Question 4: closed",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What tools, if any, did you use while organising a shared meal last time?"
+        }
       }
     ]
   },
@@ -459,6 +741,53 @@
         "url": "https://steveblank.com/books-for-startups/",
         "licence": "cited, not quoted"
       }
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Question 7: leading",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What stood out to you when you were last finding a borrowed book?"
+        }
+      },
+      {
+        "criterion": "Question 9: hypothetical",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you do the last time you were finding a borrowed book?"
+        }
+      },
+      {
+        "criterion": "Question 10: pitching",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: How did you handle finding a borrowed book the last time?"
+        }
+      },
+      {
+        "criterion": "Question 2: compound",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you spend the last time you were finding a borrowed book?"
+        }
+      },
+      {
+        "criterion": "Question 3: closed",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What tools, if any, did you use while finding a borrowed book last time?"
+        }
+      }
     ]
   },
   {
@@ -524,6 +853,53 @@
         "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
         "url": "https://steveblank.com/books-for-startups/",
         "licence": "cited, not quoted"
+      }
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Question 6: leading",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What stood out to you when you were last following up on an invoice?"
+        }
+      },
+      {
+        "criterion": "Question 8: hypothetical",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you do the last time you were following up on an invoice?"
+        }
+      },
+      {
+        "criterion": "Question 9: pitching",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: How did you handle following up on an invoice the last time?"
+        }
+      },
+      {
+        "criterion": "Question 1: compound",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you spend the last time you were following up on an invoice?"
+        }
+      },
+      {
+        "criterion": "Question 2: closed",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What tools, if any, did you use while following up on an invoice last time?"
+        }
       }
     ]
   },
@@ -591,6 +967,53 @@
         "url": "https://steveblank.com/books-for-startups/",
         "licence": "cited, not quoted"
       }
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Question 5: leading",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What stood out to you when you were last dealing with a missed connection?"
+        }
+      },
+      {
+        "criterion": "Question 7: hypothetical",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you do the last time you were dealing with a missed connection?"
+        }
+      },
+      {
+        "criterion": "Question 8: pitching",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: How did you handle dealing with a missed connection the last time?"
+        }
+      },
+      {
+        "criterion": "Question 10: compound",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you spend the last time you were dealing with a missed connection?"
+        }
+      },
+      {
+        "criterion": "Question 1: closed",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What tools, if any, did you use while dealing with a missed connection last time?"
+        }
+      }
     ]
   },
   {
@@ -656,6 +1079,53 @@
         "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
         "url": "https://steveblank.com/books-for-startups/",
         "licence": "cited, not quoted"
+      }
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Question 4: leading",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What stood out to you when you were last borrowing a gardening tool?"
+        }
+      },
+      {
+        "criterion": "Question 6: hypothetical",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you do the last time you were borrowing a gardening tool?"
+        }
+      },
+      {
+        "criterion": "Question 7: pitching",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: How did you handle borrowing a gardening tool the last time?"
+        }
+      },
+      {
+        "criterion": "Question 9: compound",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you spend the last time you were borrowing a gardening tool?"
+        }
+      },
+      {
+        "criterion": "Question 10: closed",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What tools, if any, did you use while borrowing a gardening tool last time?"
+        }
       }
     ]
   },
@@ -723,6 +1193,53 @@
         "url": "https://steveblank.com/books-for-startups/",
         "licence": "cited, not quoted"
       }
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Question 3: leading",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What stood out to you when you were last covering a volunteer shift?"
+        }
+      },
+      {
+        "criterion": "Question 5: hypothetical",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you do the last time you were covering a volunteer shift?"
+        }
+      },
+      {
+        "criterion": "Question 6: pitching",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: How did you handle covering a volunteer shift the last time?"
+        }
+      },
+      {
+        "criterion": "Question 8: compound",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you spend the last time you were covering a volunteer shift?"
+        }
+      },
+      {
+        "criterion": "Question 9: closed",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What tools, if any, did you use while covering a volunteer shift last time?"
+        }
+      }
     ]
   },
   {
@@ -788,6 +1305,53 @@
         "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
         "url": "https://steveblank.com/books-for-startups/",
         "licence": "cited, not quoted"
+      }
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Question 2: leading",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What stood out to you when you were last comparing produce at a market?"
+        }
+      },
+      {
+        "criterion": "Question 4: hypothetical",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you do the last time you were comparing produce at a market?"
+        }
+      },
+      {
+        "criterion": "Question 5: pitching",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: How did you handle comparing produce at a market the last time?"
+        }
+      },
+      {
+        "criterion": "Question 7: compound",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you spend the last time you were comparing produce at a market?"
+        }
+      },
+      {
+        "criterion": "Question 8: closed",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What tools, if any, did you use while comparing produce at a market last time?"
+        }
       }
     ]
   },
@@ -855,6 +1419,53 @@
         "url": "https://steveblank.com/books-for-startups/",
         "licence": "cited, not quoted"
       }
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Question 1: leading",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What stood out to you when you were last booking a rehearsal space?"
+        }
+      },
+      {
+        "criterion": "Question 3: hypothetical",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you do the last time you were booking a rehearsal space?"
+        }
+      },
+      {
+        "criterion": "Question 4: pitching",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: How did you handle booking a rehearsal space the last time?"
+        }
+      },
+      {
+        "criterion": "Question 6: compound",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you spend the last time you were booking a rehearsal space?"
+        }
+      },
+      {
+        "criterion": "Question 7: closed",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What tools, if any, did you use while booking a rehearsal space last time?"
+        }
+      }
     ]
   },
   {
@@ -921,6 +1532,53 @@
         "url": "https://steveblank.com/books-for-startups/",
         "licence": "cited, not quoted"
       }
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Question 10: leading",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What stood out to you when you were last preparing for a group walk?"
+        }
+      },
+      {
+        "criterion": "Question 2: hypothetical",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you do the last time you were preparing for a group walk?"
+        }
+      },
+      {
+        "criterion": "Question 3: pitching",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: How did you handle preparing for a group walk the last time?"
+        }
+      },
+      {
+        "criterion": "Question 5: compound",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you spend the last time you were preparing for a group walk?"
+        }
+      },
+      {
+        "criterion": "Question 6: closed",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What tools, if any, did you use while preparing for a group walk last time?"
+        }
+      }
     ]
   },
   {
@@ -986,6 +1644,53 @@
         "title": "The Four Steps to the Epiphany: Successful Strategies for Products that Win",
         "url": "https://steveblank.com/books-for-startups/",
         "licence": "cited, not quoted"
+      }
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_open_ended_questions",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Question 9: leading",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What stood out to you when you were last preparing materials for a lesson?"
+        }
+      },
+      {
+        "criterion": "Question 1: hypothetical",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you do the last time you were preparing materials for a lesson?"
+        }
+      },
+      {
+        "criterion": "Question 2: pitching",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: How did you handle preparing materials for a lesson the last time?"
+        }
+      },
+      {
+        "criterion": "Question 4: compound",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What did you spend the last time you were preparing materials for a lesson?"
+        }
+      },
+      {
+        "criterion": "Question 5: closed",
+        "anchors": {
+          "0": "Keeps the flaw or skips the rewrite.",
+          "1": "Removes part of the bias but the question still yields weak evidence.",
+          "2": "Explains the flaw and asks for a specific past instance. Example: What tools, if any, did you use while preparing materials for a lesson last time?"
+        }
       }
     ]
   }
