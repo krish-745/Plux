@@ -29,6 +29,8 @@
 
 /* ---------- Inline citations ---------- */
 .cht-cites { display: inline-flex; gap: 2px; margin: 0 1px 0 3px; vertical-align: 1px; }
+.cht-said > .cht-cites { animation: cht-word 280ms ease-out both; animation-delay: min(calc(var(--w, 0) * 22ms), 800ms); }
+div.cht-cited { margin: 0; }
 .cht-cite {
   display: inline-grid; place-items: center; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 6px; border: 0;
   background: var(--cht-tint-hi, rgb(243 237 226 / 0.08)); color: var(--soft); font: 700 10.5px/1 var(--ui); font-variant-numeric: tabular-nums; cursor: default;
@@ -52,60 +54,9 @@ button.cht-cite[data-popup-open], button.cht-cite[aria-expanded='true'] { backgr
 .cht-sources-title { color: var(--soft); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cht-sources-where { flex: none; color: var(--faint); }
 
-/* ---------- The tool-call box (Box.tsx), copied from chat.css .cht-tb so retrieval and the plan read as tool calls ---------- */
-.cht-pbox {
-  border: 1px solid var(--cht-hair); border-radius: 14px; background: rgb(var(--paper-rgb, 243 237 226) / 0.025); color: var(--soft);
-  font-size: 13.5px; line-height: 19px; overflow: hidden;
-}
-.cht-pbox-head {
-  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 0 12px; border: 0; background: none; text-align: left; color: var(--soft);
-  font: 500 13.5px/1 var(--ui); transition: background-color 150ms ease;
-}
-button.cht-pbox-head { cursor: pointer; }
-.cht-pbox-head:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 14px; }
-@media (hover: hover) and (pointer: fine) { button.cht-pbox-head:hover { background: var(--cht-tint); } }
-.cht-pbox-stack { display: inline-flex; flex: none; padding-left: 4px; }
-.cht-pbox-chip { display: grid; place-items: center; width: 22px; height: 22px; margin-left: -6px; border-radius: 50%; background: var(--stock-up, #262626); box-shadow: 0 0 0 2px var(--ground, #141414); color: var(--text); }
-.cht-pbox-chip:first-child { margin-left: 0; }
-.cht-pbox-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; animation: cht-fade 200ms ease-out both; }
-.cht-pbox-end { margin-left: auto; display: inline-flex; align-items: center; gap: 10px; flex: none; }
-.cht-pbox-meta { color: var(--faint); font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.cht-pbox-bad { color: var(--danger, #e0806c); font-size: 12px; }
-.cht-pbox-caret { color: var(--faint); rotate: 90deg; transition: rotate 200ms var(--cht-ease); }
-.cht-pbox-caret.open { rotate: -90deg; }
-.cht-pbox-body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 320ms var(--cht-ease), opacity 200ms ease-out; }
-.cht-pbox-body[data-open='false'] { grid-template-rows: 0fr; opacity: 0; }
-.cht-pbox-body > * { min-height: 0; overflow: hidden; }
-.cht-pbox-rows { list-style: none; margin: 0; padding: 4px; display: flex; flex-direction: column; gap: 2px; border-top: 1px solid var(--cht-hair); }
-.cht-prow { display: flex; align-items: flex-start; gap: 10px; min-height: 36px; padding: 8px 10px; border-radius: 10px; animation: cht-in 220ms var(--cht-ease) both; transition: background-color 200ms ease; }
-.cht-prow-icon { flex: none; margin-top: 2px; color: var(--text); }
-.cht-prow-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.cht-prow-text small { color: var(--faint); font-size: 12px; line-height: 16px; }
-
-/* Retrieval rows */
-.cht-read.is-error .cht-pbox-chip { color: var(--danger, #e0806c); }
-.cht-read.is-error .cht-pbox-title { color: var(--text); }
-.cht-chunk-src { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 8px; color: var(--text); font-weight: 500; }
-.cht-chunk-src small { color: var(--faint); font-size: 12px; font-weight: 400; }
-.cht-chunk-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-decoration-color: var(--cht-hair-hi); text-underline-offset: 3px; cursor: pointer; transition: text-decoration-color 150ms ease; }
-.cht-chunk-link:hover { text-decoration-color: currentColor; }
-.cht-chunk-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
-.cht-chunk-text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; color: var(--faint); font-size: 12.5px; line-height: 17px; text-wrap: pretty; quotes: '“' '”'; }
-.cht-chunk-match { flex: none; margin-top: 1px; color: var(--faint); font-size: 11.5px; white-space: nowrap; }
-.cht-prow[data-match='close'] .cht-chunk-match { color: var(--soft); }
-.cht-prow[data-match='close'] .cht-chunk-match::before { content: ''; display: inline-block; width: 5px; height: 5px; margin: 0 5px 1px 0; border-radius: 50%; background: var(--cht-amber); }
-
-/* Plan rows */
-.cht-todo-row { align-items: center; }
-.cht-todo-row[data-state='running'] { background: var(--cht-tint); }
-.cht-todo-mark { display: grid; place-items: center; flex: none; width: 16px; height: 16px; color: var(--faint); }
-.cht-todo-dot { width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb, 243 237 226) / 0.3); }
-.cht-todo-label { color: var(--soft); text-wrap: pretty; }
-.cht-todo-row[data-state='pending'] { opacity: 0.55; }
-.cht-todo-row[data-state='running'] .cht-todo-label, .cht-todo-row[data-state='failed'] .cht-todo-label { color: var(--text); }
-.cht-todo-row[data-state='done'] .cht-todo-mark { color: var(--good, #7fcf8f); animation: cht-land 260ms var(--cht-ease) both; }
-.cht-todo-row[data-state='failed'] .cht-todo-mark { color: var(--danger, #e0806c); }
-.cht-todo-row[data-state='skipped'] .cht-todo-label { color: var(--faint); text-decoration: line-through; text-decoration-color: var(--cht-hair-hi); }
+/* ---------- Retrieval and the plan draw with tools.tsx's ToolBox/ToolRow (chat.css .cht-tb/.cht-tr); only small fits here ---------- */
+.cht-read .cht-tr-text small, .cht-todo .cht-tr-text small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-wrap: pretty; }
+.cht-todo .cht-tr[data-state='denied'] .cht-tr-label { text-decoration: line-through; text-decoration-color: var(--cht-hair-hi); }
 
 /* ---------- Document reference ---------- */
 .cht-docs { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -239,9 +190,8 @@ button.cht-pbox-head { cursor: pointer; }
 
 /* ---------- Motion off ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .cht-mem-mark, .cht-todo-row[data-state='done'] .cht-todo-mark, .cht-prow, .cht-mems-list li, .cht-ctx-chip, .cht-find { animation-name: cht-fade; }
-  .cht-pbox-body { transition-property: opacity; }
-  .cht-pbox-caret { transition: none; }
+  .cht-said > .cht-cites { animation: cht-fade 200ms ease-out both; animation-delay: 0ms; }
+  .cht-mem-mark, .cht-mems-list li, .cht-ctx-chip, .cht-find { animation-name: cht-fade; }
   .cht-ring-band { transition: none; }
   button.cht-cite:active { scale: none; }
 }

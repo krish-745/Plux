@@ -1,46 +1,29 @@
 'use client'
 /*
- * Plux's plan for this answer, in the tool-call box (Box.tsx). While a step runs the box is open: waiting steps faint,
- * the running one shimmers, a tick lands as each finishes. When the plan is done it folds to "Did 4 steps".
- * A failed step says so in words; a skipped one is struck quietly.
+ * Plux's plan for this answer, as a tool call (tools.tsx ToolBox and ToolRow). Steps land one at a time like tool rows:
+ * the running one shimmers with a spinner, a tick lands as each finishes, the box is open while it works and folds to
+ * "Did 4 steps" once done. The head counts "2 of 4". A failed step holds it open; a skipped one is struck quietly.
  */
-import Icon from '@/base/Icon'
-import { PartBox } from './Box'
+import { ToolBox, ToolRow, type RowState } from '../tools'
 import type { Todo } from './types'
 
-const STATE_WORDS: Record<Todo['state'], string> = { pending: 'Waiting', running: 'Working on it', done: 'Done', failed: 'Didn’t work', skipped: 'Skipped' }
+const ROW: Record<Exclude<Todo['state'], 'pending'>, RowState> = { running: 'run', done: 'done', failed: 'failed', skipped: 'denied' }
 
 export function TodoList({ items, title = 'Plux’s plan' }: { items: readonly Todo[]; title?: string }) {
-  const done = items.filter((t) => t.state === 'done' || t.state === 'skipped').length
   const n = items.length
+  const done = items.filter((t) => t.state === 'done' || t.state === 'skipped').length
   const finished = n > 0 && done === n
   const running = items.find((t) => t.state === 'running')
   const failed = items.filter((t) => t.state === 'failed').length
-  const head = n === 0 ? `${title}: nothing to do` : finished ? `Did ${n} ${n === 1 ? 'step' : 'steps'}` : running ? running.label : `${title}, ${n} steps`
+  const started = items.filter((t) => t.state !== 'pending')
+  const head = n === 0 ? 'Nothing to plan' : finished ? `Did ${n} ${n === 1 ? 'step' : 'steps'}` : started.length ? `Working through the plan, ${done} of ${n}` : `Planned ${n} steps`
   return (
-    <PartBox
-      className="cht-todo"
-      icons={['list']}
-      title={head}
-      label={title}
-      shine={!!running}
-      end={failed > 0 && <span className="cht-pbox-bad">{failed} didn’t work</span>}
-      meta={n && !finished ? `${done} of ${n}` : undefined}
-      open={!!running || failed > 0}
-    >
-      {n > 0 &&
-        items.map((t) => (
-          <li key={t.id} className="cht-prow cht-todo-row" data-state={t.state}>
-            <span className="cht-todo-mark" aria-hidden="true">
-              {t.state === 'running' ? <i className="cht-spin" /> : t.state === 'done' ? <Icon name="check" size={12} /> : t.state === 'failed' ? <Icon name="alert" size={13} /> : <i className="cht-todo-dot" />}
-            </span>
-            <span className="cht-prow-text">
-              <span className="cht-todo-label">{t.label}</span>
-              {t.note && <small>{t.note}</small>}
-              <span className="tw:sr-only">, {STATE_WORDS[t.state]}</span>
-            </span>
-          </li>
+    <div className="cht-pt cht-todo">
+      <ToolBox icons={['list']} title={head} label={title} shine={!!running} bad={failed} open={(started.length > 0 && !finished) || failed > 0}>
+        {started.map((t, i) => (
+          <ToolRow key={t.id} icon="list" label={t.label} note={t.note} state={ROW[t.state as keyof typeof ROW]} meta={`Step ${items.indexOf(t) + 1}`} request={{ step: `${i + 1} of ${n}`, plan: title }} result={t.state === 'done' ? { status: 'Done' } : undefined} />
         ))}
-    </PartBox>
+      </ToolBox>
+    </div>
   )
 }

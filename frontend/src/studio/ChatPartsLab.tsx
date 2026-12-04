@@ -111,7 +111,7 @@ function Turn() {
       <p className="cht-parts-ask">Why does warming a reaction speed it up, and what does a catalyst do?</p>
       <div className="cht-parts-turn">
         <TodoList items={todos} />
-        <RetrievalGroup chunks={read === 'empty' ? [] : SAMPLE_CHUNKS} state={read === 'empty' ? 'done' : read} onRetry={() => setRead('done')} onOpen={(c) => toast(`Opening ${c.source}`)} />
+        <RetrievalGroup chunks={read === 'empty' ? [] : SAMPLE_CHUNKS} state={read === 'empty' ? 'done' : read} onRetry={() => setRead('done')} />
         <CitedText text={SAMPLE_CITED} sources={SAMPLE_SOURCES} />
         <SourceList sources={SAMPLE_SOURCES} />
         <DocRefs docs={SAMPLE_DOCS} onOpen={(d) => toast(`Opening ${d.name}`)} />

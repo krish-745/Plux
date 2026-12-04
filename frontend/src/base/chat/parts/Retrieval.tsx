@@ -1,66 +1,64 @@
 'use client'
 /*
- * What Plux read to answer, in the tool-call box (Box.tsx): "Reading your notes" while it reads (open, the passages
- * landing as rows), "Read 4 passages" once done (folded; tap to see each source, a short excerpt and how close it
- * was, in words). A failure says so with Retry; finding nothing says the answer is general.
+ * What Plux read to answer, as a tool call (tools.tsx ToolBox and ToolRow, so it reads as the same family): "Reading
+ * your notes" while it reads (open, passages landing as rows), "Read 4 passages" once done (folded; a row per passage,
+ * its source, the excerpt and how close it was, in words; each row's own chevron shows where and what). A failure is a
+ * row with Retry; finding nothing says the answer is general.
  */
-import Icon from '@/base/Icon'
+import { ToolBox, ToolRow } from '../tools'
 import { KIND, MATCH_WORDS } from './words'
-import { PartBox } from './Box'
 import type { Chunk } from './types'
 
 export type RetrievalState = 'reading' | 'done' | 'error'
 
-export function RetrievalGroup({ chunks, state = 'done', onRetry, onOpen }: { chunks: readonly Chunk[]; state?: RetrievalState; onRetry?: () => void; onOpen?: (c: Chunk) => void }) {
+export function RetrievalGroup({ chunks, state = 'done', onRetry }: { chunks: readonly Chunk[]; state?: RetrievalState; onRetry?: () => void }) {
   const n = chunks.length
   if (state === 'error')
     return (
-      <PartBox
-        className="cht-read is-error"
-        icons={['alert']}
-        title="Couldn’t read your notes"
-        open={false}
-        end={
-          onRetry && (
-            <button type="button" className="pill small ghosted" onClick={onRetry}>
-              Retry
-            </button>
-          )
-        }
-      />
-    )
-  if (state === 'done' && n === 0) return <PartBox className="cht-read" icons={['magnifier']} title="Nothing in your notes on this, so the answer is general" open={false} />
-  const reading = state === 'reading'
-  const sources = new Set(chunks.map((c) => c.source)).size
-  return (
-    <PartBox
-      className="cht-read"
-      icons={n ? chunks.map((c) => KIND[c.kind].icon) : ['book']}
-      title={reading ? 'Reading your notes' : `Read ${n} ${n === 1 ? 'passage' : 'passages'}`}
-      label={reading ? 'Reading your notes' : `Read ${n} passages`}
-      shine={reading}
-      meta={n ? `${sources} ${sources === 1 ? 'source' : 'sources'}` : undefined}
-      open={reading}
-    >
-      {chunks.map((c) => (
-        <li key={c.id} className="cht-prow" data-match={c.match}>
-          <Icon name={KIND[c.kind].icon} size={14} className="cht-prow-icon" />
-          <span className="cht-prow-text">
-            <span className="cht-chunk-src">
-              {onOpen ? (
-                <button type="button" className="cht-chunk-link" onClick={() => onOpen(c)}>
-                  {c.source}
+      <div className="cht-pt cht-read">
+        <ToolBox icons={['alert']} title="Couldn’t read your notes" bad={1} open>
+          <ToolRow
+            icon="notes"
+            label="Reading your notes didn’t work"
+            note="Your notes are still there. Try again."
+            state="failed"
+            request={{ looked_in: 'Your notes' }}
+            actions={
+              onRetry && (
+                <button type="button" className="pill small ghosted" onClick={onRetry}>
+                  Retry
                 </button>
-              ) : (
-                c.source
-              )}
-              <small>{c.where}</small>
-            </span>
-            <q className="cht-chunk-text">{c.excerpt}</q>
-          </span>
-          <span className="cht-chunk-match">{MATCH_WORDS[c.match]}</span>
-        </li>
-      ))}
-    </PartBox>
+              )
+            }
+          />
+        </ToolBox>
+      </div>
+    )
+  if (state === 'done' && n === 0)
+    return (
+      <div className="cht-pt cht-read">
+        <ToolBox icons={['magnifier']} title="Read your notes" open={false}>
+          <ToolRow icon="magnifier" label="Nothing in your notes on this" note="So the answer is general." state="done" request={{ looked_in: 'Your notes' }} result={{ found: 'Nothing' }} />
+        </ToolBox>
+      </div>
+    )
+  const reading = state === 'reading'
+  return (
+    <div className="cht-pt cht-read">
+      <ToolBox icons={n ? chunks.map((c) => KIND[c.kind].icon) : ['book']} title={reading ? 'Reading your notes' : `Read ${n} ${n === 1 ? 'passage' : 'passages'}`} shine={reading} open={reading}>
+        {chunks.map((c) => (
+          <ToolRow
+            key={c.id}
+            icon={KIND[c.kind].icon}
+            label={c.source}
+            note={`“${c.excerpt}”`}
+            meta={MATCH_WORDS[c.match]}
+            state="done"
+            request={{ source: c.source, where: c.where }}
+            result={c.excerpt}
+          />
+        ))}
+      </ToolBox>
+    </div>
   )
 }

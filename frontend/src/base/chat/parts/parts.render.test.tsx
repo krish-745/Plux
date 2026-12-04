@@ -49,8 +49,9 @@ describe('words', () => {
 })
 
 describe('chat parts', () => {
-  it('cited text draws a marker per source', () => {
+  it('cited text draws a marker per source, inside the streamed words', () => {
     render(<CitedText text={SAMPLE_CITED} sources={SAMPLE_SOURCES} />)
+    expect(document.querySelector('.cht-said > .cht-cites')).toBeTruthy()
     expect(screen.getByRole('button', { name: /Source 1: Chemical kinetics/ })).toBeTruthy()
     expect(screen.getAllByRole('button', { name: /^Source \d/ }).length).toBe(3)
   })
@@ -101,8 +102,10 @@ describe('chat parts', () => {
 
   it('to-do is open while a step runs and folds when the plan is done', () => {
     const { rerender } = render(<TodoList items={SAMPLE_TODOS.map((t, i) => ({ ...t, state: i < 2 ? 'done' : i === 2 ? 'running' : 'pending' }))} />)
-    expect(screen.getByText('2 of 4')).toBeTruthy()
-    expect(screen.getByRole('button', { name: /Pick one worked example/ }).getAttribute('aria-expanded')).toBe('true')
+    const head = screen.getByRole('button', { name: /Working through the plan, 2 of 4/ })
+    expect(head.getAttribute('aria-expanded')).toBe('true')
+    expect(screen.getByText('Pick one worked example to start with')).toBeTruthy()
+    expect(screen.queryByText('Write three questions for after')).toBeNull()
     rerender(<TodoList items={SAMPLE_TODOS.map((t) => ({ ...t, state: 'done' }))} />)
     expect(screen.getByRole('button', { name: /Did 4 steps/ }).getAttribute('aria-expanded')).toBe('false')
   })
