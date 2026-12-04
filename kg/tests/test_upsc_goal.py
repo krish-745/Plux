@@ -79,7 +79,16 @@ def test_tagged_resources_reach_most_skills_and_keep_licences():
     assert len(rows) >= 500
     edges = read(SEED / "kg_edges.json")
     covered = {e["dst"] for e in edges if e["type"] == "covers"}
-    assert len(covered & skills()) >= 74
+    assert covered >= skills()  # every skill has at least one resource
     for r in rows:
         if r.get("sha256") in held:
             assert r.get("licence") in (None, held[r["sha256"]]["licence_id"]) or r.get("licence_id") == held[r["sha256"]]["licence_id"]
+
+
+def test_hand_written_items_carry_two_blind_solve_receipts():
+    keys = read(UPSC / "keys.json")
+    for family, least in (("upsc_gs_mcq", 100), ("csat_verbal", 40)):
+        items = [json.loads(l) for l in (ROOT / "bank" / "out" / f"{family}.jsonl").read_text().splitlines()]
+        assert len(items) >= least
+        for i in items:
+            assert keys[i["id"]]["answer"] == i["answer"] and len(set(keys[i["id"]]["solvers"])) == 2
