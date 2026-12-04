@@ -161,6 +161,28 @@ aside.chat { border-left: 1px solid var(--line); display: grid; grid-template-ro
 .bubble.rich code { font: 12.5px var(--mono); background: rgb(0 0 0 / 0.25); padding: 1px 5px; border-radius: 5px; }
 .cref { color: var(--lav); font-size: 11px; margin-left: 2px; cursor: help; }
 .src .n { color: var(--lav); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.new-conv { margin-left: auto; }
+details.made { border: 1px solid var(--line); border-radius: 12px; background: rgb(0 0 0 / 0.14); }
+details.made > summary { cursor: pointer; padding: 7px 12px; font-size: 12.5px; color: var(--soft); list-style: none; display: flex; gap: 8px; align-items: center; }
+details.made > summary::-webkit-details-marker { display: none; }
+details.made > summary::before { content: "▸"; color: var(--faint); transition: transform 150ms ease; }
+details.made[open] > summary::before { transform: rotate(90deg); }
+details.made > summary .warnflag { margin-left: auto; color: var(--mar); font-size: 11.5px; }
+.made ol { margin: 0; padding: 2px 14px 12px 32px; display: grid; gap: 10px; font-size: 13px; }
+.made li { line-height: 1.45; }
+.made li b { display: block; font-size: 12px; color: var(--lav); font-weight: 600; letter-spacing: 0.2px; }
+.made li.warn b { color: var(--mar); }
+.made li span { color: var(--soft); text-wrap: pretty; overflow-wrap: anywhere; }
+.made details.raw summary { cursor: pointer; font-size: 11.5px; color: var(--faint); margin-top: 3px; }
+.made details.raw pre { margin: 4px 0 0; padding: 8px 10px; border-radius: 8px; background: rgb(0 0 0 / 0.3); font: 11px/1.45 var(--mono); color: var(--soft); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto; }
+.relation { margin: auto; display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; max-width: 760px; width: 100%; animation: rise 320ms var(--ease-up) both; }
+.relation .topic { border: 1.5px solid var(--line-2); border-radius: 18px; padding: 18px; text-align: center; font-family: var(--board); font-size: 21px; text-wrap: balance; }
+.relation .topic small { display: block; font: 12px var(--ui); color: var(--faint); margin-top: 6px; }
+.relation .bridge { font-family: var(--board); font-size: 18px; color: var(--soft); text-align: center; display: grid; gap: 6px; justify-items: center; }
+.relation .bridge svg { width: 120px; height: 24px; }
+.relation .bridge.none path { stroke: var(--bad); stroke-dasharray: 5 7; }
+.relation .bridge path { fill: none; stroke: var(--soft); stroke-width: 2.2; stroke-linecap: round; }
+.relation .why { grid-column: 1 / -1; text-align: center; color: var(--soft); font-size: 14.5px; text-wrap: pretty; }
 .msg.err .bubble { border: 1px solid rgb(242 163 138 / 0.5); color: var(--bad); background: transparent; }
 .srcs { display: grid; gap: 6px; }
 .srcs .lbl { font-size: 11.5px; letter-spacing: 0.4px; text-transform: uppercase; color: var(--faint); }
@@ -261,7 +283,7 @@ details.call summary::-webkit-details-marker { display: none; }
     </section>
 
     <aside class="chat" aria-label="Chat with Plux">
-      <div class="chat-head"><b>Plux</b><span>the agent, its tools and the real notes</span></div>
+      <div class="chat-head"><b>Plux</b><span>remembers this conversation</span><button class="ctl new-conv" id="btn-new" type="button">New conversation</button></div>
       <div class="log" id="log" aria-live="polite"></div>
       <form class="compose" id="form">
         <div class="suggests" id="suggests"></div>
@@ -296,7 +318,8 @@ const $ = (id) => document.getElementById(id);
 const SVG = "http://www.w3.org/2000/svg";
 const W = 640;
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const S = { student: "S028", session: null, beats: [], els: {}, run: 0, fast: false, answers: {}, busy: false, sources: [] };
+const newConv = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, "0")).join("");
+const S = { student: "S028", conv: newConv(), session: null, beats: [], els: {}, run: 0, fast: false, answers: {}, busy: false, sources: [] };
 
 function h(tag, attrs, ...kids) {
   const e = document.createElement(tag);
@@ -787,6 +810,28 @@ function addMsg(who, text, extra) {
   $("log").scrollTop = $("log").scrollHeight;
   return m;
 }
+function madePanel(made) {
+  if (!made || !made.length) return null;
+  const warn = made.some((m) => m.warn);
+  return h("details", { class: "made" },
+    h("summary", {}, "How this was made", warn ? h("span", { class: "warnflag", text: "word-only search this turn" }) : null),
+    h("ol", {}, made.map((m) => h("li", { class: m.warn ? "warn" : "" }, h("b", { text: m.title }), h("span", { text: m.text }),
+      m.raw ? h("details", { class: "raw" }, h("summary", { text: "Raw data" }), h("pre", { text: JSON.stringify(m.raw, null, 2) })) : null))));
+}
+function relationView(rel) {
+  clearBoard(); $("title").textContent = rel.b_name ? `${rel.a_name} and ${rel.b_name}` : rel.a_name;
+  const linked = rel.linked;
+  const bridge = h("div", { class: `bridge${linked ? "" : " none"}` });
+  const svg = s("svg", { viewBox: "0 0 120 24", "aria-hidden": "true" }, s("path", { d: "M4 12 Q60 2 116 12" }));
+  bridge.append(svg, h("span", { text: linked ? (rel.kind === "prerequisite path" ? "linked through prerequisites" : "covered together in the notes") : "no link in your notes" }));
+  const why = !rel.b_name ? "I couldn't tell which second topic you meant. Name it and ask again."
+    : linked ? (rel.path_names && rel.path_names.length ? `Path: ${rel.path_names.join(" → ")}` : `${rel.notes.length} note(s) cover both.`)
+    : `Your notes don't connect these two topics, so there's no lesson to draw. Plux answers in the chat.`;
+  $("canvas").append(h("div", { class: "relation" },
+    h("div", { class: "topic" }, rel.a_name, h("small", { text: "on the Board" })), bridge,
+    h("div", { class: "topic" }, rel.b_name || "?", h("small", { text: rel.b_name ? "from your question" : "not found" })),
+    h("div", { class: "why", text: why })));
+}
 function sourcesBlock(sources, cites) {
   if (!sources.length) return null;
   const read = new Set(cites || []);
@@ -836,16 +881,20 @@ async function send(text) {
   const stop = thinking();
   const t0 = performance.now();
   let r;
-  try { r = await post("/demo/board/turn", { student_id: S.student, text }); }
+  try { r = await post("/demo/board/turn", { student_id: S.student, text, conversation_id: S.conv }); }
   catch (e) { stop(); clearBoard(); addMsg("err", "The demo server didn't answer. Check the container is up, then send again."); S.busy = false; $("send").disabled = false; return; }
   stop();
   const ms = Math.round(performance.now() - t0);
   const chip = $("chip-ms"); chip.hidden = false; chip.lastElementChild.textContent = `${(ms / 1000).toFixed(1)} s turn`;
   S.sources = r.sources || [];
-  addMsg("plux", r.reply, sourcesBlock(S.sources, r.cites));
+  S.conv = r.conversation_id || S.conv;
+  const extra = document.createDocumentFragment();
+  for (const x of [sourcesBlock(S.sources, r.cites), madePanel(r.made)]) if (x) extra.append(x);
+  addMsg("plux", r.reply, extra);
   renderTrace(r);
   S.busy = false; $("send").disabled = false;
   if (r.scene) { S.session = r.scene.session_id; S.lastScene = r.scene; play(r.scene); }
+  else if (r.relation) { ++S.run; $("ask").replaceChildren(); $("say").replaceChildren(); $("beats").replaceChildren(); relationView(r.relation); }
   else {
     clearBoard(); $("title").textContent = "The Board";
     $("canvas").append(h("div", { class: "hello" }, h("h2", { text: "Nothing to draw for that one" }), h("p", { text: "The Board has scenes for search trees, recursion, scheduling, SQL, funnels and a few more. Try one of the suggestions." })));
@@ -856,8 +905,12 @@ $("form").addEventListener("submit", (e) => { e.preventDefault(); const t = $("t
 $("text").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); } });
 $("btn-skip").addEventListener("click", () => { S.fast = true; });
 $("btn-replay").addEventListener("click", () => { if (S.lastScene) play(S.lastScene); });
+$("btn-new").addEventListener("click", () => {
+  S.conv = newConv(); S.lastScene = null; ++S.run; clearBoard(); $("log").replaceChildren(); $("ask").replaceChildren(); $("say").replaceChildren(); $("beats").replaceChildren();
+  $("title").textContent = "The Board"; $("calls").replaceChildren(h("span", { class: "none", text: "New conversation. Plux starts with no earlier turns." }));
+});
 
-const SUGGEST = ["Teach me binary search trees", "How does recursion use the call stack?", "Explain shortest job first scheduling", "How does SQL WHERE filter rows?"];
+const SUGGEST = ["What is a CPU job scheduling problem?", "How is the job linked to the binary search tree?", "Teach me binary search trees", "How does recursion use the call stack?"];
 $("suggests").append(...SUGGEST.map((t) => h("button", { class: "suggest", type: "button", text: t, onclick: () => send(t) })));
 
 (async function boot() {
