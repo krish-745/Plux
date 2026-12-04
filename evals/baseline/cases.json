@@ -1,0 +1,42 @@
+{
+  "planning": [
+    {
+      "id": "software-first-term",
+      "goal": "G-SDE",
+      "term": 1,
+      "year": 1,
+      "cgpa": 8,
+      "programme": "CSE",
+      "student_id": "synthetic",
+      "hours": 9,
+      "completed": [],
+      "expected": ["CS101", "OC101"]
+    },
+    {
+      "id": "software-insufficient-time",
+      "goal": "G-SDE",
+      "term": 1,
+      "year": 1,
+      "cgpa": 8,
+      "programme": "CSE",
+      "student_id": "synthetic",
+      "hours": 3,
+      "completed": [],
+      "expected": []
+    }
+  ],
+  "diagnosis": [
+    {
+      "id": "placement-start",
+      "items": {"easy": -1.0, "middle": 0.0, "hard": 1.0},
+      "answers": [],
+      "expected": "middle"
+    },
+    {
+      "id": "placement-limit",
+      "items": {"easy": -1.0, "middle": 0.0, "hard": 1.0},
+      "answers": ["middle", "hard", "easy"],
+      "expected": null
+    }
+  ]
+}
