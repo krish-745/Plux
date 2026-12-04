@@ -1,0 +1,17 @@
+---
+id: T251
+type: task
+owner: tech-lead
+status: open
+stream: 6
+links: [T207, T248, T249, T250]
+assigned_by: tech-1 (at user request)
+updated: 2026-12-04
+---
+# T251: Review and land the academic calendar
+
+**Why:** T207's backend and planner are on `wbs/1.22-t207-calendar` at `228d2aca`, pending the other calendar work and reviews.
+
+**Do:** Review the branch and coordinate a merge window with the frontend work. Check T207's full done-when list, including calendar loading, cohort swaps, holiday opt-in, personal exam plans, stress and revision, admin edits, reset, and the simulation. Take account of tech-3's seed review and the product lead's decision on the proposed rules. The repo-wide anonymity check has pre-existing unrelated failures; verify the calendar changes separately and resolve the submission gate before claiming a full pass.
+
+**Done when:** The required changes and reviews are integrated through the agreed merge window, the applicable T207 checks pass on the integration base, and the merge commit and results are recorded here. Leave any unresolved T207 acceptance item open with an owner.
