@@ -116,17 +116,14 @@ def invariants(**_) -> dict:
     return run()
 
 
-<<<<<<< HEAD
 def label_agreement(**_) -> dict:
     from evals.labels.agreement import run
 
     return run()
 
 
-def metamorphic(**_) -> dict:
-=======
 def metamorphic(*, detailed=False, **_) -> dict:
->>>>>>> origin/wbs/2.15-eval-registry
+def metamorphic(*, detailed=False, **_) -> dict:
     """R-050: each lever moves the plan the right way, on every dev student (about 7 minutes)."""
     from evals.metamorphic.run import run, run_suite
 
