@@ -37,7 +37,7 @@ The design is for the product as it will be, not for whatever happens to be buil
 - [ ] **Every branch:** what each live `wbs/*` branch has built or is building for this screen (backend routes, contracts, data, the agent's tools). Use `branch-survey.sh` from the orchestrate skill.
 - [ ] **What we have:** `/mvp`, the latest riff for this flow, and the Studio's design-system parts that already serve it.
 - [ ] **The wires delta:** `frontend/docs/wires-delta.html`, served from `/tmp/wires-drift/page/` on :5196 (it can be stale, so check its date against the PRD and tickets). Its screen-by-screen add/change/remove rows.
-- [ ] **Update the wires page with the result:** a `<screen>-status.html` beside it, as `frontend/docs/onboarding-status.html` does: wires then, built now, backend, and Have / Build now / Design ahead per feature, linked from the delta.
+- [ ] **Update the wires page with the result:** the screen's section in `frontend/docs/frontend-status.html` (one page for the whole frontend, onboarding first): wires then, built now, backend, and Have / Build now / Design ahead per feature, linked from the delta.
 - [ ] **The result:** one table of features and affordances for this screen, each row with its source and a status: *have*, *build now*, *design ahead*. Show it to the user before the build.
 
 **Design for the maximum.** If the PRD or a ticket asks for a feature, design it, even when no branch has built its backend yet. Sample data stands in behind the backend contract's shapes. The frontend leads; the devs see what it needs and push the backend to meet it. Never drop a feature because nobody built it yet, and never cut one the user asked for.
@@ -117,6 +117,7 @@ hc keys <lane> down; hc keys <lane> enter    # accept the bypass prompt
 
 ## 7. The user's working rules
 
+- **Desktop only.** Design, build and walk at 1280–1920 px. No phone layouts, mobile breakpoints or phone shots, in a screen, a design-system part or a lane's brief.
 - **Riffs are versions.** Copy `vN` to `vN+1` (`src/riffs/<flow>/` and `app/riffs/<flow>/`), add one line to `versions.ts`, and never edit an older version unless the user asks.
 - **Small tweaks: edit, don't reshoot.** Screenshot only for a new screen, a merge, or the wrap-up walk.
 - The slop pass (`scripts/slop-hook.sh` and the craft floor) runs once when the build is done, not on every edit.

@@ -19,6 +19,7 @@ UX is 15% of the score, and it's how judges see personalisation, adaptation and 
 
 ## Checklist for every screen
 
+- **Desktop only.** Funda is a desktop app: design for 1280–1920 px wide windows. No phone layouts, no mobile breakpoints, no touch-first variants, no phone shots in a walk.
 - **The student can act here,** not just read.
 - **Objects, not chat.** Plans, gaps, changes and beliefs are things on screen. Chat steers them; it never replaces them. Context comes from what's selected.
 - **Agent changes are visible and reversible:** a diff, a highlight, one-tap undo. Ask for confirmation only on high-stakes changes (goals, constraints, sharing).

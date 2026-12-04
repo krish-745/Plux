@@ -6,6 +6,10 @@ The product lead's corrections, turned into rules. Each rule comes from somethin
 
 ## Surfaces
 
+- **Desktop only. Never design, build or screenshot a phone layout.** The app is used on a laptop or desktop; design for 1280–1920 px windows. Phone media queries, touch-first variants and phone shots are wasted work.
+  Why: their correction, more than once.
+  <!-- 2026-12-04: "please DO NOT design for phone ... we're making desktop only app" -->
+
 - **The warm sky glow rising from below is the base of the look. New styles (ASCII, new type, motion) go on top of it and never replace it.** Try a new idea on one screen or one element first, behind a URL flag that is never saved.
   Why: the glow, especially on onboarding, is the part of the look they love. A redesign that swapped it out was rejected outright.
   <!-- 2026-11-29: "where is that glow that was there before you started working I loved that... especially in the onboarding" -->
