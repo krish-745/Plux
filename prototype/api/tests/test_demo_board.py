@@ -146,17 +146,25 @@ def test_no_notes_and_no_skill_match_asks_the_scene_writer_for_the_raw_concept(d
     monkeypatch.setattr(demo_board, "_candidates", lambda *a, **k: [])
     monkeypatch.setattr(demo_board, "_by_name", lambda *a, **k: [])
     seen = []
-    stock = next(iter(stock_scenes().values()))
+    stock = next(sc for sc in stock_scenes().values() if any(b.check is not None for b in sc.beats))
 
     def fake_write(skill, rows, text, relation=None, raw=None):
         seen.append((skill, rows, raw))
-        return stock, {"skill": skill, "name": raw, "tries": [], "model_calls": 0, "source": "model"}
+        return stock, {"skill": raw, "name": raw, "tries": [], "model_calls": 0, "source": "model"}
 
     monkeypatch.setattr(demo_board, "_write_scene", fake_write)
     out = demo.post("/demo/board/turn", json={"student_id": "S028", "text": "Teach me zorblax quibbling"}).json()
     assert len(seen) == 1 and seen[0][1] == [] and seen[0][2] == "Teach me zorblax quibbling", seen
     assert out["scene"] is not None and out["grounded"] is False
-    assert out["board"]["name"] == "Teach me zorblax quibbling"
+    assert out["board"] is None  # the carrier skill is never the Board's topic
+    # nothing is recorded against the carrier skill, and its id never reaches the reply or the trace
+    from prototype.api.board.runtime import base_skill_ids
+    carrier = sorted(base_skill_ids())[0]
+    assert carrier not in json.dumps(out) and out["scene"]["skill_id"] == "Teach me zorblax quibbling"
+    i = next(n for n, b in enumerate(out["scene"]["beats"]) if b["graded"])
+    ans = demo.post("/demo/board/answer", json={"session_id": out["scene"]["session_id"], "beat": i,
+                                                "response": "x"}).json()
+    assert ans["record"] == []
 
 
 def test_raw_concept_scene_is_validated_and_never_a_stock_lesson(demo, monkeypatch):

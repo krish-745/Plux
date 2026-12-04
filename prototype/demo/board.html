@@ -1031,7 +1031,11 @@ $("suggests").append(...SUGGEST.map((t) => h("button", { class: "suggest", type:
   spk.setAttribute("aria-pressed", String(V.on)); spk.textContent = V.on ? "Speaker on" : "Speaker off"; spk.title = "Read Plux's replies and Board lines aloud";
   const mic = document.createElement("button"); mic.type = "button"; mic.className = "voice-mic"; mic.hidden = true;
   mic.setAttribute("aria-label", "Speak your question"); mic.title = "Tap to record, tap again to send";
-  mic.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  { const NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), path = document.createElementNS(NS, "path");
+    svg.setAttribute("width", "18"); svg.setAttribute("height", "18"); svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true");
+    path.setAttribute("d", "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4"); path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "currentColor"); path.setAttribute("stroke-width", "2"); path.setAttribute("stroke-linecap", "round");
+    svg.appendChild(path); mic.appendChild(svg); }
   head.append(chip, spk); row.insertBefore(mic, row.lastElementChild);
 
   function clean(t) { return String(t || "").replace(/```[\s\S]*?```/g, " ").replace(/https?:\/\/\S+/g, " ").replace(/[*_#`>|~]/g, "").replace(/\s+/g, " ").trim().slice(0, 1400); }

@@ -531,7 +531,7 @@ def _write_scene(skill: str, rows: list[dict], text: str, relation: dict | None 
     key = (skill, cites, json.dumps(relation, sort_keys=True) if relation else "", raw or "")
     # raw: a concept no skill names. The validator only accepts a known base skill id, so `skill` is a carrier id
     # for validation; the scene is written and labelled for the concept, and never falls back to a stock lesson.
-    info: dict = {"skill": skill, "name": raw or _name(skill), "tries": [], "model_calls": 0}
+    info: dict = {"skill": raw or skill, "name": raw or _name(skill), "tries": [], "model_calls": 0}
     if key in _SCENES:
         info.update(source="cached", why="the same topic and notes were drawn earlier; reused without a model call")
         return _SCENES[key], info
@@ -836,7 +836,7 @@ def turn(body: TurnBody) -> dict:
             carrier = sorted(base_skill_ids())[0]
             scene, scene_info = _write_scene(carrier, [], body.text, raw=concept)
             if scene is not None:
-                chosen = {"skill": carrier, "name": concept, "source": "raw_concept", "via": ""}
+                chosen = {"skill": concept, "name": concept, "source": "raw_concept", "via": ""}
     ms["scene"] = int((time.monotonic() - t) * 1000)
 
     steps = [{"name": "ground", "args": {"text": gtext[:120]}, "result": {
@@ -851,8 +851,12 @@ def turn(body: TurnBody) -> dict:
 
     scene_out = None
     if scene is not None:
-        scene_out = _scene_payload(scene, STORE.put({"scene": scene, "student_id": body.student_id, "answers": []}))
-        if not relation:
+        is_raw = bool(chosen and chosen["source"] == "raw_concept")
+        scene_out = _scene_payload(scene, STORE.put({"scene": scene, "student_id": body.student_id, "answers": [],
+                                                     "raw": is_raw}))
+        if is_raw:
+            scene_out["skill_id"] = chosen["name"]  # the carrier id never leaves the server
+        if not relation and not is_raw:
             conv["board"] = {"skill": chosen["skill"], "name": chosen["name"], "title": scene.title,
                              "words": _topic_words(chosen["skill"], body.text, rows)}
     conv["turns"] += [{"role": "student", "text": body.text[:1500]}, {"role": "professor", "text": reply[:1500]}]
@@ -1001,6 +1005,8 @@ def answer(body: AnswerBody) -> dict:
         right = next((f"option-{i}" for i, c in enumerate(ex.choices) if c == ex.value), right)
     label = ex.value if isinstance(ex.value, str) else (str(ex.value) if ex.value.denominator == 1 else
                                                         f"{ex.value} ≈ {float(ex.value):.3f}")
+    if s.get("raw"):  # a raw-concept scene is drawn on a carrier skill id: nothing is recorded against it
+        return {"correct": correct, "answer": right, "answer_label": label, "record": []}
     record = {"beat": beats[body.beat].payload["name"], "response": body.response, "correct": correct,
               "at": time.strftime("%H:%M:%S")}
     s["answers"].append(record)
