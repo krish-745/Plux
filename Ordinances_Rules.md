@@ -27,6 +27,8 @@ O §7.2 cites a general B.Tech range of 166–167 and directs students to the pr
 
 ### Minor course requirements
 
+**One minor per student.** Prototype 2 plans at most one minor per B.Tech or BS student across the degree. This is the team-confirmed semester planner rule (R051).
+
 The table uses the graph’s anonymous course IDs and gives credits in parentheses. `S3` means degree semester 3. Derive the planning semester from the original catalogue code before anonymising the ID. The first digit is the year and the second is the term within that year. The formula is `2 × (year − 1) + term`. Use the resulting semester for planning when it differs from the published placement.
 
 Existing graph IDs are reused where available. IDs numbered 100 or above are reserved aliases for courses without a verified match in the graph.
@@ -57,8 +59,7 @@ To apply, meet the HoD of the department offering the minor, collect the applica
 ### Internship, online credit and other pathways
 
 - **Summer internship.** The programme notes place it between semesters VI and VII and describe the duration as “at least 60 days’ (8 weeks)”. Preserve both expressions because eight weeks is 56 days. Work may be hosted by industry, R&D or an academic institution. Evaluation on return in semester VII gives equal weight to the host supervisor’s evaluation, the plagiarism-checked report and the departmental presentation. Use the programme row for alternatives such as the CSE summer project. (C pp. 3–4, 22–23)
-- **Semester VII internship.** A semester-long internship requires DAPC recommendation and competent-authority approval. Under this approved pathway, up to two syllabus-mapped courses equivalent to institute electives may be taken through NPTEL and/or SWAYAM. The provision calls for the other two courses at the institute by overload before or after the internship and/or in the following summer semester. Students taking the two online courses sit the institute examination on the academic calendar. The regular-semester overload limit still applies. (C pp. 3–4, 22–23; O §8.4(c))
-- **General NPTEL credit transfer.** An undergraduate may earn up to eight NPTEL credits through the general transfer route, for elective substitutions only. Before registration, DAPC must approve and earmark the course for the student, and its schedule must fit the institute timetable. After completion, DAPC rounds fractional marks up and converts them to grades using ≥95% for AA, 85–94% for AB, 75–84% for BB, 65–74% for BC, 55–64% for CC, 45–54% for CD, and 35–44% for DD. DAPC forwards the transfer to IAPC. (G items 1–9, 11–12)
+- **Semester VII internship and online IDEs.** A semester-long internship requires DAPC recommendation and competent-authority approval. During that internship, the planner allows up to two approved interdisciplinary elective substitutions through NPTEL and/or SWAYAM, with combined credits strictly below 8. DAPC approves each substitution against an eligible IDE slot for that student before registration. The planner uses that approval as clearance for the substitution. The other institute courses are planned outside the internship term, subject to the regular overload rules. (Internship and course mapping references: C pp. 3–4, 22–23; O §8.4(c); G items 1–9, 11–12.)
 - **BS Economics specializations.** In semesters VII–VIII, choose at least four courses. To obtain a named specialization, all four must come from one track: Economic Theories, Finance & Risk Management, or Data Analytics. This is distinct from the Financial Analytics minor. (C pp. 38–40)
 - **Engineering Physics.** The starred semester VIII DE-IV entry is valid only for PHX110, shared with M.Sc. (C p. 56)
 
@@ -74,5 +75,29 @@ To apply, meet the HoD of the department offering the minor, collect the applica
 | Backlogs | Clear failed compulsory courses through the available summer/supplementary route or repeat at the next appropriate offering. A failed elective may instead be replaced within its group. Re-register failed labs and EAA under their respective timing rules. Below CPI 5.00, DD improvement requires departmental recommendation and academic approval. | §§8.5–8.7, 9.2 |
 | Summer recovery | Maximum three summer theory courses and/or supplementary examinations combined. Summer first-year courses may run with more than five failures subject to approval. The examples leave exactly five unclear. Supplementary marks replace the end-semester component; the awarded grade generally drops one step except DD/F, with a valid-medical-absence exception. | §9 |
 | Grades and transcript | AA/AB/BB/BC/CC/CD/DD/F carry 10/9/8/7/6/5/4/0 points. DD passes; F enters the credit-weighted index with zero points. Use the new repeat grade for semester SPI and the better grade for CPI. Round indices to two decimals. Recompute provisional indices after I/X conversion. Required non-credit work needs PP; audits carry no credits or grade points. | §§8.7, 13 |
-| Standing, interruption and duration | CPI below 5.00 requires DAPC recommendation and IAPC approval to continue. Two consecutive low semesters may prevent continuation. Normal B.Tech duration is eight semesters; permission can extend completion to twelve consecutive semesters. Approved withdrawal counts in that horizon. | §§10–12 |
+| Academic standing | CPI below 5.00 requires DAPC recommendation and IAPC approval to continue. Two consecutive low semesters may prevent continuation. | §12 |
 | Project and degree | The ordinary B.Tech project normally has two successive stages; repeat a failed stage. Required graded work must be passed, required non-credit work completed, final CPI ≥5.00, dues cleared and disciplinary action resolved. Formal award requires recommendation and Board approval. | §§14.2, 18–19 |
+
+**Repeat grades (§8.7, p. 4).** When a student re-registers for a course under §8.5 or §8.6, the new grade counts toward the SPI for the repeat term. For CPI, count the course's credits once using the higher of the old and new grades.
+
+**DD improvement.** The planner requires a recorded DD grade, a known overall CPI below 5.00, and the approved improvement. If a grade or CPI is missing, it asks for the missing information before generating the plan. An eligible course can be repeated in a later term when offered. An approved DD improvement is exempt from both caps and contributes to the displayed load. The course credits count once toward the degree.
+
+Prototype 2 requires recorded first-year passes for third-year registration. Missing results and attendance debarment trigger a clearance hold. A recorded HoD exception clears the hold for the specific outstanding course.
+
+### Semester load in the Prototype 2 planner
+
+The planner applies the §8.4(b) ceilings of **28 credits** and **32 weekly contact hours** to the counted load of each regular semester. It counts courses scheduled in that semester. A normal load below 16 credits produces an advisory warning.
+
+| Scheduled work | Credit cap | Contact-hour cap |
+|---|---|---|
+| Regular compulsory courses, elective slots, and ordinary backlog repeats | Counts | Counts |
+| Approved minor addition outside the regular programme load, in the approved semester | Exempt | Exempt |
+| Approved overload course outside the regular programme load, in the approved semester and subject to the §8.4(c) eligibility above | Exempt | Exempt |
+| Pending backlog repeat with approval for that course in that semester | Exempt | Exempt |
+| Approved DD improvement repeat | Exempt | Exempt |
+| Junior-batch exam with no class attendance, when the repeat has no separate cap exemption | Counts | Zero hours |
+| Extra-academic activity (EAA) | Zero credits | Counts any scheduled contact hours |
+
+Under the planner’s approval model, approval for a backlog offering also exempts that repeat from both caps in the same semester. The planner also honours existing course-specific backlog cap approvals. Summer repeats and supplementary exams are tracked in summer under the separate combined limit of three in §9. A curriculum course marked as a summer activity contributes zero regular-semester contact hours. Its credits still count if it appears in the regular plan and has no credit exemption.
+
+The displayed semester load includes scheduled minor additions, overloads, backlog repeats, and DD improvement repeats, so it can be higher than the load checked against the caps. These exemptions describe the planner’s handling of approvals under the normal semester limits.

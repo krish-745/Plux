@@ -69,9 +69,9 @@ def test_t6_goal_switch_keeps_skill_states():
 def test_t7_admin_rule_and_course_take_effect_next_call():
     b = fresh("ra4kt")
     b.initial_plan("riya")
-    out = b.admin_change_rule("max_credits_per_sem", 0, ["riya"])["riya"]
+    out = b.admin_change_rule("max_total_credits_per_sem", 3, ["riya"])["riya"]
     plan = b.store.latest_plan("riya")[1]
-    assert all(not cs for s, cs in plan["semesters"].items() if int(s) != 3)
+    assert all(sum(b.kg.courses[c].credits for c in cs) <= 3 for cs in plan["semesters"].values())
     assert out["changed"]
     b.admin_add_course(
         dict(
@@ -84,7 +84,7 @@ def test_t7_admin_rule_and_course_take_effect_next_call():
         ),
         ["riya"],
     )
-    b.admin_change_rule("max_credits_per_sem", 8, ["riya"])
+    b.admin_change_rule("max_total_credits_per_sem", 8, ["riya"])
     placed = {c for cs in b.store.latest_plan("riya")[1]["semesters"].values() for c in cs}
     assert "CS210" in placed
 
@@ -160,7 +160,7 @@ def test_reset_undoes_catalogue_and_rule_edits():
         ),
         ["riya"],
     )
-    b.admin_change_rule("max_credits_per_sem", 0, ["riya"])
+    b.admin_change_rule("max_total_credits_per_sem", 3, ["riya"])
     b.reset_all(mock_seed()[1])
     assert "CS210" not in b.kg.courses and b.rules == macro.DEFAULT_RULES
     again = b.initial_plan("riya")

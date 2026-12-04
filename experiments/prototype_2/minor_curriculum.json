@@ -102,7 +102,7 @@
       "HSX61"
     ],
     "choice_groups": [],
-    "requires_mba_dual_degree": true,
+    "requires_mba_dual_degree": false,
     "offering_department": "Humanities and Social Sciences"
   },
   "financial-analytics": {

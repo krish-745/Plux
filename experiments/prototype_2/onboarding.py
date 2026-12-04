@@ -102,6 +102,17 @@ class Onboarding:
 
         return plan_week(self, student, at)
 
+    def set_minor_academic_focus(self, student: str, at: datetime, *, enabled: bool) -> dict:
+        """Save the student's answer to the academic-focus offer and rebuild their week."""
+        at = utc(at)
+        conn = self.eng.conn
+        with conn.transaction():
+            store.lock_week_student(conn, student)
+            profile = store.profile_at(conn, student, at)
+            options = {**profile.constraints.get("semester_plan", {}), "minor_academic_focus": enabled}
+            store.set_profile(conn, student, at, constraints={**profile.constraints, "semester_plan": options})
+            return self.weekly_plan(student, at)
+
     def weekly_answer(self, answer: AnswerEvent) -> dict:
         """Apply a graded weekly practice answer and rebuild the affected plan."""
         from experiments.prototype_2.weekly import answer_week
@@ -123,12 +134,13 @@ class Onboarding:
         return transcripts(self.eng.conn, student, at, profile.programme)
 
     def record_repeat_result(self, student: str, at: datetime, *, course: str, term: int,
-                             route: Literal["summer", "regular"], passed: bool, next_semester: int) -> dict:
+                             route: Literal["summer", "regular"], passed: bool, next_semester: int,
+                             grade: float | None = None) -> dict:
         """Record a backlog result and immediately regenerate the semester plan."""
         from experiments.prototype_2.semester import record_repeat_result
 
         return record_repeat_result(self, student, at, course=course, term=term, route=route,
-                                    passed=passed, next_semester=next_semester)
+                                    passed=passed, next_semester=next_semester, grade=grade)
 
     def next_question(self, student: str, at: datetime) -> Pick | None:
         return self.diag.next(student, at)

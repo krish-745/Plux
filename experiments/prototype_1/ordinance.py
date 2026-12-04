@@ -37,6 +37,8 @@ PASS_GRADE_POINT = 4
 # 8.4(c): from semester 5, a CPI of at least 8.0 may be allowed one extra course (needs the Dean's approval)
 OVERLOAD_FROM_SEM = 5
 OVERLOAD_MIN_CPI = 8.0
+# T033 R012: minimum CPI to be considered for minor admission.
+MINOR_MIN_CPI = 7.5
 
 # --- known, not enforced (each needs a call from the leads or data the graph lacks; see the handoff) ---
 # 12.1(a): a CPI under 5.0 at the end of a semester ends the programme unless DAPC recommends and IAPC approves;
@@ -46,9 +48,6 @@ MAX_CONSECUTIVE_LOW_CPI_SEMS = 2
 # How close to the line a student is warned. 12.1(a) sets the line, not a margin: 0.5 is this experiment's own choice
 # and needs the leads' yes. "Within 0.5 of 5.0" is a CPI under 5.5.
 WATCH_MARGIN = 0.5
-# 10.1: eight semesters normally, twelve consecutive at most
-NORMAL_SEMESTERS = 8
-MAX_SEMESTERS = 12
 # 7.2: a programme asks for 166.0 to 167.0 credits in all; the curriculum document gives the exact number per programme
 TOTAL_CREDITS_RANGE = (166.0, 167.0)
 # 7.4, 13.9: Extra Academic Activities in the first four semesters, graded PP or NP, outside SPI and CPI
@@ -60,6 +59,33 @@ MIN_REGISTRATIONS_DEPT_ELECTIVE = 6
 # three summer theory courses and supplementary examinations together
 SUMMER_MIN_FAILED_FIRST_YEAR = 5  # "more than"
 MAX_SUMMER_COURSES = 3
+# Combined online IDE credits during the approved semester 7 internship must be below this threshold.
+SEM7_ONLINE_CREDIT_THRESHOLD = 8
+# Revised BS Economics curriculum, pp. 38–40.
+ECON_ELECTIVE_MIN_COURSES = 4
+ECON_ELECTIVE_TERMS = (7, 8)
+
+# Published four-year programme credit totals (C pp. 4-56; O 7.2 cites 166-167)
+PROGRAMME_TOTAL_CREDITS: dict[str, float] = {
+    "che": 166.0, "chemical": 166.0, "chemical engineering": 166.0,
+    "ce": 167.0, "civil": 167.0, "civil engineering": 167.0,
+    "cst": 166.0, "chemical science and technology": 166.0,
+    "aids": 167.0, "dsai": 167.0, "artificial intelligence and data science": 167.0,
+    "cse": 167.0, "computer science and engineering": 167.0,
+    "ece": 167.0, "electronics and communication engineering": 167.0,
+    "eee": 166.0, "electrical and electronics engineering": 166.0,
+    "econ": 167.0, "bs economics": 167.0, "economics": 167.0,
+    "mnc": 168.0, "mathematics and computing": 168.0,
+    "me": 166.0, "mechanical": 166.0, "mechanical engineering": 166.0,
+    "mme": 166.0, "metallurgical and materials engineering": 166.0,
+    "ep": 168.0, "engineering physics": 168.0,
+}
+
+
+def programme_total_credits(programme: str | None) -> float | None:
+    if not programme:
+        return None
+    return PROGRAMME_TOTAL_CREDITS.get(programme.strip().lower())
 # 4.1: attendance of at least 75 percent in a course, or the student is debarred from its examination
 MIN_ATTENDANCE = 0.75
 # 12.1(b): absent more than six weeks in a semester without sanctioned leave, the name is struck off

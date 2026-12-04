@@ -13,7 +13,7 @@ from experiments.prototype_2 import calendar_plan, split_allocator, store
 from experiments.prototype_2.engine import utc
 from experiments.prototype_2.evidence import AnswerEvent
 from experiments.prototype_2.mastery import DUE, PROVEN
-from experiments.prototype_2.semester import SemesterConstraints
+from experiments.prototype_2.semester import SemesterConstraints, minor_eligibility
 
 QUESTION_MINUTES = 5
 NOTE_MINUTES = 10
@@ -292,8 +292,9 @@ def _build(onboarding, student: str, at: datetime, term_plan: dict | None = None
         term_plan = {
             "courses": courses, "calendar_snapshot": snapshot,
             "policy": plan.get("advising_policy", {"mode": "STANDARD_BALANCED"}),
+            "admitted_minor_id": plan.get("admitted_minor_id"),
         }
-    snapshot = calendar_plan.TermSnapshot(**term_plan["calendar_snapshot"])
+    snapshot = calendar_plan.TermSnapshot.from_json(term_plan["calendar_snapshot"])
     work_exams = tuple(calendar_plan.Commitment(id=item.id, kind="exam", on=item.due_on, course_id=item.course_id)
                        for item in options.items if item.kind == "exam")
     week = calendar_plan.resolve_week(start, snapshot, calendar, work_exams=work_exams,
@@ -352,10 +353,14 @@ def _build(onboarding, student: str, at: datetime, term_plan: dict | None = None
         instruction_dates, at.date(), total_mapped=len(mapped),
     )
     mode = term_plan["policy"]["mode"]
+    minor = minor_eligibility(term_options, profile.semester,
+                              term_options.admitted_minor_id or term_plan.get("admitted_minor_id"))
+    minor_focus = minor["academic_focus_active"]
     shares, split = split_allocator.day_shares(
         days, cpi=term_options.cpi, spi=term_options.spi_last, floor=term_options.goal_cpi_target,
         mode=mode, evidence=observed, preset=term_options.split_preset, sprint_windows=term_options.goal_sprint_windows,
         active_backlogs=term_plan["policy"].get("active_backlogs", 0),
+        minor_academic_focus=minor_focus,
     )
     required, upcoming, optional, overdue = _workload(options, at.date(), week[-1].on)
     required_blocks, _ = _fit_work(required, time_left, session)
@@ -379,6 +384,10 @@ def _build(onboarding, student: str, at: datetime, term_plan: dict | None = None
     )
     discretionary = time_left.available()
     academic_budget = time_left.academic_budget(shares)
+    if minor_focus:
+        course_days = {day.on for day in days if day.courses}
+        focus_budget = round(discretionary * split_allocator.MINOR_FOCUS_SHARE)
+        academic_budget = max(academic_budget, min(focus_budget, time_left.available(allowed=course_days)))
     academic, goal = _course_queues([block for block in candidates if block["kind"] != "review"])
 
     def academic_dates(block):
@@ -386,12 +395,23 @@ def _build(onboarding, student: str, at: datetime, term_plan: dict | None = None
 
     academic_blocks, more_academic = _fit_study(academic, time_left, session, academic_budget, academic_dates)
     goal_blocks, delayed_goal = _fit_study(goal, time_left, session, time_left.available(), lambda _: all_days)
+    shared_goal_blocks, _ = _fit_study(
+        [block for block in more_academic if block["serves_goal"]],
+        time_left, session, time_left.available(), lambda _: all_days,
+    )
+    goal_blocks.extend(shared_goal_blocks)
+    shared_ids = {block["item_id"] for block in shared_goal_blocks}
+    more_academic = [block for block in more_academic if block["item_id"] not in shared_ids]
     fallback_cap = time_left.available()
     if availability is None:
         estimated_term_minutes = round(discretionary * sum(bool(day.courses) for day in days) / len(days))
         fallback_cap = min(fallback_cap, estimated_term_minutes - sum(block["minutes"] for block in academic_blocks))
     extra_academic, delayed_academic = _fit_study(more_academic, time_left, session, fallback_cap, academic_dates)
     academic_blocks.extend(extra_academic)
+    for block in academic_blocks:
+        block["allocation"] = "academic"
+    for block in goal_blocks:
+        block["allocation"] = "goal"
     blocks = required_blocks + early_exam_prep + reviews + optional_blocks + academic_blocks + goal_blocks
     minutes = sum(block["minutes"] for block in blocks)
     if minutes > max(0, budget - spent) or any(block["minutes"] > session for block in blocks):
@@ -414,9 +434,12 @@ def _build(onboarding, student: str, at: datetime, term_plan: dict | None = None
         f"and {split['goal_minutes']} minutes for goal practice. "
         f"{split['overlap_minutes']} course minutes also support the goal."
     )
+    if minor_focus:
+        split["explanation"] += " You chose to put more study time toward your courses to work toward minor eligibility."
     return {
         "week_start": start.isoformat(), "semester": profile.semester, "course_ids": term_plan["courses"],
         "active_course_ids": distinct_courses, "term_plan": term_plan, "calendar_week": [day.to_json() for day in week],
+        "minor_eligibility": minor,
         "calendar_context": {"timezone": calendar_plan.TIMEZONE.key, "cohort": calendar.cohort,
                              "next_courses_known": bool(next_courses) if any(day.vacation for day in days) else None},
         "split": split, "budget_minutes": budget, "spent_minutes": spent, "minutes": minutes, "blocks": blocks,

@@ -5,8 +5,6 @@ the institute's rules start unset (REAL_RULES) and are filled in from the ordina
 """
 
 DEFAULT_RULES = {
-    # extra credits a student can take beyond their programme, per semester after the next one
-    "max_credits_per_sem": 8,
     # total credits and contact hours a semester may carry, the programme's own courses included; None = no limit
     "max_total_credits_per_sem": None,
     "max_contact_hours_per_sem": None,
@@ -21,4 +19,4 @@ T3_UNLOCK_MODES = ("routine", "proven", "bridge_pass")
 # The values come from `ordinance.py`, which cites the clause for each.
 from experiments.prototype_1.ordinance import real_rules  # noqa: E402
 
-REAL_RULES = {"max_credits_per_sem": None, **real_rules()}
+REAL_RULES = real_rules()

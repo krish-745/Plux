@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semester planner sandbox</title>
+<style>
+  :root { color-scheme: light dark; --paper: #f9fafb; --text: #162234; --muted: #43536a;
+    --line: #718198; --accent: #174b82; --button-text: #fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #17212d; --text: #eff4fb; --muted: #c2cddd; --line: #8797ac;
+      --accent: #a7d0ff; --button-text: #10223b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 75rem; margin-inline: auto; padding: 24px 16px 48px; }
+  h1, h2 { line-height: 1.2; text-wrap: balance; }
+  h1 { margin: 0 0 8px; font-size: 1.8rem; }
+  h2 { margin: 0 0 12px; font-size: 1.25rem; }
+  p { margin: 0 0 16px; color: var(--muted); text-wrap: pretty; }
+  a { color: var(--accent); }
+  .workspace { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px; }
+  form, section { min-width: 0; }
+  label { display: block; font-weight: 600; margin-bottom: 4px; }
+  select, textarea, button { min-height: 44px; font-size: 16px; }
+  select, textarea { width: 100%; margin-bottom: 16px; border: 1px solid var(--line);
+    border-radius: 6px; background: var(--paper); color: var(--text); padding: 8px; }
+  textarea, pre { font: 0.875rem/1.5 ui-monospace, monospace; }
+  textarea { font-size: 16px; resize: vertical; }
+  pre { padding: 8px; border: 1px solid var(--line); border-radius: 6px;
+    white-space: pre-wrap; overflow-wrap: anywhere; }
+  button { border: none; border-radius: 6px; padding: 8px 16px; background: var(--accent);
+    color: var(--button-text); font-weight: 650; cursor: pointer; }
+  button:disabled { opacity: 0.7; cursor: wait; }
+  .permission-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+  .permission-actions button + button { border: 1px solid var(--line); color: var(--text); background: var(--paper); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  table { border-collapse: collapse; width: 100%; table-layout: fixed; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: start;
+    vertical-align: top; overflow-wrap: anywhere; }
+  th:first-child { width: 18%; }
+  th:last-child { width: 23%; }
+  #error { white-space: pre-wrap; overflow-wrap: anywhere; font-weight: 600; }
+  details { margin-top: 16px; }
+  summary { min-height: 24px; cursor: pointer; }
+  @media (max-width: 760px) { .workspace { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<main>
+  <h1>Semester planner sandbox</h1>
+  <p>Run the Prototype 2 planner with a sample scenario or edit the inputs.</p>
+  <div class="workspace">
+    <form id="scenario-form">
+      <label for="preset">Sample scenario</label>
+      <select id="preset">
+        <option value="normal">CSE semester 5</option>
+        <option value="clearance">Missing first-year results</option>
+        <option value="repeat">First-year backlog with a summer repeat</option>
+        <option value="minor">Admitted Physics minor</option>
+        <option value="idePermission">IDE permission to confirm</option>
+        <option value="economics">Economics with Data Analytics specialization</option>
+      </select>
+      <label for="scenario">Scenario JSON</label>
+      <textarea id="scenario" rows="19" spellcheck="false" aria-describedby="error"></textarea>
+      <p id="error" role="alert"></p>
+      <button id="run" type="submit">Generate plan</button>
+      <p><a href="/openapi.json" target="_blank" rel="noopener">See the full input schema</a></p>
+    </form>
+    <section aria-labelledby="plan-title" id="result">
+      <h2 id="plan-title">Semester plan</h2>
+      <p id="status" role="status" tabindex="-1">Generate a plan to see courses and semester loads.</p>
+      <div id="details"></div>
+    </section>
+  </div>
+</main>
+<script>
+  const form = document.querySelector("#scenario-form");
+  const editor = document.querySelector("#scenario");
+  const button = document.querySelector("#run");
+  const status = document.querySelector("#status");
+  const error = document.querySelector("#error");
+  const details = document.querySelector("#details");
+  const base = {
+    programme: "cse", semester: 5, at: "2026-12-04T12:00:00+05:30",
+    goals: [["goal_software_engineer", true]], grades: [], not_passed: [],
+    semester_plan: {
+      cpi: 8.2,
+      passed_courses: ["CEX01", "CHX02", "CSX02", "CSX03", "EEX02", "HSX01", "IKX01", "MAX01", "MAX02", "MEX03", "MEX04", "PHX01"]
+    },
+    academic_calendar: {}, placements: {}
+  };
+  const presets = {
+    normal: base,
+    clearance: { ...base, semester_plan: { ...base.semester_plan, passed_courses: [] } },
+    repeat: {
+      ...base, not_passed: ["MAX02"],
+      semester_plan: {
+        ...base.semester_plan, failed_courses: { MAX02: 4 },
+        passed_courses: base.semester_plan.passed_courses.filter(course => course !== "MAX02"),
+        offered_semesters: { MAX02: [] }, summer_recovery: { 4: { MAX02: "repeat" } }
+      }
+    },
+    minor: { ...base, semester_plan: { ...base.semester_plan, admitted_minor_id: "physics" } },
+    idePermission: { ...base, goals: [], placements: { MEX41: 7 } },
+    economics: {
+      ...base, programme: "econ", semester: 1, goals: [],
+      semester_plan: { cpi: base.semester_plan.cpi, econ_specialization_track: "Data Analytics" }
+    }
+  };
+
+  function loadPreset(event) {
+    editor.value = JSON.stringify(presets[event.target.value], null, 2);
+    error.textContent = "";
+    editor.removeAttribute("aria-invalid");
+    details.replaceChildren();
+    status.textContent = "Generate a plan for this scenario.";
+  }
+  document.querySelector("#preset").addEventListener("change", loadPreset);
+  editor.value = JSON.stringify(base, null, 2);
+
+  function append(parent, tag, text) {
+    const element = document.createElement(tag);
+    if (text !== undefined) element.textContent = text;
+    parent.append(element);
+    return element;
+  }
+
+  function disclosure(parent, label, value) {
+    const panel = append(parent, "details");
+    append(panel, "summary", label);
+    append(panel, "pre", JSON.stringify(value, null, 2));
+  }
+
+  function showPlan(response, scenario, submittedText) {
+    const plan = response.plan;
+    status.textContent = `Planner status ${plan.status}`;
+    if (plan.first_year_clearance) {
+      append(details, "p", plan.first_year_clearance.message);
+      const courses = plan.first_year_clearance.outstanding_first_year_courses;
+      append(details, "p", courses.map(code => plan.course_codes?.[code] || code).join(", "));
+    }
+    for (const question of plan.ide_permission_questions || []) {
+      const prompt = append(details, "p", question.question);
+      prompt.id = `ide-permission-${question.semester}-${question.course_id}`;
+      const actions = append(details, "div");
+      actions.className = "permission-actions";
+      for (const [label, approved] of [["Confirm approval", true], ["Leave course out", false]]) {
+        const answer = append(actions, "button", label);
+        answer.type = "button";
+        answer.setAttribute("aria-describedby", prompt.id);
+        answer.addEventListener("click", () => {
+          if (editor.value !== submittedText) {
+            error.textContent = "Generate a plan for your updated scenario before answering.";
+            editor.focus();
+            return;
+          }
+          const confirmations = (scenario.semester_plan ??= {}).ide_permission_confirmations ??= {};
+          (confirmations[question.semester] ??= {})[question.course_id] = approved;
+          if (!approved && scenario.placements?.[question.course_id] === question.semester) {
+            delete scenario.placements[question.course_id];
+          }
+          editor.value = JSON.stringify(scenario, null, 2);
+          status.focus();
+          form.requestSubmit();
+        });
+      }
+    }
+    const table = append(details, "table");
+    const header = append(table.createTHead(), "tr");
+    for (const name of ["Term", "Courses", "Load"]) append(header, "th", name).scope = "col";
+    const body = table.createTBody();
+    for (const [term, courses] of Object.entries(plan.semesters)) {
+      const load = plan.load[term] || {};
+      const row = body.insertRow();
+      append(row, "th", term).scope = "row";
+      const minor = plan.minor_semesters?.[term] || [];
+      const names = courses.map(code => {
+        const label = plan.course_codes?.[code] || code;
+        return minor.includes(code) ? `${label} (minor)` : label;
+      });
+      row.insertCell().textContent = names.join(", ") || "No courses";
+      row.insertCell().textContent =
+        `${load.credits ?? "Unknown"} credits · ${load.weekly_contact_hours ?? "Unknown"} h/week`;
+    }
+    const outstanding = Object.entries(plan.programme?.not_placed || {});
+    if (outstanding.length) {
+      const list = append(details, "ul");
+      for (const [item, reason] of outstanding) append(list, "li", `${item} — ${reason}`);
+    }
+    if (plan.dropped_requests?.length) {
+      disclosure(details, "Dropped requests and constraint conflicts", { dropped: plan.dropped_requests, mus: plan.mus });
+    }
+    if (plan.programme?.backlog_recovery) disclosure(details, "Backlog recovery", plan.programme.backlog_recovery);
+    if (plan.programme?.economics_electives) {
+      disclosure(details, "Economics elective count", plan.programme.economics_electives);
+    }
+    if (response.before_repeat) disclosure(details, "Plan before the repeat result", response.before_repeat);
+    disclosure(details, "Full planner output", plan);
+  }
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    error.textContent = "";
+    editor.removeAttribute("aria-invalid");
+    details.replaceChildren();
+    const submittedText = editor.value;
+    let scenario;
+    try {
+      scenario = JSON.parse(submittedText);
+    } catch (failure) {
+      error.textContent = `Fix the scenario JSON. ${failure.message}`;
+      editor.setAttribute("aria-invalid", "true");
+      editor.focus();
+      return;
+    }
+
+    status.textContent = "Generating the semester plan…";
+    button.disabled = editor.readOnly = document.querySelector("#preset").disabled = true;
+    try {
+      const response = await fetch("/plan", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(scenario)
+      });
+      const payload = await response.json();
+      if (response.ok) {
+        showPlan(payload, scenario, submittedText);
+      } else {
+        const message = Array.isArray(payload.detail)
+          ? payload.detail.map(item => `${item.loc.slice(1).join(".")}: ${item.msg}`).join("\n")
+          : payload.detail;
+        error.textContent = message || "The planner could not complete this scenario.";
+        status.textContent = "No plan was generated.";
+        if (response.status === 422) editor.setAttribute("aria-invalid", "true");
+      }
+    } catch {
+      error.textContent = "Could not reach the planner. Check that the local server is running and try again.";
+      status.textContent = "No plan was generated.";
+    } finally {
+      button.disabled = editor.readOnly = document.querySelector("#preset").disabled = false;
+      if (editor.hasAttribute("aria-invalid")) editor.focus();
+    }
+  });
+</script>
+</html>

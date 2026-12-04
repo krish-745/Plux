@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from datetime import datetime
 from functools import wraps
@@ -361,41 +362,77 @@ def ensure_student(conn: psycopg.Connection, student_id: str) -> None:
     conn.execute("INSERT INTO p2_student (student_id) VALUES (%s) ON CONFLICT DO NOTHING", (student_id,))
 
 
+def require_minor_course_memberships(conn: psycopg.Connection, memberships: Iterable[tuple[str, str]]) -> None:
+    """Reject course and minor pairs outside the published curriculum."""
+    pairs = sorted(set(memberships))
+    if not pairs:
+        return
+    minors, courses = map(list, zip(*pairs))
+    invalid = conn.execute(
+        """SELECT proposed.course_id, COALESCE(minor.title, proposed.minor_id)
+           FROM unnest(%s::text[], %s::text[]) AS proposed(minor_id, course_id)
+           LEFT JOIN p2_minor minor ON minor.minor_id = proposed.minor_id
+           LEFT JOIN p2_minor_requirement req
+             ON req.minor_id = proposed.minor_id AND req.course_id = proposed.course_id
+           WHERE req.course_id IS NULL
+           ORDER BY proposed.minor_id, proposed.course_id LIMIT 1""", (minors, courses),
+    ).fetchone()
+    if invalid:
+        course, minor = invalid
+        raise ValueError(f"{course} is not an option for the {minor} minor")
+
+
 def set_grades(conn: psycopg.Connection, student_id: str, grades: list[CourseGrade], source: str = "record",
                recorded_at: datetime | None = None) -> None:
     """`recorded_at`: when we learned the grade. None means known from the day the course ended (seed records)."""
     ensure_student(conn, student_id)
+    conn.execute("SELECT student_id FROM p2_student WHERE student_id = %s FOR UPDATE", (student_id,))
     minor_ids = {g.minor_id for g in grades if g.minor_id is not None}
     if minor_ids:
-        conn.execute("SELECT student_id FROM p2_student WHERE student_id = %s FOR UPDATE", (student_id,))
         minor_ids.update(row[0] for row in conn.execute(
             "SELECT DISTINCT minor_id FROM p2_course_grade WHERE student_id = %s AND minor_id IS NOT NULL",
             (student_id,),
         ).fetchall())
         if len(minor_ids) > 1:
             raise ValueError("a student may take only one minor")
+        require_minor_course_memberships(conn, ((g.minor_id, g.course_id) for g in grades if g.minor_id is not None))
     for g in grades:
         row = conn.execute("""INSERT INTO p2_course_grade
-                        (student_id, course_id, grade, completed_at, source, recorded_at, minor_id)
-                        VALUES (%s, %s, %s, %s, %s, %s, %s)
-                        ON CONFLICT (student_id, course_id) DO UPDATE SET grade = EXCLUDED.grade,
-                        completed_at = EXCLUDED.completed_at, source = EXCLUDED.source,
-                        recorded_at = EXCLUDED.recorded_at
-                        WHERE p2_course_grade.minor_id IS NOT DISTINCT FROM EXCLUDED.minor_id
+                        (student_id, course_id, grade, completed_at, source, recorded_at, minor_id, semester, summer)
+                        SELECT %(student)s, %(course)s, %(grade)s, %(done)s, %(source)s, %(known)s,
+                               %(minor)s, %(semester)s, %(summer)s
+                        WHERE NOT EXISTS (
+                            SELECT 1 FROM p2_course_grade
+                            WHERE student_id = %(student)s AND course_id = %(course)s
+                              AND minor_id IS DISTINCT FROM %(minor)s
+                        )
+                        ON CONFLICT (student_id, course_id, completed_at) DO UPDATE SET grade = EXCLUDED.grade,
+                        source = EXCLUDED.source,
+                        recorded_at = CASE
+                            WHEN p2_course_grade.grade IS DISTINCT FROM EXCLUDED.grade THEN EXCLUDED.recorded_at
+                            WHEN p2_course_grade.recorded_at IS NULL OR EXCLUDED.recorded_at IS NULL THEN NULL
+                            ELSE LEAST(p2_course_grade.recorded_at, EXCLUDED.recorded_at)
+                        END,
+                        semester = COALESCE(EXCLUDED.semester, p2_course_grade.semester),
+                        summer = CASE WHEN EXCLUDED.semester IS NULL THEN p2_course_grade.summer ELSE EXCLUDED.summer END
                         RETURNING course_id""",
-                     (student_id, g.course_id, g.grade, g.completed_at, source, recorded_at, g.minor_id)).fetchone()
+                     {"student": student_id, "course": g.course_id, "grade": g.grade, "done": g.completed_at,
+                      "source": source, "known": recorded_at, "minor": g.minor_id, "semester": g.semester,
+                      "summer": g.summer}).fetchone()
         if row is None:
             raise ValueError(f"{g.course_id} already belongs to a different transcript")
 
 
 def grades(conn: psycopg.Connection, student_id: str, known_at: datetime | None = None) -> list[CourseGrade]:
     """The student's major grades, optionally restricted to what we knew by a given time."""
-    sql = "SELECT course_id, grade, completed_at FROM p2_course_grade WHERE student_id = %s AND minor_id IS NULL"
+    sql = ("SELECT DISTINCT ON (course_id) course_id, grade, completed_at FROM p2_course_grade "
+           "WHERE student_id = %s AND minor_id IS NULL")
     args: tuple = (student_id,)
     if known_at is not None:
         sql += " AND COALESCE(recorded_at, completed_at) <= %s"
         args += (known_at,)
-    return [CourseGrade(c, float(g), at) for c, g, at in conn.execute(sql + " ORDER BY course_id", args).fetchall()]
+    rows = conn.execute(sql + " ORDER BY course_id, completed_at DESC", args)
+    return [CourseGrade(c, float(g), at) for c, g, at in rows]
 
 
 @dataclass(frozen=True)
@@ -502,7 +539,7 @@ class FactsHistory:
     def __init__(self, conn: psycopg.Connection, student_id: str):
         self.grades = conn.execute("""SELECT course_id, grade, completed_at, COALESCE(recorded_at, completed_at)
                                       FROM p2_course_grade WHERE student_id = %s AND minor_id IS NULL
-                                      ORDER BY course_id""",
+                                      ORDER BY course_id, completed_at DESC""",
                                    (student_id,)).fetchall()
         self.profiles = conn.execute("""SELECT recorded_at, programme, year, semester, not_passed, hours_per_week,
                                         session_minutes, constraints FROM p2_student_profile WHERE student_id = %s
@@ -516,7 +553,11 @@ class FactsHistory:
     def at(self, at: datetime) -> Facts:
         if at in self._memo:
             return self._memo[at]
-        gs = tuple(CourseGrade(c, float(g), done) for c, g, done, known in self.grades if known <= at)
+        latest_grades = {}
+        for code, grade, done, known in self.grades:
+            if known <= at and code not in latest_grades:
+                latest_grades[code] = CourseGrade(code, float(grade), done)
+        gs = tuple(latest_grades.values())
         prof = Profile()
         for rec, prog, year, sem, np_, hours, mins, cons in self.profiles:
             if rec <= at:

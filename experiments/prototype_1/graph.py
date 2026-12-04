@@ -11,8 +11,12 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import networkx as nx
+
+if TYPE_CHECKING:
+    from experiments.prototype_1.schemas import StudentProfile
 
 HERE = Path(__file__).resolve().parent
 MOCK_DIR = HERE / "data" / "mock_seed"
@@ -32,6 +36,15 @@ class Course:
     prereqs: list[str] = field(default_factory=list)
     teaches: dict[str, float] = field(default_factory=dict)  # micro -> coverage depth
     offered_semesters: list[int] | None = None  # confirmed regular offerings when the timetable is available
+    offering_department: str | None = None
+    outside_department_only: bool = False
+    ide_permission_denial: str | None = None  # Published rule ID excluding the student from this IDE.
+    ide_confirmed_terms: tuple[int, ...] | None = None  # Term approvals required when published IDE permission is missing.
+    registrations: int | None = None
+    running_status: str | None = None  # confirmed | cancelled | tentative | None
+    is_nptel: bool = False
+    has_theory: bool = True
+    specialization_track: str | None = None
 
 
 @dataclass
@@ -91,6 +104,11 @@ class KnowledgeGraph:
         self.seed = seed
         self.micro: dict[str, dict] = {m["id"]: m for m in seed["micro"]}
         self.courses: dict[str, Course] = {c["code"]: Course(**c) for c in seed["courses"]}
+        self.econ_tracks = {name: set(codes) for name, codes in seed.get("econ_tracks", {}).items()}
+        for course in self.courses.values():
+            if course.specialization_track:
+                self.econ_tracks.setdefault(course.specialization_track, set()).add(course.code)
+        self.econ_electives = set().union(*self.econ_tracks.values())
         self.resources: dict[str, Resource] = {r["id"]: Resource(**r) for r in seed["resources"]}
         self.goals: dict[str, Goal] = {g["id"]: Goal(**g) for g in seed["goals"]}
         # external material (stream 4, D016): learning resources by skill, the skills only the external areas define,
@@ -121,6 +139,17 @@ class KnowledgeGraph:
             if c.elective_slot:
                 out.setdefault(c.elective_slot, []).append(c.code)
         return out
+
+    def econ_requirement(self, profile: StudentProfile) -> set[str] | None:
+        """Return the pool for the fourth-year Economics requirement, if in scope."""
+        version = profile.curriculum_version.lower()
+        programme = (profile.programme or "").strip().lower()
+        if (not self.econ_tracks or profile.last_semester < 8 or not self.follows_programme(profile.programme)
+                or programme not in ("econ", "bs economics", "bs_economics", "economics")
+                or not any(tag in version for tag in ("nep", "2020", "revised"))):
+            return None
+        track = profile.econ_specialization_track
+        return self.econ_tracks.get(track, set()) if track else self.econ_electives
 
     def rebuild(self) -> None:
         """Recompute derived structure; call after an admin edit to the catalogue."""
@@ -427,8 +456,6 @@ def mock_seed() -> tuple[dict, list[dict]]:
             cgpa=7.4,
             goal_id="GOAL_SWE",
             completed_courses={"CS101": 0.75},
-            remaining_open_electives=2,
-            next_sem_credit_headroom=6,
             weekly_hours_available=8.0,
             current_semester=3,
             last_semester=8,
@@ -442,8 +469,6 @@ def mock_seed() -> tuple[dict, list[dict]]:
             cgpa=8.1,
             goal_id="GOAL_DATA_ANALYTICS",
             completed_courses={"CS101": 0.85, "CS201": 0.8, "MA201": 0.7},
-            remaining_open_electives=3,
-            next_sem_credit_headroom=10,
             weekly_hours_available=4.0,
             current_semester=5,
             last_semester=8,
@@ -457,8 +482,6 @@ def mock_seed() -> tuple[dict, list[dict]]:
             goal_id="GOAL_SWE",
             completed_courses={},
             self_declared_skills={"micro_arrays": 0.8, "micro_recursion": 0.85},
-            remaining_open_electives=4,
-            next_sem_credit_headroom=12,
             weekly_hours_available=6.0,
             current_semester=2,
             last_semester=8,

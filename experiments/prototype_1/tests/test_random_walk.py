@@ -85,7 +85,7 @@ def walk(sid: str, mode: str, seed: int):
             outs.append(b.admin_edit_score(sid, e.event_id, score))
         elif roll < 0.93:
             if rng.random() < 0.5:
-                key, value = "max_credits_per_sem", rng.choice([0, 3, 6, 8, 12])
+                key, value = "max_total_credits_per_sem", rng.choice([3, 6, 8, 12, 28])
             else:
                 key, value = "t3_unlock", rng.choice(T3_UNLOCK_MODES)
             action = f"rule {key}={value}"

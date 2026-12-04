@@ -30,6 +30,8 @@ class CourseGrade:
     grade: float  # 0 to 1
     completed_at: datetime
     minor_id: str | None = None
+    semester: int | None = None
+    summer: bool = False
 
 
 @dataclass(frozen=True)

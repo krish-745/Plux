@@ -182,7 +182,6 @@ def test_riya_plan_is_valid_and_honest_about_cgpa(world):
     assert r.excluded["CS302"].startswith("CGPA_BELOW_MIN")
     assert "micro_sql_joins" in r.self_paced  # the weekly pool covers what no course can
     assert verify_plan({"semesters": r.semesters}, p, kg, st.states("riya"), macro.DEFAULT_RULES) == []
-    assert sum(1 for cs in r.semesters.values() for c in cs) <= p.remaining_open_electives
 
 
 def test_impossible_request_returns_mus_and_closest_valid_plan(world):
@@ -194,12 +193,13 @@ def test_impossible_request_returns_mus_and_closest_valid_plan(world):
     assert verify_plan({"semesters": r.semesters}, p, kg, st.states("riya"), macro.DEFAULT_RULES) == []
 
 
-def test_credit_cap_conflict(world):
+def test_total_credit_cap_conflict(world):
     kg, st = world
-    # CS201 (4) + MA201 (3) in semester 3 is over Riya's 6-credit headroom; no mutex pair involved
-    r, _ = _macro(st, kg, requests=[macro.Request("CS201", 3), macro.Request("MA201", 3)])
+    # CS201 (4) and MA201 (3) cannot both fit in a semester with a 6-credit cap.
+    r, _ = _macro(st, kg, requests=[macro.Request("CS201", 3), macro.Request("MA201", 3)],
+                  rules={"max_total_credits_per_sem": 6})
     assert r.status == "INFEASIBLE_RELAXED"
-    assert "CREDIT_CAP_S3" in r.mus and not any(m.startswith("MUTEX") for m in r.mus)
+    assert "TOTAL_CREDIT_CAP_S3" in r.mus and not any(m.startswith("MUTEX") for m in r.mus)
 
 
 def test_rejected_course_is_swapped(world):
@@ -227,7 +227,7 @@ def test_verifier_catches_each_break(world):
     kg, st = world
     p = st.profile("riya")
     S = st.states("riya")
-    R = macro.DEFAULT_RULES
+    R = {**macro.DEFAULT_RULES, "max_total_credits_per_sem": 6}
     cases = {
         "unknown course": {"3": ["XX999"]},
         "not offered": {"4": ["CS201"]},

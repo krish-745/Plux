@@ -360,8 +360,6 @@ def _check_rule(key: str, value) -> None:
         raise ValueError(f"t3_unlock must be one of {T3_UNLOCK_MODES}")
     if key in ("max_total_credits_per_sem", "max_contact_hours_per_sem") and value is not None and not value > 0:
         raise ValueError(f"{key} must be above 0, or None for no limit")
-    if key == "max_credits_per_sem" and value is not None and (not isinstance(value, int) or value < 0):
-        raise ValueError("max_credits_per_sem must be a whole number, 0 or more, or None for no cap")
 
 
 def _prune_remediation(rem: dict, states: dict[str, SkillKTState]) -> dict:

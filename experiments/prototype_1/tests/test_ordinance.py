@@ -62,8 +62,7 @@ def test_total_credit_cap_counts_the_programmes_own_courses():
     codes = [c for c, k in kg.courses.items() if k.course_type != "Core" and k.credits >= 4][:1]
     assert codes, "the mock seed needs a 4-credit course"
     sem = kg.courses["CORE1"].semester  # 2
-    profile = profile.model_copy(update=dict(current_semester=1, last_semester=8, cgpa=10.0, next_sem_credit_headroom=99,
-                                             completed_courses={}))
+    profile = profile.model_copy(update=dict(current_semester=1, last_semester=8, cgpa=10.0, completed_courses={}))
     plan = _plan(kg, profile, codes, sem)
     assert not [v for v in verify_plan(plan, profile, kg, {}, {"max_total_credits_per_sem": 28}) if "in total" in v]
     over = [v for v in verify_plan(plan, profile, kg, {}, {"max_total_credits_per_sem": 22}) if "in total" in v]
@@ -73,7 +72,7 @@ def test_total_credit_cap_counts_the_programmes_own_courses():
 def test_contact_hours_cap():
     kg, profile, *_ = _world(core_credits=1, core_hours=30)
     code = next(c for c, k in kg.courses.items() if k.course_type != "Core" and k.weekly_workload_hrs >= 3)
-    profile = profile.model_copy(update=dict(current_semester=1, cgpa=10.0, next_sem_credit_headroom=99, completed_courses={}))
+    profile = profile.model_copy(update=dict(current_semester=1, cgpa=10.0, completed_courses={}))
     plan = _plan(kg, profile, [code], 2)
     assert any("contact hours" in v for v in verify_plan(plan, profile, kg, {}, {"max_contact_hours_per_sem": 32}))
     assert not any("contact hours" in v for v in verify_plan(plan, profile, kg, {}, {"max_contact_hours_per_sem": 40}))
@@ -226,7 +225,7 @@ def test_overload_application_boundary(semester, cpi, known, status):
 
 @pytest.mark.parametrize(
     "mode, cpi, expected_count",
-    [("overload", 8.0, 1), ("same_minor", 7.5, 2), ("different_minors", 7.5, 1)],
+    [("no_approval", 8.0, 0), ("overload", 8.0, 1), ("same_minor", 7.5, 2), ("different_minors", 7.5, 1)],
 )
 def test_extra_approvals_and_minor_limit(mode, cpi, expected_count):
     from experiments.prototype_1 import macro
@@ -238,12 +237,13 @@ def test_extra_approvals_and_minor_limit(mode, cpi, expected_count):
     a, b = codes
     second_term = 7 if mode == "different_minors" else 5
     approval = {
+        "no_approval": {},
         "overload": {"approved_overloads": {5: a}},
         "same_minor": {"approved_minor_additions": {5: {a: "physics", b: "physics"}}},
         "different_minors": {"approved_minor_additions": {5: {a: "physics"}, 7: {b: "optics"}}},
     }[mode]
     profile = profile.model_copy(update=dict(current_semester=5, last_semester=second_term, cgpa=cpi,
-        completed_courses={}, next_sem_credit_headroom=0, **approval))
+        completed_courses={}, **approval))
     rules = {**REAL_RULES, "max_total_credits_per_sem": 0, "max_contact_hours_per_sem": 0}
     goal = kg.goals[profile.goal_id]
     from experiments.prototype_1.schemas import SkillKTState
@@ -254,4 +254,5 @@ def test_extra_approvals_and_minor_limit(mode, cpi, expected_count):
     both = {5: [a, b]} if second_term == 5 else {5: [a], second_term: [b]}
     violations = verify_plan({"semesters": both}, profile, kg, states, rules)
     if mode != "same_minor":
-        assert any(("overload" if mode == "overload" else "only one minor") in v for v in violations)
+        expected = "only one minor" if mode == "different_minors" else "overload"
+        assert any(expected in v for v in violations)

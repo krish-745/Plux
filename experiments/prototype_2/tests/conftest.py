@@ -14,8 +14,25 @@ import psycopg
 import pytest
 
 from experiments.prototype_2 import store
+from experiments.prototype_2.prior import CourseGrade
 
 T0 = datetime(2026, 7, 1, 9, 0, tzinfo=UTC)
+
+
+def save_facts_with_first_year_passes(onboarding, conn, student, at, *, programme, semester, **facts):
+    """Supply first-year results for scenarios testing other parts of the planner."""
+    options = (facts.get("constraints") or {}).get("semester_plan", {})
+    records = list(facts.pop("grades", None) or ())
+    known = (set(facts.get("not_passed") or ()) | options.get("failed_courses", {}).keys()
+             | set(options.get("academic_records", {}).get("attendance_debarred_courses", ()))
+             | {grade.course_id for grade in records})
+    for (code,) in conn.execute(
+        """SELECT id FROM kg_courses WHERE %s = ANY(programmes) AND course_type = 'Core'
+           AND semester <= 2 AND semester < %s ORDER BY id""", (programme, semester),
+    ):
+        if code not in known:
+            records.append(CourseGrade(code, 0.8, at))
+    onboarding.save_facts(student, at, programme=programme, semester=semester, grades=records, **facts)
 
 
 def _url() -> str:

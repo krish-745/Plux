@@ -73,8 +73,6 @@ def random_profile(rng: random.Random, base: StudentProfile, kg: KnowledgeGraph)
             current_semester=cur,
             last_semester=last,
             cgpa=round(rng.uniform(4.0, 10.0), 2),
-            next_sem_credit_headroom=rng.choice([0, 1, 2, 3, 6, 8, 20]),
-            remaining_open_electives=rng.randint(0, 3),
             completed_courses={c: round(rng.uniform(0.4, 1.0), 2) for c in done},
             locked_out_nodes=set(rng.sample(codes, rng.randint(0, min(2, len(codes))))),
             mutex_course_pairs=[tuple(rng.sample(codes, 2)) for _ in range(rng.randint(0, 2))] if len(codes) > 1 else [],
@@ -132,7 +130,7 @@ def check_case(kg, st, base_sid, rules, rng, idx: int) -> dict:
             kind = None
     r_rules = dict(rules)
     if rng.random() < 0.15:
-        r_rules["max_credits_per_sem"] = rng.choice([0, 1, 2, 3])
+        r_rules["max_total_credits_per_sem"] = rng.choice([1, 2, 3])
     goal = kg.goals[p.goal_id]
     case = dict(idx=idx, base=base_sid, planted=kind, requests=[(r.course, r.semester) for r in reqs])
     t0 = time.perf_counter()

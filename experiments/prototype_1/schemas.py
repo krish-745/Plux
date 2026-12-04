@@ -61,6 +61,17 @@ class MinorChoiceGroup(BaseModel):
     courses: tuple[str, ...]
 
 
+class AcademicRecords(BaseModel):
+    registration_cleared: bool | None = None
+    add_drop_open: bool | None = None
+    attendance_debarred_courses: set[str] = Field(default_factory=set)
+    pending_grade_changes: set[str] = Field(default_factory=set)
+    dapc_iapc_continuation_approved: bool | None = None
+    dues_cleared: bool | None = None
+    disciplinary_resolved: bool | None = None
+    board_approved: bool | None = None
+
+
 class StudentProfile(BaseModel):
     student_id: str
     programme: str
@@ -70,6 +81,20 @@ class StudentProfile(BaseModel):
     consecutive_low_cpi_semesters: int = 0  # earlier semesters that ended with a CPI under 5.0 (12.1(a))
     approved_overloads: dict[int, str] = {}  # recorded academic approval: semester -> extra course code
     approved_backlog_cap_exemptions: dict[int, set[str]] = Field(default_factory=dict)
+    approved_backlog_offerings: dict[int, set[str]] = Field(default_factory=dict)
+    approved_first_year_hod_exceptions: set[str] = Field(default_factory=set)
+    unverified_first_year_courses: set[str] = Field(default_factory=set)
+    approved_dd_improvements: set[str] = Field(default_factory=set)
+    dept_elective_offerings: dict[str, Literal["confirmed", "cancelled", "tentative"]] = Field(default_factory=dict)
+    approved_sem7_internship: bool = False
+    sem7_internship_online_electives: dict[str, str] = Field(default_factory=dict)  # course -> mapped IDE slot
+    summer_internship_completed: bool = False
+    project_stages: tuple[str, str] | None = None
+    curriculum_version: str = "NEP-2020"
+    econ_specialization_track: str | None = None
+    required_graduation_credits: float | None = Field(default=None, ge=0.0)
+    enforce_graduation_credits: bool = False
+    academic_records: AcademicRecords = Field(default_factory=AcademicRecords)
     approved_minor_additions: dict[int, dict[str, str]] = Field(default_factory=dict)
     recorded_minor_id: str | None = None
     completed_minor_courses: set[str] = Field(default_factory=set)
@@ -77,17 +102,25 @@ class StudentProfile(BaseModel):
     failed_courses: dict[str, int] = {}  # course code -> most recent failed regular semester
     # Announced options by the regular semester immediately before summer.
     summer_recovery: dict[int, dict[str, Literal["repeat", "supplementary_exam"]]] = {}
+    used_supplementary_attempts: set[str] = Field(default_factory=set)
+    junior_batch_exams: dict[str, Literal["exam_only", "attend_classes"]] = Field(default_factory=dict)
+    confirmed_summer_offerings: dict[int, set[str]] = Field(default_factory=dict)
     goal_id: str
     completed_courses: dict[str, float] = {}  # course code -> grade in [0, 1]
     self_declared_skills: dict[str, float] = {}  # micro id -> claimed level in [0, 1]
-    remaining_open_electives: int | None = 2
-    next_sem_credit_headroom: float | None = 20
     weekly_hours_available: float = 8.0
     mutex_course_pairs: list[tuple[str, str]] = []
     preferred_modalities: list[str] = ["short_video"]
     locked_out_nodes: set[str] = set()
     current_semester: int = 1
     last_semester: int = 8
+
+    @property
+    def internship_online_slots(self) -> dict[str, str]:
+        if not self.approved_sem7_internship:
+            return {}
+        return {code: slot for code, slot in self.sem7_internship_online_electives.items()
+                if slot.startswith("IDE-")}
 
 
 class Calibration(BaseModel):

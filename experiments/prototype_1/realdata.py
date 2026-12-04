@@ -478,8 +478,6 @@ def profile_dict(p: dict, kg: KnowledgeGraph, c2l: dict[str, list[str]], aliases
             for semester, options in p.get("summer_recovery", {}).items()
         },
         self_declared_skills=claims,
-        remaining_open_electives=int(c["open_elective_slots_left"]["value"]),
-        next_sem_credit_headroom=int(c["credit_headroom_next_sem"]["value"]),
         weekly_hours_available=float(c["hours_per_week"]["value"]),
         current_semester=p["semester"],
         last_semester=8,

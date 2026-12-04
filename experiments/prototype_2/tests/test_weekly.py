@@ -9,9 +9,33 @@ import pytest
 from experiments.prototype_2.engine import Engine
 from experiments.prototype_2.evidence import AnswerEvent
 from experiments.prototype_2.onboarding import Onboarding
-from experiments.prototype_2.tests.conftest import T0
+from experiments.prototype_2.tests.conftest import T0, save_facts_with_first_year_passes
 
 FIXTURE = Path(__file__).resolve().parents[3] / "evals/fixtures/adobe_case_1_study_load.json"
+
+
+def test_minor_eligibility_study_focus_requires_consent(pg):
+    onboarding = Onboarding(Engine(pg))
+    at = T0.replace(month=2, day=2)
+    save_facts_with_first_year_passes(onboarding, pg, "student", at, programme="cse", semester=2, hours_per_week=5, session_minutes=25,
+        constraints={"semester_plan": {"cpi": 7.2, "spi_last": 7.2}},
+    )
+    before = onboarding.weekly_plan("student", at)["plan"]
+    eligibility = before["minor_eligibility"]
+    assert eligibility["message"] == "Your CPI is 7.2. You need at least 7.5 to apply for a minor."
+    assert "semester 2" in eligibility["academic_focus_offer"]
+    assert not before["split"]["minor_academic_focus"]
+
+    after = onboarding.set_minor_academic_focus("student", at + timedelta(minutes=1), enabled=True)["plan"]
+    assert after["split"]["minor_academic_focus"]
+    assert after["split"]["target_academic_minutes"] > before["split"]["target_academic_minutes"]
+    assert after["split"]["target_academic_minutes"] > after["split"]["target_goal_minutes"]
+    assert after["minor_eligibility"]["cpi"] == 7.2
+    assert after["budget_minutes"] == before["budget_minutes"]
+
+    declined = onboarding.set_minor_academic_focus("student", at + timedelta(minutes=2), enabled=False)["plan"]
+    assert not declined["split"]["minor_academic_focus"]
+    assert declined["minor_eligibility"]["academic_focus_offer"] is None
 
 
 @pytest.mark.parametrize("case_index", [0, 1])
@@ -20,8 +44,7 @@ def test_hours_cut_preserves_required_work_and_reports_shortfall(pg, case_index)
     scenario = fixture["scenarios"][case_index]
     at = T0.replace(month=12, day=7)
     onboarding = Onboarding(Engine(pg))
-    onboarding.save_facts(
-        "student", at, programme="cse", semester=5, hours_per_week=fixture["initial_weekly_hours"],
+    save_facts_with_first_year_passes(onboarding, pg, "student", at, programme="cse", semester=5, hours_per_week=fixture["initial_weekly_hours"],
         session_minutes=25, constraints={"weekly_plan": {"items": scenario["items"]}},
     )
     initial = onboarding.weekly_plan("student", at)
@@ -41,8 +64,7 @@ def test_hours_cut_preserves_required_work_and_reports_shortfall(pg, case_index)
 
 def test_answer_saves_a_replan_and_does_not_change_semester_courses(pg):
     onboarding = Onboarding(Engine(pg))
-    onboarding.save_facts(
-        "student", T0, programme="cse", semester=5, hours_per_week=1, session_minutes=5,
+    save_facts_with_first_year_passes(onboarding, pg, "student", T0, programme="cse", semester=5, hours_per_week=1, session_minutes=5,
         goals=[("goal_software_engineer", True)],
     )
     initial = onboarding.weekly_plan("student", T0)
@@ -94,7 +116,7 @@ def test_weak_and_strong_answers_change_the_next_activity(pg, monkeypatch):
     monkeypatch.setattr(onboarding, "semester_plan", lambda student, at: {"semesters": {5: []}})
 
     for student, correct in (("weak", False), ("strong", True)):
-        onboarding.save_facts(student, T0, programme="cse", semester=5, hours_per_week=1, session_minutes=5,
+        save_facts_with_first_year_passes(onboarding, pg, student, T0, programme="cse", semester=5, hours_per_week=1, session_minutes=5,
                               goals=[("goal_software_engineer", True)])
         store.save_state(
             pg, SkillState(student, parent, theta=6, var=0.04, b_ref=0, passed_items=old_passes,
@@ -120,8 +142,7 @@ def test_weak_and_strong_answers_change_the_next_activity(pg, monkeypatch):
 def test_year_and_week_show_vacation_exam_and_one_time_budget(pg):
     onboarding = Onboarding(Engine(pg))
     at = T0.replace(month=12, day=7)
-    onboarding.save_facts(
-        "calendar-student", at, programme="cse", semester=5, hours_per_week=3, session_minutes=25,
+    save_facts_with_first_year_passes(onboarding, pg, "calendar-student", at, programme="cse", semester=5, hours_per_week=3, session_minutes=25,
         goals=[("goal_software_engineer", True)],
         constraints={
             "semester_plan": {"cpi": 6.7, "goal_cpi_target": 7.5, "split_preset": "GOAL_SPRINT"},

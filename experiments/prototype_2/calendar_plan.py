@@ -33,7 +33,7 @@ class CalendarOptions(BaseModel):
     """Facts under constraints['academic_calendar']."""
 
     cohort: Literal["continuing_ug", "first_year_2026"] | None = None
-    autumn_semester_2026: int | None = Field(default=None, ge=1, le=11)
+    autumn_semester_2026: int | None = Field(default=None, ge=1)
     commitments: list[Commitment] = Field(default_factory=list)
 
     @model_validator(mode="after")
@@ -69,6 +69,15 @@ class TermSnapshot:
 
     def to_json(self) -> dict:
         return {key: list(value) if isinstance(value, tuple) else value for key, value in asdict(self).items()}
+
+    @classmethod
+    def from_json(cls, data: dict) -> TermSnapshot:
+        return cls(
+            spring_semester=data["spring_semester"], autumn_semester=data["autumn_semester"],
+            spring_courses=tuple(data["spring_courses"]), summer_repeats=tuple(data["summer_repeats"]),
+            summer_exams=tuple(data["summer_exams"]), autumn_courses=tuple(data["autumn_courses"]),
+            next_spring_courses=tuple(data["next_spring_courses"]),
+        )
 
 
 def semester_numbers(day: date, semester: int, options: CalendarOptions) -> tuple[int | None, int | None]:

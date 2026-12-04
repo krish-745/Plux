@@ -52,7 +52,7 @@ Written (new tables, stream 5):
 | `p2_config` | Versioned constants (section 8), one row active. The defaults are inserted as version 1 |
 | `p2_fsrs_params` | Versioned sets of the 21 FSRS-6 weights; one is marked active. Starts with the stock defaults |
 | `p2_student` | One row per student, with `fsrs_scale` (the tuner's per-student stability multiplier, default 1.0) |
-| `p2_course_grade` | One row per course the student has finished: grade 0–1, completed_at, source (`record` or `you_said`), and `recorded_at` (when we learned it; NULL means known from the day the course ended) |
+| `p2_course_grade` | One row per course attempt, keyed by student, course and completion time. Stores grade 0–1, the term when known, source (`record` or `you_said`), and when the grade was recorded. |
 | `p2_student_profile` | Append-only: programme, year, semester, not_passed courses, hours_per_week, session_minutes, constraints. The latest row recorded by a moment is the profile at that moment |
 | `p2_goal` | Append-only: the latest row per (student, goal, recorded_at) says whether a goal is active then, and whether it is the leading goal |
 | `p2_claim` | Append-only: the latest row per (student, target, recorded_at) is a self-report level (`confident`, `rusty`, `never`, or `withdrawn`) |
@@ -207,8 +207,8 @@ Proven stays Proven until a due review fails. Time alone never removes Proven; i
 - A batch job (for example nightly) once `p2_answer_log` has ≥ `tune_min_reviews` (1000) reviews; never on each answer.
 - Groups reviews by (student, skill) into cards. Cards a finished course started are dropped (their first logged review is not the card's real start).
 - Students are split by a stable hash: most fit, the rest held out (`tune_held_out_share` = 0.25).
-- Fits the 21 FSRS-6 weights on the fit group (`engine/fsrs.py` `fit_pooled`), starting from the active set.
-- A new set goes live only if it predicts held-out reviews better than the active weights (`engine/fsrs.py` `adopt_if_better`); it becomes a new active row in `p2_fsrs_params`.
+- Starts from the active 21-weight FSRS-6 vector and refits nine weights on the fit group (`engine/fsrs.py` `fit_pooled`). The other twelve retain their active values.
+- A new set goes live only if held-out log loss improves on both the active weights and the fixed ladder by more than 0.002 nats (`engine/fsrs.py` `adopt_if_better`). It becomes a new active row in `p2_fsrs_params`.
 - Then each student's stability scale (`engine/personal.py` `student_scale`) is fitted against the now-active weights and written to `p2_student.fsrs_scale`.
 
 ---

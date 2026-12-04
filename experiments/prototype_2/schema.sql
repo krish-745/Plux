@@ -35,13 +35,13 @@ CREATE TABLE IF NOT EXISTS p2_student (
     created_at  timestamptz NOT NULL DEFAULT now()
 );
 
--- Inputs to the prior: one row per course the student has finished.
+-- One row per completed course attempt.
 CREATE TABLE IF NOT EXISTS p2_course_grade (
     student_id   text NOT NULL REFERENCES p2_student (student_id) ON DELETE CASCADE,
     course_id    text NOT NULL,
     grade        real NOT NULL CHECK (grade BETWEEN 0 AND 1),
     completed_at timestamptz NOT NULL,
-    PRIMARY KEY (student_id, course_id)
+    PRIMARY KEY (student_id, course_id, completed_at)
 );
 
 CREATE TABLE IF NOT EXISTS p2_topic_state (
@@ -144,14 +144,26 @@ ALTER TABLE p2_course_grade ADD COLUMN IF NOT EXISTS source text NOT NULL DEFAUL
     CHECK (source IN ('record', 'you_said'));
 ALTER TABLE p2_course_grade ADD COLUMN IF NOT EXISTS recorded_at timestamptz;  -- NULL: known from completed_at on
 ALTER TABLE p2_course_grade ADD COLUMN IF NOT EXISTS minor_id text CHECK (btrim(minor_id) <> '');
+ALTER TABLE p2_course_grade ADD COLUMN IF NOT EXISTS semester integer CHECK (semester >= 1);
+ALTER TABLE p2_course_grade ADD COLUMN IF NOT EXISTS summer boolean NOT NULL DEFAULT false;
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM pg_constraint WHERE conrelid = 'p2_course_grade'::regclass
+          AND contype = 'p' AND pg_get_constraintdef(oid) = 'PRIMARY KEY (student_id, course_id)'
+    ) THEN
+        ALTER TABLE p2_course_grade DROP CONSTRAINT p2_course_grade_pkey,
+            ADD PRIMARY KEY (student_id, course_id, completed_at);
+    END IF;
+END $$;
 
 -- Append-only: the latest row recorded by a moment is the profile at that moment.
 CREATE TABLE IF NOT EXISTS p2_student_profile (
     student_id      text NOT NULL REFERENCES p2_student (student_id) ON DELETE CASCADE,
     recorded_at     timestamptz NOT NULL,
     programme       text,                      -- kg_courses.programmes key: cse, aids, me
-    year            smallint CHECK (year BETWEEN 1 AND 6),
-    semester        smallint CHECK (semester BETWEEN 1 AND 12),
+    year            smallint CONSTRAINT p2_student_profile_year_positive CHECK (year >= 1),
+    semester        smallint CONSTRAINT p2_student_profile_semester_positive CHECK (semester >= 1),
     not_passed      text[] NOT NULL DEFAULT '{}',  -- earlier compulsory courses the student says they have not passed
     hours_per_week  real CHECK (hours_per_week >= 0),
     session_minutes real CHECK (session_minutes >= 0),
@@ -159,6 +171,20 @@ CREATE TABLE IF NOT EXISTS p2_student_profile (
     source          text NOT NULL DEFAULT 'you_said',
     PRIMARY KEY (student_id, recorded_at)
 );
+
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conrelid = 'p2_student_profile'::regclass AND conname = 'p2_student_profile_semester_check'
+    ) THEN
+        ALTER TABLE p2_student_profile
+            DROP CONSTRAINT p2_student_profile_semester_check,
+            DROP CONSTRAINT IF EXISTS p2_student_profile_year_check,
+            ADD CONSTRAINT p2_student_profile_semester_positive CHECK (semester >= 1),
+            ADD CONSTRAINT p2_student_profile_year_positive CHECK (year >= 1);
+    END IF;
+END $$;
 
 -- Append-only: the latest row per goal recorded by a moment says whether it is a goal then.
 CREATE TABLE IF NOT EXISTS p2_goal (
@@ -205,10 +231,21 @@ CREATE TABLE IF NOT EXISTS p2_minor (
 CREATE TABLE IF NOT EXISTS p2_minor_course (
     course_id text PRIMARY KEY,
     title text,
-    semester integer NOT NULL CHECK (semester BETWEEN 1 AND 12),
+    semester integer NOT NULL CONSTRAINT p2_minor_course_semester_positive CHECK (semester >= 1),
     credits numeric NOT NULL CHECK (credits > 0),
     contact_hours numeric CHECK (contact_hours >= 0)
 );
+DO $$
+BEGIN
+    IF EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conrelid = 'p2_minor_course'::regclass AND conname = 'p2_minor_course_semester_check'
+    ) THEN
+        ALTER TABLE p2_minor_course
+            DROP CONSTRAINT p2_minor_course_semester_check,
+            ADD CONSTRAINT p2_minor_course_semester_positive CHECK (semester >= 1);
+    END IF;
+END $$;
 ALTER TABLE p2_minor_course ADD COLUMN IF NOT EXISTS ltp numeric[] CHECK (cardinality(ltp) = 3);
 ALTER TABLE p2_minor_course ADD COLUMN IF NOT EXISTS curriculum_page integer CHECK (curriculum_page > 0);
 ALTER TABLE p2_minor_course ADD COLUMN IF NOT EXISTS curriculum_sha256 text;

@@ -60,6 +60,23 @@ def test_cohort_timetable_and_calendar_coverage():
     assert cal.semester_numbers(date(2026, 12, 28), 6, CONTINUING) == (4, 5)
 
 
+def test_full_calendar_resolves_every_date_after_snapshot_round_trip():
+    restored = cal.TermSnapshot.from_json(SNAPSHOT.to_json())
+    assert restored == SNAPSHOT
+    monday = cal.START - timedelta(days=cal.START.weekday())
+    resolved = [
+        day
+        for offset in range(0, (cal.END - monday).days + 1, 7)
+        for day in cal.resolve_week(monday + timedelta(days=offset), restored, CONTINUING)
+        if cal.START <= day.on <= cal.END
+    ]
+    assert [day.on for day in resolved] == [
+        cal.START + timedelta(days=offset) for offset in range((cal.END - cal.START).days + 1)
+    ]
+    assert all(day.class_timetable is None for day in resolved if day.holiday)
+    assert {day.term for day in resolved if day.class_timetable} == {cal.SPRING, cal.SUMMER, cal.AUTUMN}
+
+
 def test_summer_repeats_and_supplementary_only():
     clean = cal.TermSnapshot(4, 5)
     only_supplementary = cal.TermSnapshot(4, 5, summer_exams=("supplementary",))

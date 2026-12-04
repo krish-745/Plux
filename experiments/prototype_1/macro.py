@@ -14,7 +14,17 @@ from ortools.sat.python import cp_model
 
 from experiments.prototype_1.backlog import Recovery
 from experiments.prototype_1.graph import Goal, KnowledgeGraph, fixed_load
-from experiments.prototype_1.ordinance import overload_status
+from experiments.prototype_1.ordinance import (
+    ECON_ELECTIVE_MIN_COURSES,
+    ECON_ELECTIVE_TERMS,
+    MIN_CPI,
+    MIN_CREDITS_PER_SEM,
+    MIN_REGISTRATIONS_DEPT_ELECTIVE,
+    MIN_REGISTRATIONS_OPEN_ELECTIVE,
+    SEM7_ONLINE_CREDIT_THRESHOLD,
+    overload_status,
+    programme_total_credits,
+)
 from experiments.prototype_1.rules import DEFAULT_RULES
 from experiments.prototype_1.schemas import SkillKTState, StudentProfile
 
@@ -76,13 +86,19 @@ def requirements(profile: StudentProfile, kg: KnowledgeGraph, recovery: Recovery
             r.cores.append(c.code)
         elif c.semester < cur:
             r.backlog_cores.append(c.code)
+    online_slots = profile.internship_online_slots
     for slot, opts in sorted(kg.slots().items()):
+        sem = kg.courses[opts[0]].semester
+        opts = sorted(set(opts) | {c for c, mapped in online_slots.items() if mapped == slot and c in kg.courses})
         if any(o in done for o in opts):
             continue
-        sem = kg.courses[opts[0]].semester
         if sem is None:
             continue
-        if sem <= last and (sem >= cur or any(code in affected for code in opts)):
+        if sem <= last and (
+            sem >= cur
+            or any(code in affected for code in opts)
+            or (recovery is not None and slot in recovery.pending_elective_slots)
+        ):
             r.slots[slot] = opts
         elif sem < cur:
             r.missed_slots.append(slot)
@@ -110,8 +126,18 @@ def allowed_in(course, sem: int, current: int) -> bool:
 
 def semester_offerings(course, profile, recovery, rules) -> list[int]:
     terms = recovery.regular_offerings(course, profile)
+    if profile.approved_sem7_internship:
+        if course.code in profile.internship_online_slots:
+            return [7] if profile.current_semester <= 7 <= profile.last_semester else []
+        if course.semester == 7:
+            return [
+                t for t in range(max(profile.current_semester, 5), profile.last_semester + 1)
+                if t != 7 and (course.offered_semesters is None or t in course.offered_semesters)
+            ]
     if (rules.get("keep_curriculum_terms") and course.semester is not None
-            and course.code not in recovery.pending and course.code not in recovery.affected):
+            and course.code not in recovery.pending and course.code not in recovery.affected
+            and course.code not in recovery.dd_improvements
+            and course.elective_slot not in recovery.pending_elective_slots):
         return [term for term in terms if term == course.semester]
     return terms
 
@@ -127,6 +153,55 @@ def unmet_targets(goal: Goal, states: dict[str, SkillKTState], profile: StudentP
     )
 
 
+def _is_revised_curriculum(version: str | None) -> bool:
+    v = (version or "").lower()
+    return "nep" in v or "2020" in v or "revised" in v
+
+
+def _is_ep_programme(programme: str | None) -> bool:
+    return (programme or "").strip().lower() in ("ep", "engineering physics", "engineering_physics")
+
+
+def _elective_ineligible_reason(course, profile: StudentProfile) -> str | None:
+    if course.ide_permission_denial:
+        return f"IDE_NOT_OPEN_TO_PROGRAMME ({profile.programme}; {course.ide_permission_denial})"
+    if course.ide_confirmed_terms is not None and not course.ide_confirmed_terms:
+        return "IDE_PERMISSION_NOT_CONFIRMED"
+    if _is_revised_curriculum(profile.curriculum_version) and _is_ep_programme(profile.programme):
+        if course.elective_slot == "DE-IV" and course.semester == 8 and course.code != "PHX110":
+            return "EP_STARRED_DE_IV_PHX110_ONLY"
+    if course.course_type not in ("Dept_Elective", "Open_Elective"):
+        return None
+    if (course.outside_department_only or (course.elective_slot or "").startswith("IDE-")) and (
+        course.offering_department and course.offering_department == profile.programme
+    ):
+        return f"NOT_OPEN_TO_HOME_DEPARTMENT ({profile.programme})"
+    student_status = profile.dept_elective_offerings.get(course.code)
+    if student_status == "cancelled" or (student_status is None and course.running_status == "cancelled"):
+        return "ELECTIVE_NOT_RUNNING"
+    min_regs = (
+        MIN_REGISTRATIONS_DEPT_ELECTIVE if course.course_type == "Dept_Elective"
+        else MIN_REGISTRATIONS_OPEN_ELECTIVE
+    )
+    if student_status != "confirmed" and course.registrations is not None and course.registrations < min_regs:
+        return f"ELECTIVE_BELOW_MIN_REGISTRATIONS ({course.registrations} < {min_regs})"
+    return None
+
+
+def _is_tentative_elective(course, profile: StudentProfile) -> bool:
+    if _is_revised_curriculum(profile.curriculum_version) and _is_ep_programme(profile.programme):
+        if course.elective_slot == "DE-IV" and course.semester == 8 and course.code != "PHX110":
+            return "EP_STARRED_DE_IV_PHX110_ONLY"
+    if course.course_type not in ("Dept_Elective", "Open_Elective"):
+        return False
+    student_status = profile.dept_elective_offerings.get(course.code)
+    if student_status == "confirmed":
+        return False
+    if student_status == "tentative":
+        return True
+    return course.running_status != "confirmed"
+
+
 def candidates(
     profile: StudentProfile, goal: Goal, kg: KnowledgeGraph, states: dict[str, SkillKTState], requests: list[Request],
     req: Requirements | None = None, recovery: Recovery | None = None, summer_repeats: dict[str, int] | None = None,
@@ -134,6 +209,8 @@ def candidates(
     recovery = recovery or Recovery(profile, kg)
     req = req or requirements(profile, kg, recovery)
     summer_repeats = summer_repeats or {}
+    online_slots = profile.internship_online_slots
+    curriculum_slots = kg.slots()
     unmet = set(unmet_targets(goal, states, profile))
     # courses that serve the goal or were asked for, and everything they need first: a prerequisite
     # that teaches nothing the goal wants still has to be plannable, or the course behind it is lost
@@ -141,7 +218,12 @@ def candidates(
     todo = [r.course for r in requests] + list(goal.courses)
     todo += [code for code, c in kg.courses.items() if unmet & set(c.teaches)]
     todo += sorted(req.courses | recovery.pending)  # the programme's own, whatever the goal
-    todo += list(profile.approved_overloads.values())
+    if kg.follows_programme(profile.programme):
+        todo += sorted(kg.econ_electives)
+    dd_improvements = recovery.dd_improvements
+    todo += list(profile.approved_overloads.values()) + sorted(dd_improvements) + sorted(online_slots)
+    if profile.project_stages:
+        todo += list(profile.project_stages)
     todo += [code for codes in profile.approved_minor_additions.values() for code in codes]
     while todo:
         c = todo.pop()
@@ -150,13 +232,34 @@ def candidates(
         considered.add(c)
         todo += sorted(recovery.prerequisites[c])
     cands, excluded = [], {}
-    required = set(req.cores) | set(req.backlog_cores) | recovery.pending
+    required = (
+        set(req.cores)
+        | set(req.backlog_cores)
+        | {code for code in recovery.pending if not kg.courses[code].elective_slot}
+        | dd_improvements
+    )
     for code in sorted(considered):
         c = kg.courses[code]
-        if code in profile.completed_courses or code in profile.completed_minor_courses or code in summer_repeats:
+        if ((code in profile.completed_courses and code not in dd_improvements)
+                or code in profile.completed_minor_courses or code in summer_repeats):
             continue
+        if recovery.first_year_clearance_holds and all(
+            recovery.blocks_registration(c, term) for term in semesters(profile)
+        ):
+            excluded[code] = "FIRST_YEAR_CLEARANCE_REQUIRED"
+            continue
+        if c.is_nptel or code in profile.sem7_internship_online_electives:
+            slot = online_slots.get(code)
+            if slot not in curriculum_slots or (c.elective_slot is not None and c.elective_slot != slot):
+                excluded[code] = "SEM7_ONLINE_IDE_NOT_APPROVED"
+                continue
+            if c.course_type == "Core":
+                excluded[code] = "SEM7_ONLINE_CORE_NOT_ALLOWED"
+                continue
         if code in profile.locked_out_nodes and code not in required:
             excluded[code] = "REJECTED_BY_STUDENT"
+        elif (elective_reason := _elective_ineligible_reason(c, profile)) is not None:
+            excluded[code] = elective_reason
         elif profile.cgpa < c.min_cgpa:
             excluded[code] = f"CGPA_BELOW_MIN ({profile.cgpa} < {c.min_cgpa})"
         elif any(p not in profile.completed_courses and p not in kg.courses for p in recovery.prerequisites[code]):
@@ -169,7 +272,8 @@ def candidates(
         changed = False
         for code in list(cands):
             for p in sorted(recovery.prerequisites[code]):
-                if p not in profile.completed_courses and p not in summer_repeats and p not in cands:
+                if (p not in profile.completed_courses and p not in summer_repeats
+                        and p not in profile.academic_records.pending_grade_changes and p not in cands):
                     cands.remove(code)
                     excluded[code] = f"PREREQ_NOT_PLANNABLE ({p})"
                     changed = True
@@ -222,24 +326,42 @@ class _Model:
         m, x, sems = self.m, self.x, self.sems
         self.req = req
         self.recovery = recovery
-        recovery_courses = recovery.pending | recovery.affected.keys()
+        online_slots = profile.internship_online_slots
+        recovery_courses = (
+            recovery.pending
+            | recovery.dd_improvements
+            | recovery.affected.keys()
+            | {c for c in cands if kg.courses[c].elective_slot in recovery.pending_elective_slots}
+            | online_slots.keys()
+        )
         self.offerings = {
             c: semester_offerings(kg.courses[c], profile, recovery, rules)
             for c in cands if (rules.get("keep_curriculum_terms") or c in recovery_courses
+                               or (profile.approved_sem7_internship and kg.courses[c].semester == 7)
                                or kg.courses[c].offered_semesters is not None)
         }
-        own = req.courses  # the programme's courses: not extras, so the extra-credit and open-elective caps skip them
-
         def group(name):
             lit = self.groups.get(name)
             if lit is None:
                 lit = self.groups[name] = m.NewBoolVar(name)
             return lit
 
+        locked = rules.get("locked_current_courses")
+        if locked is not None and profile.current_semester in sems:
+            registration = group("CURRENT_REGISTRATION_LOCK")
+            for code in cands:
+                m.Add(x[code, profile.current_semester] == int(code in locked)).OnlyEnforceIf(registration)
+
         self.blocked: dict[str, str] = {}
         for c in sorted(recovery.pending - summer_repeats.keys()):
+            if kg.courses[c].elective_slot in req.slots:
+                continue
             if c in cands:
                 m.Add(sum(x[c, s] for s in sems) == 1).OnlyEnforceIf(group(f"PROGRAMME_BACKLOG_{c}"))
+        dd_improvements = recovery.dd_improvements
+        for c in sorted(dd_improvements):
+            if c in cands:
+                m.Add(sum(x[c, s] for s in sems) == 1).OnlyEnforceIf(group(f"PROGRAMME_DD_IMPROVEMENT_{c}"))
         for c in req.cores:
             if c in recovery.pending or c in summer_repeats:
                 continue
@@ -256,6 +378,59 @@ class _Model:
                 self.blocked[slot] = blocked(opts[0], profile, kg) or "no option can be planned"
             if live:
                 m.Add(sum(x[c, s] for c in live for s in sems) == 1).OnlyEnforceIf(group(f"PROGRAMME_SLOT_{slot}"))
+        if profile.approved_sem7_internship and 7 in sems:
+            g = group("SEM7_INTERNSHIP")
+            completed_online = profile.completed_courses.keys() & online_slots.keys() & kg.courses.keys()
+            online_s7 = [c for c in cands if c in online_slots]
+            for c in cands:
+                if c not in online_slots:
+                    m.Add(x[c, 7] == 0).OnlyEnforceIf(g)
+            m.Add(len(completed_online) + sum(x[c, 7] for c in online_s7) <= 2).OnlyEnforceIf(g)
+            completed_tenths = sum(round(kg.courses[c].credits * 10) for c in completed_online)
+            planned_tenths = sum(round(kg.courses[c].credits * 10) * x[c, 7] for c in online_s7)
+            m.Add(completed_tenths + planned_tenths < SEM7_ONLINE_CREDIT_THRESHOLD * 10).OnlyEnforceIf(g)
+        req_credits = (
+            profile.required_graduation_credits
+            if profile.required_graduation_credits is not None
+            else programme_total_credits(profile.programme)
+        )
+        if profile.enforce_graduation_credits and req_credits is not None:
+            earned_tenths = sum(
+                round(kg.courses[c].credits * 10)
+                for c in profile.completed_courses
+                if c in kg.courses and kg.courses[c].course_type != "EAA"
+            )
+            need_tenths = max(0, round(req_credits * 10) - earned_tenths)
+            if need_tenths > 0:
+                minor_codes = {
+                    (c, t) for t, adds in profile.approved_minor_additions.items() for c in adds
+                }
+                eligible_major = [
+                    (c, s) for c in cands for s in sems
+                    if (c, s) not in minor_codes and c not in profile.completed_courses
+                    and kg.courses[c].course_type != "EAA"
+                ]
+                g = group("GRADUATION_CREDITS")
+                if not eligible_major:
+                    m.AddBoolOr([]).OnlyEnforceIf(g)
+                else:
+                    m.Add(
+                        sum(round(kg.courses[c].credits * 10) * x[c, s] for c, s in eligible_major) >= need_tenths
+                    ).OnlyEnforceIf(g)
+        if profile.project_stages:
+            s1, s2 = profile.project_stages
+            if s1 not in profile.completed_courses and s1 in cands and s2 in cands:
+                g = group(f"PROJECT_STAGE_ORDER_{s1}_{s2}")
+                for s in sems:
+                    m.Add(sum(x[s1, t] for t in sems if t < s) >= 1).OnlyEnforceIf([g, x[s2, s]])
+        self.econ_pool = kg.econ_requirement(profile)
+        if self.econ_pool is not None:
+            completed_econ = profile.completed_courses.keys() & self.econ_pool
+            needed = ECON_ELECTIVE_MIN_COURSES - len(completed_econ)
+            if needed > 0:
+                eligible = [x[c, s] for c in cands if c in self.econ_pool for s in sems if s in ECON_ELECTIVE_TERMS
+                            and c not in profile.approved_minor_additions.get(s, {})]
+                m.Add(sum(eligible) >= needed).OnlyEnforceIf(group("PROGRAMME_ECON_ELECTIVES"))
 
         for c in cands:
             m.Add(sum(x[c, s] for s in sems) <= 1)
@@ -266,6 +441,10 @@ class _Model:
                            else allowed_in(course, s, profile.current_semester))
                 if not offered:
                     m.Add(x[c, s] == 0).OnlyEnforceIf(g)
+                if recovery.blocks_registration(course, s):
+                    m.Add(x[c, s] == 0)
+                if course.ide_confirmed_terms is not None and s not in course.ide_confirmed_terms:
+                    m.Add(x[c, s] == 0).OnlyEnforceIf(group(f"IDE_PERMISSION_{c}_S{s}"))
             for p in sorted(recovery.prerequisites[c]):
                 if p in profile.completed_courses:
                     continue
@@ -274,11 +453,17 @@ class _Model:
                     if p in summer_repeats:
                         if s <= summer_repeats[p]:
                             m.Add(x[c, s] == 0).OnlyEnforceIf(g)
+                    elif p in profile.academic_records.pending_grade_changes:
+                        last_term = recovery.failed.get(p) or kg.courses[p].semester or 0
+                        if s <= last_term:
+                            m.Add(x[c, s] == 0).OnlyEnforceIf(g)
                     else:
                         m.Add(sum(x[p, t] for t in sems if t < s) >= 1).OnlyEnforceIf([g, x[c, s]])
         overload_policy = rules.get("course_overload") and kg.follows_programme(profile.programme)
         # Retaking a missed requirement is handled by the backlog rules.
-        regular = own | set(req.backlog_cores) | recovery.pending
+        regular = req.courses | online_slots.keys() | set(req.backlog_cores) | recovery.pending | dd_improvements
+        if kg.follows_programme(profile.programme):
+            regular |= kg.econ_electives
         for slot in req.missed_slots:
             regular.update(kg.slots()[slot])
         if overload_policy and profile.approved_minor_additions:
@@ -313,63 +498,45 @@ class _Model:
                     if c not in regular and c not in approved_extras:
                         m.Add(x[c, s] == 0).OnlyEnforceIf(group(f"OVERLOAD_APPROVAL_S{s}"))
                 counted[s] = [c for c in cands if c in regular or c not in approved_extras]
-        cap = rules.get("max_credits_per_sem", DEFAULT_RULES["max_credits_per_sem"])
-        for s in sems:
-            limit = profile.next_sem_credit_headroom if s == profile.current_semester else cap
-            if limit is None:  # no institute cap set (real-data path until the ordinances are added)
-                continue
-            # extra credits only: the programme's own courses do not use the headroom
-            tenths = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in counted[s] if c not in own)
-            m.Add(tenths <= round(limit * 10)).OnlyEnforceIf(group(f"CREDIT_CAP_S{s}"))
         tot_cap = rules.get("max_total_credits_per_sem", DEFAULT_RULES["max_total_credits_per_sem"])
         hrs_cap = rules.get("max_contact_hours_per_sem", DEFAULT_RULES["max_contact_hours_per_sem"])
         planned_or_deferred = set(cands) | recovery.affected.keys() | summer_repeats.keys()
         if rules.get("planned_load_only"):
             planned_or_deferred = set(kg.courses)
-        preference_penalties = []
         for s in sems:
             fx_cr, fx_hr = fixed_load(kg, profile.completed_courses, s, planned_or_deferred)
-            exempt_repeats = recovery.pending.intersection(profile.approved_backlog_cap_exemptions.get(s, ()))
+            exempt_repeats = recovery.cap_exempt_repeats(profile, s)
             load_courses = [c for c in counted[s] if c not in exempt_repeats]
             # a core course the programme puts here stays fixed load here while the plan leaves it out
             home = [c for c in cands if kg.courses[c].course_type == "Core" and kg.courses[c].semester == s
                     and c not in recovery.affected and not rules.get("planned_load_only")]
             left = {c: 1 - sum(x[c, t] for t in sems) for c in home}
-            if tot_cap is not None:  # ordinance 8.4(b), fixed load counted
-                tenths = sum(round(kg.courses[c].credits * 10) * x[c, s] for c in load_courses)
-                tenths += sum(round(kg.courses[c].credits * 10) * left[c] for c in home)
+            if tot_cap is not None:  # ordinance 8.4(b), fixed load counted; EAA is outside credit totals
+                tenths = sum(
+                    0 if kg.courses[c].course_type == "EAA" else round(kg.courses[c].credits * 10) * x[c, s]
+                    for c in load_courses
+                )
+                tenths += sum(
+                    0 if kg.courses[c].course_type == "EAA" else round(kg.courses[c].credits * 10) * left[c]
+                    for c in home
+                )
                 m.Add(tenths + round(fx_cr * 10) <= round(tot_cap * 10)).OnlyEnforceIf(group(f"TOTAL_CREDIT_CAP_S{s}"))
             if hrs_cap is not None:
-                tenths = sum(round(kg.courses[c].weekly_workload_hrs * 10) * x[c, s] for c in load_courses)
+                tenths = sum(
+                    0 if profile.junior_batch_exams.get(c) == "exam_only"
+                    else round(kg.courses[c].weekly_workload_hrs * 10) * x[c, s]
+                    for c in load_courses
+                )
                 tenths += sum(round(kg.courses[c].weekly_workload_hrs * 10) * left[c] for c in home)
                 m.Add(tenths + round(fx_hr * 10) <= round(hrs_cap * 10)).OnlyEnforceIf(group(f"CONTACT_HOURS_CAP_S{s}"))
-            preferences = rules.get("current_term_load_preference", {})
-            if s == profile.current_semester:
-                for name, attribute, fixed in (
-                    ("credits", "credits", fx_cr), ("contact_hours", "weekly_workload_hrs", fx_hr),
-                ):
-                    target = preferences.get(name)
-                    if target is None:
-                        continue
-                    weights = {c: round(getattr(kg.courses[c], attribute) * 10) for c in load_courses + home}
-                    load = sum(weights[c] * x[c, s] for c in load_courses)
-                    load += sum(weights[c] * left[c] for c in home) + round(fixed * 10)
-                    excess = m.NewIntVar(0, sum(weights.values()) * 2 + round(fixed * 10), f"preferred_{name}_{s}")
-                    m.Add(excess >= load - round(target * 10))
-                    preference_penalties.append(excess)
-        if profile.remaining_open_electives is not None:
-            electives = [c for c in cands if kg.courses[c].course_type == "Open_Elective"
-                         and c not in own and not (c in recovery.pending and kg.courses[c].elective_slot)]
-            m.Add(sum(x[c, s] for c in electives for s in sems) <= profile.remaining_open_electives).OnlyEnforceIf(
-                group("OPEN_ELECTIVE_SLOTS")
-            )
         slots: dict[str, list[str]] = {}
         for c in cands:
-            if kg.courses[c].elective_slot:
-                slots.setdefault(kg.courses[c].elective_slot, []).append(c)
+            slot = kg.courses[c].elective_slot or online_slots.get(c)
+            if slot and c not in dd_improvements:
+                slots.setdefault(slot, []).append(c)
         for slot, cs in sorted(slots.items()):  # one course per DE slot, counting one the student already completed
             used = sum(1 for k in profile.completed_courses.keys() | summer_repeats.keys()
-                       if k in kg.courses and kg.courses[k].elective_slot == slot)
+                       if k in kg.courses and (kg.courses[k].elective_slot or online_slots.get(k)) == slot)
             m.Add(sum(x[c, s] for c in cs for s in sems) <= max(0, 1 - used)).OnlyEnforceIf(group(f"ONE_PER_SLOT_{slot}"))
         institute_pairs = {tuple(sorted(pair)) for pair in kg.mutex}
         student_pairs = {tuple(sorted(pair)) for pair in profile.mutex_course_pairs}
@@ -397,7 +564,6 @@ class _Model:
         # most coverage first; then earlier semesters; ties broken by course code order
         m.Maximize(
             sum((value[c] * (n + 1) * 10 - (s - sems[0]) * 10 - i) * x[c, s] for i, c in enumerate(cands) for s in sems)
-            - sum(preference_penalties)
         )
 
     def solve(self, active: list[str], first: bool = False) -> tuple[bool, cp_model.CpSolver]:
@@ -413,7 +579,13 @@ class _Model:
         solver.parameters.max_deterministic_time = 5.0
         solver.parameters.stop_after_first_solution = first
         st = solver.Solve(self.m)
-        return st in (cp_model.OPTIMAL, cp_model.FEASIBLE), solver
+        if st in (cp_model.OPTIMAL, cp_model.FEASIBLE):
+            return True, solver
+        if st == cp_model.INFEASIBLE:
+            return False, solver
+        if st == cp_model.UNKNOWN:
+            raise RuntimeError("The planner reached its search limit before it could verify a schedule.")
+        raise RuntimeError(f"The planner could not validate its scheduling model ({solver.StatusName(st)}).")
 
     def plan(self, solver) -> dict[int, list[str]]:
         return {s: sorted(c for c in self.cands if solver.Value(self.x[c, s])) for s in self.sems}
@@ -442,6 +614,7 @@ def solve_macro(
     requests = requests or []
     rules = {**DEFAULT_RULES, **(rules or {})}
     summer_repeats = recovery.summer_repeats(profile, kg)
+    supplementary = recovery.supplementary_exams(profile, kg)
     result = _solve_macro(profile, goal, kg, states, requests, rules, recovery, summer_repeats)
     if not recovery.pending:
         return result
@@ -450,12 +623,17 @@ def solve_macro(
     regular = sorted(recovery.pending - summer_repeats.keys())
     result.programme["backlog_recovery"] = {
         "summer": summer_repeats,
+        "supplementary": supplementary,
         "regular": {code: terms.get(code) for code in regular},
         "regular_timing": {
             code: "timetable" if kg.courses[code].offered_semesters is not None else "catalogue_pattern"
             for code in regular
         },
         "conditional_courses": recovery.conditional_courses(result.semesters),
+        "junior_batch_exams": {
+            code: mode for code, mode in sorted(profile.junior_batch_exams.items())
+            if code in recovery.pending
+        },
     }
     return result
 
@@ -467,10 +645,13 @@ def _solve_macro(profile, goal, kg, states, requests, rules, recovery, summer_re
     all_groups = sorted(model.groups)
     ok, solver = model.solve(all_groups)
     conflict, dropped = [], []
+    blocking_rules = {}
     active = list(all_groups)
     if not ok and not rules.get("prefer_programme"):
         # programme requirements first: keep each one that still fits, in course order (fast feasibility checks)
-        prog = [g for g in all_groups if g.startswith("PROGRAMME_")]
+        prog = sorted((g for g in all_groups if g.startswith("PROGRAMME_")),
+                      key=lambda g: g.startswith("PROGRAMME_DD_IMPROVEMENT_"))
+        prog.extend(sorted({r.group for r in requests if r.course in recovery.dd_improvements}))
         base = [g for g in all_groups if g not in prog]
         if prog and model.solve(base, first=True)[0]:
             keep = []
@@ -479,6 +660,9 @@ def _solve_macro(profile, goal, kg, states, requests, rules, recovery, summer_re
                     keep.append(g)
                 else:
                     dropped.append(g)
+                    if g.startswith(("PROGRAMME_CORE_", "PROGRAMME_BACKLOG_", "PROGRAMME_SLOT_",
+                                     "PROGRAMME_DD_IMPROVEMENT_")):
+                        blocking_rules[g] = mus(model, base + keep + [g])
             active = base + keep
             conflict = sorted(dropped)
             ok, solver = model.solve(active)
@@ -487,8 +671,12 @@ def _solve_macro(profile, goal, kg, states, requests, rules, recovery, summer_re
         core = mus(model, active)
         conflict = sorted(set(conflict) | set(core))
         drop = [g for g in core if g.startswith("USER_PLACE_")] or [g for g in core if g.startswith("USER_")]
+        if not drop:
+            drop = [g for g in core if g.startswith("PROGRAMME_DD_IMPROVEMENT_")]
         if not drop and rules.get("prefer_programme"):
             drop = [g for g in core if g.startswith("PROGRAMME_MINOR_CHOICE_")]
+        if not drop and rules.get("prefer_programme") and "PROGRAMME_ECON_ELECTIVES" in core:
+            drop = ["PROGRAMME_ECON_ELECTIVES"]
         if not drop and rules.get("prefer_programme"):
             drop = [g for g in core if g.startswith("PROGRAMME_SLOT_")]
         if not drop:
@@ -497,6 +685,7 @@ def _solve_macro(profile, goal, kg, states, requests, rules, recovery, summer_re
             raise RuntimeError(f"rules alone are infeasible: {core}")
         active.remove(drop[0])
         dropped.append(drop[0])
+        blocking_rules[drop[0]] = core
         ok, solver = model.solve(active)
     for r in requests:  # name why a request was impossible on its own
         if r.course not in cands:
@@ -508,19 +697,63 @@ def _solve_macro(profile, goal, kg, states, requests, rules, recovery, summer_re
     covered = {k for cs in plan.values() for c in cs for k in kg.courses[c].teaches}
     self_paced = [t for t in unmet_targets(goal, states, profile) if t not in covered]
     status = "OK" if not conflict else "INFEASIBLE_RELAXED"
-    prog = _programme_report(model, plan, excluded, dropped, kg, summer_repeats)
+    prog = _programme_report(model, plan, excluded, blocking_rules, kg, summer_repeats, profile, rules)
     return MacroResult(status, plan, excluded, self_paced, conflict, [d for d in dropped if d.startswith("USER_")], prog)
 
 
-def _programme_report(model: _Model, plan, excluded, dropped, kg, summer_repeats) -> dict:
+def _requirement_conflict(group, blocking_rules, rules):
+    """Describe the constraints that prevented a requirement from fitting."""
+    labels = {
+        "CURRENT_REGISTRATION_LOCK": "the current semester's fixed registration",
+        "SEM7_INTERNSHIP": "the semester 7 internship rule",
+        "ONE_MINOR": "the one-minor limit",
+        "GRADUATION_CREDITS": "the graduation credit requirement",
+    }
+    prefixes = {
+        "TOTAL_CREDIT_CAP_S": lambda term: f"the {rules['max_total_credits_per_sem']:g}-credit cap in semester {term}",
+        "CONTACT_HOURS_CAP_S": lambda term: f"the {rules['max_contact_hours_per_sem']:g}-contact-hour cap in semester {term}",
+        "OFFERED_": lambda code: f"the allowed semesters for {code}",
+        "PREREQ_": lambda pair: f"the prerequisite requiring {pair.replace('_BEFORE_', ' before ')}",
+        "OVERLOAD_APPROVAL_S": lambda term: f"the overload approval rule in semester {term}",
+        "MUTEX_": lambda pair: f"the rule that keeps {pair.replace('_', ' and ', 1)} apart",
+        "PROGRAMME_CORE_": lambda code: f"compulsory course {code}",
+        "PROGRAMME_BACKLOG_": lambda code: f"required repeat {code}",
+        "PROGRAMME_SLOT_": lambda slot: f"required slot {slot}",
+    }
+    reasons = []
+    for rule in blocking_rules.get(group, ()):
+        if rule == group:
+            continue
+        reason = labels.get(rule) or next(
+            (describe(rule.removeprefix(prefix)) for prefix, describe in prefixes.items() if rule.startswith(prefix)),
+            rule,
+        )
+        reasons.append(reason)
+    return ", ".join(reasons)
+
+
+def _programme_report(model: _Model, plan, excluded, blocking_rules, kg, summer_repeats, profile=None, rules=None) -> dict:
     """How the plan meets the programme: each slot's pick and why, and anything required that could not be placed."""
     req = model.req
-    if not (req.cores or req.slots or req.backlog_cores or req.missed_slots or model.recovery.pending):
+    if not (req.cores or req.slots or req.backlog_cores or req.missed_slots or model.recovery.pending
+            or model.recovery.dd_improvements
+            or model.econ_pool is not None):
         return {}
     placed = {c for cs in plan.values() for c in cs}
     recovered = placed | summer_repeats.keys()
+    for slot in model.recovery.pending_elective_slots:
+        opts = kg.slots().get(slot, ())
+        if recovered & set(opts):
+            recovered |= set(opts)
     unresolved = model.recovery.pending - recovered
     not_placed = {}
+    for code in sorted(model.recovery.dd_improvements - placed):
+        reason = _requirement_conflict(f"PROGRAMME_DD_IMPROVEMENT_{code}", blocking_rules, rules)
+        not_placed[code] = excluded.get(code) or (
+            "no regular offering within the planning horizon" if model.offerings.get(code) == []
+            else f"The DD improvement could not fit alongside {reason}." if reason
+            else "the DD improvement could not fit alongside programme requirements"
+        )
     for c in sorted(set(req.cores) | model.recovery.pending):
         if c not in recovered:
             g = f"PROGRAMME_BACKLOG_{c}" if c in model.recovery.pending else f"PROGRAMME_CORE_{c}"
@@ -529,18 +762,15 @@ def _programme_report(model: _Model, plan, excluded, dropped, kg, summer_repeats
                 not_placed[c] = f"blocked by unscheduled backlog: {', '.join(sorted(blockers))}"
             elif c in model.offerings and not model.offerings[c]:
                 if c in model.recovery.pending:
-                    retake_term = model.recovery.failed[c] + 2
-                    not_placed[c] = f"no available summer repeat or regular repeat in semester {retake_term}"
+                    not_placed[c] = "no available summer recovery or confirmed regular offering"
                 else:
                     not_placed[c] = "no regular offering within the planning horizon"
             elif c in model.blocked:
                 not_placed[c] = model.blocked[c]
             else:
-                not_placed[c] = (
-                    "could not be fitted with the institute's credit, hour and prerequisite rules"
-                    if g in dropped
-                    else excluded.get(c, "not plannable")
-                )
+                reason = _requirement_conflict(g, blocking_rules, rules)
+                not_placed[c] = (f"This course is still required. The planner could not fit it under {reason}."
+                                 if reason else excluded.get(c, "This course is still required. No placement fits."))
     slots = {}
     for slot, opts in req.slots.items():
         pick = [c for c in opts if c in placed]
@@ -556,14 +786,138 @@ def _programme_report(model: _Model, plan, excluded, dropped, kg, summer_repeats
             not_placed[slot] = f"blocked by unscheduled backlog: {', '.join(sorted(blockers))}"
         elif slot in model.blocked:
             not_placed[slot] = model.blocked[slot]
-        elif f"PROGRAMME_SLOT_{slot}" in dropped:
-            not_placed[slot] = "could not be fitted with the institute's credit, hour and prerequisite rules"
         else:
-            not_placed[slot] = "no option can be planned"
-    return {
+            reason = _requirement_conflict(f"PROGRAMME_SLOT_{slot}", blocking_rules, rules)
+            not_placed[slot] = (f"This slot is still required. No eligible option fits under {reason}."
+                                if reason else "This slot is still required. No eligible option can be scheduled.")
+    tentative = (
+        sorted(c for c in placed if c in kg.courses and _is_tentative_elective(kg.courses[c], profile))
+        if profile is not None else []
+    )
+    out = {
         "required": sorted(req.cores),
         "slots": slots,
         "not_placed": not_placed,
         "backlog_cores": req.backlog_cores,
         "missed_slots": req.missed_slots,
     }
+    load_warnings = {}
+    if profile is not None:
+        planned_anywhere = {c for cs in plan.values() for c in cs}
+        for s, cs in sorted(plan.items()):
+            if not cs:
+                continue
+            approved_minor = profile.approved_minor_additions.get(s, {})
+            approved_overload = profile.approved_overloads.get(s)
+            normal_courses = [c for c in cs if c not in approved_minor and c != approved_overload
+                              and c not in model.recovery.dd_improvements]
+            if not normal_courses:
+                continue
+            fx_cr = 0.0 if (rules or {}).get("planned_load_only") else fixed_load(
+                kg, profile.completed_courses, s,
+                planned_anywhere | model.recovery.affected.keys() | summer_repeats.keys(),
+            )[0]
+            normal_credits = fx_cr + sum(
+                0.0 if kg.courses[c].course_type == "EAA" else kg.courses[c].credits
+                for c in normal_courses if c in kg.courses
+            )
+            if normal_credits < MIN_CREDITS_PER_SEM:
+                load_warnings[s] = (
+                    f"Normal registration load is {normal_credits:g} credits, below the normal "
+                    f"{MIN_CREDITS_PER_SEM:g}-credit minimum."
+                )
+    if tentative:
+        out["tentative_electives"] = tentative
+    if load_warnings:
+        out["load_warnings"] = load_warnings
+    if profile is not None:
+        if model.econ_pool is not None:
+            completed = profile.completed_courses.keys() & model.econ_pool
+            planned = {
+                c for term in ECON_ELECTIVE_TERMS for c in plan.get(term, ())
+                if c in model.econ_pool and c not in profile.approved_minor_additions.get(term, {})
+            }
+            remaining = max(0, ECON_ELECTIVE_MIN_COURSES - len(completed | planned))
+            out["economics_electives"] = {
+                "track": profile.econ_specialization_track,
+                "required": ECON_ELECTIVE_MIN_COURSES,
+                "completed": sorted(completed),
+                "planned": sorted(planned),
+                "remaining": remaining,
+            }
+            if remaining:
+                not_placed["economics_electives"] = f"{remaining} qualifying Economics electives could not be scheduled"
+        if (6 in plan or 7 in plan) and not profile.summer_internship_completed:
+            out["summer_internship"] = {
+                "timing": "between semesters 6 and 7",
+                "duration_note": "at least 60 days (8 weeks); exact days vs weeks needs clarification",
+            }
+        if profile.approved_sem7_internship:
+            out["sem7_internship"] = {
+                "online_electives": [c for c in plan.get(7, []) if c in profile.internship_online_slots],
+                "remaining_courses_terms": {
+                    c: s for s, cs in sorted(plan.items()) for c in cs
+                    if s != 7 and c in kg.courses and kg.courses[c].semester == 7
+                },
+            }
+        req_credits = (
+            profile.required_graduation_credits
+            if profile.required_graduation_credits is not None
+            else programme_total_credits(profile.programme)
+        )
+        earned_major = sum(
+            kg.courses[c].credits for c in profile.completed_courses
+            if c in kg.courses and kg.courses[c].course_type != "EAA"
+        )
+        planned_major = sum(
+            kg.courses[c].credits
+            for s, cs in plan.items() for c in cs
+            if c in kg.courses and kg.courses[c].course_type != "EAA"
+            and c not in profile.completed_courses
+            and c not in profile.approved_minor_additions.get(s, {})
+        )
+        eaa_pending = sorted(
+            c.code for c in kg.courses.values()
+            if c.course_type == "EAA" and c.code not in profile.completed_courses and c.code not in placed
+        )
+        grad = {
+            "required_credits": req_credits,
+            "earned_and_planned_major_credits": round(earned_major + planned_major, 2),
+            "credits_met": (earned_major + planned_major >= req_credits) if req_credits is not None else None,
+            "non_credit_pending": eaa_pending,
+        }
+        if req_credits == 168.0:
+            grad["credit_discrepancy_note"] = "Published curriculum requires 168 credits (O §7.2 cites 166–167)."
+        rec = profile.academic_records
+        clearance_pending = []
+        if rec.dues_cleared is False:
+            clearance_pending.append("dues clearance")
+        if rec.disciplinary_resolved is False:
+            clearance_pending.append("disciplinary resolution")
+        if rec.board_approved is False:
+            clearance_pending.append("Board approval")
+        if clearance_pending:
+            grad["clearance_pending"] = clearance_pending
+        out["graduation"] = grad
+
+        pending_records = []
+        if rec.registration_cleared is False:
+            pending_records.append("registration clearance pending (Faculty Advisor / dues / advances)")
+        if rec.add_drop_open is False:
+            pending_records.append("add/drop deadline closed; changes require advisor concurrence")
+        if rec.attendance_debarred_courses:
+            pending_records.append(
+                f"attendance below 75% (debarred): {', '.join(sorted(rec.attendance_debarred_courses))}"
+            )
+        if rec.pending_grade_changes:
+            pending_records.append(
+                f"pending grade conversion or unrecorded supplementary pass: {', '.join(sorted(rec.pending_grade_changes))}"
+            )
+        if profile.cgpa_known and profile.cgpa < MIN_CPI and rec.dapc_iapc_continuation_approved is not True:
+            pending_records.append("CPI below 5.00: DAPC recommendation and IAPC approval pending")
+        if pending_records or clearance_pending:
+            out["academic_records"] = {
+                "pending": pending_records + [f"graduation {item} pending" for item in clearance_pending],
+                "conditional_courses": model.recovery.conditional_courses(plan),
+            }
+    return out
