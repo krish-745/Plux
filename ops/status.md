@@ -12,6 +12,7 @@ The one live snapshot of where we are. Agents update it in place when a number o
 ## 4 Dec: what landed today
 
 On the base (`wbs/6.4-unified-backend`), and on main through this release:
+- base 72bc3330: bank v52/v53 merged (tech-1's recut + T125 questions, release rebuilt; see reports/BANK-V53.md).
 - T225 tool cap: done (74ae3d47).
 - T228 Plux retrieval and memory: done (68aed5e5).
 - T151 cut-over switch: done (45f2a7e3). `PLUX_CUTOVER` is on in compose, so the web app talks to the agent.
