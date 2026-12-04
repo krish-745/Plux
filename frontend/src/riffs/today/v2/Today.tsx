@@ -49,6 +49,7 @@ import { Waiting, Week } from './Rows'
 import { KIND, SCENARIOS, WEEK_CARDS, type Scenario } from './data'
 import { act, cardDone, dayDone, dealt, stepOf, today } from './state'
 import { AGENT_AT, hurry, restart, stage } from './stage'
+import { placeSeen } from '@/base/placeNav'
 import { useSnap } from './snap'
 
 /** The wheel's cards, the one at the top first: the step (the warm-up on a comeback), then the deck in its order. */
@@ -126,6 +127,8 @@ export default function Today() {
     first.current = false
     if (url.sc) act.scenario(url.sc)
     restart()
+    /* back on Today after visiting elsewhere: no opening, the deck is simply there (placeNav.ts) */
+    if (placeSeen('today')) stage.played = true
   }
   useDials(true)
   useEffect(() => {

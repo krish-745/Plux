@@ -6,7 +6,8 @@ import Icon from './Icon'
 import Logo from './Logo'
 import { GlassBadge } from './glass'
 import { logo } from './logoStore'
-import TabBar, { MVP_TABS } from './TabBar'
+import TabBar, { MVP_TABS, placeHref } from './TabBar'
+import { goPlace } from './placeNav'
 import { cx } from './cx'
 import { journey, multiplier, nextMultiplier, persona } from './journey'
 import type { MoodId } from './moods'
@@ -187,7 +188,7 @@ export default function TopBar({ screen }: { screen: string }) {
       const typing = field || (e.target as HTMLElement).isContentEditable
       /* NAV-06: 1 to 6 jump between places. Never with a modifier (Cmd+1 switches browser tabs), never while typing. */
       if (mvp && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && /^[1-6]$/.test(e.key)) {
-        location.hash = MVP_TABS[Number(e.key) - 1]!.id
+        goPlace(placeHref(MVP_TABS[Number(e.key) - 1]!.id), 'key')
         return
       }
       if (e.key === '/' && !field) {
