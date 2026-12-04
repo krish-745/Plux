@@ -5,6 +5,7 @@ import Guide, { type GuideHandle } from './Guide'
 import Icon from './Icon'
 import Logo from './Logo'
 import { GlassBadge } from './glass'
+import { gatherPage } from './glass/glass-gather'
 import { logo } from './logoStore'
 import TabBar, { MVP_TABS, placeHref } from './TabBar'
 import { goPlace } from './placeNav'
@@ -113,6 +114,12 @@ export default function TopBar({ screen }: { screen: string }) {
     const fromText = sel && subjectOfText(sel)
     if (fromText) dock.subject = fromText
     setTray(false)
+    /* On /mvp the kit's ripple, the one a toast lands with, runs out of the bar as it opens. The bar stays live through it. */
+    const bar = input.current?.closest('form')
+    if (mvp && !live.current.open && bar) {
+      const box = bar.getBoundingClientRect()
+      gatherPage({ x: box.left + box.width / 2, y: box.top + box.height / 2 }, { span: Math.max(innerWidth, innerHeight), keep: bar })
+    }
     setOpen(true)
     setFocusN((n) => n + 1)
   }

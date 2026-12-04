@@ -13,11 +13,16 @@
 .fa-tray-btn:active { transform: none; }
 .fa-tray-btn:active svg { scale: 0.92; transition-duration: var(--m-press); }
 .fa-tray-btn:focus-visible, .fa-ask:focus-visible { outline: var(--ring-w) solid var(--ring, var(--brand-amber)); outline-offset: var(--ring-gap); }
-/* One solid surface. The matte look has no blur, so a see-through bar showed the page under it (a card read as a light
-   column through the open prompt). At rest and open the bar is solid ground; its chips too. */
-.navp-bar:has(> .fa-dock-rest) { background: color-mix(in oklab, var(--ground) 93%, var(--paper) 7%); }
-.navp-bar:has(> .fa-dock-rest).open { background: color-mix(in oklab, var(--ground) 95%, var(--paper) 5%); }
-.navp:has(.fa-dock-rest) .ask-chips button { background: color-mix(in oklab, var(--ground) 90%, var(--paper) 10%); }
+/* Glass the whole way. The page under the bar is blurred hard enough that a card behind it reads as light, not as a
+   shape (the reason it was once solid); a lit top edge and a soft drop give it its thickness. Its chips match. */
+.navp-bar:has(> .fa-dock-rest), .navp:has(.fa-dock-rest) .ask-chips button {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03)), rgb(var(--ground-rgb) / 0.42);
+  border-color: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16), inset 0 -1px 0 rgb(255 255 255 / 0.04), 0 10px 30px -8px rgb(0 0 0 / 0.45);
+  -webkit-backdrop-filter: blur(28px) saturate(1.7); backdrop-filter: blur(28px) saturate(1.7);
+  transition: background-color var(--m-hover) var(--m-out), border-color var(--m-hover) var(--m-out), box-shadow var(--m-hover) var(--m-out);
+}
+.navp-bar:has(> .fa-dock-rest).open { background: linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.02)), rgb(var(--ground-rgb) / 0.5); }
 /* The glow lives on one layer from press to open (over the fill, under the content), so it never jumps between them. */
 .navp-bar:has(> .fa-dock-rest)::before { z-index: 0; }
 .navp-bar:has(> .fa-dock-rest) > :is(.field, .tool, .end) { position: relative; z-index: 1; }
@@ -28,7 +33,10 @@
 @media (hover: hover) and (pointer: fine) {
   .fa-tray-btn:hover { color: var(--icon-on); background: var(--glass-on); }
   .fa-tray-btn:hover svg { scale: 1.08; }
-  .fa-ask:hover { color: var(--text); background: var(--glass-on); }
+  /* Hover lifts the glass itself, a brighter rim and sheen over the whole capsule, not a gray pad inside it. */
+  .fa-ask:hover { color: var(--text); }
+  .navp-bar:has(> .fa-dock-rest):not(.open):hover { background: linear-gradient(180deg, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.05)), rgb(var(--ground-rgb) / 0.36); border-color: rgb(255 255 255 / 0.22); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.26), inset 0 -1px 0 rgb(255 255 255 / 0.06), 0 14px 36px -8px rgb(0 0 0 / 0.5); }
+  .fa-tray-btn:hover { background: rgb(255 255 255 / 0.08); }
 }
 
 /* What's selected, at the start of the dock's chips (NAV-02). */

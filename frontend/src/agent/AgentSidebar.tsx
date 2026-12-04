@@ -3,14 +3,20 @@
  * A prompt sent from the dock flies into it; Plux answers in the conversation and acts on the surface (opens the
  * place, points at what it changed), and a tool card names what it did, with Undo. Esc or the close control hands the
  * space back. Not in the PRD yet: it's the dock's answer in place (PROF-03, NAV-02) moved to the side.
+ *
+ * Drawn with the chat layer (src/base/chat, assistant-ui): its bubbles, its reply action bar, its tool box, its
+ * composer and send key, its follow-the-end and jump-to-latest. agent.ts stays the store; assistant-ui only renders it.
  */
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { AssistantRuntimeProvider, ComposerPrimitive, MessagePrimitive, ThreadPrimitive, useAui, useExternalStoreRuntime, type FeedbackAdapter, type ThreadMessageLike, type ToolCallMessagePartProps } from '@assistant-ui/react'
 import Icon, { MascotIcon } from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
+import { JumpToLatest, LineBand, ReplyActions, SendKey, ToolBox, ToolRow, UserMessage } from '@/base/chat'
 import { TurnBody } from '@/mvp/DockReply'
 import { SUBJECT_WORD, dock } from '@/mvp/dock'
-import { agent, ask, clearAgent, closeAgent, dropOffRecord, launchedFrom, perform, point, undoTurn, type AgentTurn } from './agent'
+import { agent, ask, clearAgent, closeAgent, dropOffRecord, launchedFrom, perform, point, retryTurn, stopTurn, undoTurn, type AgentTurn } from './agent'
+import { elapsedLabel } from './follow'
 import { OffRecord } from '@/mvp/DockMore'
 import { Beam, useReducedMotion } from './fx'
 import { findOnSurface } from './spot'
@@ -19,44 +25,58 @@ import { findOnSurface } from './spot'
 const DOING_MS = 640
 const ARRIVE_MS = 620
 
+/** One turn becomes a pair: the student's line, and Plux's reply as one part that draws the turn (TurnPart). */
+type Msg = { id: string; at: AgentTurn; role: 'user' | 'assistant' }
+const toThread = (m: Msg, rated?: 'positive' | 'negative'): ThreadMessageLike => ({
+  id: m.id,
+  role: m.role,
+  ...(rated ? { metadata: { submittedFeedback: { type: rated } } } : {}),
+  content:
+    m.role === 'user'
+      ? [{ type: 'text', text: m.at.about ? `${m.at.q}\n${SUBJECT_WORD[m.at.about.kind]}: ${m.at.about.label}` : m.at.q }]
+      : [{ type: 'tool-call', toolCallId: `${m.at.id}-turn`, toolName: 'agent-turn', args: { id: m.at.id }, argsText: '', result: m.at.seen ? { ok: true } : undefined }]
+})
+
 export default function AgentSidebar() {
   useTrack(agent, dock)
-  const log = useRef<HTMLOListElement>(null)
-  const field = useRef<HTMLTextAreaElement>(null)
-  const [draft, setDraft] = useState('')
+  const n = agent.turns.length
+  const last = agent.turns[n - 1]
+  const busy = agent.working
+  const msgs = useMemo<Msg[]>(() => agent.turns.flatMap((at) => [{ id: `${at.id}-q`, at, role: 'user' as const }, { id: `${at.id}-a`, at, role: 'assistant' as const }]), [agent.turns, n]) // eslint-disable-line react-hooks/exhaustive-deps
+  const [rated, setRated] = useState<Record<string, 'positive' | 'negative'>>({})
+  const feedback = useRef<FeedbackAdapter>({ submit: () => {} })
+  feedback.current.submit = ({ message, type }) => setRated((r) => ({ ...r, [message.id]: type }))
+  const box = useRef<HTMLDivElement>(null)
+
+  const runtime = useExternalStoreRuntime<Msg>({
+    messages: msgs,
+    isRunning: busy && !!last && !last.seen,
+    convertMessage: (m) => toThread(m, rated[m.id]),
+    adapters: { feedback: feedback.current },
+    onNew: async (m) => {
+      const t = m.content.map((c) => (c.type === 'text' ? c.text : '')).join('').trim()
+      if (!t) return
+      launchedFrom(box.current?.getBoundingClientRect() ?? null)
+      ask(t)
+    },
+    onCancel: async () => {
+      if (last) stopTurn(last.id)
+    }
+  })
 
   /* Esc hands the space back, unless something is half typed. */
   useEffect(() => {
     const k = (e: KeyboardEvent) => {
-      if (!agent.open || agent.talk) return
-      if (e.key === 'Escape' && !(e.target === field.current && draft.trim())) {
-        e.stopPropagation()
-        closeAgent()
-      }
+      if (!agent.open || agent.talk || e.key !== 'Escape') return
+      const t = e.target as HTMLTextAreaElement | null
+      if (t?.id === 'ag-input' && t.value.trim()) return
+      e.stopPropagation()
+      closeAgent()
     }
     addEventListener('keydown', k, { capture: true })
     return () => removeEventListener('keydown', k, { capture: true })
-  }, [draft])
+  }, [])
 
-  /* The newest turn stays in view. */
-  const n = agent.turns.length
-  useEffect(() => {
-    const el = log.current
-    if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' })
-  }, [n])
-  /* Opening puts the cursor in the field, so the next turn is one keystroke away. */
-  useEffect(() => {
-    if (agent.open) window.setTimeout(() => field.current?.focus({ preventScroll: true }), 120)
-  }, [agent.open])
-
-  function send() {
-    if (!draft.trim()) return
-    launchedFrom(field.current?.getBoundingClientRect() ?? null)
-    ask(draft)
-    setDraft('')
-  }
-
-  const busy = agent.working
   return (
     <aside className={cx('ag-side', { open: agent.open })} inert={!agent.open} aria-label="Plux" data-dock-keep="">
       <header className="ag-head">
@@ -64,7 +84,7 @@ export default function AgentSidebar() {
           <MascotIcon size={30} className="ag-face" />
           <b>Plux</b>
           <small className="ag-state" role="status">
-            {busy ? 'On it' : ''}
+            {busy && last ? <Waiting since={last.started} /> : ''}
           </small>
         </span>
         <button type="button" className={cx('ag-icon', { on: dock.offRecord })} style={{ '--i': 0 } as CSSProperties} aria-label={dock.offRecord ? 'Off the record' : 'Go off the record'} aria-pressed={dock.offRecord} data-tip={dock.offRecord ? 'Off the record' : 'Go off the record'} onClick={() => (dock.offRecord ? ((dock.offRecord = false), dropOffRecord()) : (dock.offRecord = true))}>
@@ -79,76 +99,102 @@ export default function AgentSidebar() {
       </header>
 
       <OffRecord onBack={dropOffRecord} />
-      <ol className="ag-log" ref={log} aria-live="polite">
-        {n === 0 && (
-          <li className="ag-empty">
-            <p>Ask about anything on the page. I’ll open the place and show you what I changed.</p>
-          </li>
-        )}
-        {agent.turns.map((t, i) => (
-          <TurnItem key={t.id} at={t} newest={i === n - 1} onAsk={(x) => (setDraft(x), field.current?.focus())} />
-        ))}
-      </ol>
-
-      <form
-        className="ag-compose"
-        onSubmit={(e) => {
-          e.preventDefault()
-          send()
-        }}
-      >
-        {dock.subject && (
-          <span className="fa-subject ag-subject">
-            <small>{SUBJECT_WORD[dock.subject.kind]}</small> {dock.subject.label}
-            <button type="button" aria-label="Clear what’s selected" onClick={() => (dock.subject = null)}>
-              <Icon name="close" size={12} />
-            </button>
-          </span>
-        )}
-        <Beam active={busy} size="md" strength={0.9} className="ag-field-beam">
-          <div className="ag-field">
-            <label className="mv-sr" htmlFor="ag-input">
-              Ask Plux
-            </label>
-            <textarea
-              id="ag-input"
-              ref={field}
-              rows={1}
-              value={draft}
-              placeholder={n ? 'Reply to Plux' : 'What do you need help with?'}
-              onChange={(e) => setDraft(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                  e.preventDefault()
-                  send()
-                }
-              }}
-            />
-            <button type="button" className="ag-icon ag-talk" aria-label="Talk" data-tip="Talk" onClick={() => (agent.talk = true)}>
-              <Icon name="mic" bold size={20} />
-            </button>
-            <button type="submit" className={cx('round send ag-send', { off: !draft.trim() })} aria-label="Send" disabled={!draft.trim()}>
-              <Icon name="send" size={18} />
-            </button>
+      <AssistantRuntimeProvider runtime={runtime}>
+        <ThreadPrimitive.Root className="cht ag-cht">
+          <ThreadPrimitive.Viewport className="cht-log" aria-label="Conversation with Plux">
+            <ThreadPrimitive.Empty>
+              <p className="cht-empty">Ask about anything on the page. I’ll open the place and show you what I changed.</p>
+            </ThreadPrimitive.Empty>
+            <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage }} />
+            <LineBand />
+            <JumpToLatest />
+          </ThreadPrimitive.Viewport>
+          <div className="cht-foot-area">
+            {dock.subject && (
+              <span className="fa-subject ag-subject">
+                <small>{SUBJECT_WORD[dock.subject.kind]}</small> {dock.subject.label}
+                <button type="button" aria-label="Clear what’s selected" onClick={() => (dock.subject = null)}>
+                  <Icon name="close" size={12} />
+                </button>
+              </span>
+            )}
+            <Beam active={busy} size="md" strength={0.9} className="ag-field-beam">
+              <div ref={box} className="cht-dock">
+                <div className="cht-layer">
+                  <Compose first={!n} />
+                </div>
+              </div>
+            </Beam>
           </div>
-        </Beam>
-      </form>
+        </ThreadPrimitive.Root>
+      </AssistantRuntimeProvider>
     </aside>
   )
 }
 
-/** One turn: the student's words, what Plux did on the surface, then its answer. */
-function TurnItem({ at, newest, onAsk }: { at: AgentTurn; newest: boolean; onAsk: (x: string) => void }) {
+/** The chat layer's composer: words, then a bar with Talk and the send key (Stop while Plux works on the newest turn). */
+function Compose({ first }: { first: boolean }) {
+  const aui = useAui()
+  const field = useRef<HTMLTextAreaElement>(null)
+  useTrack(agent)
+  /* Opening puts the cursor in the field, so the next turn is one keystroke away. */
+  useEffect(() => {
+    if (agent.open) window.setTimeout(() => field.current?.focus({ preventScroll: true }), 120)
+  }, [agent.open]) // eslint-disable-line react-hooks/exhaustive-deps
+  /* A suggestion inside a reply ("Ask: …") drops its words into the field to edit before sending. */
+  useEffect(() => {
+    drafter.set = (x: string) => (aui.composer().setText(x), field.current?.focus())
+    return () => void (drafter.set = () => {})
+  }, [aui])
+  const placeholder = first ? 'What do you need help with?' : 'Reply to Plux'
+  return (
+    <ComposerPrimitive.Root className="cht-compose">
+      <label className="mv-sr" htmlFor="ag-input">
+        Ask Plux
+      </label>
+      <ComposerPrimitive.Input ref={field} id="ag-input" className="cht-input-text" placeholder={placeholder} rows={1} autoFocus={false} />
+      <div className="cht-bar">
+        <span className="cht-bar-note" />
+        <button type="button" className="cht-icon" aria-label="Talk" data-tip="Talk" onClick={() => (agent.talk = true)}>
+          <Icon name="mic" size={18} />
+        </button>
+        <SendKey />
+      </div>
+    </ComposerPrimitive.Root>
+  )
+}
+const drafter = { set: (_x: string) => {} }
+
+/** Plux's side: the turn, then the chat layer's action bar (only under the newest reply; right-click for an older one). */
+function AssistantMessage() {
+  return (
+    <MessagePrimitive.Root className="cht-msg cht-a">
+      <div className="cht-a-body">
+        <MessagePrimitive.Parts components={{ tools: { by_name: { 'agent-turn': TurnPart } } }} />
+        <ReplyActions />
+      </div>
+    </MessagePrimitive.Root>
+  )
+}
+
+/** One turn's reply: what Plux did on the surface (the chat layer's tool box), then its answer. */
+function TurnPart({ args }: ToolCallMessagePartProps<{ id: string }, unknown>) {
+  useTrack(agent)
+  const at = agent.turns.find((x) => x.id === args.id)
+  return at ? <TurnItem at={at} newest={at === agent.turns.at(-1)} /> : null
+}
+
+function TurnItem({ at, newest }: { at: AgentTurn; newest: boolean }) {
   const reduced = useReducedMotion()
-  const q = useRef<HTMLParagraphElement>(null)
+  const me = useRef<HTMLDivElement>(null)
   const [phase, setPhase] = useState<'doing' | 'done'>(() => (at.seen || !at.act ? 'done' : 'doing'))
   /* It still sends "seen" after the first paint, so a turn streams once and never again. */
   const [still] = useState(at.seen)
 
-  /* The prompt flies from where it was typed into its place in the conversation. */
+  /* The prompt flies from where it was typed into its bubble in the conversation. */
   useLayoutEffect(() => {
     const from = agent.from
-    const el = q.current
+    const el = me.current?.closest('.cht-msg')?.previousElementSibling?.querySelector<HTMLElement>('.cht-bubble')
     if (!newest || at.seen || !from || !el || reduced) return
     launchedFrom(null)
     const to = el.getBoundingClientRect()
@@ -158,17 +204,18 @@ function TurnItem({ at, newest, onAsk }: { at: AgentTurn; newest: boolean; onAsk
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  /* Plux acts: the tool card says what it's doing, the surface moves, then it points at what changed. */
+  /* Plux acts: the tool row says what it's doing, the surface moves, then it points at what changed. */
   useEffect(() => {
     if (at.seen) return
     const timers: number[] = []
     if (!at.act) {
-      timers.push(window.setTimeout(() => ((agent.working = false), (at.seen = true)), 900))
+      timers.push(window.setTimeout(() => !at.stopped && ((agent.working = false), (at.seen = true)), 900))
     } else {
       const act = at.act
       timers.push(
-        window.setTimeout(() => perform(act), DOING_MS),
+        window.setTimeout(() => !at.stopped && perform(act), DOING_MS),
         window.setTimeout(() => {
+          if (at.stopped) return
           const el = act.needle ? findOnSurface(act.needle) : null
           point(el)
           setPhase('done')
@@ -182,46 +229,51 @@ function TurnItem({ at, newest, onAsk }: { at: AgentTurn; newest: boolean; onAsk
   }, [])
 
   return (
-    <li className={cx('ag-turn', { undone: at.undone })}>
-      <p className="ag-q" ref={q}>
-        {at.q}
-        {at.about && (
-          <small className="ag-about">
-            {SUBJECT_WORD[at.about.kind]}: {at.about.label}
-          </small>
-        )}
-      </p>
-      <div className="ag-a">
-        <MascotIcon size={22} className="ag-a-face" />
-        <div className="ag-a-body">
-          {at.act && <ToolCard at={at} phase={phase} />}
-          {at.t.kind !== 'captured' && <TurnBody t={at.t} still={still} onAsk={onAsk} onSurface={!!at.act} />}
-        </div>
-      </div>
-    </li>
+    <div ref={me} className={cx('ag-turn', { undone: at.undone })}>
+      {at.act && <ActRow at={at} phase={phase} />}
+      {at.t.kind !== 'captured' && <TurnBody t={at.t} still={still} halt={!!at.stopped} onAsk={(x) => drafter.set(x)} onSurface={!!at.act} />}
+    </div>
   )
 }
 
-/** What Plux did on the surface, named, with Undo (and Open, to go back to it after looking elsewhere). */
-function ToolCard({ at, phase }: { at: AgentTurn; phase: 'doing' | 'done' }) {
+/** What Plux did on the surface, as the chat layer's tool box: named, with Undo and Show me (or Try again once stopped). */
+function ActRow({ at, phase }: { at: AgentTurn; phase: 'doing' | 'done' }) {
   const act = at.act!
   const icon = act.kind === 'file' ? 'notes' : act.kind === 'draft' ? 'list' : 'chevron'
+  const running = phase === 'doing' && !at.stopped
+  const label = at.stopped ? 'Stopped. Nothing moved.' : at.undone ? 'Taken back.' : running ? act.doing : act.done
+  const actions = at.stopped ? (
+    <button type="button" className="pill small ghosted" onClick={() => retryTurn(at.id)}>
+      Try again
+    </button>
+  ) : phase === 'done' && !at.undone ? (
+    <>
+      <button type="button" className="pill small ghosted" onClick={() => undoTurn(at.id)}>
+        Undo
+      </button>
+      <a className="pill small ghosted" href={`#${act.href}`} onClick={() => window.setTimeout(() => point(act.needle ? findOnSurface(act.needle) : null), ARRIVE_MS)}>
+        Show me
+      </a>
+    </>
+  ) : undefined
   return (
-    <div className={cx('ag-tool', `is-${phase}`, { undone: at.undone })} role="status">
-      <span className="ag-tool-mark" aria-hidden="true">
-        {phase === 'doing' ? <span className="ui-status" data-state="working" /> : <Icon name={at.undone ? 'undo' : icon} size={16} />}
-      </span>
-      <span className="ag-tool-text">{at.undone ? 'Taken back.' : phase === 'doing' ? act.doing : act.done}</span>
-      {phase === 'done' && !at.undone && (
-        <span className="ag-tool-acts">
-          <button type="button" className="pill small ghosted" onClick={() => undoTurn(at.id)}>
-            Undo
-          </button>
-          <a className="pill small ghosted" href={`#${act.href}`} onClick={() => window.setTimeout(() => point(act.needle ? findOnSurface(act.needle) : null), ARRIVE_MS)}>
-            Show me
-          </a>
-        </span>
-      )}
-    </div>
+    <ToolBox icons={[at.stopped ? 'pause' : at.undone ? 'undo' : icon]} title={running ? 'Working on the page' : 'Did on the page'} shine={running} open>
+      <ToolRow icon={at.stopped ? 'pause' : at.undone ? 'undo' : icon} label={label} state={running ? 'run' : at.stopped || at.undone ? 'denied' : 'done'} actions={actions} plain />
+    </ToolBox>
+  )
+}
+
+/** "On it", then from 4 s how long it has been: read off the clock (performance.now()), the interval only says when to look. */
+function Waiting({ since }: { since: number }) {
+  const [, tick] = useState(0)
+  useEffect(() => {
+    const id = window.setInterval(() => tick((x) => x + 1), 500)
+    return () => clearInterval(id)
+  }, [])
+  const e = elapsedLabel(performance.now() - since)
+  return (
+    <>
+      On it{e && <span className="ag-elapsed"> · {e}</span>}
+    </>
   )
 }
