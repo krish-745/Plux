@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import LearnBoard from '@/base/LearnBoard'
 import { journey } from '@/base/journey'
@@ -9,6 +9,7 @@ import { isSaved } from '@/mvp/notebook'
 import { strengthOf, verdict } from './arc'
 import LessonsScreen from './LessonsScreen'
 import { STOCK } from './stock'
+import { componentOf } from './components'
 
 beforeEach(() => {
   sessionStorage.setItem('funda-board-intro', '1')
@@ -168,6 +169,43 @@ describe('a lesson runs on the original Board', () => {
     expect(panel.querySelector('.cht-msg.cht-u')?.textContent).toContain(`What is ${label} here?`)
     expect(panel.querySelector('.cht-cite')?.getAttribute('aria-label')).toBe(`Source 1: ${STOCK.find((s) => s.card === 'bst')!.title}`)
     expect(document.querySelector('.mv-scene .sb-node.mark')).toBeTruthy()
+  }, 30000)
+})
+
+describe('Make me notes beside the lesson (NAV-05, NB-09)', () => {
+  const openNotes = async (card: string) => {
+    render(
+      <Mvp.Provider value>
+        <LearnBoard card={card} />
+      </Mvp.Provider>
+    )
+    await run(30000)
+    /* Miss the opening check (the notes pane stays shut while a check is answered alone), with a wrong answer the
+       component itself names. */
+    const sc = STOCK.find((x) => x.card === card)!
+    const c = componentOf<unknown>(sc.kind)
+    const ask = sc.beats.find((x) => x.ask)!.ask!
+    const wrong = c.options(sc.data as never, ask).find((o) => o.id !== c.answer(sc.data as never, ask))!
+    await click(wrong.label)
+    await run(1500)
+    await act(async () => void fireEvent.click(screen.getByRole('button', { name: 'Words and notes' })))
+    return screen.getByRole('region', { name: 'Make me notes' })
+  }
+  it('drafts from the class notes only, every line cited, and Keep files them; Not now files nothing', async () => {
+    const pane = await openNotes('bst')
+    await act(async () => void fireEvent.click(within(pane).getByRole('button', { name: /Make me notes/ })))
+    expect(pane.querySelector('.cht-cite')).toBeTruthy()
+    await act(async () => void fireEvent.click(within(pane).getByRole('button', { name: 'Not now' })))
+    expect(isSaved('notes-cn-ds-11')).toBe(false)
+    await act(async () => void fireEvent.click(within(pane).getByRole('button', { name: /Make me notes/ })))
+    await act(async () => void fireEvent.click(within(pane).getByRole('button', { name: 'Keep in Notebook' })))
+    expect(isSaved('notes-cn-ds-11')).toBe(true)
+    expect(within(pane).getByText(/in the Notebook/)).toBeTruthy()
+  }, 30000)
+  it('a topic with no class notes says so, and offers nothing made up', async () => {
+    const pane = await openNotes('sql')
+    expect(within(pane).getByText(/No class notes for this topic yet/)).toBeTruthy()
+    expect(within(pane).queryByRole('button', { name: /Make me notes/ })).toBeNull()
   }, 30000)
 })
 

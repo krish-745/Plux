@@ -22,7 +22,7 @@ import { useMvp } from '@/mvp/edition'
 import { GlassBadge, GlassDialog, GlassDialogContent, GlassDialogClose, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle, toast } from '@/base/glass'
 import { SideSheet } from './Sheet'
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@ui-sdk/react/progress'
-import { AssistantMessage, ContextChips, SendKey, ThreadList, UserMessage, type Source, type ThreadInfo } from '@/base/chat'
+import { AssistantMessage, CitedText, ContextChips, SendKey, SourceList, ThreadList, UserMessage, type Source, type ThreadInfo } from '@/base/chat'
 import ProvenReveal from '@/mvp/ProvenReveal'
 import { add, log, record } from '@/mvp/log'
 import { evidenceFor, meetsBar, record as recordEvidence } from '@/mvp/evidence'
@@ -35,7 +35,7 @@ import { missStart, stampFor, type Stamp } from '@/scenes/arc'
 import { isCached, loadScene, prewarm, type Generate, type Loaded, type LoadStep } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
 import { gradeSayBack } from '@/scenes/validate'
-import { isSaved, notebook, saveLine, saveScene } from '@/mvp/notebook'
+import { SOURCES, acceptNotes, declineNotes, draftNotes, isSaved, makeNotes, notebook, notes, saveLine, saveScene } from '@/mvp/notebook'
 import { collect } from '@/mvp/economy'
 import { useTrack } from './store'
 
@@ -2142,8 +2142,14 @@ export default function LearnBoard({ card }: { card?: string }) {
               ))}
             </>
           )}
-          <h4>From the class notes</h4>
-          <p className="muted">Unit 3, section 2: search trees. Came up in 4 of the last 5 papers.</p>
+          {mvp && S.scene && b.X.loaded ? (
+            <MakeNotes card={b.X.loaded.scene.card} />
+          ) : (
+            <>
+              <h4>From the class notes</h4>
+              <p className="muted">Unit 3, section 2: search trees. Came up in 4 of the last 5 papers.</p>
+            </>
+          )}
         </aside>
 
         {mvp && <TopicsSheet b={b} />}
@@ -2304,6 +2310,56 @@ function FlagDialog({ b }: { b: Board }) {
         </GlassDialogFooter>
       </GlassDialogContent>
     </GlassDialog>
+  )
+}
+
+/** Which notebook skill a Board card's class notes are filed under (the course graph's tag). */
+const NOTES_SKILL: Record<string, string> = { bst: 'BST insert' }
+
+/** NAV-05, NB-09, R-186: Make me notes, beside the lesson. Plux drafts from the student's class notes only (the
+ *  Notebook's own draft), every line cited with the kit's citation; Keep files them under the skill, Not now files
+ *  nothing. A topic with no class notes says so. */
+function MakeNotes({ card }: { card: string }) {
+  useTrack(notebook)
+  useTrack(notes)
+  const skill = NOTES_SKILL[card]
+  const part = skill ? draftNotes([skill])[0] : undefined
+  const lines = part?.lines ?? []
+  const sources: Source[] = lines.map((l, i) => ({ id: l.cite, n: i + 1, title: SOURCES[l.cite]!.title, snippet: SOURCES[l.cite]!.line, where: SOURCES[l.cite]!.label, kind: 'note' }))
+  const open = notes.draft?.parts.some((p) => p.skill === skill)
+  const kept = lines.length > 0 && lines.every((l) => isSaved(`notes-${l.cite}`))
+  return (
+    <section className="mv-make-notes" aria-label="Make me notes">
+      <h4>From your class notes</h4>
+      {!lines.length ? (
+        <p className="muted">No class notes for this topic yet. Add a page in Notebook and Plux can draft from it.</p>
+      ) : kept ? (
+        <p className="muted">
+          <Icon name="check" size={13} /> Your notes for this are in the Notebook.
+        </p>
+      ) : !open ? (
+        <button className="pill small ghosted" onClick={() => makeNotes(`Notes for ${skill}`, [skill!])}>
+          <Icon name="notes" size={14} /> Make me notes
+        </button>
+      ) : (
+        <>
+          <div className="mv-notes-draft">
+            {lines.map((l, i) => (
+              <CitedText key={l.cite} text={`${l.text} [${i + 1}]`} sources={sources} className="mv-notes-line" />
+            ))}
+          </div>
+          <SourceList sources={sources} />
+          <div className="mv-notes-acts">
+            <button className="pill small accent" onClick={() => acceptNotes()}>
+              Keep in Notebook
+            </button>
+            <button className="pill small ghosted" onClick={() => declineNotes()}>
+              Not now
+            </button>
+          </div>
+        </>
+      )}
+    </section>
   )
 }
 

@@ -1202,3 +1202,8 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
 /* Catch it? (R-224): Plux's own answer is the loudest choice, ringed; the rest sit back, opaque (filter, not opacity). */
 .mv-plant .pill { cursor: default; filter: saturate(0.6) brightness(0.72); }
 .mv-plant .pill.picked { filter: none; outline: 2px solid var(--brand-amber); outline-offset: 3px; }
+/* Words and notes on solid stock (matte); Make me notes: cited lines, their sources, then Keep or Not now. */
+[data-edition='mvp'] .drawer { background: var(--stock, rgb(var(--ground-rgb))); }
+.mv-make-notes { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.mv-notes-draft { display: flex; flex-direction: column; gap: 8px; color: var(--text); font-size: 14px; line-height: 20px; }
+.mv-notes-acts { display: flex; gap: 8px; }
