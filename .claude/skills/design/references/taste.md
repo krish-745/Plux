@@ -60,6 +60,8 @@ The product lead's corrections, turned into rules. Each rule comes from somethin
   <!-- 2026-11-29: "Plux's logo in Plux is super bad and cringe make sure we just use the mascot itself" ; 2026-11-30: "remove the plux thing you did in the background" ; 2026-12-04: "you're not using the plux branding like the logomark and all with the braces... (and dont write AI like that please)" + the Dot reference -->
 - **Plux is "it". No gendered words for Plux anywhere** (copy, docs, prompts). The AI disclosure is said once, in a sentence ("I'm an AI"), never as a badge.
   <!-- 2026-12-04: "avoid genered words, nothing is female or something just scrap it" (T235) -->
+- **No mascot beside Plux's replies.** In a chat, Plux's messages are its words alone; the mascot lives once, in the screen's header with its name tag. Never a face per message or beside the typing dots (`src/base/chat`).
+  <!-- 2026-12-04: "I can see two plux back to back when its responding and typing... I don't need any plux mascot when responding. Fix this in the design system." -->
 - **What Plux is doing shows in its name tag** (`PLUX_STEPS`: Reading, Thinking, …), morphing with the motion primitives, not as a spinner. **When Plux is large, its words go in a `PluxThought` bubble off its upper right, in Allo, sized to its text.**
   <!-- 2026-12-04: "morph into different things like status of the agent... like claude code does" ; "the bubble width should be according to the text" -->
 
@@ -71,6 +73,10 @@ The product lead's corrections, turned into rules. Each rule comes from somethin
   <!-- 2026-12-04: "should animate with the motion primitives... soft typing type ascii animation and then the prompt bar should appear" -->
 - **When Plux asks for a fixed answer (a pick, a list, a slider), the composer morphs into that form and back (`src/base/chat` dock, MOTION.md). Free text stays a composer.** Easing follows the taste reference recordings, not defaults.
   <!-- 2026-12-04: "the chat becomes a eliciation form, but beautiful... thats a much better way for fixed inputs" -->
+- **Tool calls look like the reference recording (`tool_call.mp4`): one bordered box, the tools' icons stacked in its head ("Using 3 tools", "Waiting for you", "Used 4 tools · 3.0s"), a row per call with what it found, its time, a tick, and its own chevron to the request and result; Retry and Allow sit in the row.** The box is open only while it works or waits on the student, and folds once done; nothing opens by itself after that (`src/base/chat/tools.tsx`).
+  <!-- 2026-12-04: "I don't like how tool calls are automatically expanded" ; "THEY SHOULD BE STYLED LIKE THIS" + the recording -->
+- **The send key is the design system's round tinted GlassButton (`SendKey`), in every composer, the hero's too.** A screen that uses a glass part gets the kit's styles from `@/base/glass` itself.
+  <!-- 2026-12-04: "fix the send button (it should be like the design system)" -->
 - **Nothing visual needs a GPU.** Canvas effects are WebGL 1/2 with a CPU-safe fallback, never WebGPU (PS section 6).
   <!-- 2026-12-04: "It should run on CPU that's it... if we're not using webGPU to make sure we're super safe" -->
 
