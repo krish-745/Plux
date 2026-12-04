@@ -1,5 +1,5 @@
 {
- "backend": "D:/Professional Work/Business/Adobe_interiit/funda-o-all (3.14-integration + 6.4-unified-backend 07968aa5; 47d8fe7f)",
+ "backend": "<worktree> (3.14-integration + 6.4-unified-backend 07968aa5; 47d8fe7f)",
  "ops": 189,
  "rows": [
   {
@@ -440,7 +440,7 @@
    "old_verdict": "missing-route",
    "now": "partly",
    "route": "POST/DELETE /api/calendar/student/{sid}/slots store timetable slots; no semester/course pick or clash-fix route (T206)",
-   "evidence": "D:/Professional Work/Business/Adobe_interiit/funda-o-all/prototype/api/calendar_routes.py:190,205"
+   "evidence": "<worktree>/prototype/api/calendar_routes.py:190,205"
   },
   {
    "id": "B-22",
@@ -450,7 +450,7 @@
    "old_verdict": "missing-route",
    "now": "served",
    "route": "GET /api/calendar/student/{sid}; POST /api/calendar/week",
-   "evidence": "D:/Professional Work/Business/Adobe_interiit/funda-o-all/prototype/api/calendar_routes.py:133,84; mounted main.py:131"
+   "evidence": "<worktree>/prototype/api/calendar_routes.py:133,84; mounted main.py:131"
   },
   {
    "id": "B-33",
@@ -470,7 +470,7 @@
    "old_verdict": "missing-route",
    "now": "served",
    "route": "POST /api/calendar/student/{sid}/exams (add; UI says set, route appends and DELETE .../exams/{exam_id} removes; no PUT)",
-   "evidence": "D:/Professional Work/Business/Adobe_interiit/funda-o-all/prototype/api/calendar_routes.py:162,176; main.py:131"
+   "evidence": "<worktree>/prototype/api/calendar_routes.py:162,176; main.py:131"
   },
   {
    "id": "B-46",
@@ -540,7 +540,7 @@
    "old_verdict": "missing-route",
    "now": "partly",
    "route": "POST /api/calendar/week + GET /api/calendar/student/{sid} give week/day labels; no ICS booking or class recap route",
-   "evidence": "D:/Professional Work/Business/Adobe_interiit/funda-o-all/prototype/api/calendar_routes.py:84,133"
+   "evidence": "<worktree>/prototype/api/calendar_routes.py:84,133"
   },
   {
    "id": "B-101",
