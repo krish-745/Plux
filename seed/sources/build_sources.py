@@ -17,6 +17,10 @@ def gitdate(p):
   _GITCACHE[p]=v.strip() or 'unknown'; return _GITCACHE[p]
  except:
   _GITCACHE[p]='unknown'; return 'unknown'
+# tech-3, 2026-12-05: past papers were reachable only on the institute network, or on a student-made portal
+# that needs an institute email login. Neither is public without a login (PS 2.1); the product lead decides use.
+PAPER_ACCESS='institute network or institute-email login'
+PAPER_TYPES={'exam_paper','exam','exam_solution'}
 OPEN=('cc-','cc0','mit','apache','bsd','gpl','public domain','unlicense','ogl','mpl','isc','psf','matplotlib','zlib')
 def access(lic,url=''):
  l=(lic or '').lower()
@@ -60,7 +64,8 @@ def main(check=False,OUT=OUT,DATA=DATA):
   if r: sid=ext(r[0],r[1]); loc=r[1].get('url') or '<institute-host>/…'; lic=r[1].get('licence') or 'unknown'; aso=gitdate(os.path.join(ROOT,'seed_data','kg',r[0],'kg_resources.json')); basis='packaged'
   else:
    typ=x.get('doc_type') or 'unknown'; sid='SRC-INSTITUTE-'+slug(typ); add(sid,'Institute '+typ,'site','institute','unknown','<institute-host>/…',d,'packaged',0); loc='<institute-host>/…';lic='unknown';aso=d;basis='packaged'
-  files[sh]=dict(sha256=sh,source_id=sid,graph=g,title=x.get('title') or 'unknown',doc_type=x.get('doc_type') or 'unknown',licence=lic,locator=loc,as_of=aso,as_of_basis=basis,access=access(lic,loc))
+  acc=PAPER_ACCESS if (not r and x.get('doc_type') in PAPER_TYPES) else access(lic,loc)
+  files[sh]=dict(sha256=sh,source_id=sid,graph=g,title=x.get('title') or 'unknown',doc_type=x.get('doc_type') or 'unknown',licence=lic,locator=loc,as_of=aso,as_of_basis=basis,access=acc)
  # question-only hashes
  for g,q in qs:
   sh=q.get('sha256');
@@ -92,8 +97,8 @@ def main(check=False,OUT=OUT,DATA=DATA):
  write(os.path.join(DATA,'sources.csv'),ds,drows)
  pp=[]
  for g,x,d in docs:
-  if x.get('doc_type') in {'exam_paper','exam','exam_solution'} or x.get('sha256') in {q.get('sha256') for _,q in qs}: pp.append({'sha256':x.get('sha256') or 'unknown','graph':g,'title':x.get('title') or 'unknown','course_code':x.get('course_code') or 'unknown','exam_kind':x.get('exam_kind') or 'unknown','exam_year':x.get('exam_year') or 'unknown','public_without_login':''})
- write(os.path.join(OUT,'past_papers.csv'),list(pp[0]) if pp else ['sha256','graph','title','course_code','exam_kind','exam_year','public_without_login'],pp)
+  if x.get('doc_type') in {'exam_paper','exam','exam_solution'} or x.get('sha256') in {q.get('sha256') for _,q in qs}: pp.append({'sha256':x.get('sha256') or 'unknown','graph':g,'title':x.get('title') or 'unknown','course_code':x.get('course_code') or 'unknown','exam_kind':x.get('exam_kind') or 'unknown','exam_year':x.get('exam_year') or 'unknown','public_without_login':'no','how_reached':PAPER_ACCESS})
+ write(os.path.join(OUT,'past_papers.csv'),list(pp[0]) if pp else ['sha256','graph','title','course_code','exam_kind','exam_year','public_without_login','how_reached'],pp)
  unk=Counter()
  for c in collections.values():
   for k,v in c.items():

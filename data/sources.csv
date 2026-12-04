@@ -1,6 +1,6 @@
 source_id,title,section_or_page,retrieved,sha256,locator,licence,access
 SRC-INSTITUTE-assignment,Institute assignment,88 files; per-file list in seed/sources/file_sources.csv,2026-12-02,unknown,<institute-host>/…,unknown,unknown
-SRC-INSTITUTE-exam-paper,Institute exam_paper,284 files; per-file list in seed/sources/file_sources.csv,2026-12-02,unknown,<institute-host>/…,unknown,unknown
+SRC-INSTITUTE-exam-paper,Institute exam_paper,284 files; per-file list in seed/sources/file_sources.csv,2026-12-02,unknown,<institute-host>/…,unknown,institute network or institute-email login
 SRC-INSTITUTE-lab,Institute lab,114 files; per-file list in seed/sources/file_sources.csv,2026-12-02,unknown,<institute-host>/…,unknown,unknown
 SRC-INSTITUTE-notes,Institute notes,362 files; per-file list in seed/sources/file_sources.csv,2026-12-02,unknown,<institute-host>/…,unknown,unknown
 SRC-INSTITUTE-project-note,Institute project_note,63 files; per-file list in seed/sources/file_sources.csv,2026-12-04,unknown,<institute-host>/…,unknown,unknown

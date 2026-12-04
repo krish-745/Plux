@@ -1,6 +1,6 @@
 source_id,title,kind,publisher,licence,locator,as_of,as_of_basis,access,rows
 SRC-INSTITUTE-assignment,Institute assignment,site,institute,unknown,<institute-host>/…,2026-12-02,packaged,unknown,88
-SRC-INSTITUTE-exam-paper,Institute exam_paper,site,institute,unknown,<institute-host>/…,2026-12-02,packaged,unknown,284
+SRC-INSTITUTE-exam-paper,Institute exam_paper,site,institute,unknown,<institute-host>/…,2026-12-02,packaged,institute network or institute-email login,284
 SRC-INSTITUTE-lab,Institute lab,site,institute,unknown,<institute-host>/…,2026-12-02,packaged,unknown,114
 SRC-INSTITUTE-notes,Institute notes,site,institute,unknown,<institute-host>/…,2026-12-02,packaged,unknown,362
 SRC-INSTITUTE-project-note,Institute project_note,site,institute,unknown,<institute-host>/…,2026-12-04,packaged,unknown,63
