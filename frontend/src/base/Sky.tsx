@@ -188,6 +188,11 @@ export default function Sky({ tones, still }: { tones?: string[]; still?: boolea
       cancelAnimationFrame(raf)
       removeEventListener('pointermove', onMove)
       /* No loseContext(): a hot reload re-runs this effect on the same canvas and would get a dead context back. */
+      /* Changing place swaps routes without a reload (placeNav.ts), so a sky that left the page frees its context, or
+         a few dozen place changes would run out. A hot reload keeps the canvas in the page and is left alone. */
+      setTimeout(() => {
+        if (!c.isConnected) g.getExtension('WEBGL_lose_context')?.loseContext()
+      }, 0)
     }
   }, [])
 

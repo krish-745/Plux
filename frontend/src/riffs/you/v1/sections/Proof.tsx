@@ -5,7 +5,6 @@
  * One pages live in Notebook, so this links there instead of copying them.
  */
 import { type CSSProperties } from 'react'
-import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
@@ -89,10 +88,9 @@ export default function Proof() {
     <div className="yr-proof">
       <div className="yr-proof-top">
         <p className="yr-lead"><b className="num">{totalProofs()}</b> proofs in 12 weeks</p>
-        <SegmentedControl className="ui-seg yr-branches" aria-label="Branch" value={record.branch} onValueChange={(v) => v && (record.branch = v as string)}>
-          <SegmentedControlIndicator className="ui-seg-ind" />
-          {['All', ...BRANCHES].map((b) => <SegmentedControlItem key={b} value={b} className="ui-seg-item">{b}</SegmentedControlItem>)}
-        </SegmentedControl>
+        <div className="yr-filter" role="group" aria-label="Branch">
+          {['All', ...BRANCHES].map((b) => <button key={b} type="button" aria-pressed={record.branch === b} onClick={() => (record.branch = b)}>{b}</button>)}
+        </div>
       </div>
       <div className="yr-proof-main">
         <Strip />
@@ -100,7 +98,7 @@ export default function Proof() {
       </div>
       <p className="yr-elsewhere">
         <span className="yr-faint">Exam one pages are made from this proof.</span>
-        <a className="pill small ghosted" href="/riffs/notebook/v1">Open them in Notebook<Icon name="arrow" size={14} /></a>
+        <a className="yr-link" href="/riffs/notebook/v1">Open them in Notebook<Icon name="arrow" size={14} /></a>
       </p>
     </div>
   )

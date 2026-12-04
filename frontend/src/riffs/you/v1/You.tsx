@@ -9,7 +9,7 @@
  *
  * The turn: the 3D pass spins on its clip (the lanyard's own flip), and the page changes sides with /mvp's own page
  * transition. No stagger, no second effect.
- * The back's sections sit on the design system's rail (.lu-rail), as Plan's distances do, so the two read as siblings.
+ * The back's parts are tabs on the page (the glass kit's tabs); the pass column holds only the pass and its turn.
  */
 import '@/funda/register'
 import '@/funda/tokens.css'
@@ -29,13 +29,13 @@ import '@/mvp/mvp.css'
 import '@/mvp/holo/holo.css'
 import '@/mvp/holo/pack.css'
 import './you.css'
-import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import Sky from '@/base/Sky'
 import Icon from '@/base/Icon'
 import TopBar from '@/base/TopBar'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
-import { GlassPills, GlassSwitch, Toaster, toast } from '@/base/glass'
+import { GlassPills, Toaster, toast } from '@/base/glass'
 import { useDials } from '@/base/dials'
 import { logo } from '@/base/logoStore'
 import { subscribe } from 'valtio/vanilla'
@@ -49,87 +49,48 @@ import Pass from '@/base/pass/Pass'
 import { Transition } from '@/base/Transition'
 import { fontsReady, front } from '@/base/pass/badge'
 import { SECTIONS } from './sections'
+import UnderTabs from './Tabs'
 import { record } from './record'
 import { advice, HEX, LIGHTS, useDots } from './Field'
 import { act, face, FIELDS, FULL, you, type Field, type SectionId, type Side } from './state'
 
-/** the rail's row pitch */
-const ROW = 52
-
-/* ── the pass column ─────────────────────────────────────────────────────────────────────────────── */
+/* ── the pass column: the pass, and one way to turn it. Nothing else lives under it. ─────────────────── */
 
 function PassColumn() {
   useTrack(you)
   const f = face()
   const dots = useDots()
-  /* the back of the pass is the overview: every dot Plux holds, and the part the open section is about lit (the rest
-     sinks to a quarter, as the field on the page used to do) */
+  /* the back of the pass is the overview: every dot Plux holds, and the part the open tab is about lit */
   const lit = LIGHTS[you.section]
   const rear = useMemo(() => ({
     line: 'For you only',
     count: { n: dots.length, words: 'things Plux knows about you' },
     dots: dots.map((d) => `${HEX[d.kind]}${!lit.includes(d.kind) ? '3a' : d.hollow ? '66' : ''}`),
   }), [dots.map((d) => d.id + (d.hollow ? 'h' : '')).join(), lit.join()])
+  const back = you.side === 'back'
   return (
     <div className="yo-col">
+      {/* the pass lowers in on its strap (no sideways swing in, so it never leaves its column) */}
       <div className="yo-hang">
         <Pass
           className="yo-pass"
           face={f}
           rear={rear}
-          turned={you.side === 'back'}
+          turned={back}
           onTurn={(t) => { const to: Side = t ? 'back' : 'front'; if (to !== you.side) act.turn(to) }}
           size={0.7}
           strapLength={0.5}
+          intro={false}
         />
       </div>
-      <div className="yo-under" key={you.side}>
-        {you.side === 'front' ? <FrontUnder /> : <Rail />}
-      </div>
+      <button type="button" className="pill small matte yo-turn" onClick={() => act.turn()}>
+        <Icon name="cycle" size={14} />{back ? 'Turn it back' : 'Turn it over'}<kbd className="yo-key">T</kbd>
+      </button>
     </div>
   )
 }
 
-function FrontUnder() {
-  return (
-    <div className="yo-front-under">
-      <button type="button" className="pill small matte yo-turn" onClick={() => act.turn('back')}><Icon name="cycle" size={14} />Turn it over<kbd className="yo-key">T</kbd></button>
-    </div>
-  )
-}
-
-/** the back's sections on the design system's rail, then what lives elsewhere and is one tap away */
-function Rail() {
-  useTrack(you)
-  useTrack(record)
-  const i = Math.max(0, SECTIONS.findIndex((s) => s.id === you.section))
-  const wants = advice()?.to
-  const was = useRef(i)
-  const dir = i < was.current ? 'up' : 'down'
-  useEffect(() => { was.current = i }, [i])
-  return (
-    <nav className="yo-rail" aria-label="Plux’s side">
-      <ul className="lu-rail yo-secs" style={{ '--at': i, '--n': SECTIONS.length, '--rail-row': `${ROW}px` } as CSSProperties} data-dir={dir}>
-        {SECTIONS.map((s, k) => (
-          <li key={s.id}>
-            <button type="button" className={cx('yo-sec', k === i && 'on')} aria-current={k === i ? 'page' : undefined} onClick={() => act.open(s.id)}>
-              <Icon name={s.icon} size={17} />
-              <b>{s.word}</b>
-              {s.fact && <span className="yo-sec-n">{s.fact()}</span>}
-              {wants === s.id && k !== i && <i className="yo-sec-dot" aria-label="Plux needs you here" />}
-            </button>
-          </li>
-        ))}
-      </ul>
-      <div className="yo-off" aria-label="Elsewhere">
-        <a className="yo-offb" href="/riffs/plan/v1?sheet=history"><Icon name="cycle" size={16} />Plan history<Icon name="arrow" size={13} className="yo-out" /></a>
-        <a className="yo-offb" href="/riffs/notebook/v1"><Icon name="book" size={16} />One pages<Icon name="arrow" size={13} className="yo-out" /></a>
-      </div>
-    </nav>
-  )
-}
-
-/* ── the page: one side at a time, and the sweep between them ────────────────────────────────────── */
+/* ── the page: one side at a time ─────────────────────────────────────────────────────────────────── */
 
 function Head({ title, sub, children }: { title: ReactNode; sub?: ReactNode; children?: ReactNode }) {
   return (
@@ -140,7 +101,8 @@ function Head({ title, sub, children }: { title: ReactNode; sub?: ReactNode; chi
   )
 }
 
-/** The front's page: what's on your pass, and what you choose to show. Grades and the record never go on it. */
+/** The front's page: which lines are on your pass, as one row of toggles. The pass in your hand shows the lines
+ *  themselves, so the page never repeats them. Grades and the record never go on it. */
 function FrontPage() {
   useTrack(you)
   const save = async () => {
@@ -151,79 +113,53 @@ function FrontPage() {
     a.click()
     toast.success('Saved your pass', { description: 'my-pass.png, in your downloads' })
   }
+  const shown = FIELDS.filter(({ k }) => you.shown[k]).length
   return (
     <div className="yo-page yo-front">
-      <Head title="Your pass" sub="What you’d show anyone. Switch a line off and it comes off your pass.">
+      <Head title="Your pass" sub="What you’d show anyone. Tap a line to hide it or show it.">
         <button type="button" className="pill small ghosted" onClick={save}><Icon name="tray-down" size={15} />Save as image</button>
       </Head>
-      <div className="yo-tiles" role="group" aria-label="Lines on your pass">
-        {ORDER.map((k) => <Tile key={k} k={k} />)}
-      </div>
+      <section className="yo-on" aria-labelledby="yo-on-h">
+        <h2 id="yo-on-h" className="yo-k">On your pass <span className="num">{shown} of {FIELDS.length}</span></h2>
+        <ul className="yo-lines">
+          {FIELDS.map(({ k, word }) => {
+            const on = you.shown[k]
+            return (
+              <li key={k}>
+                <button type="button" aria-pressed={on} className={cx('yo-line', !on && 'off', you.touched === k && 'touched')} onClick={() => act.toggle(k)}>
+                  <span className="yo-line-k">{word}</span>
+                  <span className="yo-line-v">{line(k)}</span>
+                  <span className="yo-line-s">{on ? 'Shown' : 'Hidden'}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+      {!FULL.teach.proven && (
+        <section className="yo-ask">
+          <p>Your pass says you can teach <b>{FULL.teach.topic}</b>, on your word. Two minutes with Plux and it says <em>Proven</em>.</p>
+          <button type="button" className="pill small matte accent" onClick={() => { act.open('beliefs'); act.turn('back') }}>Prove it</button>
+        </section>
+      )}
       <p className="yo-rule"><Icon name="lock" size={14} />Grades and your record never go on it.</p>
     </div>
   )
 }
 
-/** the pass's lines as its own fields, the headline first; each tile's width is how much room the pass gives it */
-const ORDER: Field[] = ['heading', 'teach', 'days', 'intro', 'tags', 'line', 'term']
-const SPAN: Record<Field, number> = { heading: 6, teach: 3, days: 3, intro: 6, tags: 2, line: 2, term: 2 }
-
-/** one field of the pass: switch it off and it comes off the pass in your hand, and the tile goes to an outline */
-function Tile({ k }: { k: Field }) {
-  useTrack(you)
-  const on = you.shown[k]
-  const word = FIELDS.find((f) => f.k === k)!.word
-  return (
-    <div className={cx('yo-tile', !on && 'off', you.touched === k && 'touched')} data-k={k} style={{ '--yo-span': SPAN[k] } as CSSProperties}>
-      <div className="yo-tile-k">
-        <GlassSwitch size="sm" label={word} labelSide="left" checked={on} onChange={() => act.toggle(k)} />
-      </div>
-      <div className="yo-tile-v">{value(k)}</div>
-      <span className="yo-tile-off" aria-hidden={on}>Not on your pass</span>
-    </div>
-  )
+/** a line of the pass as plain words */
+function line(k: Field): string {
+  const v = FULL[k]
+  if (k === 'teach') return FULL.teach.topic
+  if (k === 'days') return `${FULL.days.kept} of ${FULL.days.target} proof-days this week`
+  if (Array.isArray(v)) return v.join(', ')
+  return String(v)
 }
 
-function value(k: Field): ReactNode {
-  switch (k) {
-    case 'heading': return <b>{FULL.heading}</b>
-    case 'teach': return (
-      <span className="yo-teach">
-        <b>{FULL.teach.topic}</b>
-        <span className="ui-status">{FULL.teach.proven ? 'Proven' : 'You said so'}</span>
-        {!FULL.teach.proven && (
-          <button type="button" className="pill small matte accent" onClick={() => { act.open('beliefs'); act.turn('back') }}>Prove it · 2 min</button>
-        )}
-      </span>
-    )
-    case 'days': return <Days kept={FULL.days.kept} target={FULL.days.target} />
-    case 'tags': return <span className="yo-tags">{FULL.tags.map((t) => <span key={t} className="pill small ghosted yo-tag">{t}</span>)}</span>
-    case 'intro': return <span className="yo-hand">{FULL.intro}</span>
-    case 'line': return <span>{FULL.line}</span>
-    case 'term': return <span>{FULL.term}</span>
-  }
-}
-
-/** this week's proof-days, as the pass prints them: a dot per day, the kept ones inked */
-function Days({ kept, target }: { kept: number; target: number }) {
-  const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
-  const done = [0, 2, 3]
-  return (
-    <span className="yo-days">
-      <span className="yo-days-dots" aria-hidden="true">
-        {days.map((d, n) => <span key={n} className={cx('yo-day', done.includes(n) && 'kept', n === 4 && 'today')}><i />{d}</span>)}
-      </span>
-      <span className="yo-days-n"><b>{kept}</b> of {target} proof-days</span>
-    </span>
-  )
-}
-
-/** Plux's one line on its side of the pass: the most useful thing it needs from you, and the one action that settles it.
- *  The count and the dots are on the pass in your hand, so the page never repeats them. */
+/** Plux's one line on its side: the most useful thing it needs from you, on the tab it's about. */
 function Advice() {
   useTrack(you, record)
   const a = advice()
-  /* it sits on the section it's about; elsewhere that section's row on the rail carries an amber dot */
   if (!a || a.to !== you.section) return null
   return (
     <div className="yo-advice" aria-live="polite">
@@ -233,13 +169,25 @@ function Advice() {
   )
 }
 
+/** The back's page: Plux's side, its parts as tabs. An amber dot marks the tab Plux needs you on. */
 function BackPage({ id }: { id: SectionId }) {
+  useTrack(record)
   const s = SECTIONS.find((x) => x.id === id) ?? SECTIONS[0]!
+  const wants = advice()?.to
   return (
-    <div className="yo-page">
-      <Advice />
-      <Head title={s.title} sub={s.sub} />
-      <div className="yo-body" key={s.id}><s.Body /></div>
+    <div className="yo-page yo-back">
+      <Head title="Plux’s side" sub="What I think you know, and why. Every line is yours to fix." />
+      <UnderTabs
+        className="yo-tabs"
+        label="Plux’s side"
+        value={s.id}
+        onChange={(v) => act.open(v)}
+        items={SECTIONS.map((x) => ({ value: x.id, label: <>{x.word}{wants === x.id && x.id !== s.id && <i className="yo-tab-dot" aria-label="Plux needs you here" />}</> }))}
+      />
+      <div className="yo-body" key={s.id}>
+        <Advice />
+        <s.Body />
+      </div>
     </div>
   )
 }
@@ -254,7 +202,7 @@ function Leaf() {
   useEffect(() => { scrollTo({ top: 0 }) }, [you.side])
   return (
     <div className="yo-leaf" data-side={you.side}>
-      <Transition name="page" mode="out-in">
+      <Transition name="yo-side" mode="out-in">
         <div key={you.side} className="yo-leaf-top">
           {you.side === 'front' ? <FrontPage /> : <BackPage id={you.section} />}
         </div>

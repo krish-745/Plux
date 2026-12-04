@@ -4,18 +4,10 @@ import Icon from './Icon'
 import { useMvp } from '@/mvp/edition'
 import { useTrack } from './store'
 import { navPull } from './navPull'
-import { versions } from '@/riffs/versions'
+import { placeHref } from './places'
 
-/* /mvp's places, each at its latest riff: the last version of a flow in versions.ts wins. A place with no riff yet
-   (the Board) stays on /mvp by its hash. So the nav walks the newest design of every screen, no DialKit needed. */
-const FLOW: Record<string, string> = { today: 'today', map: 'plan', arena: 'arena', notebook: 'notebook', you: 'you' }
-const LATEST: Record<string, string> = {}
-for (const v of versions) {
-  const flow = v.url.split('/')[2]
-  if (flow) LATEST[flow] = v.url
-}
-/** where a place lives now: its latest riff, or /mvp#<id> */
-export const placeHref = (id: string) => LATEST[FLOW[id] ?? ''] ?? `/mvp#${id}`
+/* /mvp's places, each at its latest riff (places.ts); a place with no riff yet (the Board) stays on /mvp by its hash. */
+export { placeHref }
 
 const TABS = [
   { id: 'today', label: 'Today', icon: 'home' },
@@ -59,6 +51,8 @@ export default function TabBar({ screen, inert, top }: { screen: string; inert?:
                     <circle cx="18" cy="18" r="16" pathLength="1" />
                   </svg>
                 )}
+                {/* the lit square: its own element so a change of place slides it to the new tile (transitions.css) */}
+                {on(t.id) && <span className="mv-tn-on" aria-hidden="true" />}
                 <Icon name={t.icon} bold size={20} />
                 <span className="mv-tn-label">
                   <span>
