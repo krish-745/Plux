@@ -1184,3 +1184,18 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
 [data-edition='mvp'] .boards .cht-threads { margin: 0 4px; }
 /* The side talk sits on solid card stock: the speech bubble behind it never shows through (matte, not glass). */
 [data-edition='mvp'] .btw { background: var(--stock, rgb(var(--ground-rgb))); }
+/* Board parts moved onto the system (/mvp): Save to notes reveals on hover like before; the skip under the guess. */
+[data-edition='mvp'] .mv-save { opacity: 0; vertical-align: middle; }
+[data-edition='mvp'] :is(.focus:hover, .rule:hover) .mv-save, [data-edition='mvp'] .mv-save:is(.on, :focus-visible) { opacity: 1; }
+[data-edition='mvp'] .focus .mv-save { position: absolute; right: 0; bottom: 10px; }
+[data-edition='mvp'] .mv-skip-ask { margin-top: 14px; }
+/* What's left to cover, in the side sheet: the row you're on is the loudest, no chip. */
+.mv-topics-next { margin: 14px 0 18px; color: var(--soft); font-size: 14px; line-height: 20px; }
+.mv-topics { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.mv-topics li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 8px 12px; border-radius: 14px; }
+.mv-topics li span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mv-topics b { color: var(--soft); font-size: 14.5px; font-weight: 600; }
+.mv-topics small { color: var(--faint); font-size: 12.5px; }
+.mv-topics li.now { background: var(--row-up, var(--stock-up)); }
+.mv-topics li.now b { color: var(--text); font-size: 15.5px; font-weight: 700; }
+[data-edition='mvp'] .focus .mv-focus-from { display: block; margin-top: 6px; }

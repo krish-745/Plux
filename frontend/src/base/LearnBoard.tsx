@@ -19,7 +19,9 @@ import { activeSkills, award as prove, journey } from './journey'
 import { CHAPTERS, EDGES, LADDER, NEW_EDGE, NEW_NODE, NODES, PATH_TO_NEW, SLOTS, type Slot, edgePath, wobble } from './lesson'
 import type { MoodId } from './moods'
 import { useMvp } from '@/mvp/edition'
-import { toast } from '@/base/glass'
+import { GlassBadge, GlassDialog, GlassDialogContent, GlassDialogClose, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle, toast } from '@/base/glass'
+import { SideSheet } from './Sheet'
+import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@ui-sdk/react/progress'
 import { AssistantMessage, SendKey, ThreadList, UserMessage, type ThreadInfo } from '@/base/chat'
 import ProvenReveal from '@/mvp/ProvenReveal'
 import { add, log, record } from '@/mvp/log'
@@ -1247,7 +1249,7 @@ export default function LearnBoard({ card }: { card?: string }) {
   const inLesson = phase === 'lesson' || phase === 'done'
   const ink = (n: { x: number; y: number }, i: number) => wobble(n.x, n.y, 30, i + 2)
   const saveBtn = (key: string, text: string) => (
-    <button className={cx('save', { on: S.saved.has(key) })} onClick={() => (b.save(key, text), mvp && saveLine(`board-${key}`, text, BOARD_SKILL))}>
+    <button className={cx(mvp ? 'pill small ghosted mv-save' : 'save', { on: S.saved.has(key) })} onClick={() => (b.save(key, text), mvp && saveLine(`board-${key}`, text, BOARD_SKILL))}>
       <Icon name={S.saved.has(key) ? 'check' : 'plus'} size={13} /> {S.saved.has(key) ? 'Saved' : 'Save to notes'}
     </button>
   )
@@ -1349,7 +1351,7 @@ export default function LearnBoard({ card }: { card?: string }) {
               <span className="meters board-meters">
                 <span>
                   <Icon name="flame" bold size={18} />
-                  {journey.streak}
+                  <Count value={journey.streak} />
                 </span>
                 <span className="xp">
                   <Icon name="bolt" bold size={18} />
@@ -1531,9 +1533,13 @@ export default function LearnBoard({ card }: { card?: string }) {
                     <span className="tick">
                       {i < S.loadingAt && (
                         <span className="t-success-check" data-state="in">
+                          {mvp ? (
+                            <Icon name="check" size={14} />
+                          ) : (
                           <svg viewBox="0 0 24 24" fill="none">
                             <path d="M6 13l4 4 8-9" />
                           </svg>
+                          )}
                         </span>
                       )}
                     </span>
@@ -1568,7 +1574,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                 ))}
               </div>
               <button
-                className="quiet-link"
+                className={mvp ? 'pill small ghosted mv-skip-ask' : 'quiet-link'}
                 onClick={() => {
                   b.face.current?.feel('bored')
                   void b.teach()
@@ -1834,7 +1840,7 @@ export default function LearnBoard({ card }: { card?: string }) {
         {phase === 'lesson' && !S.browsing && (
           <div className="speech">
             {S.showWhy && stage !== 'ladder' && (
-              <button className="why fade-up" onClick={b.why}>
+              <button className={mvp ? 'pill small ghosted fade-up' : 'why fade-up'} onClick={b.why}>
                 wait, why left at 8?
               </button>
             )}
@@ -2006,7 +2012,8 @@ export default function LearnBoard({ card }: { card?: string }) {
           <p className="muted">Unit 3, section 2: search trees. Came up in 4 of the last 5 papers.</p>
         </aside>
 
-        {S.topicsOpen && (
+        {mvp && <TopicsSheet b={b} />}
+        {!mvp && S.topicsOpen && (
           <div className="scrim" onClick={(e) => e.target === e.currentTarget && (S.topicsOpen = false)}>
             <section className="sheet" aria-label="What's left to cover">
               <i className="grab" />
@@ -2049,7 +2056,8 @@ export default function LearnBoard({ card }: { card?: string }) {
           </div>
         )}
 
-        {S.flagOpen && (
+        {mvp && <FlagDialog b={b} />}
+        {!mvp && S.flagOpen && (
           <div className="scrim center" onClick={(e) => e.target === e.currentTarget && (S.flagOpen = false)}>
             <form
               className="flag"
@@ -2074,9 +2082,11 @@ export default function LearnBoard({ card }: { card?: string }) {
           </div>
         )}
 
-        <div className={cx('toast t-toast', { 'is-open': !!S.toast })} role="status">
-          {S.toast || 'Flagged. This moment goes to review with the board attached.'}
-        </div>
+        {!mvp && (
+          <div className={cx('toast t-toast', { 'is-open': !!S.toast })} role="status">
+            {S.toast || 'Flagged. This moment goes to review with the board attached.'}
+          </div>
+        )}
       </main>
     </div>
     </BoardTalk>
@@ -2085,6 +2095,84 @@ export default function LearnBoard({ card }: { card?: string }) {
 
 /* ── scene mode, drawn in the Board's own grammar: the focus line, chalk on the page, the rule, rungs ── */
 type Board = ReturnType<typeof createBoard>
+/** What's left to cover (/mvp): the design system's side sheet from the right, the course's progress as the system's
+ * meter. Where you are shows by the row itself (loudest, first), never a "You're here" chip. */
+function TopicsSheet({ b }: { b: Board }) {
+  const S = b.S
+  const units = [
+    { t: 'Inserting into a search tree', m: 'Learn, then one check', now: true },
+    { t: 'Deleting a node', m: 'Three cases' },
+    { t: 'Balancing, the idea', m: 'Why rotations exist' }
+  ]
+  return (
+    <SideSheet
+      open={S.topicsOpen}
+      onOpenChange={(o) => (S.topicsOpen = o)}
+      title="Data Structures"
+      icon="node-tree"
+      tint="var(--c-pis)"
+      foot={
+        <button className="pill accent" onClick={() => (S.topicsOpen = false)}>
+          Go to next topic <Icon name="arrow" size={15} />
+        </button>
+      }
+    >
+      <Progress className="ui-progress ui-meter" data-tone="good" value={14}>
+        <ProgressLabel className="ui-progress-label">2 of 14 skills proven</ProgressLabel>
+        <ProgressValue className="ui-progress-value" />
+        <ProgressTrack className="ui-progress-track">
+          <ProgressIndicator className="ui-progress-ind" />
+        </ProgressTrack>
+      </Progress>
+      <p className="mv-topics-next">Next: deleting a node. Then 11 more before the mid-sem.</p>
+      <ul className="mv-topics">
+        {units.map((u) => (
+          <li key={u.t} className={cx({ now: u.now })} aria-current={u.now ? 'step' : undefined}>
+            <span>
+              <b>{u.t}</b>
+              <small>{u.m}</small>
+            </span>
+            {!u.now && <button className="pill ghosted small">Open</button>}
+          </li>
+        ))}
+      </ul>
+    </SideSheet>
+  )
+}
+
+const FLAGS = ['Wrong', 'Confusing', 'Inappropriate', 'Something else']
+
+/** Flag this moment (/mvp, BRD-18): the glass dialog with the reasons as the system's pills, as the chat kit's
+ * feedback dialog asks "What was off?". */
+function FlagDialog({ b }: { b: Board }) {
+  const S = b.S
+  return (
+    <GlassDialog open={S.flagOpen} onOpenChange={(o) => (S.flagOpen = o)}>
+      <GlassDialogContent className="cht-fb">
+        <GlassDialogTitle>What’s wrong here?</GlassDialogTitle>
+        <GlassDialogDescription>This moment on the board is attached for you.</GlassDialogDescription>
+        <div className="cht-chips cht-fb-reasons" role="group" aria-label="Reasons">
+          {FLAGS.map((f) => (
+            <button key={f} type="button" className={cx('pill small', { ghosted: S.flagKind !== f })} aria-pressed={S.flagKind === f} onClick={() => (S.flagKind = S.flagKind === f ? '' : f)}>
+              {f}
+            </button>
+          ))}
+        </div>
+        <label className="cht-label" htmlFor="mv-flag-note">
+          Anything else
+        </label>
+        <textarea id="mv-flag-note" className="cht-fb-note" rows={3} placeholder="Tell us what you saw" />
+        <GlassDialogFooter>
+          <GlassDialogClose>Cancel</GlassDialogClose>
+          <GlassDialogClose variant="solid" onClick={b.sendFlag}>
+            Send
+          </GlassDialogClose>
+        </GlassDialogFooter>
+      </GlassDialogContent>
+    </GlassDialog>
+  )
+}
+
 /**
  * The Board's assistant-ui runtime (/mvp): an external store over the board's side talk. The dock's composer sends
  * through it, so a typed line reaches the teaching loop exactly as before (`submit`), and side questions come back as
@@ -2234,12 +2322,13 @@ function ScenePage({ b }: { b: Board }) {
     <>
       {S.showFocus && (
         <div className="focus write-in">
-          <small>
-            {b.X.loaded!.origin === 'stock' ? 'Checked lesson' : 'Written for you'} · {c.name}
-          </small>
+          {/* No eyebrow (craft floor): where the lesson came from is the quiet line under its title. */}
           <h2>
             <mark>{S.sVar ? (scene.variant.title ?? ask.prompt) : scene.title}</mark>
           </h2>
+          <small className="mv-focus-from">
+            {b.X.loaded!.origin === 'stock' ? 'Checked lesson' : 'Written for you'} · {c.name}
+          </small>
         </div>
       )}
       <div className={cx('mv-scene', { dim: S.dim })}>
@@ -2348,11 +2437,7 @@ function SceneEnd({ b }: { b: Board }) {
         <div className="tally">
           <span className="tally-points">
             <Dim name="bolt" size={22} /> +{r.paid} points
-            {r.stamp && (
-              <span className="stamp" data-stamp={r.stamp}>
-                {r.stamp}
-              </span>
-            )}
+            {r.stamp && <GlassBadge className="mv-stamp">{r.stamp}</GlassBadge>}
           </span>
           <span>
             <Dim name="flame" size={22} /> Day {journey.streak} kept
@@ -2412,7 +2497,7 @@ function IntroDemo({ art }: { art: string }) {
     return (
       <div className="mv-demo mv-demo-chips" aria-hidden="true">
         {['Why?', 'I’m lost', 'Show an example', 'Can we do graphs?'].map((t, i) => (
-          <span key={t} style={{ '--i': i } as CSSProperties}>
+          <span key={t} className="pill small" style={{ '--i': i } as CSSProperties}>
             {t}
           </span>
         ))}
@@ -2421,7 +2506,7 @@ function IntroDemo({ art }: { art: string }) {
   return (
     <div className="mv-demo mv-demo-prove" aria-hidden="true">
       {['Lesson', 'Practice', 'On your own'].map((t, i) => (
-        <span key={t} style={{ '--i': i } as CSSProperties} data-last={i === 2 || undefined}>
+        <span key={t} className={i === 2 ? 'ui-status' : undefined} data-state={i === 2 ? 'done' : undefined} style={{ '--i': i } as CSSProperties} data-last={i === 2 || undefined}>
           {t}
         </span>
       ))}
