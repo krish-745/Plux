@@ -66,3 +66,5 @@ Steps 1 to 4 and the hand check are done on `wbs/3.6-rules-tables` (pushed): 14 
 - Left: T199 and this branch merging (the tech lead's yes), then the twin and PER-01 read the cut-off from a row. The kg load is T233 (tech-1).
 
 4 Dec: the rules tables landed on the base (`int/3.6-rules-on-base`, merge fa240808). Still left: T199, then the minor-eligibility twin and PER-01 read the cut-off from a row.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

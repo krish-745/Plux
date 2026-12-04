@@ -43,3 +43,5 @@ updated: 2026-12-04
 4 Dec health check: the ME case of `test_retrieve` (`test_questions_and_materials_return_real_rows_for_cs_and_me[me]`) returns nothing. The test picks the first ME skill alphabetically, and all its questions are in the serving quarantine (c915a567, needs a figure). The quarantine is intended; the test needs to pick a skill with a question that can be served.
 
 **Note 2026-12-04 (tech lead):** base 72bc3330 merges bank v52/v53 with the T123 repair receipts (`bank/receipts/t123_repairs.jsonl`, checked by `kg/test_t123_repairs`) and a rebuilt release. Still doing: the scorecard and manifest need a rerun on this v53 release, and the human sample is under T196.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

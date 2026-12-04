@@ -27,3 +27,5 @@ updated: 2026-12-03
 **Added 2 Dec (product lead, PRD `10b`):** the exact ZIP is the release check (R-387): one manifest checks every path, anonymity on files, metadata and image layers, and a cold boot on arm64 from the unpacked archive. Credits, sources and the tested model must agree across the prototype, the data extracts and the report. The README links the anonymised report, the design PDF, the survey summary and the data-quality report, never the internal PRD.
 
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

@@ -41,3 +41,5 @@ for p in kg/packs/quant.json kg/packs/upsc.json kg/packs/gate.json kg/upsc/ext/s
 ```
 
 **Done when:** the check prints no MISSING line, `kg_resources` on the base is non-zero for me, econ and common, and the base has 100 or more profiles.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

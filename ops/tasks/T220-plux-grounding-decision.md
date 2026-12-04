@@ -41,3 +41,5 @@ Run by: ext_orch
 - **Not measured yet:** the retrieval gold before and after (needs the DB), and the 50-item teaching-link judge pass.
 
 **Done when:** the tech lead picks an option here; then a build ticket follows. Nothing is built before that.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

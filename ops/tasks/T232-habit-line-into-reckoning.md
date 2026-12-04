@@ -16,3 +16,5 @@ updated: 2026-12-04
 **Do:** once the reckoning screen exists, show `GET /api/students/{sid}/habits` there and remove `HabitLine` from `prototype/web/app/s/[sid]/page.tsx`. Also move "Not now" from localStorage to `p1_shown` (once per sim-week).
 
 **Done when:** the line renders only on the reckoning screen, and a test shows it at most once per week.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

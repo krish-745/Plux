@@ -15,3 +15,5 @@ updated: 2026-12-04
 **Do:** Own the UI, UX and frontend implementation for the calendar. Coordinate the frontend owner to display the labels supplied and reviewed by tech-pm (T250) in the week and Today views. Provide an admin screen to view and edit calendar entries using the calendar routes. Make tentative dates clear and show the result of a change on the next request. Coordinate integration with the tech lead's merge window.
 
 **Done when:** The week and Today display the labels reviewed in T250; an admin can view and edit a calendar entry; a change is reflected on the next request and reset restores the seed. Record the UI, UX and frontend checks and branch or commit in this task.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

@@ -26,3 +26,5 @@ updated: 2026-12-04
 **Check first:** a test that every IDE course on the base has 1 or more modules, or a `not published` reason.
 
 **Done when:** at least 60 of 66 IDE courses have modules and skills, the rest are listed with a reason, and a ChemE profile's plan shows "Teaches {n} skills your goal needs" on at least two open electives.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

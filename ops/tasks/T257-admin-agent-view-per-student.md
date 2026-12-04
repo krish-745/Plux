@@ -27,3 +27,5 @@ on each turn. Judges and we need to see it. The Board demo's "Under the hood" pa
   the numbers match `llm.llm_calls`.
 
 **Base:** `origin/wbs/6.4-unified-backend`. Merges through the windows with the tech lead's yes (E18).
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

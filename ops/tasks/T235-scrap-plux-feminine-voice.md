@@ -30,3 +30,5 @@ Also search the evals and copy decks for strings that already use feminine first
 - No PRD part or research file gives Plux a gender.
 - The copy lint flags a gendered first-person Plux line.
 - A one-line decision is filed: "Plux has no gender (2026-12-04, product lead)".
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

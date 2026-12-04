@@ -31,3 +31,5 @@ updated: 2026-12-03
 **Added 2 Dec (product lead, PRD `10b`):** each surface feature reports a measured outcome with n: the Board (transfer to an unseen item), voice (transcript parity with text), Studio (criterion-level receipts), the economy (return to a due skill), the character (students find the evidence and the next step) (R-390). Nothing is cut; a feature without an outcome gets a ticket.
 
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/1.18-feature-readiness`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

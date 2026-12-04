@@ -36,3 +36,5 @@ updated: 2026-12-03
 **Replaces:** T040 (kept for history, marked superseded).
 
 3 Dec: built on wbs/1.20-deep-goal-packs 9c6d05b9: six packs, 42 cards, 11 notes filled; Quant and GATE fully covered; deferrals listed in kg/packs/README.md (await the T124 manifest); label slots empty for people.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

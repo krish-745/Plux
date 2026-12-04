@@ -23,3 +23,5 @@ Run by: ext_orch
 **Done when:** Plux attaches a reviewed, cited figure in one internal and one external case.
 
 **Built (3 Dec, ext_orch):** Branch `wbs/4.16-cited-figures` (51e42a76). figure.v1 contract, plus `attach_figure` behind `PLUX_FIGURES`, off by default. Only reviewed crops are returned. 0 figures are live, and 5 unreviewed samples remain. It touches `prototype/api/plux/{agent,lanes,tools}.py` (tech-3) behind the flag. Waiting: crop review, the T203 image store, and external OCR.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

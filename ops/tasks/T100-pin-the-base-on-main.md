@@ -30,3 +30,5 @@ updated: 2026-12-04
 **Replaces:** T054 (kept for history, marked superseded).
 
 **Note 2026-12-04 (tech-pm), status → doing:** Built on `wbs/2.9-pin-base`, kept up to date with the base. **Review asked of the tech lead:** merge it at the next window, then confirm `scripts/base-check.sh` passes on the base.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

@@ -72,3 +72,5 @@ Assigned to the product lead by tech-pm on 3 Dec. The seed file sits in stream 3
 - **Answered (product lead, 3 Dec): the real public calendar.** Keep its dates and term structure, strip the institute's name, logo and URLs, and pass `scripts/anonymity-check.sh` before any push.
 
 Streams: 3 (seed), 5 (planner), 1 (screens). Base: `origin/wbs/6.4-unified-backend`. Merges go through the tech lead's windows.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

@@ -34,3 +34,5 @@ updated: 2026-12-04
 **Note 2026-12-03 (tech-pm):** Built on `wbs/2.15-eval-registry` (one registry, a fail-closed bundle, 22 tests). Needs **both leads**: the register says 120 dev / 30 held-out, but 132 / 30 is built. Pick one before any T143 number counts.
 
 **Note 2026-12-04 (tech-pm), status → doing:** Built on `wbs/2.15-eval-registry` (22 tests). **Decision asked of both leads:** 120 or 132 dev items. tech-pm then merges it.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

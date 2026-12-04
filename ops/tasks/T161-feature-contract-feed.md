@@ -31,3 +31,5 @@ updated: 2026-12-04
 **Note 2026-12-03 (tech-pm):** Feed regenerated on `wbs/2.17-contract-feed` at base `9deb8a30` (only the base line changed, `--check` clean; needs the pruned-image venv with fastapi>=0.110). Regenerate again after the 17:00 window if the base moves.
 
 **Note 2026-12-04 (tech-pm), status → doing:** Feed built on `wbs/2.17-contract-feed` (264 of 264 requirements, 32 of 32 screens). **Review asked of the product lead:** check the hand map. tech-pm regenerates it at each window.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

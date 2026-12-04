@@ -31,3 +31,5 @@ updated: 2026-12-02
   `int/6.52-evals`. Once they're on the base, the admin's Measure pages (Checks, Cost and speed, Coverage) can read
   them instead of sample data. tech-pm has capacity and owns T143: the tech lead suggests tech-pm takes the backend
   half of this ticket; the product lead keeps the frontend half. New admin tickets: T256 (course changes screen), T257 (agent view), T255 (Situations); renumbered from T253 and T254, which tech-3 also used.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

@@ -43,3 +43,5 @@ updated: 2026-12-04
 **Skip:** project and internship courses (CSX64 to 67, MEX59 to 61, HSX65, 66, 78). They're proven by milestones, not questions.
 
 **Owner confirmed (tech lead, 4 Dec):** tech-1, as proposed. Questions are written from the data we already have (no new collection, product decision of 3 Dec). Official UPSC, GATE and NIOS papers stay links only (PRD 10b P11).
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

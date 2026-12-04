@@ -33,3 +33,5 @@ updated: 2026-12-04
 **Note (tech-3, 4 Dec):** tech-3 is building this in [T245](T245-upsc-goal-usable-end-to-end.md) on `wbs/3.11-upsc-goal`, so it no longer waits on stream 4. tech-1 reviews the graph wiring. The tech lead confirms the owner change.
 
 **Decision (tech lead, 4 Dec): the graph is named `upsc`.** It's built like `design` and `founder`: outside-only courses, no institute codes, and it sees only itself. UPSC is a Strong goal (PRD 02 SCO-16). Official UPSC papers, keys and text stay links only (PRD 10b P11), and no new data collection (product decision of 3 Dec). The build moves to T245 (tech-3). tech-1 reviews the graph wiring.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

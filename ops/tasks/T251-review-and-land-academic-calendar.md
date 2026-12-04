@@ -15,3 +15,5 @@ updated: 2026-12-04
 **Do:** Review the branch and coordinate a merge window with the frontend work. Check T207's full done-when list, including calendar loading, cohort swaps, holiday opt-in, personal exam plans, stress and revision, admin edits, reset, and the simulation. Take account of tech-3's seed review and the product lead's decision on the proposed rules. The repo-wide anonymity check has pre-existing unrelated failures; verify the calendar changes separately and resolve the submission gate before claiming a full pass.
 
 **Done when:** The required changes and reviews are integrated through the agreed merge window, the applicable T207 checks pass on the integration base, and the merge commit and results are recorded here. Leave any unresolved T207 acceptance item open with an owner.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

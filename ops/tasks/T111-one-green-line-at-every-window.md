@@ -28,3 +28,5 @@ updated: 2026-12-04
 **Note 2026-12-03 (tech-pm):** On `wbs/2.13-green-line`: test DB (`scripts/test-db.sh`, port 5435); DB tests now run (skips 394 → 1). That exposes **17 failures + 5 errors on the base** that were hidden by skips (list in the T111a report). `scripts/green-line.sh` prints RED honestly; the Adobe and egress-UI slots print NOT_BUILT until 2.14 and 2.19 merge. **Tech lead**: triage the 17 + 5 at the next window.
 
 **Note 2026-12-04 (tech-pm), status → doing:** `wbs/2.13-green-line`: the real test DB now runs, exposing 17 failures and 5 errors on the base (T111a report). **Review asked of the tech lead:** assign each failure to its stream owner. tech-pm keeps the green line.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

@@ -22,3 +22,5 @@ Run by: general_orch
 **Done when:** the test passes and `evals/` to-do eval shows the share of default steps falling for the deep-goal cards.
 
 **Built (3 Dec):** on `wbs/6.17-source-todos-and-tools` (`3b3dcb18`, pushed, carries 5.27): Learn and practice to-dos drawn from resources with chapter, page and timestamps. Waits on the DB checks and the tech lead's merge.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

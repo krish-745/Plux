@@ -28,3 +28,5 @@ Pass 7: strong_honest, overclaimer, not_studying, slow, revision, repeats, hints
 Fail 1: admin_edit (plan version 30 stayed 30 after a score edit; no new version, so T7 is not firing on this base). Needs an owner.
 Blocked 2: low_cgpa (no CGPA/backlog persona in the simulator, no credit-cap or backlog-within-4-weeks grader); exam_soon (T10 exam_near trigger is "named, not built", so no sprint week exists to check).
 Run: pytest-style TestClient on POST /api/admin/situations/{key}/run. Nothing built; no code branch pushed.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

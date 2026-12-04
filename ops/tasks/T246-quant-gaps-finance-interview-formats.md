@@ -57,3 +57,5 @@ Built with Claude subagents (Sonnet and Haiku) and one Antigravity lane, because
 **Not in this ticket:** keys for HSX61 and HSX72's own Econ questions (T240), the merged skill graph (T126), and the GRE, M20 and M22 formats (T218, already built on 5.36).
 
 **Owner change confirmed (tech lead, 4 Dec):** tech-3 builds in `kg/` and `bank/` for this ticket, and tech-1 reviews the graph wiring before the merge window. It uses only data already collected (product decision of 3 Dec).
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

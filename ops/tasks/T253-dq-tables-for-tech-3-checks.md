@@ -34,3 +34,5 @@ updated: 2026-12-04
 **Done when:** merged into the base, and the suite reads the evidence file.
 
 **Decision (tech lead, 4 Dec): yes, merge.** `wbs/3.12-dq-fixes` goes into the unified backend together with T237 at the 22:00 window, after the tech PM's eval branches.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

@@ -80,3 +80,5 @@ I also fixed one inconsistency: step 5's `.ics` or PDF import is now marked out 
 **Note 2026-12-04 (tech-pm), updates the note above:** assigned to the **product lead** to build. No hand-off to tech-3. The product lead makes the three calls above (streams, the heavy-day number, sample slots) as owner. Seed data in stream 3 paths still needs tech-3's review before merge (D007).
 
 **Note (tech-3, 4 Dec, from the KB audit):** every file in `seed/*.csv` on the base, including `offering.csv`, `timeslot.csv` and `calendar.csv`, is still headed "SAMPLE DATA" (invented courses). The timetable can only "fill itself" once the current semester's real offerings and slots are loaded with `as_of` (DQ-13). Until then, make sure no student-facing path reads the sample rows. The public timetable PDF is the source, through T243's source table.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

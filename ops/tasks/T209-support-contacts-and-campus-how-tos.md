@@ -25,3 +25,5 @@ updated: 2026-12-03
 - **tech-pm (human review, T208 queue):** a person checks every number and mailbox before the seed ships. Agents never sign this off.
 
 **Done when:** both tables are seeded with tests, the national rows are verified by a person, and the campus file loads locally without entering the repo.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

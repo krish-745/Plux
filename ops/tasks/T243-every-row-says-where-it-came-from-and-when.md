@@ -30,3 +30,5 @@ So `evals/data_quality.py` reports DQ-13 and DQ-14 as PARTIAL or FAIL.
 **Check:** `python -m evals data_quality` shows DQ-13 and DQ-14 as PASS, and `scripts/anonymity-check.sh data/sources.csv` passes.
 
 **Done when:** both pass on the base, and T184's archive includes `data/sources.csv`.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

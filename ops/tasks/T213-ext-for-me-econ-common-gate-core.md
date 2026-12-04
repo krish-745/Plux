@@ -24,3 +24,5 @@ Run by: ext_orch
 **Done when:** the test passes, T224 shows non-zero held and linked counts for me, econ and common, and the share of their items with no teaching source drops (before: common 564, econ 225, me 161).
 
 **Built (3 Dec, ext_orch):** Loaded: Econ 71, common 45, ME 27 teaching files (`kg/<g>/ext`). CE, CH, EE and EC are held for an owner. Items with no teaching source: Econ 190 → 181; common and ME unchanged. Branch `wbs/4.14-ext-combined` (9faf86ee) holds it, with question files identical to 5.27 `c96b348a`. DB checks pending: `/tmp/funda-orch-pl/DB-CHECKS-PENDING.txt`.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

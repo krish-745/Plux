@@ -32,3 +32,5 @@ updated: 2026-12-04
 **Replaces:** T089, T090, T012 (kept for history, marked superseded).
 
 **Note 2026-12-04 (tech-pm), status → doing:** Built on `wbs/2.10-evals-on-base`, kept up to date with the base. **Review asked of the tech lead:** merge it at the next window.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

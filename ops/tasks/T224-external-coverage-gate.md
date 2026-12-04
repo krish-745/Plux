@@ -22,3 +22,5 @@ Run by: general_orch
 **Done when:** the gate runs on the integration branch, prints before numbers today (cs, design, founder only; me, econ, common 0), fails on any held file without a licence, and its JSON receipt is listed in the submission data list.
 
 **Built (3 Dec):** on `wbs/2.32-external-coverage-gate` (`7505c228`, pushed, carries 5.27): the external-coverage gate and its offline tests. The DB numbers wait for Docker.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

@@ -34,3 +34,5 @@ updated: 2026-12-03
 3 Dec: product lead signed bank v51 (ed284d0d) as the stream-4 release, with the 158 clashing IDs taking v51; see ops/handoffs/2026-12-03-product-lead-stream4-signoff.md. Merge waits for the tech lead window.
 
 4 Dec health check: the bank never activates past v37. `activate_bank_v39` (dc8066da) returns at once unless the latest release is 39, and since bank v40 (ed2c20da) it never is. So the v34 upgrade and the v38 past-paper repairs never apply. Students would get the v37 bank, with the old deque prompt text. Two tests fail on it (`test_priority_bank_seed`). Fix: activate the latest release, or each step from v38 to the latest, and have the tests follow `release.latest()`. Owner: the bank line (tech-1).
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

@@ -26,3 +26,5 @@ updated: 2026-12-03
 **Check first:** `kg/gates/test_t230_answer_keys.py` (41 offline tests) on the release branch, and the stamp check that every accepted item displays, every queued item stays hidden, and every seeded key is unchanged.
 
 **Done when:** the release with these keys is loaded on a fresh Postgres, served-completeness passes, and the ME and Econ past-paper coverage on the DB matches the offline numbers within 5%.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

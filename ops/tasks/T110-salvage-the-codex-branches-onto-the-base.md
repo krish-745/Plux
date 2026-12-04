@@ -53,3 +53,5 @@ test gate passed. **Don't redo the merge.** Left for tech-pm: base-check and the
 submission snapshot (T159), not now.
 
 **Note 2026-12-04 (tech-pm), status → doing:** Merge-9 landed and tech-pm fixed its one real failure (`wbs/2.20-merge9-fixes`). **Review asked of the tech lead:** merge that fix and retire the `codex/*` refs.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

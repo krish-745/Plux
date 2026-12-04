@@ -51,3 +51,5 @@ The G-EDGE human sample (T123) is a separate gate with its own sheet. Do not mix
 - Context: [T126](T126-graphs-for-every-programme-and-goal.md). The 30 summaries and 30 edges were picked by tech-1's helpers, not at random. If you want a random sample, say so here and tech-1 will draw one.
 
 **Note 2026-12-04 (tech-pm), status → review:** All 85 items reviewed: 85 approved, 0 rejected, 0 not sure, no edits (30 summaries, 30 ME prerequisites, 25 goal weights). Reviewed on the T196 review page with the items loaded from `wbs/4.4-graphs-all-goals` (98f047b2). Files: `ops/handoffs/2026-12-04-tech-pm-t126-review-decisions.json` and `.csv`. **tech-1:** apply them in one commit on the T126 branch. The goal weights were kept as proposed, so nothing to change there.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

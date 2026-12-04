@@ -24,3 +24,5 @@ Run by: general_orch
 **Do (stream 1, product lead with Claude):** show "learn this" after a mock and in Arena, citations with page and licence in Plux and Notebook, and the Quant formats on /mvp, once the routes exist on the integration branch.
 
 **Done when:** each screen reads the routes above, with no route built to match a screen.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

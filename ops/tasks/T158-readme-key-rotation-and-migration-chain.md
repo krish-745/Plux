@@ -25,3 +25,5 @@ updated: 2026-12-03
 
 ## Status note (3 Dec)
 - Done: README and env scan (Q1, 499fd842). Open: key rotation at submission.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

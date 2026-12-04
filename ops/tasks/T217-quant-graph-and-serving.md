@@ -29,3 +29,5 @@ Run by: ext_orch
 - **What the owner should change:** either rebuild the forms from the release with the new release-backed mock builder, or point the two tests at the new release-backed mocks. Don't restore the old files: they predate the release and would hide that the tests no longer check what is served.
 
 **Note 2026-12-04 (tech lead):** the three quant mock forms (`bank/mocks/out/quant_form_1.json` to `quant_form_3.json`) were restored on the base as a stopgap (d75190d9, base bdc7dc3d), so `test_quant_mock` and `test_learner_runtime` can load them. The follow-up above still stands: build the forms from the release with the release-backed `build_form`, then drop the restored files.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

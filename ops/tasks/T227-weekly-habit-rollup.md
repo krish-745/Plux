@@ -20,3 +20,5 @@ updated: 2026-12-04
 **Done when:** the test passes on the base and the `03f` habit line renders from real rollup data.
 
 **4 Dec (tech-3):** built on `wbs/6.29-habit-rollup` (d82fbc8e). 6/6 habit tests and 263 context/Plux tests pass. Calls: a skip is a planned session never started or under 25% done; opt-in is `p1_instructions.habits_on`; the line is a Today card for now (T232 moves it). The `context.py` habits block touches shared code, so the tech lead should check it.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

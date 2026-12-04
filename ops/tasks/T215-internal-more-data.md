@@ -28,3 +28,5 @@ Run by: ext_orch
 **Done when:** the test passes, T203 §3's notes-gap list shrinks (before/after counts in the ticket), and new PYQ items ship in a bank version through the release gates.
 
 **Built (3 Dec, ext_orch):** Branch `wbs/4.15-internal-more-data` (8e7b5aa4). 20 notes from 530 teaching files; bank items with a source 14,045 → 14,164. CSX16 and HSX45 now have notes. 42 Books are internal_only. 23 review files are held. The 97 OCR'd PDFs gave 49 question candidates, none in the bank, all waiting for keys. 5 tests pass.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

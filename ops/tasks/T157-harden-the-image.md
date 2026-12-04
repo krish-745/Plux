@@ -34,3 +34,5 @@ updated: 2026-12-04
 **Note 2026-12-03 (product lead):** the slimmer web image (Next.js standalone) is postponed to the late phase, when the frontend is done and the branches are merging. The rest of T157 goes ahead.
 
 **Note 2026-12-04 (tech-pm), status → doing:** `wbs/2.12-harden-image`: default image 3.92 GB on arm64. **Review asked of tech-3:** accept the proposed trim (Adminer behind a `debug` profile), so that voice fits under 5 GB.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

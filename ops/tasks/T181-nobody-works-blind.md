@@ -30,3 +30,5 @@ updated: 2026-12-04
 **Note 2026-12-03 (tech-pm):** `ops/branches.md` refreshed for base `9deb8a30`: all 148 remote branches listed with merged-by-ancestry flag, stale tips and counts fixed. Needs another run after the 17:00 window if the base moves.
 
 **Note 2026-12-04 (tech-pm), status → doing:** Ongoing by design: tech-pm refreshes `ops/branches.md` at each window when the base moves. No review needed.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).

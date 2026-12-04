@@ -38,3 +38,5 @@ updated: 2026-12-04
 **Owner change confirmed (tech lead, 4 Dec):** tech-3 builds in `kg/` and `bank/` for this ticket, and tech-1 reviews the graph wiring before the merge window. It uses only data already collected (product decision of 3 Dec).
 
 **Note (tech-3, 4 Dec):** All six rows are built on `wbs/3.11-upsc-goal` (625e0321), and the prelims mock builds full 100 + 80 forms. Waiting for tech-1's review of the graph wiring and the tech lead's yes at a merge window. Mains answers stay model-reviewed until people mark them (T196). Check: `kg/tests/test_upsc_goal.py`.
+
+**Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).
