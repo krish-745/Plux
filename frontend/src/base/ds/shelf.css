@@ -3,9 +3,11 @@
  * the moment the student watches, so it takes 560 ms on --ease-settle; turning back is shorter (420 ms). Opening swings
  * the cover past square so its inside and the first page, both written on, face you. Everything that moves is transform. */
 .ds-shelf {
-  --spine: 44px;
-  --cover: 176px;
-  --gap: 14px;
+  /* The room kept at the end for a turning cover doesn't count toward the shelf's width in a layout: it hangs over. */
+  --reach: calc(var(--cover) - var(--spine));
+  --spine: 40px;
+  --cover: 158px;
+  --gap: 10px;
   /* The resting turn: enough to show the side board, not so much that the titles stop reading. */
   --lean: -13deg;
   /* How far the open cover reaches left of its hinge; the open book steps right by this so it never covers its neighbour. */
@@ -16,6 +18,7 @@
   display: grid;
   justify-items: start;
   width: max-content;
+  margin-right: calc(-1 * var(--reach));
   font-family: var(--ui);
 }
 .ds-shelf-row {
@@ -29,9 +32,13 @@
   transition: padding var(--turn-in) var(--ease-settle);
 }
 /* A book is open: one more cover's reach at the end, for the swung-open cover. */
+.ds-shelf:has(.ds-book[data-face]) .ds-shelf-board { width: calc(100% - 10px); transition-duration: calc(var(--turn-in) * 0.75); }
 .ds-shelf:has(.ds-book[data-open]) .ds-shelf-row { padding-right: calc(var(--cover) - var(--spine) + var(--ajar)); }
 .ds-shelf-board {
-  justify-self: stretch;
+  /* Ends just past the last book; the room kept for a turning cover isn't shelf. It slides out with the books. */
+  justify-self: start;
+  width: calc(100% - var(--cover) + var(--spine) + 18px);
+  transition: width calc(var(--turn-in) * 0.75) var(--ease-settle);
   height: 12px;
   margin-top: -1px;
   border-radius: 4px;
@@ -56,8 +63,8 @@
 .ds-book:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 4px; border-radius: 6px; }
 /* The books after the turned one step aside by the cover's extra width.
  * They move a beat quicker than the turn, so the swinging cover never rides over them. */
-.ds-book[data-face] ~ .ds-book { transform: translateX(calc(var(--cover) - var(--spine) - var(--gap))); transition-duration: calc(var(--turn-in) * 0.75); }
-.ds-book[data-open][data-face] ~ .ds-book { transform: translateX(calc(var(--cover) - var(--spine) - var(--gap) + var(--ajar))); }
+.ds-book[data-face] ~ :is(.ds-book, .ds-shelf-add) { transform: translateX(calc(var(--cover) - var(--face-spine, var(--spine)) - var(--gap))); transition-duration: calc(var(--turn-in) * 0.75); }
+.ds-book[data-open][data-face] ~ :is(.ds-book, .ds-shelf-add) { transform: translateX(calc(var(--cover) - var(--face-spine, var(--spine)) - var(--gap) + var(--ajar))); }
 .ds-book[data-face] { z-index: 2; }
 /* The cover is wider than the spine: keep the pointer on this book while it's over the cover. */
 .ds-book[data-face]::after { content: ''; position: absolute; inset: 0 calc(var(--spine) - var(--cover)) 0 0; }
@@ -86,15 +93,37 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 0 12px;
-  border-radius: 5px 5px 3px 3px;
-  background: var(--rim), var(--ds-book-tint, var(--stock-up));
-  box-shadow: var(--raised);
+  padding: 26px 0 20px;
+  border-radius: 6px 6px 3px 3px;
+  /* Cloth over a rounded spine: dark at both edges, light catching the curve a third of the way in. */
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.3), rgb(255 255 255 / 0.09) 28%, rgb(255 255 255 / 0.02) 60%, rgb(0 0 0 / 0.32)),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px),
+    var(--cloth);
+  box-shadow: var(--raised), inset 0 1px 0 rgb(255 255 255 / 0.1);
   backface-visibility: hidden;
   transition: filter 150ms ease-out;
 }
-.ds-book[data-kind='goal'] { --ds-book-tint: color-mix(in oklab, var(--c-pis) 13%, var(--stock-up)); }
-.ds-book[data-kind='mix'] { --ds-book-tint: color-mix(in oklab, var(--c-lav) 13%, var(--stock-up)); }
+/* The cloth: one of the system's palette colours, worked into the matte stock so it stays quiet. */
+:is(.ds-book, .ds-book-card) { --tone: var(--stock-up); --tint: 30%; --cloth: color-mix(in oklab, var(--tone) var(--tint), var(--stock-up)); }
+:is(.ds-book, .ds-book-card)[data-tone='blue'] { --tone: var(--c-blue); --tint: 26%; }
+:is(.ds-book, .ds-book-card)[data-tone='marigold'] { --tone: var(--c-mar); --tint: 34%; }
+:is(.ds-book, .ds-book-card)[data-tone='sand'] { --tone: color-mix(in oklab, var(--c-mar) 30%, var(--paper)); --tint: 24%; }
+:is(.ds-book, .ds-book-card)[data-tone='ink'] { --tone: var(--stock-sunk); --tint: 70%; }
+:is(.ds-book, .ds-book-card)[data-tone='pistachio'] { --tone: var(--c-pis); --tint: 26%; }
+:is(.ds-book, .ds-book-card)[data-tone='lavender'] { --tone: var(--c-lav); --tint: 28%; }
+/* Head and tail bands, pressed into the cloth. */
+.ds-book-spine::before,
+.ds-book-spine::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 4px;
+  border-block: 1px solid rgb(0 0 0 / 0.3);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.07);
+}
+.ds-book-spine::before { top: 10px; }
+.ds-book-spine::after { bottom: 8px; }
 @media (hover: hover) {
   .ds-book:not([data-face]):hover .ds-book-spine { filter: brightness(1.12); }
 }
@@ -106,20 +135,32 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.ds-spine-title { max-height: calc(var(--h) - 92px); margin-top: auto; color: var(--soft); font: 650 var(--t-small) / 1 var(--ui); letter-spacing: -0.01em; }
+.ds-spine-title { max-height: calc(var(--h) - 98px); margin-top: auto; color: rgb(var(--paper-rgb) / 0.82); font: 700 var(--t-small) / 1 var(--ui); letter-spacing: -0.005em; text-shadow: 0 1px 0 rgb(0 0 0 / 0.35); }
 .ds-book[data-open] .ds-spine-title { color: var(--text); }
-.ds-spine-code { margin-top: 14px; color: var(--faint); font: 600 var(--t-micro) / 1 var(--ui); font-variant-numeric: tabular-nums; }
+/* The code on a paper label, like a school notebook's. */
+.ds-spine-label {
+  display: flex;
+  justify-content: center;
+  width: calc(100% - 14px);
+  margin-top: 12px;
+  padding: 5px 0;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--paper) 80%, var(--tone));
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1), 0 1px 1px rgb(0 0 0 / 0.3);
+}
+.ds-spine-code { color: rgb(30 28 27 / 0.76); font: 700 var(--t-micro) / 1 var(--ui); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
 /* A saved mistake comes back in the deck soon: the system's "needs you" diamond. */
 .ds-spine-due {
   position: absolute;
-  top: 12px;
+  top: 19px;
   width: 7px;
   height: 7px;
   rotate: 45deg;
   border-radius: 1.5px;
   background: var(--brand-amber);
 }
-.ds-book:has(.ds-spine-due) .ds-spine-title { max-height: calc(var(--h) - 110px); }
+.ds-book:has(.ds-spine-due) .ds-book-spine { padding-top: 36px; }
+.ds-book:has(.ds-spine-due) .ds-spine-title { max-height: calc(var(--h) - 106px); }
 .ds-book-new { position: absolute; top: -12px; left: 50%; translate: -50% 0; z-index: 3; transition: opacity 150ms ease-out; }
 .ds-book[data-face] .ds-book-new { opacity: 0; }
 
@@ -150,14 +191,36 @@
   flex-direction: column;
   backface-visibility: hidden;
   border-radius: 3px 10px 10px 3px;
-  background: var(--rim), var(--ds-book-tint, var(--stock-up));
+  background:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px),
+    var(--rim), var(--cloth);
 }
 .ds-cover-front {
   gap: 6px;
-  padding: 16px 16px 14px;
+  padding: 14px 14px 14px 22px;
   box-shadow: var(--raised-hi);
   text-align: left;
 }
+/* The hinge groove, a finger's width in from the spine. */
+.ds-cover-front::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  left: 9px;
+  width: 3px;
+  background: linear-gradient(90deg, rgb(0 0 0 / 0.28), rgb(255 255 255 / 0.06));
+}
+.ds-cover-label {
+  display: grid;
+  gap: 3px;
+  margin-bottom: 2px;
+  padding: 9px 11px 10px;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--paper) 84%, var(--tone));
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.3);
+}
+.ds-cover-label .ds-cover-code { color: rgb(30 28 27 / 0.6); }
+.ds-cover-label .ds-cover-title { color: rgb(30 28 27 / 0.92); }
 /* Standing, the cover is the book's side board: shaded, its words not yet shown. */
 .ds-cover-front::before {
   content: '';
@@ -179,7 +242,7 @@
   text-align: left;
   transform: rotateY(180deg);
   border-radius: 10px 3px 3px 10px;
-  background: var(--stock-sunk);
+  background: color-mix(in oklab, var(--tone) 6%, var(--stock-sunk));
   box-shadow: var(--sunk);
 }
 .ds-inside-title { margin-bottom: 4px; color: var(--soft); font: 700 var(--t-small) / 1.2 var(--ui); }
@@ -193,10 +256,11 @@
   align-content: start;
   gap: 12px;
   width: calc(var(--cover) - 6px);
+  overflow: hidden;
   text-align: left;
-  padding: 20px 14px;
+  padding: 20px 16px;
   border-radius: 2px 8px 8px 2px;
-  background: var(--stock-sunk);
+  background: color-mix(in oklab, var(--tone) 5%, var(--stock-sunk));
   box-shadow: var(--sunk);
   backface-visibility: hidden;
   opacity: 0;
@@ -220,8 +284,8 @@
 .ds-page-line i { display: block; width: 58%; height: 2px; margin-top: 8px; border-radius: 1px; background: color-mix(in oklab, var(--brand-amber) 40%, var(--line)); }
 
 .ds-cover-code { color: var(--faint); font: 600 var(--t-caption) / 1.2 var(--ui); font-variant-numeric: tabular-nums; }
-.ds-cover-title { color: var(--text); font: 700 var(--t-lead) / 1.2 var(--ui); letter-spacing: -0.015em; text-wrap: balance; }
-.ds-cover-peek { display: grid; gap: 8px; margin-top: 10px; min-height: 0; overflow: hidden; }
+.ds-cover-title { color: var(--text); font: 750 var(--t-body) / 1.2 var(--ui); letter-spacing: -0.015em; text-wrap: balance; }
+.ds-cover-peek { display: grid; align-content: start; gap: 8px; margin-top: 8px; min-height: 0; overflow: hidden; }
 .ds-cover-line {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -231,25 +295,70 @@
   font: 500 var(--t-caption) / 1.35 var(--ui);
   text-wrap: pretty;
 }
-.ds-cover-line b { color: var(--soft); font-weight: 650; }
-.ds-cover-foot { display: grid; gap: 6px; margin-top: auto; }
+.ds-cover-line { color: rgb(var(--paper-rgb) / 0.56); }
+.ds-cover-line b { color: rgb(var(--paper-rgb) / 0.84); font-weight: 650; }
+.ds-cover-foot { display: grid; gap: 8px; margin-top: auto; }
+.ds-cover-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .ds-cover-dots { display: flex; gap: 5px; }
 .ds-cover-dots .an-mastery i { width: 9px; height: 9px; }
 .ds-cover-count { color: var(--soft); font: 600 var(--t-caption) / 1.2 var(--ui); font-variant-numeric: tabular-nums; }
 .ds-cover-due { font-size: var(--t-caption); }
 
-/* ---------- The spine that makes a new book ---------- */
-.ds-book-add .ds-book-3d { transform: none; }
-.ds-book-add .ds-book-spine { justify-content: center; background: var(--quiet-fill); box-shadow: inset 0 0 0 1px var(--quiet-line); }
-.ds-book-add .ds-spine-title { margin: 0; color: var(--faint); }
-@media (hover: hover) {
-  .ds-book-add:hover .ds-book-spine { filter: none; background: rgb(var(--paper-rgb) / 0.05); }
-  .ds-book-add:hover .ds-spine-title { color: var(--soft); }
+/* ---------- One book standing alone, cover out (ShelfBookStand) ---------- */
+.ds-shelf-one { margin-right: 0; }
+/* The book centred on its bit of shelf: equal board either side of the cover. */
+.ds-shelf-one .ds-shelf-row { padding: 8px calc(var(--reach) + 16px) 0 16px; }
+.ds-shelf.ds-shelf-one:has(.ds-book) .ds-shelf-board { width: 100%; }
+.ds-shelf-one .ds-book { cursor: default; pointer-events: none; }
+.ds-shelf-one .ds-book[data-face] .ds-book-3d { transform: translateX(calc(-1 * var(--spine))) rotateY(-90deg); }
+.ds-shelf-one .ds-book-new { display: none; }
+
+/* ---------- A blank notebook lying flat at the end: pick it up to start a new mix ---------- */
+.ds-shelf-add {
+  display: flex;
+  flex: none;
+  align-self: flex-end;
+  margin-left: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  transition: transform var(--turn-out) var(--ease-settle);
 }
+.ds-add-book {
+  --tone: var(--c-lav);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 16px 0 14px;
+  border-radius: 3px 3px 6px 6px;
+  /* The spine of a lying book: rounded top to bottom, banded at both ends, a stack of pages showing at the right. */
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02) 45%, rgb(0 0 0 / 0.3)),
+    color-mix(in oklab, var(--tone) 24%, var(--stock-up));
+  box-shadow: var(--raised), inset 0 1px 0 rgb(255 255 255 / 0.1), inset 6px 0 0 -2px rgb(0 0 0 / 0.22), inset -6px 0 0 -2px rgb(0 0 0 / 0.22);
+  color: rgb(var(--paper-rgb) / 0.66);
+  font: 650 var(--t-caption) / 1 var(--ui);
+  white-space: nowrap;
+  transform-origin: 0 100%;
+  transition: transform 260ms var(--ease-settle), color 150ms ease-out, box-shadow 260ms var(--ease-settle);
+}
+.ds-add-book svg { color: var(--brand-amber); }
+@media (hover: hover) {
+  .ds-shelf-add:hover .ds-add-book { transform: translateY(-5px) rotate(-4deg); color: var(--text); box-shadow: var(--raised-hi), inset 0 1px 0 rgb(255 255 255 / 0.12), inset 6px 0 0 -2px rgb(0 0 0 / 0.22), inset -6px 0 0 -2px rgb(0 0 0 / 0.22); }
+}
+.ds-shelf-add:active .ds-add-book { transform: translateY(-2px) rotate(-2deg); transition-duration: 120ms; }
+.ds-shelf-add:focus-visible { outline: none; }
+.ds-shelf-add:focus-visible .ds-add-book { outline: 2px solid var(--brand-amber); outline-offset: 3px; }
 
 @media (prefers-reduced-motion: reduce) {
   .ds-book,
   .ds-book-3d,
   .ds-book-cover,
+  .ds-add-book,
+  .ds-shelf-add,
   .ds-shelf-row { transition-duration: 1ms !important; transition-delay: 0ms !important; }
 }

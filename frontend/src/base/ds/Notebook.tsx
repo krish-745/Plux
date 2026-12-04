@@ -3,7 +3,7 @@
  * Notebook's parts (PRD v2 §3.15 NB-01 to NB-09; R-178 to R-186). Blocks are drawn by code from typed data:
  * no HTML from a model, no links (R-179). Pure components with a state prop, for the Studio lab.
  */
-import { useState, type ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Popover, PopoverContent, PopoverTrigger } from '@ui-sdk/react/popover'
 import { MascotIcon } from '@/base/Icon'
 import { GlassBadge } from '@/base/glass'
@@ -623,10 +623,33 @@ export function NotebookLog({ items, onOpen, label = 'Everything you kept' }: { 
 export type ContentsItem = { id: string; skill: string; m?: Mastery; n: number }
 
 export function NotebookContents({ items, onJump, current, label = 'Contents' }: { items: ContentsItem[]; onJump: (id: string) => void; current?: string; label?: string }) {
+  /* A rail down the left edge. Its marker rests on the section you're reading and slides to whichever row you point at. */
+  const nav = useRef<HTMLElement>(null)
+  const [point, setPoint] = useState<string | null>(null)
+  const [bar, setBar] = useState<{ y: number; h: number } | null>(null)
+  const at = point ?? current ?? null
+  useLayoutEffect(() => {
+    const row = at ? nav.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(at)}"]`) : null
+    setBar(row ? { y: row.offsetTop, h: row.offsetHeight } : null)
+  }, [at, items])
   return (
-    <nav className="an an-toc" aria-label={label}>
+    <nav ref={nav} className="an an-toc" aria-label={label} onPointerLeave={() => setPoint(null)}>
+      <span className="an-toc-track" aria-hidden="true">
+        <i className={cx('an-toc-bar', { 'is-point': !!point && point !== current })} style={bar ? { transform: `translateY(${bar.y}px)`, height: bar.h } : { opacity: 0 }} />
+      </span>
       {items.map((x) => (
-        <button key={x.id} type="button" className={cx('an-toc-row', { 'is-on': current === x.id })} disabled={!x.n} onClick={() => onJump(x.id)}>
+        <button
+          key={x.id}
+          type="button"
+          data-id={x.id}
+          className={cx('an-toc-row', { 'is-on': current === x.id })}
+          aria-current={current === x.id ? 'location' : undefined}
+          disabled={!x.n}
+          onPointerEnter={() => setPoint(x.n ? x.id : null)}
+          onFocus={() => setPoint(x.id)}
+          onBlur={() => setPoint(null)}
+          onClick={() => onJump(x.id)}
+        >
           {x.m ? <MasteryDot m={x.m} word={false} /> : <i className="an-toc-none" aria-hidden="true" />}
           <span className="an-toc-skill">{x.skill}</span>
           <span className="an-toc-n">{x.n || <span className="sr-only">nothing yet</span>}</span>

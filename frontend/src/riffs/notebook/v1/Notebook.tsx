@@ -27,7 +27,8 @@ import '@/base/look'
 import '@/base/theme'
 import '@/mvp/mvp.css'
 import './notebook.css'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import type React from 'react'
 import Sky from '@/base/Sky'
 import Icon, { MascotIcon } from '@/base/Icon'
 import TopBar from '@/base/TopBar'
@@ -41,7 +42,7 @@ import { Mvp } from '@/mvp/edition'
 import { mvpDials } from '@/mvp/mvpDials'
 import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
-import { Shelf, type ShelfBook } from '@/base/ds/Shelf'
+import { Shelf, ShelfBookStand, type ShelfBook } from '@/base/ds/Shelf'
 import {
   BlockView, CheatSheet, Cite, DiffProposal, DraftNotes, MasteryDot, NotebookContents, NotebookEmpty, NotebookLog, VersionHistory,
   type Block, type LogItem, type Source,
@@ -112,35 +113,110 @@ function Page() {
   const [mix, setMix] = useState(false)
   const books = allBooks(s)
   const book = open ? bookById(s, open.id) : null
+  /* Where the picked book's cover was on the shelf, so its small copy can fly from there to the head of the contents. */
+  const from = useRef<DOMRect | null>(null)
+  /* Taking a book down: the others drop away first (220 ms), then the page turns to it and the book settles in place. */
+  const [leaving, setLeaving] = useState(false)
   const go = useCallback((id: string | null, blk?: string) => {
-    setOpen(id ? { id, blk } : null)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    const el = id ? document.querySelector<HTMLElement>(`.ds-book[data-id="${id}"]`) : null
+    const swap = () => {
+      const cover = el?.hasAttribute('data-face') ? el.querySelector('.ds-cover-front') : el
+      from.current = cover ? cover.getBoundingClientRect() : null
+      setLeaving(false)
+      setOpen(id ? { id, blk } : null)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return swap()
+    setLeaving(true)
+    window.setTimeout(swap, 220)
   }, [])
+  const i = book ? books.findIndex((b) => b.id === book.id) : -1
   return (
     <main className="nbr-page">
       <div className={cx('nbr-grid', { 'is-open': !!book })}>
         <section className="nbr-main" key={book?.id ?? 'home'}>
           {book ? <Reader book={book} focus={open?.blk} onBack={() => go(null)} /> : <Home lit={lit ? bookById(s, lit) : null} onOpen={go} />}
         </section>
-        <aside className="nbr-lib" aria-label="Library">
-          <Shelf
-            books={books.map((b) => shelfBook(s, b))}
-            open={book?.id}
-            onOpen={(id) => go(id)}
-            onFace={setLit}
-            add={{ label: 'New mix', onClick: () => setMix((m) => !m) }}
-          />
-          {mix && <MixMaker onMade={(id) => (setMix(false), go(id))} onCancel={() => setMix(false)} />}
-          {book ? (
+        {book && (
+          <aside className="nbr-rail" aria-label="This notebook" key={`rail-${book.id}`}>
+            <FlyIn from={from}>
+              <ShelfBookStand b={shelfBook(s, book)} i={i} />
+            </FlyIn>
             <Contents book={book} onJump={(blk) => setOpen({ id: book.id, blk })} />
-          ) : (
-            <p className="nbr-key">
-              <span className="ui-status" data-state="needs" /> A saved mistake comes back soon
-            </p>
-          )}
-        </aside>
+          </aside>
+        )}
+        {!book && (
+          <aside className={cx('nbr-lib', { 'is-leaving': leaving })} aria-label="Library">
+            <Shelf
+              books={books.map((b) => shelfBook(s, b))}
+              onOpen={(id) => go(id)}
+              onFace={setLit}
+              add={{ label: 'New mix', onClick: () => setMix((m) => !m) }}
+            />
+            {mix && <MixMaker onMade={(id) => (setMix(false), go(id))} onCancel={() => setMix(false)} />}
+            {!mix && <Peek book={lit ? bookById(s, lit) : null} />}
+          </aside>
+        )}
       </div>
     </main>
+  )
+}
+
+/**
+ * The picked book's cover glides from its place on the shelf to where it stands above the contents (FLIP: measure the
+ * shelf cover, render in place, play the difference back). Transform and opacity only; skipped under reduced motion.
+ */
+function FlyIn({ from, children }: { from: React.MutableRefObject<DOMRect | null>; children: React.ReactNode }) {
+  const el = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const a = from.current
+    from.current = null
+    const node = el.current
+    if (!a || !node || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    /* Match cover to cover: the stand's own cover is the target, the wrapper moves and scales about its corner. */
+    const n = node.getBoundingClientRect()
+    const b = (node.querySelector('.ds-cover-front') ?? node).getBoundingClientRect()
+    const k = a.width / b.width
+    node.style.transformOrigin = `${b.left - n.left}px ${b.top - n.top}px`
+    node.animate(
+      [
+        { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${k})` },
+        { transform: 'none' },
+      ],
+      { duration: 560, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+    )
+  }, [from])
+  return <div ref={el} className="nbr-fly">{children}</div>
+}
+
+/** Under the shelf while a book is turned to you: what's inside it, skill by skill, settling in row by row. */
+function Peek({ book }: { book: Book | null }) {
+  const s = useNb()
+  if (!book) {
+    return (
+      <p className="nbr-key">
+        <span className="ui-status" data-state="needs" /> A saved mistake comes back soon
+      </p>
+    )
+  }
+  const f = filed(s, book)
+  const rows = [
+    ...f.sections.map((x) => ({ skill: x.skill, m: masteryOf(x.skill), n: x.blocks.length })),
+    ...(f.loose.length ? [{ skill: 'Loose', m: undefined, n: f.loose.length }] : []),
+  ]
+  return (
+    <div className="nbr-peek" key={book.id} aria-live="polite">
+      <span className="nbr-label">Inside {book.title}</span>
+      <ol>
+        {rows.map((r, k) => (
+          <li key={r.skill} className={cx({ 'is-none': !r.n })} style={{ '--k': k } as React.CSSProperties}>
+            {r.m ? <MasteryDot m={r.m} word={false} /> : <i className="an-toc-none" aria-hidden="true" />}
+            <span>{r.skill}</span>
+            <em>{r.n || ''}</em>
+          </li>
+        ))}
+      </ol>
+    </div>
   )
 }
 
@@ -221,13 +297,26 @@ function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: (
         <p>
           {kind} · {f.count} kept{book.exam ? ` · ${book.exam}` : ''}
         </p>
+        {waitsUnder && view === 'pages' && !find && (
+          <button type="button" className="nbr-waits" onClick={() => document.getElementById(`blk-${rewrite!.target}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
+            <MascotIcon size={16} /> Plux has one edit for {waitsUnder}. <span>See it</span>
+          </button>
+        )}
       </header>
       {f.count > 0 && (
         <div className="nbr-tools">
           <GlassTabs aria-label="View" size="sm" options={VIEWS} value={view} onValueChange={(v) => setView(v as View)} />
-          <button type="button" className="pill small ghosted nbr-ask" disabled={!!s.draft} onClick={() => makeNotes(book)}>
-            <MascotIcon size={18} /> Make me notes
-          </button>
+          <div className="nbr-tools-end">
+            {view === 'pages' && (
+              <label className={cx('nbr-find', { 'is-on': !!find })}>
+                <Icon name="magnifier" size={16} className="nbr-find-ic" />
+                <input className="ui-input" value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find" aria-label={`Find in ${book.title}`} />
+              </label>
+            )}
+            <button type="button" className="pill small ghosted nbr-ask" disabled={!!s.draft} onClick={() => makeNotes(book)}>
+              <MascotIcon size={18} /> Make me notes
+            </button>
+          </div>
         </div>
       )}
       {s.draft && s.draft.book === book.id && (
@@ -250,15 +339,6 @@ function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: (
         </div>
       ) : view === 'pages' ? (
         <>
-          <label className="nbr-find">
-            <Icon name="magnifier" size={18} className="nbr-find-ic" />
-            <input className="ui-input" value={find} onChange={(e) => setFind(e.target.value)} placeholder={`Find in ${book.title}`} aria-label={`Find in ${book.title}`} />
-          </label>
-          {waitsUnder && !find && (
-            <button type="button" className="nbr-waits" onClick={() => document.getElementById(`blk-${rewrite!.target}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
-              <MascotIcon size={18} /> One edit from Plux waits under {waitsUnder}. <span>See it</span>
-            </button>
-          )}
           <Pages book={book} focus={focus} find={find} />
           <Capture home={book.kind === 'mix' ? book.of![0]! : book.id} />
           <p className="nbr-proof">Saving or reading notes never counts as proof. The dots come from your checks.</p>
@@ -286,7 +366,7 @@ function Pages({ book, focus, find }: { book: Book; focus?: string; find: string
   }, [focus])
   if (hits && !sections.length) return <p className="nbr-none">Nothing in {book.title} says “{find.trim()}”. Find reads your notes only.</p>
   return (
-    <article className="an nbr-doc an-raised" aria-label={`${book.title} pages`}>
+    <article className="an an-read nbr-doc" aria-label={`${book.title} pages`}>
       {sections.map((x) => (
         <section key={x.skill} id={`sk-${x.skill}`} className="nbr-sec" aria-label={x.skill}>
           <h2 className="an-skill">
@@ -412,10 +492,24 @@ function Contents({ book, onJump }: { book: Book; onJump: (blk: string) => void 
     ...(f.loose.length ? [{ id: 'Loose', skill: 'Loose', n: f.loose.length }] : []),
   ]
   const first = (id: string) => (id === 'Loose' ? f.loose[0] : f.sections.find((x) => x.skill === id)?.blocks[0])?.id
+  /* Where you are reading: the last section whose top has passed a third of the way down the window. */
+  const [here, setHere] = useState<string | undefined>(items[0]?.id)
+  useEffect(() => {
+    const read = () => {
+      let at = items[0]?.id
+      for (const x of items) {
+        const el = document.getElementById(`sk-${x.id}`)
+        if (el && el.getBoundingClientRect().top < innerHeight * 0.34) at = x.id
+      }
+      setHere(at)
+    }
+    read()
+    addEventListener('scroll', read, { passive: true })
+    return () => removeEventListener('scroll', read)
+  }, [items.map((x) => x.id).join('|')]) // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="nbr-contents">
-      <span className="nbr-label">Contents</span>
-      <NotebookContents items={items} onJump={(id) => { const b = first(id); if (b) onJump(b) }} />
+      <NotebookContents items={items} current={here} onJump={(id) => { const b = first(id); if (b) onJump(b); else document.getElementById(`sk-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }} />
     </div>
   )
 }
