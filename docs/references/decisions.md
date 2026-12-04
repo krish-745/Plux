@@ -24,3 +24,4 @@ The decision file is the truth; read it before acting on a line here.
 | [D020: what a skill-tree row says when it is searched and embedded](../../ops/decisions/D020-search-row-text.md) | proposed |  |
 | [D021: `wbs/6.4-unified-backend` is the one backend base](../../ops/decisions/D021-one-backend-base.md) | agreed |  |
 | [D022: parts freeze when they're ready; phase L is built beside the core](../../ops/decisions/D022-freeze-by-readiness-and-phase-l-in-parallel.md) | agreed |  |
+| [D024: Plux has no gender](../../ops/decisions/D024-plux-has-no-gender.md) | agreed |  |
