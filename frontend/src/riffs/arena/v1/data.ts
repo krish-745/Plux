@@ -178,6 +178,7 @@ export function sprintItems(seed = 7, n = 80): SprintItem[] {
 
 /** the student's own best run on this set: reached 52, 45 right, 6 wrong, 1 skipped (score 39) */
 export const GHOST: ('right' | 'wrong' | 'skip' | 'blank')[] = Array.from({ length: 80 }, (_, i) =>
-  i >= 52 ? 'blank' : i === 31 ? 'skip' : [7, 15, 22, 29, 40, 47].includes(i) ? 'wrong' : 'right',
+  i >= 68 ? 'blank' : i === 31 ? 'skip' : [15, 40, 59].includes(i) ? 'wrong' : 'right',
 )
-export const GHOST_SCORE = 39
+/** yesterday's run (PLAYED: 61, nine past the ghost before it): 64 right, 3 wrong, 1 skipped, 68 reached */
+export const GHOST_SCORE = 61
