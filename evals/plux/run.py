@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -131,7 +132,13 @@ def main(argv: list[str] | None = None) -> int:
     live = "--live" in argv
     pick = argv[argv.index("--suite") + 1] if "--suite" in argv else None
     suites = [pick] if pick else list(SUITES)
-    results = [run_suite(s, live) for s in suites]
+    require = os.environ.get("PLUX_REQUIRE") == "1"
+    try:
+        results = [run_suite(s, live) for s in suites]
+    except ImportError:
+        if require:
+            return 2
+        raise
     doc = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "live": live, "results": results}
     out = ROOT / "evals" / "out" / ("plux_live.json" if live else "plux.json")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -141,4 +148,6 @@ def main(argv: list[str] | None = None) -> int:
     failed = [r["suite"] for r in results if r["status"] == "FAIL"]
     counts = {s: sum(r["status"] == s for r in results) for s in ("PASS", "FAIL", "NOT_BUILT", "LIVE_ONLY", "NO_CASES")}
     print(f"plux{' live' if live else ''}: " + ", ".join(f"{k.lower()} {v}" for k, v in counts.items() if v))
+    if require and any(r["status"] == "NOT_BUILT" for r in results):
+        return 2
     return 1 if failed else 0

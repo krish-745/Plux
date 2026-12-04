@@ -121,7 +121,7 @@ def test_checker_rejects(row, needle):
 
 
 def test_not_built_without_port(monkeypatch):
-    monkeypatch.delenv("PLUX_AGENT", raising=False)
+    monkeypatch.setenv("PLUX_AGENT", "plux_test_missing_agent:run_turn")
     with pytest.raises(port.NotBuilt):
         port.run_turn({}, None)
 
@@ -152,9 +152,27 @@ def test_broken_agent_fails(wire, suite):
 
 
 def test_claim_scoring(wire):
+    cases = run.rows("claim_validator")
+    planted = sum(c["kind"] == "planted" for c in cases)
+    good = sum(c["kind"] == "good" for c in cases)
     wire("PLUX_CLAIM", stub_claim)
     r = run.run_suite("claim_validator", live=False)
-    assert r["status"] == "PASS", r["summary"]
+    expected_caught = sum(
+        not stub_claim(c["sentence"], c.get("context") or {})
+        for c in cases
+        if c["kind"] == "planted"
+    )
+    assert r["status"] == "FAIL"
+    assert f"caught {expected_caught} of {planted}" in r["summary"]
+    assert f"false-blocked 0 of {good}" in r["summary"]
     wire("PLUX_CLAIM", always_keep)
     r = run.run_suite("claim_validator", live=False)
-    assert r["status"] == "FAIL" and "caught 0 of 100" in r["summary"]
+    assert r["status"] == "FAIL"
+    assert f"caught 0 of {planted}" in r["summary"]
+    assert f"false-blocked 0 of {good}" in r["summary"]
+
+
+def test_require_build_fails_on_not_built(monkeypatch):
+    monkeypatch.setenv("PLUX_REQUIRE", "1")
+    monkeypatch.setenv("PLUX_AGENT", "plux_test_missing_agent:run_turn")
+    assert run.main(["--suite", "lanes"]) == 2
