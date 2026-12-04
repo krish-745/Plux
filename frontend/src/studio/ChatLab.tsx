@@ -17,7 +17,7 @@ export default function ChatLab() {
     <section className="ds-sec cht-lab" data-testid="chat-lab">
       <h2>Agent chat</h2>
       <p className="ds-note">
-        assistant-ui&rsquo;s primitives on a local, scripted runtime, in our look: Plux&rsquo;s face and bubbles from the agent sidebar, matte cards, glass on what you press. When Plux asks
+        assistant-ui&rsquo;s primitives on a local, scripted runtime, in our look: Plux&rsquo;s words with no face beside them (it lives in the header), streamed in; tool calls that open to their request and result; times and feedback on hover; a queue for what you send while Plux is busy; matte cards, glass on what you press. When Plux asks
         something, the composer becomes the form and goes back once it&rsquo;s answered. Sample turns, read from a script.
       </p>
       <ChatProvider script={demoScript}>

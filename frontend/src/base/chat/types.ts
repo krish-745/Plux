@@ -46,23 +46,37 @@ export type Call = {
   /** What it found: "5 courses". */
   meta?: string
   ms: number
+  /** What it sent and what came back, shown behind the row's chevron. */
+  args?: Record<string, unknown>
+  result?: unknown
   fails?: { title: string; why: string }
   asks?: { title: string; note: string; no: string }
 }
-export type ToolPart = { type: 'tool'; id: string; name: ToolName; args: Record<string, unknown>; result?: unknown }
+/**
+ * A tool part. Our cards have a ToolName; any other name is a plain tool call, drawn by ToolCall (cards.tsx): one
+ * invocation with its request and result behind a disclosure.
+ */
+export type ToolPart = { type: 'tool'; id: string; name: ToolName | (string & {}); args: Record<string, unknown>; result?: unknown }
 export type TextPart = { type: 'text'; text: string }
 export type Part = TextPart | ToolPart
 
 /** A file the student added. Local only: read in the browser, never sent anywhere. */
 export type ChatFile = { id: string; name: string; type: 'image' | 'document' | 'file'; contentType?: string; src?: string; text?: string }
 
-export type ChatMsg = { id: string; role: 'user' | 'assistant'; parts: Part[]; files?: ChatFile[] }
+/** How the student rated one of Plux's replies (assistant-ui's feedback), and what they said about it. */
+export type Feedback = { type: 'positive' | 'negative'; comment?: string; reasons?: string[] }
 
-/** One beat of Plux's turn: a line, a card, or a pause. Beats play in order into one message. */
-export type Beat = { say: string } | { tool: ToolName; args: Record<string, unknown> } | { wait: number }
+/** `at` is when it was sent (ms since epoch), shown as the message's timestamp. */
+export type ChatMsg = { id: string; role: 'user' | 'assistant'; parts: Part[]; files?: ChatFile[]; at?: number; feedback?: Feedback }
+
+/**
+ * One beat of Plux's turn: a line (streamed in a few words at a time), a card, a plain tool call, or a pause. A plain
+ * tool call (`result` set, or any name that isn't a card) lands with its result once its `ms` has run.
+ */
+export type Beat = { say: string } | { tool: ToolName | (string & {}); args: Record<string, unknown>; result?: unknown; ms?: number } | { wait: number }
 
 /** What the student did: typed, or answered a card. */
-export type Input = { kind: 'text'; text: string; files?: ChatFile[] } | { kind: 'answer'; tool: ToolName; id: string; value: unknown }
+export type Input = { kind: 'text'; text: string; files?: ChatFile[] } | { kind: 'answer'; tool: ToolName | (string & {}); id: string; value: unknown }
 
 export type Suggestion = { prompt: string; title?: string }
 

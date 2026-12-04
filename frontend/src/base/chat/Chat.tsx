@@ -1,6 +1,7 @@
 'use client'
 /*
- * The conversation, on assistant-ui's primitives, in Plux's look: the agent sidebar's bubbles and face, matte card
+ * The conversation, on assistant-ui's primitives, in Plux's look: the agent sidebar's bubbles (Plux's replies are its
+ * words alone, no face beside them; the mascot lives in the screen's header), matte card
  * stock for cards and the composer, glass only on what you press (.pill), Allo throughout. The composer is the one
  * moving part: when Plux asks something, it becomes a form (Ask.tsx) and goes back once answered (MOTION.md).
  *
@@ -9,14 +10,15 @@
  *   </ChatProvider>
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { ActionBarPrimitive, AttachmentPrimitive, ComposerPrimitive, MessagePrimitive, SuggestionPrimitive, ThreadPrimitive, useAuiState } from '@assistant-ui/react'
-import Icon, { MascotIcon } from '@/base/Icon'
+import { ActionBarPrimitive, AttachmentPrimitive, ComposerPrimitive, MessagePrimitive, QueueItemPrimitive, SuggestionPrimitive, ThreadPrimitive, useAuiState } from '@assistant-ui/react'
+import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import { GlassSwap } from '@/base/glass/glass-layer'
-import { GlassButton } from '@/base/glass'
+import { GlassButton, GlassDialog, GlassDialogClose, GlassDialogContent, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle } from '@/base/glass'
 import { AskBody, type Foot } from './Ask'
-import { TOOL_CARDS, ToolFallback } from './cards'
-import { useChat } from './runtime'
+import { TOOL_CARDS } from './cards'
+import { ToolCall, ToolGroup } from './tools'
+import { STREAM_MS, STREAM_WORDS, useChat, useChatMaybe } from './runtime'
 import type { AskSpec } from './types'
 import './chat.css'
 
@@ -42,13 +44,14 @@ export function ChatThread({ placeholder = 'Reply to Plux', empty, className }: 
   )
 }
 
-/** Plux's dots, while it is about to say something. Named for assistive tech. */
-function Typing() {
-  const { typing } = useChat()
-  if (!typing) return null
+/**
+ * Plux's dots, while it is about to say something. No face: Plux's replies are its words alone (the mascot lives in
+ * the screen's header, never beside each message). Named for assistive tech.
+ */
+export function TypingDots({ show = true }: { show?: boolean }) {
+  if (!show) return null
   return (
     <div className="cht-msg cht-a cht-typing" role="status" aria-label="Plux is writing">
-      <MascotIcon size={22} className="cht-face" />
       <span className="cht-dots" aria-hidden="true">
         <i />
         <i />
@@ -58,7 +61,13 @@ function Typing() {
   )
 }
 
-function UserMessage() {
+function Typing() {
+  const { typing } = useChat()
+  return <TypingDots show={typing} />
+}
+
+/** The student's side of a message pair: their words in a bubble, the time and Edit under it on hover. */
+export function UserMessage() {
   return (
     <MessagePrimitive.Root className="cht-msg cht-u">
       <MessagePrimitive.Attachments components={{ Attachment: FileChip }} />
@@ -66,6 +75,7 @@ function UserMessage() {
         <MessagePrimitive.Parts components={{ Text: TextPart }} />
       </div>
       <ActionBarPrimitive.Root className="cht-acts" hideWhenRunning autohide="always">
+        <MessageTime />
         <ActionBarPrimitive.Edit className="cht-act" aria-label="Edit">
           <Icon name="pen" size={14} />
           <span>Edit</span>
@@ -75,23 +85,109 @@ function UserMessage() {
   )
 }
 
-function AssistantMessage() {
+/**
+ * Plux's side of a message pair: its words, streamed, then the cards and tool calls it used, then the action bar
+ * (copy, again, helpful / not right, the time). No mascot face beside it.
+ */
+export function AssistantMessage() {
   return (
     <MessagePrimitive.Root className="cht-msg cht-a">
-      <MascotIcon size={22} className="cht-face" />
       <div className="cht-a-body">
-        <MessagePrimitive.Parts components={{ Text: SaidPart, tools: { by_name: TOOL_CARDS, Fallback: ToolFallback } }} />
-        <ActionBarPrimitive.Root className="cht-acts" hideWhenRunning autohide="not-last">
-          <ActionBarPrimitive.Copy className="cht-act" aria-label="Copy">
-            <CopyLabel />
-          </ActionBarPrimitive.Copy>
+        <MessagePrimitive.Parts components={{ Text: SaidPart, tools: { by_name: TOOL_CARDS, Fallback: ToolCall }, ToolGroup }} />
+        <ReplyActions />
+      </div>
+    </MessagePrimitive.Root>
+  )
+}
+
+/** The reply's action bar. Not right opens the feedback dialog, so the student can say what was off. */
+export function ReplyActions() {
+  const [asking, setAsking] = useState(false)
+  const id = useAuiState((s) => s.message.id)
+  const can = useAuiState((s) => s.thread.capabilities)
+  return (
+    <>
+      {/* Quiet until the reply is hovered or focused: the words lead, the actions wait. */}
+      <ActionBarPrimitive.Root className="cht-acts" hideWhenRunning autohide="always">
+        <ActionBarPrimitive.Copy className="cht-act" aria-label="Copy">
+          <CopyLabel />
+        </ActionBarPrimitive.Copy>
+        {can.reload && (
           <ActionBarPrimitive.Reload className="cht-act" aria-label="Try again">
             <Icon name="cycle" size={14} />
             <span>Again</span>
           </ActionBarPrimitive.Reload>
-        </ActionBarPrimitive.Root>
-      </div>
-    </MessagePrimitive.Root>
+        )}
+        {can.feedback && (
+          <>
+        <ActionBarPrimitive.FeedbackPositive className="cht-act cht-rate" aria-label="Helpful">
+          <Icon name="check" size={14} />
+          <span>Helpful</span>
+        </ActionBarPrimitive.FeedbackPositive>
+        <ActionBarPrimitive.FeedbackNegative className="cht-act cht-rate" aria-label="Not right" onClick={() => setAsking(true)}>
+          <Icon name="flag" size={14} />
+          <span>Not right</span>
+        </ActionBarPrimitive.FeedbackNegative>
+          </>
+        )}
+        <MessageTime />
+      </ActionBarPrimitive.Root>
+      <FeedbackDialog messageId={id} open={asking} onOpenChange={setAsking} />
+    </>
+  )
+}
+
+const REASONS = ['Wrong', 'Not what I asked', 'Too long', 'Hard to follow', 'Not about my course']
+
+/** What was off about a reply: a few reasons to tap and a line to type. Sent with the reply's feedback; nothing leaves the device. */
+export function FeedbackDialog({ messageId, open, onOpenChange }: { messageId: string; open: boolean; onOpenChange: (o: boolean) => void }) {
+  const rate = useChatMaybe()?.rate ?? (() => {})
+  const [picked, setPicked] = useState<string[]>([])
+  const [note, setNote] = useState('')
+  useEffect(() => {
+    if (!open) return
+    setPicked([])
+    setNote('')
+  }, [open])
+  const flip = (r: string) => setPicked((p) => (p.includes(r) ? p.filter((x) => x !== r) : [...p, r]))
+  return (
+    <GlassDialog open={open} onOpenChange={onOpenChange}>
+      <GlassDialogContent className="cht-fb">
+        <GlassDialogTitle>What was off?</GlassDialogTitle>
+        <GlassDialogDescription>Plux reads this to answer better next time.</GlassDialogDescription>
+        <div className="cht-chips cht-fb-reasons" role="group" aria-label="Reasons">
+          {REASONS.map((r) => (
+            <button key={r} type="button" className={cx('pill small', { ghosted: !picked.includes(r) })} aria-pressed={picked.includes(r)} onClick={() => flip(r)}>
+              {r}
+            </button>
+          ))}
+        </div>
+        <label className="cht-label" htmlFor={`cht-fb-${messageId}`}>
+          Anything else
+        </label>
+        <textarea id={`cht-fb-${messageId}`} className="cht-fb-note" rows={3} value={note} placeholder="What should it have said?" onChange={(e) => setNote(e.target.value)} />
+        <GlassDialogFooter>
+          <GlassDialogClose>Cancel</GlassDialogClose>
+          <GlassDialogClose variant="solid" onClick={() => rate(messageId, { type: 'negative', reasons: picked, comment: note.trim() || undefined })}>
+            Send
+          </GlassDialogClose>
+        </GlassDialogFooter>
+      </GlassDialogContent>
+    </GlassDialog>
+  )
+}
+
+const clock = new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit' })
+
+/** When the message was sent, as the clock read ("3:08 pm"); the full date on hover. Nothing if the message has no time. */
+export function MessageTime() {
+  const at = useAuiState((s) => s.message.createdAt)
+  if (!at) return null
+  const d = new Date(at)
+  return (
+    <time className="cht-time" dateTime={d.toISOString()} title={d.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })}>
+      {clock.format(d).toLowerCase()}
+    </time>
   )
 }
 
@@ -112,22 +208,55 @@ function TextPart({ text }: { text: string }) {
   return <p className="cht-text">{text}</p>
 }
 
-/** Plux's words arrive a word at a time, each out of a soft blur. Screen readers get the line whole. */
+/** SaidPart, read from assistant-ui: the message streaming now gets the caret. */
 function SaidPart({ text }: { text: string }) {
-  const words = text.split(/(\s+)/)
+  const id = useAuiState((s) => s.message.id)
+  const streaming = useChatMaybe()?.streaming
+  return <StreamingText text={text} live={streaming === id} />
+}
+
+/**
+ * Plux's words for a screen whose store hands over each line whole (the onboarding): the line streams in on the
+ * client, a few words at a time, the first time it shows.
+ */
+export function RevealedPart({ text }: { text: string }) {
+  return <StreamingText text={text} reveal />
+}
+
+/**
+ * Streaming text. Plux's words arrive as they're written: each new word comes out of a soft blur where it lands, the
+ * words already there stay put, and a caret sits at the end while the line is still coming. A line that arrives whole
+ * staggers its words in instead (22 ms apart, capped). Screen readers get the line whole, once.
+ */
+export function StreamingText({ text, live = false, reveal = false, className }: { text: string; live?: boolean; reveal?: boolean; className?: string }) {
+  /* `reveal`: the whole line is here, but it streams in on the client, STREAM_WORDS words every STREAM_MS. */
+  const total = text.split(/\s+/).filter(Boolean).length
+  const [upTo, setUpTo] = useState(() => (reveal && !reducedMotion() ? Math.min(STREAM_WORDS, total) : Infinity))
+  useEffect(() => {
+    if (upTo >= total) return
+    const t = window.setTimeout(() => setUpTo((n) => n + STREAM_WORDS), STREAM_MS)
+    return () => window.clearTimeout(t)
+  }, [upTo, total])
+  const revealing = upTo < total
+  let seen = 0
+  const words = text.split(/(\s+)/).filter((w) => (/^\s+$/.test(w) || w === '' ? seen < upTo : ++seen <= upTo))
+  /* Words in the first render stagger in; words that stream in later land at once, as they arrive. */
+  const first = useRef<number | null>(null)
+  if (first.current === null) first.current = words.length
   let n = 0
   return (
-    <p className="cht-text cht-said">
+    <p className={cx('cht-text cht-said', className, { live: live || revealing })}>
       <span className="tw:sr-only">{text}</span>
       {words.map((w, i) =>
         /^\s+$/.test(w) ? (
           w
         ) : (
-          <span key={i} aria-hidden="true" style={{ '--w': n++ } as CSSProperties}>
+          <span key={i} aria-hidden="true" style={{ '--w': i < first.current! ? n++ : 0 } as CSSProperties}>
             {w}
           </span>
         )
       )}
+      {(live || revealing) && <i className="cht-caret-live" aria-hidden="true" />}
     </p>
   )
 }
@@ -272,9 +401,9 @@ function Dock({ placeholder }: { placeholder: string }) {
 }
 
 function Compose({ placeholder }: { placeholder: string }) {
-  const { running } = useChat()
   return (
     <ComposerPrimitive.Root className="cht-compose">
+      <MessageQueue />
       <ComposerPrimitive.Attachments components={{ Attachment: ComposerFile }} />
       <label className="mv-sr" htmlFor="cht-input">
         {placeholder}
@@ -284,18 +413,60 @@ function Compose({ placeholder }: { placeholder: string }) {
         <ComposerPrimitive.AddAttachment className="cht-icon" aria-label="Add a file" data-tip="Add a file">
           <Icon name="plus" size={18} />
         </ComposerPrimitive.AddAttachment>
-        <span className="cht-bar-note">Files stay on this device</span>
-        {running ? (
-          <ComposerPrimitive.Cancel className="pill small cht-key" aria-label="Stop">
-            <Icon name="pause" size={16} />
-          </ComposerPrimitive.Cancel>
-        ) : (
-          <ComposerPrimitive.Send asChild>
-            <GlassButton material="tinted" size="sm" className="cht-key cht-key-round" aria-label="Send" icon={<Icon name="send" size={16} />} />
-          </ComposerPrimitive.Send>
-        )}
+        <ComposerNote />
+        <SendKey />
       </div>
     </ComposerPrimitive.Root>
+  )
+}
+
+function ComposerNote() {
+  const { running } = useChat()
+  return <span className="cht-bar-note">{running ? 'Send now, and it waits its turn' : 'Files stay on this device'}</span>
+}
+
+/**
+ * The composer's key: the design system's tinted GlassButton, round, in the primary colour. While Plux is mid-turn
+ * and the composer is empty it is Stop; with words in it, it still sends, into the queue.
+ */
+export function SendKey({ disabled, stop = true }: { disabled?: boolean; stop?: boolean }) {
+  const running = useAuiState((s) => s.thread.isRunning)
+  const empty = useAuiState((s) => s.composer.isEmpty)
+  if (stop && running && empty)
+    return (
+      <ComposerPrimitive.Cancel asChild>
+        <GlassButton material="tinted" size="sm" className="cht-key cht-key-round" aria-label="Stop" icon={<Icon name="pause" size={16} />} />
+      </ComposerPrimitive.Cancel>
+    )
+  return (
+    <ComposerPrimitive.Send asChild disabled={disabled}>
+      <GlassButton material="tinted" size="sm" className="cht-key cht-key-round" aria-label={running ? 'Queue' : 'Send'} icon={<Icon name="send" size={16} />} />
+    </ComposerPrimitive.Send>
+  )
+}
+
+/**
+ * The message queue (assistant-ui's own): what the student sent while Plux was mid-turn, waiting in order above the
+ * input. Each one can go next or be taken back.
+ */
+export function MessageQueue() {
+  return (
+    <ComposerPrimitive.Queue>
+      {() => (
+        <div className="cht-queued">
+          <Icon name="clock" size={13} className="cht-queued-icon" />
+          <span className="cht-queued-text">
+            <QueueItemPrimitive.Text />
+          </span>
+          <QueueItemPrimitive.Steer className="cht-act" aria-label="Send next">
+            <span>Next</span>
+          </QueueItemPrimitive.Steer>
+          <QueueItemPrimitive.Remove className="cht-file-x" aria-label="Take back">
+            <Icon name="close" size={12} />
+          </QueueItemPrimitive.Remove>
+        </div>
+      )}
+    </ComposerPrimitive.Queue>
   )
 }
 
