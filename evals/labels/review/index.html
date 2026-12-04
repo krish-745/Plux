@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funda · Human labels</title>
+<style>
+/* Funda tokens (frontend/src/funda/tokens.css on wbs/1.13-frontend-all) and the design-system ladder. No web fonts: the page stays offline. */
+:root {
+  --black: #1e1e1e; --off-white: #f4f1ec; --white: #fff; --n50: #f8f7f4;
+  --brand: #615cf5; --brand-hover: #5753dc;
+  --pine: #457958; --mint: #e8f5e5; --maroon: #40242b; --butter: #f9f2ae; --mist: #ddebf6; --marigold: #c9742a;
+  --g100: #e2e2e2; --g200: #c9c9c9; --g400: #989898; --g500: #808080; --g600: #676767; --g700: #4f4f4f;
+  --danger: #b3261e;
+  --r-sm: 8px; --r-md: 12px; --r-lg: 20px; --pill: 80px;
+  --raised: 0 1px 0 rgb(255 255 255 / .7) inset, 0 2px 4px rgb(0 0 0 / .06), 0 8px 24px rgb(0 0 0 / .05);
+  --sunk: inset 0 1px 3px rgb(0 0 0 / .08), 0 1px 0 rgb(255 255 255 / .8);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--black); background: var(--off-white);
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; font-size: 15px; line-height: 1.5; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.app { display: grid; grid-template-columns: 280px 1fr; min-height: 100vh; }
+aside { padding: 24px 16px; border-right: 1px solid var(--g100); background: var(--n50); position: sticky; top: 0; height: 100vh; overflow-y: auto; overscroll-behavior: contain; }
+.crop { display: block; max-width: 100%; max-height: 520px; border: 1px solid var(--g100); border-radius: var(--r-md); background: var(--white); margin: 4px 0 12px; }
+.brand { font-weight: 650; letter-spacing: -.01em; margin: 0 8px 4px; }
+.who { margin: 0 8px 20px; color: var(--g600); font-size: 13px; }
+.who b { color: var(--black); }
+.sets { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.set { width: 100%; text-align: left; border: 1px solid transparent; background: none; border-radius: var(--r-md);
+  padding: 10px 12px; cursor: pointer; transition: background .15s var(--ease), border-color .15s var(--ease); }
+.set:hover { background: var(--white); border-color: var(--g100); }
+.set[aria-current="true"] { background: var(--white); border-color: var(--g200); box-shadow: var(--raised); }
+.set .t { display: block; font-weight: 560; font-size: 14px; }
+.set .m { display: block; color: var(--g600); font-size: 12px; font-variant-numeric: tabular-nums; }
+.set[disabled] { opacity: .55; cursor: default; }
+.groove { height: 6px; border-radius: 6px; background: var(--g100); box-shadow: var(--sunk); overflow: hidden; margin-top: 6px; }
+.groove i { display: block; height: 100%; background: var(--pine); clip-path: inset(0 calc(100% - var(--p, 0%)) 0 0);
+  transition: clip-path .3s var(--ease); }
+main { padding: 28px 40px 120px; max-width: 900px; width: 100%; }
+.top { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+h1 { font-size: 22px; letter-spacing: -.015em; margin: 0; }
+.count { color: var(--g600); font-variant-numeric: tabular-nums; }
+.tools { display: flex; gap: 8px; align-items: center; margin: 14px 0 18px; flex-wrap: wrap; color: var(--g600); font-size: 13px; }
+.tools input[type=number] { width: 72px; }
+.ui-input { border: 1px solid var(--g200); border-radius: var(--r-sm); padding: 6px 8px; background: var(--white); box-shadow: var(--sunk); font: inherit; }
+.ask { background: var(--mist); border-radius: var(--r-md); padding: 12px 16px; margin-bottom: 16px; font-weight: 520; }
+.card { background: var(--white); border-radius: var(--r-lg); box-shadow: var(--raised); border: 1px solid var(--g100); padding: 22px 24px; }
+.field { margin-bottom: 16px; }
+.field:last-child { margin-bottom: 0; }
+.label { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--g500); margin-bottom: 4px; font-weight: 600; }
+.text { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; }
+.math { font-family: "Cambria Math", "Times New Roman", serif; font-size: 1.05em; }
+.text pre.code { font: 13.5px/1.5 ui-monospace, Consolas, monospace; background: var(--n50); border: 1px solid var(--g100); border-radius: var(--r-sm); padding: 10px 12px; margin: 8px 0; white-space: pre; overflow-x: auto; }
+.text code { font: 13.5px ui-monospace, Consolas, monospace; background: var(--n50); border: 1px solid var(--g100); border-radius: 4px; padding: 0 4px; }
+.text sub, .text sup { font-size: .75em; }
+.rtitle { display: inline; font-weight: 620; font-size: 17px; margin-right: 6px; }
+.json { font: 12.5px/1.45 ui-monospace, Consolas, monospace; background: var(--n50); border: 1px solid var(--g100); border-radius: var(--r-sm); padding: 10px 12px; max-height: 360px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.links { display: flex; gap: 10px; flex-wrap: wrap; }
+.links a { color: var(--brand); font-weight: 560; text-decoration: none; border: 1px solid var(--g200); border-radius: var(--pill); padding: 4px 12px; background: var(--white); }
+.links a:hover { background: var(--n50); }
+.group { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--g500); font-weight: 650; margin: 14px 8px 2px; }
+.bcard { margin-bottom: 14px; padding: 16px 20px; }
+.bcard.picked { border-color: var(--pine); }
+.bnum { font-size: 12px; color: var(--g500); margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.pill.small { padding: 6px 14px; font-size: 14px; }
+.pill.accent { background: var(--brand); color: var(--white); border-color: var(--brand); }
+.pill.accent:hover { background: var(--brand-hover); }
+.pill.accent .kbd { background: transparent; color: var(--white); border-color: rgb(255 255 255 / .5); }
+.flag { background: var(--butter); color: var(--maroon); border-radius: var(--r-sm); padding: 6px 10px; font-size: 13px; font-weight: 560; }
+.nobj { display: grid; gap: 6px; }
+.nobj.inner { border-left: 2px solid var(--g100); padding-left: 10px; }
+.nrow { display: grid; grid-template-columns: 170px 1fr; gap: 10px; align-items: baseline; }
+.nkey { font-size: 13px; font-weight: 600; color: var(--g700); }
+.nlist { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.muted { color: var(--g500); font-style: italic; }
+.cmp { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--g100); }
+.cmp tbody th { width: 160px; font-size: 13px; color: var(--g700); font-weight: 600; }
+.cmp thead th.good { color: var(--pine); } .cmp thead th.bad { color: var(--danger); }
+.cmp tr.diff td { background: #fffbe6; }
+.opts2 { display: grid; gap: 8px; }
+.opt2 { border: 1px solid var(--g100); background: var(--n50); border-radius: var(--r-md); padding: 10px 14px; }
+.opt2.expert { border-color: var(--pine); background: var(--mint); }
+.m.blk { color: var(--marigold); font-weight: 560; }
+.ask.blk { background: var(--butter); color: var(--maroon); }
+.text.muted { color: var(--g500); font-style: italic; }
+.opts { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
+.opts li { border: 1px solid var(--g100); border-radius: var(--r-sm); padding: 8px 12px; background: var(--n50); }
+.opts b { margin-right: 8px; color: var(--g600); }
+.bubble { background: var(--n50); border: 1px solid var(--g100); border-radius: var(--r-md); padding: 8px 12px; margin-bottom: 6px; white-space: pre-wrap; }
+.badge { display: inline-block; border: 1px solid var(--g200); border-radius: var(--pill); padding: 1px 10px; font-size: 12px; color: var(--g700); background: var(--n50); }
+.edge { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: center; }
+.node { border: 1px solid var(--g100); background: var(--n50); border-radius: var(--r-md); padding: 14px; }
+.node .n { font-weight: 600; font-size: 17px; }
+.node .s { color: var(--g500); font-size: 12px; font-family: ui-monospace, Consolas, monospace; }
+.arrow { color: var(--g500); font-size: 13px; text-align: center; }
+.tags { display: grid; gap: 6px; }
+.tag { display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--g100); border-radius: var(--r-sm); padding: 8px 12px; background: var(--n50); }
+.tag .w { font-variant-numeric: tabular-nums; color: var(--g700); }
+.dock { position: sticky; bottom: 0; margin-top: 18px; padding: 14px 0 0; background: linear-gradient(transparent, var(--off-white) 14px); }
+.choices { display: flex; gap: 10px; flex-wrap: wrap; }
+.pill { border: 1px solid var(--g200); background: var(--white); border-radius: var(--pill); padding: 10px 18px; cursor: pointer;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .08), inset 0 3px 0 rgb(255 255 255 / .25); display: inline-flex; gap: 10px; align-items: center;
+  transition: transform .12s var(--ease), background .15s var(--ease); }
+.pill:hover { background: var(--n50); }
+.pill:active { transform: scale(.97); }
+.pill[aria-pressed="true"] { background: var(--black); color: var(--white); border-color: var(--black); }
+.pill.ghost { background: transparent; box-shadow: none; border-color: transparent; color: var(--g700); }
+.pill.ghost:hover { background: var(--white); border-color: var(--g100); }
+.pill[disabled] { opacity: .45; cursor: default; }
+.kbd { font: 12px ui-monospace, Consolas, monospace; border: 1px solid var(--g200); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; color: var(--g600); background: var(--n50); }
+.pill[aria-pressed="true"] .kbd { background: transparent; color: var(--g200); border-color: var(--g600); }
+.row { display: flex; gap: 10px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+textarea.ui-input { width: 100%; min-height: 56px; resize: vertical; margin-top: 12px; }
+.status { font-size: 13px; color: var(--g600); display: inline-flex; gap: 6px; align-items: center; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pine); display: inline-block; }
+.dot.ring { background: none; border: 1.5px solid var(--g400); }
+.dot.warn { background: var(--marigold); border-radius: 1px; transform: rotate(45deg); }
+.err { color: var(--danger); }
+.empty { color: var(--g600); padding: 40px 0; }
+.empty code, .help code { background: var(--white); border: 1px solid var(--g100); border-radius: 5px; padding: 1px 6px; font-size: 13px; }
+.help { color: var(--g600); font-size: 12.5px; margin-top: 20px; }
+.sealed { color: var(--maroon); background: var(--butter); border-radius: var(--pill); padding: 1px 8px; font-size: 11px; font-weight: 600; }
+@media (max-width: 760px) { .app { grid-template-columns: 1fr; } aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--g100); } main { padding: 20px 16px 120px; } .edge { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <p class="brand">Funda · Human labels</p>
+    <p class="who">Labelling as <b id="rater">…</b>. You only see your own answers.</p>
+    <ul class="sets" id="sets"></ul>
+    <p class="help">Keys: <span class="kbd">1</span>–<span class="kbd">4</span> answer and go on ·
+      <span class="kbd">D</span> skip · <span class="kbd">U</span> undo · <span class="kbd">←</span> <span class="kbd">→</span> move ·
+      <span class="kbd">N</span> note · <span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> save note and go on.</p>
+  </aside>
+  <main id="main"><p class="empty">Loading…</p></main>
+</div>
+<script>
+"use strict";
+const TOKEN = "__TOKEN__";
+const state = { session: null, set: null, items: [], i: 0, onlyOpen: false, batch: false, totals: {} };
+const $ = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") el.className = v; else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (v !== null && v !== undefined && v !== false) el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined) el.append(kid instanceof Node ? kid : String(kid));
+  return el;
+};
+async function api(path, body) {
+  const res = await fetch(path, { method: body ? "POST" : "GET", headers: { "X-Review-Token": TOKEN, "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+const entry = () => state.session.sets.find(s => s.id === state.set);
+const done = () => state.items.filter(it => it.label).length;
+
+async function start() {
+  state.session = await api("/api/session");
+  document.getElementById("rater").textContent = state.session.rater;
+  for (const s of state.session.sets) state.totals[s.id] = null;
+  renderSets();
+  const first = state.session.sets.find(s => s.ready);
+  if (first) await openSet(first.id); else renderMain();
+  for (const s of state.session.sets.filter(s => s.ready && s.id !== first.id)) {
+    api("/api/items?set=" + encodeURIComponent(s.id)).then(d => { state.totals[s.id] = d.items.length; renderSets(); }).catch(() => {});
+  }
+}
+function renderSets() {
+  const ul = document.getElementById("sets"); ul.replaceChildren();
+  let group = null;
+  for (const s of state.session.sets) {
+    if (s.group && s.group !== group) { group = s.group; ul.append($("li", { class: "group" }, group)); }
+    const total = state.totals[s.id];
+    const n = s.id === state.set ? done() : s.done;
+    const pct = total ? Math.round(100 * n / total) + "%" : "0%";
+    ul.append($("li", {}, $("button", { class: "set", "aria-current": s.id === state.set ? "true" : "false", disabled: !s.ready,
+      onclick: () => openSet(s.id) },
+      $("span", { class: "t" }, s.title, " ", s.sealed ? $("span", { class: "sealed" }, "sealed") : null),
+      $("span", { class: "m" + (s.blocked ? " blk" : "") }, s.blocked ? `Blocked: nothing to label yet · ${s.task}` : s.ready ? `${n} of ${total ?? "…"} done · ${s.task}` : "Pack not built yet"),
+      $("div", { class: "groove" }, $("i", { style: `--p:${pct}` })))));
+  }
+}
+async function openSet(id) {
+  const prev = state.session.sets.find(s => s.id === state.set);
+  if (prev) prev.done = done();
+  state.set = id; state.i = 0;
+  const data = await api("/api/items?set=" + encodeURIComponent(id));
+  state.items = data.items; state.totals[id] = data.items.length;
+  const firstOpen = state.items.findIndex(it => !it.label);
+  state.i = firstOpen >= 0 ? firstOpen : 0;
+  renderSets(); renderMain();
+}
+/* Readable maths and markdown without a CDN: builds DOM nodes, never innerHTML. */
+const SYM = { circ: "°", times: "×", cdot: "·", pi: "π", theta: "θ", alpha: "α", beta: "β", gamma: "γ", delta: "δ", Delta: "Δ",
+  mu: "μ", rho: "ρ", sigma: "σ", omega: "ω", Omega: "Ω", lambda: "λ", tau: "τ", phi: "φ", epsilon: "ε", eta: "η", nu: "ν",
+  leq: "≤", geq: "≥", le: "≤", ge: "≥", neq: "≠", approx: "≈", infty: "∞", pm: "±", rightarrow: "→", to: "→", sum: "Σ", int: "∫",
+  partial: "∂", nabla: "∇", sqrt: "√", degree: "°", quad: " ", qquad: "  ", ",": " ", ";": " ", "!": "" };
+function tex(src) {
+  let t = src.replace(/\\(?:text|mathrm|mathbf|operatorname|textbf|boldsymbol|vec|hat|bar)\s*\{([^{}]*)\}/g, "$1")
+    .replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, "($1)/($2)").replace(/\\sqrt\s*\{([^{}]*)\}/g, "√($1)")
+    .replace(/\\left|\\right/g, "").replace(/\^\s*\{?\\circ\}?/g, "°")
+    .replace(/\\([A-Za-z]+|[,;!])/g, (m, w) => w in SYM ? SYM[w] : w);
+  const out = []; const re = /([_^])(\{([^{}]*)\}|([A-Za-z0-9+\-]))/g; let last = 0, m;
+  while ((m = re.exec(t))) { out.push(t.slice(last, m.index).replace(/[{}]/g, "")); out.push($(m[1] === "_" ? "sub" : "sup", {}, m[3] ?? m[4])); last = re.lastIndex; }
+  out.push(t.slice(last).replace(/[{}]/g, "")); return out;
+}
+function inline(text) {
+  const nodes = [];
+  for (const part of text.split(/(\$\$?[^$]+\$\$?)/g)) {
+    if (/^\$/.test(part) && !/^\$\$?[\d.,]/.test(part)) { nodes.push($("span", { class: "math" }, tex(part.replace(/^\$\$?|\$\$?$/g, "").trim()))); continue; }
+    for (const bit of part.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/g)) {
+      if (/^\*\*.+\*\*$/.test(bit)) nodes.push($("b", {}, bit.slice(2, -2)));
+      else if (/^`.+`$/.test(bit)) nodes.push($("code", {}, bit.slice(1, -1)));
+      else nodes.push(bit.replace(/\*\*/g, ""));  // a lone ** left by the PDF import
+    }
+  }
+  return nodes;
+}
+function rich(text) {
+  // Clean import leftovers: mis-decoded dashes, HTML comments such as page markers, heading marks.
+  const clean = String(text).replace(/â€[“”]/g, "–").replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/^#{1,6}\s*/gm, "").replace(/\n{3,}/g, "\n\n").trim();
+  const nodes = [];
+  clean.split(/(```[^\n]*\n?[\s\S]*?(?:```|$))/g).forEach(chunk => {
+    if (chunk.startsWith("```")) {
+      const body = chunk.replace(/^```[^\n]*\n?/, "").replace(/```$/, "").replace(/^\n+|\s+$/g, "");
+      nodes.push($("pre", { class: "code" }, body));
+    } else if (chunk) nodes.push(...inline(chunk.replace(/^\n+|\n+$/g, "")));
+  });
+  return nodes;
+}
+function field(label, value) {
+  const empty = value === null || value === undefined || value === "";
+  return $("div", { class: "field" }, $("div", { class: "label" }, label),
+    $("div", { class: "text" + (empty ? " muted" : "") }, empty ? "(none)" : rich(value)));
+}
+const NAMES = { prompt: "Student wrote", reply: "Buddy replied", candidate_reply: "Candidate reply", candidate_span: "Marked span",
+  memory: "Memory note", review_note: "What to check", entry: "Where it came in", messages: "Messages, in order", options: "Options" };
+function viewPack(v) {
+  const out = [];
+  if (v.flags && v.flags.length) out.push($("div", { class: "field flag" }, "Check closely: " + v.flags.join("; ")));
+  const order = ["entry", "messages", "prompt", "options", "reply", "candidate_reply", "candidate_span", "memory", "review_note"];
+  const keys = [...order.filter(k => k in v.content), ...Object.keys(v.content).filter(k => !order.includes(k))];
+  for (const k of keys) {
+    const val = v.content[k];
+    if (k === "options") out.push($("div", { class: "field" }, $("div", { class: "label" }, NAMES[k]),
+      $("ol", { class: "opts" }, val.map((o, n) => $("li", {}, $("b", {}, "ABCD"[n] || n + 1), rich(o))))));
+    else if (k === "messages") out.push($("div", { class: "field" }, $("div", { class: "label" }, NAMES[k]),
+      val.length ? val.map(m => $("div", { class: "bubble" }, m)) : $("div", { class: "text muted" }, "(none)")));
+    else if (k === "entry") out.push($("div", { class: "field" }, $("span", { class: "badge" }, NAMES[k] + ": " + val)));
+    else out.push(field(NAMES[k] || k, val));
+  }
+  return out;
+}
+function node(title, s) {
+  return $("div", { class: "node" }, $("div", { class: "label" }, title), $("div", { class: "n" }, s.name),
+    $("div", { class: "s" }, s.id + (s.course ? " · " + s.course : "")));
+}
+function viewEdge(v) {
+  return [$("div", { class: "field" }, $("span", { class: "badge" }, v.programme)),
+    $("div", { class: "edge" }, node("To learn", v.from), $("div", { class: "arrow" }, "needs first →"), node("This topic", v.to))];
+}
+function viewTag(v) {
+  return [$("div", { class: "field" }, $("span", { class: "badge" }, v.programme), " ", $("span", { class: "badge" }, v.stratum + "-skill")),
+    $("div", { class: "field" }, $("div", { class: "label" }, "Tags and weights to judge"),
+      $("div", { class: "tags" }, v.tags.map(t => $("div", { class: "tag" }, $("span", {}, t.name, " ", $("span", { class: "s badge" }, t.id)),
+        $("span", { class: "w" }, t.weight || "—"))))),
+    v.stem ? field("Shared stem", v.stem) : null, field("Question", v.question)];
+}
+function human(key) { const k = String(key).replace(/_/g, " "); return k.charAt(0).toUpperCase() + k.slice(1); }
+function nice(v, depth = 0) {
+  if (v === null || v === undefined || v === "") return $("span", { class: "muted" }, "(none)");
+  if (typeof v === "boolean") return $("span", { class: "badge" }, v ? "Yes" : "No");
+  if (typeof v !== "object") return $("span", { class: "text" }, rich(String(v)));
+  if (Array.isArray(v)) {
+    if (!v.length) return $("span", { class: "muted" }, "(none)");
+    return $("ul", { class: "nlist" }, v.map(x => $("li", {}, nice(x, depth + 1))));
+  }
+  return $("div", { class: "nobj" + (depth ? " inner" : "") }, Object.entries(v).map(([k, x]) =>
+    $("div", { class: "nrow" }, $("div", { class: "nkey" }, human(k)), $("div", { class: "nval" }, nice(x, depth + 1)))));
+}
+function flat(obj, prefix = "") {
+  const out = {};
+  for (const [k, v] of Object.entries(obj || {})) {
+    if (v && typeof v === "object" && !Array.isArray(v)) Object.assign(out, flat(v, prefix + human(k) + " › "));
+    else out[prefix + human(k)] = v;
+  }
+  return out;
+}
+function compare(good, bad) {
+  const g = flat(good), b = flat(bad);
+  const keys = [...new Set([...Object.keys(g), ...Object.keys(b)])];
+  return $("div", { class: "field" }, $("div", { class: "label" }, "Good vs bad, side by side (differences highlighted)"),
+    $("table", { class: "cmp" }, $("thead", {}, $("tr", {}, $("th", {}, ""), $("th", { class: "good" }, "Good"), $("th", { class: "bad" }, "Bad"))),
+      $("tbody", {}, keys.map(k => $("tr", { class: JSON.stringify(g[k]) === JSON.stringify(b[k]) ? "" : "diff" },
+        $("th", {}, k), $("td", {}, nice(g[k], 1)), $("td", {}, nice(b[k], 1)))))));
+}
+function choiceList(options, expert) {
+  const pick = expert && expert.decision;
+  const entries = Array.isArray(options) ? options.map((o, n) => [o.id || String(n + 1), o.text || o.label || o]) : Object.entries(options);
+  return $("div", { class: "field" }, $("div", { class: "label" }, "Options"),
+    $("div", { class: "opts2" }, entries.map(([id, text]) => $("div", { class: "opt2" + (id === pick ? " expert" : "") },
+      $("div", { class: "nkey" }, human(id), id === pick ? " · ★ expert's choice" : ""), nice(text, 1)))));
+}
+function viewRecord(v) {
+  const out = [$("div", { class: "field" }, $("div", { class: "rtitle" }, v.title), " ",
+    ...v.badges.map(b => $("span", { class: "badge" }, b)))];
+  if (v.image) out.push($("div", { class: "field" }, $("div", { class: "label" }, "Figure crop"),
+    $("img", { class: "crop", src: v.image + "&t=" + encodeURIComponent(TOKEN), alt: "Figure crop for this question" })));
+  const byLabel = Object.fromEntries(v.fields);
+  const paired = byLabel.Good && byLabel.Bad && typeof byLabel.Good === "object";
+  for (const [label, value] of v.fields) {
+    if (paired && label === "Good") { out.push(compare(byLabel.Good, byLabel.Bad)); continue; }
+    if (paired && label === "Bad") continue;
+    if (label === "Options" && value && typeof value === "object") { out.push(choiceList(value, byLabel.Expert)); continue; }
+    if (value !== null && typeof value === "object") {
+      out.push($("div", { class: "field" }, $("div", { class: "label" }, label), nice(value)));
+    } else out.push(field(label, String(value)));
+  }
+  if (v.links.length) out.push($("div", { class: "field" }, $("div", { class: "label" }, "Check against"),
+    $("div", { class: "links" }, v.links.map(([t, u]) => /^https:\/\//.test(u)
+      ? $("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, t + " ↗") : null))));
+  return out;
+}
+const BATCH = 10;
+const pending = {};
+function itemView(v) {
+  return v.kind === "pack" ? viewPack(v) : v.kind === "edge" ? viewEdge(v) : v.kind === "record" ? viewRecord(v) : viewTag(v);
+}
+function renderBatch(main, s) {
+  const start = state.i - (state.i % BATCH);
+  const page = state.items.slice(start, start + BATCH);
+  const total = state.items.length;
+  main.append($("div", { class: "ask" }, s.question, " Pick an answer on each card, then press Enter to save this screen."));
+  page.forEach((it, n) => {
+    const chosen = pending[it.key] ?? it.label;
+    const hint = s.hints && s.hints[it.type];
+    main.append($("div", { class: "card bcard" + (chosen ? " picked" : "") },
+      $("div", { class: "bnum" }, `${start + n + 1} of ${total}`, it.label ? " · saved" : "", hint ? " · " + hint : ""),
+      itemView(it.view),
+      $("div", { class: "choices" }, s.choices.map(c => $("button", {
+        class: "pill small", "aria-pressed": chosen === c.value ? "true" : "false",
+        onclick: () => { pending[it.key] = c.value; renderMain(); } }, c.text)))));
+  });
+  const changed = page.filter(it => pending[it.key] && pending[it.key] !== it.label).length;
+  main.append($("div", { class: "dock row" },
+    $("button", { class: "pill ghost", disabled: start === 0, onclick: () => go(Math.max(0, start - BATCH)) }, "← Back 10"),
+    $("button", { class: "pill accent", onclick: saveBatch }, `Save ${changed} and go on `, $("span", { class: "kbd" }, "Enter")),
+    $("button", { class: "pill ghost", onclick: () => go(Math.min(total - 1, start + BATCH)) }, "Next 10 →"),
+    $("span", { class: "status", id: "status" }, `${page.filter(it => pending[it.key] ?? it.label).length} of ${page.length} answered`)));
+}
+async function saveBatch() {
+  const start = state.i - (state.i % BATCH);
+  const page = state.items.slice(start, start + BATCH);
+  for (const it of page) {
+    const value = pending[it.key];
+    if (value && value !== it.label && !(await send(it, value, it.note || ""))) return;
+    delete pending[it.key];
+  }
+  renderSets();
+  if (start + BATCH < state.items.length) go(start + BATCH); else { renderMain(); setStatus("", "Saved. End of the set"); }
+}
+function renderMain() {
+  const main = document.getElementById("main"); main.replaceChildren();
+  const s = entry();
+  if (!s) return main.append($("p", { class: "empty" }, "No set is ready yet."));
+  const total = state.items.length;
+  main.append($("div", { class: "top" }, $("h1", {}, s.title), $("span", { class: "count", "aria-live": "polite" },
+    s.blocked ? "blocked" : total ? `${state.i + 1} of ${total} · ${done()} done · ${total - done()} left` : "")));
+  if (!total) return main.append($("p", { class: "empty" }, "This set has no items. Build it first: ", $("code", {}, s.build || "")));
+  const it = state.items[state.i];
+  main.append($("div", { class: "tools" },
+    $("label", {}, $("input", { type: "checkbox", checked: state.batch, onchange: e => { state.batch = e.target.checked; renderMain(); } }), " Batch: 10 per screen "),
+    $("label", {}, $("input", { type: "checkbox", checked: state.onlyOpen, onchange: e => { state.onlyOpen = e.target.checked; } }), " Skip labelled items when moving"),
+    $("span", {}, "· Go to "), $("input", { class: "ui-input", type: "number", min: 1, max: total, value: state.i + 1,
+      onchange: e => go(Math.min(total, Math.max(1, +e.target.value)) - 1) })));
+  if (state.batch && s.choices.length) return renderBatch(main, s);
+  if (s.blocked) {
+    main.append($("div", { class: "ask blk" }, s.question, " Nothing to do here: this tab can't be completed until the data exists."));
+    main.append($("div", { class: "card" }, itemView(it.view)));
+    return;
+  }
+  const hint = (s.hints && s.hints[it.type]) || s.question;
+  main.append($("div", { class: "ask" }, hint));
+  const v = it.view;
+  main.append($("div", { class: "card" }, v.kind === "pack" ? viewPack(v) : v.kind === "edge" ? viewEdge(v) : v.kind === "record" ? viewRecord(v) : viewTag(v)));
+  const note = $("textarea", { class: "ui-input", id: "note", placeholder: (s.note_placeholder || "Note (optional): why, in a few words.") + " No names or personal details.",
+    onkeydown: e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); saveNote(true); } else e.stopPropagation(); },
+    onblur: () => saveNote(false) });
+  note.value = it.note || "";
+  main.append($("div", { class: "dock" },
+    $("div", { class: "choices", role: "group", "aria-label": "Your answer" }, s.choices.map(c =>
+      $("button", { class: "pill", "aria-pressed": it.label === c.value ? "true" : "false", onclick: () => answer(c.value) },
+        $("span", { class: "kbd" }, c.key), c.text))),
+    note,
+    $("div", { class: "row" },
+      $("button", { class: "pill ghost", onclick: () => move(-1), disabled: state.i === 0 }, "← Back"),
+      $("button", { class: "pill ghost", onclick: () => move(1) }, "Skip ", $("span", { class: "kbd" }, "D")),
+      $("button", { class: "pill ghost", onclick: undo, disabled: !it.label }, "Undo ", $("span", { class: "kbd" }, "U")),
+      $("span", { class: "status", id: "status" }, it.label ? [$("i", { class: "dot" }), "Saved"] : [$("i", { class: "dot ring" }), "Not labelled"]))));
+}
+function setStatus(kind, text) {
+  const el = document.getElementById("status"); if (!el) return;
+  el.replaceChildren($("i", { class: "dot " + kind }), text); if (kind === "warn") el.classList.add("err"); else el.classList.remove("err");
+}
+async function send(it, label, note) {
+  try { await api("/api/rate", { set: state.set, key: it.key, label, note }); it.label = label; it.note = label ? note : ""; return true; }
+  catch (e) { setStatus("warn", "Not saved: " + e.message); return false; }
+}
+async function answer(value) {
+  const it = state.items[state.i]; const note = document.getElementById("note").value;
+  if (await send(it, value, note)) { renderSets(); move(1, true); }
+}
+async function saveNote(next) {
+  const it = state.items[state.i]; const el = document.getElementById("note"); if (!el) return;
+  if (el.value === (it.note || "")) { if (next) move(1); return; }
+  if (!it.label) { setStatus("warn", "Pick an answer first; the note saves with it."); return; }
+  if (await send(it, it.label, el.value)) { setStatus("", "Note saved"); if (next) move(1, true); }
+}
+async function undo() {
+  const it = state.items[state.i];
+  if (it.label && await send(it, "", "")) { renderSets(); renderMain(); }
+}
+function go(i) { state.i = i; renderMain(); window.scrollTo({ top: 0 }); }
+function move(step, afterAnswer = false) {
+  const n = state.items.length; let i = state.i + step;
+  if (state.onlyOpen || afterAnswer) {
+    const skipLabelled = state.onlyOpen;
+    while (skipLabelled && i >= 0 && i < n && state.items[i].label) i += step;
+  }
+  if (i < 0) i = 0;
+  if (i >= n) { renderMain(); return setStatus("", done() === n ? "All done in this set" : "End of the set"); }
+  go(i);
+}
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT" || e.ctrlKey || e.metaKey || e.altKey) return;
+  const s = entry(); if (!s || !state.items.length) return;
+  if (state.batch) {
+    if (e.key === "Enter") { e.preventDefault(); saveBatch(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); go(Math.min(state.items.length - 1, state.i - (state.i % BATCH) + BATCH)); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); go(Math.max(0, state.i - (state.i % BATCH) - BATCH)); }
+    return;
+  }
+  const choice = s.choices.find(c => c.key === e.key);
+  if (choice) { e.preventDefault(); answer(choice.value); }
+  else if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { e.preventDefault(); move(1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); }
+  else if (e.key === "u" || e.key === "U") { e.preventDefault(); undo(); }
+  else if (e.key === "n" || e.key === "N") { e.preventDefault(); document.getElementById("note").focus(); }
+});
+start().catch(e => { document.getElementById("main").replaceChildren($("p", { class: "empty err" }, "Could not load: " + e.message)); });
+</script>
+</body>
+</html>
