@@ -28,9 +28,9 @@ RELEASE_EXPECTATIONS = {
         "pyq_review": {"key_only": 376, "missing_context": 677, "objective_with_stored_key": 61},
     },
     "bank v53": {
-        # Recounted after revising the quick-check choices. Inventory and trust counts are unchanged.
-        "questions_by_source": {"assignment": 756, "derived": 1635, "generated": 10224, "pyq": 3268, "tutorial": 507},
-        "recorded_code_keys": 9757,
+        # Recounted after revising the quick-check choices. Re-pinned on the union with the T125 family-gate seeds (+258 generated, +258 code keys).
+        "questions_by_source": {"assignment": 756, "derived": 1635, "generated": 10482, "pyq": 3268, "tutorial": 507},
+        "recorded_code_keys": 10015,
         "machine_checked_pyqs": 306,
         "notes_with_text": 4987,
         "pyq_review": {"key_only": 304, "missing_context": 670, "objective_with_stored_key": 39},
