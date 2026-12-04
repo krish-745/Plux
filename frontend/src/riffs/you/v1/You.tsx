@@ -7,8 +7,8 @@
  * record of what it thinks you know, what it keeps, your grades and your rewards, every line correctable in place.
  * One object with two depths, instead of a pass and a passport competing (research: /tmp/you-research, /tmp/you-refs).
  *
- * The turn: the 3D pass spins on its clip (the lanyard's own flip), and one edge sweeps across the page from the pass
- * outwards, uncovering the other side already laid out underneath. No stagger, no second effect.
+ * The turn: the 3D pass spins on its clip (the lanyard's own flip), and the design system's ripple (gatherPage) runs out
+ * of the pass, the other side already laid out under the page as it lets go. No stagger, no second effect.
  * The back's sections sit on the design system's rail (.lu-rail), as Plan's distances do, so the two read as siblings.
  */
 import '@/funda/register'
@@ -46,6 +46,7 @@ import OpenCardLayer from '@/mvp/holo/OpenCard'
 import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
 import Pass from '@/base/pass/Pass'
+import { gatherPage, GATHER } from '@/base/glass/glass-gather'
 import { fontsReady, front } from '@/base/pass/badge'
 import { SECTIONS } from './sections'
 import { record } from './record'
@@ -54,8 +55,6 @@ import { act, face, FIELDS, FULL, you, type Field, type SectionId, type Side } f
 
 /** the rail's row pitch */
 const ROW = 52
-/** the sweep across the page: the edge leaves the pass a beat after the card starts to spin */
-const SWEEP = { delay: 90, duration: 380 }
 
 /* ── the pass column ─────────────────────────────────────────────────────────────────────────────── */
 
@@ -218,47 +217,31 @@ function BackPage({ id }: { id: SectionId }) {
 }
 
 /**
- * The leaf: the side that's up, and during a turn the side going away under it. The new side is laid out at once and
- * uncovered by one edge that sweeps from the pass outwards (clip-path, the system's settle curve); the old side dims as
- * the edge passes. Reduced motion swaps in place.
+ * The leaf: the side that's up. A turn runs the design system's own ripple (gatherPage, base/glass/glass-gather.ts, the
+ * one every toast, the onboarding's splash and Arena's way into a room run): the page leans in towards the pass as it
+ * spins, the other side is laid out under it, and the ripple runs out of the pass as the page lets go. Without WebGL or
+ * under reduced motion it swaps in place.
  */
 function Leaf() {
   useTrack(you)
   const [shown, setShown] = useState<Side>(you.side)
-  const [old, setOld] = useState<Side | null>(null)
-  const top = useRef<HTMLDivElement>(null)
-  const under = useRef<HTMLDivElement>(null)
 
   useLayoutEffect(() => {
     if (you.side === shown) return
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setShown(you.side); return }
-    setOld(shown)
-    setShown(you.side)
+    const card = document.querySelector('.yo-hang')?.getBoundingClientRect()
+    const at = card ? { x: card.left + card.width / 2, y: Math.min(innerHeight * 0.6, card.top + card.height * 0.55) } : { x: innerWidth / 4, y: innerHeight / 2 }
+    const ran = gatherPage(at, { span: Math.max(innerWidth, innerHeight) })
+    if (!ran) { setShown(you.side); return }
     you.turning = true
-    scrollTo({ top: 0, behavior: 'smooth' })
+    const t = setTimeout(() => { setShown(you.side); scrollTo({ top: 0 }) }, GATHER.in)
+    const done = setTimeout(() => { you.turning = false }, GATHER.in + GATHER.release)
+    return () => { clearTimeout(t); clearTimeout(done) }
   }, [you.side])
-
-  useLayoutEffect(() => {
-    if (!old || !top.current) return
-    const ease = 'cubic-bezier(0.65, 0, 0.35, 1)'
-    const a = top.current.animate(
-      [{ clipPath: 'inset(-40px 100% -40px -40px)' }, { clipPath: 'inset(-40px -40px -40px -40px)' }],
-      { ...SWEEP, easing: ease, fill: 'backwards' },
-    )
-    under.current?.animate(
-      [{ filter: 'brightness(1) blur(0px)' }, { filter: 'brightness(0.55) blur(2px)' }],
-      { ...SWEEP, easing: ease, fill: 'forwards' },
-    )
-    a.onfinish = () => { setOld(null); you.turning = false }
-    return () => a.cancel()
-  }, [old])
 
   return (
     <div className="yo-leaf" data-side={shown}>
-      {old && <div ref={under} className="yo-leaf-old" aria-hidden="true" inert>{old === 'front' ? <FrontPage /> : <BackPage id={you.section} />}</div>}
-      <div ref={top} className="yo-leaf-top" data-turning={old ? '' : undefined}>
+      <div className="yo-leaf-top">
         {shown === 'front' ? <FrontPage /> : <BackPage id={you.section} />}
-        {old && <span className="yo-edge" aria-hidden="true" style={{ animationDelay: `${SWEEP.delay}ms`, animationDuration: `${SWEEP.duration}ms` }} />}
       </div>
     </div>
   )
