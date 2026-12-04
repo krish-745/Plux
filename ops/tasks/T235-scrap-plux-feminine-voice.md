@@ -37,3 +37,5 @@ Also search the evals and copy decks for strings that already use feminine first
 **Note (5 Dec, tech-pm):** all table edits and the PRD pronouns done (03b, 05b, 04 line 335); copy-lint row extended in 05b (doc only: no lint script exists); filed D024. Grep of evals, persona, app, seed, prototype, bank for feminine first-person Plux strings: 0 hits, nothing to list. Status stays doing.
 
 **Where the work is (5 Dec, tech-pm orchestrator):** branch `wbs/2.22-plux-no-gender-o` (2e359743), decision `ops/decisions/D024-plux-has-no-gender.md`. Open: 03b line 29 still says the voice reads as a woman's (point it at the open voice question in 04); no lint script exists.
+
+**Note (5 Dec, tech-pm):** PRD/copy changes and the focused check are on `wbs/4.t235-pm-t235` (`2b778472`, `e0e95484`); the bounded scan found no Plux she/her references in backend, seed, prompt or frontend source paths. Broader PRD copy references remain for follow-up: 03-experience, 03c, 03f, 05_gamification_copy, 07, 10 and README.
