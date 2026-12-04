@@ -26,7 +26,7 @@ type ModelCall = {
   reasoning_tokens?: number
   cost_usd: number
 }
-type Source = { note?: string; page?: number | string | null; [k: string]: unknown }
+type Source = { label?: string; pages?: (number | string)[]; note?: string; page?: number | string | null; [k: string]: unknown }
 export type Turn = {
   id: string
   turn_id: string
@@ -159,8 +159,8 @@ function TurnCard({ sid, t }: { sid: string; t: Turn }) {
             ))}
             {t.sources.map((s, i) => (
               <li key={"s" + i}>
-                {s.note ?? show(s)}
-                {s.page !== undefined && s.page !== null ? `, page ${s.page}` : ""}
+                {s.label ?? s.note ?? show(s)}
+                {s.pages && s.pages.length ? `, page ${s.pages.join(", ")}` : s.page != null ? `, page ${s.page}` : ""}
               </li>
             ))}
           </ul>

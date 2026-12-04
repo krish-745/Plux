@@ -58,11 +58,16 @@ def turns(sid: str, limit: int = Query(20, ge=1, le=100), before: int | None = N
                         "WHERE student_id = %s AND turn_id = ANY(%s) ORDER BY id", (sid, keys))
             for r in cur.fetchall():
                 tools.setdefault(r["turn_id"], []).append(_clean(dict(r)))
-            cur.execute("""SELECT id, turn_id, call_type, model, ok, error, cached, fake, latency_ms, input_tokens,
-                                  output_tokens, reasoning_tokens, cost_usd FROM llm.llm_calls
-                           WHERE student_id = %s AND turn_id = ANY(%s) ORDER BY id""", (sid, keys))
-            for r in cur.fetchall():
-                calls.setdefault(r["turn_id"], []).append({**dict(r), "cost_usd": float(r["cost_usd"] or 0)})
+    if keys:
+        try:  # llm.llm_calls exists once the model door has opened (a key is set); until then there are no calls
+            with db.cursor() as cur:
+                cur.execute("""SELECT id, turn_id, call_type, model, ok, error, cached, fake, latency_ms, input_tokens,
+                                      output_tokens, reasoning_tokens, cost_usd FROM llm.llm_calls
+                               WHERE student_id = %s AND turn_id = ANY(%s) ORDER BY id""", (sid, keys))
+                for r in cur.fetchall():
+                    calls.setdefault(r["turn_id"], []).append({**dict(r), "cost_usd": float(r["cost_usd"] or 0)})
+        except Exception:  # noqa: BLE001
+            calls.clear()
     out = []
     for r in rows:
         k = r["client_turn_id"]
