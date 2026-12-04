@@ -1,0 +1,37 @@
+{
+  "source": "university transformed course quizzes, 2023 only",
+  "members": 19,
+  "source_rows": 57813,
+  "eligible_binary_rows": 21437,
+  "train_rows": 12817,
+  "test_rows": 4391,
+  "test_learner_quiz_ids": 1203,
+  "test_new_items": 2,
+  "excluded": {
+    "nonbinary_or_invalid_score": 12451
+  },
+  "metrics": {
+    "neutral": {
+      "n": 4391,
+      "brier": 0.25,
+      "log_loss": 0.6931471805599453
+    },
+    "global": {
+      "n": 4391,
+      "brier": 0.15763465841411772,
+      "log_loss": 0.4949248176805148
+    },
+    "shrunk_item": {
+      "n": 4391,
+      "brier": 0.11363594622190135,
+      "log_loss": 0.35287822619996567
+    }
+  },
+  "limitations": [
+    "static first recorded quiz attempt only; no verified first answer or help status",
+    "no timestamp or cross-file learner linkage established",
+    "member-scoped learner IDs can represent the same person in multiple partitions; cross-quiz independence is not established",
+    "final partial points and invalid sentinel scores are excluded; conditioning on score biases the binary sample",
+    "response-rate prior is not ability-adjusted IRT and no policy effect is measured"
+  ]
+}

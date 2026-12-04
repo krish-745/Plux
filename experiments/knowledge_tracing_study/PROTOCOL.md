@@ -1,0 +1,13 @@
+# Remaining confirmatory protocol
+
+This is a prospective plan, written after the pilot results, not a claim that any pilot was preregistered. The current worlds have not met a fidelity gate and cannot be used to select a production winner.
+
+1. Resolve source semantics and preserve raw files. Split learners before fitting. Use held-out items and courses as separate tests; all fitted parameters and item snapshots must be frozen before the relevant test. Do not classify partial scores or undocumented answer actions as independent binary responses.
+2. Fit plausible synthetic-world distributions only on training learners. Compare against separate real learners on distributions of response, exposure, gaps and assistance where observed. Establish real-to-real variation, sample sizes and tolerances before a confirmatory run. If a field is missing, record it as unvalidated. Keep unvalidated stress worlds separate from any fidelity-qualified set.
+3. In fixed-log experiments, score all candidate models before each observed answer and measure Brier, log loss and calibration at every evidence count. Fit baseline hyperparameters on development data. Report paired learner-clustered intervals, missing outcomes, item and format coverage, and sample size.
+4. In closed-loop experiments, compare same-bank policies under equal available time and independent fresh final and delayed items. Record actual usage, exposure and common randomness. Separate practice, ability, calibration, proof and review changes first, then run a declared screening matrix of integrated configurations; do not assert causal effects on real learners from replayed logs.
+5. For mastery, report both false declarations among proofs and false positives among nonmasters, along with valid coverage and confidence bounds. The user-specified 5% false-first-proof target is not automatically a confidence guarantee. If the risk or coverage is unresolved, defer; do not promote a gate.
+6. For review, compare fixed ladder, FSRS, HLR and time-aware alternatives using actual elapsed gaps where valid, matched review budget, Practising and Proven eligibility, fresh delayed assessments, backlog, burden and time. Keep different recall and learning estimands distinct.
+7. Include cold-start conditions, genuinely unseen items/courses and independent simulator seeds/families. Record failed runs, denominator changes, post-freeze fixes and full reproducible configuration. Preserve separate real, toy, empirical and historical-simulation results.
+
+Expert review and a consenting target-domain study are necessary to validate content and real Funda learning claims. Neither is supplied by the current dataset, and the code must not simulate their completion.

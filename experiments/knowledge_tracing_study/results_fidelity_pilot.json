@@ -1,0 +1,118 @@
+{
+  "status": "exploratory observation comparison; fidelity not established",
+  "split": "replay.split SHA-256 learner split: 60% train, 20% development, 20% test",
+  "seed": 4,
+  "world_family": "continuous",
+  "world_version": "independent-worlds-1",
+  "sample_counts": {
+    "train": {
+      "learners": 122,
+      "events": 7158,
+      "score_counts": {
+        "0": 2773,
+        "1": 3916,
+        "partial": 469
+      }
+    },
+    "development": {
+      "learners": 31,
+      "events": 1675,
+      "score_counts": {
+        "0": 647,
+        "1": 910,
+        "partial": 118
+      }
+    },
+    "test": {
+      "learners": 33,
+      "events": 2040,
+      "score_counts": {
+        "0": 725,
+        "1": 1173,
+        "partial": 142
+      }
+    },
+    "synthetic": {
+      "learners": 33,
+      "events": 2127,
+      "score_counts": {
+        "0": 997,
+        "1": 1130,
+        "partial": 0
+      }
+    }
+  },
+  "comparisons_to_test": {
+    "train": {
+      "score_category_total_variation": 0.03200655786203835,
+      "score_wasserstein": 0.03152005982610983,
+      "learner_wasserstein": {
+        "events_per_learner": {
+          "distance": 6.158469945355191,
+          "reference_n": 33,
+          "candidate_n": 122
+        },
+        "items_per_learner": {
+          "distance": 2.4063586686537506,
+          "reference_n": 33,
+          "candidate_n": 122
+        },
+        "skills_per_learner": {
+          "distance": 0.14754098360655737,
+          "reference_n": 33,
+          "candidate_n": 122
+        },
+        "repeated_item_fraction": {
+          "distance": 0.020001344417318885,
+          "reference_n": 33,
+          "candidate_n": 122
+        },
+        "binary_success_rate_per_learner": {
+          "distance": 0.046854814397979415,
+          "reference_n": 33,
+          "candidate_n": 122
+        }
+      }
+    },
+    "synthetic": {
+      "score_category_total_variation": 0.11334315108271799,
+      "score_wasserstein": 0.08432354323958073,
+      "learner_wasserstein": {
+        "events_per_learner": {
+          "distance": 7.666666666666665,
+          "reference_n": 33,
+          "candidate_n": 33
+        },
+        "items_per_learner": {
+          "distance": 0.7878787878787878,
+          "reference_n": 33,
+          "candidate_n": 33
+        },
+        "skills_per_learner": {
+          "distance": 0.030303030303030304,
+          "reference_n": 33,
+          "candidate_n": 33
+        },
+        "repeated_item_fraction": {
+          "distance": 0.050355202052388984,
+          "reference_n": 33,
+          "candidate_n": 33
+        },
+        "binary_success_rate_per_learner": {
+          "distance": 0.10934098198897685,
+          "reference_n": 33,
+          "candidate_n": 33
+        }
+      }
+    }
+  },
+  "limitations": [
+    "FORGET-SE log_id and source row order are not verified chronology; no temporal or sequential comparisons are made.",
+    "No real timestamps or elapsed time are available; shuffled synthetic actions use an arbitrary index, not real time.",
+    "Scores, first attempts, assistance, and question format have unverified semantics; partial scores are retained separately.",
+    "Synthetic schedules resample training learner item-skill bags; item difficulty, initial strengths, and world dynamics are assumptions.",
+    "Toy worlds produce binary first_correct observations; real binary scores are not verified as first independent responses.",
+    "Held-out learners are observational, not independent mastery truth or evidence of causal or policy validity.",
+    "Distances are descriptive, with no acceptance threshold or uncertainty interval; matching marginals cannot establish fidelity."
+  ]
+}

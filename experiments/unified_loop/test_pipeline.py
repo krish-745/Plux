@@ -5,7 +5,7 @@ import pytest
 
 from experiments.prototype_2.benchmark_sim.arms import LabGraph
 from experiments.prototype_2.evidence import AnswerEvent, Hint
-from experiments.unified_loop.pipeline import UnifiedLoop
+from experiments.unified_loop.pipeline import Offer, UnifiedLoop
 from experiments.unified_loop.simulate import load_integration
 
 START = datetime(2026, 1, 1, tzinfo=UTC)
@@ -16,13 +16,13 @@ def integration():
     return load_integration()
 
 
-def setup_loop(integration, *, review="fsrs"):
+def setup_loop(integration, *, review="fsrs", difficulty=None):
     skills = [
         {"skill_id": "base", "course_id": "course", "prerequisites": [], "l2_id": "foundation"},
         {"skill_id": "next", "course_id": "course", "prerequisites": ["base"], "l2_id": "new"},
     ]
     items = [
-        {"id": f"{s}-{i:02}", "skill_id": s, "course_id": "course", "difficulty": 2 + i % 7,
+        {"id": f"{s}-{i:02}", "skill_id": s, "course_id": "course", "difficulty": difficulty or 2 + i % 7,
          "format": "mcq" if i % 2 else "numeric", "options": [1, 2, 3, 4] if i % 2 else None}
         for s in ("base", "next") for i in range(20)
     ]
@@ -174,3 +174,101 @@ def test_clean_independent_answers_can_prove_a_skill_inside_an_18_item_bank(inte
     assert loop.proven("base")
     review = loop.recommend(loop.due_at("base"), 60, excluded=excluded, reviewed={"next"})
     assert review.intent == "review" and review.question_id not in used
+
+
+def test_fast_proof_awards_earlier_from_fresh_strong_answers(integration, monkeypatch):
+    old = setup_loop(integration, difficulty=7)
+
+    def prove(loop):
+        loop.enter([{"course_id": "course"}])
+        at = START
+        for i in range(len(loop.graph.by_skill["base"])):
+            offer = loop.recommend(at, 60, reviewed={"next"})
+            at += timedelta(seconds=30)
+            loop.record(f"pass-{i}", offer, at, (answer(f"e-{i}", offer, at),))
+            if loop.proven("base"):
+                assert loop.due_at("base") == at + timedelta(days=1)
+                return i + 1
+        pytest.fail("perfect unaided answers did not earn Proven")
+
+    old_count = prove(old)
+    monkeypatch.setattr(integration.settings, "ACTIVE", integration.settings.PRESETS["d019"].copy())
+    faster = setup_loop(integration, difficulty=7)
+    assert prove(faster) < old_count
+
+
+def test_fast_proof_excludes_help_repeats_and_easy_only_answers(integration, monkeypatch):
+    monkeypatch.setattr(integration.settings, "ACTIVE", integration.settings.PRESETS["d019"].copy())
+    loop = setup_loop(integration, difficulty=4)
+    loop.enter([{"course_id": "course"}])
+    end = START + timedelta(seconds=30)
+    offer = Offer("base", "base-00", "practice", START, 30, 0.8)
+    hint = Hint(START)
+    row = loop.record("hinted", offer, end, (answer("first", offer, end, hints=(hint,)),))
+    assert 0 < row.weights[0] < 1 and not row.proof_updated
+    offered_again = replace(offer, at=end)
+    end += timedelta(seconds=30)
+    row = loop.record("repeat", offered_again, end, (answer("second", offered_again, end),))
+    assert row.weights == (1,) and not row.proof_updated
+    assert loop.proof_states["base"].proof_checks == 0
+    for i in range(1, 20):
+        offer = replace(offer, at=end, question_id=f"base-{i:02}")
+        end += timedelta(seconds=30)
+        row = loop.record(f"fresh-{i}", offer, end, (answer(f"answer-{i}", offer, end),))
+        assert row.proof_updated and not row.proven
+    assert loop.proof_states["base"].proof_checks == 19
+    assert not loop.proof_states["base"].proof_passed_questions
+
+
+def test_picker_and_prediction_share_calibrated_difficulty(integration):
+    loop = setup_loop(integration)
+    loop.enter([{"course_id": "course"}])
+    qid = "base-00"
+    loop.core.items.calibrated[qid] = -2.0
+    excluded = set(loop.graph.by_skill["base"]) - {qid}
+    offer = loop.recommend(START, 60, excluded=excluded)
+    assert offer.question_id == qid
+    assert loop.predict_prob(loop.graph.items[qid], START) == pytest.approx(offer.predicted_success)
+    assert loop._item_parameters(qid).b == -2.0
+
+
+def test_calibration_answer_is_logged_without_updating_learner_or_proof(integration):
+    loop = setup_loop(integration)
+    loop.enter([{"course_id": "course"}])
+    offer = replace(loop.recommend(START, 60), intent="calibration")
+    closed_at = START + timedelta(seconds=30)
+    answers = [answer("provisional-answer", offer, closed_at)]
+    row = loop.record("provisional", offer, closed_at, answers)
+
+    assert row.answers == tuple(answers)
+    assert row.weights == (0.0,)
+    assert not row.proof_updated
+    assert offer.skill_id not in loop.states
+    assert offer.skill_id not in loop.proof_states
+    assert loop.due_at(offer.skill_id) is None
+    assert loop.memory_observations[offer.skill_id] == 0
+    assert loop.seen[offer.question_id] == START
+    assert loop.record("provisional", offer, closed_at, answers) is row
+    assert loop.presentations[offer.skill_id] == 1
+
+
+def test_calibration_fit_uses_observed_outcomes_and_neutral_start():
+    from experiments.prototype_2.config import Config
+    from experiments.prototype_2.item_params import ItemParams
+    from experiments.unified_loop.calibration import fit_skill
+
+    params = {q: ItemParams(q, 1.0, authored, 0.0, "numeric") for q, authored in (
+        ("easy", 3.0), ("hard", -3.0), ("field", -3.0),
+    )}
+    rows = [
+        ((("easy", i % 5 != 0), ("hard", i % 5 == 0)), (("field", i % 5 == 0),))
+        for i in range(40)
+    ]
+    pilot, field, promoted, _ = fit_skill(rows, rows[:10], params, Config())
+
+    assert pilot["easy"].difficulty < 0 < pilot["hard"].difficulty
+    assert pilot["easy"].difficulty == pytest.approx(-pilot["hard"].difficulty)
+    assert field["field"].difficulty > 0
+    assert promoted["field"] == field["field"]
+    _, _, without_validation, _ = fit_skill(rows, [], params, Config())
+    assert not without_validation

@@ -1,0 +1,32 @@
+{
+  "source_sha256": "79430da163205d78a2041e2c77217b0fa2c73b246babd241815f657eba7698c9",
+  "sample_rate_nominal": 0.005,
+  "source_counts": {
+    "source_rows": 6123270,
+    "sampled_rows": 30845,
+    "excluded_nonmain_or_open": 1282
+  },
+  "training_learners": 123,
+  "test_learners": 55,
+  "training_repeated_item_events": 852,
+  "test_repeated_item_events": 301,
+  "test_score_one_rate": 0.707641196013289,
+  "metrics": {
+    "hlr": {
+      "n": 301,
+      "brier": 0.23911307431118994,
+      "log_loss": 1.4504383305905042
+    },
+    "time_logistic": {
+      "n": 301,
+      "brier": 0.20432928080924367,
+      "log_loss": 0.5980027359406225
+    }
+  },
+  "limitations": [
+    "Target is score equals 1; lower scores combine multiple actions and are not independent recall failures.",
+    "Unknown source timezone and daylight-saving transitions can distort elapsed gaps.",
+    "Learner hash sample and repeat events may be unrepresentative or selection-biased.",
+    "Observed repeat prediction is not a comparison of counterfactual scheduling or fresh transfer."
+  ]
+}

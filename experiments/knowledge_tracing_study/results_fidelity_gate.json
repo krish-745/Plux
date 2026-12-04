@@ -1,0 +1,81 @@
+{
+  "status": "exploratory observational fidelity checks; not validated for counterfactuals",
+  "threshold_definition": "max(explicit floor, 2 * real train-vs-development distance)",
+  "real_train_vs_development": {
+    "score_category_tv": 0.0049266659160192156,
+    "learner_success_w1": 0.028596748542637645,
+    "repeat_fraction_w1": 0.039533786920666024,
+    "events_per_learner_w1": 5.310946589106292
+  },
+  "fixed_thresholds": {
+    "score_category_tv": 0.03,
+    "learner_success_w1": 0.05719349708527529,
+    "repeat_fraction_w1": 0.07906757384133205,
+    "events_per_learner_w1": 10.621893178212584
+  },
+  "real_train_vs_test": {
+    "score_category_tv": 0.03200655786203835,
+    "learner_success_w1": 0.046854814397979415,
+    "repeat_fraction_w1": 0.020001344417318885,
+    "events_per_learner_w1": 6.158469945355191
+  },
+  "synthetic_vs_test": [
+    {
+      "seed": 11,
+      "generated_events": 1654,
+      "distances": {
+        "score_category_tv": 0.04303589634160794,
+        "learner_success_w1": 0.09205107169948898,
+        "repeat_fraction_w1": 0.15253671657348142,
+        "events_per_learner_w1": 11.696969696969695
+      },
+      "checks": {
+        "score_category_tv": false,
+        "learner_success_w1": false,
+        "repeat_fraction_w1": false,
+        "events_per_learner_w1": false
+      },
+      "passes_all": false
+    },
+    {
+      "seed": 12,
+      "generated_events": 1713,
+      "distances": {
+        "score_category_tv": 0.02639418289207097,
+        "learner_success_w1": 0.06914904044934708,
+        "repeat_fraction_w1": 0.1366047295593534,
+        "events_per_learner_w1": 11.545454545454543
+      },
+      "checks": {
+        "score_category_tv": true,
+        "learner_success_w1": false,
+        "repeat_fraction_w1": false,
+        "events_per_learner_w1": false
+      },
+      "passes_all": false
+    },
+    {
+      "seed": 13,
+      "generated_events": 1668,
+      "distances": {
+        "score_category_tv": 0.05108266328113976,
+        "learner_success_w1": 0.08801813965609032,
+        "repeat_fraction_w1": 0.1380825382526305,
+        "events_per_learner_w1": 11.272727272727273
+      },
+      "checks": {
+        "score_category_tv": false,
+        "learner_success_w1": false,
+        "repeat_fraction_w1": false,
+        "events_per_learner_w1": false
+      },
+      "passes_all": false
+    }
+  ],
+  "limitations": [
+    "Generator outputs unordered bags; no chronology, acquisition or intervention effects are validated.",
+    "Threshold multiplier and floors are research sensitivity settings, not expert-approved criteria.",
+    "The underlying dataset and earlier pilot test results were already inspected; this is not preregistration.",
+    "A passing score does not imply simulator validity, fairness, or accurate individual mastery."
+  ]
+}

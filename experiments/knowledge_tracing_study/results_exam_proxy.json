@@ -1,0 +1,40 @@
+{
+  "status": "exploratory descriptive cross-check",
+  "split": "replay SHA-256 learner split: train 60%, development 20%, test 20%; test learners held out",
+  "mapping": "provisional exact sequence_id 1..10 to KC1..KC10; other IDs excluded",
+  "denominators": {
+    "quiz_rows": 10873,
+    "quiz_learners": 186,
+    "exam_rows": 186,
+    "exam_nonempty_distinct_ids": 168,
+    "duplicate_exam_ids": 18,
+    "duplicate_exam_rows_excluded": 36,
+    "empty_exam_id_rows_excluded": 0,
+    "unique_valid_exam_learners": 150,
+    "unique_invalid_exam_rows_excluded": 0,
+    "training_exam_learners": 100,
+    "test_exam_learners": 26,
+    "test_matched_learners": 26,
+    "test_matched_learner_kc_pairs": 260,
+    "unmapped_quiz_rows": 0,
+    "quiz_rows_excluded_by_replay": {
+      "partial_score": 637,
+      "tied_order": 949,
+      "repeated_item": 1159
+    }
+  },
+  "metrics": {
+    "quiz_rate_brier": 0.2837676465261956,
+    "training_kc_rate_brier": 0.18186865998284685
+  },
+  "methods": "Quiz prediction: (1 + eligible binary successes)/(2 + eligible attempts); frozen baseline: (1 + training exam KC successes)/(2 + training exam learners). Brier is averaged over the same matched test learner-KC pairs.",
+  "limitations": [
+    "Numeric KC correspondence is assumed from documented identifiers and is not independently validated.",
+    "Quiz log_id order and whether all quiz events precede the exam are unverified; no exam timestamp is available.",
+    "Partial quiz scores, repeated items and tied order tokens are excluded by the existing replay filter; item and assistance semantics are unknown.",
+    "All duplicate exam IDs are excluded, including identical rows; excluded or unmatched learners can bias the selected sample.",
+    "Exam KC outcomes and quiz scores are imperfect observational measures; exam content and independence are unverified.",
+    "Descriptive associations and prediction errors do not establish causality, learning gains, retention, or verified independent mastery.",
+    "Learner-KC pairs are clustered within learners; no uncertainty interval or generalization claim is made."
+  ]
+}

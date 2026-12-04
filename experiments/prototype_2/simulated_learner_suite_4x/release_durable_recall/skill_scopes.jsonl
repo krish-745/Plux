@@ -1,0 +1,160 @@
+{"skill_id": "activity_selection", "learning_outcomes": ["Trace the earliest-finish-time selection rule", "Explain why that choice preserves an optimum"]}
+{"skill_id": "adders_subtractors", "learning_outcomes": ["Use half- and full-adder truth tables", "Propagate carry through a ripple circuit", "Implement subtraction through complement and carry"]}
+{"skill_id": "addressing_modes", "learning_outcomes": ["Identify an operand addressing mode and calculate its effective address"]}
+{"skill_id": "adt_interface_vs_implementation", "learning_outcomes": ["Distinguish an ADT operation's contract from its implementation"]}
+{"skill_id": "algorithm_specification", "learning_outcomes": ["Write the input, output and main steps of an algorithm"]}
+{"skill_id": "alu_design", "learning_outcomes": ["Select arithmetic and logic operations", "Trace control and status outputs for a simple ALU"]}
+{"skill_id": "amat", "learning_outcomes": ["Calculate average access time from hit time, miss penalty and miss rate"]}
+{"skill_id": "amortized_analysis", "learning_outcomes": ["Compute aggregate cost over a sequence", "Assign credits using accounting", "Use a potential function to bound amortized work"]}
+{"skill_id": "assembly_basics", "learning_outcomes": ["Trace register arithmetic", "Trace a simple load or store"]}
+{"skill_id": "base_conversion", "learning_outcomes": ["Convert a positional numeral between binary, octal, hexadecimal and decimal"]}
+{"skill_id": "binary_arithmetic", "learning_outcomes": ["Carry out binary addition and subtraction", "Identify signed or unsigned overflow"]}
+{"skill_id": "binomial_theorem", "learning_outcomes": ["Use binomial coefficients to identify or evaluate terms in an expansion"]}
+{"skill_id": "boolean_algebra_laws", "learning_outcomes": ["Simplify an expression with Boolean identities including De Morgan's laws"]}
+{"skill_id": "bubble_sort", "learning_outcomes": ["Trace one or more adjacent-swap passes"]}
+{"skill_id": "byte_ordering_endianness", "learning_outcomes": ["Lay out the bytes of a multi-byte value in either byte order"]}
+{"skill_id": "c_arithmetic_operators", "learning_outcomes": ["Evaluate arithmetic expressions using C operator precedence", "Trace the value and side effect of prefix and postfix updates"]}
+{"skill_id": "c_bitwise_operators", "learning_outcomes": ["Apply masks using bitwise operators", "Trace left and right shifts"]}
+{"skill_id": "c_break_continue", "learning_outcomes": ["Predict which loop statements run after break or continue"]}
+{"skill_id": "c_data_types", "learning_outcomes": ["Declare variables with suitable primitive types", "Distinguish type size and value range"]}
+{"skill_id": "c_for_loop", "learning_outcomes": ["Trace the initialization, condition, update and body of a for loop"]}
+{"skill_id": "c_function_definition_call", "learning_outcomes": ["Match a prototype with a definition", "Trace arguments into a call", "Trace return values back to the caller"]}
+{"skill_id": "c_if_else", "learning_outcomes": ["Trace a chain or nesting of conditional branches"]}
+{"skill_id": "c_nested_loops", "learning_outcomes": ["Trace outer and inner loop variables", "Count how many times the inner body runs"]}
+{"skill_id": "c_pass_by_value", "learning_outcomes": ["Predict whether assigning to a parameter changes the caller's variable"]}
+{"skill_id": "c_program_structure", "learning_outcomes": ["Identify the roles of headers and main", "Follow the stages from C source to execution"]}
+{"skill_id": "c_relational_logical_operators", "learning_outcomes": ["Evaluate relational and logical expressions", "Determine which expressions short-circuit"]}
+{"skill_id": "c_scope_lifetime", "learning_outcomes": ["Determine where a name is visible", "Distinguish local, global and static lifetimes"]}
+{"skill_id": "c_struct_basics", "learning_outcomes": ["Declare and initialize a structure", "Access members of a structure value or pointer"]}
+{"skill_id": "c_switch", "learning_outcomes": ["Trace case selection, fall-through and break in a switch"]}
+{"skill_id": "c_type_conversion", "learning_outcomes": ["Predict the common type of mixed operands", "Explain truncation or widening after a cast"]}
+{"skill_id": "c_unions", "learning_outcomes": ["Explain how union members share storage"]}
+{"skill_id": "c_while_do_while", "learning_outcomes": ["Trace pre-test and post-test loops, including zero iterations"]}
+{"skill_id": "cache_basics", "learning_outcomes": ["Decompose an address into block and offset", "Classify accesses as hits or misses in a trace"]}
+{"skill_id": "cache_mapping", "learning_outcomes": ["Compute index and tag fields", "Trace direct-mapped, set-associative and fully associative placement"]}
+{"skill_id": "cache_memory", "learning_outcomes": ["Compute placement under common mappings", "Calculate hit and miss behavior", "Trace accesses through multiple cache levels"]}
+{"skill_id": "cache_replacement", "learning_outcomes": ["Choose an eviction according to LRU, FIFO or a stated policy"]}
+{"skill_id": "case_analysis", "learning_outcomes": ["Distinguish best- and worst-case input families", "Calculate an average using the input assumptions"]}
+{"skill_id": "cfg_design", "learning_outcomes": ["Choose nonterminals for a language pattern", "Write productions and verify example derivations"]}
+{"skill_id": "chomsky_hierarchy", "learning_outcomes": ["Classify grammars or languages in the Chomsky hierarchy"]}
+{"skill_id": "codes_bcd_gray_parity", "learning_outcomes": ["Encode decimal digits using BCD", "Convert binary and Gray code", "Generate or check parity"]}
+{"skill_id": "comparison_sort_lower_bound", "learning_outcomes": ["Relate comparison-sort outcomes to leaves of a decision tree"]}
+{"skill_id": "computer_registers", "learning_outcomes": ["Identify the roles of the main CPU registers during instruction handling"]}
+{"skill_id": "conditional_probability_bayes", "learning_outcomes": ["Compute conditional probabilities", "Check independence", "Use Bayes' theorem to reverse conditioning"]}
+{"skill_id": "connectives_truth_tables", "learning_outcomes": ["Evaluate connectives using a truth table"]}
+{"skill_id": "contiguous_allocation", "learning_outcomes": ["Apply first, best and worst fit", "Recognize internal or external fragmentation"]}
+{"skill_id": "control_hazards_branch_prediction", "learning_outcomes": ["Trace the effect of resolving a branch late", "Apply a prediction rule", "Compute the impact of wrong predictions"]}
+{"skill_id": "counters", "learning_outcomes": ["Trace a synchronous counter", "Distinguish ripple propagation from synchronous counting"]}
+{"skill_id": "counting_sort", "learning_outcomes": ["Count keys and accumulate output positions", "Explain when the key-range cost is practical"]}
+{"skill_id": "cpu_performance_power", "learning_outcomes": ["Compute time from cycles and clock rate", "Compare benchmark or CPI results", "Relate power and energy to operations"]}
+{"skill_id": "cyclic_groups", "learning_outcomes": ["Generate a cyclic group from an element", "Determine generator or element orders"]}
+{"skill_id": "data_hazards_forwarding", "learning_outcomes": ["Identify producer-consumer dependencies", "Choose forwarding or a stall from pipeline timing"]}
+{"skill_id": "demand_paging", "learning_outcomes": ["Trace the handling of a demand page fault"]}
+{"skill_id": "deque", "learning_outcomes": ["Trace insertion and removal at either end of a deque"]}
+{"skill_id": "dfa", "learning_outcomes": ["Trace a DFA's transitions", "Design states encoding a regular-language condition"]}
+{"skill_id": "disjoint_set_union", "learning_outcomes": ["Trace find and union operations", "Explain the effect of path compression and union by rank"]}
+{"skill_id": "disk_scheduling", "learning_outcomes": ["Compute seek movement for elevator and circular policies", "Compare arrival-order and shortest-seek service"]}
+{"skill_id": "disk_structure", "learning_outcomes": ["Identify disk geometry", "Separate seek, rotational and transfer costs"]}
+{"skill_id": "divisibility_gcd", "learning_outcomes": ["Check divisibility and factors", "Compute a GCD using Euclid's algorithm"]}
+{"skill_id": "dp_principles", "learning_outcomes": ["Recognize overlapping subproblems", "Identify optimal substructure and define suitable states"]}
+{"skill_id": "ds_classification", "learning_outcomes": ["Classify a data structure by organization and whether size may change"]}
+{"skill_id": "fractional_knapsack", "learning_outcomes": ["Compute a fractional selection using value density"]}
+{"skill_id": "frame_allocation_thrashing", "learning_outcomes": ["Relate a working set to available frames", "Recognize thrashing and explain a response"]}
+{"skill_id": "fsm_design", "learning_outcomes": ["Describe states and transitions", "Convert a diagram into an encoded table", "Derive a sequential circuit from the table"]}
+{"skill_id": "functions_discrete", "learning_outcomes": ["Classify functions as injective, surjective or bijective", "Compute a composition of functions"]}
+{"skill_id": "generating_functions", "learning_outcomes": ["Represent a sequence as a generating function", "Use coefficients or products to solve a counting problem"]}
+{"skill_id": "grammars_derivations", "learning_outcomes": ["Identify productions in a grammar", "Generate a derivation in a stated order"]}
+{"skill_id": "graph_terminology", "learning_outcomes": ["Identify edges, weights and degrees", "Distinguish paths, cycles and connectivity"]}
+{"skill_id": "greedy_choice_property", "learning_outcomes": ["Identify the proposed local choice", "Use an exchange argument to justify it"]}
+{"skill_id": "groups", "learning_outcomes": ["Check the group axioms", "Recognize subgroups", "Apply Lagrange's theorem to orders"]}
+{"skill_id": "hardwired_control", "learning_outcomes": ["Identify instruction-control signals", "Derive simple control outputs from decoded inputs"]}
+{"skill_id": "inclusion_exclusion", "learning_outcomes": ["Correct double-counting using intersection terms"]}
+{"skill_id": "insertion_sort", "learning_outcomes": ["Trace insertion into the sorted prefix"]}
+{"skill_id": "instruction_codes_formats", "learning_outcomes": ["Extract instruction fields and identify the encoded operation and operands"]}
+{"skill_id": "instruction_cycle", "learning_outcomes": ["Trace fetch, decode and execute for a complete instruction"]}
+{"skill_id": "kmap_minimization", "learning_outcomes": ["Place terms on a Karnaugh map", "Choose groups including eligible don't-care cells"]}
+{"skill_id": "latches_flipflops", "learning_outcomes": ["Distinguish level-sensitive and edge-triggered storage", "Use SR and D behavior", "Use JK and T behavior"]}
+{"skill_id": "linear_homogeneous_recurrences", "learning_outcomes": ["Form the characteristic equation", "Choose a solution form from its roots", "Use initial values to solve the constants"]}
+{"skill_id": "linear_time_selection", "learning_outcomes": ["Trace a selection partition", "Explain the expected randomized cost", "Explain the median-of-medians worst-case bound"]}
+{"skill_id": "logic_gates", "learning_outcomes": ["Evaluate gate truth tables", "Implement basic logic using a universal gate"]}
+{"skill_id": "logical_equivalence", "learning_outcomes": ["Verify an equivalence with Boolean laws or a truth table"]}
+{"skill_id": "logical_physical_addresses", "learning_outcomes": ["Distinguish logical and physical addresses", "Identify when binding takes place"]}
+{"skill_id": "longest_common_subsequence", "learning_outcomes": ["Define prefix states and base cases", "Fill the recurrence table", "Trace a common subsequence from the table"]}
+{"skill_id": "loop_invariants", "learning_outcomes": ["State an invariant", "Prove initialization and preservation", "Connect termination to the postcondition"]}
+{"skill_id": "maximum_subarray", "learning_outcomes": ["Compute a crossing subarray", "Combine left, right and crossing solutions recursively"]}
+{"skill_id": "memory_hierarchy", "learning_outcomes": ["Order storage levels and explain temporal or spatial locality"]}
+{"skill_id": "merge_sort", "learning_outcomes": ["Split a sequence into recursive subproblems", "Merge ordered runs", "Explain the work and auxiliary space"]}
+{"skill_id": "mips_arithmetic_memory", "learning_outcomes": ["Trace an arithmetic instruction", "Interpret load and store addresses and register effects"]}
+{"skill_id": "mips_branches_procedures", "learning_outcomes": ["Trace branch and loop targets", "Track calls and returns", "Follow register saving and stack updates"]}
+{"skill_id": "mips_instruction_formats", "learning_outcomes": ["Identify R, I and J encodings and interpret their fields"]}
+{"skill_id": "modelling_with_recurrences", "learning_outcomes": ["Identify cases in a counting problem", "Write the recurrence and initial conditions"]}
+{"skill_id": "modular_arithmetic_ops", "learning_outcomes": ["Reduce arithmetic expressions and check congruences"]}
+{"skill_id": "moore_mealy", "learning_outcomes": ["Determine whether outputs depend on state alone or on state and input"]}
+{"skill_id": "multi_cycle_datapath", "learning_outcomes": ["Trace micro-operations across cycles", "Identify which hardware is reused", "Derive control timing by instruction kind"]}
+{"skill_id": "multilevel_queue_scheduling", "learning_outcomes": ["Trace a multilevel queue", "Trace process movement in a multilevel feedback queue"]}
+{"skill_id": "mux_demux", "learning_outcomes": ["Determine selected inputs for a multiplexer", "Route a demultiplexer output from its select bits"]}
+{"skill_id": "nfa_to_dfa", "learning_outcomes": ["Compute epsilon closures", "Construct subset transitions", "Mark accepting subsets and check the resulting DFA"]}
+{"skill_id": "os_objectives", "learning_outcomes": ["Identify the resource-management and service objectives of an operating system"]}
+{"skill_id": "os_types", "learning_outcomes": ["Compare batch, time-sharing, real-time and distributed operating systems"]}
+{"skill_id": "page_replacement", "learning_outcomes": ["Trace FIFO, optimal and LRU eviction", "Count page faults", "Recognize Belady's anomaly"]}
+{"skill_id": "paging", "learning_outcomes": ["Break a logical address into page and offset", "Translate using the page-to-frame mapping"]}
+{"skill_id": "parse_trees_ambiguity", "learning_outcomes": ["Build a parse tree for a derivation", "Use two parse trees to demonstrate ambiguity"]}
+{"skill_id": "pda", "learning_outcomes": ["Trace transitions and changes to the stack", "Apply the specified acceptance condition", "Design a PDA for a matched or nested language"]}
+{"skill_id": "pda_cfg_equivalence", "learning_outcomes": ["Translate simple productions into stack actions", "Relate PDA acceptance behavior to grammar derivation"]}
+{"skill_id": "performance_metrics", "learning_outcomes": ["Calculate CPI, clock time and instruction-rate metrics", "Use Amdahl's law to quantify overall speedup"]}
+{"skill_id": "permutations_combinations", "learning_outcomes": ["Choose whether order matters", "Count selections or arrangements under stated restrictions"]}
+{"skill_id": "pigeonhole_principle", "learning_outcomes": ["Identify objects and containers and use a capacity bound"]}
+{"skill_id": "pipeline_basics", "learning_outcomes": ["Trace instructions through stages", "Calculate steady-state throughput and speedup"]}
+{"skill_id": "primality_testing", "learning_outcomes": ["Trace a Fermat witness test", "Trace Miller-Rabin squaring", "Explain the meaning of probabilistic confidence"]}
+{"skill_id": "primitive_recursive_functions", "learning_outcomes": ["Use composition and primitive recursion to define functions", "Distinguish bounded computation from unbounded minimization"]}
+{"skill_id": "priority_queue_adt", "learning_outcomes": ["Trace priority-order insertion and removal", "Compare arrays, lists and heaps as implementations"]}
+{"skill_id": "priority_round_robin", "learning_outcomes": ["Trace priority-based scheduling", "Trace round-robin scheduling with a time quantum"]}
+{"skill_id": "probability_axioms", "learning_outcomes": ["Describe the sample space and events", "Apply the axioms to compute a probability"]}
+{"skill_id": "process_concept", "learning_outcomes": ["Identify information held in a process control block", "Trace transitions between process states"]}
+{"skill_id": "protection_access_matrix", "learning_outcomes": ["Read or update rights in an access matrix"]}
+{"skill_id": "queue_operations", "learning_outcomes": ["Trace FIFO enqueue, dequeue and front operations"]}
+{"skill_id": "quick_sort", "learning_outcomes": ["Trace partitioning around a pivot", "Identify the two recursive subproblems", "Explain how the partition affects running time"]}
+{"skill_id": "radix_sort", "learning_outcomes": ["Trace successive digit passes", "Explain the need for a stable per-digit sort"]}
+{"skill_id": "raid", "learning_outcomes": ["Distinguish striping, mirroring and parity", "Compare fault tolerance and usable capacity for RAID levels"]}
+{"skill_id": "recognizable_decidable", "learning_outcomes": ["Distinguish recognizers, deciders and possible nontermination", "Use closure or complement facts to classify a language"]}
+{"skill_id": "recurrence_from_code", "learning_outcomes": ["Translate the calls and local work of a recursive algorithm into a recurrence"]}
+{"skill_id": "recursion_base_and_recursive_case", "learning_outcomes": ["Identify the stopping case", "Write a recursive case that makes progress"]}
+{"skill_id": "recursion_call_stack", "learning_outcomes": ["Trace parameters and return values through recursive frames"]}
+{"skill_id": "recursion_tracing", "learning_outcomes": ["Draw a call tree and trace the return values"]}
+{"skill_id": "recursion_vs_iteration", "learning_outcomes": ["Rewrite a recursive process as iteration", "Compare the space and control-flow trade-offs"]}
+{"skill_id": "recursion_with_explicit_stack", "learning_outcomes": ["Identify the information saved in recursive frames", "Trace the equivalent explicit stack operations"]}
+{"skill_id": "regex_automata_equivalence", "learning_outcomes": ["Construct an automaton for a regular expression", "Derive a regular expression from an automaton"]}
+{"skill_id": "registers_shift_registers", "learning_outcomes": ["Trace register loads and shifts"]}
+{"skill_id": "regular_expressions", "learning_outcomes": ["Trace matching with union, concatenation and repetition", "Write a pattern for a regular language"]}
+{"skill_id": "regular_grammars", "learning_outcomes": ["Identify a regular grammar", "Convert productions to states or automaton transitions"]}
+{"skill_id": "risc_vs_cisc", "learning_outcomes": ["Compare instruction-set trade-offs of RISC and CISC"]}
+{"skill_id": "scheduling_criteria", "learning_outcomes": ["Compute waiting, turnaround and response times from a schedule"]}
+{"skill_id": "segmentation", "learning_outcomes": ["Translate an address using its segment base and limit"]}
+{"skill_id": "selection_sort", "learning_outcomes": ["Trace selection of each next minimum"]}
+{"skill_id": "semigroups_monoids", "learning_outcomes": ["Test associativity", "Determine whether an associative structure has an identity"]}
+{"skill_id": "set_operations", "learning_outcomes": ["Evaluate union, intersection, complement and difference"]}
+{"skill_id": "signed_number_representation", "learning_outcomes": ["Encode and decode sign-magnitude", "Encode and decode ones' and two's complement", "Compare ranges and zero representations"]}
+{"skill_id": "single_cycle_datapath", "learning_outcomes": ["Trace data and control paths for instructions", "Identify which path sets the clock period"]}
+{"skill_id": "sop_pos_forms", "learning_outcomes": ["Construct canonical sum-of-products or product-of-sums", "Simplify a resulting Boolean expression"]}
+{"skill_id": "sort_properties", "learning_outcomes": ["Recognize stability and in-place behavior", "Compare best and worst running times across sorting algorithms"]}
+{"skill_id": "space_complexity", "learning_outcomes": ["Count auxiliary storage for local data", "Include recursion depth in the space bound"]}
+{"skill_id": "sparc_arm", "learning_outcomes": ["Recognize architectural features of SPARC", "Recognize architectural features of ARM"]}
+{"skill_id": "stack_applications", "learning_outcomes": ["Use a stack to match delimiters", "Convert infix to postfix", "Evaluate a postfix expression"]}
+{"skill_id": "stack_operations", "learning_outcomes": ["Trace push, pop and peek, including empty or full stack cases"]}
+{"skill_id": "step_counting", "learning_outcomes": ["Count iterations of loops, including nested bounds"]}
+{"skill_id": "strassen_matrix_multiplication", "learning_outcomes": ["Split matrices into blocks", "Combine the seven products", "Derive the change in the work recurrence"]}
+{"skill_id": "strings_languages", "learning_outcomes": ["Apply concatenation, reversal or closure to strings and languages"]}
+{"skill_id": "structural_hazards", "learning_outcomes": ["Identify a resource conflict between overlapping instructions"]}
+{"skill_id": "subset_sum_recursive", "learning_outcomes": ["Trace include-or-exclude branches and their stopping cases"]}
+{"skill_id": "sum_product_rules", "learning_outcomes": ["Distinguish alternative cases from consecutive choices in a count"]}
+{"skill_id": "tlb", "learning_outcomes": ["Trace address translation on a TLB hit or miss", "Compute the effect on effective access time"]}
+{"skill_id": "tm_enumerators", "learning_outcomes": ["Explain how to enumerate a Turing-recognizable language", "Relate enumeration to recognition"]}
+{"skill_id": "tm_variants", "learning_outcomes": ["Trace the operation of a multi-tape or nondeterministic machine", "Explain how a standard machine can simulate it"]}
+{"skill_id": "tree_terminology", "learning_outcomes": ["Identify roots, leaves and degrees", "Compute node depth and tree height"]}
+{"skill_id": "turing_machine_basics", "learning_outcomes": ["Trace tape updates and head movement", "Identify halting and acceptance behavior", "Design a basic machine for a stated task"]}
+{"skill_id": "universal_tm", "learning_outcomes": ["Explain how a machine encoding and input enable a universal simulation"]}
+{"skill_id": "verilog_dataflow_behavioral", "learning_outcomes": ["Write a combinational assign expression", "Interpret an always block and its behavior"]}
+{"skill_id": "verilog_modules_structural", "learning_outcomes": ["Define module ports", "Connect module instances into a structural circuit"]}
+{"skill_id": "verilog_sequential_fsm", "learning_outcomes": ["Use clocked logic to describe a register", "Model state transitions", "Describe outputs and reset behavior of an FSM"]}
+{"skill_id": "vertex_cover", "learning_outcomes": ["Check whether a set covers every edge", "Distinguish a valid cover from a minimum cover"]}
+{"skill_id": "von_neumann_components", "learning_outcomes": ["Describe the stored-program path between processor, memory and I/O"]}

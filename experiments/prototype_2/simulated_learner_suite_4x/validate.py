@@ -104,7 +104,10 @@ def validate_release(bank_dir: Path, release_dir: Path) -> dict:
     """Validate all SIMULATED_LEARNER_DATA_SPEC.md constraints and multi-level coverage."""
     manifest = json.loads((release_dir / "manifest.json").read_text(encoding="utf-8"))
     has_lessons = "study_model" in manifest
-    bank = QuestionBank(bank_dir, release_dir / "skill_scopes.jsonl" if has_lessons else None)
+    bank = QuestionBank(
+        bank_dir, release_dir / "skill_scopes.jsonl" if has_lessons else None,
+        durable_recall=manifest.get("study_model", {}).get("recall_model") == "durable_recall_v1",
+    )
     assert has_lessons == ("lessons.jsonl" in manifest["files"]) == ("skill_scopes.jsonl" in manifest["files"])
 
     # 1. Manifest metadata & reference file hashes

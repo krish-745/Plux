@@ -1,0 +1,852 @@
+{
+  "source_sha256": "7aefdfeb3f68614b07b6953bd101d2252b675ba8bc19d159c6664174bf3ec9a3",
+  "exclusions": {
+    "partial_score": 637,
+    "tied_order": 949,
+    "repeated_item": 1159
+  },
+  "evaluation": {
+    "test_learners": 33,
+    "test_events": 1488,
+    "test_sequences": 330,
+    "calibration_events": 5316,
+    "calibrated_items": 56,
+    "development_sequences": 304,
+    "models": [
+      "bkt_fitted",
+      "elo",
+      "grid_irt",
+      "laplace_v055",
+      "laplace_v1",
+      "lkt",
+      "pfa"
+    ],
+    "by_prior_answers": [
+      {
+        "model": "bkt_fitted",
+        "prior_answers": 0,
+        "events": 330,
+        "learners": 33,
+        "observed_rate": 0.5878787878787879,
+        "mean_prediction": 0.5528421815633774,
+        "brier": 0.24350488242305604,
+        "log_loss": 0.6801187448674748
+      },
+      {
+        "model": "bkt_fitted",
+        "prior_answers": 1,
+        "events": 294,
+        "learners": 33,
+        "observed_rate": 0.6836734693877551,
+        "mean_prediction": 0.6030790377401807,
+        "brier": 0.2224213158289458,
+        "log_loss": 0.6373185822692732
+      },
+      {
+        "model": "bkt_fitted",
+        "prior_answers": 2,
+        "events": 165,
+        "learners": 33,
+        "observed_rate": 0.6727272727272727,
+        "mean_prediction": 0.6079183902837139,
+        "brier": 0.22434907740063964,
+        "log_loss": 0.6412123291311155
+      },
+      {
+        "model": "bkt_fitted",
+        "prior_answers": 3,
+        "events": 165,
+        "learners": 33,
+        "observed_rate": 0.6727272727272727,
+        "mean_prediction": 0.6083072402604862,
+        "brier": 0.22428356445228861,
+        "log_loss": 0.6410749804946452
+      },
+      {
+        "model": "bkt_fitted",
+        "prior_answers": 4,
+        "events": 164,
+        "learners": 33,
+        "observed_rate": 0.573170731707317,
+        "mean_prediction": 0.608337534491974,
+        "brier": 0.2458769021898159,
+        "log_loss": 0.6849586353853854
+      },
+      {
+        "model": "bkt_fitted",
+        "prior_answers": 5,
+        "events": 157,
+        "learners": 33,
+        "observed_rate": 0.6050955414012739,
+        "mean_prediction": 0.6083431323896173,
+        "brier": 0.23896482018655796,
+        "log_loss": 0.6709121714931905
+      },
+      {
+        "model": "bkt_fitted",
+        "prior_answers": 6,
+        "events": 131,
+        "learners": 32,
+        "observed_rate": 0.6183206106870229,
+        "mean_prediction": 0.6083445318899476,
+        "brier": 0.23609951449715683,
+        "log_loss": 0.6650892812764576
+      },
+      {
+        "model": "bkt_fitted",
+        "prior_answers": 7,
+        "events": 56,
+        "learners": 29,
+        "observed_rate": 0.5714285714285714,
+        "mean_prediction": 0.6083446685555117,
+        "brier": 0.24626069111724327,
+        "log_loss": 0.6857389925540789
+      },
+      {
+        "model": "bkt_fitted",
+        "prior_answers": 8,
+        "events": 15,
+        "learners": 15,
+        "observed_rate": 0.3333333333333333,
+        "mean_prediction": 0.6083447265624999,
+        "brier": 0.2978534886280695,
+        "log_loss": 0.7905866781315994
+      },
+      {
+        "model": "bkt_fitted",
+        "prior_answers": 9,
+        "events": 7,
+        "learners": 7,
+        "observed_rate": 0.2857142857142857,
+        "mean_prediction": 0.6083447265624999,
+        "brier": 0.3081720340149743,
+        "log_loss": 0.8115561856257749
+      },
+      {
+        "model": "bkt_fitted",
+        "prior_answers": 10,
+        "events": 4,
+        "learners": 4,
+        "observed_rate": 0.25,
+        "mean_prediction": 0.6083447265624999,
+        "brier": 0.3159109430551528,
+        "log_loss": 0.8272833162464066
+      },
+      {
+        "model": "elo",
+        "prior_answers": 0,
+        "events": 330,
+        "learners": 33,
+        "observed_rate": 0.5878787878787879,
+        "mean_prediction": 0.47031403822752205,
+        "brier": 0.21179818745484513,
+        "log_loss": 0.6080607747722985
+      },
+      {
+        "model": "elo",
+        "prior_answers": 1,
+        "events": 294,
+        "learners": 33,
+        "observed_rate": 0.6836734693877551,
+        "mean_prediction": 0.6667778791105788,
+        "brier": 0.17176363921216334,
+        "log_loss": 0.5146779561626543
+      },
+      {
+        "model": "elo",
+        "prior_answers": 2,
+        "events": 165,
+        "learners": 33,
+        "observed_rate": 0.6727272727272727,
+        "mean_prediction": 0.6038556921479553,
+        "brier": 0.19247418705491132,
+        "log_loss": 0.564538695197724
+      },
+      {
+        "model": "elo",
+        "prior_answers": 3,
+        "events": 165,
+        "learners": 33,
+        "observed_rate": 0.6727272727272727,
+        "mean_prediction": 0.6508479219051359,
+        "brier": 0.1883502251456882,
+        "log_loss": 0.5584966707913859
+      },
+      {
+        "model": "elo",
+        "prior_answers": 4,
+        "events": 164,
+        "learners": 33,
+        "observed_rate": 0.573170731707317,
+        "mean_prediction": 0.5598028410691153,
+        "brier": 0.2118703047415713,
+        "log_loss": 0.6068721695528893
+      },
+      {
+        "model": "elo",
+        "prior_answers": 5,
+        "events": 157,
+        "learners": 33,
+        "observed_rate": 0.6050955414012739,
+        "mean_prediction": 0.6266593239660777,
+        "brier": 0.2299519263377671,
+        "log_loss": 0.6548122619366523
+      },
+      {
+        "model": "elo",
+        "prior_answers": 6,
+        "events": 131,
+        "learners": 32,
+        "observed_rate": 0.6183206106870229,
+        "mean_prediction": 0.5851414248841648,
+        "brier": 0.2245791082163647,
+        "log_loss": 0.6420326819565266
+      },
+      {
+        "model": "elo",
+        "prior_answers": 7,
+        "events": 56,
+        "learners": 29,
+        "observed_rate": 0.5714285714285714,
+        "mean_prediction": 0.5388617839451834,
+        "brier": 0.2387331015673688,
+        "log_loss": 0.6777783318849447
+      },
+      {
+        "model": "elo",
+        "prior_answers": 8,
+        "events": 15,
+        "learners": 15,
+        "observed_rate": 0.3333333333333333,
+        "mean_prediction": 0.4450050816879139,
+        "brier": 0.13519341309858507,
+        "log_loss": 0.4491190872078602
+      },
+      {
+        "model": "elo",
+        "prior_answers": 9,
+        "events": 7,
+        "learners": 7,
+        "observed_rate": 0.2857142857142857,
+        "mean_prediction": 0.27758783911985063,
+        "brier": 0.22237382375049766,
+        "log_loss": 0.634464827151288
+      },
+      {
+        "model": "elo",
+        "prior_answers": 10,
+        "events": 4,
+        "learners": 4,
+        "observed_rate": 0.25,
+        "mean_prediction": 0.3318315469922526,
+        "brier": 0.17677822748794264,
+        "log_loss": 0.5276674817679166
+      },
+      {
+        "model": "grid_irt",
+        "prior_answers": 0,
+        "events": 330,
+        "learners": 33,
+        "observed_rate": 0.5878787878787879,
+        "mean_prediction": 0.471229038356349,
+        "brier": 0.21147269070120434,
+        "log_loss": 0.6069067226681678
+      },
+      {
+        "model": "grid_irt",
+        "prior_answers": 1,
+        "events": 294,
+        "learners": 33,
+        "observed_rate": 0.6836734693877551,
+        "mean_prediction": 0.649372098370167,
+        "brier": 0.17263271497991575,
+        "log_loss": 0.5185615388804912
+      },
+      {
+        "model": "grid_irt",
+        "prior_answers": 2,
+        "events": 165,
+        "learners": 33,
+        "observed_rate": 0.6727272727272727,
+        "mean_prediction": 0.5939151452207673,
+        "brier": 0.19511488720182854,
+        "log_loss": 0.5723111986095221
+      },
+      {
+        "model": "grid_irt",
+        "prior_answers": 3,
+        "events": 165,
+        "learners": 33,
+        "observed_rate": 0.6727272727272727,
+        "mean_prediction": 0.641022828880801,
+        "brier": 0.18850472684390726,
+        "log_loss": 0.5583476862514322
+      },
+      {
+        "model": "grid_irt",
+        "prior_answers": 4,
+        "events": 164,
+        "learners": 33,
+        "observed_rate": 0.573170731707317,
+        "mean_prediction": 0.5588990620844121,
+        "brier": 0.2080345144335186,
+        "log_loss": 0.598004925628337
+      },
+      {
+        "model": "grid_irt",
+        "prior_answers": 5,
+        "events": 157,
+        "learners": 33,
+        "observed_rate": 0.6050955414012739,
+        "mean_prediction": 0.621829543698792,
+        "brier": 0.22558207170835087,
+        "log_loss": 0.6423781113274717
+      },
+      {
+        "model": "grid_irt",
+        "prior_answers": 6,
+        "events": 131,
+        "learners": 32,
+        "observed_rate": 0.6183206106870229,
+        "mean_prediction": 0.5836675951540887,
+        "brier": 0.2217352481099877,
+        "log_loss": 0.6340707504991456
+      },
+      {
+        "model": "grid_irt",
+        "prior_answers": 7,
+        "events": 56,
+        "learners": 29,
+        "observed_rate": 0.5714285714285714,
+        "mean_prediction": 0.5447954704452757,
+        "brier": 0.23932655445485676,
+        "log_loss": 0.6753057558949563
+      },
+      {
+        "model": "grid_irt",
+        "prior_answers": 8,
+        "events": 15,
+        "learners": 15,
+        "observed_rate": 0.3333333333333333,
+        "mean_prediction": 0.4735513917655604,
+        "brier": 0.14936178297605582,
+        "log_loss": 0.4803037149551979
+      },
+      {
+        "model": "grid_irt",
+        "prior_answers": 9,
+        "events": 7,
+        "learners": 7,
+        "observed_rate": 0.2857142857142857,
+        "mean_prediction": 0.3254237851112909,
+        "brier": 0.23281813614250435,
+        "log_loss": 0.651319688408876
+      },
+      {
+        "model": "grid_irt",
+        "prior_answers": 10,
+        "events": 4,
+        "learners": 4,
+        "observed_rate": 0.25,
+        "mean_prediction": 0.3744866175974935,
+        "brier": 0.18239337281690263,
+        "log_loss": 0.5390653672239185
+      },
+      {
+        "model": "laplace_v055",
+        "prior_answers": 0,
+        "events": 330,
+        "learners": 33,
+        "observed_rate": 0.5878787878787879,
+        "mean_prediction": 0.4709757862201587,
+        "brier": 0.21146914058437513,
+        "log_loss": 0.6069678002873907
+      },
+      {
+        "model": "laplace_v055",
+        "prior_answers": 1,
+        "events": 294,
+        "learners": 33,
+        "observed_rate": 0.6836734693877551,
+        "mean_prediction": 0.6508244129032016,
+        "brier": 0.1709723412430231,
+        "log_loss": 0.514628026792219
+      },
+      {
+        "model": "laplace_v055",
+        "prior_answers": 2,
+        "events": 165,
+        "learners": 33,
+        "observed_rate": 0.6727272727272727,
+        "mean_prediction": 0.5891168326685899,
+        "brier": 0.1940277089324125,
+        "log_loss": 0.5714807793048581
+      },
+      {
+        "model": "laplace_v055",
+        "prior_answers": 3,
+        "events": 165,
+        "learners": 33,
+        "observed_rate": 0.6727272727272727,
+        "mean_prediction": 0.6342850433626902,
+        "brier": 0.1915232752992165,
+        "log_loss": 0.5647184227168195
+      },
+      {
+        "model": "laplace_v055",
+        "prior_answers": 4,
+        "events": 164,
+        "learners": 33,
+        "observed_rate": 0.573170731707317,
+        "mean_prediction": 0.5472933894446669,
+        "brier": 0.21108468534670566,
+        "log_loss": 0.6054871300167285
+      },
+      {
+        "model": "laplace_v055",
+        "prior_answers": 5,
+        "events": 157,
+        "learners": 33,
+        "observed_rate": 0.6050955414012739,
+        "mean_prediction": 0.6131002986528115,
+        "brier": 0.22356422490416103,
+        "log_loss": 0.6361327117102216
+      },
+      {
+        "model": "laplace_v055",
+        "prior_answers": 6,
+        "events": 131,
+        "learners": 32,
+        "observed_rate": 0.6183206106870229,
+        "mean_prediction": 0.5736911637574013,
+        "brier": 0.21522411301742994,
+        "log_loss": 0.6186383800113212
+      },
+      {
+        "model": "laplace_v055",
+        "prior_answers": 7,
+        "events": 56,
+        "learners": 29,
+        "observed_rate": 0.5714285714285714,
+        "mean_prediction": 0.5285722918881272,
+        "brier": 0.2363486495962164,
+        "log_loss": 0.6676251742801382
+      },
+      {
+        "model": "laplace_v055",
+        "prior_answers": 8,
+        "events": 15,
+        "learners": 15,
+        "observed_rate": 0.3333333333333333,
+        "mean_prediction": 0.44655490969036127,
+        "brier": 0.13704206588427698,
+        "log_loss": 0.454978436963471
+      },
+      {
+        "model": "laplace_v055",
+        "prior_answers": 9,
+        "events": 7,
+        "learners": 7,
+        "observed_rate": 0.2857142857142857,
+        "mean_prediction": 0.29348810302407713,
+        "brier": 0.22527688014399688,
+        "log_loss": 0.6376876506641924
+      },
+      {
+        "model": "laplace_v055",
+        "prior_answers": 10,
+        "events": 4,
+        "learners": 4,
+        "observed_rate": 0.25,
+        "mean_prediction": 0.3475273955472883,
+        "brier": 0.1701192924863203,
+        "log_loss": 0.5124722744999614
+      },
+      {
+        "model": "laplace_v1",
+        "prior_answers": 0,
+        "events": 330,
+        "learners": 33,
+        "observed_rate": 0.5878787878787879,
+        "mean_prediction": 0.4715139258009972,
+        "brier": 0.21144863875145573,
+        "log_loss": 0.6069254137433134
+      },
+      {
+        "model": "laplace_v1",
+        "prior_answers": 1,
+        "events": 294,
+        "learners": 33,
+        "observed_rate": 0.6836734693877551,
+        "mean_prediction": 0.6497120851197602,
+        "brier": 0.17244666646880102,
+        "log_loss": 0.5183815518443372
+      },
+      {
+        "model": "laplace_v1",
+        "prior_answers": 2,
+        "events": 165,
+        "learners": 33,
+        "observed_rate": 0.6727272727272727,
+        "mean_prediction": 0.5918543392587745,
+        "brier": 0.19574266861615863,
+        "log_loss": 0.5741552226922364
+      },
+      {
+        "model": "laplace_v1",
+        "prior_answers": 3,
+        "events": 165,
+        "learners": 33,
+        "observed_rate": 0.6727272727272727,
+        "mean_prediction": 0.6384095538082475,
+        "brier": 0.18857876558162037,
+        "log_loss": 0.5586317661487193
+      },
+      {
+        "model": "laplace_v1",
+        "prior_answers": 4,
+        "events": 164,
+        "learners": 33,
+        "observed_rate": 0.573170731707317,
+        "mean_prediction": 0.5553111958544622,
+        "brier": 0.2080694160820244,
+        "log_loss": 0.5983712659970661
+      },
+      {
+        "model": "laplace_v1",
+        "prior_answers": 5,
+        "events": 157,
+        "learners": 33,
+        "observed_rate": 0.6050955414012739,
+        "mean_prediction": 0.6184441827863719,
+        "brier": 0.2249324555172715,
+        "log_loss": 0.6406314086187538
+      },
+      {
+        "model": "laplace_v1",
+        "prior_answers": 6,
+        "events": 131,
+        "learners": 32,
+        "observed_rate": 0.6183206106870229,
+        "mean_prediction": 0.5803686975652821,
+        "brier": 0.22059091123529467,
+        "log_loss": 0.6316288582404758
+      },
+      {
+        "model": "laplace_v1",
+        "prior_answers": 7,
+        "events": 56,
+        "learners": 29,
+        "observed_rate": 0.5714285714285714,
+        "mean_prediction": 0.539178672336553,
+        "brier": 0.24150837010833937,
+        "log_loss": 0.6788916652587195
+      },
+      {
+        "model": "laplace_v1",
+        "prior_answers": 8,
+        "events": 15,
+        "learners": 15,
+        "observed_rate": 0.3333333333333333,
+        "mean_prediction": 0.46742955632475464,
+        "brier": 0.14604983818549552,
+        "log_loss": 0.4740268369595327
+      },
+      {
+        "model": "laplace_v1",
+        "prior_answers": 9,
+        "events": 7,
+        "learners": 7,
+        "observed_rate": 0.2857142857142857,
+        "mean_prediction": 0.3212098087253056,
+        "brier": 0.23545852779695609,
+        "log_loss": 0.6559170847387833
+      },
+      {
+        "model": "laplace_v1",
+        "prior_answers": 10,
+        "events": 4,
+        "learners": 4,
+        "observed_rate": 0.25,
+        "mean_prediction": 0.3713705344367835,
+        "brier": 0.17543888747219447,
+        "log_loss": 0.5214241148753771
+      },
+      {
+        "model": "lkt",
+        "prior_answers": 0,
+        "events": 330,
+        "learners": 33,
+        "observed_rate": 0.5878787878787879,
+        "mean_prediction": 0.527535527330861,
+        "brier": 0.20114823848117505,
+        "log_loss": 0.5839389636325284
+      },
+      {
+        "model": "lkt",
+        "prior_answers": 1,
+        "events": 294,
+        "learners": 33,
+        "observed_rate": 0.6836734693877551,
+        "mean_prediction": 0.6767506676425061,
+        "brier": 0.17373311174270098,
+        "log_loss": 0.5197982999938302
+      },
+      {
+        "model": "lkt",
+        "prior_answers": 2,
+        "events": 165,
+        "learners": 33,
+        "observed_rate": 0.6727272727272727,
+        "mean_prediction": 0.6249795590077539,
+        "brier": 0.1944313538500339,
+        "log_loss": 0.5711164996585181
+      },
+      {
+        "model": "lkt",
+        "prior_answers": 3,
+        "events": 165,
+        "learners": 33,
+        "observed_rate": 0.6727272727272727,
+        "mean_prediction": 0.6643311627727355,
+        "brier": 0.1891228048069033,
+        "log_loss": 0.5593614920422803
+      },
+      {
+        "model": "lkt",
+        "prior_answers": 4,
+        "events": 164,
+        "learners": 33,
+        "observed_rate": 0.573170731707317,
+        "mean_prediction": 0.5839663176824794,
+        "brier": 0.20558975320669035,
+        "log_loss": 0.5940546668467962
+      },
+      {
+        "model": "lkt",
+        "prior_answers": 5,
+        "events": 157,
+        "learners": 33,
+        "observed_rate": 0.6050955414012739,
+        "mean_prediction": 0.6291848414580474,
+        "brier": 0.21884732878816276,
+        "log_loss": 0.626711686446198
+      },
+      {
+        "model": "lkt",
+        "prior_answers": 6,
+        "events": 131,
+        "learners": 32,
+        "observed_rate": 0.6183206106870229,
+        "mean_prediction": 0.5863650337793355,
+        "brier": 0.21244687396985734,
+        "log_loss": 0.6104027062696181
+      },
+      {
+        "model": "lkt",
+        "prior_answers": 7,
+        "events": 56,
+        "learners": 29,
+        "observed_rate": 0.5714285714285714,
+        "mean_prediction": 0.5362939404683768,
+        "brier": 0.23660309968791782,
+        "log_loss": 0.663319024736185
+      },
+      {
+        "model": "lkt",
+        "prior_answers": 8,
+        "events": 15,
+        "learners": 15,
+        "observed_rate": 0.3333333333333333,
+        "mean_prediction": 0.46477278565969354,
+        "brier": 0.1359073358853684,
+        "log_loss": 0.4505655183366297
+      },
+      {
+        "model": "lkt",
+        "prior_answers": 9,
+        "events": 7,
+        "learners": 7,
+        "observed_rate": 0.2857142857142857,
+        "mean_prediction": 0.3106423341101306,
+        "brier": 0.2207907213766395,
+        "log_loss": 0.6284809392615216
+      },
+      {
+        "model": "lkt",
+        "prior_answers": 10,
+        "events": 4,
+        "learners": 4,
+        "observed_rate": 0.25,
+        "mean_prediction": 0.3349089584593191,
+        "brier": 0.14410662799265916,
+        "log_loss": 0.4612741127430278
+      },
+      {
+        "model": "pfa",
+        "prior_answers": 0,
+        "events": 330,
+        "learners": 33,
+        "observed_rate": 0.5878787878787879,
+        "mean_prediction": 0.5268219059448783,
+        "brier": 0.20124605138725749,
+        "log_loss": 0.5841781133851001
+      },
+      {
+        "model": "pfa",
+        "prior_answers": 1,
+        "events": 294,
+        "learners": 33,
+        "observed_rate": 0.6836734693877551,
+        "mean_prediction": 0.6776476038737659,
+        "brier": 0.1742264190969933,
+        "log_loss": 0.5207415441884108
+      },
+      {
+        "model": "pfa",
+        "prior_answers": 2,
+        "events": 165,
+        "learners": 33,
+        "observed_rate": 0.6727272727272727,
+        "mean_prediction": 0.6266663222842356,
+        "brier": 0.1929785322414668,
+        "log_loss": 0.5683203087658297
+      },
+      {
+        "model": "pfa",
+        "prior_answers": 3,
+        "events": 165,
+        "learners": 33,
+        "observed_rate": 0.6727272727272727,
+        "mean_prediction": 0.662399249412261,
+        "brier": 0.19218742618630633,
+        "log_loss": 0.5667908536782449
+      },
+      {
+        "model": "pfa",
+        "prior_answers": 4,
+        "events": 164,
+        "learners": 33,
+        "observed_rate": 0.573170731707317,
+        "mean_prediction": 0.5813913354902603,
+        "brier": 0.20969000894456905,
+        "log_loss": 0.6025625757914266
+      },
+      {
+        "model": "pfa",
+        "prior_answers": 5,
+        "events": 157,
+        "learners": 33,
+        "observed_rate": 0.6050955414012739,
+        "mean_prediction": 0.6301717100742485,
+        "brier": 0.2189945530705977,
+        "log_loss": 0.6253322357022935
+      },
+      {
+        "model": "pfa",
+        "prior_answers": 6,
+        "events": 131,
+        "learners": 32,
+        "observed_rate": 0.6183206106870229,
+        "mean_prediction": 0.5876365038299495,
+        "brier": 0.21184972487686596,
+        "log_loss": 0.6104420826854341
+      },
+      {
+        "model": "pfa",
+        "prior_answers": 7,
+        "events": 56,
+        "learners": 29,
+        "observed_rate": 0.5714285714285714,
+        "mean_prediction": 0.543166316181523,
+        "brier": 0.22747530653766207,
+        "log_loss": 0.64703236917178
+      },
+      {
+        "model": "pfa",
+        "prior_answers": 8,
+        "events": 15,
+        "learners": 15,
+        "observed_rate": 0.3333333333333333,
+        "mean_prediction": 0.4737291327412386,
+        "brier": 0.14951718728966026,
+        "log_loss": 0.4803604001462109
+      },
+      {
+        "model": "pfa",
+        "prior_answers": 9,
+        "events": 7,
+        "learners": 7,
+        "observed_rate": 0.2857142857142857,
+        "mean_prediction": 0.32566889937908045,
+        "brier": 0.21711109648620922,
+        "log_loss": 0.6235284983593535
+      },
+      {
+        "model": "pfa",
+        "prior_answers": 10,
+        "events": 4,
+        "learners": 4,
+        "observed_rate": 0.25,
+        "mean_prediction": 0.36704747050031816,
+        "brier": 0.1865206057710707,
+        "log_loss": 0.5584799545817365
+      }
+    ],
+    "paired_brier_difference_vs_grid_95": {
+      "bkt_fitted": [
+        0.026444054894916615,
+        0.041095420974188224
+      ],
+      "elo": [
+        -0.0008826320740649874,
+        0.0018171832849051134
+      ],
+      "laplace_v055": [
+        -0.0020693878478317148,
+        0.0003724412172861126
+      ],
+      "laplace_v1": [
+        -0.0004511591610627463,
+        0.0002552808764813329
+      ],
+      "lkt": [
+        -0.0078001796714233405,
+        -0.0008624638339540923
+      ],
+      "pfa": [
+        -0.006648419384954831,
+        -0.00021023491745541758
+      ]
+    },
+    "bootstrap_draws": 500,
+    "development_parameters": {
+      "pfa": [
+        0.25818200545198655,
+        -0.8261178889025096,
+        0.3895451170543492,
+        -0.554498149769028
+      ],
+      "lkt": [
+        0.2617671847739498,
+        -0.827948676338787,
+        -0.05843116538901313,
+        -0.12963989426527356,
+        0.27484386185473897
+      ],
+      "bkt": [
+        0.9087646484375,
+        0.9002207031249986,
+        0.39165527343750006
+      ]
+    },
+    "limitations": [
+      "Numeric source order, scoring, help and independent first attempts remain unverified.",
+      "Learner split does not establish cross-learner chronological separation of item calibration.",
+      "Late-answer strata select surviving sequences; compare denominators before interpreting.",
+      "Grid/Laplace uncertainty is internal model uncertainty, not verified true-skill coverage.",
+      "Paired bootstrap resamples learners conditional on fitted models; multiple comparisons exploratory.",
+      "Optional event telemetry uses deterministic pseudonyms; it is not anonymized or safe for public release."
+    ]
+  }
+}

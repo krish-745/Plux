@@ -1,0 +1,49 @@
+{
+  "dataset_sha256": "7aefdfeb3f68614b07b6953bd101d2252b675ba8bc19d159c6664174bf3ec9a3",
+  "split": "learner hash: 60% calibration, 20% development, 20% test",
+  "calibration_version": "forget-se-train-1pl",
+  "converged": true,
+  "calibration_observations": 5316,
+  "calibrated_items": 56,
+  "test_learners": 33,
+  "test_observations": 1488,
+  "test_observations_new_item": 0,
+  "excluded": {
+    "partial_score": 637,
+    "tied_order": 949,
+    "repeated_item": 1159
+  },
+  "metrics": {
+    "neutral": {
+      "n": 1488,
+      "brier": 0.24442945020845255,
+      "log_loss": 0.6825023734967677
+    },
+    "shrunk_raw": {
+      "n": 1488,
+      "brier": 0.20236550294872893,
+      "log_loss": 0.5891354377909918
+    },
+    "joint_map_1pl": {
+      "n": 1488,
+      "brier": 0.2018955778354392,
+      "log_loss": 0.5867080939868743
+    }
+  },
+  "paired_brier_difference_vs_neutral_95ci": {
+    "shrunk_raw": [
+      -0.0508581528898011,
+      -0.03224741214031637
+    ],
+    "joint_map_1pl": [
+      -0.05251034403505686,
+      -0.03142183955933661
+    ]
+  },
+  "limitations": [
+    "exploratory numeric ordering; first response and help not verified",
+    "all model parameters and prior strength are illustrative",
+    "1PL assumes static ability and no guessing",
+    "observational prediction, not true difficulty recovery or learning effects"
+  ]
+}

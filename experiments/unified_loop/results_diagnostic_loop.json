@@ -1,0 +1,1657 @@
+{
+  "manifest_sha256": "0bdda87d89cbd73e2b5d9bd5a9e801d35793ed697a74d775f4b3bf52b39d17ab",
+  "irt_config_sha256": "231e1aa1a67537adb4ca3f7d5a736ddf3dea9f40023f3cc40fe0f7cf9cb260c2",
+  "diagnostic_results_sha256": "3e46e7c7db56ffd10eae51b3f7c859ebd5cfdff4bc5e9ff3ef26484e5dabb1f8",
+  "integration_ref": "9deb8a30f865bcf0bab1337d9d146349522395a5",
+  "opening": {
+    "max_independent_answers": 4,
+    "max_span": "first UTC study day per skill"
+  },
+  "arms": {
+    "unified": {
+      "cases": 384,
+      "learners": 320,
+      "assessment": {
+        "baseline": {
+          "assigned": 4790,
+          "attempted": 3784,
+          "correct": 1609,
+          "accuracy": 0.42521141649048627,
+          "correct_per_assigned": 0.3359081419624217,
+          "status": {
+            "submitted": 3784,
+            "not_covered": 866,
+            "skipped": 64,
+            "never_opened": 76
+          }
+        },
+        "interim": {
+          "assigned": 6418,
+          "attempted": 6094,
+          "correct": 4493,
+          "accuracy": 0.7372825730226452,
+          "correct_per_assigned": 0.7000623247117482,
+          "status": {
+            "submitted": 6094,
+            "never_opened": 324
+          }
+        },
+        "final": {
+          "assigned": 7999,
+          "attempted": 7909,
+          "correct": 5433,
+          "accuracy": 0.6869389303325325,
+          "correct_per_assigned": 0.6792099012376547,
+          "status": {
+            "submitted": 7909,
+            "never_opened": 90
+          }
+        },
+        "delayed": {
+          "assigned": 5650,
+          "attempted": 5313,
+          "correct": 3786,
+          "accuracy": 0.7125917560700169,
+          "correct_per_assigned": 0.6700884955752212,
+          "status": {
+            "submitted": 5313,
+            "never_opened": 337
+          }
+        }
+      },
+      "proofs": {
+        "first": 180,
+        "genuine": 173,
+        "false": 7,
+        "false_rate": 0.03888888888888889,
+        "attempts_per_genuine": 17.739884393063583,
+        "presentations_per_genuine": 17.46242774566474,
+        "minutes_per_genuine": 8.894016088631984,
+        "days_per_genuine": 22.9611916862021,
+        "median_presentations_per_genuine": 17
+      },
+      "checkpoint_proof": {
+        "baseline": {
+          "known": 107,
+          "proven": 0,
+          "genuine": 0
+        },
+        "interim": {
+          "known": 9660,
+          "proven": 133,
+          "genuine": 118
+        },
+        "final": {
+          "known": 5518,
+          "proven": 166,
+          "genuine": 99
+        },
+        "delayed": {
+          "known": 2986,
+          "proven": 166,
+          "genuine": 46
+        }
+      },
+      "mastery_mae": {
+        "interim": 0.13882401207686423,
+        "final": 0.11284849208659208,
+        "delayed": 0.11029961260617449
+      },
+      "heldout_logloss": 0.557115751568368,
+      "heldout_brier": 0.1833630888563259,
+      "effort": {
+        "study_minutes_per_case": 597.9535096788194,
+        "presentations_per_case": 821.3723958333334,
+        "submissions_per_case": 1028.3515625,
+        "due_presentations_per_case": 37.544270833333336
+      },
+      "usage": {
+        "presentations": 315407,
+        "repeated": 35,
+        "repeat_rate": 0.00011096773375353116,
+        "due_repeats": 35,
+        "attempted_case_skills": 17608,
+        "questions_per_attempted_skill": 17.912710131758292,
+        "repeats_per_attempted_skill": 0.001987732848705134,
+        "repeats_per_genuine_proof": 0.0,
+        "difficulty": {
+          "easy": 105655,
+          "medium": 105665,
+          "hard": 104087
+        },
+        "formats": {
+          "mcq": 114187,
+          "numeric": 176971,
+          "msq": 24249
+        },
+        "intents": {
+          "diagnose": 18367,
+          "follow_up": 14361,
+          "lesson_check": 5190,
+          "practice": 277433,
+          "review": 56,
+          "scheduled_fsrs": 56
+        },
+        "repeats_by_intent": {
+          "diagnose": 0,
+          "practice": 0,
+          "follow_up": 0,
+          "review": 35
+        },
+        "case_skills_needing_fresh_practice": 16787,
+        "submissions": 394887,
+        "retries": 81301
+      },
+      "lessons": {
+        "lessons": 5190,
+        "lesson_ms": 327677623,
+        "lesson_checks_submitted": 5187,
+        "lesson_checks_correct": 3064
+      },
+      "scope": {
+        "1": {
+          "attempted_skills": 6118,
+          "presentations": 109574,
+          "repeated": 19,
+          "lessons": 1550,
+          "genuine_proofs": 89,
+          "false_proofs": 2,
+          "false_proof_rate": 0.02197802197802198,
+          "questions_per_genuine_proof": 17.44943820224719,
+          "reached_reference_mastery": 5455,
+          "newly_reached_reference_mastery": 5396,
+          "median_questions_to_new_reference_mastery": 5.0,
+          "median_extra_questions_to_genuine_badge": 15
+        },
+        "2": {
+          "attempted_skills": 8455,
+          "presentations": 151453,
+          "repeated": 15,
+          "lessons": 2603,
+          "genuine_proofs": 70,
+          "false_proofs": 4,
+          "false_proof_rate": 0.05405405405405406,
+          "questions_per_genuine_proof": 17.485714285714284,
+          "reached_reference_mastery": 6125,
+          "newly_reached_reference_mastery": 6054,
+          "median_questions_to_new_reference_mastery": 8.0,
+          "median_extra_questions_to_genuine_badge": 14.0
+        },
+        "3": {
+          "attempted_skills": 3035,
+          "presentations": 54380,
+          "repeated": 1,
+          "lessons": 1037,
+          "genuine_proofs": 14,
+          "false_proofs": 1,
+          "false_proof_rate": 0.06666666666666667,
+          "questions_per_genuine_proof": 17.428571428571427,
+          "reached_reference_mastery": 1725,
+          "newly_reached_reference_mastery": 1709,
+          "median_questions_to_new_reference_mastery": 9,
+          "median_extra_questions_to_genuine_badge": 12.5
+        }
+      },
+      "study_response_windows": {
+        "1\u20133": {
+          "shown": 52824,
+          "unaided_first_submissions": 47601,
+          "accuracy": 0.6344404529316611,
+          "brier": 0.22737316145036615,
+          "logloss": 0.6544007054818513
+        },
+        "4\u201310": {
+          "shown": 123256,
+          "unaided_first_submissions": 122406,
+          "accuracy": 0.819600346388249,
+          "brier": 0.17051993103785348,
+          "logloss": 0.5194887915029188
+        },
+        "11+": {
+          "shown": 139327,
+          "unaided_first_submissions": 129895,
+          "accuracy": 0.6169829477655029,
+          "brier": 0.3191360351262561,
+          "logloss": 0.8757226009955998
+        }
+      },
+      "independent_field_responses": 0,
+      "opening_questions": 0,
+      "completed_openings": 0
+    },
+    "grid_opening": {
+      "cases": 384,
+      "learners": 320,
+      "assessment": {
+        "baseline": {
+          "assigned": 4790,
+          "attempted": 3784,
+          "correct": 1609,
+          "accuracy": 0.42521141649048627,
+          "correct_per_assigned": 0.3359081419624217,
+          "status": {
+            "submitted": 3784,
+            "not_covered": 866,
+            "skipped": 64,
+            "never_opened": 76
+          }
+        },
+        "interim": {
+          "assigned": 6418,
+          "attempted": 6092,
+          "correct": 4473,
+          "accuracy": 0.7342416283650689,
+          "correct_per_assigned": 0.6969460891243378,
+          "status": {
+            "submitted": 6092,
+            "never_opened": 324,
+            "skipped": 2
+          }
+        },
+        "final": {
+          "assigned": 7999,
+          "attempted": 7909,
+          "correct": 5438,
+          "accuracy": 0.6875711215071437,
+          "correct_per_assigned": 0.6798349793724215,
+          "status": {
+            "submitted": 7909,
+            "never_opened": 90
+          }
+        },
+        "delayed": {
+          "assigned": 5650,
+          "attempted": 5313,
+          "correct": 3814,
+          "accuracy": 0.7178618482966309,
+          "correct_per_assigned": 0.6750442477876106,
+          "status": {
+            "submitted": 5313,
+            "never_opened": 337
+          }
+        }
+      },
+      "proofs": {
+        "first": 150,
+        "genuine": 147,
+        "false": 3,
+        "false_rate": 0.02,
+        "attempts_per_genuine": 17.87074829931973,
+        "presentations_per_genuine": 17.476190476190474,
+        "minutes_per_genuine": 8.894550113378685,
+        "days_per_genuine": 25.883474274848826,
+        "median_presentations_per_genuine": 17
+      },
+      "checkpoint_proof": {
+        "baseline": {
+          "known": 107,
+          "proven": 0,
+          "genuine": 0
+        },
+        "interim": {
+          "known": 9646,
+          "proven": 96,
+          "genuine": 90
+        },
+        "final": {
+          "known": 5629,
+          "proven": 142,
+          "genuine": 98
+        },
+        "delayed": {
+          "known": 3054,
+          "proven": 142,
+          "genuine": 56
+        }
+      },
+      "mastery_mae": {
+        "interim": 0.14474493669968885,
+        "final": 0.11594301823175808,
+        "delayed": 0.11224660495829114
+      },
+      "heldout_logloss": 0.5621395545716347,
+      "heldout_brier": 0.18553642720561214,
+      "effort": {
+        "study_minutes_per_case": 605.1512720052084,
+        "presentations_per_case": 821.2994791666666,
+        "submissions_per_case": 1035.3072916666667,
+        "due_presentations_per_case": 37.8984375
+      },
+      "usage": {
+        "presentations": 315379,
+        "repeated": 18,
+        "repeat_rate": 5.707418693064535e-05,
+        "due_repeats": 18,
+        "attempted_case_skills": 17608,
+        "questions_per_attempted_skill": 17.911119945479328,
+        "repeats_per_attempted_skill": 0.0010222626079054976,
+        "repeats_per_genuine_proof": 0.0,
+        "difficulty": {
+          "easy": 105652,
+          "medium": 105650,
+          "hard": 104077
+        },
+        "formats": {
+          "numeric": 176978,
+          "mcq": 114163,
+          "msq": 24238
+        },
+        "intents": {
+          "diagnose": 18332,
+          "follow_up": 14522,
+          "lesson_check": 5168,
+          "practice": 277326,
+          "review": 31,
+          "scheduled_fsrs": 31
+        },
+        "repeats_by_intent": {
+          "diagnose": 0,
+          "practice": 0,
+          "follow_up": 0,
+          "review": 18
+        },
+        "case_skills_needing_fresh_practice": 16841,
+        "submissions": 397558,
+        "retries": 84396
+      },
+      "lessons": {
+        "lessons": 5168,
+        "lesson_ms": 325365323,
+        "lesson_checks_submitted": 5165,
+        "lesson_checks_correct": 3047
+      },
+      "scope": {
+        "1": {
+          "attempted_skills": 6118,
+          "presentations": 109561,
+          "repeated": 7,
+          "lessons": 1531,
+          "genuine_proofs": 77,
+          "false_proofs": 2,
+          "false_proof_rate": 0.02531645569620253,
+          "questions_per_genuine_proof": 17.467532467532468,
+          "reached_reference_mastery": 5451,
+          "newly_reached_reference_mastery": 5392,
+          "median_questions_to_new_reference_mastery": 5.0,
+          "median_extra_questions_to_genuine_badge": 15
+        },
+        "2": {
+          "attempted_skills": 8455,
+          "presentations": 151441,
+          "repeated": 11,
+          "lessons": 2620,
+          "genuine_proofs": 58,
+          "false_proofs": 1,
+          "false_proof_rate": 0.01694915254237288,
+          "questions_per_genuine_proof": 17.46551724137931,
+          "reached_reference_mastery": 6113,
+          "newly_reached_reference_mastery": 6042,
+          "median_questions_to_new_reference_mastery": 7.0,
+          "median_extra_questions_to_genuine_badge": 14.0
+        },
+        "3": {
+          "attempted_skills": 3035,
+          "presentations": 54377,
+          "repeated": 0,
+          "lessons": 1017,
+          "genuine_proofs": 12,
+          "false_proofs": 0,
+          "false_proof_rate": 0.0,
+          "questions_per_genuine_proof": 17.583333333333332,
+          "reached_reference_mastery": 1720,
+          "newly_reached_reference_mastery": 1704,
+          "median_questions_to_new_reference_mastery": 9.0,
+          "median_extra_questions_to_genuine_badge": 13.5
+        }
+      },
+      "study_response_windows": {
+        "1\u20133": {
+          "shown": 52824,
+          "unaided_first_submissions": 46581,
+          "accuracy": 0.5948777398510122,
+          "brier": 0.2334251488223783,
+          "logloss": 0.6671333922316666
+        },
+        "4\u201310": {
+          "shown": 123256,
+          "unaided_first_submissions": 122434,
+          "accuracy": 0.8212996389891697,
+          "brier": 0.16643184340173436,
+          "logloss": 0.5109561345790976
+        },
+        "11+": {
+          "shown": 139299,
+          "unaided_first_submissions": 130045,
+          "accuracy": 0.61702487600446,
+          "brier": 0.3190619995427873,
+          "logloss": 0.8786729615092701
+        }
+      },
+      "independent_field_responses": 0,
+      "opening_questions": 22165,
+      "completed_openings": 341
+    },
+    "wide_irt_opening": {
+      "cases": 384,
+      "learners": 320,
+      "assessment": {
+        "baseline": {
+          "assigned": 4790,
+          "attempted": 3784,
+          "correct": 1609,
+          "accuracy": 0.42521141649048627,
+          "correct_per_assigned": 0.3359081419624217,
+          "status": {
+            "submitted": 3784,
+            "not_covered": 866,
+            "skipped": 64,
+            "never_opened": 76
+          }
+        },
+        "interim": {
+          "assigned": 6418,
+          "attempted": 6093,
+          "correct": 4464,
+          "accuracy": 0.7326440177252584,
+          "correct_per_assigned": 0.6955437831100031,
+          "status": {
+            "submitted": 6093,
+            "never_opened": 324,
+            "skipped": 1
+          }
+        },
+        "final": {
+          "assigned": 7999,
+          "attempted": 7909,
+          "correct": 5490,
+          "accuracy": 0.6941459097231003,
+          "correct_per_assigned": 0.6863357919739967,
+          "status": {
+            "submitted": 7909,
+            "never_opened": 90
+          }
+        },
+        "delayed": {
+          "assigned": 5650,
+          "attempted": 5312,
+          "correct": 3781,
+          "accuracy": 0.7117846385542169,
+          "correct_per_assigned": 0.6692035398230088,
+          "status": {
+            "submitted": 5312,
+            "never_opened": 337,
+            "skipped": 1
+          }
+        }
+      },
+      "proofs": {
+        "first": 180,
+        "genuine": 170,
+        "false": 10,
+        "false_rate": 0.05555555555555555,
+        "attempts_per_genuine": 17.75294117647059,
+        "presentations_per_genuine": 17.45294117647059,
+        "minutes_per_genuine": 8.63906117647059,
+        "days_per_genuine": 24.870316204044116,
+        "median_presentations_per_genuine": 17.0
+      },
+      "checkpoint_proof": {
+        "baseline": {
+          "known": 107,
+          "proven": 0,
+          "genuine": 0
+        },
+        "interim": {
+          "known": 9659,
+          "proven": 126,
+          "genuine": 109
+        },
+        "final": {
+          "known": 5602,
+          "proven": 168,
+          "genuine": 99
+        },
+        "delayed": {
+          "known": 2998,
+          "proven": 168,
+          "genuine": 56
+        }
+      },
+      "mastery_mae": {
+        "interim": 0.1418613743955584,
+        "final": 0.11500457538254825,
+        "delayed": 0.11180598849347068
+      },
+      "heldout_logloss": 0.5611753359679016,
+      "heldout_brier": 0.18560904893309915,
+      "effort": {
+        "study_minutes_per_case": 599.8880270833333,
+        "presentations_per_case": 821.4010416666666,
+        "submissions_per_case": 1031.8203125,
+        "due_presentations_per_case": 37.638020833333336
+      },
+      "usage": {
+        "presentations": 315418,
+        "repeated": 23,
+        "repeat_rate": 7.291911051366758e-05,
+        "due_repeats": 23,
+        "attempted_case_skills": 17608,
+        "questions_per_attempted_skill": 17.913334847796456,
+        "repeats_per_attempted_skill": 0.0013062244434348023,
+        "repeats_per_genuine_proof": 0.0,
+        "difficulty": {
+          "easy": 105648,
+          "medium": 105654,
+          "hard": 104116
+        },
+        "formats": {
+          "numeric": 176975,
+          "mcq": 114194,
+          "msq": 24249
+        },
+        "intents": {
+          "diagnose": 18418,
+          "follow_up": 14407,
+          "practice": 277341,
+          "lesson_check": 5206,
+          "review": 46,
+          "scheduled_fsrs": 46
+        },
+        "repeats_by_intent": {
+          "diagnose": 0,
+          "practice": 0,
+          "follow_up": 0,
+          "review": 23
+        },
+        "case_skills_needing_fresh_practice": 16836,
+        "submissions": 396219,
+        "retries": 83121
+      },
+      "lessons": {
+        "lessons": 5206,
+        "lesson_ms": 327588424,
+        "lesson_checks_submitted": 5201,
+        "lesson_checks_correct": 3014
+      },
+      "scope": {
+        "1": {
+          "attempted_skills": 6118,
+          "presentations": 109574,
+          "repeated": 8,
+          "lessons": 1548,
+          "genuine_proofs": 85,
+          "false_proofs": 4,
+          "false_proof_rate": 0.0449438202247191,
+          "questions_per_genuine_proof": 17.44705882352941,
+          "reached_reference_mastery": 5441,
+          "newly_reached_reference_mastery": 5382,
+          "median_questions_to_new_reference_mastery": 5.0,
+          "median_extra_questions_to_genuine_badge": 15
+        },
+        "2": {
+          "attempted_skills": 8455,
+          "presentations": 151465,
+          "repeated": 13,
+          "lessons": 2645,
+          "genuine_proofs": 67,
+          "false_proofs": 6,
+          "false_proof_rate": 0.0821917808219178,
+          "questions_per_genuine_proof": 17.432835820895523,
+          "reached_reference_mastery": 6114,
+          "newly_reached_reference_mastery": 6043,
+          "median_questions_to_new_reference_mastery": 8,
+          "median_extra_questions_to_genuine_badge": 14
+        },
+        "3": {
+          "attempted_skills": 3035,
+          "presentations": 54379,
+          "repeated": 2,
+          "lessons": 1013,
+          "genuine_proofs": 18,
+          "false_proofs": 0,
+          "false_proof_rate": 0.0,
+          "questions_per_genuine_proof": 17.555555555555557,
+          "reached_reference_mastery": 1727,
+          "newly_reached_reference_mastery": 1711,
+          "median_questions_to_new_reference_mastery": 9,
+          "median_extra_questions_to_genuine_badge": 14.0
+        }
+      },
+      "study_response_windows": {
+        "1\u20133": {
+          "shown": 52824,
+          "unaided_first_submissions": 46383,
+          "accuracy": 0.6062781622577237,
+          "brier": 0.23565577642829597,
+          "logloss": 0.6707471446671787
+        },
+        "4\u201310": {
+          "shown": 123256,
+          "unaided_first_submissions": 122423,
+          "accuracy": 0.8192659876003692,
+          "brier": 0.16606375210831528,
+          "logloss": 0.5101891573637442
+        },
+        "11+": {
+          "shown": 139338,
+          "unaided_first_submissions": 129902,
+          "accuracy": 0.6180428322889563,
+          "brier": 0.31955496097909003,
+          "logloss": 0.8783638092553183
+        }
+      },
+      "independent_field_responses": 0,
+      "opening_questions": 23892,
+      "completed_openings": 467
+    },
+    "lkt_opening": {
+      "cases": 384,
+      "learners": 320,
+      "assessment": {
+        "baseline": {
+          "assigned": 4790,
+          "attempted": 3784,
+          "correct": 1609,
+          "accuracy": 0.42521141649048627,
+          "correct_per_assigned": 0.3359081419624217,
+          "status": {
+            "submitted": 3784,
+            "not_covered": 866,
+            "skipped": 64,
+            "never_opened": 76
+          }
+        },
+        "interim": {
+          "assigned": 6418,
+          "attempted": 6092,
+          "correct": 4493,
+          "accuracy": 0.7375246224556796,
+          "correct_per_assigned": 0.7000623247117482,
+          "status": {
+            "submitted": 6092,
+            "never_opened": 324,
+            "skipped": 2
+          }
+        },
+        "final": {
+          "assigned": 7999,
+          "attempted": 7909,
+          "correct": 5463,
+          "accuracy": 0.6907320773801998,
+          "correct_per_assigned": 0.6829603700462558,
+          "status": {
+            "submitted": 7909,
+            "never_opened": 90
+          }
+        },
+        "delayed": {
+          "assigned": 5650,
+          "attempted": 5313,
+          "correct": 3821,
+          "accuracy": 0.7191793713532844,
+          "correct_per_assigned": 0.676283185840708,
+          "status": {
+            "submitted": 5313,
+            "never_opened": 337
+          }
+        }
+      },
+      "proofs": {
+        "first": 210,
+        "genuine": 206,
+        "false": 4,
+        "false_rate": 0.01904761904761905,
+        "attempts_per_genuine": 17.563106796116504,
+        "presentations_per_genuine": 17.402912621359224,
+        "minutes_per_genuine": 8.760777103559871,
+        "days_per_genuine": 25.167459524283082,
+        "median_presentations_per_genuine": 17.0
+      },
+      "checkpoint_proof": {
+        "baseline": {
+          "known": 107,
+          "proven": 0,
+          "genuine": 0
+        },
+        "interim": {
+          "known": 9689,
+          "proven": 144,
+          "genuine": 130
+        },
+        "final": {
+          "known": 5463,
+          "proven": 193,
+          "genuine": 117
+        },
+        "delayed": {
+          "known": 2967,
+          "proven": 193,
+          "genuine": 63
+        }
+      },
+      "mastery_mae": {
+        "interim": 0.13513693891928974,
+        "final": 0.11047408920155154,
+        "delayed": 0.1083585665953196
+      },
+      "heldout_logloss": 0.5607543445377996,
+      "heldout_brier": 0.18512174426511582,
+      "effort": {
+        "study_minutes_per_case": 593.3793430989583,
+        "presentations_per_case": 821.3958333333334,
+        "submissions_per_case": 1023.234375,
+        "due_presentations_per_case": 37.205729166666664
+      },
+      "usage": {
+        "presentations": 315416,
+        "repeated": 21,
+        "repeat_rate": 6.65787404570472e-05,
+        "due_repeats": 21,
+        "attempted_case_skills": 17608,
+        "questions_per_attempted_skill": 17.913221263062244,
+        "repeats_per_attempted_skill": 0.0011926397092230803,
+        "repeats_per_genuine_proof": 0.0,
+        "difficulty": {
+          "easy": 105668,
+          "medium": 105635,
+          "hard": 104113
+        },
+        "formats": {
+          "numeric": 176986,
+          "mcq": 114182,
+          "msq": 24248
+        },
+        "intents": {
+          "diagnose": 18185,
+          "follow_up": 14240,
+          "lesson_check": 5189,
+          "practice": 277755,
+          "review": 47,
+          "scheduled_fsrs": 47
+        },
+        "repeats_by_intent": {
+          "diagnose": 0,
+          "practice": 0,
+          "follow_up": 0,
+          "review": 21
+        },
+        "case_skills_needing_fresh_practice": 16838,
+        "submissions": 392922,
+        "retries": 78927
+      },
+      "lessons": {
+        "lessons": 5189,
+        "lesson_ms": 327556728,
+        "lesson_checks_submitted": 5187,
+        "lesson_checks_correct": 3098
+      },
+      "scope": {
+        "1": {
+          "attempted_skills": 6118,
+          "presentations": 109586,
+          "repeated": 9,
+          "lessons": 1563,
+          "genuine_proofs": 88,
+          "false_proofs": 0,
+          "false_proof_rate": 0.0,
+          "questions_per_genuine_proof": 17.40909090909091,
+          "reached_reference_mastery": 5471,
+          "newly_reached_reference_mastery": 5412,
+          "median_questions_to_new_reference_mastery": 5.0,
+          "median_extra_questions_to_genuine_badge": 15.0
+        },
+        "2": {
+          "attempted_skills": 8455,
+          "presentations": 151442,
+          "repeated": 9,
+          "lessons": 2603,
+          "genuine_proofs": 94,
+          "false_proofs": 4,
+          "false_proof_rate": 0.04081632653061224,
+          "questions_per_genuine_proof": 17.382978723404257,
+          "reached_reference_mastery": 6125,
+          "newly_reached_reference_mastery": 6054,
+          "median_questions_to_new_reference_mastery": 7.0,
+          "median_extra_questions_to_genuine_badge": 14.0
+        },
+        "3": {
+          "attempted_skills": 3035,
+          "presentations": 54388,
+          "repeated": 3,
+          "lessons": 1023,
+          "genuine_proofs": 24,
+          "false_proofs": 0,
+          "false_proof_rate": 0.0,
+          "questions_per_genuine_proof": 17.458333333333332,
+          "reached_reference_mastery": 1727,
+          "newly_reached_reference_mastery": 1711,
+          "median_questions_to_new_reference_mastery": 9,
+          "median_extra_questions_to_genuine_badge": 13.0
+        }
+      },
+      "study_response_windows": {
+        "1\u20133": {
+          "shown": 52824,
+          "unaided_first_submissions": 49882,
+          "accuracy": 0.6769375726715048,
+          "brier": 0.22607493962536646,
+          "logloss": 0.649078308969342
+        },
+        "4\u201310": {
+          "shown": 123256,
+          "unaided_first_submissions": 122442,
+          "accuracy": 0.8122784665392594,
+          "brier": 0.17987382572273822,
+          "logloss": 0.5407692834537428
+        },
+        "11+": {
+          "shown": 139336,
+          "unaided_first_submissions": 129933,
+          "accuracy": 0.616941038843096,
+          "brier": 0.3178078747613573,
+          "logloss": 0.8722172744117211
+        }
+      },
+      "independent_field_responses": 0,
+      "opening_questions": 30498,
+      "completed_openings": 1390
+    },
+    "guess_elo_opening": {
+      "cases": 384,
+      "learners": 320,
+      "assessment": {
+        "baseline": {
+          "assigned": 4790,
+          "attempted": 3784,
+          "correct": 1609,
+          "accuracy": 0.42521141649048627,
+          "correct_per_assigned": 0.3359081419624217,
+          "status": {
+            "submitted": 3784,
+            "not_covered": 866,
+            "skipped": 64,
+            "never_opened": 76
+          }
+        },
+        "interim": {
+          "assigned": 6418,
+          "attempted": 6093,
+          "correct": 4490,
+          "accuracy": 0.7369112095847694,
+          "correct_per_assigned": 0.6995948893736367,
+          "status": {
+            "submitted": 6093,
+            "never_opened": 324,
+            "skipped": 1
+          }
+        },
+        "final": {
+          "assigned": 7999,
+          "attempted": 7909,
+          "correct": 5463,
+          "accuracy": 0.6907320773801998,
+          "correct_per_assigned": 0.6829603700462558,
+          "status": {
+            "submitted": 7909,
+            "never_opened": 90
+          }
+        },
+        "delayed": {
+          "assigned": 5650,
+          "attempted": 5311,
+          "correct": 3797,
+          "accuracy": 0.7149312747128601,
+          "correct_per_assigned": 0.6720353982300885,
+          "status": {
+            "submitted": 5311,
+            "never_opened": 337,
+            "skipped": 2
+          }
+        }
+      },
+      "proofs": {
+        "first": 159,
+        "genuine": 153,
+        "false": 6,
+        "false_rate": 0.03773584905660377,
+        "attempts_per_genuine": 17.81045751633987,
+        "presentations_per_genuine": 17.49673202614379,
+        "minutes_per_genuine": 8.978865904139434,
+        "days_per_genuine": 23.919407973024086,
+        "median_presentations_per_genuine": 17
+      },
+      "checkpoint_proof": {
+        "baseline": {
+          "known": 107,
+          "proven": 0,
+          "genuine": 0
+        },
+        "interim": {
+          "known": 9657,
+          "proven": 118,
+          "genuine": 103
+        },
+        "final": {
+          "known": 5596,
+          "proven": 146,
+          "genuine": 95
+        },
+        "delayed": {
+          "known": 3006,
+          "proven": 146,
+          "genuine": 50
+        }
+      },
+      "mastery_mae": {
+        "interim": 0.14128697655630573,
+        "final": 0.1141767403549116,
+        "delayed": 0.11073495956041422
+      },
+      "heldout_logloss": 0.5559564212956865,
+      "heldout_brier": 0.18377153777242058,
+      "effort": {
+        "study_minutes_per_case": 600.637183203125,
+        "presentations_per_case": 821.3567708333334,
+        "submissions_per_case": 1033.1015625,
+        "due_presentations_per_case": 37.6796875
+      },
+      "usage": {
+        "presentations": 315401,
+        "repeated": 25,
+        "repeat_rate": 7.92641748123817e-05,
+        "due_repeats": 25,
+        "attempted_case_skills": 17608,
+        "questions_per_attempted_skill": 17.912369377555656,
+        "repeats_per_attempted_skill": 0.0014198091776465244,
+        "repeats_per_genuine_proof": 0.0,
+        "difficulty": {
+          "easy": 105648,
+          "medium": 105654,
+          "hard": 104099
+        },
+        "formats": {
+          "numeric": 176968,
+          "mcq": 114186,
+          "msq": 24247
+        },
+        "intents": {
+          "diagnose": 18409,
+          "follow_up": 14429,
+          "practice": 277298,
+          "lesson_check": 5225,
+          "review": 40,
+          "scheduled_fsrs": 40
+        },
+        "repeats_by_intent": {
+          "diagnose": 0,
+          "practice": 0,
+          "follow_up": 0,
+          "review": 25
+        },
+        "case_skills_needing_fresh_practice": 16846,
+        "submissions": 396711,
+        "retries": 83682
+      },
+      "lessons": {
+        "lessons": 5225,
+        "lesson_ms": 329436571,
+        "lesson_checks_submitted": 5222,
+        "lesson_checks_correct": 3061
+      },
+      "scope": {
+        "1": {
+          "attempted_skills": 6118,
+          "presentations": 109572,
+          "repeated": 10,
+          "lessons": 1559,
+          "genuine_proofs": 78,
+          "false_proofs": 2,
+          "false_proof_rate": 0.025,
+          "questions_per_genuine_proof": 17.487179487179485,
+          "reached_reference_mastery": 5446,
+          "newly_reached_reference_mastery": 5387,
+          "median_questions_to_new_reference_mastery": 5,
+          "median_extra_questions_to_genuine_badge": 15.0
+        },
+        "2": {
+          "attempted_skills": 8455,
+          "presentations": 151444,
+          "repeated": 13,
+          "lessons": 2631,
+          "genuine_proofs": 62,
+          "false_proofs": 4,
+          "false_proof_rate": 0.06060606060606061,
+          "questions_per_genuine_proof": 17.43548387096774,
+          "reached_reference_mastery": 6098,
+          "newly_reached_reference_mastery": 6027,
+          "median_questions_to_new_reference_mastery": 7,
+          "median_extra_questions_to_genuine_badge": 14.0
+        },
+        "3": {
+          "attempted_skills": 3035,
+          "presentations": 54385,
+          "repeated": 2,
+          "lessons": 1035,
+          "genuine_proofs": 13,
+          "false_proofs": 0,
+          "false_proof_rate": 0.0,
+          "questions_per_genuine_proof": 17.846153846153847,
+          "reached_reference_mastery": 1730,
+          "newly_reached_reference_mastery": 1714,
+          "median_questions_to_new_reference_mastery": 9.0,
+          "median_extra_questions_to_genuine_badge": 12
+        }
+      },
+      "study_response_windows": {
+        "1\u20133": {
+          "shown": 52824,
+          "unaided_first_submissions": 46398,
+          "accuracy": 0.6030001293159188,
+          "brier": 0.23675696174013267,
+          "logloss": 0.6733461775058034
+        },
+        "4\u201310": {
+          "shown": 123256,
+          "unaided_first_submissions": 122411,
+          "accuracy": 0.8193544697780428,
+          "brier": 0.16721584709431125,
+          "logloss": 0.5137747887129924
+        },
+        "11+": {
+          "shown": 139321,
+          "unaided_first_submissions": 129909,
+          "accuracy": 0.616785596071096,
+          "brier": 0.3188370653432875,
+          "logloss": 0.8769073199721147
+        }
+      },
+      "independent_field_responses": 0,
+      "opening_questions": 23770,
+      "completed_openings": 454
+    },
+    "bkt_opening": {
+      "cases": 384,
+      "learners": 320,
+      "assessment": {
+        "baseline": {
+          "assigned": 4790,
+          "attempted": 3784,
+          "correct": 1609,
+          "accuracy": 0.42521141649048627,
+          "correct_per_assigned": 0.3359081419624217,
+          "status": {
+            "submitted": 3784,
+            "not_covered": 866,
+            "skipped": 64,
+            "never_opened": 76
+          }
+        },
+        "interim": {
+          "assigned": 6418,
+          "attempted": 6093,
+          "correct": 4446,
+          "accuracy": 0.7296898079763663,
+          "correct_per_assigned": 0.6927391710813338,
+          "status": {
+            "submitted": 6093,
+            "never_opened": 324,
+            "skipped": 1
+          }
+        },
+        "final": {
+          "assigned": 7999,
+          "attempted": 7909,
+          "correct": 5445,
+          "accuracy": 0.6884561891515995,
+          "correct_per_assigned": 0.6807100887610952,
+          "status": {
+            "submitted": 7909,
+            "never_opened": 90
+          }
+        },
+        "delayed": {
+          "assigned": 5650,
+          "attempted": 5313,
+          "correct": 3785,
+          "accuracy": 0.712403538490495,
+          "correct_per_assigned": 0.6699115044247788,
+          "status": {
+            "submitted": 5313,
+            "never_opened": 337
+          }
+        }
+      },
+      "proofs": {
+        "first": 211,
+        "genuine": 202,
+        "false": 9,
+        "false_rate": 0.04265402843601896,
+        "attempts_per_genuine": 17.475247524752476,
+        "presentations_per_genuine": 17.371287128712872,
+        "minutes_per_genuine": 8.787745297029703,
+        "days_per_genuine": 24.757890495507883,
+        "median_presentations_per_genuine": 17.0
+      },
+      "checkpoint_proof": {
+        "baseline": {
+          "known": 107,
+          "proven": 0,
+          "genuine": 0
+        },
+        "interim": {
+          "known": 9617,
+          "proven": 152,
+          "genuine": 134
+        },
+        "final": {
+          "known": 5402,
+          "proven": 194,
+          "genuine": 119
+        },
+        "delayed": {
+          "known": 2871,
+          "proven": 194,
+          "genuine": 63
+        }
+      },
+      "mastery_mae": {
+        "interim": 0.1290949772161664,
+        "final": 0.10732542502758696,
+        "delayed": 0.10630818107605723
+      },
+      "heldout_logloss": 0.5598548979043457,
+      "heldout_brier": 0.1842009565224345,
+      "effort": {
+        "study_minutes_per_case": 584.2726258680556,
+        "presentations_per_case": 821.7994791666666,
+        "submissions_per_case": 1018.6744791666666,
+        "due_presentations_per_case": 36.666666666666664
+      },
+      "usage": {
+        "presentations": 315571,
+        "repeated": 18,
+        "repeat_rate": 5.7039461800989315e-05,
+        "due_repeats": 18,
+        "attempted_case_skills": 17608,
+        "questions_per_attempted_skill": 17.922024079963652,
+        "repeats_per_attempted_skill": 0.0010222626079054976,
+        "repeats_per_genuine_proof": 0.0,
+        "difficulty": {
+          "easy": 105664,
+          "medium": 105636,
+          "hard": 104271
+        },
+        "formats": {
+          "mcq": 114194,
+          "numeric": 177111,
+          "msq": 24266
+        },
+        "intents": {
+          "diagnose": 18024,
+          "practice": 278302,
+          "lesson_check": 5165,
+          "follow_up": 14030,
+          "review": 50,
+          "scheduled_fsrs": 50
+        },
+        "repeats_by_intent": {
+          "diagnose": 0,
+          "practice": 0,
+          "follow_up": 0,
+          "review": 18
+        },
+        "case_skills_needing_fresh_practice": 16899,
+        "submissions": 391171,
+        "retries": 77334
+      },
+      "lessons": {
+        "lessons": 5165,
+        "lesson_ms": 327454209,
+        "lesson_checks_submitted": 5162,
+        "lesson_checks_correct": 3014
+      },
+      "scope": {
+        "1": {
+          "attempted_skills": 6118,
+          "presentations": 109644,
+          "repeated": 8,
+          "lessons": 1520,
+          "genuine_proofs": 83,
+          "false_proofs": 0,
+          "false_proof_rate": 0.0,
+          "questions_per_genuine_proof": 17.46987951807229,
+          "reached_reference_mastery": 5447,
+          "newly_reached_reference_mastery": 5388,
+          "median_questions_to_new_reference_mastery": 5.0,
+          "median_extra_questions_to_genuine_badge": 15
+        },
+        "2": {
+          "attempted_skills": 8455,
+          "presentations": 151515,
+          "repeated": 7,
+          "lessons": 2584,
+          "genuine_proofs": 100,
+          "false_proofs": 5,
+          "false_proof_rate": 0.047619047619047616,
+          "questions_per_genuine_proof": 17.28,
+          "reached_reference_mastery": 6121,
+          "newly_reached_reference_mastery": 6050,
+          "median_questions_to_new_reference_mastery": 8.0,
+          "median_extra_questions_to_genuine_badge": 14.0
+        },
+        "3": {
+          "attempted_skills": 3035,
+          "presentations": 54412,
+          "repeated": 3,
+          "lessons": 1061,
+          "genuine_proofs": 19,
+          "false_proofs": 4,
+          "false_proof_rate": 0.17391304347826086,
+          "questions_per_genuine_proof": 17.42105263157895,
+          "reached_reference_mastery": 1713,
+          "newly_reached_reference_mastery": 1697,
+          "median_questions_to_new_reference_mastery": 9,
+          "median_extra_questions_to_genuine_badge": 15
+        }
+      },
+      "study_response_windows": {
+        "1\u20133": {
+          "shown": 52824,
+          "unaided_first_submissions": 49641,
+          "accuracy": 0.7127374549263713,
+          "brier": 0.21106656506389102,
+          "logloss": 0.6153303295613166
+        },
+        "4\u201310": {
+          "shown": 123256,
+          "unaided_first_submissions": 122313,
+          "accuracy": 0.807608349071644,
+          "brier": 0.1800427077363952,
+          "logloss": 0.5421169409789797
+        },
+        "11+": {
+          "shown": 139491,
+          "unaided_first_submissions": 130466,
+          "accuracy": 0.6186669323808501,
+          "brier": 0.31327569199520783,
+          "logloss": 0.8607997396047522
+        }
+      },
+      "independent_field_responses": 0,
+      "opening_questions": 35744,
+      "completed_openings": 2453
+    }
+  },
+  "paired_vs_unified": {
+    "grid_opening": {
+      "baseline": {
+        "all_assigned": {
+          "delta": 0.0,
+          "n": 4790,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0,
+          "n": 3784,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "interim": {
+        "all_assigned": {
+          "delta": -0.0031162355874104083,
+          "n": 6418,
+          "ci95": [
+            -0.014637184677670508,
+            0.007502344482650828
+          ]
+        },
+        "both_attempted": {
+          "delta": -0.003282994090610637,
+          "n": 6092,
+          "ci95": [
+            -0.014402947579969854,
+            0.009465293922284955
+          ]
+        }
+      },
+      "final": {
+        "all_assigned": {
+          "delta": 0.0006250781347668458,
+          "n": 7999,
+          "ci95": [
+            -0.0089607965152458,
+            0.009786700125470515
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0006321911746112024,
+          "n": 7909,
+          "ci95": [
+            -0.008762751765629087,
+            0.010052777079668259
+          ]
+        }
+      },
+      "delayed": {
+        "all_assigned": {
+          "delta": 0.00495575221238938,
+          "n": 5650,
+          "ci95": [
+            -0.004686373467916366,
+            0.014161220043572984
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.005270092226613966,
+          "n": 5313,
+          "ci95": [
+            -0.004669260700389105,
+            0.014908034849951598
+          ]
+        }
+      }
+    },
+    "wide_irt_opening": {
+      "baseline": {
+        "all_assigned": {
+          "delta": 0.0,
+          "n": 4790,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0,
+          "n": 3784,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "interim": {
+        "all_assigned": {
+          "delta": -0.004518541601745092,
+          "n": 6418,
+          "ci95": [
+            -0.015384615384615385,
+            0.005515285219035613
+          ]
+        },
+        "both_attempted": {
+          "delta": -0.0047595601509929425,
+          "n": 6093,
+          "ci95": [
+            -0.015941547658585187,
+            0.006713505074160812
+          ]
+        }
+      },
+      "final": {
+        "all_assigned": {
+          "delta": 0.007125890736342043,
+          "n": 7999,
+          "ci95": [
+            -0.002802904828640591,
+            0.017012023535431058
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.007206979390567708,
+          "n": 7909,
+          "ci95": [
+            -0.0031957049725169374,
+            0.016875
+          ]
+        }
+      },
+      "delayed": {
+        "all_assigned": {
+          "delta": -0.0008849557522123894,
+          "n": 5650,
+          "ci95": [
+            -0.011139058569888609,
+            0.008547008547008548
+          ]
+        },
+        "both_attempted": {
+          "delta": -0.0009412650602409639,
+          "n": 5312,
+          "ci95": [
+            -0.010999614048629872,
+            0.009873323397913561
+          ]
+        }
+      }
+    },
+    "lkt_opening": {
+      "baseline": {
+        "all_assigned": {
+          "delta": 0.0,
+          "n": 4790,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0,
+          "n": 3784,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "interim": {
+        "all_assigned": {
+          "delta": 0.0,
+          "n": 6418,
+          "ci95": [
+            -0.01089359014840543,
+            0.010461538461538461
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0,
+          "n": 6092,
+          "ci95": [
+            -0.011269974768713205,
+            0.012099522835719155
+          ]
+        }
+      },
+      "final": {
+        "all_assigned": {
+          "delta": 0.0037504688086010753,
+          "n": 7999,
+          "ci95": [
+            -0.005329037055397199,
+            0.012836970474967908
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0037931470476672145,
+          "n": 7909,
+          "ci95": [
+            -0.005793450881612091,
+            0.012658227848101266
+          ]
+        }
+      },
+      "delayed": {
+        "all_assigned": {
+          "delta": 0.006194690265486726,
+          "n": 5650,
+          "ci95": [
+            -0.004424778761061947,
+            0.016011138183083886
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.006587615283267457,
+          "n": 5313,
+          "ci95": [
+            -0.003526354862657758,
+            0.01708253358925144
+          ]
+        }
+      }
+    },
+    "guess_elo_opening": {
+      "baseline": {
+        "all_assigned": {
+          "delta": 0.0,
+          "n": 4790,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0,
+          "n": 3784,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "interim": {
+        "all_assigned": {
+          "delta": -0.00046743533811156125,
+          "n": 6418,
+          "ci95": [
+            -0.010352286773794808,
+            0.009377930603313536
+          ]
+        },
+        "both_attempted": {
+          "delta": -0.0004923682914820286,
+          "n": 6093,
+          "ci95": [
+            -0.010517529215358931,
+            0.0103363412633306
+          ]
+        }
+      },
+      "final": {
+        "all_assigned": {
+          "delta": 0.0037504688086010753,
+          "n": 7999,
+          "ci95": [
+            -0.0063987714358843106,
+            0.01412639405204461
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0037931470476672145,
+          "n": 7909,
+          "ci95": [
+            -0.0059738643434972,
+            0.014264813460131675
+          ]
+        }
+      },
+      "delayed": {
+        "all_assigned": {
+          "delta": 0.0019469026548672567,
+          "n": 5650,
+          "ci95": [
+            -0.007478260869565217,
+            0.011130434782608696
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.002259461495010356,
+          "n": 5311,
+          "ci95": [
+            -0.007808036564463911,
+            0.012162162162162163
+          ]
+        }
+      }
+    },
+    "bkt_opening": {
+      "baseline": {
+        "all_assigned": {
+          "delta": 0.0,
+          "n": 4790,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0,
+          "n": 3784,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "interim": {
+        "all_assigned": {
+          "delta": -0.007323153630414459,
+          "n": 6418,
+          "ci95": [
+            -0.018830373545621556,
+            0.0036450079239302696
+          ]
+        },
+        "both_attempted": {
+          "delta": -0.007713769899885114,
+          "n": 6093,
+          "ci95": [
+            -0.0203185955786736,
+            0.00537719436976119
+          ]
+        }
+      },
+      "final": {
+        "all_assigned": {
+          "delta": 0.0015001875234404302,
+          "n": 7999,
+          "ci95": [
+            -0.009531071292413268,
+            0.012592592592592593
+          ]
+        },
+        "both_attempted": {
+          "delta": 0.0015172588190668858,
+          "n": 7909,
+          "ci95": [
+            -0.00940320962888666,
+            0.012120438887471293
+          ]
+        }
+      },
+      "delayed": {
+        "all_assigned": {
+          "delta": -0.00017699115044247788,
+          "n": 5650,
+          "ci95": [
+            -0.009560906515580737,
+            0.008617594254937163
+          ]
+        },
+        "both_attempted": {
+          "delta": -0.00018821757952192734,
+          "n": 5313,
+          "ci95": [
+            -0.010029498525073746,
+            0.009608540925266904
+          ]
+        }
+      }
+    }
+  }
+}

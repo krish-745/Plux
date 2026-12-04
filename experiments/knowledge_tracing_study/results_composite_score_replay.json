@@ -1,0 +1,98 @@
+{
+  "dataset_sha256": "79430da163205d78a2041e2c77217b0fa2c73b246babd241815f657eba7698c9",
+  "sample_rate_nominal": 0.005,
+  "source_counts": {
+    "source_rows": 6123270,
+    "sampled_rows": 30845,
+    "excluded_missing_or_nonmain": 18163
+  },
+  "evaluation": {
+    "test_learners": 32,
+    "metrics": {
+      "pfa": {
+        "n": 2608,
+        "brier": 0.20443146175571011,
+        "log_loss": 0.5958387209734474
+      },
+      "lkt": {
+        "n": 2608,
+        "brier": 0.20074278389019742,
+        "log_loss": 0.5867759272298058
+      },
+      "grid_irt": {
+        "n": 2608,
+        "brier": 0.20616101130650577,
+        "log_loss": 0.5994584774692573
+      },
+      "laplace": {
+        "n": 2608,
+        "brier": 0.2028574714362662,
+        "log_loss": 0.5919646653355961
+      },
+      "elo": {
+        "n": 2608,
+        "brier": 0.2037244565290191,
+        "log_loss": 0.5940104416296603
+      },
+      "bkt_fitted": {
+        "n": 2608,
+        "brier": 0.22679494778303538,
+        "log_loss": 0.649542386473907
+      }
+    },
+    "paired_brier_intervals_vs_grid": {
+      "bkt_fitted": {
+        "reference": "grid_irt",
+        "lower_95": -0.02445528565997286,
+        "upper_95": 0.08276317512585045
+      },
+      "elo": {
+        "reference": "grid_irt",
+        "lower_95": -0.0035797321258857406,
+        "upper_95": -0.0010070955524311297
+      },
+      "laplace": {
+        "reference": "grid_irt",
+        "lower_95": -0.00564186894543059,
+        "upper_95": -0.0005575436926062413
+      },
+      "lkt": {
+        "reference": "grid_irt",
+        "lower_95": -0.029692635670661188,
+        "upper_95": 0.02264133865890641
+      },
+      "pfa": {
+        "reference": "grid_irt",
+        "lower_95": -0.027936598369253468,
+        "upper_95": 0.028561928780984215
+      }
+    },
+    "model_parameters_development": {
+      "pfa": [
+        0.6404011616485349,
+        -0.14952036647231873,
+        0.7273016678779918,
+        -0.5970695458341617
+      ],
+      "lkt": [
+        0.6533091708578591,
+        -0.15370202781393674,
+        0.3348856769418313,
+        -0.25214585634365516,
+        0.23593997026096647
+      ],
+      "bkt": [
+        0.7762451171875,
+        0.51325927734375,
+        0.21293212890625002
+      ]
+    },
+    "calibration_train_items": 8728
+  },
+  "limitations": [
+    "Target score==1 mixes correctness, hints and source scoring policy; not independent mastery.",
+    "Learner-hash sample is not necessarily population representative.",
+    "Missing skills, tied timestamps and repeated IDs are excluded; format guessing floor is unknown.",
+    "Observational scores support forecast comparisons, not counterfactual question routing."
+  ]
+}

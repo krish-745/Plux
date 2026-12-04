@@ -1,0 +1,4239 @@
+{
+  "train_seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    117,
+    118,
+    119
+  ],
+  "development_seeds": [
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209
+  ],
+  "test_seeds": [
+    1000,
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010,
+    1011,
+    1012,
+    1013,
+    1014,
+    1015,
+    1016,
+    1017,
+    1018,
+    1019
+  ],
+  "training_repeat_events": 5142,
+  "development_repeat_events": 2596,
+  "fit": {
+    "hlr": {
+      "penalty": 0.1,
+      "development_log_loss_by_penalty": {
+        "0.001": 0.7809742094107022,
+        "0.01": 0.7802000045937615,
+        "0.1": 0.7796945167440564,
+        "1.0": 0.7831779056543897
+      },
+      "coefficients": [
+        1.9546118470825657,
+        0.16475879730526444,
+        0.11632251162851936,
+        0.10347209078997999
+      ]
+    },
+    "time_logistic": {
+      "penalty": 0.001,
+      "development_log_loss_by_penalty": {
+        "0.001": 0.6846672995853027,
+        "0.01": 0.685179393099203,
+        "0.1": 0.6881118584567141,
+        "1.0": 0.6919947682199915
+      },
+      "coefficients": [
+        0.023436298907109077,
+        0.22791126302323939,
+        0.007892082576343995,
+        -0.0019884435709105475,
+        -0.15610246809072414
+      ]
+    }
+  },
+  "settings": {
+    "days": 30,
+    "skills": 12,
+    "daily_budget": 2,
+    "target": 0.7,
+    "due_search_max_days": 120,
+    "delay": 14
+  },
+  "summary": [
+    {
+      "mode": "due_only",
+      "family": "continuous",
+      "memory": "power",
+      "policy": "d017",
+      "fresh_accuracy": {
+        "mean": 0.5541666666666667,
+        "ci95": [
+          0.525,
+          0.5861111111111111
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 19.35,
+        "ci95": [
+          18.45,
+          20.2
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 238.5,
+        "ci95": [
+          229.9,
+          246.55
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "continuous",
+      "memory": "power",
+      "policy": "hlr",
+      "fresh_accuracy": {
+        "mean": 0.5583333333333333,
+        "ci95": [
+          0.5291666666666667,
+          0.5902777777777778
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.004166666666666668,
+        "ci95": [
+          -0.005555555555555558,
+          0.013888888888888895
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 19,
+        "ci95": [
+          17.85,
+          20.05
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.35,
+        "ci95": [
+          -1.1,
+          0.3
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 259.85,
+        "ci95": [
+          255.35,
+          263.8
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 21.35,
+        "ci95": [
+          16.05,
+          26.75
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "continuous",
+      "memory": "power",
+      "policy": "time_logistic",
+      "fresh_accuracy": {
+        "mean": 0.5555555555555556,
+        "ci95": [
+          0.5236111111111111,
+          0.5888888888888889
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.001388888888888884,
+        "ci95": [
+          -0.009722222222222226,
+          0.011111111111111105
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 19.4,
+        "ci95": [
+          18.4,
+          20.4
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0.05,
+        "ci95": [
+          -0.7,
+          0.8
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 300,
+        "ci95": [
+          300,
+          300
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 61.5,
+        "ci95": [
+          53.45,
+          70.1
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "continuous",
+      "memory": "mixture",
+      "policy": "d017",
+      "fresh_accuracy": {
+        "mean": 0.5236111111111111,
+        "ci95": [
+          0.4930555555555555,
+          0.5541666666666667
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 20.4,
+        "ci95": [
+          19.4,
+          21.4
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 248,
+        "ci95": [
+          239.25,
+          255.95
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "continuous",
+      "memory": "mixture",
+      "policy": "hlr",
+      "fresh_accuracy": {
+        "mean": 0.5236111111111111,
+        "ci95": [
+          0.4930555555555555,
+          0.5555555555555556
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          -0.008333333333333337,
+          0.008333333333333337
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 19.65,
+        "ci95": [
+          18.4,
+          20.8
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.75,
+        "ci95": [
+          -1.4,
+          -0.15
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 262.15,
+        "ci95": [
+          257.3,
+          266.75
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 14.15,
+        "ci95": [
+          9.9,
+          18.7
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "continuous",
+      "memory": "mixture",
+      "policy": "time_logistic",
+      "fresh_accuracy": {
+        "mean": 0.5277777777777778,
+        "ci95": [
+          0.4986111111111111,
+          0.5583333333333333
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.004166666666666666,
+        "ci95": [
+          -0.005555555555555558,
+          0.015277777777777776
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 20.2,
+        "ci95": [
+          19.1,
+          21.25
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.2,
+        "ci95": [
+          -1.3,
+          0.85
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 300,
+        "ci95": [
+          300,
+          300
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 52,
+        "ci95": [
+          44.1,
+          60.75
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "competency",
+      "memory": "power",
+      "policy": "d017",
+      "fresh_accuracy": {
+        "mean": 0.4263888888888889,
+        "ci95": [
+          0.3875,
+          0.46111111111111114
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 22.85,
+        "ci95": [
+          22.05,
+          23.65
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 266.75,
+        "ci95": [
+          260.75,
+          272.35
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "competency",
+      "memory": "power",
+      "policy": "hlr",
+      "fresh_accuracy": {
+        "mean": 0.42777777777777776,
+        "ci95": [
+          0.3888888888888889,
+          0.4638888888888889
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0013888888888888896,
+        "ci95": [
+          -0.002777777777777779,
+          0.005555555555555558
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 23.2,
+        "ci95": [
+          22.45,
+          23.85
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0.35,
+        "ci95": [
+          -0.05,
+          0.75
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 275.8,
+        "ci95": [
+          273.1,
+          278.4
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 9.05,
+        "ci95": [
+          5.7,
+          12.75
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "competency",
+      "memory": "power",
+      "policy": "time_logistic",
+      "fresh_accuracy": {
+        "mean": 0.4361111111111111,
+        "ci95": [
+          0.4041666666666667,
+          0.4652777777777778
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.009722222222222219,
+        "ci95": [
+          -0.001388888888888895,
+          0.022222222222222216
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 23.95,
+        "ci95": [
+          23.3,
+          24.65
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 1.1,
+        "ci95": [
+          0.2,
+          2.05
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 300,
+        "ci95": [
+          300,
+          300
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 33.25,
+        "ci95": [
+          27.65,
+          39.25
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "competency",
+      "memory": "mixture",
+      "policy": "d017",
+      "fresh_accuracy": {
+        "mean": 0.3763888888888889,
+        "ci95": [
+          0.3416666666666667,
+          0.4111111111111111
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 23.55,
+        "ci95": [
+          22.8,
+          24.25
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 269.9,
+        "ci95": [
+          263.75,
+          275.15
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "competency",
+      "memory": "mixture",
+      "policy": "hlr",
+      "fresh_accuracy": {
+        "mean": 0.3763888888888889,
+        "ci95": [
+          0.3402777777777778,
+          0.4111111111111111
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          -0.0069444444444444475,
+          0.008333333333333337
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 23.55,
+        "ci95": [
+          22.8,
+          24.25
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          -0.25,
+          0.3
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 277.5,
+        "ci95": [
+          274.75,
+          280.05
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 7.6,
+        "ci95": [
+          4.45,
+          11.3
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "competency",
+      "memory": "mixture",
+      "policy": "time_logistic",
+      "fresh_accuracy": {
+        "mean": 0.3888888888888889,
+        "ci95": [
+          0.35694444444444445,
+          0.41944444444444445
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.012500000000000002,
+        "ci95": [
+          2.7755575615628915e-18,
+          0.027777777777777783
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 23.75,
+        "ci95": [
+          23.1,
+          24.4
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0.2,
+        "ci95": [
+          -0.6,
+          1
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 300,
+        "ci95": [
+          300,
+          300
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 30.1,
+        "ci95": [
+          24.9,
+          36.25
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "memorizer",
+      "memory": "power",
+      "policy": "d017",
+      "fresh_accuracy": {
+        "mean": 0.21944444444444444,
+        "ci95": [
+          0.19305555555555556,
+          0.25
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 59.7,
+        "ci95": [
+          59.3,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 15.25,
+        "ci95": [
+          14.25,
+          16.3
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 206.7,
+        "ci95": [
+          197.45,
+          216
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "memorizer",
+      "memory": "power",
+      "policy": "hlr",
+      "fresh_accuracy": {
+        "mean": 0.22083333333333333,
+        "ci95": [
+          0.19305555555555556,
+          0.2513888888888889
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0013888888888888896,
+        "ci95": [
+          0.0,
+          0.004166666666666668
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0.3,
+        "ci95": [
+          0,
+          0.7
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 15.2,
+        "ci95": [
+          14.25,
+          16.2
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.05,
+        "ci95": [
+          -0.95,
+          0.8
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 245.5,
+        "ci95": [
+          241.7,
+          249.45
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 38.8,
+        "ci95": [
+          32.1,
+          46
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "memorizer",
+      "memory": "power",
+      "policy": "time_logistic",
+      "fresh_accuracy": {
+        "mean": 0.21805555555555556,
+        "ci95": [
+          0.19166666666666665,
+          0.24722222222222223
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": -0.0013888888888888896,
+        "ci95": [
+          -0.004166666666666668,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0.3,
+        "ci95": [
+          0,
+          0.7
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 14.6,
+        "ci95": [
+          13.75,
+          15.5
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.65,
+        "ci95": [
+          -1.5,
+          0.2
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 300,
+        "ci95": [
+          300,
+          300
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 93.3,
+        "ci95": [
+          84,
+          102.6
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "memorizer",
+      "memory": "mixture",
+      "policy": "d017",
+      "fresh_accuracy": {
+        "mean": 0.2152777777777778,
+        "ci95": [
+          0.1875,
+          0.24583333333333332
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 59.85,
+        "ci95": [
+          59.6,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 17.35,
+        "ci95": [
+          16.35,
+          18.3
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 227.45,
+        "ci95": [
+          218,
+          235.75
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "memorizer",
+      "memory": "mixture",
+      "policy": "hlr",
+      "fresh_accuracy": {
+        "mean": 0.2152777777777778,
+        "ci95": [
+          0.1875,
+          0.24583333333333332
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0.15,
+        "ci95": [
+          0,
+          0.4
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 17.85,
+        "ci95": [
+          17.05,
+          18.6
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0.5,
+        "ci95": [
+          0,
+          1
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 256,
+        "ci95": [
+          252.65,
+          259.1
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 28.55,
+        "ci95": [
+          22.6,
+          35.45
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "memorizer",
+      "memory": "mixture",
+      "policy": "time_logistic",
+      "fresh_accuracy": {
+        "mean": 0.2152777777777778,
+        "ci95": [
+          0.1875,
+          0.24583333333333332
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0.15,
+        "ci95": [
+          0,
+          0.4
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 17.35,
+        "ci95": [
+          16.1,
+          18.5
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          -1.2,
+          1.2
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 300,
+        "ci95": [
+          300,
+          300
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 72.55,
+        "ci95": [
+          64.3,
+          82.1
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "no_learning",
+      "memory": "power",
+      "policy": "d017",
+      "fresh_accuracy": {
+        "mean": 0.4305555555555556,
+        "ci95": [
+          0.4013888888888889,
+          0.4583333333333333
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 20.9,
+        "ci95": [
+          19.9,
+          21.85
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 249.1,
+        "ci95": [
+          240.1,
+          257.3
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "no_learning",
+      "memory": "power",
+      "policy": "hlr",
+      "fresh_accuracy": {
+        "mean": 0.4305555555555556,
+        "ci95": [
+          0.4013888888888889,
+          0.4583333333333333
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 20.3,
+        "ci95": [
+          19.15,
+          21.3
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.6,
+        "ci95": [
+          -1.15,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 264.25,
+        "ci95": [
+          259.8,
+          267.95
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 15.15,
+        "ci95": [
+          9.45,
+          21.25
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "no_learning",
+      "memory": "power",
+      "policy": "time_logistic",
+      "fresh_accuracy": {
+        "mean": 0.4305555555555556,
+        "ci95": [
+          0.4013888888888889,
+          0.4583333333333333
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 20.6,
+        "ci95": [
+          19.8,
+          21.45
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.3,
+        "ci95": [
+          -1.3,
+          0.6
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 300,
+        "ci95": [
+          300,
+          300
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 50.9,
+        "ci95": [
+          42.7,
+          59.95
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "no_learning",
+      "memory": "mixture",
+      "policy": "d017",
+      "fresh_accuracy": {
+        "mean": 0.42083333333333334,
+        "ci95": [
+          0.3902777777777778,
+          0.45
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 21.65,
+        "ci95": [
+          20.6,
+          22.6
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 256.75,
+        "ci95": [
+          247.1,
+          264.8
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "no_learning",
+      "memory": "mixture",
+      "policy": "hlr",
+      "fresh_accuracy": {
+        "mean": 0.42083333333333334,
+        "ci95": [
+          0.3902777777777778,
+          0.45
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 21.35,
+        "ci95": [
+          20.05,
+          22.5
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.3,
+        "ci95": [
+          -0.8,
+          0.2
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 268.35,
+        "ci95": [
+          263.2,
+          272.95
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 11.6,
+        "ci95": [
+          7.05,
+          17.3
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "due_only",
+      "family": "no_learning",
+      "memory": "mixture",
+      "policy": "time_logistic",
+      "fresh_accuracy": {
+        "mean": 0.42083333333333334,
+        "ci95": [
+          0.3902777777777778,
+          0.45
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 21.6,
+        "ci95": [
+          20.7,
+          22.45
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.05,
+        "ci95": [
+          -1.2,
+          1.2
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 300,
+        "ci95": [
+          300,
+          300
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 43.25,
+        "ci95": [
+          35.3,
+          52.95
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "continuous",
+      "memory": "power",
+      "policy": "d017",
+      "fresh_accuracy": {
+        "mean": 0.5541666666666667,
+        "ci95": [
+          0.525,
+          0.5861111111111111
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 19.35,
+        "ci95": [
+          18.45,
+          20.2
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 238.5,
+        "ci95": [
+          229.9,
+          246.55
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "continuous",
+      "memory": "power",
+      "policy": "hlr",
+      "fresh_accuracy": {
+        "mean": 0.5583333333333333,
+        "ci95": [
+          0.5291666666666667,
+          0.5902777777777778
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.004166666666666668,
+        "ci95": [
+          -0.005555555555555558,
+          0.013888888888888895
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 19,
+        "ci95": [
+          17.85,
+          20.05
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.35,
+        "ci95": [
+          -1.1,
+          0.3
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 259.85,
+        "ci95": [
+          255.35,
+          263.8
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 21.35,
+        "ci95": [
+          16.05,
+          26.75
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "continuous",
+      "memory": "power",
+      "policy": "time_logistic",
+      "fresh_accuracy": {
+        "mean": 0.5555555555555556,
+        "ci95": [
+          0.5236111111111111,
+          0.5888888888888889
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.001388888888888884,
+        "ci95": [
+          -0.009722222222222226,
+          0.011111111111111105
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 19.4,
+        "ci95": [
+          18.4,
+          20.4
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0.05,
+        "ci95": [
+          -0.7,
+          0.8
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 300,
+        "ci95": [
+          300,
+          300
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 61.5,
+        "ci95": [
+          53.45,
+          70.1
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "continuous",
+      "memory": "mixture",
+      "policy": "d017",
+      "fresh_accuracy": {
+        "mean": 0.5236111111111111,
+        "ci95": [
+          0.4930555555555555,
+          0.5541666666666667
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 20.4,
+        "ci95": [
+          19.4,
+          21.4
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 248,
+        "ci95": [
+          239.25,
+          255.95
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "continuous",
+      "memory": "mixture",
+      "policy": "hlr",
+      "fresh_accuracy": {
+        "mean": 0.5236111111111111,
+        "ci95": [
+          0.4930555555555555,
+          0.5555555555555556
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          -0.008333333333333337,
+          0.008333333333333337
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 19.65,
+        "ci95": [
+          18.4,
+          20.8
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.75,
+        "ci95": [
+          -1.4,
+          -0.15
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 262.15,
+        "ci95": [
+          257.3,
+          266.75
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 14.15,
+        "ci95": [
+          9.9,
+          18.7
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "continuous",
+      "memory": "mixture",
+      "policy": "time_logistic",
+      "fresh_accuracy": {
+        "mean": 0.5277777777777778,
+        "ci95": [
+          0.4986111111111111,
+          0.5583333333333333
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.004166666666666666,
+        "ci95": [
+          -0.005555555555555558,
+          0.015277777777777776
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 20.2,
+        "ci95": [
+          19.1,
+          21.25
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.2,
+        "ci95": [
+          -1.3,
+          0.85
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 300,
+        "ci95": [
+          300,
+          300
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 52,
+        "ci95": [
+          44.1,
+          60.75
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "competency",
+      "memory": "power",
+      "policy": "d017",
+      "fresh_accuracy": {
+        "mean": 0.4263888888888889,
+        "ci95": [
+          0.3875,
+          0.46111111111111114
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 22.85,
+        "ci95": [
+          22.05,
+          23.65
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 266.75,
+        "ci95": [
+          260.75,
+          272.35
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "competency",
+      "memory": "power",
+      "policy": "hlr",
+      "fresh_accuracy": {
+        "mean": 0.42777777777777776,
+        "ci95": [
+          0.3888888888888889,
+          0.4638888888888889
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0013888888888888896,
+        "ci95": [
+          -0.002777777777777779,
+          0.005555555555555558
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 23.2,
+        "ci95": [
+          22.45,
+          23.85
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0.35,
+        "ci95": [
+          -0.05,
+          0.75
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 275.8,
+        "ci95": [
+          273.1,
+          278.4
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 9.05,
+        "ci95": [
+          5.7,
+          12.75
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "competency",
+      "memory": "power",
+      "policy": "time_logistic",
+      "fresh_accuracy": {
+        "mean": 0.4361111111111111,
+        "ci95": [
+          0.4041666666666667,
+          0.4652777777777778
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.009722222222222219,
+        "ci95": [
+          -0.001388888888888895,
+          0.022222222222222216
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 23.95,
+        "ci95": [
+          23.3,
+          24.65
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 1.1,
+        "ci95": [
+          0.2,
+          2.05
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 300,
+        "ci95": [
+          300,
+          300
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 33.25,
+        "ci95": [
+          27.65,
+          39.25
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "competency",
+      "memory": "mixture",
+      "policy": "d017",
+      "fresh_accuracy": {
+        "mean": 0.3763888888888889,
+        "ci95": [
+          0.3416666666666667,
+          0.4111111111111111
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 23.55,
+        "ci95": [
+          22.8,
+          24.25
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 269.9,
+        "ci95": [
+          263.75,
+          275.15
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "competency",
+      "memory": "mixture",
+      "policy": "hlr",
+      "fresh_accuracy": {
+        "mean": 0.3763888888888889,
+        "ci95": [
+          0.3402777777777778,
+          0.4111111111111111
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          -0.0069444444444444475,
+          0.008333333333333337
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 23.55,
+        "ci95": [
+          22.8,
+          24.25
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          -0.25,
+          0.3
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 277.5,
+        "ci95": [
+          274.75,
+          280.05
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 7.6,
+        "ci95": [
+          4.45,
+          11.3
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "competency",
+      "memory": "mixture",
+      "policy": "time_logistic",
+      "fresh_accuracy": {
+        "mean": 0.3888888888888889,
+        "ci95": [
+          0.35694444444444445,
+          0.41944444444444445
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.012500000000000002,
+        "ci95": [
+          2.7755575615628915e-18,
+          0.027777777777777783
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 23.75,
+        "ci95": [
+          23.1,
+          24.4
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0.2,
+        "ci95": [
+          -0.6,
+          1
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 300,
+        "ci95": [
+          300,
+          300
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 30.1,
+        "ci95": [
+          24.9,
+          36.25
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "memorizer",
+      "memory": "power",
+      "policy": "d017",
+      "fresh_accuracy": {
+        "mean": 0.21944444444444444,
+        "ci95": [
+          0.19305555555555556,
+          0.25
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0.4,
+        "ci95": [
+          0,
+          0.95
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 15.3,
+        "ci95": [
+          14.3,
+          16.35
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 206.8,
+        "ci95": [
+          197.5,
+          216.1
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "memorizer",
+      "memory": "power",
+      "policy": "hlr",
+      "fresh_accuracy": {
+        "mean": 0.22083333333333333,
+        "ci95": [
+          0.19305555555555556,
+          0.2513888888888889
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0013888888888888896,
+        "ci95": [
+          0.0,
+          0.004166666666666668
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": -0.4,
+        "ci95": [
+          -0.95,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 15.2,
+        "ci95": [
+          14.25,
+          16.2
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.1,
+        "ci95": [
+          -1.05,
+          0.8
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 245.5,
+        "ci95": [
+          241.7,
+          249.45
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 38.7,
+        "ci95": [
+          32.05,
+          45.9
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "memorizer",
+      "memory": "power",
+      "policy": "time_logistic",
+      "fresh_accuracy": {
+        "mean": 0.21805555555555556,
+        "ci95": [
+          0.19166666666666665,
+          0.24722222222222223
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": -0.0013888888888888896,
+        "ci95": [
+          -0.004166666666666668,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": -0.4,
+        "ci95": [
+          -0.95,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 14.6,
+        "ci95": [
+          13.75,
+          15.5
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.7,
+        "ci95": [
+          -1.6,
+          0.15
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 300,
+        "ci95": [
+          300,
+          300
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 93.2,
+        "ci95": [
+          83.95,
+          102.5
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "memorizer",
+      "memory": "mixture",
+      "policy": "d017",
+      "fresh_accuracy": {
+        "mean": 0.21666666666666667,
+        "ci95": [
+          0.18888888888888888,
+          0.24722222222222223
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0.2,
+        "ci95": [
+          0,
+          0.55
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 17.35,
+        "ci95": [
+          16.35,
+          18.3
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 227.45,
+        "ci95": [
+          218,
+          235.75
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "memorizer",
+      "memory": "mixture",
+      "policy": "hlr",
+      "fresh_accuracy": {
+        "mean": 0.2152777777777778,
+        "ci95": [
+          0.1875,
+          0.24583333333333332
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": -0.0013888888888888896,
+        "ci95": [
+          -0.004166666666666668,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": -0.2,
+        "ci95": [
+          -0.55,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 17.85,
+        "ci95": [
+          17.05,
+          18.6
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0.5,
+        "ci95": [
+          0,
+          1
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 256,
+        "ci95": [
+          252.65,
+          259.1
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 28.55,
+        "ci95": [
+          22.6,
+          35.45
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "memorizer",
+      "memory": "mixture",
+      "policy": "time_logistic",
+      "fresh_accuracy": {
+        "mean": 0.2152777777777778,
+        "ci95": [
+          0.1875,
+          0.24583333333333332
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": -0.0013888888888888896,
+        "ci95": [
+          -0.004166666666666668,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": -0.2,
+        "ci95": [
+          -0.55,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 17.35,
+        "ci95": [
+          16.1,
+          18.5
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          -1.2,
+          1.2
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 300,
+        "ci95": [
+          300,
+          300
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 72.55,
+        "ci95": [
+          64.3,
+          82.1
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "no_learning",
+      "memory": "power",
+      "policy": "d017",
+      "fresh_accuracy": {
+        "mean": 0.4305555555555556,
+        "ci95": [
+          0.4013888888888889,
+          0.4583333333333333
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 20.9,
+        "ci95": [
+          19.9,
+          21.85
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 249.1,
+        "ci95": [
+          240.1,
+          257.3
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "no_learning",
+      "memory": "power",
+      "policy": "hlr",
+      "fresh_accuracy": {
+        "mean": 0.4305555555555556,
+        "ci95": [
+          0.4013888888888889,
+          0.4583333333333333
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 20.3,
+        "ci95": [
+          19.15,
+          21.3
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.6,
+        "ci95": [
+          -1.15,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 264.25,
+        "ci95": [
+          259.8,
+          267.95
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 15.15,
+        "ci95": [
+          9.45,
+          21.25
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "no_learning",
+      "memory": "power",
+      "policy": "time_logistic",
+      "fresh_accuracy": {
+        "mean": 0.4305555555555556,
+        "ci95": [
+          0.4013888888888889,
+          0.4583333333333333
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 20.6,
+        "ci95": [
+          19.8,
+          21.45
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.3,
+        "ci95": [
+          -1.3,
+          0.6
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 300,
+        "ci95": [
+          300,
+          300
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 50.9,
+        "ci95": [
+          42.7,
+          59.95
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "no_learning",
+      "memory": "mixture",
+      "policy": "d017",
+      "fresh_accuracy": {
+        "mean": 0.42083333333333334,
+        "ci95": [
+          0.3902777777777778,
+          0.45
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 21.65,
+        "ci95": [
+          20.6,
+          22.6
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 256.75,
+        "ci95": [
+          247.1,
+          264.8
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "no_learning",
+      "memory": "mixture",
+      "policy": "hlr",
+      "fresh_accuracy": {
+        "mean": 0.42083333333333334,
+        "ci95": [
+          0.3902777777777778,
+          0.45
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 21.35,
+        "ci95": [
+          20.05,
+          22.5
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.3,
+        "ci95": [
+          -0.8,
+          0.2
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 268.35,
+        "ci95": [
+          263.2,
+          272.95
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 11.6,
+        "ci95": [
+          7.05,
+          17.3
+        ],
+        "n_seeds": 20
+      }
+    },
+    {
+      "mode": "matched_spend",
+      "family": "no_learning",
+      "memory": "mixture",
+      "policy": "time_logistic",
+      "fresh_accuracy": {
+        "mean": 0.42083333333333334,
+        "ci95": [
+          0.3902777777777778,
+          0.45
+        ],
+        "n_seeds": 20
+      },
+      "fresh_accuracy_difference_vs_d017": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n_seeds": 20
+      },
+      "spent": {
+        "mean": 60,
+        "ci95": [
+          60,
+          60
+        ],
+        "n_seeds": 20
+      },
+      "spent_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "early_difference_vs_d017": {
+        "mean": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "n_seeds": 20
+      },
+      "remediation": {
+        "mean": 21.6,
+        "ci95": [
+          20.7,
+          22.45
+        ],
+        "n_seeds": 20
+      },
+      "remediation_difference_vs_d017": {
+        "mean": -0.05,
+        "ci95": [
+          -1.2,
+          1.2
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days": {
+        "mean": 300,
+        "ci95": [
+          300,
+          300
+        ],
+        "n_seeds": 20
+      },
+      "backlog_days_difference_vs_d017": {
+        "mean": 43.25,
+        "ci95": [
+          35.3,
+          52.95
+        ],
+        "n_seeds": 20
+      }
+    }
+  ],
+  "limitations": [
+    "Simulated outcomes and learning mechanisms are not validated on real students.",
+    "D017 eligibility and remediation are approximations; each card starts hypothetically proven.",
+    "HLR-style uses Bernoulli loss; logistic predictor is not a complete DAS3H implementation.",
+    "Due threshold 0.7 and search horizon are illustrative and not tuned or validated.",
+    "Due-only does not match spend; matched-spend forces early reviews at assumed equal cost.",
+    "Paired intervals resample seeds, not worlds; generators and policies may be misspecified."
+  ]
+}

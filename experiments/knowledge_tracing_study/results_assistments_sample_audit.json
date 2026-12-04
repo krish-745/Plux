@@ -1,0 +1,30 @@
+{
+  "source_rows_scanned": 6123270,
+  "sampled_source_rows": 30845,
+  "sampled_learner_count": 218,
+  "sampled_unique_events": 30845,
+  "sampled_skill_count": 182,
+  "sample_rate_nominal": 0.005,
+  "first_action_source_row_counts": {
+    "answer": 29395,
+    "hint": 1291,
+    "other_action": 151,
+    "invalid": 8
+  },
+  "nonempty_source_row_counts": {
+    "skill_id": 13008,
+    "problem_id": 30845,
+    "start_time": 30845,
+    "actions": 30845,
+    "correct": 30845,
+    "hint_count": 30845,
+    "attempt_count": 30845
+  },
+  "events_with_multiple_skill_tags": 0,
+  "limitations": [
+    "hash sampling is by source learner id; raw learners and answers are not emitted",
+    "first answer correctness is not established by action parser",
+    "sampled action counts include duplicate skill rows",
+    "no comparisons of intervention outcomes or latent mastery"
+  ]
+}

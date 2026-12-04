@@ -20,6 +20,8 @@ CLAIMS = {"beginner": "never", "intermediate": "rusty", "advanced": "confident"}
 INTEGRATION_CLAIMS = {"beginner": 0.25, "intermediate": 0.55, "advanced": 0.85}
 FORMATS = {"mcq", "msq", "numeric", "short"}
 FSRS_MIN_RECALLS = 2  # At least one observed interval on the skill before using FSRS dates.
+FAST_ELO_DIFFICULTY_WEIGHT = 0.65  # Conservative shrinkage for authored, uncalibrated item difficulties.
+FAST_ELO_STRONG_DIFFICULTY = 6.5  # On the bank's 1–10 scale, the strong check should exceed the reference item.
 
 
 @dataclass(frozen=True)
@@ -66,6 +68,15 @@ class UnifiedLoop:
         self.review = review
         # Integration is the only badge authority. Core still updates ability and skill memory.
         self.cfg = replace(config or Config(), proven_bar=1.0, attempt_evidence=True)
+        self.fast_proof = integration.settings.ACTIVE["proof_rule"] == "trusted_fast_elo"
+        self.proof_calibration = integration.calib
+        if self.fast_proof:
+            # Integration's sign convention is positive for easier items. Preserve measured difficulties.
+            authored = {q: -FAST_ELO_DIFFICULTY_WEIGHT * item_params.to_b(row["difficulty"], self.cfg)
+                        for q, row in graph.items.items()}
+            self.proof_calibration = integration.calib.model_copy(
+                update={"item_difficulty": {**authored, **integration.calib.item_difficulty}},
+            )
         params = item_params.ItemBank(1, dict(calibrated_b or {}), {},
                                       lambda q: item_params.to_b(graph.question(q)[0], self.cfg))
         self.core = Core(graph, self.cfg, weights, params)
@@ -157,10 +168,20 @@ class UnifiedLoop:
         theta = view.theta - self.cfg.forget_theta_beta * (1 - view.recall)
         return belief.p_right(theta, p.a, p.b, p.c, view.var if self.cfg.marginalize_var else 0.0)
 
+    def _item_parameters(self, question_id):
+        if question_id not in self._items:
+            params = item_params.item_params(question_id, *self.graph.question(question_id), self.cfg)
+            self._items[question_id] = replace(params, b=self.core.items.b(question_id))
+        return self._items[question_id]
+
     def predict_prob(self, question: dict, at: datetime) -> float:
         state = self._ability_state(question["skill_id"], at)
-        params = item_params.item_params(question["id"], question["difficulty"], question["format"],
-                                         len(question["options"] or ()), self.cfg)
+        qid = question["id"]
+        if qid in self.graph.items:
+            params = self._item_parameters(qid)
+        else:
+            params = item_params.item_params(qid, question["difficulty"], question["format"],
+                                             len(question["options"] or ()), self.cfg)
         return self._probability(self.core.view(state, at, 1.0), params)
 
     def predict_skill_mastery(self, skill: str, at: datetime) -> float:
@@ -198,10 +219,7 @@ class UnifiedLoop:
         target = 0.85 if intent in {"review", "follow_up"} else 0.75
         ranked = []
         for q in pool:
-            if q not in self._items:
-                self._items[q] = replace(item_params.item_params(q, *self.graph.question(q), self.cfg),
-                                         b=self.core.items.b(q))
-            params = self._items[q]
+            params = self._item_parameters(q)
             # Early diagnostic aims nearer the informative middle, adjusted for chance guessing.
             desired = (1 + params.c) / 2 if intent == "diagnose" else target
             chance = self._probability(view, params)
@@ -247,6 +265,18 @@ class UnifiedLoop:
             return Schedule(at + timedelta(days=interval), "fsrs")
         return Schedule(self.started_at + timedelta(days=proof.next_review_day), "ladder")
 
+    def _proof_evidence(self, offer: Offer, schedule: Schedule | None, at: datetime):
+        if not self.fast_proof:
+            return None
+        qid = offer.question_id
+        unseen = qid not in self.seen
+        # A repeat can settle an actual due review. It cannot help earn a first or replacement badge.
+        due_review = offer.intent == "review" and schedule is not None and schedule.at <= at
+        strong = unseen and self.graph.items[qid]["difficulty"] >= FAST_ELO_STRONG_DIFFICULTY
+        return self.integration.schemas.AssessmentProof(
+            question_id=qid, trust="machine-checked", eligible=unseen or due_review, strong=strong, unseen=unseen,
+        )
+
     def record(self, opportunity_id: str, offer: Offer, closed_at: datetime,
                answers: Iterable[AnswerEvent] = (), *, close_reason: str = "answered",
                hints: Iterable[Hint] = (), revealed_at: datetime | None = None) -> Observation:
@@ -284,11 +314,13 @@ class UnifiedLoop:
             last = answer.at
 
         state = self.states.get(skill)
-        proof = self._proof_state(skill) if answers else self.proof_states.get(skill)
+        scored_answers = () if offer.intent == "calibration" else answers
+        proof = self._proof_state(skill) if scored_answers else self.proof_states.get(skill)
         schedule = self.scheduled.get(skill)
         recalls = self.memory_observations[skill]
-        accepted, weights = False, []
-        for answer in answers:
+        accepted, proof_observed = False, False
+        weights = [0.0] * len(answers) if not scored_answers else []
+        for answer in scored_answers:
             reveal = answer.revealed_at
             if revealed_at is not None and (reveal is None or revealed_at < reveal):
                 reveal = revealed_at
@@ -312,20 +344,25 @@ class UnifiedLoop:
                     timestamp_days=(answer.at - self.started_at).total_seconds() / 86400,
                 )
                 y, weight, _ = code.normalize(event)
-                proof = code.kt.update_skill(code.variant, proof, y, weight, qid, event.timestamp_days, code.calib)
+                evidence = self._proof_evidence(offer, schedule, answer.at)
+                proof = code.kt.update_skill(code.variant, proof, y, weight, qid, event.timestamp_days,
+                                             self.proof_calibration, proof=evidence)
+                proof_observed = True
+                accepted = evidence is None or evidence.eligible
+                if not accepted:
+                    continue
                 if not proof.proficiency_demonstrated:
                     schedule = None
                 elif schedule is None or (schedule.at <= answer.at and
                                           (schedule.scheduler == "ladder" or log["fsrs_review"])):
                     schedule = self._review_schedule(proof, state, recalls, answer.at)
-                accepted = True
             elif (obs.assisted_success and schedule and state.follow_up_at and
                   answer.at < schedule.at < state.follow_up_at):
                 state = replace(state, follow_up_at=schedule.at)
 
         if state is not None:
             self.states[skill] = state
-        if accepted:
+        if proof_observed:
             self.proof_states[skill] = proof
         if schedule is None:
             self.scheduled.pop(skill, None)

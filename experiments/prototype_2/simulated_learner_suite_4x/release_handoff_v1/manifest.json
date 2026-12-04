@@ -1,0 +1,76 @@
+{
+  "checkpoints": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    12
+  ],
+  "environment_sha256": "39ab976cbea1581a862071aab94260a45bd8b599a6de6f9a684c3b477cb8adc3",
+  "files": {
+    "calibration.jsonl.gz": {
+      "rows": 8888,
+      "sha256": "dce1efad5adbd5e8359bb2f65846f952d7d5ffcbd0afb63b03b85ee073503199"
+    },
+    "development.jsonl.gz": {
+      "rows": 1152,
+      "sha256": "771283f4c30d06294997b00a567ae16a196e425521a46f6b764f97a231370bdd"
+    },
+    "evaluation.jsonl.gz": {
+      "rows": 2304,
+      "sha256": "eb4bdca56ef86d12ee8968e2f4466aa4a93f9e8f06f40f3c6406f2e587e4089b"
+    }
+  },
+  "generator_sha256": "d0f01ea7bd3ce1b1408ad909085d7ed1b31ee14d9cea93fe2182bd8d2cf29a6c",
+  "learner_counts": {
+    "development": 160,
+    "evaluation": 320
+  },
+  "quality": {
+    "authored_to_hidden_demand_pearson": 0.03855872481531057,
+    "calibration_accuracy_by_hidden_demand_quarter": {
+      "0": {
+        "accuracy": 0.5906477253509217,
+        "responses": 11826
+      },
+      "1": {
+        "accuracy": 0.41750632291751655,
+        "responses": 98056
+      },
+      "2": {
+        "accuracy": 0.2627917089433251,
+        "responses": 89687
+      },
+      "3": {
+        "accuracy": 0.17698394228531533,
+        "responses": 8594
+      }
+    },
+    "evaluation_format_counts": {
+      "mcq": 9919,
+      "msq": 2099,
+      "numeric": 15604
+    },
+    "evaluation_history_lengths": {
+      "4": 1,
+      "8": 2,
+      "9": 1,
+      "10": 2,
+      "11": 3,
+      "12": 2295
+    },
+    "evaluation_target_coverage": {
+      "cold": 73227,
+      "warm": 74250
+    },
+    "offered_evaluation_practice": 28761
+  },
+  "schema": 1,
+  "seed": 318741,
+  "source_manifest_sha256": "0bdda87d89cbd73e2b5d9bd5a9e801d35793ed697a74d775f4b3bf52b39d17ab"
+}

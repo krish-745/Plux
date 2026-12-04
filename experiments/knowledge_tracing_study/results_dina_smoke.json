@@ -1,0 +1,50 @@
+{
+  "seed": 71,
+  "learners": 2000,
+  "steps": 18,
+  "results": {
+    "dina": {
+      "proofs": 92,
+      "false_proofs": 84,
+      "truly_mastered": 41,
+      "true_proofs": 8,
+      "false_proof_fraction": 0.9130434782608695,
+      "coverage": 0.1951219512195122,
+      "nonmastered": 1959,
+      "false_positive_rate": 0.042879019908116385,
+      "false_proof_wilson_95": [
+        0.8376974325974105,
+        0.9552788110362063
+      ],
+      "coverage_wilson_95": [
+        0.10234437385158025,
+        0.3401358518706343
+      ]
+    },
+    "fixed_4_of_5": {
+      "proofs": 844,
+      "false_proofs": 806,
+      "truly_mastered": 41,
+      "true_proofs": 38,
+      "false_proof_fraction": 0.9549763033175356,
+      "coverage": 0.926829268292683,
+      "nonmastered": 1959,
+      "false_positive_rate": 0.411434405308831,
+      "false_proof_wilson_95": [
+        0.9388059553648768,
+        0.9670237749578775
+      ],
+      "coverage_wilson_95": [
+        0.8057255146228096,
+        0.9748021693660901
+      ]
+    }
+  },
+  "reference": "both skill-specific fresh-item simulated success probabilities >= .6",
+  "limitations": [
+    "synthetic criterion and world are uncalibrated",
+    "DINA slip, guess and threshold are illustrative, not fitted",
+    "different world families need not satisfy DINA local independence",
+    "one fixed path and no policy or real-world mastery claim"
+  ]
+}

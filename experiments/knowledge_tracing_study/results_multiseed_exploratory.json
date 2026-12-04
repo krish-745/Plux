@@ -1,0 +1,187 @@
+{
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "learners_per_seed": 100,
+  "routing": {
+    "fixed": {
+      "mean": 0.4261111111111111,
+      "by_seed": [
+        0.425,
+        0.4033333333333333,
+        0.45
+      ]
+    },
+    "pfa": {
+      "mean": 0.4294444444444444,
+      "by_seed": [
+        0.4383333333333333,
+        0.4066666666666667,
+        0.4433333333333333
+      ]
+    },
+    "lkt_recency": {
+      "mean": 0.4294444444444444,
+      "by_seed": [
+        0.4383333333333333,
+        0.4066666666666667,
+        0.4433333333333333
+      ]
+    },
+    "grid_irt": {
+      "mean": 0.42833333333333334,
+      "by_seed": [
+        0.43666666666666665,
+        0.4033333333333333,
+        0.445
+      ]
+    },
+    "grid_information": {
+      "mean": 0.43222222222222223,
+      "by_seed": [
+        0.44166666666666665,
+        0.4083333333333333,
+        0.44666666666666666
+      ]
+    }
+  },
+  "gates": {
+    "fixed_4_of_5": {
+      "proofs": 168,
+      "false_proofs": 133,
+      "true_proofs": 35,
+      "truly_mastered": 36,
+      "false_proof_fraction": 0.7916666666666666,
+      "coverage": 0.9722222222222222
+    },
+    "streak_4": {
+      "proofs": 116,
+      "false_proofs": 91,
+      "true_proofs": 25,
+      "truly_mastered": 36,
+      "false_proof_fraction": 0.7844827586206896,
+      "coverage": 0.6944444444444444
+    },
+    "grid": {
+      "proofs": 0,
+      "false_proofs": 0,
+      "true_proofs": 0,
+      "truly_mastered": 36,
+      "false_proof_fraction": null,
+      "coverage": 0.0
+    },
+    "elo": {
+      "proofs": 129,
+      "false_proofs": 99,
+      "true_proofs": 30,
+      "truly_mastered": 36,
+      "false_proof_fraction": 0.7674418604651163,
+      "coverage": 0.8333333333333334
+    },
+    "guess_aware_elo": {
+      "proofs": 58,
+      "false_proofs": 39,
+      "true_proofs": 19,
+      "truly_mastered": 36,
+      "false_proof_fraction": 0.6724137931034483,
+      "coverage": 0.5277777777777778
+    },
+    "sprt": {
+      "proofs": 0,
+      "false_proofs": 0,
+      "true_proofs": 0,
+      "truly_mastered": 36,
+      "false_proof_fraction": null,
+      "coverage": 0.0
+    },
+    "mixture_e": {
+      "proofs": 0,
+      "false_proofs": 0,
+      "true_proofs": 0,
+      "truly_mastered": 36,
+      "false_proof_fraction": null,
+      "coverage": 0.0
+    },
+    "beta_binomial": {
+      "proofs": 16,
+      "false_proofs": 10,
+      "true_proofs": 6,
+      "truly_mastered": 36,
+      "false_proof_fraction": 0.625,
+      "coverage": 0.16666666666666666
+    },
+    "wilson": {
+      "proofs": 16,
+      "false_proofs": 10,
+      "true_proofs": 6,
+      "truly_mastered": 36,
+      "false_proof_fraction": 0.625,
+      "coverage": 0.16666666666666666
+    },
+    "hoeffding": {
+      "proofs": 0,
+      "false_proofs": 0,
+      "true_proofs": 0,
+      "truly_mastered": 36,
+      "false_proof_fraction": null,
+      "coverage": 0.0
+    },
+    "bernoulli_e": {
+      "proofs": 1,
+      "false_proofs": 1,
+      "true_proofs": 0,
+      "truly_mastered": 36,
+      "false_proof_fraction": 1.0,
+      "coverage": 0.0
+    },
+    "two_state": {
+      "proofs": 76,
+      "false_proofs": 55,
+      "true_proofs": 21,
+      "truly_mastered": 36,
+      "false_proof_fraction": 0.7236842105263158,
+      "coverage": 0.5833333333333334
+    },
+    "glr": {
+      "proofs": 0,
+      "false_proofs": 0,
+      "true_proofs": 0,
+      "truly_mastered": 36,
+      "false_proof_fraction": null,
+      "coverage": 0.0
+    },
+    "uncertain_grid": {
+      "proofs": 0,
+      "false_proofs": 0,
+      "true_proofs": 0,
+      "truly_mastered": 36,
+      "false_proof_fraction": null,
+      "coverage": 0.0
+    },
+    "parallel_elo": {
+      "proofs": 29,
+      "false_proofs": 19,
+      "true_proofs": 10,
+      "truly_mastered": 36,
+      "false_proof_fraction": 0.6551724137931034,
+      "coverage": 0.2777777777777778
+    },
+    "conservative_elo": {
+      "proofs": 10,
+      "false_proofs": 5,
+      "true_proofs": 5,
+      "truly_mastered": 36,
+      "false_proof_fraction": 0.5,
+      "coverage": 0.1388888888888889
+    }
+  },
+  "limitations": [
+    "exploratory rerun after pilot inspection, not prospective preregistration",
+    "toy worlds are not validated against observed learners",
+    "source cohorts and real-world mastery are not represented",
+    "per-seed observations are correlated within the same world family; no generalization guarantee",
+    "gates use a scenario-specific reference criterion and untuned illustrative thresholds"
+  ]
+}

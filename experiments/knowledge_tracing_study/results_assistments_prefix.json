@@ -1,0 +1,45 @@
+{
+  "source": "ASSISTments 2012-13 archive",
+  "source_rows_read": 100000,
+  "row_limit": 100000,
+  "test_learners": 2459,
+  "excluded_event_counts": {
+    "ineligible_or_missing": 66691
+  },
+  "metrics": {
+    "pfa": {
+      "n": 6629,
+      "brier": 0.09026211927013089,
+      "log_loss": 0.3249528160196201
+    },
+    "lkt_recency": {
+      "n": 6629,
+      "brier": 0.09019215206617048,
+      "log_loss": 0.32466666844356
+    },
+    "grid_irt": {
+      "n": 6629,
+      "brier": 0.2274889673176904,
+      "log_loss": 0.6475846258764493
+    },
+    "fast_elo": {
+      "n": 6629,
+      "brier": 0.22304691244256608,
+      "log_loss": 0.6382813991159952
+    },
+    "bkt": {
+      "n": 6629,
+      "brier": 0.3191715566685501,
+      "log_loss": 0.8314286639019963
+    }
+  },
+  "limitations": [
+    "bounded file prefix, not a representative sample",
+    "filtering on final attempt and hint counts conditions on post-answer behavior and biases this sample; results are diagnostic only",
+    "event eligibility is conservative but first-action and help semantics require audit",
+    "duplicate event rows outside the prefix cannot be detected",
+    "no format-aware guessing; untuned BKT and Elo",
+    "source timestamps have no verified timezone; ordering is within learner only",
+    "observational next-answer accuracy, not a routing or mastery comparison"
+  ]
+}

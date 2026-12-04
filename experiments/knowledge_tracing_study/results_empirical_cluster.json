@@ -1,0 +1,117 @@
+{
+  "kind": "training-learner block bootstrap",
+  "test_learners": 33,
+  "replicates": [
+    {
+      "seed": 11,
+      "events": 1997,
+      "distance": {
+        "score_category_total_variation": 0.054218828242363494,
+        "score_wasserstein": 0.052994344457863274,
+        "learner_wasserstein": {
+          "events_per_learner": {
+            "distance": 9.424242424242419,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "items_per_learner": {
+            "distance": 3.6666666666666665,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "skills_per_learner": {
+            "distance": 0.21212121212121213,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "repeated_item_fraction": {
+            "distance": 0.0381456170005829,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "binary_success_rate_per_learner": {
+            "distance": 0.07198688454718043,
+            "reference_n": 33,
+            "candidate_n": 33
+          }
+        }
+      }
+    },
+    {
+      "seed": 12,
+      "events": 1922,
+      "distance": {
+        "score_category_total_variation": 0.06136122503111544,
+        "score_wasserstein": 0.061373875252494346,
+        "learner_wasserstein": {
+          "events_per_learner": {
+            "distance": 4.303030303030302,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "items_per_learner": {
+            "distance": 1.3333333333333333,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "skills_per_learner": {
+            "distance": 0.0,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "repeated_item_fraction": {
+            "distance": 0.01067464560437789,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "binary_success_rate_per_learner": {
+            "distance": 0.06300336537807825,
+            "reference_n": 33,
+            "candidate_n": 33
+          }
+        }
+      }
+    },
+    {
+      "seed": 13,
+      "events": 1793,
+      "distance": {
+        "score_category_total_variation": 0.04069994422755155,
+        "score_wasserstein": 0.03789721465831174,
+        "learner_wasserstein": {
+          "events_per_learner": {
+            "distance": 7.4848484848484835,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "items_per_learner": {
+            "distance": 3.8484848484848486,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "skills_per_learner": {
+            "distance": 0.5151515151515151,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "repeated_item_fraction": {
+            "distance": 0.02223650343904786,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "binary_success_rate_per_learner": {
+            "distance": 0.060884290386038493,
+            "reference_n": 33,
+            "candidate_n": 33
+          }
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Observed training bags are resampled, not independent synthetic learner behavior.",
+    "Unordered quiz bags cannot establish chronology, retention or intervention effects.",
+    "Outputs are aggregate only; underlying learner bags must not be exported.",
+    "The held-out test was previously inspected, so this is an exploratory sensitivity check."
+  ]
+}

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from collections import defaultdict
+from dataclasses import replace
 from datetime import timedelta
 from pathlib import Path
 
@@ -30,6 +31,7 @@ BANK_DIR = PKG_DIR / "expanded_bank"
 RELEASE_DIR = PKG_DIR / "release"
 BASELINE_DATA_DIR = PKG_DIR / "baseline_1x" / "simulated_learner_data" / "release"
 SCOPE_RELEASE_DIR = PKG_DIR / "release_scope_lessons"
+DURABLE_RELEASE_DIR = PKG_DIR / "release_durable_recall"
 
 
 def _read_jsonl(path: Path) -> list[dict]:
@@ -140,12 +142,18 @@ def test_release_4x_scale_and_full_spec_validation() -> None:
     assert gaps["session_gaps_ge_7_days"] > 0
 
 
-@pytest.mark.parametrize("release_dir", [RELEASE_DIR, SCOPE_RELEASE_DIR], ids=["original", "scope-and-lessons"])
+@pytest.mark.parametrize(
+    "release_dir", [RELEASE_DIR, SCOPE_RELEASE_DIR, DURABLE_RELEASE_DIR],
+    ids=["original", "scope-and-lessons", "durable-recall"],
+)
 def test_multilevel_replay_equivalence_and_online_interface(release_dir: Path) -> None:
     """Replaying events matches L3, L2, and L1 private_reference files to 1e-6."""
     manifest = json.loads((release_dir / "manifest.json").read_text(encoding="utf-8"))
     scoped = "study_model" in manifest
-    bank = QuestionBank(BANK_DIR, release_dir / "skill_scopes.jsonl" if scoped else None)
+    bank = QuestionBank(
+        BANK_DIR, release_dir / "skill_scopes.jsonl" if scoped else None,
+        durable_recall=manifest.get("study_model", {}).get("recall_model") == "durable_recall_v1",
+    )
     cases = _read_jsonl(release_dir / "cases.jsonl")
     sessions = _read_jsonl(release_dir / "sessions.jsonl")
     opportunities = _read_jsonl(release_dir / "opportunities.jsonl")
@@ -275,6 +283,31 @@ def test_scope_and_worked_example_change_learning_without_changing_question_diff
             hints_used=0, max_hint_kind=None, revealed_solution=False, attempts_count=1, had_submission=True,
         )
     assert scoped_practice[skill].conceptual > baseline_practice[skill].conceptual
+
+
+def test_reference_uses_durable_learning_when_activation_has_faded() -> None:
+    path = PKG_DIR / "skill_scopes.jsonl"
+    previous, corrected = QuestionBank(BANK_DIR, path), QuestionBank(BANK_DIR, path, durable_recall=True)
+    _, profiles, cases = _build_cohort(corrected, 8, 8, 777)
+    case = next(c for c in cases if "CSX02" in c.courses)
+    profile = replace(next(p for p in profiles if p.learner_id == case.learner_id),
+                      slip_prob=0.05, scaffolding_dependency=0.07)
+    states = init_skill_states(profile, corrected, case.courses, case.starts_at, case.case_seed)
+    skill = "c_break_continue"
+    for state in states.values():
+        state.conceptual = state.base_conceptual = 0.98
+        state.activation = state.base_activation = 0.0
+        state.misconception = 0.0
+
+    assert reference_mastery_prob(states, profile, previous, skill) < 0.80
+    assert reference_mastery_prob(states, profile, corrected, skill) > 0.85
+    question = next(q for q in corrected.questions if q["skill_id"] == skill and q["split"] == "holdout")
+    before = replace(states[skill])
+    _apply_learning_step(
+        states, profile, corrected, skill, question, case.starts_at, is_assessment=True, outcome_correct=True,
+        hints_used=0, max_hint_kind=None, revealed_solution=False, attempts_count=1, had_submission=True,
+    )
+    assert states[skill] == before
 
 
 @pytest.mark.parametrize("scoped", [False, True], ids=["original", "scope-and-lessons"])

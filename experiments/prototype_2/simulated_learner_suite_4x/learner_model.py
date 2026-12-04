@@ -65,7 +65,7 @@ def fmt_utc(dt: datetime) -> str:
 class QuestionBank:
     """Versioned multi-level KG catalog and question bank loader."""
 
-    def __init__(self, bank_dir: Path, skill_scopes: Path | None = None):
+    def __init__(self, bank_dir: Path, skill_scopes: Path | None = None, *, durable_recall: bool = False):
         self.bank_dir = Path(bank_dir)
         self.skills_path = self.bank_dir / "skills.json"
         self.questions_path = self.bank_dir / "questions.jsonl"
@@ -75,6 +75,7 @@ class QuestionBank:
 
         self.skills: list[dict] = json.loads(self.skills_path.read_text(encoding="utf-8"))
         self.skill_by_id: dict[str, dict] = {s["skill_id"]: s for s in self.skills}
+        self.durable_recall = durable_recall
         self.learning_outcomes: dict[str, tuple[str, ...]] = {}
         if skill_scopes is not None:
             with skill_scopes.open(encoding="utf-8") as source:
@@ -443,6 +444,10 @@ def reference_mastery_prob(
     """True unaided solve probability on a canonical medium (difficulty=5.5) L3 item."""
     st = states[skill_id]
     pre = prereq_readiness(states, bank, skill_id)
+    if bank.durable_recall:
+        strength = _response_strength(st, profile, pre, unassisted=True)
+        demand = _question_demand({"difficulty": 5.5, "format": "numeric", "family": ""}, bank)
+        return _clamp(_solve_chance(strength, demand, st.misconception, profile.slip_prob), 0.01, 0.99)
     strength = 0.78 * st.conceptual + 0.22 * st.activation
     if pre < 0.55:
         strength *= 0.65 + 0.35 * (pre / 0.55)
@@ -501,6 +506,20 @@ def _question_demand(question: dict, bank: QuestionBank) -> float:
     return _clamp(base, 0.08, 0.96)
 
 
+def _response_strength(st, profile, readiness: float, *, unassisted: bool) -> float:
+    # Activation can support retrieval. Its absence cannot remove already acquired conceptual knowledge.
+    strength = st.conceptual + 0.24 * st.activation * (1.0 - st.conceptual)
+    if readiness < 0.55:
+        strength *= 0.62 + 0.38 * readiness / 0.55
+    if unassisted:
+        strength -= 0.25 * profile.scaffolding_dependency
+    return _clamp(strength, 0.02, 0.98)
+
+
+def _solve_chance(strength: float, demand: float, misconception: float, slip: float) -> float:
+    return _sigmoid(5.5 * (strength - demand)) * (1.0 - 0.60 * misconception) * (1.0 - slip)
+
+
 def _apply_learning_step(
     states: dict[str, SkillTrajectoryState],
     profile: LearnerCognitiveProfile,
@@ -518,7 +537,7 @@ def _apply_learning_step(
 ) -> None:
     """Update skill latent state after an opportunity closes."""
     st = states[skill_id]
-    if not had_submission and not revealed_solution:
+    if (bank.durable_recall and is_assessment) or (not had_submission and not revealed_solution):
         return
 
     day_key = at.date().isoformat()
@@ -783,13 +802,15 @@ class SimulatedLearnerEnvironment:
         demand = _question_demand(q, self.bank)
         rng = random.Random(_stable_seed(case_seed, session_id, opportunity_id, question_id, presented_at.isoformat()))
 
-        eff_strength = 0.76 * st.conceptual + 0.24 * st.activation
-        if pre < 0.55:
-            eff_strength *= 0.62 + 0.38 * (pre / 0.55)
-
         unassisted = session_kind == "assessment" or lesson_id is not None
-        if unassisted:
-            eff_strength = _clamp(eff_strength - 0.25 * profile.scaffolding_dependency, 0.02, 0.98)
+        if self.bank.durable_recall:
+            eff_strength = _response_strength(st, profile, pre, unassisted=unassisted)
+        else:
+            eff_strength = 0.76 * st.conceptual + 0.24 * st.activation
+            if pre < 0.55:
+                eff_strength *= 0.62 + 0.38 * (pre / 0.55)
+            if unassisted:
+                eff_strength = _clamp(eff_strength - 0.25 * profile.scaffolding_dependency, 0.02, 0.98)
 
         fatigue = max(0.0, (session_elapsed_ms / 60000.0 - 25.0) / 45.0) * profile.fatigue_sensitivity
         eff_strength = _clamp(eff_strength - 0.18 * fatigue, 0.02, 0.98)
@@ -860,11 +881,10 @@ class SimulatedLearnerEnvironment:
                 return 0.005
             hint_boost = 0.16 if hints_used == 1 else (0.30 if hints_used >= 2 else 0.0)
             retry_boost = 0.12 * (attempt_k - 1)
-            raw_p = _sigmoid(5.5 * ((eff_strength + hint_boost + retry_boost) - demand))
-            if st.misconception > 0.0 and hints_used < 2:
-                raw_p *= 1.0 - 0.60 * st.misconception
             slip = profile.slip_prob * (1.0 if attempt_k == 1 else 0.35)
-            p_true = raw_p * (1.0 - slip)
+            p_true = _solve_chance(
+                eff_strength + hint_boost + retry_boost, demand, st.misconception if hints_used < 2 else 0.0, slip,
+            )
 
             if q["format"] == "mcq":
                 n_left = max(1, len(q["options"]) - len(tried_wrong_responses))

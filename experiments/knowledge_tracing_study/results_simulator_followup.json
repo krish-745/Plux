@@ -1,0 +1,526 @@
+{
+  "status": "exploratory observational comparison; simulator fidelity not validated",
+  "split": "SHA-256 learner partition, 60/20/20 nominal; model fit train, selection development, assessment test",
+  "counts": {
+    "train": {
+      "learners": 122,
+      "events": 7158
+    },
+    "development": {
+      "learners": 31,
+      "events": 1675
+    },
+    "test": {
+      "learners": 33,
+      "events": 2040
+    }
+  },
+  "selection": "lowest mean development score across seeds; equal weight score TV, pair TV, cooccurrence TV, conditional score MAE, uncovered conditional fraction, repeat fraction W1, binary learner success W1; ties by name",
+  "development": {
+    "independent": {
+      "runs": [
+        {
+          "seed": 11,
+          "metrics": {
+            "conditional_score_mae": 0.12056357106018668,
+            "conditional_reference_coverage": 0.9988059701492538,
+            "score_category_tv": 0.014626483948543711,
+            "score_wasserstein": 0.013769362904149332,
+            "learner_wasserstein": {
+              "events_per_learner": {
+                "distance": 4.548387096774196,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "items_per_learner": {
+                "distance": 7.129032258064516,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "skills_per_learner": {
+                "distance": 0.3225806451612903,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "repeated_item_fraction": {
+                "distance": 0.13823237514687253,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "binary_success_rate_per_learner": {
+                "distance": 0.09952454686554467,
+                "reference_n": 31,
+                "candidate_n": 31
+              }
+            },
+            "pair_prevalence_weighted_mae": 0.13406108181037657,
+            "cooccurrence_prevalence_weighted_mae": 0.21279361879160263,
+            "pair_occurrence_coverage": 1.0,
+            "cooccurrence_occurrence_coverage": 1.0,
+            "pair_occurrence_tv": 0.039559230502683826,
+            "cooccurrence_occurrence_tv": 0.052943193432913385,
+            "reference_learners": 31,
+            "generated_learners": 31
+          },
+          "selection_score": 0.066663347258213
+        },
+        {
+          "seed": 12,
+          "metrics": {
+            "conditional_score_mae": 0.1202756411594621,
+            "conditional_reference_coverage": 0.9952238805970149,
+            "score_category_tv": 0.010522667561071081,
+            "score_wasserstein": 0.0036238284234259453,
+            "learner_wasserstein": {
+              "events_per_learner": {
+                "distance": 5.967741935483873,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "items_per_learner": {
+                "distance": 5.387096774193548,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "skills_per_learner": {
+                "distance": 0.3870967741935484,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "repeated_item_fraction": {
+                "distance": 0.12062944003871577,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "binary_success_rate_per_learner": {
+                "distance": 0.08682976212449188,
+                "reference_n": 31,
+                "candidate_n": 31
+              }
+            },
+            "pair_prevalence_weighted_mae": 0.11464082750725706,
+            "cooccurrence_prevalence_weighted_mae": 0.15604838709677418,
+            "pair_occurrence_coverage": 1.0,
+            "cooccurrence_occurrence_coverage": 1.0,
+            "pair_occurrence_tv": 0.035839174187243264,
+            "cooccurrence_occurrence_tv": 0.04574010987544144,
+            "reference_learners": 31,
+            "generated_learners": 31
+          },
+          "selection_score": 0.06065898776420152
+        },
+        {
+          "seed": 13,
+          "metrics": {
+            "conditional_score_mae": 0.13295694717917692,
+            "conditional_reference_coverage": 0.9916417910447761,
+            "score_category_tv": 0.020414823737554322,
+            "score_wasserstein": 0.020592460145677664,
+            "learner_wasserstein": {
+              "events_per_learner": {
+                "distance": 4.612903225806453,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "items_per_learner": {
+                "distance": 6.387096774193548,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "skills_per_learner": {
+                "distance": 0.1935483870967742,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "repeated_item_fraction": {
+                "distance": 0.12060948161814591,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "binary_success_rate_per_learner": {
+                "distance": 0.08622505273018706,
+                "reference_n": 31,
+                "candidate_n": 31
+              }
+            },
+            "pair_prevalence_weighted_mae": 0.1166237376834703,
+            "cooccurrence_prevalence_weighted_mae": 0.19291234639016897,
+            "pair_occurrence_coverage": 1.0,
+            "cooccurrence_occurrence_coverage": 1.0,
+            "pair_occurrence_tv": 0.04388126438094616,
+            "cooccurrence_occurrence_tv": 0.05966913165666381,
+            "reference_learners": 31,
+            "generated_learners": 31
+          },
+          "selection_score": 0.06744498717969973
+        }
+      ],
+      "mean_selection_score": 0.06492244073403808
+    },
+    "structured": {
+      "runs": [
+        {
+          "seed": 11,
+          "metrics": {
+            "conditional_score_mae": 0.11423005964029867,
+            "conditional_reference_coverage": 0.9928358208955224,
+            "score_category_tv": 0.007558588839954951,
+            "score_wasserstein": 0.0060328302343553575,
+            "learner_wasserstein": {
+              "events_per_learner": {
+                "distance": 3.677419354838711,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "items_per_learner": {
+                "distance": 4.999999999999999,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "skills_per_learner": {
+                "distance": 0.16129032258064516,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "repeated_item_fraction": {
+                "distance": 0.11551072266402991,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "binary_success_rate_per_learner": {
+                "distance": 0.024057820344097255,
+                "reference_n": 31,
+                "candidate_n": 31
+              }
+            },
+            "pair_prevalence_weighted_mae": 0.10607547324093382,
+            "cooccurrence_prevalence_weighted_mae": 0.1575164810547875,
+            "pair_occurrence_coverage": 1.0,
+            "cooccurrence_occurrence_coverage": 1.0,
+            "pair_occurrence_tv": 0.0594457166218213,
+            "cooccurrence_occurrence_tv": 0.09707589867316055,
+            "reference_learners": 31,
+            "generated_learners": 31
+          },
+          "selection_score": 0.06072042655540576
+        },
+        {
+          "seed": 12,
+          "metrics": {
+            "conditional_score_mae": 0.1410254296757973,
+            "conditional_reference_coverage": 0.9976119402985074,
+            "score_category_tv": 0.04718748599345612,
+            "score_wasserstein": 0.04724969745865269,
+            "learner_wasserstein": {
+              "events_per_learner": {
+                "distance": 4.451612903225807,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "items_per_learner": {
+                "distance": 5.096774193548387,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "skills_per_learner": {
+                "distance": 0.0,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "repeated_item_fraction": {
+                "distance": 0.13990559336227476,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "binary_success_rate_per_learner": {
+                "distance": 0.05728758602025703,
+                "reference_n": 31,
+                "candidate_n": 31
+              }
+            },
+            "pair_prevalence_weighted_mae": 0.10605503086798317,
+            "cooccurrence_prevalence_weighted_mae": 0.16685467869943674,
+            "pair_occurrence_coverage": 1.0,
+            "cooccurrence_occurrence_coverage": 1.0,
+            "pair_occurrence_tv": 0.066801965848989,
+            "cooccurrence_occurrence_tv": 0.11026291427170909,
+            "reference_learners": 31,
+            "generated_learners": 31
+          },
+          "selection_score": 0.0806941478391394
+        },
+        {
+          "seed": 13,
+          "metrics": {
+            "conditional_score_mae": 0.12658780041165774,
+            "conditional_reference_coverage": 0.9988059701492538,
+            "score_category_tv": 0.05197923426346525,
+            "score_wasserstein": 0.05311170853805505,
+            "learner_wasserstein": {
+              "events_per_learner": {
+                "distance": 3.7096774193548407,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "items_per_learner": {
+                "distance": 6.354838709677418,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "skills_per_learner": {
+                "distance": 0.12903225806451613,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "repeated_item_fraction": {
+                "distance": 0.13938108283892345,
+                "reference_n": 31,
+                "candidate_n": 31
+              },
+              "binary_success_rate_per_learner": {
+                "distance": 0.06972573383427973,
+                "reference_n": 31,
+                "candidate_n": 31
+              }
+            },
+            "pair_prevalence_weighted_mae": 0.1254139580522507,
+            "cooccurrence_prevalence_weighted_mae": 0.19970638120839734,
+            "pair_occurrence_coverage": 1.0,
+            "cooccurrence_occurrence_coverage": 1.0,
+            "pair_occurrence_tv": 0.07879767629196463,
+            "cooccurrence_occurrence_tv": 0.12661090677154221,
+            "reference_learners": 31,
+            "generated_learners": 31
+          },
+          "selection_score": 0.08489663775179704
+        }
+      ],
+      "mean_selection_score": 0.0754370707154474
+    }
+  },
+  "selected_generator": "independent",
+  "test": [
+    {
+      "seed": 100011,
+      "metrics": {
+        "conditional_score_mae": 0.12757241429769361,
+        "conditional_reference_coverage": 0.8823529411764706,
+        "score_category_tv": 0.03593800940803871,
+        "score_wasserstein": 0.03358110940338131,
+        "learner_wasserstein": {
+          "events_per_learner": {
+            "distance": 11.09090909090909,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "items_per_learner": {
+            "distance": 8.696969696969697,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "skills_per_learner": {
+            "distance": 0.21212121212121213,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "repeated_item_fraction": {
+            "distance": 0.143756403168277,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "binary_success_rate_per_learner": {
+            "distance": 0.08959357870864099,
+            "reference_n": 33,
+            "candidate_n": 33
+          }
+        },
+        "pair_prevalence_weighted_mae": 0.15641382629471115,
+        "cooccurrence_prevalence_weighted_mae": 0.25690596018539,
+        "pair_occurrence_coverage": 1.0,
+        "cooccurrence_occurrence_coverage": 1.0,
+        "pair_occurrence_tv": 0.03683746139786978,
+        "cooccurrence_occurrence_tv": 0.052526298970128865,
+        "reference_learners": 33,
+        "generated_learners": 33
+      }
+    },
+    {
+      "seed": 100012,
+      "metrics": {
+        "conditional_score_mae": 0.12415865415561787,
+        "conditional_reference_coverage": 0.8852941176470588,
+        "score_category_tv": 0.04173966884050917,
+        "score_wasserstein": 0.04239463352908731,
+        "learner_wasserstein": {
+          "events_per_learner": {
+            "distance": 8.333333333333332,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "items_per_learner": {
+            "distance": 5.575757575757575,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "skills_per_learner": {
+            "distance": 0.12121212121212122,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "repeated_item_fraction": {
+            "distance": 0.143538783366457,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "binary_success_rate_per_learner": {
+            "distance": 0.09036892121825116,
+            "reference_n": 33,
+            "candidate_n": 33
+          }
+        },
+        "pair_prevalence_weighted_mae": 0.10416129531274172,
+        "cooccurrence_prevalence_weighted_mae": 0.1751652308272536,
+        "pair_occurrence_coverage": 1.0,
+        "cooccurrence_occurrence_coverage": 1.0,
+        "pair_occurrence_tv": 0.030939259861691507,
+        "cooccurrence_occurrence_tv": 0.042482147906714104,
+        "reference_learners": 33,
+        "generated_learners": 33
+      }
+    },
+    {
+      "seed": 100013,
+      "metrics": {
+        "conditional_score_mae": 0.1074456734788401,
+        "conditional_reference_coverage": 0.8833333333333333,
+        "score_category_tv": 0.023839053693766633,
+        "score_wasserstein": 0.022358172184536465,
+        "learner_wasserstein": {
+          "events_per_learner": {
+            "distance": 10.454545454545453,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "items_per_learner": {
+            "distance": 7.454545454545452,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "skills_per_learner": {
+            "distance": 0.30303030303030304,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "repeated_item_fraction": {
+            "distance": 0.145114539749712,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "binary_success_rate_per_learner": {
+            "distance": 0.0802773465292523,
+            "reference_n": 33,
+            "candidate_n": 33
+          }
+        },
+        "pair_prevalence_weighted_mae": 0.13523780058096566,
+        "cooccurrence_prevalence_weighted_mae": 0.21252968086584936,
+        "pair_occurrence_coverage": 1.0,
+        "cooccurrence_occurrence_coverage": 1.0,
+        "pair_occurrence_tv": 0.03156474682282962,
+        "cooccurrence_occurrence_tv": 0.042999840929985635,
+        "reference_learners": 33,
+        "generated_learners": 33
+      }
+    }
+  ],
+  "real_train_vs_development": {
+    "conditional_score_mae": 0.0863634880759041,
+    "conditional_reference_coverage": 1.0,
+    "score_category_tv": 0.0049266659160192156,
+    "score_wasserstein": 0.0020392588607674156,
+    "learner_wasserstein": {
+      "events_per_learner": {
+        "distance": 5.310946589106292,
+        "reference_n": 31,
+        "candidate_n": 122
+      },
+      "items_per_learner": {
+        "distance": 1.0301427815970385,
+        "reference_n": 31,
+        "candidate_n": 122
+      },
+      "skills_per_learner": {
+        "distance": 0.09783183500793233,
+        "reference_n": 31,
+        "candidate_n": 122
+      },
+      "repeated_item_fraction": {
+        "distance": 0.039533786920666024,
+        "reference_n": 31,
+        "candidate_n": 122
+      },
+      "binary_success_rate_per_learner": {
+        "distance": 0.028596748542637645,
+        "reference_n": 31,
+        "candidate_n": 122
+      }
+    },
+    "pair_prevalence_weighted_mae": 0.04003856570949442,
+    "cooccurrence_prevalence_weighted_mae": 0.0503227419669613,
+    "pair_occurrence_coverage": 1.0,
+    "cooccurrence_occurrence_coverage": 1.0,
+    "pair_occurrence_tv": 0.023160639801426956,
+    "cooccurrence_occurrence_tv": 0.029855635264443934,
+    "reference_learners": 31,
+    "generated_learners": 122
+  },
+  "real_train_vs_test": {
+    "conditional_score_mae": 0.08420445050838242,
+    "conditional_reference_coverage": 0.8852941176470588,
+    "score_category_tv": 0.03200655786203835,
+    "score_wasserstein": 0.03152005982610983,
+    "learner_wasserstein": {
+      "events_per_learner": {
+        "distance": 6.158469945355191,
+        "reference_n": 33,
+        "candidate_n": 122
+      },
+      "items_per_learner": {
+        "distance": 2.4063586686537506,
+        "reference_n": 33,
+        "candidate_n": 122
+      },
+      "skills_per_learner": {
+        "distance": 0.14754098360655737,
+        "reference_n": 33,
+        "candidate_n": 122
+      },
+      "repeated_item_fraction": {
+        "distance": 0.020001344417318885,
+        "reference_n": 33,
+        "candidate_n": 122
+      },
+      "binary_success_rate_per_learner": {
+        "distance": 0.046854814397979415,
+        "reference_n": 33,
+        "candidate_n": 122
+      }
+    },
+    "pair_prevalence_weighted_mae": 0.04372528648864628,
+    "cooccurrence_prevalence_weighted_mae": 0.06119635923483641,
+    "pair_occurrence_coverage": 1.0,
+    "cooccurrence_occurrence_coverage": 1.0,
+    "pair_occurrence_tv": 0.020531839770023076,
+    "cooccurrence_occurrence_tv": 0.024216676195469456,
+    "reference_learners": 33,
+    "generated_learners": 122
+  },
+  "limitations": [
+    "No hidden mastery labels enter fitting, selection or evaluation; observed scores are not mastery truth.",
+    "Scores, time order, assistance and item semantics are unverified; bags do not identify learning, forgetting or intervention effects.",
+    "The data and test split were previously inspected; this is not prospective validation or a causal policy evaluation.",
+    "Metrics and selection weights are exploratory, with no validated acceptance thresholds or uncertainty intervals.",
+    "Fitted aggregates and generated records are not guaranteed private; report contains aggregates only."
+  ],
+  "input_sha256": "7aefdfeb3f68614b07b6953bd101d2252b675ba8bc19d159c6664174bf3ec9a3"
+}

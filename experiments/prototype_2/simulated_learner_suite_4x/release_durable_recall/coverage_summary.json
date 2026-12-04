@@ -1,0 +1,245 @@
+{
+  "lesson_coverage": {
+    "completed": 12818,
+    "checks_submitted": 12812,
+    "checks_correct": 8355,
+    "active_ms": 766522139,
+    "skill_counts_by_outcomes": {
+      "1": 56,
+      "2": 76,
+      "3": 28
+    },
+    "lessons_by_outcomes": {
+      "1": 4184,
+      "2": 6278,
+      "3": 2356
+    },
+    "lessons_by_split": {
+      "development": 4312,
+      "evaluation": 8506
+    }
+  },
+  "validation_status": "PASSED",
+  "counts": {
+    "learners_total": 480,
+    "learners_by_split": {
+      "development": 160,
+      "evaluation": 320
+    },
+    "cases_total": 576,
+    "cases_by_split": {
+      "development": 192,
+      "evaluation": 384
+    },
+    "l0_goals": 4,
+    "l1_courses": 8,
+    "l2_topics": 58,
+    "l3_skills": 160,
+    "questions_total": 5760
+  },
+  "row_counts": {
+    "learners.jsonl": 480,
+    "cases.jsonl": 576,
+    "course_entries.jsonl": 1362,
+    "availability.jsonl": 20482,
+    "assessment_assignments.jsonl": 37334,
+    "sessions.jsonl": 20099,
+    "opportunities.jsonl": 249791,
+    "events.jsonl": 395337,
+    "private_reference.jsonl": 158976,
+    "private_reference_l2.jsonl": 58650,
+    "private_reference_l1.jsonl": 8172,
+    "private_learner_profiles.jsonl": 480,
+    "skill_scopes.jsonl": 160,
+    "lessons.jsonl": 12818
+  },
+  "goal_distribution": {
+    "goal_ai_engineer": 128,
+    "goal_gate_cs": 96,
+    "goal_quant": 127,
+    "goal_software_engineer": 129
+  },
+  "archetype_distribution": {
+    "careless_erratic": 32,
+    "fast_exponential": 33,
+    "fragile_crammer": 33,
+    "gradual_power": 33,
+    "guesser_rusher": 32,
+    "hint_dependent_scaffolder": 32,
+    "intermittent_inconsistent": 31,
+    "miscalibrated_overconfident": 31,
+    "miscalibrated_underconfident": 31,
+    "misconception_prone": 31,
+    "prerequisite_gapped": 32,
+    "rusty_returner": 31,
+    "s_curve_aha": 33,
+    "slow_durable": 32,
+    "step_plateau": 33
+  },
+  "course_entries_by_course": {
+    "CSX02": 189,
+    "CSX03": 202,
+    "CSX06": 231,
+    "CSX07": 87,
+    "CSX09": 164,
+    "CSX11": 170,
+    "CSX16": 180,
+    "CSX19": 139
+  },
+  "course_self_reports": {
+    "unknown": 160,
+    "beginner": 456,
+    "intermediate": 480,
+    "advanced": 72,
+    "None": 194
+  },
+  "l2_topic_self_reports": {
+    "unknown": 767,
+    "beginner": 3348,
+    "intermediate": 3180,
+    "advanced": 827,
+    "None": 1653
+  },
+  "bank_item_exercise": {
+    "practice_questions_used": 2880,
+    "practice_questions_total": 2880,
+    "holdout_questions_used": 2880,
+    "holdout_questions_total": 2880
+  },
+  "availability_and_gaps": {
+    "total_availability_windows": 20482,
+    "attended_study_sessions": 17842,
+    "missed_availability_windows": 2640,
+    "session_gaps_ge_5_days": 810,
+    "session_gaps_ge_7_days": 265,
+    "max_inter_session_gap_days": 15.67
+  },
+  "assessment_assignments": {
+    "total": 37334,
+    "by_status": {
+      "answered": 33979,
+      "skipped": 237,
+      "not_covered": 1927,
+      "abandoned": 0,
+      "never_opened": 1191
+    },
+    "by_split": {
+      "development": 12477,
+      "evaluation": 24857
+    },
+    "by_course": {
+      "CSX02": 5876,
+      "CSX03": 5436,
+      "CSX06": 5806,
+      "CSX07": 2639,
+      "CSX09": 4666,
+      "CSX11": 4431,
+      "CSX16": 4759,
+      "CSX19": 3721
+    },
+    "by_band": {
+      "easy": 13757,
+      "medium": 11531,
+      "hard": 12046
+    },
+    "by_format": {
+      "numeric": 15986,
+      "mcq": 16248,
+      "msq": 5100
+    },
+    "by_checkpoint": {
+      "baseline": 7198,
+      "interim": 9636,
+      "final": 12016,
+      "delayed": 8484
+    },
+    "min_assignments_per_skill": 91,
+    "skills_with_zero_assignments": []
+  },
+  "assessment_completed_responses": {
+    "total": 33979,
+    "by_split": {
+      "development": 11314,
+      "evaluation": 22665
+    },
+    "by_course": {
+      "CSX02": 5359,
+      "CSX03": 4899,
+      "CSX06": 5269,
+      "CSX07": 2379,
+      "CSX09": 4267,
+      "CSX11": 4063,
+      "CSX16": 4320,
+      "CSX19": 3423
+    },
+    "by_band": {
+      "easy": 12675,
+      "medium": 10496,
+      "hard": 10808
+    },
+    "by_format": {
+      "numeric": 14542,
+      "mcq": 14846,
+      "msq": 4591
+    },
+    "by_checkpoint": {
+      "baseline": 5631,
+      "interim": 8719,
+      "final": 11768,
+      "delayed": 7861
+    },
+    "min_responses_per_skill": 82,
+    "skills_with_zero_responses": []
+  },
+  "practice_coverage": {
+    "total_opportunities": 213648,
+    "by_split": {
+      "development": 71357,
+      "evaluation": 142291
+    },
+    "by_course": {
+      "CSX02": 33633,
+      "CSX03": 29024,
+      "CSX06": 29706,
+      "CSX07": 17238,
+      "CSX09": 30549,
+      "CSX11": 25013,
+      "CSX16": 25581,
+      "CSX19": 22904
+    },
+    "by_band": {
+      "easy": 51817,
+      "medium": 95658,
+      "hard": 66173
+    },
+    "by_format": {
+      "numeric": 122916,
+      "mcq": 75815,
+      "msq": 14917
+    },
+    "min_opps_per_l2_topic": 537,
+    "l2_topics_with_zero_opps": [],
+    "min_opps_per_skill": 349,
+    "skills_with_zero_opps": [],
+    "behaviors": {
+      "first_attempt_submissions": 212211,
+      "retry_submissions": 84712,
+      "hints_total": 53693,
+      "hints_before_first_attempt": 21059,
+      "hints_between_retries": 32634,
+      "solution_reveals": 10742,
+      "subsequent_presentations": 33847,
+      "missing_active_ms_submissions": 6651,
+      "measured_zero_ms_submissions": 290,
+      "total_per_attempt_ms": 10220619664,
+      "wrong_answers_total": 112630,
+      "repeated_wrong_answers_on_skill_opps": 63373
+    }
+  },
+  "all_submissions_duration_accounting": {
+    "total_submissions": 330902,
+    "missing_active_ms": 6930,
+    "measured_zero_ms": 290,
+    "total_per_attempt_ms": 11408493013
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "archive_sha256": "79430da163205d78a2041e2c77217b0fa2c73b246babd241815f657eba7698c9",
+  "sample_modulus": 50,
+  "source_counts": {
+    "source_rows": 6123270,
+    "sampled_rows": 123519,
+    "excluded_metadata": 70242,
+    "excluded_invalid_time_or_score": 9,
+    "excluded_duplicate_id_rows": 0
+  },
+  "sampled_learners_with_eligible_events": 582,
+  "protocol": {
+    "split": "SHA256 learner split 60/20/20, seed funda-kt-1",
+    "selection": "minimum development log loss; fit on train only; smaller penalty breaks ties",
+    "target": "recorded score == 1, otherwise 0",
+    "population": "eligible original non-open events with item, skill, unique log id, valid start/end and score; repeated item with prior completed event",
+    "features": "existing HLR/time-logistic item history features; multiscale additionally uses log1p success/failure counts on same skill within 1, 7, 30 days and all history, measured from completion to current start",
+    "visibility": "only events with end strictly before current start; gaps use start times",
+    "bootstrap": "test learners resampled with replacement, event-weighted, paired Brier differences versus HLR; fitted models fixed"
+  },
+  "evaluation": {
+    "partitions": {
+      "train": {
+        "learners_with_repeats": 103,
+        "repeat_events": 1753,
+        "score_one_rate": 0.742156303479749
+      },
+      "development": {
+        "learners_with_repeats": 34,
+        "repeat_events": 685,
+        "score_one_rate": 0.7416058394160584
+      },
+      "test": {
+        "learners_with_repeats": 32,
+        "repeat_events": 497,
+        "score_one_rate": 0.7122736418511066
+      }
+    },
+    "selection": {
+      "hlr": {
+        "penalty": 0.01,
+        "dev_log_loss_by_penalty": {
+          "0.0001": 0.8702055563870754,
+          "0.001": 0.8667668290576348,
+          "0.01": 0.8570320600203087,
+          "0.1": 0.8747552549694283,
+          "1.0": 0.9021705027879129
+        },
+        "coefficients": [
+          4.375365408432196,
+          1.0379793094372756,
+          1.5329175246492355,
+          1.6386336909923749
+        ]
+      },
+      "time_logistic": {
+        "penalty": 0.0001,
+        "dev_log_loss_by_penalty": {
+          "0.0001": 0.5156276076408756,
+          "0.001": 0.5156613342605268,
+          "0.01": 0.5172478205008683,
+          "0.1": 0.5354741684281579,
+          "1.0": 0.5638375154676802
+        },
+        "coefficients": [
+          0.5067683561627745,
+          0.5584015306322762,
+          0.03377072571718854,
+          0.8048519818207607,
+          -0.08095452657450614
+        ]
+      },
+      "multiscale": {
+        "penalty": 0.001,
+        "dev_log_loss_by_penalty": {
+          "0.0001": 0.483782402117105,
+          "0.001": 0.48375430086559723,
+          "0.01": 0.48427336533201726,
+          "0.1": 0.49822953891508714,
+          "1.0": 0.5421805469485552
+        },
+        "coefficients": [
+          0.3632970220478545,
+          0.3222423626383015,
+          -0.04994613258209428,
+          0.47148880031809387,
+          0.016698535930244784,
+          0.47022705253466063,
+          -0.05534799249899052,
+          -0.09879774242245742,
+          -0.09106591893493635,
+          0.20613344737788597,
+          -0.10480313915148996,
+          0.312555000603323,
+          -0.5007124622214087
+        ]
+      }
+    },
+    "test_metrics": {
+      "hlr": {
+        "n": 497,
+        "brier": 0.2625710932416446,
+        "log_loss": 1.165020661450949
+      },
+      "time_logistic": {
+        "n": 497,
+        "brier": 0.19734284573378089,
+        "log_loss": 0.5816763146682761
+      },
+      "multiscale": {
+        "n": 497,
+        "brier": 0.17651728489135346,
+        "log_loss": 0.5280483259746404
+      }
+    },
+    "bootstrap": {
+      "draws": 1000,
+      "seed": 31,
+      "intervals": {
+        "hlr": {
+          "brier_95": [
+            0.2057233751389703,
+            0.31068519332236
+          ]
+        },
+        "time_logistic": {
+          "brier_95": [
+            0.16949378590677988,
+            0.2211779629671549
+          ],
+          "brier_difference_vs_hlr": -0.06522824750786374,
+          "paired_difference_95": [
+            -0.0950899856273287,
+            -0.030863634949615366
+          ]
+        },
+        "multiscale": {
+          "brier_95": [
+            0.15129992585484794,
+            0.1974197040802819
+          ],
+          "brier_difference_vs_hlr": -0.08605380835029112,
+          "paired_difference_95": [
+            -0.12061324109547117,
+            -0.04744458255537382
+          ],
+          "brier_difference_vs_time_logistic": -0.020825560842427378,
+          "paired_difference_vs_time_logistic_95": [
+            -0.026590482746228532,
+            -0.014758993389361985
+          ]
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Composite scores below one include partial credit, hints and scoring policy; this is not first-answer accuracy or recall.",
+    "Naive timestamps have unknown timezone and daylight-saving transitions; elapsed times can be distorted. Completion timestamps gate visibility but may be inaccurate.",
+    "Ambiguous duplicate log IDs, missing metadata and invalid timestamps/scores are excluded; sampled learners and repeated items may not represent the population.",
+    "Prior eligible events only: missing or excluded practice is invisible. Repeat selection is observational, not evidence of learning gains or scheduling effects.",
+    "Multiscale is DAS3H-inspired, not a reproduction: shared coefficients and cumulative skill windows, without item/skill fixed effects.",
+    "Bootstrap quantifies test learner sampling variation conditional on the fitted models and development selection, not training or model-selection uncertainty."
+  ]
+}

@@ -605,9 +605,12 @@ def generate_release(
     seed: int = DEFAULT_SEED,
     *,
     skill_scopes: Path | None = None,
+    durable_recall: bool = False,
 ) -> dict:
     """Generate the complete 4x multi-level simulated learner dataset in `out_dir`."""
-    bank = QuestionBank(bank_dir, skill_scopes)
+    if durable_recall and skill_scopes is None:
+        raise ValueError("the durable recall release requires the L3 scope catalog")
+    bank = QuestionBank(bank_dir, skill_scopes, durable_recall=durable_recall)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -960,7 +963,8 @@ def generate_release(
 
     manifest = {
         "schema_version": "1.2.0" if skill_scopes else DATASET_SCHEMA_VERSION,
-        "dataset_id": f"{DATASET_ID}-scope-lessons" if skill_scopes else DATASET_ID,
+        "dataset_id": (f"{DATASET_ID}-durable-recall" if durable_recall
+                       else f"{DATASET_ID}-scope-lessons" if skill_scopes else DATASET_ID),
         "dataset_version": DATASET_VERSION,
         "data_origin": "synthetic",
         "created_at": fmt_utc(datetime.now(timezone.utc)),
@@ -1013,6 +1017,13 @@ def generate_release(
             "lesson": "Timed worked example after first-attempt misses on two distinct questions.",
             "check": "Unseen same-skill practice question from a different family, with no hints or retry.",
         }
+    if durable_recall:
+        manifest["study_model"]["recall_model"] = "durable_recall_v1"
+        manifest["reference_scales"][REFERENCE_SCALE_ID]["description"] = (
+            "Probability of solving a canonical medium fresh numeric question unaided, with no fatigue or guessing, "
+            "using the same response function as the simulator. Temporary activation can boost retrieval. "
+            "An assessment question supplies no instruction."
+        )
     manifest_path = out_dir / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     return manifest
@@ -1026,13 +1037,20 @@ def main() -> None:
     ap.add_argument("--bank-dir", type=Path, default=default_bank)
     ap.add_argument("--out-dir", type=Path)
     ap.add_argument("--skill-scopes", type=Path, help="Opt in to scope-aware learning and worked examples")
+    ap.add_argument("--durable-recall", action="store_true", help="Use the corrected durable and temporary recall model")
     ap.add_argument("--dev-learners", type=int, default=160)
     ap.add_argument("--eval-learners", type=int, default=320)
     ap.add_argument("--seed", type=int, default=DEFAULT_SEED)
     args = ap.parse_args()
-    out_dir = args.out_dir or here / ("release_scope_lessons" if args.skill_scopes else "release")
-    if args.skill_scopes and out_dir.resolve() == (here / "release").resolve():
-        ap.error("write the scope-and-lessons variant to a separate release directory")
+    if args.durable_recall and args.skill_scopes is None:
+        ap.error("--durable-recall requires --skill-scopes")
+    release_name = "release_durable_recall" if args.durable_recall else (
+        "release_scope_lessons" if args.skill_scopes else "release"
+    )
+    out_dir = args.out_dir or here / release_name
+    previous_releases = {"release", "release_scope_lessons"} - {release_name}
+    if out_dir.resolve() in {(here / name).resolve() for name in previous_releases}:
+        ap.error("write the variant to a separate release directory")
 
     manifest = generate_release(
         bank_dir=args.bank_dir,
@@ -1041,6 +1059,7 @@ def main() -> None:
         n_eval=args.eval_learners,
         seed=args.seed,
         skill_scopes=args.skill_scopes,
+        durable_recall=args.durable_recall,
     )
     print(json.dumps(manifest["counts"], indent=2))
     print("Files generated:")

@@ -1,0 +1,137 @@
+{
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "learners_per_world_per_seed": 100,
+  "steps": 18,
+  "by_world": {
+    "continuous": {
+      "decision_risk": {
+        "learners": 300,
+        "mastered": 65,
+        "rejected": 300,
+        "checks": 0,
+        "proven": 0,
+        "deferred": 0,
+        "provisional": 0,
+        "true_proofs": 0,
+        "false_proofs": 0,
+        "false_proof_fraction": null,
+        "coverage": 0.0,
+        "mean_checks": 0.0
+      },
+      "curtailment": {
+        "learners": 300,
+        "mastered": 65,
+        "rejected": 252,
+        "checks": 3579,
+        "proven": 48,
+        "true_proofs": 26,
+        "false_proofs": 22,
+        "deferred": 0,
+        "provisional": 0,
+        "false_proof_fraction": 0.4583333333333333,
+        "coverage": 0.4,
+        "mean_checks": 11.93
+      }
+    },
+    "competency": {
+      "decision_risk": {
+        "learners": 300,
+        "mastered": 27,
+        "rejected": 300,
+        "checks": 0,
+        "proven": 0,
+        "deferred": 0,
+        "provisional": 0,
+        "true_proofs": 0,
+        "false_proofs": 0,
+        "false_proof_fraction": null,
+        "coverage": 0.0,
+        "mean_checks": 0.0
+      },
+      "curtailment": {
+        "learners": 300,
+        "mastered": 27,
+        "rejected": 272,
+        "checks": 2852,
+        "proven": 28,
+        "true_proofs": 13,
+        "false_proofs": 15,
+        "deferred": 0,
+        "provisional": 0,
+        "false_proof_fraction": 0.5357142857142857,
+        "coverage": 0.48148148148148145,
+        "mean_checks": 9.506666666666666
+      }
+    },
+    "memorizer": {
+      "decision_risk": {
+        "learners": 300,
+        "mastered": 0,
+        "rejected": 300,
+        "checks": 0,
+        "proven": 0,
+        "deferred": 0,
+        "provisional": 0,
+        "true_proofs": 0,
+        "false_proofs": 0,
+        "false_proof_fraction": null,
+        "coverage": null,
+        "mean_checks": 0.0
+      },
+      "curtailment": {
+        "learners": 300,
+        "mastered": 0,
+        "rejected": 300,
+        "checks": 2049,
+        "proven": 0,
+        "deferred": 0,
+        "provisional": 0,
+        "true_proofs": 0,
+        "false_proofs": 0,
+        "false_proof_fraction": null,
+        "coverage": null,
+        "mean_checks": 6.83
+      }
+    },
+    "no_learning": {
+      "decision_risk": {
+        "learners": 300,
+        "mastered": 57,
+        "rejected": 300,
+        "checks": 0,
+        "proven": 0,
+        "deferred": 0,
+        "provisional": 0,
+        "true_proofs": 0,
+        "false_proofs": 0,
+        "false_proof_fraction": null,
+        "coverage": 0.0,
+        "mean_checks": 0.0
+      },
+      "curtailment": {
+        "learners": 300,
+        "mastered": 57,
+        "rejected": 252,
+        "checks": 3670,
+        "proven": 48,
+        "true_proofs": 19,
+        "false_proofs": 29,
+        "deferred": 0,
+        "provisional": 0,
+        "false_proof_fraction": 0.6041666666666666,
+        "coverage": 0.3333333333333333,
+        "mean_checks": 12.233333333333333
+      }
+    }
+  },
+  "limitations": [
+    "Frozen-bank, same-path, uncalibrated toy observations; no real-world guarantees.",
+    "Fixed decision costs and posterior parameters are illustrative, not independently tuned.",
+    "Reference uses an arbitrary synthetic 0.6 success threshold and no practice during checks.",
+    "Rejected and deferred decisions stop evidence collection; no adaptive intervention is measured."
+  ]
+}

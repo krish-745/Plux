@@ -63,16 +63,20 @@ def sec(ms: int | None) -> float | None:
 
 
 class Release4x:
-    def __init__(self) -> None:
-        self.manifest = json.loads((RELEASE_DIR / "manifest.json").read_text(encoding="utf-8"))
+    def __init__(self, release_dir: Path = RELEASE_DIR, *, timeline_dir: Path | None = None) -> None:
+        self.manifest = json.loads((release_dir / "manifest.json").read_text(encoding="utf-8"))
         for fname, meta in self.manifest["files"].items():
-            if digest(RELEASE_DIR / fname) != meta["sha256"]:
+            if digest(release_dir / fname) != meta["sha256"]:
                 raise ValueError(f"Release file changed: {fname}")
         for fname, meta in self.manifest["reference_files"].items():
             if digest(BANK_DIR / fname) != meta["sha256"]:
                 raise ValueError(f"Bank file changed: {fname}")
 
-        self.bank = QuestionBank(BANK_DIR)
+        scope = release_dir / "skill_scopes.jsonl" if "study_model" in self.manifest else None
+        self.bank = QuestionBank(
+            BANK_DIR, scope,
+            durable_recall=self.manifest.get("study_model", {}).get("recall_model") == "durable_recall_v1",
+        )
         self.graph = LabGraph(
             self.bank.skills,
             [
@@ -86,20 +90,30 @@ class Release4x:
             self.bank, counts["development"], counts["evaluation"], self.manifest["generator_seed"]
         )
         self.learners = {row["learner_id"]: row["split"] for row in learners}
-        self.cases = {row["case_id"]: row for row in read_jsonl(RELEASE_DIR / "cases.jsonl")}
-        self.entries = group(read_jsonl(RELEASE_DIR / "course_entries.jsonl"), "case_id")
+        self.cases = {row["case_id"]: row for row in read_jsonl(release_dir / "cases.jsonl")}
+        self.entries = group(read_jsonl(release_dir / "course_entries.jsonl"), "case_id")
         by_learner = {p.learner_id: p for p in profiles}
         self.env = SimulatedLearnerEnvironment(
             self.bank,
             {c.case_id: (by_learner[c.learner_id], c.starts_at, c.courses, c.case_seed) for c in cases},
         )
-        self.windows = {w["window_id"]: w for w in read_jsonl(RELEASE_DIR / "availability.jsonl")}
-        self.assignments = group(read_jsonl(RELEASE_DIR / "assessment_assignments.jsonl"), "case_id")
-        sessions = {s["session_id"]: s for s in read_jsonl(RELEASE_DIR / "sessions.jsonl")}
+        self.windows = {w["window_id"]: w for w in read_jsonl(release_dir / "availability.jsonl")}
+        self.assignments = group(read_jsonl(release_dir / "assessment_assignments.jsonl"), "case_id")
+        timeline = timeline_dir or release_dir
+        if timeline != release_dir:
+            original = json.loads((timeline / "manifest.json").read_text(encoding="utf-8"))
+            for name in ("learners.jsonl", "cases.jsonl", "course_entries.jsonl", "availability.jsonl",
+                         "assessment_assignments.jsonl", "private_learner_profiles.jsonl"):
+                if original["files"][name]["sha256"] != self.manifest["files"][name]["sha256"]:
+                    raise ValueError(f"Timeline cannot be reused: {name} differs")
+            for name in ("sessions.jsonl", "opportunities.jsonl", "events.jsonl"):
+                if digest(timeline / name) != original["files"][name]["sha256"]:
+                    raise ValueError(f"Timeline file changed: {name}")
+        sessions = {s["session_id"]: s for s in read_jsonl(timeline / "sessions.jsonl")}
         self.study = group((s for s in sessions.values() if s["kind"] == "study"), "case_id")
         self.assessment_offers = {}
         dev_opps = {}
-        for o in read_jsonl(RELEASE_DIR / "opportunities.jsonl"):
+        for o in read_jsonl(timeline / "opportunities.jsonl"):
             s = sessions[o["session_id"]]
             if s["kind"] == "assessment":
                 self.assessment_offers[o["assignment_id"]] = o
@@ -108,7 +122,7 @@ class Release4x:
 
         timings = defaultdict(list)
         helped = set()
-        for e in read_jsonl(RELEASE_DIR / "events.jsonl"):
+        for e in read_jsonl(timeline / "events.jsonl"):
             oid = e["opportunity_id"]
             if oid not in dev_opps:
                 continue
@@ -353,6 +367,16 @@ class Episode4x:
                 return s, qid, review
         return None
 
+    def study_offer(self, session, at, remaining_ms, used, reviewed, week):
+        """An opportunity to use a shared activity policy before asking the engine for its pick."""
+        return self.select(at, used, reviewed, week), at, None
+
+    def after_study_answer(self, skill, generated):
+        """Hook for benchmarks that need to observe the grade and measure evidence at first proof."""
+
+    def before_study_answer(self, skill, reference):
+        """Hook for observing the evaluator's skill estimate immediately before a question."""
+
     def study(self, session):
         window = self.release.windows[session["window_id"]]
         start = cursor = parse_utc(session["started_at"])
@@ -366,12 +390,14 @@ class Episode4x:
             if remaining < 20_000:
                 break
             self.enter_courses(cursor)
-            offer = self.select(cursor, used, reviewed, week)
+            offer, cursor, lesson_id = self.study_offer(session, cursor, remaining, used, reviewed, week)
             if offer is None:
                 break
+            remaining = int((end - cursor).total_seconds() * 1000)
             skill, qid, review = offer
             advance_decay(self.states, self.profile, cursor, skill_ids=[skill, *self.skills[skill]["prerequisites"]])
             truth_before = reference_mastery_prob(self.states, self.profile, self.release.bank, skill)
+            self.before_study_answer(skill, truth_before)
             gen = self.release.env.present_question(
                 self.case_id,
                 session["session_id"],
@@ -386,6 +412,7 @@ class Episode4x:
                 assignment_id=None,
                 session_elapsed_ms=int((cursor - start).total_seconds() * 1000),
                 precomputed_states=self.states,
+                lesson_id=lesson_id,
             )
             self.counts["presentations"] += 1
             self.counts["due_presentations"] += review
@@ -404,6 +431,7 @@ class Episode4x:
             elapsed = int(round((gen.closed_at - cursor).total_seconds() * 1000))
             self.study_ms[skill] += elapsed
             self.counts["engine_events"] += self.arm.grade(skill, gen, self.release.expected[qid])
+            self.after_study_answer(skill, gen)
             if self.arm.proven(skill) and skill not in self.first_proven:
                 self.first_proven[skill] = {
                     "truth": truth_before,

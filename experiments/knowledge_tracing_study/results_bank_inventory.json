@@ -1,0 +1,44 @@
+{
+  "question_files": 6,
+  "file_sha256": {
+    "common/kg_questions.json": "702c2850685e64a4a55d661715d5fc32a1c4e269c188f637b1ee40b00387f893",
+    "cs/kg_questions.json": "bae31681a6d2c1ac7f75208014a77b494b10c84ea31b089e2814b39072d1cafe",
+    "design/kg_questions.json": "4e05afc1f67adf73eac8aa5ca56c7aef021d73d4b8a0298dec8a4d963244b1f7",
+    "econ/kg_questions.json": "d902fdb6d70d1c9bd12335f975ddc1ddf785cf9511d917f9734103ddc3a18449",
+    "founder/kg_questions.json": "285122896c59d2906c222d4a7f96c6e6548662e7c8eda42e53f2c22014581829",
+    "me/kg_questions.json": "5baf22d9c340ef44c473fa129aacaaefc69487d69a5dd132a1b1bbe7a5c6a0bd"
+  },
+  "question_rows": 16770,
+  "unique_question_ids": 16770,
+  "missing_ids": 0,
+  "duplicate_id_rows": 0,
+  "difficulty_values": {
+    "1": 1184,
+    "10": 1261,
+    "2": 1348,
+    "3": 4161,
+    "4": 1238,
+    "5": 1662,
+    "6": 1627,
+    "7": 982,
+    "8": 1848,
+    "9": 872,
+    "None": 587
+  },
+  "numeric_1_to_10_difficulty_rows": 16183,
+  "format_counts": {
+    "None": 587,
+    "code": 147,
+    "long": 766,
+    "mcq": 4420,
+    "msq": 44,
+    "numeric": 8912,
+    "proof": 241,
+    "short": 1653
+  },
+  "limitations": [
+    "static local cache only; active database seeds and calibration versions not inspected",
+    "valid authored scores are uncalibrated labels; no real response difficulty inferred",
+    "bank version and question-family semantics require separate validation"
+  ]
+}

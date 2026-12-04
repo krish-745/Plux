@@ -1,0 +1,54 @@
+{
+  "split": "independent deterministic learner and global item hashes; train/train vs test/test",
+  "training_observations": 3915,
+  "training_items": 41,
+  "training_learners": 122,
+  "test_observations": 392,
+  "test_items": 14,
+  "test_learners": 33,
+  "test_unseen_sequence_observations": 0,
+  "training_sequence_counts": {
+    "1": 594,
+    "10": 196,
+    "2": 640,
+    "3": 686,
+    "4": 654,
+    "5": 655,
+    "6": 59,
+    "7": 96,
+    "8": 221,
+    "9": 114
+  },
+  "global_probability": 0.6262445749297932,
+  "smoothing_strength": 20.0,
+  "metrics": {
+    "neutral": {
+      "n": 392,
+      "brier": 0.25,
+      "log_loss": 0.6931471805599453
+    },
+    "global": {
+      "n": 392,
+      "brier": 0.24725864844938786,
+      "log_loss": 0.6879001858515201
+    },
+    "sequence": {
+      "n": 392,
+      "brier": 0.2556439936251161,
+      "log_loss": 0.7096435151261821
+    }
+  },
+  "excluded": {
+    "partial_score": 637,
+    "tied_order": 949,
+    "repeated_item": 1159
+  },
+  "limitations": [
+    "No question text or content source is supplied; sequence_id is an observed context category, not a verified skill or item feature.",
+    "Response-rate logits are not ability-adjusted item difficulty; selection and learner composition may confound them.",
+    "Only train-learner/train-item labels fit priors; test uses held-out learners and items without updates.",
+    "Sequence metadata at deployment and source ordering, first attempts, assistance and scoring semantics are unverified.",
+    "One fixed split and smoothing strength; observational prediction is not causal validation."
+  ],
+  "dataset_sha256": "7aefdfeb3f68614b07b6953bd101d2252b675ba8bc19d159c6664174bf3ec9a3"
+}

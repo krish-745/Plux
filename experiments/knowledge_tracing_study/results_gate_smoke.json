@@ -1,0 +1,902 @@
+{
+  "seed": 2026,
+  "learners": 300,
+  "max_checks": 24,
+  "reference_probability_cutoff": 0.6,
+  "results": {
+    "fixed_4_of_5": {
+      "proofs": 162,
+      "false_proofs": 126,
+      "truly_mastered": 39,
+      "true_proofs": 36,
+      "questions_to_proof": 1671,
+      "false_proof_fraction": 0.7777777777777778,
+      "coverage": 0.9230769230769231,
+      "mean_checks": 10.314814814814815,
+      "nonmastered": 261,
+      "nonmaster_false_positive_rate": 0.4827586206896552,
+      "false_proof_fraction_wilson_95": [
+        0.7077435063192943,
+        0.8349434709902033
+      ],
+      "nonmaster_false_positive_wilson_95": [
+        0.422826163786612,
+        0.5431912413429478
+      ],
+      "true_coverage_wilson_95": [
+        0.7967892883204503,
+        0.9734926046962203
+      ]
+    },
+    "streak_4": {
+      "proofs": 120,
+      "false_proofs": 88,
+      "truly_mastered": 39,
+      "true_proofs": 32,
+      "questions_to_proof": 1395,
+      "false_proof_fraction": 0.7333333333333333,
+      "coverage": 0.8205128205128205,
+      "mean_checks": 11.625,
+      "nonmastered": 261,
+      "nonmaster_false_positive_rate": 0.3371647509578544,
+      "false_proof_fraction_wilson_95": [
+        0.647875606138524,
+        0.8043154495327476
+      ],
+      "nonmaster_false_positive_wilson_95": [
+        0.2825427107893704,
+        0.39651055987869505
+      ],
+      "true_coverage_wilson_95": [
+        0.6733195433811838,
+        0.9102273452678089
+      ]
+    },
+    "grid": {
+      "proofs": 0,
+      "false_proofs": 0,
+      "truly_mastered": 39,
+      "true_proofs": 0,
+      "questions_to_proof": 0,
+      "false_proof_fraction": null,
+      "coverage": 0.0,
+      "mean_checks": null,
+      "nonmastered": 261,
+      "nonmaster_false_positive_rate": 0.0,
+      "false_proof_fraction_wilson_95": null,
+      "nonmaster_false_positive_wilson_95": [
+        0.0,
+        0.01450474875723635
+      ],
+      "true_coverage_wilson_95": [
+        0.0,
+        0.08966685370757144
+      ]
+    },
+    "elo": {
+      "proofs": 139,
+      "false_proofs": 107,
+      "truly_mastered": 39,
+      "true_proofs": 32,
+      "questions_to_proof": 1438,
+      "false_proof_fraction": 0.7697841726618705,
+      "coverage": 0.8205128205128205,
+      "mean_checks": 10.345323741007194,
+      "nonmastered": 261,
+      "nonmaster_false_positive_rate": 0.4099616858237548,
+      "false_proof_fraction_wilson_95": [
+        0.6931130278329162,
+        0.8319446173297947
+      ],
+      "nonmaster_false_positive_wilson_95": [
+        0.3520198482109413,
+        0.4705154896878713
+      ],
+      "true_coverage_wilson_95": [
+        0.6733195433811838,
+        0.9102273452678089
+      ]
+    },
+    "guess_aware_elo": {
+      "proofs": 71,
+      "false_proofs": 46,
+      "truly_mastered": 39,
+      "true_proofs": 25,
+      "questions_to_proof": 813,
+      "false_proof_fraction": 0.647887323943662,
+      "coverage": 0.6410256410256411,
+      "mean_checks": 11.450704225352112,
+      "nonmastered": 261,
+      "nonmaster_false_positive_rate": 0.17624521072796934,
+      "false_proof_fraction_wilson_95": [
+        0.5318206221160442,
+        0.7487725187834671
+      ],
+      "nonmaster_false_positive_wilson_95": [
+        0.134812104038801,
+        0.2270702811718232
+      ],
+      "true_coverage_wilson_95": [
+        0.4841814855954854,
+        0.7725791454100714
+      ]
+    },
+    "sprt": {
+      "proofs": 0,
+      "false_proofs": 0,
+      "truly_mastered": 39,
+      "true_proofs": 0,
+      "questions_to_proof": 0,
+      "false_proof_fraction": null,
+      "coverage": 0.0,
+      "mean_checks": null,
+      "nonmastered": 261,
+      "nonmaster_false_positive_rate": 0.0,
+      "false_proof_fraction_wilson_95": null,
+      "nonmaster_false_positive_wilson_95": [
+        0.0,
+        0.01450474875723635
+      ],
+      "true_coverage_wilson_95": [
+        0.0,
+        0.08966685370757144
+      ]
+    },
+    "mixture_e": {
+      "proofs": 0,
+      "false_proofs": 0,
+      "truly_mastered": 39,
+      "true_proofs": 0,
+      "questions_to_proof": 0,
+      "false_proof_fraction": null,
+      "coverage": 0.0,
+      "mean_checks": null,
+      "nonmastered": 261,
+      "nonmaster_false_positive_rate": 0.0,
+      "false_proof_fraction_wilson_95": null,
+      "nonmaster_false_positive_wilson_95": [
+        0.0,
+        0.01450474875723635
+      ],
+      "true_coverage_wilson_95": [
+        0.0,
+        0.08966685370757144
+      ]
+    },
+    "beta_binomial": {
+      "proofs": 15,
+      "false_proofs": 9,
+      "truly_mastered": 39,
+      "true_proofs": 6,
+      "questions_to_proof": 133,
+      "false_proof_fraction": 0.6,
+      "coverage": 0.15384615384615385,
+      "mean_checks": 8.866666666666667,
+      "nonmastered": 261,
+      "nonmaster_false_positive_rate": 0.034482758620689655,
+      "false_proof_fraction_wilson_95": [
+        0.357468301206246,
+        0.8017550385865841
+      ],
+      "nonmaster_false_positive_wilson_95": [
+        0.018245644057815504,
+        0.06422429444030107
+      ],
+      "true_coverage_wilson_95": [
+        0.07247472376982099,
+        0.29729463648926696
+      ]
+    },
+    "wilson": {
+      "proofs": 18,
+      "false_proofs": 9,
+      "truly_mastered": 39,
+      "true_proofs": 9,
+      "questions_to_proof": 182,
+      "false_proof_fraction": 0.5,
+      "coverage": 0.23076923076923078,
+      "mean_checks": 10.11111111111111,
+      "nonmastered": 261,
+      "nonmaster_false_positive_rate": 0.034482758620689655,
+      "false_proof_fraction_wilson_95": [
+        0.29031021505169974,
+        0.7096897849483003
+      ],
+      "nonmaster_false_positive_wilson_95": [
+        0.018245644057815504,
+        0.06422429444030107
+      ],
+      "true_coverage_wilson_95": [
+        0.1264580412514285,
+        0.3833625722834177
+      ]
+    },
+    "hoeffding": {
+      "proofs": 0,
+      "false_proofs": 0,
+      "truly_mastered": 39,
+      "true_proofs": 0,
+      "questions_to_proof": 0,
+      "false_proof_fraction": null,
+      "coverage": 0.0,
+      "mean_checks": null,
+      "nonmastered": 261,
+      "nonmaster_false_positive_rate": 0.0,
+      "false_proof_fraction_wilson_95": null,
+      "nonmaster_false_positive_wilson_95": [
+        0.0,
+        0.01450474875723635
+      ],
+      "true_coverage_wilson_95": [
+        0.0,
+        0.08966685370757144
+      ]
+    },
+    "bernoulli_e": {
+      "proofs": 1,
+      "false_proofs": 1,
+      "truly_mastered": 39,
+      "true_proofs": 0,
+      "questions_to_proof": 14,
+      "false_proof_fraction": 1.0,
+      "coverage": 0.0,
+      "mean_checks": 14.0,
+      "nonmastered": 261,
+      "nonmaster_false_positive_rate": 0.0038314176245210726,
+      "false_proof_fraction_wilson_95": [
+        0.20654931437723745,
+        1.0
+      ],
+      "nonmaster_false_positive_wilson_95": [
+        0.000676659768028786,
+        0.02137977673819426
+      ],
+      "true_coverage_wilson_95": [
+        0.0,
+        0.08966685370757144
+      ]
+    },
+    "two_state": {
+      "proofs": 80,
+      "false_proofs": 57,
+      "truly_mastered": 39,
+      "true_proofs": 23,
+      "questions_to_proof": 611,
+      "false_proof_fraction": 0.7125,
+      "coverage": 0.5897435897435898,
+      "mean_checks": 7.6375,
+      "nonmastered": 261,
+      "nonmaster_false_positive_rate": 0.21839080459770116,
+      "false_proof_fraction_wilson_95": [
+        0.6053965378701002,
+        0.8001307570773007
+      ],
+      "nonmaster_false_positive_wilson_95": [
+        0.17254962105400945,
+        0.27240132939546846
+      ],
+      "true_coverage_wilson_95": [
+        0.43418622882896973,
+        0.7292068999927483
+      ]
+    },
+    "glr": {
+      "proofs": 0,
+      "false_proofs": 0,
+      "truly_mastered": 39,
+      "true_proofs": 0,
+      "questions_to_proof": 0,
+      "false_proof_fraction": null,
+      "coverage": 0.0,
+      "mean_checks": null,
+      "nonmastered": 261,
+      "nonmaster_false_positive_rate": 0.0,
+      "false_proof_fraction_wilson_95": null,
+      "nonmaster_false_positive_wilson_95": [
+        0.0,
+        0.01450474875723635
+      ],
+      "true_coverage_wilson_95": [
+        0.0,
+        0.08966685370757144
+      ]
+    },
+    "uncertain_grid": {
+      "proofs": 0,
+      "false_proofs": 0,
+      "truly_mastered": 39,
+      "true_proofs": 0,
+      "questions_to_proof": 0,
+      "false_proof_fraction": null,
+      "coverage": 0.0,
+      "mean_checks": null,
+      "nonmastered": 261,
+      "nonmaster_false_positive_rate": 0.0,
+      "false_proof_fraction_wilson_95": null,
+      "nonmaster_false_positive_wilson_95": [
+        0.0,
+        0.01450474875723635
+      ],
+      "true_coverage_wilson_95": [
+        0.0,
+        0.08966685370757144
+      ]
+    },
+    "parallel_elo": {
+      "proofs": 41,
+      "false_proofs": 27,
+      "truly_mastered": 39,
+      "true_proofs": 14,
+      "questions_to_proof": 532,
+      "false_proof_fraction": 0.6585365853658537,
+      "coverage": 0.358974358974359,
+      "mean_checks": 12.975609756097562,
+      "nonmastered": 261,
+      "nonmaster_false_positive_rate": 0.10344827586206896,
+      "false_proof_fraction_wilson_95": [
+        0.5054983651982969,
+        0.7844119174261515
+      ],
+      "nonmaster_false_positive_wilson_95": [
+        0.0720739933189566,
+        0.1463263246609205
+      ],
+      "true_coverage_wilson_95": [
+        0.22742085458992867,
+        0.5158185144045146
+      ]
+    },
+    "conservative_elo": {
+      "proofs": 6,
+      "false_proofs": 3,
+      "truly_mastered": 39,
+      "true_proofs": 3,
+      "questions_to_proof": 107,
+      "false_proof_fraction": 0.5,
+      "coverage": 0.07692307692307693,
+      "mean_checks": 17.833333333333332,
+      "nonmastered": 261,
+      "nonmaster_false_positive_rate": 0.011494252873563218,
+      "false_proof_fraction_wilson_95": [
+        0.1876163064826506,
+        0.8123836935173494
+      ],
+      "nonmaster_false_positive_wilson_95": [
+        0.0039166391719119235,
+        0.033243172832284514
+      ],
+      "true_coverage_wilson_95": [
+        0.02650739530377974,
+        0.20321071167954996
+      ]
+    }
+  },
+  "by_world_family": {
+    "competency": {
+      "fixed_4_of_5": {
+        "learners": 75,
+        "proofs": 35,
+        "false_proofs": 28,
+        "nonmastered": 66,
+        "mastered": 9,
+        "true_proofs": 7
+      },
+      "streak_4": {
+        "learners": 75,
+        "proofs": 23,
+        "false_proofs": 17,
+        "nonmastered": 66,
+        "mastered": 9,
+        "true_proofs": 6
+      },
+      "grid": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 66,
+        "mastered": 9,
+        "true_proofs": 0
+      },
+      "elo": {
+        "learners": 75,
+        "proofs": 26,
+        "false_proofs": 21,
+        "nonmastered": 66,
+        "mastered": 9,
+        "true_proofs": 5
+      },
+      "guess_aware_elo": {
+        "learners": 75,
+        "proofs": 13,
+        "false_proofs": 9,
+        "nonmastered": 66,
+        "mastered": 9,
+        "true_proofs": 4
+      },
+      "sprt": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 66,
+        "mastered": 9,
+        "true_proofs": 0
+      },
+      "mixture_e": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 66,
+        "mastered": 9,
+        "true_proofs": 0
+      },
+      "beta_binomial": {
+        "learners": 75,
+        "proofs": 6,
+        "false_proofs": 4,
+        "nonmastered": 66,
+        "mastered": 9,
+        "true_proofs": 2
+      },
+      "wilson": {
+        "learners": 75,
+        "proofs": 6,
+        "false_proofs": 4,
+        "nonmastered": 66,
+        "mastered": 9,
+        "true_proofs": 2
+      },
+      "hoeffding": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 66,
+        "mastered": 9,
+        "true_proofs": 0
+      },
+      "bernoulli_e": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 66,
+        "mastered": 9,
+        "true_proofs": 0
+      },
+      "two_state": {
+        "learners": 75,
+        "proofs": 14,
+        "false_proofs": 12,
+        "nonmastered": 66,
+        "mastered": 9,
+        "true_proofs": 2
+      },
+      "glr": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 66,
+        "mastered": 9,
+        "true_proofs": 0
+      },
+      "uncertain_grid": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 66,
+        "mastered": 9,
+        "true_proofs": 0
+      },
+      "parallel_elo": {
+        "learners": 75,
+        "proofs": 9,
+        "false_proofs": 7,
+        "nonmastered": 66,
+        "mastered": 9,
+        "true_proofs": 2
+      },
+      "conservative_elo": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 66,
+        "mastered": 9,
+        "true_proofs": 0
+      }
+    },
+    "continuous": {
+      "fixed_4_of_5": {
+        "learners": 75,
+        "proofs": 57,
+        "false_proofs": 44,
+        "nonmastered": 62,
+        "mastered": 13,
+        "true_proofs": 13
+      },
+      "streak_4": {
+        "learners": 75,
+        "proofs": 45,
+        "false_proofs": 33,
+        "nonmastered": 62,
+        "mastered": 13,
+        "true_proofs": 12
+      },
+      "grid": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 62,
+        "mastered": 13,
+        "true_proofs": 0
+      },
+      "elo": {
+        "learners": 75,
+        "proofs": 52,
+        "false_proofs": 40,
+        "nonmastered": 62,
+        "mastered": 13,
+        "true_proofs": 12
+      },
+      "guess_aware_elo": {
+        "learners": 75,
+        "proofs": 23,
+        "false_proofs": 14,
+        "nonmastered": 62,
+        "mastered": 13,
+        "true_proofs": 9
+      },
+      "sprt": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 62,
+        "mastered": 13,
+        "true_proofs": 0
+      },
+      "mixture_e": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 62,
+        "mastered": 13,
+        "true_proofs": 0
+      },
+      "beta_binomial": {
+        "learners": 75,
+        "proofs": 3,
+        "false_proofs": 2,
+        "nonmastered": 62,
+        "mastered": 13,
+        "true_proofs": 1
+      },
+      "wilson": {
+        "learners": 75,
+        "proofs": 4,
+        "false_proofs": 2,
+        "nonmastered": 62,
+        "mastered": 13,
+        "true_proofs": 2
+      },
+      "hoeffding": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 62,
+        "mastered": 13,
+        "true_proofs": 0
+      },
+      "bernoulli_e": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 62,
+        "mastered": 13,
+        "true_proofs": 0
+      },
+      "two_state": {
+        "learners": 75,
+        "proofs": 28,
+        "false_proofs": 19,
+        "nonmastered": 62,
+        "mastered": 13,
+        "true_proofs": 9
+      },
+      "glr": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 62,
+        "mastered": 13,
+        "true_proofs": 0
+      },
+      "uncertain_grid": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 62,
+        "mastered": 13,
+        "true_proofs": 0
+      },
+      "parallel_elo": {
+        "learners": 75,
+        "proofs": 14,
+        "false_proofs": 11,
+        "nonmastered": 62,
+        "mastered": 13,
+        "true_proofs": 3
+      },
+      "conservative_elo": {
+        "learners": 75,
+        "proofs": 2,
+        "false_proofs": 0,
+        "nonmastered": 62,
+        "mastered": 13,
+        "true_proofs": 2
+      }
+    },
+    "memorizer": {
+      "fixed_4_of_5": {
+        "learners": 75,
+        "proofs": 8,
+        "false_proofs": 8,
+        "nonmastered": 75,
+        "mastered": 0,
+        "true_proofs": 0
+      },
+      "streak_4": {
+        "learners": 75,
+        "proofs": 3,
+        "false_proofs": 3,
+        "nonmastered": 75,
+        "mastered": 0,
+        "true_proofs": 0
+      },
+      "grid": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 75,
+        "mastered": 0,
+        "true_proofs": 0
+      },
+      "elo": {
+        "learners": 75,
+        "proofs": 3,
+        "false_proofs": 3,
+        "nonmastered": 75,
+        "mastered": 0,
+        "true_proofs": 0
+      },
+      "guess_aware_elo": {
+        "learners": 75,
+        "proofs": 1,
+        "false_proofs": 1,
+        "nonmastered": 75,
+        "mastered": 0,
+        "true_proofs": 0
+      },
+      "sprt": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 75,
+        "mastered": 0,
+        "true_proofs": 0
+      },
+      "mixture_e": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 75,
+        "mastered": 0,
+        "true_proofs": 0
+      },
+      "beta_binomial": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 75,
+        "mastered": 0,
+        "true_proofs": 0
+      },
+      "wilson": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 75,
+        "mastered": 0,
+        "true_proofs": 0
+      },
+      "hoeffding": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 75,
+        "mastered": 0,
+        "true_proofs": 0
+      },
+      "bernoulli_e": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 75,
+        "mastered": 0,
+        "true_proofs": 0
+      },
+      "two_state": {
+        "learners": 75,
+        "proofs": 1,
+        "false_proofs": 1,
+        "nonmastered": 75,
+        "mastered": 0,
+        "true_proofs": 0
+      },
+      "glr": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 75,
+        "mastered": 0,
+        "true_proofs": 0
+      },
+      "uncertain_grid": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 75,
+        "mastered": 0,
+        "true_proofs": 0
+      },
+      "parallel_elo": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 75,
+        "mastered": 0,
+        "true_proofs": 0
+      },
+      "conservative_elo": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 75,
+        "mastered": 0,
+        "true_proofs": 0
+      }
+    },
+    "no_learning": {
+      "fixed_4_of_5": {
+        "learners": 75,
+        "proofs": 62,
+        "false_proofs": 46,
+        "nonmastered": 58,
+        "mastered": 17,
+        "true_proofs": 16
+      },
+      "streak_4": {
+        "learners": 75,
+        "proofs": 49,
+        "false_proofs": 35,
+        "nonmastered": 58,
+        "mastered": 17,
+        "true_proofs": 14
+      },
+      "grid": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 58,
+        "mastered": 17,
+        "true_proofs": 0
+      },
+      "elo": {
+        "learners": 75,
+        "proofs": 58,
+        "false_proofs": 43,
+        "nonmastered": 58,
+        "mastered": 17,
+        "true_proofs": 15
+      },
+      "guess_aware_elo": {
+        "learners": 75,
+        "proofs": 34,
+        "false_proofs": 22,
+        "nonmastered": 58,
+        "mastered": 17,
+        "true_proofs": 12
+      },
+      "sprt": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 58,
+        "mastered": 17,
+        "true_proofs": 0
+      },
+      "mixture_e": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 58,
+        "mastered": 17,
+        "true_proofs": 0
+      },
+      "beta_binomial": {
+        "learners": 75,
+        "proofs": 6,
+        "false_proofs": 3,
+        "nonmastered": 58,
+        "mastered": 17,
+        "true_proofs": 3
+      },
+      "wilson": {
+        "learners": 75,
+        "proofs": 8,
+        "false_proofs": 3,
+        "nonmastered": 58,
+        "mastered": 17,
+        "true_proofs": 5
+      },
+      "hoeffding": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 58,
+        "mastered": 17,
+        "true_proofs": 0
+      },
+      "bernoulli_e": {
+        "learners": 75,
+        "proofs": 1,
+        "false_proofs": 1,
+        "nonmastered": 58,
+        "mastered": 17,
+        "true_proofs": 0
+      },
+      "two_state": {
+        "learners": 75,
+        "proofs": 37,
+        "false_proofs": 25,
+        "nonmastered": 58,
+        "mastered": 17,
+        "true_proofs": 12
+      },
+      "glr": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 58,
+        "mastered": 17,
+        "true_proofs": 0
+      },
+      "uncertain_grid": {
+        "learners": 75,
+        "proofs": 0,
+        "false_proofs": 0,
+        "nonmastered": 58,
+        "mastered": 17,
+        "true_proofs": 0
+      },
+      "parallel_elo": {
+        "learners": 75,
+        "proofs": 18,
+        "false_proofs": 9,
+        "nonmastered": 58,
+        "mastered": 17,
+        "true_proofs": 9
+      },
+      "conservative_elo": {
+        "learners": 75,
+        "proofs": 4,
+        "false_proofs": 3,
+        "nonmastered": 58,
+        "mastered": 17,
+        "true_proofs": 1
+      }
+    }
+  },
+  "limitations": [
+    "uncalibrated toy environments; not empirical mastery or Funda proof",
+    "parameters illustrative, no tuning or independent held-out confirmation",
+    "single reference-item criterion may have no truly mastered cases",
+    "common fixed sequence; not a matched-time adaptive policy trial"
+  ]
+}

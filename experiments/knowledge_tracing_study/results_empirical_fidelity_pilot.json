@@ -1,0 +1,102 @@
+{
+  "status": "exploratory descriptive fidelity; no threshold established",
+  "split": "replay.split learner hash; fit exclusively on train; test held out",
+  "seed": 4,
+  "counts": {
+    "train": {
+      "learners": 122,
+      "events": 7158
+    },
+    "test": {
+      "learners": 33,
+      "events": 2040
+    },
+    "synthetic": {
+      "learners": 33,
+      "events": 1785
+    }
+  },
+  "test_vs_synthetic": {
+    "observation_distances": {
+      "score_category_total_variation": 0.036204481792717076,
+      "score_wasserstein": 0.035140056022408966,
+      "learner_wasserstein": {
+        "events_per_learner": {
+          "distance": 8.696969696969695,
+          "reference_n": 33,
+          "candidate_n": 33
+        },
+        "items_per_learner": {
+          "distance": 6.545454545454544,
+          "reference_n": 33,
+          "candidate_n": 33
+        },
+        "skills_per_learner": {
+          "distance": 0.12121212121212122,
+          "reference_n": 33,
+          "candidate_n": 33
+        },
+        "repeated_item_fraction": {
+          "distance": 0.15036303683359845,
+          "reference_n": 33,
+          "candidate_n": 33
+        },
+        "binary_success_rate_per_learner": {
+          "distance": 0.08197953057651225,
+          "reference_n": 33,
+          "candidate_n": 33
+        }
+      }
+    },
+    "exposure_total_variation": 0.14803921568627457,
+    "conditional_score_mean_absolute_error": 0.12583968707635343,
+    "conditional_reference_events_covered": 1806,
+    "conditional_reference_events_total": 2040,
+    "conditional_shared_cells": 112
+  },
+  "test_vs_train": {
+    "observation_distances": {
+      "score_category_total_variation": 0.03200655786203835,
+      "score_wasserstein": 0.03152005982610983,
+      "learner_wasserstein": {
+        "events_per_learner": {
+          "distance": 6.158469945355191,
+          "reference_n": 33,
+          "candidate_n": 122
+        },
+        "items_per_learner": {
+          "distance": 2.4063586686537506,
+          "reference_n": 33,
+          "candidate_n": 122
+        },
+        "skills_per_learner": {
+          "distance": 0.14754098360655737,
+          "reference_n": 33,
+          "candidate_n": 122
+        },
+        "repeated_item_fraction": {
+          "distance": 0.020001344417318885,
+          "reference_n": 33,
+          "candidate_n": 122
+        },
+        "binary_success_rate_per_learner": {
+          "distance": 0.046854814397979415,
+          "reference_n": 33,
+          "candidate_n": 122
+        }
+      }
+    },
+    "exposure_total_variation": 0.13395706983547823,
+    "conditional_score_mean_absolute_error": 0.08420445050838242,
+    "conditional_reference_events_covered": 1806,
+    "conditional_reference_events_total": 2040,
+    "conditional_shared_cells": 112
+  },
+  "limitations": [
+    "Exposure is total item-skill repetitions in an unordered learner bag, not prior exposure or time.",
+    "Item and skill semantics, score meaning, chronology, and assistance are not verified.",
+    "Conditional associations and held-out fidelity do not identify causal learning, forgetting, or intervention effects.",
+    "Synthetic bags sample pair exposures independently and do not reproduce learner-level dependence; sparse cells can be unstable.",
+    "Aggregate comparisons are descriptive, lack uncertainty intervals, and do not establish policy validity."
+  ]
+}

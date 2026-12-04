@@ -1,0 +1,166 @@
+{
+  "status": "exploratory descriptive fidelity; no acceptance threshold",
+  "split": "learner hash: fit train only; development and test compared separately",
+  "seed": 4,
+  "counts": {
+    "train": {
+      "learners": 122,
+      "events": 7158,
+      "synthetic_learners": 122,
+      "synthetic_events": 6628
+    },
+    "development": {
+      "learners": 31,
+      "events": 1675,
+      "synthetic_learners": 31,
+      "synthetic_events": 1615
+    },
+    "test": {
+      "learners": 33,
+      "events": 2040,
+      "synthetic_learners": 33,
+      "synthetic_events": 1689
+    }
+  },
+  "comparisons": {
+    "train": {
+      "observation_distances": {
+        "score_category_total_variation": 0.009361421137821499,
+        "score_wasserstein": 0.006035586451713317,
+        "learner_wasserstein": {
+          "events_per_learner": {
+            "distance": 6.80327868852459,
+            "reference_n": 122,
+            "candidate_n": 122
+          },
+          "items_per_learner": {
+            "distance": 4.081967213114754,
+            "reference_n": 122,
+            "candidate_n": 122
+          },
+          "skills_per_learner": {
+            "distance": 0.12295081967213113,
+            "reference_n": 122,
+            "candidate_n": 122
+          },
+          "repeated_item_fraction": {
+            "distance": 0.13283433555295654,
+            "reference_n": 122,
+            "candidate_n": 122
+          },
+          "binary_success_rate_per_learner": {
+            "distance": 0.032183774268403735,
+            "reference_n": 122,
+            "candidate_n": 122
+          }
+        }
+      },
+      "exposure_total_variation": 0.005713608333194231,
+      "conditional_score_mean_absolute_error": 0.036828451836561374,
+      "conditional_reference_events_covered": 7158,
+      "conditional_reference_events_total": 7158,
+      "conditional_shared_cells": 112,
+      "pair_prevalence_mae": 0.07728337236533957,
+      "pair_reference_cells": 56,
+      "pair_shared_cells": 56,
+      "pair_cooccurrence_prevalence_mae": 0.12728337236533957,
+      "pair_cooccurrence_reference_cells": 1540,
+      "pair_cooccurrence_shared_cells": 1540
+    },
+    "development": {
+      "observation_distances": {
+        "score_category_total_variation": 0.04557090707453446,
+        "score_wasserstein": 0.04460403863037751,
+        "learner_wasserstein": {
+          "events_per_learner": {
+            "distance": 5.03225806451613,
+            "reference_n": 31,
+            "candidate_n": 31
+          },
+          "items_per_learner": {
+            "distance": 4.290322580645161,
+            "reference_n": 31,
+            "candidate_n": 31
+          },
+          "skills_per_learner": {
+            "distance": 0.29032258064516125,
+            "reference_n": 31,
+            "candidate_n": 31
+          },
+          "repeated_item_fraction": {
+            "distance": 0.10496679724250838,
+            "reference_n": 31,
+            "candidate_n": 31
+          },
+          "binary_success_rate_per_learner": {
+            "distance": 0.04788527406605407,
+            "reference_n": 31,
+            "candidate_n": 31
+          }
+        }
+      },
+      "exposure_total_variation": 0.09470542026708562,
+      "conditional_score_mean_absolute_error": 0.11932197808117861,
+      "conditional_reference_events_covered": 1665,
+      "conditional_reference_events_total": 1675,
+      "conditional_shared_cells": 109,
+      "pair_prevalence_mae": 0.0892857142857143,
+      "pair_reference_cells": 56,
+      "pair_shared_cells": 56,
+      "pair_cooccurrence_prevalence_mae": 0.13265605362379557,
+      "pair_cooccurrence_reference_cells": 1540,
+      "pair_cooccurrence_shared_cells": 1540
+    },
+    "test": {
+      "observation_distances": {
+        "score_category_total_variation": 0.018201685647616025,
+        "score_wasserstein": 0.016831574548114094,
+        "learner_wasserstein": {
+          "events_per_learner": {
+            "distance": 11.060606060606059,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "items_per_learner": {
+            "distance": 7.878787878787876,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "skills_per_learner": {
+            "distance": 0.45454545454545453,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "repeated_item_fraction": {
+            "distance": 0.11702167081940364,
+            "reference_n": 33,
+            "candidate_n": 33
+          },
+          "binary_success_rate_per_learner": {
+            "distance": 0.05680956471342469,
+            "reference_n": 33,
+            "candidate_n": 33
+          }
+        }
+      },
+      "exposure_total_variation": 0.11470588235294113,
+      "conditional_score_mean_absolute_error": 0.10699561385399135,
+      "conditional_reference_events_covered": 1802,
+      "conditional_reference_events_total": 2040,
+      "conditional_shared_cells": 110,
+      "pair_prevalence_mae": 0.1406926406926407,
+      "pair_reference_cells": 56,
+      "pair_shared_cells": 56,
+      "pair_cooccurrence_prevalence_mae": 0.21310507674144039,
+      "pair_cooccurrence_reference_cells": 1540,
+      "pair_cooccurrence_shared_cells": 1540
+    }
+  },
+  "limitations": [
+    "Difficulty strata describe observed score bands, not latent mastery or causal difficulty.",
+    "Exposure is total repetitions in an unordered bag; pair dependence is an approximation.",
+    "Sparse aggregates and synthetic outputs can disclose information; no privacy guarantee is made.",
+    "Source score semantics and chronology are unverified; fidelity does not establish causal learning or policy validity.",
+    "Descriptive distances have no uncertainty intervals or established thresholds."
+  ]
+}

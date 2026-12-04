@@ -1,0 +1,52 @@
+{
+  "seed": 19,
+  "learners": 120,
+  "study_actions_each": 16,
+  "practice_action_cost": 1,
+  "common_fresh_assessment_items": 6,
+  "mean_assessment_accuracy": {
+    "fixed": 0.47638888888888886,
+    "pfa": 0.48194444444444445,
+    "lkt_recency": 0.48194444444444445,
+    "grid_irt": 0.47777777777777775,
+    "grid_information": 0.475
+  },
+  "mean_assessment_response_probability": {
+    "fixed": 0.4593819061272431,
+    "pfa": 0.45930887506829776,
+    "lkt_recency": 0.45930887506829776,
+    "grid_irt": 0.4571146570990376,
+    "grid_information": 0.4571090646774202
+  },
+  "paired_difference_vs_fixed": {
+    "pfa": 0.005555555555555555,
+    "lkt_recency": 0.005555555555555555,
+    "grid_irt": 0.0013888888888888883,
+    "grid_information": -0.0013888888888888894
+  },
+  "paired_difference_vs_fixed_bootstrap_95": {
+    "pfa": [
+      -0.006944444444444445,
+      0.019444444444444445
+    ],
+    "lkt_recency": [
+      -0.006944444444444445,
+      0.019444444444444445
+    ],
+    "grid_irt": [
+      -0.01388888888888889,
+      0.016666666666666666
+    ],
+    "grid_information": [
+      -0.0125,
+      0.011111111111111112
+    ]
+  },
+  "limitations": [
+    "uncalibrated synthetic worlds; no real causal or transfer claim",
+    "each action costs one arbitrary unit; no variable question times",
+    "illustrative target .7 and intentionally weak author labels",
+    "no preregistered thresholds or multicourse holdout; bootstrap covers sampled learners only",
+    "proof and review policies are not varied in this isolated practice comparison"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "seed": 4,
+  "learners": 200,
+  "steps": 12,
+  "metrics": {
+    "pfa": {
+      "n": 480,
+      "brier": 0.23531475795036733,
+      "log_loss": 0.6636147193788552
+    },
+    "lkt_recency": {
+      "n": 480,
+      "brier": 0.23606902075024547,
+      "log_loss": 0.6650801531247643
+    },
+    "grid_irt": {
+      "n": 480,
+      "brier": 0.23608546414576256,
+      "log_loss": 0.6656001014502512
+    },
+    "fast_elo": {
+      "n": 480,
+      "brier": 0.23645586550262296,
+      "log_loss": 0.6665201613938199
+    },
+    "bkt": {
+      "n": 480,
+      "brier": 0.386950861995562,
+      "log_loss": 1.107627401800623
+    }
+  },
+  "paired_brier_intervals": {
+    "bkt": {
+      "reference": "grid_irt",
+      "lower_95": 0.1117663056703628,
+      "upper_95": 0.19281314199279304
+    },
+    "fast_elo": {
+      "reference": "grid_irt",
+      "lower_95": -0.0011460690376533448,
+      "upper_95": 0.002013983059075855
+    },
+    "lkt_recency": {
+      "reference": "grid_irt",
+      "lower_95": -0.0031271335020299387,
+      "upper_95": 0.0029364566403153624
+    },
+    "pfa": {
+      "reference": "grid_irt",
+      "lower_95": -0.003590085095808787,
+      "upper_95": 0.001966661365846514
+    }
+  },
+  "limitations": [
+    "hand-specified uncalibrated toy worlds; no real-world fidelity established",
+    "fixed item sequence and unequal item difficulty; no policy comparison",
+    "guess floors and item difficulty use neutral assumptions",
+    "single seed and no held-out world families; not a final benchmark"
+  ]
+}

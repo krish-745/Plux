@@ -1,0 +1,741 @@
+{
+  "source_sha256": "7aefdfeb3f68614b07b6953bd101d2252b675ba8bc19d159c6664174bf3ec9a3",
+  "status": "exploratory fixed-log forecasts",
+  "excluded": {
+    "partial_score": 637,
+    "tied_order": 949,
+    "repeated_item": 1159
+  },
+  "scenarios": {
+    "cold_learner": {
+      "training_events": 5316,
+      "training_items": 56,
+      "training_learners": 122,
+      "parameters": {
+        "pfa": [
+          0.14054471087655196,
+          -1.0253355980044474,
+          0.3737539175028665,
+          -0.40902865414311723
+        ],
+        "lkt": [
+          0.14170361035448695,
+          -1.0242499384419992,
+          0.0975529171796169,
+          -0.14324564699138004,
+          0.16069261499837068
+        ],
+        "time_lkt": [
+          0.07246334032629095,
+          -1.0245856131946327,
+          0.14082049787029105,
+          -0.1866528141744569,
+          0.13702931639169932,
+          0.0,
+          0.06985974625497644
+        ],
+        "bkt_fitted": [
+          0.8207275390624996,
+          0.999,
+          0.38463623046875006
+        ]
+      },
+      "evaluation": {
+        "development": {
+          "learners": 31,
+          "events_by_item_status": {
+            "seen_item": 1324
+          },
+          "metrics": {
+            "bkt_default": {
+              "all": {
+                "n": 1324,
+                "brier": 0.3203383538624565,
+                "log_loss": 0.9199367720354199
+              },
+              "seen_item": {
+                "n": 1324,
+                "brier": 0.3203383538624565,
+                "log_loss": 0.9199367720354199
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            },
+            "bkt_fitted": {
+              "all": {
+                "n": 1324,
+                "brier": 0.2411413335803796,
+                "log_loss": 0.6752992508281185
+              },
+              "seen_item": {
+                "n": 1324,
+                "brier": 0.2411413335803796,
+                "log_loss": 0.6752992508281185
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            },
+            "fast_elo": {
+              "all": {
+                "n": 1324,
+                "brier": 0.20611251875402112,
+                "log_loss": 0.5950557219492394
+              },
+              "seen_item": {
+                "n": 1324,
+                "brier": 0.20611251875402112,
+                "log_loss": 0.5950557219492394
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            },
+            "grid_irt": {
+              "all": {
+                "n": 1324,
+                "brier": 0.20476995100964931,
+                "log_loss": 0.5917577460135401
+              },
+              "seen_item": {
+                "n": 1324,
+                "brier": 0.20476995100964931,
+                "log_loss": 0.5917577460135401
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            },
+            "laplace_v055": {
+              "all": {
+                "n": 1324,
+                "brier": 0.20513168657269315,
+                "log_loss": 0.5927754901509715
+              },
+              "seen_item": {
+                "n": 1324,
+                "brier": 0.20513168657269315,
+                "log_loss": 0.5927754901509715
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            },
+            "laplace_v1": {
+              "all": {
+                "n": 1324,
+                "brier": 0.20494101139964627,
+                "log_loss": 0.5923156322689366
+              },
+              "seen_item": {
+                "n": 1324,
+                "brier": 0.20494101139964627,
+                "log_loss": 0.5923156322689366
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            },
+            "lkt": {
+              "all": {
+                "n": 1324,
+                "brier": 0.2052327822699219,
+                "log_loss": 0.5925667390351164
+              },
+              "seen_item": {
+                "n": 1324,
+                "brier": 0.2052327822699219,
+                "log_loss": 0.5925667390351164
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            },
+            "pfa": {
+              "all": {
+                "n": 1324,
+                "brier": 0.20560366193599214,
+                "log_loss": 0.5936885558926519
+              },
+              "seen_item": {
+                "n": 1324,
+                "brier": 0.20560366193599214,
+                "log_loss": 0.5936885558926519
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            },
+            "time_lkt": {
+              "all": {
+                "n": 1324,
+                "brier": 0.20525674252707693,
+                "log_loss": 0.592641581743916
+              },
+              "seen_item": {
+                "n": 1324,
+                "brier": 0.20525674252707693,
+                "log_loss": 0.592641581743916
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            }
+          }
+        },
+        "test": {
+          "learners": 33,
+          "events_by_item_status": {
+            "seen_item": 1488
+          },
+          "metrics": {
+            "bkt_default": {
+              "all": {
+                "n": 1488,
+                "brier": 0.30703813089309673,
+                "log_loss": 0.882310612473384
+              },
+              "seen_item": {
+                "n": 1488,
+                "brier": 0.30703813089309673,
+                "log_loss": 0.882310612473384
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            },
+            "bkt_fitted": {
+              "all": {
+                "n": 1488,
+                "brier": 0.23628837986204332,
+                "log_loss": 0.66542020580379
+              },
+              "seen_item": {
+                "n": 1488,
+                "brier": 0.23628837986204332,
+                "log_loss": 0.66542020580379
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            },
+            "fast_elo": {
+              "all": {
+                "n": 1488,
+                "brier": 0.20239090722514883,
+                "log_loss": 0.5880103152236027
+              },
+              "seen_item": {
+                "n": 1488,
+                "brier": 0.20239090722514883,
+                "log_loss": 0.5880103152236027
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            },
+            "grid_irt": {
+              "all": {
+                "n": 1488,
+                "brier": 0.2018955778354392,
+                "log_loss": 0.5867080939868743
+              },
+              "seen_item": {
+                "n": 1488,
+                "brier": 0.2018955778354392,
+                "log_loss": 0.5867080939868743
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            },
+            "laplace_v055": {
+              "all": {
+                "n": 1488,
+                "brier": 0.20102620855189063,
+                "log_loss": 0.5846859033029895
+              },
+              "seen_item": {
+                "n": 1488,
+                "brier": 0.20102620855189063,
+                "log_loss": 0.5846859033029895
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            },
+            "laplace_v1": {
+              "all": {
+                "n": 1488,
+                "brier": 0.2018083185761059,
+                "log_loss": 0.5865996418037674
+              },
+              "seen_item": {
+                "n": 1488,
+                "brier": 0.2018083185761059,
+                "log_loss": 0.5865996418037674
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            },
+            "lkt": {
+              "all": {
+                "n": 1488,
+                "brier": 0.19849474189953523,
+                "log_loss": 0.5787552614617519
+              },
+              "seen_item": {
+                "n": 1488,
+                "brier": 0.19849474189953523,
+                "log_loss": 0.5787552614617519
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            },
+            "pfa": {
+              "all": {
+                "n": 1488,
+                "brier": 0.19899313365202925,
+                "log_loss": 0.5800368230245398
+              },
+              "seen_item": {
+                "n": 1488,
+                "brier": 0.19899313365202925,
+                "log_loss": 0.5800368230245398
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            },
+            "time_lkt": {
+              "all": {
+                "n": 1488,
+                "brier": 0.19854872318595193,
+                "log_loss": 0.5788927124210282
+              },
+              "seen_item": {
+                "n": 1488,
+                "brier": 0.19854872318595193,
+                "log_loss": 0.5788927124210282
+              },
+              "unseen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              }
+            }
+          }
+        }
+      },
+      "excluded_cross_partition_events": 0
+    },
+    "heldout_item": {
+      "training_events": 3257,
+      "training_items": 34,
+      "training_learners": 122,
+      "parameters": {
+        "pfa": [
+          0.08212980601112378,
+          -1.0074734705478532,
+          0.28837541404267353,
+          -0.28943220206732095
+        ],
+        "lkt": [
+          0.07748092136001995,
+          -1.00944359530484,
+          0.08680593344038039,
+          -0.07303627618441763,
+          0.13076646851079907
+        ],
+        "time_lkt": [
+          0.03915098262765135,
+          -1.0100687930271801,
+          0.112664866272831,
+          -0.09726799350912273,
+          0.11614166682918567,
+          0.0,
+          0.03648896302573207
+        ],
+        "bkt_fitted": [
+          0.9908701171875001,
+          0.0010000000000000009,
+          0.41896240234375
+        ]
+      },
+      "evaluation": {
+        "development": {
+          "learners": 31,
+          "events_by_item_status": {
+            "unseen_item": 345
+          },
+          "metrics": {
+            "bkt_default": {
+              "all": {
+                "n": 345,
+                "brier": 0.28685057335061737,
+                "log_loss": 0.8017788625237864
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 345,
+                "brier": 0.28685057335061737,
+                "log_loss": 0.8017788625237864
+              }
+            },
+            "bkt_fitted": {
+              "all": {
+                "n": 345,
+                "brier": 0.2364946219378539,
+                "log_loss": 0.6659547451839416
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 345,
+                "brier": 0.2364946219378539,
+                "log_loss": 0.6659547451839416
+              }
+            },
+            "fast_elo": {
+              "all": {
+                "n": 345,
+                "brier": 0.24614058126492433,
+                "log_loss": 0.6852257733600211
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 345,
+                "brier": 0.24614058126492433,
+                "log_loss": 0.6852257733600211
+              }
+            },
+            "grid_irt": {
+              "all": {
+                "n": 345,
+                "brier": 0.2458050411518924,
+                "log_loss": 0.6845903308771122
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 345,
+                "brier": 0.2458050411518924,
+                "log_loss": 0.6845903308771122
+              }
+            },
+            "laplace_v055": {
+              "all": {
+                "n": 345,
+                "brier": 0.24641108711155252,
+                "log_loss": 0.685896412279757
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 345,
+                "brier": 0.24641108711155252,
+                "log_loss": 0.685896412279757
+              }
+            },
+            "laplace_v1": {
+              "all": {
+                "n": 345,
+                "brier": 0.24583297072255839,
+                "log_loss": 0.6846500092575023
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 345,
+                "brier": 0.24583297072255839,
+                "log_loss": 0.6846500092575023
+              }
+            },
+            "lkt": {
+              "all": {
+                "n": 345,
+                "brier": 0.24260393665060376,
+                "log_loss": 0.678266482343153
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 345,
+                "brier": 0.24260393665060376,
+                "log_loss": 0.678266482343153
+              }
+            },
+            "pfa": {
+              "all": {
+                "n": 345,
+                "brier": 0.24248361825027542,
+                "log_loss": 0.678019469006971
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 345,
+                "brier": 0.24248361825027542,
+                "log_loss": 0.678019469006971
+              }
+            },
+            "time_lkt": {
+              "all": {
+                "n": 345,
+                "brier": 0.2426477840936556,
+                "log_loss": 0.6783533478616772
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 345,
+                "brier": 0.2426477840936556,
+                "log_loss": 0.6783533478616772
+              }
+            }
+          }
+        },
+        "test": {
+          "learners": 33,
+          "events_by_item_status": {
+            "unseen_item": 203
+          },
+          "metrics": {
+            "bkt_default": {
+              "all": {
+                "n": 203,
+                "brier": 0.3066672623493525,
+                "log_loss": 0.8387357000343346
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 203,
+                "brier": 0.3066672623493525,
+                "log_loss": 0.8387357000343346
+              }
+            },
+            "bkt_fitted": {
+              "all": {
+                "n": 203,
+                "brier": 0.24424834903378292,
+                "log_loss": 0.6816025645929713
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 203,
+                "brier": 0.24424834903378292,
+                "log_loss": 0.6816025645929713
+              }
+            },
+            "fast_elo": {
+              "all": {
+                "n": 203,
+                "brier": 0.25580093375481866,
+                "log_loss": 0.7055135451764326
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 203,
+                "brier": 0.25580093375481866,
+                "log_loss": 0.7055135451764326
+              }
+            },
+            "grid_irt": {
+              "all": {
+                "n": 203,
+                "brier": 0.2540684995290717,
+                "log_loss": 0.7016371393025522
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 203,
+                "brier": 0.2540684995290717,
+                "log_loss": 0.7016371393025522
+              }
+            },
+            "laplace_v055": {
+              "all": {
+                "n": 203,
+                "brier": 0.2524389957430549,
+                "log_loss": 0.6981328142297213
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 203,
+                "brier": 0.2524389957430549,
+                "log_loss": 0.6981328142297213
+              }
+            },
+            "laplace_v1": {
+              "all": {
+                "n": 203,
+                "brier": 0.25400835906250596,
+                "log_loss": 0.7015053471454221
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 203,
+                "brier": 0.25400835906250596,
+                "log_loss": 0.7015053471454221
+              }
+            },
+            "lkt": {
+              "all": {
+                "n": 203,
+                "brier": 0.24919372369014253,
+                "log_loss": 0.6916095694846661
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 203,
+                "brier": 0.24919372369014253,
+                "log_loss": 0.6916095694846661
+              }
+            },
+            "pfa": {
+              "all": {
+                "n": 203,
+                "brier": 0.249051669139379,
+                "log_loss": 0.6913259060205394
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 203,
+                "brier": 0.249051669139379,
+                "log_loss": 0.6913259060205394
+              }
+            },
+            "time_lkt": {
+              "all": {
+                "n": 203,
+                "brier": 0.24926409041728265,
+                "log_loss": 0.6917515500531516
+              },
+              "seen_item": {
+                "n": 0,
+                "brier": null,
+                "log_loss": null
+              },
+              "unseen_item": {
+                "n": 203,
+                "brier": 0.24926409041728265,
+                "log_loss": 0.6917515500531516
+              }
+            }
+          }
+        }
+      },
+      "excluded_cross_partition_events": 4323
+    }
+  },
+  "cold_course": {
+    "status": "unavailable",
+    "reason": "FORGET-SE course identifiers are not established; sequence_id semantics are unverified"
+  },
+  "limitations": [
+    "Numeric log_id ordering is provisional; timestamps and elapsed time are unknown.",
+    "First independent response, hints, assistance and item format are unknown.",
+    "Repeated items, tied ordering tokens and partial scores are excluded conservatively.",
+    "Unseen item difficulty uses a neutral prior; guessing floor zero is an assumption.",
+    "Models update only after each prediction on the same observed log; no policy or mastery claim.",
+    "Train, development and test learners are disjoint; heldout-item partitions also have disjoint item IDs."
+  ]
+}

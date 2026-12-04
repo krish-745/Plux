@@ -7,6 +7,21 @@ This directory is an isolated **4x multi-level synthetic evaluation suite** conf
 - **`release/`**: Complete `4x` unbiased synthetic learner dataset (`480` learners, `576` cases, `249,961` opportunities, `478,353` events) with L2 `topic_self_reports` in `course_entries.jsonl` and multi-level evaluator ground truth (`private_reference.jsonl`, `private_reference_l2.jsonl`, `private_reference_l1.jsonl`).
 
 - **`release_scope_lessons/`**: Matched variant with L3 learning outcomes, timed instruction, and independent follow-up questions.
+- **`release_durable_recall/`**: The same scope and lesson design with corrected treatment of durable knowledge and assessment.
+
+## Corrected durable recall
+
+The original simulation treated temporary activation as a fixed share of ability. When activation faded, it removed part of the student's ability even if their conceptual knowledge stayed unchanged. With conceptual knowledge at 0.98, zero activation and a 5% slip rate, the old reference gave 79.4% on the canonical skill check. The corrected model gives 88.4% for the same learner and ordinary scaffolding dependence, with prerequisites ready. Temporary activation now provides a bounded boost. The canonical fresh numeric check uses the same success function as the simulator's unaided responses. Test questions record a response without themselves teaching the skill in this release.
+
+The scope factors, question bank, cohorts, course entries, attendance inputs and held-out assignments are available for matched comparisons. The benchmark retains the original attendance and timing estimates. It is still a synthetic model with assumed learning rates.
+
+```bash
+suite=experiments/prototype_2/simulated_learner_suite_4x
+.venv/bin/python -m experiments.prototype_2.simulated_learner_suite_4x.generator --skill-scopes "$suite/skill_scopes.jsonl" --durable-recall
+.venv/bin/python -m experiments.prototype_2.simulated_learner_suite_4x.validate --release-dir "$suite/release_durable_recall"
+```
+
+[Release manifest](release_durable_recall/manifest.json) · [Validation and coverage](release_durable_recall/coverage_summary.json)
 
 ## Skill scope and worked examples
 

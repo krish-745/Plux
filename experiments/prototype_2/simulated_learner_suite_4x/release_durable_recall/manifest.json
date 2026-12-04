@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.2.0",
+  "dataset_id": "funda-independent-learner-benchmark-4x-durable-recall",
+  "dataset_version": "1.0.0",
+  "data_origin": "synthetic",
+  "created_at": "2026-12-03T19:24:18.198Z",
+  "generator_seed": 20261204,
+  "reference_files": {
+    "skills.json": {
+      "path": "../expanded_bank/skills.json",
+      "sha256": "54e2fc962739b18dad3f53666f3a08bc5acb994a22da5696958fdca79e359633"
+    },
+    "questions.jsonl": {
+      "path": "../expanded_bank/questions.jsonl",
+      "sha256": "7eb585e1ccacee5f83711f0f1ed509e81685a89a8a6ea422a5344333378f0314"
+    },
+    "courses.json": {
+      "path": "../expanded_bank/courses.json",
+      "sha256": "e4e19368ba24b2c5a75a31166e0fba9c83a5efa400d34cd6b753598b8f4ceceb"
+    },
+    "topics_l2.json": {
+      "path": "../expanded_bank/topics_l2.json",
+      "sha256": "0b88f96aa1ff094036bdf32fd17817dfd5beb8e7d889163623e7be66c585301a"
+    },
+    "goals.json": {
+      "path": "../expanded_bank/goals.json",
+      "sha256": "6c3d2f4c420b4f0d6549ba9706b4cec1bc75ec455c4d5e96f1d3d11dde34c5a3"
+    }
+  },
+  "files": {
+    "learners.jsonl": {
+      "row_count": 480,
+      "sha256": "bb707378ba8c5ce3801d85432a49d5653cf18a161c79a557e56bbe23152dd470",
+      "access_scope": "shared"
+    },
+    "cases.jsonl": {
+      "row_count": 576,
+      "sha256": "c75bb98c1f79d8bfd7cffd1f31dff329e5afaa3ef6533678501bf12ba77cc0f4",
+      "access_scope": "shared"
+    },
+    "course_entries.jsonl": {
+      "row_count": 1362,
+      "sha256": "9f5b5138118588e25f41d31b133fefce1805115ab1260e5810617efb6f76909b",
+      "access_scope": "shared"
+    },
+    "availability.jsonl": {
+      "row_count": 20482,
+      "sha256": "54006053417b739ea764202b5be5015920eadf3603ab7e96dc04d356ce17bd0c",
+      "access_scope": "shared"
+    },
+    "assessment_assignments.jsonl": {
+      "row_count": 37334,
+      "sha256": "47a6c550cc26aa2cf90eb9bf76e6469accab68da9cc3eb51c5cedbc6608ea5e4",
+      "access_scope": "evaluator_only"
+    },
+    "sessions.jsonl": {
+      "row_count": 20099,
+      "sha256": "6dde7d8dd61d7da265a0a6eb4e8b07c43d1cbb794160100cf639da1e4dbd71ea",
+      "access_scope": "mixed_by_session_kind"
+    },
+    "opportunities.jsonl": {
+      "row_count": 249791,
+      "sha256": "6a28ba3962b01fe6d9a25c8da1bc26202b94d81799061a27d6583a5093b6a1d3",
+      "access_scope": "mixed_by_parent_session"
+    },
+    "events.jsonl": {
+      "row_count": 395337,
+      "sha256": "829ecffd6826f0bb0fcd8ba38c650c17d399f2ad30ee83b1083b6edea056bca1",
+      "access_scope": "mixed_by_parent_session"
+    },
+    "private_reference.jsonl": {
+      "row_count": 158976,
+      "sha256": "871ecdae0239d214ce0eb67ed9586015c23f8f16788f18c70e21e6e2411335ea",
+      "access_scope": "evaluator_only"
+    },
+    "private_reference_l2.jsonl": {
+      "row_count": 58650,
+      "sha256": "2e0bd62c92fda15df3ff0c8f26db4fbdaac972c56453ee427ed956ac5dc32cca",
+      "access_scope": "evaluator_only"
+    },
+    "private_reference_l1.jsonl": {
+      "row_count": 8172,
+      "sha256": "6e29144537d67fc90ca18ec9dfe9382ecfcb829226953c7ff2a4025b7f399fc3",
+      "access_scope": "evaluator_only"
+    },
+    "private_learner_profiles.jsonl": {
+      "row_count": 480,
+      "sha256": "18fb6a6ef27ec8557dc9dc7a05d4402c16dea7c82c41c80ab792b10ae1b59ede",
+      "access_scope": "evaluator_only"
+    },
+    "skill_scopes.jsonl": {
+      "row_count": 160,
+      "sha256": "3881a3f3eed307f367e1f65221a5d20121dac7c734482a9b76934db414744c9b",
+      "access_scope": "shared"
+    },
+    "lessons.jsonl": {
+      "row_count": 12818,
+      "sha256": "2cb9e595effe64fba375a6a0285c6dd8e6b9e13598dc97098d30d57bd490a999",
+      "access_scope": "shared_when_observed"
+    }
+  },
+  "counts": {
+    "learners_total": 480,
+    "learners_by_split": {
+      "development": 160,
+      "evaluation": 320
+    },
+    "cases_total": 576,
+    "cases_by_split": {
+      "development": 192,
+      "evaluation": 384
+    },
+    "l0_goals": 4,
+    "l1_courses": 8,
+    "l2_topics": 58,
+    "l3_skills": 160,
+    "questions_total": 5760
+  },
+  "reference_scales": {
+    "latent_skill_mastery_prob_0_1": {
+      "value_type": "float",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "description": "Probability of solving a canonical medium fresh numeric question unaided, with no fatigue or guessing, using the same response function as the simulator. Temporary activation can boost retrieval. An assessment question supplies no instruction."
+    },
+    "latent_l2_topic_mastery_prob_0_1": {
+      "value_type": "float",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "description": "Independent L2 macro-topic reference mastery combining mean (0.75 weight) and weakest-skill (0.25 weight) L3 latent probabilities across constituent skills in l2_id."
+    },
+    "latent_l1_course_mastery_prob_0_1": {
+      "value_type": "float",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "description": "Independent L1 course-level reference mastery combining mean (0.80 weight) and weakest-topic (0.20 weight) L2 topic masteries across constituent L2 topics in course_id."
+    }
+  },
+  "study_model": {
+    "scope": "One to three catalogued learning outcomes per L3 skill; each scope has a fixed gain multiplier.",
+    "lesson": "Timed worked example after first-attempt misses on two distinct questions.",
+    "check": "Unseen same-skill practice question from a different family, with no hints or retry.",
+    "recall_model": "durable_recall_v1"
+  }
+}

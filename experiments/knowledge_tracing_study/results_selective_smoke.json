@@ -1,0 +1,20 @@
+{
+  "seed": 35,
+  "calibration_learners": 2000,
+  "test_learners": 2000,
+  "selected_threshold": null,
+  "calibration_selected": 0,
+  "calibration_risk_bound": null,
+  "test_proofs": 0,
+  "test_false_proofs": 0,
+  "test_genuine_proofs": 0,
+  "test_true_mastered": 248,
+  "test_false_proof_fraction": null,
+  "test_coverage": 0.0,
+  "limitations": [
+    "uncalibrated toy worlds; no real-world proof risk guarantee",
+    "score is a fixed-check posterior; no adaptive stopping is evaluated",
+    "threshold candidates were specified after earlier pilot results",
+    "scenario reference probability cutoff is illustrative and not expert-defined"
+  ]
+}

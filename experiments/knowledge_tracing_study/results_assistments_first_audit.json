@@ -1,0 +1,38 @@
+{
+  "limitations": [
+    "Dataset identity and provenance of the supplied file are caller assertions; hash identifies the input bytes.",
+    "2009-10 first-action codes use the general ASSISTments glossary; verify they apply to the selected export.",
+    "Only single-row, single-skill, main-problem first actions that are attempts are scored; selection is not representative.",
+    "Zero correctness may reflect help including scaffolding, possibly after an attempt; it is excluded because first-answer correctness is not established.",
+    "Order IDs are documented chronological for 2009-10; missing IDs prevent identifying earlier exposures.",
+    "2012-13 action labels are audited per source row; serialized answer correctness is not verified.",
+    "Offline prediction of observed responses is not a causal policy, learning gain, or mastery comparison."
+  ],
+  "provenance": {
+    "counts": {
+      "action_answer": 5784034,
+      "action_hint": 303120,
+      "action_invalid": 902,
+      "action_other_action": 35214,
+      "answer_outcome_unverified": 5784034,
+      "audit_only_events": 6123270,
+      "eligible_events": 0,
+      "identified_events": 6123270,
+      "multirow_events": 0,
+      "source_rows": 6123270
+    },
+    "csv_member": "2012-2013-data-with-predictions-4-final.csv",
+    "dataset": "2012-13",
+    "dataset_url": "https://sites.google.com/site/assistmentsdata/datasets/2012-13-school-data-with-affect",
+    "field_glossary_url": "https://sites.google.com/site/assistmentsdata/an-explanation-on-how-to-interpret-our-data-sets",
+    "input_filename": "archive (1).zip",
+    "input_sha256": "79430da163205d78a2041e2c77217b0fa2c73b246babd241815f657eba7698c9",
+    "scope": "entire selected CSV member",
+    "version": "real-first-replay-v1"
+  },
+  "replay": {
+    "metrics": {},
+    "status": "not run: first-answer correctness unverified"
+  },
+  "split": "SHA-256 learner split, seed funda-kt-1: 60% train, 20% development, 20% test; development unused"
+}
