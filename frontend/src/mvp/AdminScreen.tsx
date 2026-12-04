@@ -15,6 +15,7 @@ import { AdminClock, EvalLab, JudgePresets, ProofRule, QuestionBank } from './Ad
 import { resetLab } from './evalLab'
 import { BackendStatus, LiveFlags, LiveTag, RecentCalls, resetBackend } from './AdminLive'
 import { liveStudents, type AdminStudents } from './adminApi'
+import { sid } from '@/api/client'
 
 const TABS = [
   { id: 'students', t: 'Students and clock' },
@@ -63,6 +64,9 @@ const STUDENTS: { id: PersonaId; name: string }[] = [
   { id: 'sde', name: 'Riya' },
   { id: 'pm', name: 'Founder sample' }
 ]
+/** A fixture persona drives the sample screens (journey.personaId); a live backend id is a student id (funda.sid). */
+const isPersona = (id: string): id is PersonaId => STUDENTS.some((s) => s.id === id)
+const personaName = () => STUDENTS.find((s) => s.id === journey.personaId)?.name ?? NAMES[journey.personaId] ?? 'The selected student'
 
 type Event = { id: string; t: string; run: () => void }
 const EVENTS = (): Event[] => {
@@ -89,13 +93,15 @@ export default function AdminScreen() {
   useTrack(journey, log)
   const [rows, setRows] = useState(CATALOGUE)
   const [liveStudentData, setLiveStudentData] = useState<AdminStudents | null>(null)
+  const [liveSid, setLiveSid] = useState(() => sid())
   const [edit, setEdit] = useState<Row | null>(null)
   const [saved, setSaved] = useState('')
   const [sure, setSure] = useState(false)
   const tab = useTab()
 
   useEffect(() => {
-    void liveStudents({ students: STUDENTS.map((s) => ({ id: s.id, label: s.name, tag: 'Simulated' })) }).then((result) => setLiveStudentData(result.data))
+    /* Sample personas always show (they drive the sample screens); live students join them when the backend answers. */
+    void liveStudents({ students: [] }).then((result) => setLiveStudentData(result.data))
   }, [])
 
   function save() {
@@ -111,9 +117,20 @@ export default function AdminScreen() {
     setSaved(`Saved. ${plans.length ? `${plans.length} of ${Object.keys(PERSONAS).length} sample plans use ${edit.code}; checked: ${verdict}${plans.includes(journey.personaId) ? ' The selected student has a change card.' : ''}` : `No sample plan uses ${edit.code}, so no plan changed.`}`)
     setEdit(null)
   }
+  /** Select: a fixture persona switches the sample journey; a live student becomes the sid every live screen reads. */
+  function select(id: string) {
+    if (isPersona(id)) {
+      journey.personaId = id
+      return
+    }
+    try { localStorage.setItem('funda.sid', id) } catch { /* storage blocked: the choice lasts for this page */ }
+    setLiveSid(id)
+    toast.success(`${id} is the live student now`, { description: 'Today, Plan and the rest load this student.' })
+  }
+  const selected = (id: string) => (isPersona(id) ? journey.personaId === id : liveSid === id)
   function fire(e: Event) {
     e.run()
-    toast.success(`${e.t} injected on ${dayLabel(log.today)}`, { description: `${STUDENTS.find((s) => s.id === journey.personaId)!.name} has a new change card.`, action: { label: 'See it', onAction: () => (location.hash = 'today') } })
+    toast.success(`${e.t} injected on ${dayLabel(log.today)}`, { description: `${personaName()} has a new change card.`, action: { label: 'See it', onAction: () => (location.hash = 'today') } })
   }
   const flagged = [...log.flags, ...log.objections, ...log.corrections, ...log.memories].sort((a, b) => b.day - a.day)
 
@@ -165,17 +182,18 @@ export default function AdminScreen() {
             </tr>
           </thead>
           <tbody>
-            {(liveStudentData?.students ?? STUDENTS.map((s) => ({ id: s.id, label: s.name }))).map((s) => (
-              <tr key={s.id} className={cx({ on: journey.personaId === s.id })}>
-                <td>{s.label}</td>
-                <td>{NAMES[s.id as PersonaId] ?? s.label}</td>
-                <td>{journey.personaId === s.id ? `${readiness()}%` : '—'}</td>
-                <td>{log.changes.filter((c) => c.persona === s.id).length}</td>
+            {[...STUDENTS.map((s) => ({ id: s.id as string, label: s.name })), ...(liveStudentData?.students ?? []).filter((s) => !isPersona(s.id))].map((s) => (
+              <tr key={s.id} className={cx({ on: selected(s.id) })}>
+                <td>{isPersona(s.id) ? s.label : s.id}</td>
+                {/* GAP: live rows have one label line (programme · hours · goal) and no readiness or change count; GET /api/admin/students would need goal and readiness fields */}
+                <td>{isPersona(s.id) ? NAMES[s.id] : s.label}</td>
+                <td>{isPersona(s.id) && journey.personaId === s.id ? `${readiness()}%` : '—'}</td>
+                <td>{isPersona(s.id) ? log.changes.filter((c) => c.persona === s.id).length : '—'}</td>
                 <td>
-                  {journey.personaId === s.id ? (
+                  {selected(s.id) ? (
                     <span className="mv-tag">Selected</span>
                   ) : (
-                    <button className="pill small" onClick={() => (journey.personaId = s.id as PersonaId)}>
+                    <button className="pill small" onClick={() => select(s.id)}>
                       Select
                     </button>
                   )}
@@ -185,7 +203,7 @@ export default function AdminScreen() {
           </tbody>
         </table>
         <details className="mv-ev">
-          <summary>Plan history for {STUDENTS.find((s) => s.id === journey.personaId)!.name}, with reasons</summary>
+          <summary>Plan history for {personaName()}, with reasons</summary>
           <ul>
             {history().map((c) => (
               <li key={c.id}>

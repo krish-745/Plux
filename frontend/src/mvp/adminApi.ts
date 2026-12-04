@@ -2,11 +2,8 @@ import { get, liveOr, post } from '@/api/client'
 
 export interface AdminStudent { id: string; label: string; tag?: string }
 export interface AdminStudents { default?: string; students: AdminStudent[] }
-interface BackendStudent { id: string; name?: string | null; goal?: string; readiness?: { proven_share?: number } }
-export const students = async (): Promise<AdminStudents> => {
-  const rows = await get<BackendStudent[]>('/api/students')
-  return { students: rows.map((row) => ({ id: row.id, label: row.name || row.goal || row.id, tag: 'Onboarded' })) }
-}
+/** GET /api/admin/students: already { default, students: [{ id, label, tag }] }. */
+export const students = () => get<AdminStudents>('/api/admin/students')
 export const status = () => get<Record<string, unknown>>('/api/admin/status')
 export const flags = () => get<Record<string, unknown>>('/api/admin/flags')
 export const feedback = () => get<Record<string, unknown>>('/api/admin/feedback')

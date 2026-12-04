@@ -3,15 +3,18 @@
  * Same origin: next.config.ts rewrites /api/* to the backend (FUNDA_API, default 127.0.0.1:8000). No outside calls.
  */
 
+/** Seeded dev student (matches /api/admin/students default). 'demo' is not a student and 404s. */
+export const DEFAULT_SID = 'S028'
+
 /** The student id: ?sid=… in the URL, else the last one used, else the dev default. GAP: no real sign-in yet. */
 export function sid(): string {
-  if (typeof window === 'undefined') return 'demo'
+  if (typeof window === 'undefined') return DEFAULT_SID
   const fromUrl = new URLSearchParams(window.location.search).get('sid')
   try {
     if (fromUrl) localStorage.setItem('funda.sid', fromUrl)
-    return fromUrl ?? localStorage.getItem('funda.sid') ?? 'demo'
+    return fromUrl ?? localStorage.getItem('funda.sid') ?? DEFAULT_SID
   } catch {
-    return fromUrl ?? 'demo'
+    return fromUrl ?? DEFAULT_SID
   }
 }
 
