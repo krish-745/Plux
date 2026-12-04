@@ -44,9 +44,7 @@
      "id": "traction_limited_acceleration",
      "name": "Traction-limited acceleration",
      "source": "syllabus",
-     "requires": [
-      "dry_friction"
-     ]
+     "requires": []
     }
    ]
   },
@@ -245,9 +243,7 @@
      "id": "quasi_static_rollover_rigid",
      "name": "Quasi-static rollover threshold of a rigid vehicle",
      "source": "syllabus",
-     "requires": [
-      "equilibrium_equations"
-     ]
+     "requires": []
     },
     {
      "id": "quasi_static_rollover_suspended",

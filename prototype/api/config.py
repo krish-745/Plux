@@ -64,7 +64,7 @@ def get_p1_settings() -> P1Settings:
         llm_max_tokens=int(env("LLM_MAX_TOKENS", "700")),
         llm_reasoning_effort=env("LLM_REASONING_EFFORT") or None,
         llm_send_temperature=env("LLM_SEND_TEMPERATURE", "") not in ("", "0", "false", "False"),
-        preset=env("P1_PRESET", "d017"),
+        preset=env("P1_PRESET", "confident"),  # Proof-3 (3 Dec); P1_PRESET=d017 switches back
         # the seed: all 63 synthetic profiles in git (PS section 4 asks for 50 to 100 or more); P1_STUDENTS narrows it
         students=tuple(s for s in env("P1_STUDENTS", "").split(",") if s),
         students_dir=Path(env("P1_STUDENTS_DIR", str(ROOT / "evals" / "students"))),
@@ -260,8 +260,8 @@ def get_memory_settings() -> MemorySettings:
 
     return MemorySettings(
         embedding_model=(env("EMBEDDING_MODEL") or "").strip(),
-        # the size stream 4 settled (EMBEDDING_DIMENSIONS, 256 on 2.5), so memory's key matches kg_vectors.model
-        embedding_dim=max(64, _int_env("EMBEDDING_DIMENSIONS", _int_env("EMBEDDING_DIM", 1024))),
+        # the size stream 4 settled (EMBEDDING_DIMENSIONS, 768 per E10), so memory's key matches kg_vectors.model
+        embedding_dim=max(64, _int_env("EMBEDDING_DIMENSIONS", _int_env("EMBEDDING_DIM", 768))),
         retrieval=(env("MEMORY_RETRIEVAL") or "fts").strip().lower(),
         embed_timeout_ms=kb_vectors.embed_timeout_ms(),  # DECISIONS F3: shared KB and memory embedding budget
         sim_floor=f("MEMORY_SIM_FLOOR", 0.30),
