@@ -1,0 +1,19 @@
+{
+ "range": "47982503..HEAD (worktree on base 99453f0d)",
+ "main_py_diff": "25 lines changed; adds /gaps and /board-tap handlers; include_router calls: 21 at pin, 21 at HEAD (none added or removed)",
+ "newly_mounted": [],
+ "router_prefix_changes": {
+  "prototype/api/engine2/router.py": "/api -> /engine2 (tag engine2-shadow)",
+  "prototype/api/engine2/levels_router.py": "/api/engine2 -> /engine2 (tag engine2-levels)"
+ },
+ "still_unmounted_router_files": {
+  "prototype/api/notebook.py": "router prefix /api/students/{sid}/notebook; main.py has only a comment mentioning notebook_*",
+  "prototype/api/uploads.py": "router prefix /api/students/{sid}/notebook; no include_router in main.py",
+  "prototype/api/todos.py": "router prefix /api/students/{sid}/todos; no include_router in main.py",
+  "prototype/api/rewards.py": "router prefix /api/students/{sid}/rewards; no include_router in main.py",
+  "prototype/api/academic_record.py": "router prefix /api/students/{sid}/record; not mounted. Its RecordEdit model and write_record are reused by the mounted admin_edit PATCH /api/admin/edit/record/{sid}",
+  "prototype/api/studio/ (package)": "no include_router in main.py",
+  "source_material": "no such file in prototype/api (sources.py and teaching_sources.py exist; not checked as routers here)"
+ },
+ "mounted_via_other_routers": ["admin_edit.router and course_changes.router via admin.router (admin.py:33-34)"]
+}

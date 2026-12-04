@@ -1,0 +1,15 @@
+{
+ "places": 9,
+ "wiring": {
+  "sample": 99,
+  "none": 35,
+  "wired": 0
+ },
+ "frontend_api_strings": [
+  {
+   "file": "frontend/src/riffs/notebook/v1/Notebook.tsx",
+   "path": "/api/students/{sid}/notebook"
+  }
+ ],
+ "ops": 65
+}

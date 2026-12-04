@@ -1,0 +1,6 @@
+{
+ "note": "calls with no matching route today (dynamic or not built yet); remove an entry when it is fixed",
+ "allow": [
+  "prototype/web/components/funda/actions.ts post /api/students/X/X"
+ ]
+}
