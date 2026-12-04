@@ -19,6 +19,9 @@ Results print to the terminal and go to `evals/out/results.json` (gitignored) so
 | `adapters/engine.py` | Imports stream 5's engine from `ENGINE_PATH`; never copies it | M-07 now; M-03..M-06, M-09 later |
 | `scorecard.py`, `plans/scorecard.yaml` | Picks a winner among an experiment's arms: gates, weights per PS line, seed-noise ties, veto, simplest-arm tie-break, ±10 weight sensitivity. **Proposed**, see `plans/4c-engine-master-plan.md` §14. `python -m evals.scorecard <results.json>` | T010 reports |
 | `retrieval_port/` | Retrieval gold set: 86 on-topic and 60 off-topic questions, scored in code against the note search; bars and Langfuse tracing in its README. Suite `retrieval_port` | tech-1, tech-3 |
+| `plux/` | Evals for the Plux v2 agent, written before the agent (T042): ten suites from `04c` and `04i`, behind `plux/port.py`, so they say NOT_BUILT until v2 wires it. Graph ids are read from `seed_data/kg`. `python -m evals.plux [--suite X] [--live]`; cases linted by `python -m evals.plux.check_cases` | tech-3, tech-lead |
+| `agent/` | T089's scripted mechanisms suite (E2, E3, sycophancy, dependence, consistency). `python -m evals --suite mechanisms`; NOT_BUILT and SKIPPED rows are never green, a blocking failure exits 2 | tech-pm |
+| `judge/`, `compare/` | T090's judge calibration (`python -m evals.judge`) and model-by-effort grid (`python -m evals.compare --fake`; live is refused without approval). `compare/prd_map.py` maps its six call types to PRD 6.4's seven; six PRD types are still uncovered | tech-pm |
 | `tracing.py`, `langfuse/` | Optional Langfuse traces of every run (dev only). Tests in `tests/test_tracing.py` | Every stream, once each opts in |
 
 ## Adobe backend cases
