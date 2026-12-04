@@ -72,9 +72,9 @@ def pct(x):
     return f"{float(x) * 100:g}%"
 
 
-def out(stem, value, check, dp, units, sol, mistakes, by, kind, params=None, chk_tol=1e-6, secondary=None):
+def out(stem, value, check, dp, units, sol, mistakes, by, kind, params=None, chk_tol=1e-6, secondary=None, tol=None):
     return dict(stem=stem, value=value, check=check, dp=dp, units=units, solution=sol, mistakes=mistakes,
-                checked_by=by, kind=kind, params=params or {}, chk_tol=chk_tol, secondary=secondary or [])
+                checked_by=by, kind=kind, params=params or {}, chk_tol=chk_tol, secondary=secondary or [], tol=tol)
 
 
 # --- binomial tree ---
@@ -122,20 +122,20 @@ def bs_scene(rng):
     T = rng.choice([0.5, 1.0])
     c, p, d1, d2 = bs_exact(S, K, r, sig, T)
     sc = dict(S=S, K=K, r=r, sig=sig, T=T, call=c, put=p, d1x=d1, d2x=d2)
-    sc["d1"], sc["d2"] = round(d1, 2), round(d2, 2)
+    sc["d1"], sc["d2"] = round(d1, 4), round(d2, 4)
     sc["P1"], sc["P2"] = round(phi(sc["d1"]), 4), round(phi(sc["d2"]), 4)
     sc["f1"] = round(pdf(sc["d1"]), 4)
     sc["disc"] = round(math.exp(-r * T), 4)
-    sc["tol"] = 0.0025 * (S + K) + 0.01
+    sc["tol"] = 0.02
     return sc
 
 
 def bs_head(sc, with_d=True):
     s = (f"A stock trades at S = {sc['S']}. A European option has strike K = {sc['K']} and expires in "
          f"T = {g(sc['T'])} year. The risk-free rate is r = {pct(sc['r'])} (continuous) and volatility is "
-         f"sigma = {pct(sc['sig'])}.")
+         f"sigma = {pct(sc['sig'])}. The stock pays no dividends.")
     if with_d:
-        s += (f" Rounded Black-Scholes values: d1 = {sc['d1']:.2f}, d2 = {sc['d2']:.2f}, "
+        s += (f" Black-Scholes values (d1 and d2 to 4 decimals, and the normal CDF and discount factor evaluated at those values): d1 = {sc['d1']:.4f}, d2 = {sc['d2']:.4f}, "
               f"$\\Phi(d_1) = {sc['P1']:.4f}$, $\\Phi(d_2) = {sc['P2']:.4f}$, $e^{{-rT}} = {sc['disc']:.4f}$.")
     return s
 
@@ -385,30 +385,31 @@ def t_bs(level, variant, rng):
         return out(bs_head(sc) + " Find the Black-Scholes price of the European call.", call, sc["call"], 2, "currency units",
                    f"Call = S Phi(d1) - K e^(-rT) Phi(d2).\nThat is {S}({P1:.4f}) - {K}({disc:.4f})({P2:.4f}) = {fmt_val(call, 2)}.",
                    [(S * P2 - K * disc * P1, "swapped Phi(d1) and Phi(d2)"), (S * P1 - K * P2, "forgot to discount the strike"),
-                    (put, "computed the put"), (S * P1, "dropped the strike term")], "bs_stated+bs_exact", "bs_call", P, tol)
+                    (put, "computed the put"), (S * P1, "dropped the strike term")], "bs_stated+bs_exact", "bs_call", P, tol, tol=tol)
     if (level, variant) == (0, 1):
         return out(bs_head(sc) + " Find the Black-Scholes price of the European put (use $\\Phi(-x) = 1 - \\Phi(x)$).", put, sc["put"], 2, "currency units",
                    f"Put = K e^(-rT) Phi(-d2) - S Phi(-d1).\nThat is {K}({disc:.4f})({1 - P2:.4f}) - {S}({1 - P1:.4f}) = {fmt_val(put, 2)}.",
                    [(K * disc * P2 - S * P1, "used Phi(d) in place of Phi(-d)"), (K * (1 - P2) - S * (1 - P1), "forgot to discount the strike"),
-                    (call, "computed the call"), (S * (1 - P1) - K * disc * (1 - P2), "reversed the sign")], "bs_stated+bs_exact", "bs_put", P, tol)
+                    (call, "computed the call"), (S * (1 - P1) - K * disc * (1 - P2), "reversed the sign"),
+                    (K * disc * (1 - P2), "dropped the stock term"), (call + put, "added the call and the put")], "bs_stated+bs_exact", "bs_put", P, tol, tol=tol)
     if (level, variant) == (0, 2):
         tv = call - max(S - K * disc, 0)
         return out(bs_head(sc) + " What is the call's time value, meaning its price minus max(S - K e^(-rT), 0)?", tv,
                    sc["call"] - max(S - K * math.exp(-r * T), 0), 2, "currency units",
                    f"First price the call: {fmt_val(call, 2)}. The lower bound is max({S} - {K}({disc:.4f}), 0) = {fmt_val(max(S - K * disc, 0), 2)}.\nTime value = {fmt_val(tv, 2)}.",
                    [(call, "reported the whole price"), (call - max(S - K, 0), "subtracted undiscounted intrinsic value"),
-                    (max(S - K * disc, 0), "reported the lower bound"), (put, "reported the put")], "bs_stated+bs_exact", "bs_timevalue", P, tol)
+                    (max(S - K * disc, 0), "reported the lower bound"), (put, "reported the put")], "bs_stated+bs_exact", "bs_timevalue", P, tol, tol=tol)
     if (level, variant) == (1, 0):
         C = round(sc["call"], 2)
         v = C - S + K * disc
-        return out(f"A stock trades at S = {S}. A European call with strike K = {K} and T = {g(T)} year is priced at {C:.2f}. The risk-free rate is {pct(r)} continuous, with $e^{{-rT}} = {disc:.4f}$. What is the Black-Scholes-consistent price of the European put with the same strike and expiry?",
+        return out(f"A stock trades at S = {S}. A European call with strike K = {K} and T = {g(T)} year is priced at {C:.2f}. The stock pays no dividends. The risk-free rate is {pct(r)} continuous, with $e^{{-rT}} = {disc:.4f}$. What is the Black-Scholes-consistent price of the European put with the same strike and expiry?",
                    v, sc["put"], 2, "currency units", f"Put-call parity: P = C - S + K e^(-rT).\nSo P = {C:.2f} - {S} + {K}({disc:.4f}) = {fmt_val(v, 2)}.",
                    [(C - S + K, "forgot to discount the strike"), (C + S - K * disc, "wrong parity signs"), (C - S, "dropped the strike term"), (S - C - K * disc, "reversed the parity")],
-                   "put_call_parity+bs_exact", "bs_parity", P, 0.02, secondary=[("x_risk_neutral_valuation", 0.25)])
+                   "put_call_parity+bs_exact", "bs_parity", P, 0.02, tol=0.02, secondary=[("x_risk_neutral_valuation", 0.25)])
     if (level, variant) == (1, 1):
         v = round(sc["d1x"], 2)
         lnsk = math.log(S / K)
-        return out(f"A stock trades at S = {S}, strike K = {K}, T = {g(T)} year, r = {pct(r)}, sigma = {pct(sc['sig'])}. Note ln(S/K) = {lnsk:.4f}. Compute d1 = [ln(S/K) + (r + sigma^2/2) T] / (sigma sqrt(T)).",
+        return out(f"A non-dividend-paying stock trades at S = {S}, strike K = {K}, T = {g(T)} year, r = {pct(r)} (continuous), annualized sigma = {pct(sc['sig'])}. Note ln(S/K) = {lnsk:.4f}. Compute d1 = [ln(S/K) + (r + sigma^2/2) T] / (sigma sqrt(T)).",
                    v, (lnsk + (r + sc["sig"] ** 2 / 2) * T) / (sc["sig"] * math.sqrt(T)), 2, "dimensionless",
                    f"Numerator = {lnsk:.4f} + ({g(r)} + {g(sc['sig'] ** 2 / 2)}) x {g(T)}.\nDividing by sigma sqrt(T) = {fmt_val(sc['sig'] * math.sqrt(T), 4)} gives d1 = {fmt_val(v, 2)}.",
                    [(round((lnsk + r * T) / (sc["sig"] * math.sqrt(T)), 2), "left sigma^2/2 out of the drift"),
@@ -419,26 +420,26 @@ def t_bs(level, variant, rng):
     if (level, variant) == (1, 2):
         d2 = round(sc["d2x"], 2)
         return out(bs_head(sc, False) + f" Given d1 = {sc['d1']:.2f}, what is d2 = d1 - sigma sqrt(T)?" if False else
-                   f"A stock has volatility sigma = {pct(sc['sig'])}, and an option on it expires in T = {g(T)} year. Its d1 equals {sc['d1']:.2f}. What is d2 = d1 - sigma sqrt(T)?",
+                   f"A stock has annualized volatility sigma = {pct(sc['sig'])}, and an option on it expires in T = {g(T)} year. Its Black-Scholes d1 equals {sc['d1']:.4f}. What is d2?",
                    round(sc["d1"] - sc["sig"] * math.sqrt(T), 4), sc["d1"] - sc["sig"] * math.sqrt(T), 4, "dimensionless",
-                   f"sigma sqrt(T) = {fmt_val(sc['sig'] * math.sqrt(T), 4)}.\nd2 = {sc['d1']:.2f} - {fmt_val(sc['sig'] * math.sqrt(T), 4)} = {fmt_val(sc['d1'] - sc['sig'] * math.sqrt(T), 4)}.",
+                   f"d2 = d1 - sigma sqrt(T), and sigma sqrt(T) = {fmt_val(sc['sig'] * math.sqrt(T), 4)}.\nd2 = {sc['d1']:.4f} - {fmt_val(sc['sig'] * math.sqrt(T), 4)} = {fmt_val(sc['d1'] - sc['sig'] * math.sqrt(T), 4)}.",
                    [(sc["d1"] - sc["sig"] ** 2 * T, "used variance instead of sd"), (sc["d1"] - sc["sig"], "forgot sqrt(T)"),
                     (sc["d1"] + sc["sig"] * math.sqrt(T), "added instead of subtracted"), (sc["d1"] - sc["sig"] * T, "used T instead of sqrt(T)")],
-                   "d2_formula+direct", "bs_d2", dict(sig=sc["sig"], T=T, d1=sc["d1"]), 1e-4)
+                   "d2_formula+direct", "bs_d2", dict(sig=sc["sig"], T=T, d1=sc["d1"]), 1e-4, tol=1e-4)
     if (level, variant) == (2, 0):
         st = S * (2 * P1 - 1) + K * disc * (1 - 2 * P2)
         return out(bs_head(sc) + " Find the Black-Scholes price of a straddle (one call plus one put, same strike and expiry). Use $\\Phi(-x) = 1 - \\Phi(x)$.",
                    st, sc["call"] + sc["put"], 2, "currency units",
                    f"Call + put = S(2 Phi(d1) - 1) + K e^(-rT)(1 - 2 Phi(d2)).\nThis equals {fmt_val(st, 2)}.",
                    [(2 * call, "doubled the call"), (S * (2 * P1 - 1), "left out the strike term"), (call - put, "subtracted the put"),
-                    (S * (2 * P1 - 1) + K * (1 - 2 * P2), "forgot to discount the strike")], "bs_stated+bs_exact", "bs_straddle", P, 2 * tol)
+                    (S * (2 * P1 - 1) + K * (1 - 2 * P2), "forgot to discount the strike")], "bs_stated+bs_exact", "bs_straddle", P, tol, tol=tol)
     if (level, variant) == (2, 1):
         lnsk = math.log(S / K)
-        return out(f"A stock trades at S = {S}; a European call has K = {K}, T = {g(T)} year, r = {pct(r)}, sigma = {pct(sc['sig'])}. Here ln(S/K) = {lnsk:.4f} and $e^{{-rT}} = {disc:.4f}$. Round d1 and d2 to two decimals, then use $\\Phi({sc['d1']:.2f}) = {P1:.4f}$ and $\\Phi({sc['d2']:.2f}) = {P2:.4f}$. What is the call price?",
+        return out(f"A non-dividend-paying stock trades at S = {S}; a European call has K = {K}, T = {g(T)} year, r = {pct(r)} (continuous), sigma = {pct(sc['sig'])}. Here ln(S/K) = {lnsk:.4f}, d1 = {sc['d1']:.4f}, d2 = {sc['d2']:.4f}, $\\Phi(d_1) = {P1:.4f}$, $\\Phi(d_2) = {P2:.4f}$ and $e^{{-rT}} = {disc:.4f}$ (all evaluated at those 4-decimal d values). What is the call price?",
                    call, sc["call"], 2, "currency units",
-                   f"Computing d1 = {sc['d1']:.2f} and d2 = {sc['d2']:.2f}, the call is S Phi(d1) - K e^(-rT) Phi(d2).\nThis gives {fmt_val(call, 2)}.",
+                   f"With d1 = {sc['d1']:.4f} and d2 = {sc['d2']:.4f}, the call is S Phi(d1) - K e^(-rT) Phi(d2).\nThis gives {fmt_val(call, 2)}.",
                    [(S * P2 - K * disc * P1, "swapped Phi(d1) and Phi(d2)"), (S * P1 - K * P2, "forgot to discount the strike"),
-                    (put, "computed the put"), (S * P1 - K * disc * P1, "used Phi(d1) for both terms")], "bs_stated+bs_exact", "bs_call2", P, tol,
+                    (put, "computed the put"), (S * P1 - K * disc * P1, "used Phi(d1) for both terms")], "bs_stated+bs_exact", "bs_call2", P, tol, tol=tol,
                    secondary=[("x_option_greeks", 0.2)] if False else None)
     pay = 10
     v = pay * disc * P2
@@ -446,14 +447,14 @@ def t_bs(level, variant, rng):
                v, pay * math.exp(-r * T) * phi(sc["d2x"]), 2, "currency units",
                f"Under the risk-neutral measure the chance of finishing above K is Phi(d2).\nPrice = {pay} e^(-rT) Phi(d2) = {fmt_val(v, 2)}.",
                [(pay * P2, "forgot to discount"), (pay * disc * P1, "used Phi(d1)"), (pay * disc * (1 - P2), "priced finishing below the strike"),
-                (pay * P1, "used Phi(d1) and skipped discounting")], "bs_stated+bs_exact", "bs_digital", P, 0.02 * pay)
+                (pay * P1, "used Phi(d1) and skipped discounting")], "bs_stated+bs_exact", "bs_digital", P, tol, tol=0.02)
 
 
 def t_greeks(level, variant, rng):
     sc = bs_scene(rng)
     S, K, T, r, sig = sc["S"], sc["K"], sc["T"], sc["r"], sc["sig"]
     P1, f1 = sc["P1"], sc["f1"]
-    head = bs_head(sc, False) + f" Rounded: d1 = {sc['d1']:.2f}, $\\Phi(d_1) = {P1:.4f}$, normal density $\\varphi(d_1) = {f1:.4f}$."
+    head = bs_head(sc, False) + f" d1 = {sc['d1']:.4f}, $\\Phi(d_1) = {P1:.4f}$, normal density $\\varphi(d_1) = {f1:.4f}$."
     P = dict(S=S, K=K, r=r, sig=sig, T=T)
     C = lambda s, sg=sig: bs_exact(s, K, r, sg, T)[0]
     h = 0.01
@@ -544,14 +545,14 @@ def t_mv(level, variant, rng):
                    "weighted_average+numpy_dot", "mv_mean", P, 1e-9)
     if (level, variant) == (0, 1):
         v = var(0)
-        return out(head + " The two returns are uncorrelated. What is the portfolio variance?", v, npvar(0.0), 2, "percent squared",
+        return out(head + " The two returns are uncorrelated. What is the portfolio variance (percent squared)?", v, npvar(0.0), 2, "percent squared",
                    f"With zero correlation Var = w^2 s1^2 + (1-w)^2 s2^2.\nThat is {fmt_val(v, 2)}.",
                    [(math.sqrt(v), "reported the sd instead of the variance"), (w * s1 * s1 + (1 - w) * s2 * s2, "weighted variances without squaring weights"),
                     ((w * s1 + (1 - w) * s2) ** 2, "assumed perfect correlation"), (w * s1 * s1 + w * s2 * s2, "used the wrong weight on B")],
                    "closed_form+numpy_quadratic_form", "mv_var0", P, 1e-6)
     if (level, variant) == (0, 2):
         v = var(rho)
-        return out(head + f" The correlation between A and B is {g(rho)}. What is the portfolio variance?", v, npvar(rho), 2, "percent squared",
+        return out(head + f" The correlation between A and B is {g(rho)}. What is the portfolio variance (percent squared)?", v, npvar(rho), 2, "percent squared",
                    f"Var = w^2 s1^2 + (1-w)^2 s2^2 + 2 w (1-w) rho s1 s2.\nThat is {fmt_val(v, 2)}.",
                    [(var(0), "ignored the covariance term"), (var(-rho), "flipped the sign of the correlation"), (var(rho) - 2 * w * (1 - w) * rho * s1 * s2 + w * (1 - w) * rho * s1 * s2, "dropped the factor 2 on the covariance"), (math.sqrt(var(rho)), "reported the sd")],
                    "closed_form+numpy_quadratic_form", "mv_var", P, 1e-6)
@@ -568,7 +569,7 @@ def t_mv(level, variant, rng):
         x = np.array([w, 1 - w])
         if abs(cov) >= s1 * s2:
             raise ValueError
-        return out(head + f" The covariance of their returns is {cov} (percent squared). What is the portfolio variance?", v, float(x @ S @ x), 2, "percent squared",
+        return out(head + f" The covariance of their returns is {cov} (percent squared). What is the portfolio variance (percent squared)?", v, float(x @ S @ x), 2, "percent squared",
                    f"Var = w^2 s1^2 + (1-w)^2 s2^2 + 2 w (1-w) Cov.\nThat is {fmt_val(v, 2)}.",
                    [(w * w * s1 * s1 + (1 - w) ** 2 * s2 * s2 + 2 * cov, "added 2 Cov without the weights"), (w * w * s1 * s1 + (1 - w) ** 2 * s2 * s2 + w * (1 - w) * cov, "dropped the factor 2"),
                     (w * w * s1 * s1 + (1 - w) ** 2 * s2 * s2, "ignored the covariance"), (math.sqrt(v), "reported the sd")],
@@ -628,7 +629,7 @@ def t_frontier(level, variant, rng):
     gi = int(np.argmin(vgrid))
     if not (0 < wgrid[gi] < 1):
         raise ValueError
-    head = f"Asset A has volatility {s1}% and asset B has volatility {s2}%; their correlation is {g(rho)}. Short selling is allowed."
+    head = f"Asset A has volatility {s1}% and asset B has volatility {s2}%; their correlation is {g(rho)}. The portfolio is fully invested in A and B (weights sum to 1). Short selling is allowed."
     if (level, variant) == (0, 0):
         s_ = rng.choice([1])
         return out(head.replace(f"their correlation is {g(rho)}", "their returns are uncorrelated") + " What weight in A minimises portfolio variance?",
@@ -646,7 +647,7 @@ def t_frontier(level, variant, rng):
         v = s1 * s1 * s2 * s2 / (s1 * s1 + s2 * s2)
         if rho != 0.0:
             raise ValueError
-        return out(head.replace(f"their correlation is {g(rho)}", "their returns are uncorrelated") + " What is the smallest achievable portfolio variance (percent squared)?",
+        return out(head.replace(f"their correlation is {g(rho)}", "their returns are uncorrelated") + " What is the smallest achievable portfolio variance?",
                    v, float(vgrid.min()), 2, "percent squared",
                    "With zero correlation the minimum variance is s1^2 s2^2/(s1^2 + s2^2).\nThat is " + fmt_val(v, 2) + ".",
                    [(math.sqrt(v), "reported the sd"), (min(s1, s2) ** 2, "used the smaller asset's variance"), (s1 * s1 * s2 * s2 / (s1 + s2) ** 2, "used volatilities in the denominator"), ((s1 * s1 + s2 * s2) / 4, "used equal weights")],
@@ -655,7 +656,7 @@ def t_frontier(level, variant, rng):
     vmin = float(vgrid.min())
     if (level, variant) == (1, 0):
         v = wm * wm * s1 * s1 + (1 - wm) ** 2 * s2 * s2 + 2 * wm * (1 - wm) * c
-        return out(head + " What is the variance of the minimum-variance portfolio?", v, vmin, 2, "percent squared",
+        return out(head + " What is the variance of the minimum-variance portfolio (percent squared)?", v, vmin, 2, "percent squared",
                    f"The optimal weight in A is {fmt_val(wm, 4)}.\nPlugging in gives variance {fmt_val(v, 2)}.",
                    [(math.sqrt(v), "reported the sd"), (min(s1, s2) ** 2, "used the less risky asset alone"), ((s1 * s1 + s2 * s2) / 4 + c / 2, "used equal weights"), (v - 2 * wm * (1 - wm) * c, "dropped the covariance term")],
                    "closed_form+grid_search", "ef_vmin", P, 0.01)
@@ -884,18 +885,29 @@ def t_sharpe(level, variant, rng):
 ZT = {95: 1.645, 99: 2.326, 97.5: 1.960}
 
 
+VAR_NOTE = (" Daily returns are normally distributed and additive (loss = position x negative return); "
+            "VaR is reported as a positive loss amount.")
+
+
 def t_var(level, variant, rng):
+    p = _t_var(level, variant, rng)
+    if p is not None and p["kind"] != "var_hist":
+        p["tol"] = max(p["chk_tol"], 0.5e-6 if p["dp"] >= 6 else 0.005)
+    return p
+
+
+def _t_var(level, variant, rng):
     V = rng.choice([500000, 1000000, 2000000])
     sd = rng.choice([1.0, 1.5, 2.0]) / 100
     conf = rng.choice([95, 99])
     z = ZT[conf]
     zx = ND.inv_cdf(conf / 100)
     P = dict(V=V, sd=sd, conf=conf)
-    head = f"A position is worth {V:,} and its returns are normal. Use $z_{{{conf}\\%}} = {z}$."
+    head = f"A position is worth {V:,}.{VAR_NOTE} Use exactly $z_{{{conf}\\%}} = {z}$."
     tol = 0.002 * 0 + 1e-3
     if (level, variant) == (0, 0):
         v = z * sd * V
-        return out(head + f" One-day volatility is {pct(sd)} and the mean is zero. What is the one-day {conf}% VaR?", v, zx * sd * V, 2, "currency units",
+        return out(head + f" One-day volatility is {pct(sd)} and the mean is zero (the mean is not subtracted). What is the one-day {conf}% VaR?", v, zx * sd * V, 2, "currency units",
                    f"VaR = z x sigma x position.\nThat is {z} x {g(sd)} x {V:,} = {fmt_val(v, 2)}.",
                    [(z * sd ** 2 * V, "used the variance"), (sd * V, "forgot z"), (z * V, "forgot the volatility"), ((1 - conf / 100) * sd * V, "used the tail probability as z")],
                    "z_formula+normal_inv_cdf", "var_basic", P, 2e-3 * v)
@@ -903,14 +915,14 @@ def t_var(level, variant, rng):
         other = 99 if conf == 95 else 95
         z2 = ZT[other]
         v = z2 * sd * V
-        return out(f"A position is worth {V:,} with normal returns, zero mean and one-day volatility {pct(sd)}. Use $z_{{95\\%}} = 1.645$ and $z_{{99\\%}} = 2.326$. What is the one-day {other}% VaR?", v, ND.inv_cdf(other / 100) * sd * V, 2, "currency units",
+        return out(f"A position is worth {V:,} with zero mean and one-day volatility {pct(sd)}.{VAR_NOTE} Use exactly $z_{{95\\%}} = 1.645$ and $z_{{99\\%}} = 2.326$. What is the one-day {other}% VaR?", v, ND.inv_cdf(other / 100) * sd * V, 2, "currency units",
                    f"Pick z for {other}%: {z2}.\nVaR = {z2} x {g(sd)} x {V:,} = {fmt_val(v, 2)}.",
                    [({95: 2.326, 99: 1.645}[other] * sd * V, "used the z value for the other confidence level"), (z2 * sd ** 2 * V, "used the variance"), (z2 * sd, "forgot the position size"), (1.96 * sd * V, "used the 97.5% z-value")],
                    "z_formula+normal_inv_cdf", "var_conf", dict(P, conf=other), 2e-3 * v)
     if (level, variant) == (0, 2):
         mu = rng.choice([0.2, 0.3, 0.5]) / 100
         v = (z * sd - mu) * V
-        return out(head + f" One-day mean return is {pct(mu)} and volatility {pct(sd)}. What is the one-day {conf}% VaR (loss amount)?", v, (zx * sd - mu) * V, 2, "currency units",
+        return out(head + f" One-day mean return is {pct(mu)} and volatility {pct(sd)}. The mean is included, so a positive mean reduces the loss. What is the one-day {conf}% VaR (positive loss amount)?", v, (zx * sd - mu) * V, 2, "currency units",
                    f"VaR = (z sigma - mu) x position.\nThat is ({z} x {g(sd)} - {g(mu)}) x {V:,} = {fmt_val(v, 2)}.",
                    [((z * sd + mu) * V, "added the mean"), (z * sd * V, "ignored the mean"), (mu * V, "reported the mean only"), (z * (sd - mu) * V, "applied z to the mean too")],
                    "z_formula+normal_inv_cdf", "var_mean", dict(P, mu=mu), 2e-3 * abs(v) + 1)
@@ -937,7 +949,7 @@ def t_var(level, variant, rng):
         mu = rng.choice([0.2, 0.4]) / 100
         h = rng.choice([4, 9])
         v = (z * sd * math.sqrt(h) - mu * h) * V
-        return out(head + f" Daily returns are independent with mean {pct(mu)} and volatility {pct(sd)}. What is the {h}-day {conf}% VaR?", v, (zx * math.sqrt(h * sd * sd) - h * mu) * V, 2, "currency units",
+        return out(head + f" Daily returns are independent with mean {pct(mu)} and volatility {pct(sd)}. The h-day mean is h times the daily mean and the h-day volatility is the daily volatility times sqrt(h); the mean is included, so a positive mean reduces the loss. What is the {h}-day {conf}% VaR (positive loss amount)?", v, (zx * math.sqrt(h * sd * sd) - h * mu) * V, 2, "currency units",
                    f"{h}-day mean is {g(mu * h)} and {h}-day volatility is {g(sd)} x sqrt({h}).\nVaR = (z sigma_h - mu_h) V = {fmt_val(v, 2)}.",
                    [((z * sd * math.sqrt(h) - mu) * V, "did not scale the mean over the horizon"), ((z * sd * math.sqrt(h) + mu * h) * V, "added the mean"), ((z * sd * h - mu * h) * V, "scaled volatility by days, not root days"), (z * sd * math.sqrt(h) * V, "ignored the mean")],
                    "sqrt_time+normal_inv_cdf", "var_horizon_mean", dict(P, mu=mu, h=h), 2e-3 * abs(v) + 1, secondary=[("x_mean_variance_portfolio", 0.2)])
@@ -946,7 +958,7 @@ def t_var(level, variant, rng):
         z = 1.645
         pdz = 0.1031
         v = (sd * pdz / 0.05) * V
-        return out(f"A position is worth {V:,} with normal returns, zero mean and one-day volatility {pct(sd)}. The standard normal density at 1.645 is {pdz}. Expected shortfall at 95% is sigma x density(z)/(1 - 0.95) times the position. What is the one-day 95% expected shortfall?", v, sd * pdf(ND.inv_cdf(0.95)) / 0.05 * V, 2, "currency units",
+        return out(f"A position is worth {V:,} with zero mean and one-day volatility {pct(sd)}.{VAR_NOTE} The standard normal density at 1.645 is {pdz}. Expected shortfall at 95% is sigma x density(z)/(1 - 0.95) times the position. What is the one-day 95% expected shortfall?", v, sd * pdf(ND.inv_cdf(0.95)) / 0.05 * V, 2, "currency units",
                    f"ES = sigma x phi(z)/0.05 x V.\nThat is {g(sd)} x {pdz}/0.05 x {V:,} = {fmt_val(v, 2)}.",
                    [(1.645 * sd * V, "reported the VaR"), (sd * pdz * V, "forgot to divide by the tail probability"), (sd * pdz / 0.95 * V, "divided by the confidence level"), (sd * 1.645 / 0.05 * V, "used z where the density belongs")],
                    "es_formula+normal_pdf", "var_es", dict(V=V, sd=sd), 3e-3 * v)
@@ -961,7 +973,7 @@ def t_var(level, variant, rng):
                    "order_statistic+sorted_scan", "var_hist", dict(losses=rl), 1e-9)
     VaR = rng.choice([30000, 50000, 80000])
     v = VaR / (z * V)
-    return out(f"A position worth {V:,} has a one-day {conf}% VaR of {VaR:,} (normal returns, zero mean, $z_{{{conf}\\%}} = {z}$). What one-day volatility does this imply, as a decimal return?", v, VaR / (ND.inv_cdf(conf / 100) * V), 6, "decimal return",
+    return out(f"A position worth {V:,} has a one-day {conf}% VaR of {VaR:,} (normal additive returns, zero mean, VaR a positive loss, use exactly $z_{{{conf}\\%}} = {z}$). What one-day volatility does this imply, as a decimal return?", v, VaR / (ND.inv_cdf(conf / 100) * V), 6, "decimal return",
                f"Solve VaR = z sigma V for sigma.\nsigma = {VaR:,}/({z} x {V:,}) = {fmt_val(v, 6)}.",
                [(VaR / V, "forgot to divide by z"), (VaR * z / V, "multiplied by z"), (VaR / (z * V) ** 0.5, "took a root of z V"), (z * V / VaR, "inverted the ratio")],
                "z_rearranged+normal_inv_cdf", "var_implied", dict(V=V, VaR=VaR, conf=conf), 2e-3 * v)
@@ -1192,6 +1204,10 @@ def t_ruin(level, variant, rng):
                "closed_form+binomial_enumeration", "walk_var", dict(n=n, p=pw), 1e-9)
 
 
+def co(x):
+    return "" if float(x) == 1.0 else g(x)
+
+
 def t_bm(level, variant, rng):
     s, t = rng.choice([(1, 3), (2, 5), (2, 6), (3, 4)])
     a = rng.choice([2, 3])
@@ -1242,15 +1258,15 @@ def t_bm(level, variant, rng):
                    "moment_formula+numeric_integral", "bm_m4", dict(t=tt), 0.01)
     if (level, variant) == (2, 0):
         v = math.sqrt(s / t)
-        return out(f"W is a standard Brownian motion. What is the correlation between W_{s} and W_{t}, for {s} < {t}?", v, s / math.sqrt(s * t), 4, "dimensionless",
+        return out(f"W is a standard Brownian motion. What is the correlation between W_{s} and W_{t}?", v, s / math.sqrt(s * t), 4, "dimensionless",
                    f"Corr = Cov/(sd_s sd_t) = {s}/sqrt({s} x {t}).\nThat equals sqrt({s}/{t}) = {fmt_val(v, 4)}.",
                    [(s / t, "forgot the square root"), (float(s), "reported the covariance"), (math.sqrt(t / s), "inverted the ratio"), (math.sqrt(s) / t, "divided by t rather than sqrt(t)")],
-                   "bm_fact+cov_over_sds", "bm_corr", P, 1e-9)
+                   "bm_fact+cov_over_sds", "bm_corr", P, 1e-9, tol=1e-4)
     if (level, variant) == (2, 1):
         S = np.minimum.outer([1, 2, 3], [1, 2, 3]).astype(float)
         x = np.array(rng.choice([(1, 1, 1), (1, 2, 1), (2, 1, 1)]), dtype=float)
         v = sum(x[i] * x[j] * min(i + 1, j + 1) for i in range(3) for j in range(3))
-        return out(f"W is a standard Brownian motion. What is Var({g(x[0])}W_1 + {g(x[1])}W_2 + {g(x[2])}W_3)?", float(v), float(x @ S @ x), 2, "squared units",
+        return out(f"W is a standard Brownian motion. What is Var({co(x[0])}W_1 + {co(x[1])}W_2 + {co(x[2])}W_3)?", float(v), float(x @ S @ x), 0, "squared units",
                    "Use Cov(W_i, W_j) = min(i, j) in every pair.\nThe double sum gives " + fmt_val(v, 2) + ".",
                    [(float(sum(x[i] ** 2 * (i + 1) for i in range(3))), "ignored the covariances"), (float((x[0] + x[1] + x[2]) ** 2 * 2), "assumed the same variance everywhere"), (float(x @ np.array([1, 2, 3]) ** 1), "used the weighted sum of times"), (float(sum(x[i] * x[j] * max(i + 1, j + 1) for i in range(3) for j in range(3))), "used the max instead of the min")],
                    "min_covariance_sum+numpy_quadratic_form", "bm_sum", dict(x=x.tolist()), 1e-9)
@@ -1342,12 +1358,18 @@ def t_martingale(level, variant, rng):
                "optional_stopping+linear_solve", "mart_sq_stop", dict(i=i0, N=N), 1e-9)
 
 
+def exp_table(exps):
+    """Constants to 6 d.p. for several candidate exponents (sorted), so the stem does not reveal which applies."""
+    es = sorted({round(x, 10) for x in exps})
+    return ", ".join(f"$e^{{{g(x)}}} = {math.exp(x):.6f}$" for x in es)
+
+
 def t_ito(level, variant, rng):
     S0 = rng.choice([50, 100])
     mu = rng.choice([0.06, 0.08, 0.1])
     sig = rng.choice([0.2, 0.3, 0.4])
     T = rng.choice([1, 2])
-    gt = f"The stock follows $dS = \\mu S\\,dt + \\sigma S\\,dW$ (geometric Brownian motion) with mu = {g(mu)} and sigma = {g(sig)}."
+    gt = f"The stock follows $dS = \\mu S\\,dt + \\sigma S\\,dW$ (geometric Brownian motion, W a standard Brownian motion) with $\\mu = {g(mu)}$ and $\\sigma = {g(sig)}$."
     P = dict(S0=S0, mu=mu, sig=sig, T=T)
 
     def Efun(fn, a):
@@ -1363,12 +1385,13 @@ def t_ito(level, variant, rng):
         f2 = (fn(s + h) - 2 * fn(s) + fn(s - h)) / h ** 2
         return mu * s * f1 + 0.5 * sig * sig * s * s * f2
     if (level, variant) == (0, 0):
-        em = round(math.exp(mu * T), 4)
+        em = round(math.exp(mu * T), 6)
         v = S0 * em
-        return out(gt + f" Start at S0 = {S0}. Use $e^{{\\mu T}} = {em:.4f}$ for T = {T}. What is E[S_T]?", v, Efun(lambda x: x, 0), 2, "currency units",
-                   f"Taking expectations kills the dW term, leaving dE[S] = mu E[S] dt.\nE[S_T] = S0 e^(mu T) = {S0} x {em:.4f} = {fmt_val(v, 2)}.",
+        tb = exp_table([mu * T, (mu - sig * sig / 2) * T, (mu + sig * sig / 2) * T])
+        return out(gt + f" Start at S0 = {S0}, horizon T = {T}. Some useful constants: {tb}. What is E[S_T]?", v, Efun(lambda x: x, 0), 2, "currency units",
+                   f"Taking expectations kills the dW term, leaving dE[S] = mu E[S] dt.\nE[S_T] = S0 e^(mu T) = {S0} x {em:.6f} = {fmt_val(v, 2)}.",
                    [(S0 * math.exp((mu - sig * sig / 2) * T), "used the log drift mu - sigma^2/2"), (S0 * (1 + mu * T) ** 2 if T == 2 else S0 * (1 + mu), "used simple growth"), (float(S0), "kept the starting price"), (S0 * math.exp((mu + sig * sig / 2) * T), "added sigma^2/2")],
-                   "gbm_mean_formula+numeric_integral", "ito_mean", dict(P, em=em), 0.01 * S0 * 0.1 + 0.02)
+                   "gbm_mean_formula+numeric_integral", "ito_mean", dict(P, em=em), 0.01 * S0 * 0.1 + 0.02, tol=0.02)
     if (level, variant) == (0, 1):
         v = mu - sig * sig / 2
         return out(gt + " By Ito's lemma, what is the drift (coefficient of dt) of d ln S?", v, generator(math.log, S0), 4, "per year",
@@ -1390,17 +1413,18 @@ def t_ito(level, variant, rng):
     if (level, variant) == (1, 1):
         n = rng.choice([3, 0.5])
         v = n * mu + n * (n - 1) / 2 * sig * sig
-        return out(gt + f" By Ito's lemma, d(S^{g(n)}) has dt coefficient a S^{g(n)}. What is a?", v, generator(lambda x: x ** n, S0) / S0 ** n, 5, "per year",
+        return out(gt + f" By Ito's lemma, $d(S^{{{g(n)}}})$ has $dt$ coefficient $a S^{{{g(n)}}}$. What is $a$?", v, generator(lambda x: x ** n, S0) / S0 ** n, 5, "per year",
                    f"For f = S^n, the drift is n mu S^n + (1/2) n (n-1) sigma^2 S^n.\nWith n = {g(n)}: a = {fmt_val(v, 5)}.",
                    [(n * mu, "ignored the Ito term"), (n * mu + n * n / 2 * sig * sig, "used n^2 instead of n(n-1)"), (n * mu - n * (n - 1) / 2 * sig * sig, "subtracted the Ito term"), (n * mu + n * (n - 1) * sig * sig, "forgot the factor one half")],
                    "ito_formula+numeric_generator", "ito_power", dict(P, n=n), 1e-4)
     if (level, variant) == (1, 2):
-        e2 = round(math.exp((2 * mu + sig * sig) * T), 4)
+        e2 = round(math.exp((2 * mu + sig * sig) * T), 6)
         v = S0 * S0 * e2
-        return out(gt + f" Start at S0 = {S0}. Use $e^{{(2\\mu + \\sigma^2)T}} = {e2:.4f}$ for T = {T}. What is E[S_T^2]?", v, Efun(lambda x: x * x, 0), 2, "currency units squared",
-                   f"E[S^2] satisfies dm/dt = (2 mu + sigma^2) m.\nE[S_T^2] = {S0}^2 x {e2:.4f} = {fmt_val(v, 2)}.",
+        tb = exp_table([2 * mu * T, (2 * mu + sig * sig) * T, (2 * mu + sig * sig / 2) * T])
+        return out(gt + f" Start at S0 = {S0}, horizon T = {T}. Some useful constants: {tb}. What is E[S_T^2]?", v, Efun(lambda x: x * x, 0), 2, "currency units squared",
+                   f"E[S^2] satisfies dm/dt = (2 mu + sigma^2) m.\nE[S_T^2] = {S0}^2 x {e2:.6f} = {fmt_val(v, 2)}.",
                    [(S0 * S0 * math.exp(2 * mu * T), "ignored the Ito term"), ((S0 * math.exp(mu * T)) ** 2, "squared E[S_T]"), (S0 * e2, "forgot to square S0"), (S0 * S0 * math.exp((2 * mu + sig * sig / 2) * T), "used half the Ito term")],
-                   "ito_moment_formula+numeric_integral", "ito_m2", dict(P, e2=e2), 0.02 * v * 0 + 0.0002 * v + 0.1)
+                   "ito_moment_formula+numeric_integral", "ito_m2", dict(P, e2=e2), 0.02 * v * 0 + 0.0002 * v + 0.1, tol=0.02)
     if (level, variant) == (2, 0):
         v = math.log(S0) + (mu - sig * sig / 2) * T
         return out(gt + f" Start at S0 = {S0} and T = {T}. What is E[ln S_T]? (Use ln {S0} = {fmt_val(math.log(S0), 4)}.)", v, Efun(np.log, 0), 4, "log units",
@@ -1425,7 +1449,7 @@ def t_ar(level, variant, rng):
     ph = rng.choice([0.3, 0.5, 0.6, 0.8])
     r0 = rng.choice([1.0, 2.0, -1.0, 3.0])
     mu = c / (1 - ph)
-    head = f"Monthly returns (percent) follow r_t = {g(c)} + {g(ph)} r_(t-1) + e_t, with e_t having mean zero. The latest return is {g(r0)}."
+    head = f"Monthly returns (in percent) follow r_t = {g(c)} + {g(ph)} r_(t-1) + e_t, where e_t is zero-mean white noise (unpredictable from past returns). The latest return is {g(r0)}%."
     P = dict(c=c, ph=ph, r0=r0)
 
     def it(k):
@@ -1440,11 +1464,11 @@ def t_ar(level, variant, rng):
                    [(ph * r0, "dropped the intercept"), (c + r0, "dropped the AR coefficient"), (c * ph + r0, "attached the coefficient to the wrong term"), (mu, "reported the long-run mean")],
                    "ar_formula+iteration", "ar_1", P, 1e-9)
     if (level, variant) == (0, 1):
-        return out(f"Returns follow r_t = {g(c)} + {g(ph)} r_(t-1) + e_t. What is the unconditional (long-run) mean return?", mu, (it(400) if True else 0) * 0 + c / (1 - ph), 4, "percent",
+        return out(f"Monthly returns (in percent) follow r_t = {g(c)} + {g(ph)} r_(t-1) + e_t, where e_t is zero-mean white noise. What is the unconditional (long-run) mean return?", mu, (it(400) if True else 0) * 0 + c / (1 - ph), 4, "percent",
                    "Set E[r] = c + phi E[r] and solve.\nMean = c/(1 - phi) = " + fmt_val(mu, 4) + ".",
                    [(c, "reported the intercept"), (c / (1 + ph), "used 1 + phi in the denominator"), (c * (1 - ph), "multiplied instead of dividing"), (c / ph, "divided by phi")],
                    "ar_formula+fixed_point", "ar_mean", dict(c=c, ph=ph), 1e-9) if False else out(
-            f"Returns follow r_t = {g(c)} + {g(ph)} r_(t-1) + e_t. What is the unconditional (long-run) mean return?", mu, float(np.linalg.solve(np.array([[1 - ph]]), np.array([c]))[0]), 4, "percent",
+            f"Monthly returns (in percent) follow r_t = {g(c)} + {g(ph)} r_(t-1) + e_t, where e_t is zero-mean white noise. What is the unconditional (long-run) mean return?", mu, float(np.linalg.solve(np.array([[1 - ph]]), np.array([c]))[0]), 4, "percent",
             "Set E[r] = c + phi E[r] and solve.\nMean = c/(1 - phi) = " + fmt_val(mu, 4) + ".",
             [(c, "reported the intercept"), (c / (1 + ph), "used 1 + phi in the denominator"), (c * (1 - ph), "multiplied instead of dividing"), (c / ph, "divided by phi")],
             "ar_formula+linear_solve", "ar_mean", dict(c=c, ph=ph), 1e-9)
@@ -1471,7 +1495,7 @@ def t_ar(level, variant, rng):
         s2 = rng.choice([1.0, 2.0, 4.0])
         v = s2 * (1 + ph * ph)
         chk = sum(s2 * ph ** (2 * j) for j in range(2))
-        return out(f"Returns follow r_t = {g(c)} + {g(ph)} r_(t-1) + e_t with Var(e_t) = {g(s2)}. What is the variance of the two-step-ahead forecast error?", v, chk, 4, "percent squared",
+        return out(f"Monthly returns (in percent) follow r_t = {g(c)} + {g(ph)} r_(t-1) + e_t, where e_t is zero-mean white noise with Var(e_t) = {g(s2)} (percent squared). What is the variance of the two-step-ahead forecast error?", v, chk, 4, "percent squared",
                    "The error is e_(t+2) + phi e_(t+1).\nVariance = sigma^2 (1 + phi^2) = " + fmt_val(v, 4) + ".",
                    [(s2, "used the one-step error variance"), (s2 * (1 + ph) ** 2, "added the coefficients before squaring"), (2 * s2, "assumed the errors double"), (s2 * ph * ph, "used the second term only")],
                    "ma_infinity_formula+explicit_sum", "ar_err", dict(c=c, ph=ph, s2=s2), 1e-9)
@@ -1486,7 +1510,7 @@ def t_ar(level, variant, rng):
         s2 = rng.choice([1.0, 2.0, 4.0])
         v = s2 / (1 - ph * ph)
         chk = sum(s2 * ph ** (2 * j) for j in range(2000))
-        return out(f"Returns follow r_t = {g(c)} + {g(ph)} r_(t-1) + e_t with Var(e_t) = {g(s2)}. What is the unconditional variance of r_t?", v, chk, 4, "percent squared",
+        return out(f"Monthly returns (in percent) follow r_t = {g(c)} + {g(ph)} r_(t-1) + e_t, where e_t is zero-mean white noise with Var(e_t) = {g(s2)} (percent squared). What is the unconditional variance of r_t?", v, chk, 4, "percent squared",
                    "Var = phi^2 Var + sigma^2, so Var = sigma^2/(1 - phi^2).\nThat is " + fmt_val(v, 4) + ".",
                    [(s2 / (1 - ph), "used 1 - phi in the denominator"), (s2 / (1 + ph * ph), "used 1 + phi^2"), (s2 * (1 + ph * ph), "used the two-step error variance"), (s2, "reported the shock variance")],
                    "stationary_variance_formula+explicit_sum", "ar_var", dict(c=c, ph=ph, s2=s2), 1e-3)
@@ -1495,7 +1519,7 @@ def t_ar(level, variant, rng):
     c2 = rng.choice([0.1, 0.2])
     f1 = c2 + p1 * r0 + p2 * rl
     v = c2 + p1 * f1 + p2 * r0
-    return out(f"Returns follow r_t = {g(c2)} + {g(p1)} r_(t-1) {p2:+g} r_(t-2) + e_t. The last two returns are r_(t-1) = {g(rl)} and r_t = {g(r0)}. What is the two-step-ahead forecast of r_(t+2)?", v, c2 + p1 * (c2 + p1 * r0 + p2 * rl) + p2 * r0, 4, "percent",
+    return out(f"Monthly returns (in percent) follow r_t = {g(c2)} + {g(p1)} r_(t-1) {p2:+g} r_(t-2) + e_t, where e_t is zero-mean white noise. The last two returns are r_(t-1) = {g(rl)}% and r_t = {g(r0)}%. What is the two-step-ahead forecast of r_(t+2)?", v, c2 + p1 * (c2 + p1 * r0 + p2 * rl) + p2 * r0, 4, "percent",
                f"One-step forecast = {g(c2)} + {g(p1)} x {g(r0)} + {g(p2)} x {g(rl)} = {fmt_val(f1, 4)}.\nThen r_(t+2) forecast = {g(c2)} + {g(p1)} x {fmt_val(f1, 4)} + {g(p2)} x {g(r0)} = {fmt_val(v, 4)}.",
                [(f1, "reported the one-step forecast"), (c2 + p1 * f1 + p2 * rl, "used the wrong lagged return"), (c2 + p1 * p1 * r0 + p2 * r0, "ignored the earlier return in the first step"), (c2 + p1 * f1, "dropped the second lag")],
                "ar2_iteration+explicit_recursion", "ar_ar2", dict(c=c2, p1=p1, p2=p2, r0=r0, rl=rl), 1e-9)
@@ -1564,7 +1588,7 @@ def t_garch(level, variant, rng):
         steps = [s2]
         for e in shocks:
             steps.append(om + al * e * e + be * steps[-1])
-        return out(head + f" The variance on day 0 is {g(s2)}. The next three daily shocks are e_0 = {g(shocks[0])}, e_1 = {g(shocks[1])}, e_2 = {g(shocks[2])}. What is the variance on day 3 (computed from e_2 and the day-2 variance)?", v, steps[-1], 4, "percent squared",
+        return out(head + f" The variance on day 0 is {g(s2)}. The next three daily shocks are e_0 = {g(shocks[0])}, e_1 = {g(shocks[1])}, e_2 = {g(shocks[2])} (in percent). What is the variance on day 3 (computed from e_2 and the day-2 variance)?", v, steps[-1], 4, "percent squared",
                    "Apply the recursion three times, feeding each new variance into the next step.\nThe day-3 variance is " + fmt_val(v, 4) + ".",
                    [(om + al * shocks[2] ** 2 + be * s2, "used the day-0 variance in the last step"), (om + al * sum(e * e for e in shocks) + be * s2, "summed the shocks into one step"), (steps[2], "stopped one step early"), (V, "reported the long-run variance")],
                    "garch_recursion+explicit_list", "garch_path", dict(P, shocks=shocks), 1e-9)
@@ -1583,7 +1607,7 @@ def t_garch(level, variant, rng):
     v = sum(V + (al + be) ** j * (s1 - V) for j in range(k))
     return out(head + f" Today's shock is e_t = {g(e_)} and today's variance is {g(s2)}. What is the expected total variance over the next {k} days, the sum of the 1-day to {k}-day-ahead variance forecasts?", v, sum(xs), 4, "percent squared",
                f"Forecast j days ahead is V + (alpha+beta)^(j-1)(s1 - V) with s1 = {fmt_val(s1, 4)}, V = {fmt_val(V, 4)}.\nAdding the {k} forecasts gives {fmt_val(v, 4)}.",
-               [(k * s1, "held tomorrow's variance fixed"), (k * V, "used the long-run variance every day"), (sum(V + (al + be) ** j * (s1 - V) for j in range(1, k + 1)), "started the decay one day late"), (v / k, "reported the average")],
+               [(k * s1, "held tomorrow's variance fixed"), (k * V, "used the long-run variance every day"), (sum(V + (al + be) ** j * (s1 - V) for j in range(1, k + 1)), "applied one extra day of decay to every forecast"), (v / k, "reported the average")],
                "garch_closed_form+iteration", "garch_sum", dict(P, k=k), 1e-9)
 
 
@@ -1604,6 +1628,17 @@ def difficulty_for(level: int, variant: int, has_secondary: bool) -> dict[str, i
     insight = min(4, base + (1 if variant == 1 else 0))
     calculation = min(4, base + (1 if (variant != 0 and level < 2) or (level == 2 and variant == 2) else 0))
     return dict(zip(PART_NAMES, (concepts, length, insight, calculation)))
+
+
+def _impossible(p, m):
+    """A wrong option must still be a value the quantity can take."""
+    if p["units"] == "probability":
+        return not 0.0 <= m <= 1.0
+    if p["units"] == "percent squared" and p["kind"] not in ("ef_cov",):
+        return m < 0
+    if p["kind"].startswith("bs_") and p["units"] == "currency units":
+        return m < 0
+    return False
 
 
 def problem(skill: str, level: int, variant: int, seed: int):
@@ -1628,6 +1663,8 @@ def problem(skill: str, level: int, variant: int, seed: int):
         if is_mcq:
             seen, wrong = {key_str}, []
             for mval, reason in p["mistakes"]:
+                if _impossible(p, float(mval)):
+                    continue
                 mstr = fmt_val(float(mval), dp)
                 if mstr not in seen:
                     wrong.append((mstr, reason))
@@ -1683,7 +1720,7 @@ def build(skill, level, variant, seed, item_num, key_bucket, rng_keys):
         if dp == 0:
             note, tol = f" Give an exact integer ({p['units']}).", 0.0
         else:
-            note, tol = f" Give your answer ({p['units']}) rounded to {dp} decimal places.", 0.5 * 10 ** (-dp)
+            note, tol = f" Give your answer ({p['units']}) rounded to {dp} decimal places.", (p["tol"] if p.get("tol") else 0.5 * 10 ** (-dp))
         item.update(format="numeric", question_text=p["stem"] + note, answer=ans, answer_value=float(ans), tolerance=tol)
     return item
 
