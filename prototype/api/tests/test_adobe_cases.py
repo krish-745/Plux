@@ -66,3 +66,18 @@ def test_weak_and_strong_scores_from_the_same_snapshot(client):
 def test_elective_slots_can_be_reduced(client):
     r = client.patch("/api/admin/edit/student/S028", json={"remaining_open_electives": 0})
     assert r.status_code == 200, r.text
+
+
+def test_a_non_zero_infeasible_limit_is_refused_and_names_the_computed_lowest(client, registered_extra_course):
+    """6.45: the refusal is not only for 0, and the lowest workable limit is the planner's, not a fixed 1."""
+    import re
+
+    sid = registered_extra_course
+    v0 = _sem(client, sid)["version"]
+    zero = client.post(f"/api/students/{sid}/profile", json={"credit_headroom": 0}).json()["detail"]
+    near = int(re.search(r"valid plan is (\d+)", zero).group(1))
+    if near < 2:
+        pytest.skip(f"the lowest workable limit is {near}; no non-zero infeasible limit on this data")
+    r = client.post(f"/api/students/{sid}/profile", json={"credit_headroom": near - 1})
+    assert r.status_code == 422 and f"valid plan is {near};" in r.json()["detail"], r.text
+    assert _sem(client, sid)["version"] == v0
