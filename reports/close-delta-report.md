@@ -60,3 +60,8 @@ Candidate implementation commit paths:
 - `seed_data/kg/founder/kg_resources.json`
 - `seed_data/kg/me/kg_edges.json`
 - `reports/close-delta-report.md` (this report)
+
+## Execution and coordination notes
+
+- The repository guide requested an `entire brain brief`; it returned hosted-connected metadata with `no_egress=false`. The output does not establish whether that invocation itself made an outbound request.
+- The TUI handoff to the T126 coordinator thread failed with an active-writer error; delivery is unconfirmed. Candidate and blocker details are provided in the closeout response.
