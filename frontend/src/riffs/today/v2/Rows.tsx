@@ -12,7 +12,7 @@ import { toast } from '@/base/glass'
 import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle } from '@ui-sdk/react/drawer'
 import { CHANGES, DAYS, DAY, DAY_LABEL, EXAMS, NO_DATE, RECKON, SKIP_WHY, TODOS, TYPE_WORD, WEATHER, WEEK, type Todo } from './data'
 import { act, proofDays, proofs, today, waitingCount } from './state'
-import { approveProposal, declineProposal } from './api'
+import { approveProposal, declineProposal, proposalText } from './api'
 
 interface RowProps {
   id: string
@@ -106,26 +106,31 @@ function TodoRow({ t }: { t: Todo }) {
   )
 }
 
-/** Plux's question: a decision, so it's its own small card with both answers on it. */
+/** Plux's question: a decision, so it's its own small card with both answers on it.
+ *  A LIVE proposal (GET proposals) shows its own words and its answer is posted; with none, the sample change is
+ *  shown and the answer stays local, so a student never approves a change they didn't see. */
 function Ask() {
   useTrack(today)
   const c = CHANGES.find((x) => x.tier === 'proposed')!
-  const st = today.changes[c.id]
-  const live = today.live?.proposals?.[0] as { id?: number } | undefined
+  const live = today.live?.proposals?.[0]
+  const key = live ? `live-${live.id}` : c.id
+  const st = today.changes[key] ?? 'proposed'
+  const text = live ? proposalText(live) : null
+  const what = text?.what ?? c.what
   const decide = (next: 'approved' | 'declined') => {
-    if (live?.id != null) void (next === 'approved' ? approveProposal(live.id) : declineProposal(live.id)).catch(() => undefined)
-    act.change(c.id, next)
+    if (live) void (next === 'approved' ? approveProposal(live.id) : declineProposal(live.id)).catch(() => undefined)
+    act.change(key, next)
   }
   return (
     <div className={cx('td-ask', st !== 'proposed' && 'done')}>
-      <p className="td-ask-q"><span className="td-ask-k">Plux asks</span>{st === 'approved' ? `${c.what}: added.` : st === 'declined' ? `${c.what}: not added.` : `${c.what}?`}</p>
+      <p className="td-ask-q"><span className="td-ask-k">Plux asks</span>{st === 'approved' ? `${what}: added.` : st === 'declined' ? `${what}: not added.` : `${what}?`}</p>
       {st === 'proposed' ? <>
-        <p className="td-faint">{c.why} From {c.source.toLowerCase()}.</p>
+        <p className="td-faint">{text ? (text.why || 'Plux suggests this change.') : `${c.why} From ${c.source.toLowerCase()}.`}</p>
         <div className="td-ask-acts">
           <button className="pill small accent" onClick={() => decide('approved')}>Yes, add it</button>
           <button className="pill small ghosted" onClick={() => decide('declined')}>No</button>
         </div>
-      </> : <button className="td-link" onClick={() => act.change(c.id, 'proposed')}>Undo</button>}
+      </> : live ? null : <button className="td-link" onClick={() => act.change(key, 'proposed')}>Undo</button>}
     </div>
   )
 }

@@ -3,7 +3,30 @@ import { DECK, stepFor, type Card, type Step } from './data'
 
 export type TodayResponse = { step?: { topic_name?: string; reason_words?: string; minutes?: number; items?: unknown[] }; alternatives?: unknown[]; changes?: unknown[]; week_minutes?: number; blocks_open?: number; blocks_total?: number; progress?: unknown; coverage?: unknown }
 export type Nudge = { id: number; text?: string; status?: string }
-export type Proposal = { id: number; payload?: Record<string, unknown>; reason?: string; status?: string }
+/** One open proposal card, as GET /students/{sid}/proposals returns it (prototype/api/proposals.py card()). */
+export type Proposal = {
+  id: number; kind?: string; payload?: Record<string, unknown>; reason?: string; status?: string; tier?: number
+  surprise_words?: string; preview?: { added?: string[]; removed?: string[]; moved?: string[]; week_changes?: number }
+}
+
+/** The words the Ask row shows for a LIVE proposal: what changes and why, from the card's own fields. */
+export function proposalText(p: Proposal): { what: string; why: string } {
+  const pv = p.preview ?? {}
+  const pay = p.payload ?? {}
+  const list = (xs?: string[]) => (xs ?? []).slice(0, 3).join(', ')
+  const what =
+    pv.added?.length ? `Add ${list(pv.added)}`
+    : pv.removed?.length ? `Drop ${list(pv.removed)}`
+    : pv.moved?.length ? `Move ${list(pv.moved)}`
+    : p.kind === 'set_hours' && pay.hours_per_week != null ? `Plan ${String(pay.hours_per_week)} hours a week`
+    : p.kind === 'change_goal' && pay.goal_id ? `Change your goal to ${String(pay.goal_id)}`
+    : p.kind === 'reject_course' && pay.code ? `Drop ${String(pay.code)}`
+    : p.kind === 'choose_option' && pay.choice ? `Take option ${String(pay.choice)}${pay.topic ? ` for ${String(pay.topic)}` : ''}`
+    : p.kind === 'revert' ? `Put back an earlier change${pay.version != null ? ` (v${String(pay.version)})` : ''}`
+    : (p.kind ?? 'A change to your plan').replace(/_/g, ' ')
+  const why = [p.reason, p.surprise_words ? `Note: ${p.surprise_words}.` : ''].filter(Boolean).join(' ')
+  return { what, why }
+}
 
 export function adaptToday(raw: TodayResponse, sample: { step: Step; cards: Card[] }) {
   const step = raw.step
