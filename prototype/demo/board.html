@@ -1022,12 +1022,13 @@ $("suggests").append(...SUGGEST.map((t) => h("button", { class: "suggest", type:
 <script id="voice-block">
 (() => {
   const VOICE = "http://127.0.0.1:8098";
-  const V = { up: false, on: false, queue: [], playing: false, gen: 0, audio: null, rec: null };
+  let saved = null; try { saved = localStorage.getItem("funda.voice.speaker"); } catch {}
+  const V = { up: false, on: saved !== "off", queue: [], playing: false, gen: 0, audio: null, rec: null };
   const head = document.querySelector(".chat-head"), row = document.querySelector(".compose .row");
   if (!head || !row) return;
   const chip = document.createElement("span"); chip.className = "voice-chip"; chip.textContent = "voice off";
   const spk = document.createElement("button"); spk.type = "button"; spk.className = "voice-ctl"; spk.hidden = true;
-  spk.setAttribute("aria-pressed", "false"); spk.textContent = "Speaker off"; spk.title = "Read Plux's replies and Board lines aloud";
+  spk.setAttribute("aria-pressed", String(V.on)); spk.textContent = V.on ? "Speaker on" : "Speaker off"; spk.title = "Read Plux's replies and Board lines aloud";
   const mic = document.createElement("button"); mic.type = "button"; mic.className = "voice-mic"; mic.hidden = true;
   mic.setAttribute("aria-label", "Speak your question"); mic.title = "Tap to record, tap again to send";
   mic.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -1074,6 +1075,7 @@ $("suggests").append(...SUGGEST.map((t) => h("button", { class: "suggest", type:
 
   spk.addEventListener("click", () => {
     V.on = !V.on; spk.setAttribute("aria-pressed", String(V.on)); spk.textContent = V.on ? "Speaker on" : "Speaker off";
+    try { localStorage.setItem("funda.voice.speaker", V.on ? "on" : "off"); } catch {}
     if (!V.on) stopSpeech();
   });
 
