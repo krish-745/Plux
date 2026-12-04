@@ -49,11 +49,7 @@
 .yo-stage { position: relative; min-width: 0; padding-top: 112px; }
 .yo-leaf { position: relative; display: grid; }
 .yo-leaf > * { grid-area: 1 / 1; min-width: 0; }
-.yo-leaf-old { pointer-events: none; }
 .yo-leaf-top { position: relative; }
-/* the turning edge: one soft line of light riding the sweep, from the pass outwards. Nothing else moves. */
-.yo-edge { position: absolute; top: -40px; bottom: -40px; left: 0; width: 2px; pointer-events: none; background: linear-gradient(transparent, rgb(var(--paper-rgb) / 0.5) 20%, rgb(var(--paper-rgb) / 0.5) 80%, transparent); animation: yo-edge both cubic-bezier(0.65, 0, 0.35, 1); }
-@keyframes yo-edge { from { left: -40px; opacity: 1; } 85% { opacity: 1; } to { left: calc(100% + 40px); opacity: 0; } }
 
 .yo-page { display: flex; flex-direction: column; gap: 40px; padding-bottom: 120px; }
 .yo-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; min-height: 76px; }
@@ -94,7 +90,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .yo-under, .yo-body, .yo-field.touched .yo-field-v { animation: none; }
-  .yo-edge { display: none; }
 }
 
 /* ── the field: everything Plux knows, one dot per thing (Field.tsx). Matte stock, one shadow. ── */

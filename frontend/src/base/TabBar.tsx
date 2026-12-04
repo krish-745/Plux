@@ -4,6 +4,18 @@ import Icon from './Icon'
 import { useMvp } from '@/mvp/edition'
 import { useTrack } from './store'
 import { navPull } from './navPull'
+import { versions } from '@/riffs/versions'
+
+/* /mvp's places, each at its latest riff: the last version of a flow in versions.ts wins. A place with no riff yet
+   (the Board) stays on /mvp by its hash. So the nav walks the newest design of every screen, no DialKit needed. */
+const FLOW: Record<string, string> = { today: 'today', map: 'plan', arena: 'arena', notebook: 'notebook', you: 'you' }
+const LATEST: Record<string, string> = {}
+for (const v of versions) {
+  const flow = v.url.split('/')[2]
+  if (flow) LATEST[flow] = v.url
+}
+/** where a place lives now: its latest riff, or /mvp#<id> */
+export const placeHref = (id: string) => LATEST[FLOW[id] ?? ''] ?? `/mvp#${id}`
 
 const TABS = [
   { id: 'today', label: 'Today', icon: 'home' },
@@ -19,7 +31,8 @@ export default function TabBar({ screen, inert, top }: { screen: string; inert?:
   const mvp = useMvp()
   useTrack(navPull)
   const tabs = mvp ? MVP_TABS : TABS
-  const href = (id: string) => id
+  /* on /mvp and on its riffs, a place is its latest riff; the old prototype at / keeps its hashes */
+  const href = (id: string) => (mvp ? placeHref(id) : `#${id}`)
   const on = (id: string) => screen === id || (mvp && id === 'board' && screen === 'lessons')
   const at = Math.max(0, tabs.findIndex((t) => on(t.id)))
   /* Which way the pill last moved: its leading edge goes first and the trailing edge catches up, so it stretches. */
@@ -39,7 +52,7 @@ export default function TabBar({ screen, inert, top }: { screen: string; inert?:
         <ul>
           {tabs.map((t) => (
             <li key={t.id}>
-              <a href={`#${href(t.id)}`} className={on(t.id) ? 'on' : undefined} aria-current={on(t.id) ? 'page' : undefined} data-pull={navPull.id === t.id ? '' : undefined}>
+              <a href={href(t.id)} className={on(t.id) ? 'on' : undefined} aria-current={on(t.id) ? 'page' : undefined} data-pull={navPull.id === t.id ? '' : undefined}>
                 {navPull.id === t.id && (
                   <svg className="mv-tn-ring" viewBox="0 0 36 36" aria-hidden="true">
                     <circle cx="18" cy="18" r="16" pathLength="1" />
@@ -63,7 +76,7 @@ export default function TabBar({ screen, inert, top }: { screen: string; inert?:
       <ul data-dir={dir.current} style={{ '--at': at, '--n': tabs.length } as CSSProperties}>
         {tabs.map((t, i) => (
           <li key={t.id} style={{ '--d': i - (tabs.length - 1) / 2 } as CSSProperties}>
-            <a href={`#${href(t.id)}`} className={on(t.id) ? 'on' : undefined} aria-current={on(t.id) ? 'page' : undefined}>
+            <a href={href(t.id)} className={on(t.id) ? 'on' : undefined} aria-current={on(t.id) ? 'page' : undefined}>
               <Icon name={t.icon} bold size={26} />
               <span>{t.label}</span>
             </a>
