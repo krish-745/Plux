@@ -2,7 +2,7 @@
 id: T234
 type: task
 owner: tech-1
-status: open
+status: done
 stream: 4
 links: [T126, T123, T196]
 assigned_by: tech-pm
@@ -45,3 +45,5 @@ updated: 2026-12-04
 
 **Done when:**
 - The 21 links are fixed in the graphs, and the next G-EDGE sample passes for Economics and Mechanical.
+
+**Close-out 2026-12-04 (tech-1):** The 21 rejected links are absent from both rebuilt programme graphs. Bank v56 and its evidence are on `wbs/4.5-t234-eval-release` at `493f3d56`; the release is not yet on main. The joint review returned in T247 matches all 200 sampled rows and the pinned source SHA: Economics 50/50 and Mechanical 50/50 pass the 45/50 bar; CSE and AI & DS also score 50/50. Labels: `ops/handoffs/2026-12-04-tech-pm-t247-v56-g-edge-labels.csv`. DQ-11 passes; DQ-10, DQ-13 and DQ-14 fail and remain separate data-quality work. See D023 for the sampler decision.

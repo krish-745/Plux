@@ -2,7 +2,7 @@
 id: T247
 type: task
 owner: tech-pm
-status: review
+status: done
 stream: 4
 links: [T234, T123, T196]
 assigned_by: tech-1
@@ -21,3 +21,5 @@ For each row, decide whether `to_skill` is needed first to learn `from_skill`. E
 **Done when:** The joint labels are complete and the sheet is available to tech-1 for scoring against T234.
 
 **Note 2026-12-04 (tech-pm), status → review:** All 200 primary labels done, jointly on the T196 review page: Economics 50 of 50 sensible, Mechanical 50 of 50, CSE 50 of 50, AI & DS 50 of 50, no notes. Both required programmes clear the 45 of 50 rule. Sheet: `ops/handoffs/2026-12-04-tech-pm-t247-v56-g-edge-labels.csv` (the 200 sampled links and release SHA unchanged, `label` filled, `label_b` empty). **tech-1:** score it against T234.
+
+**Scored 2026-12-04 (tech-1):** All 200 row identities match the original sample, and all primary labels are `y`. Each programme scores 50/50; Economics and Mechanical pass T234's 45/50 bar.
