@@ -1,0 +1,20 @@
+{
+  "_note": "Each Quant Finance skill in the CS graph and the Econ graph skills that teach the same idea. build.py cannot link across graphs yet, so this map waits for the merged skill graph (T126 step 1) to become same_as edges. Written by tech-3 for T244.",
+  "x_risk_neutral_valuation": ["option_basics_and_pricing"],
+  "x_binomial_option_pricing": ["binomial_option_pricing"],
+  "x_black_scholes_pricing": ["black_scholes_model", "black_scholes_valuation"],
+  "x_option_greeks": ["greeks_and_dynamic_hedging", "dynamic_delta_hedging"],
+  "x_mean_variance_portfolio": ["portfolio_analysis"],
+  "x_efficient_frontier": ["portfolio_analysis"],
+  "x_capm_beta": ["capm_expected_return", "beta_as_risk_measure"],
+  "x_sharpe_ratio": [],
+  "x_value_at_risk": [],
+  "x_bond_price_and_yield": ["bond_pricing_spot_rates", "yield_to_maturity"],
+  "x_duration_convexity": ["interest_rate_risk"],
+  "x_random_walk_and_ruin": [],
+  "x_brownian_motion_basics": ["brownian_motion"],
+  "x_martingales_in_pricing": ["filtrations_martingales", "martingales_optimal_stopping"],
+  "x_itos_lemma": [],
+  "x_ar_forecast_returns": ["arima_model"],
+  "x_garch_volatility": ["garch_model", "volatility_arch_garch"]
+}

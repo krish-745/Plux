@@ -1,0 +1,891 @@
+{
+ "course": {
+  "id": "x_quant_finance_links",
+  "name": "Quant finance open lectures (links)",
+  "url": null,
+  "licence": null,
+  "item": "links:quant-finance"
+ },
+ "resources": [
+  {
+   "id": "r_qf_01_mit_18_s096_lecture_5_stochastic_process",
+   "title": "MIT 18.S096 Lecture 5: Stochastic processes I",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_random_walk_and_ruin",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_02_mit_18_s096_lecture_5_stochastic_process",
+   "title": "MIT 18.S096 Lecture 5: Stochastic processes I",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote5/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_martingales_in_pricing",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_03_mit_18_s096_lecture_6_regression_analysi",
+   "title": "MIT 18.S096 Lecture 6: Regression analysis",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote6/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_capm_beta",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_04_mit_18_s096_lecture_7_value_at_risk_mode",
+   "title": "MIT 18.S096 Lecture 7: Value at risk models",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote7/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_value_at_risk",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_05_mit_18_s096_lecture_8_time_series_analys",
+   "title": "MIT 18.S096 Lecture 8: Time series analysis I",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote8/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_ar_forecast_returns",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_06_mit_18_s096_lecture_9_volatility_modelin",
+   "title": "MIT 18.S096 Lecture 9: Volatility modeling",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote9/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_garch_volatility",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_07_mit_18_s096_lecture_11_time_series_analy",
+   "title": "MIT 18.S096 Lecture 11: Time series analysis II",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote11/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_ar_forecast_returns",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_08_mit_18_s096_lecture_14_portfolio_theory",
+   "title": "MIT 18.S096 Lecture 14: Portfolio theory",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_mean_variance_portfolio",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_09_mit_18_s096_lecture_14_portfolio_theory",
+   "title": "MIT 18.S096 Lecture 14: Portfolio theory",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote14/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_efficient_frontier",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_10_mit_18_s096_lecture_16_portfolio_managem",
+   "title": "MIT 18.S096 Lecture 16: Portfolio management",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote16/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_sharpe_ratio",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_11_mit_18_s096_lecture_17_stochastic_proces",
+   "title": "MIT 18.S096 Lecture 17: Stochastic processes II",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote17/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_brownian_motion_basics",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_12_mit_18_s096_lecture_17_stochastic_proces",
+   "title": "MIT 18.S096 Lecture 17: Stochastic processes II",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote17/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_martingales_in_pricing",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_13_mit_18_s096_lecture_18_ito_calculus",
+   "title": "MIT 18.S096 Lecture 18: Ito calculus",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote18/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_itos_lemma",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_14_mit_18_s096_lecture_18_ito_calculus",
+   "title": "MIT 18.S096 Lecture 18: Ito calculus",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote18/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_brownian_motion_basics",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_15_mit_18_s096_lecture_19_black_scholes_and",
+   "title": "MIT 18.S096 Lecture 19: Black-Scholes and risk-neutral valuation",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote19/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_black_scholes_pricing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_16_mit_18_s096_lecture_19_black_scholes_and",
+   "title": "MIT 18.S096 Lecture 19: Black-Scholes and risk-neutral valuation",
+   "role": "teach",
+   "ord": 16,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote19/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_risk_neutral_valuation",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_17_mit_18_s096_lecture_21_stochastic_differ",
+   "title": "MIT 18.S096 Lecture 21: Stochastic differential equations",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://ocw.mit.edu/courses/18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013/resources/mit18_s096f13_lecnote21/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_itos_lemma",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_18_mit_15_401_fixed_income_securities",
+   "title": "MIT 15.401 Fixed-income securities",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/fixed-income-securities/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_bond_price_and_yield",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_19_mit_15_401_fixed_income_securities",
+   "title": "MIT 15.401 Fixed-income securities",
+   "role": "teach",
+   "ord": 19,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/fixed-income-securities/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_duration_convexity",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_20_mit_15_401_present_value_relations",
+   "title": "MIT 15.401 Present value relations",
+   "role": "teach",
+   "ord": 20,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/present-value-relations/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_bond_price_and_yield",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_21_mit_15_401_options",
+   "title": "MIT 15.401 Options",
+   "role": "teach",
+   "ord": 21,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/options/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_binomial_option_pricing",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_22_mit_15_401_options",
+   "title": "MIT 15.401 Options",
+   "role": "teach",
+   "ord": 22,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/options/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_risk_neutral_valuation",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_23_mit_15_401_portfolio_theory",
+   "title": "MIT 15.401 Portfolio theory",
+   "role": "teach",
+   "ord": 23,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/portfolio-theory/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_mean_variance_portfolio",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_24_mit_15_401_portfolio_theory",
+   "title": "MIT 15.401 Portfolio theory",
+   "role": "teach",
+   "ord": 24,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/portfolio-theory/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_efficient_frontier",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_25_mit_15_401_the_capm_and_apt",
+   "title": "MIT 15.401 The CAPM and APT",
+   "role": "teach",
+   "ord": 25,
+   "url": "https://ocw.mit.edu/courses/15-401-finance-theory-i-fall-2008/pages/video-lectures-and-slides/the-capm-and-apt/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_capm_beta",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_26_nptel_computational_finance_1",
+   "title": "NPTEL Computational Finance 1",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://nptel.ac.in/courses/130106003",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_black_scholes_pricing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_27_nptel_computational_finance_1",
+   "title": "NPTEL Computational Finance 1",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://nptel.ac.in/courses/130106003",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_binomial_option_pricing",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_28_nptel_computational_finance_1",
+   "title": "NPTEL Computational Finance 1",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://nptel.ac.in/courses/130106003",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_option_greeks",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_29_nptel_advanced_algorithmic_trading_and_p",
+   "title": "NPTEL Advanced Algorithmic Trading and Portfolio Management",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://nptel.ac.in/courses/110104169",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_mean_variance_portfolio",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_30_nptel_advanced_algorithmic_trading_and_p",
+   "title": "NPTEL Advanced Algorithmic Trading and Portfolio Management",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://nptel.ac.in/courses/110104169",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_sharpe_ratio",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_31_nptel_commodity_derivatives_and_risk_man",
+   "title": "NPTEL Commodity Derivatives and Risk Management",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://nptel.ac.in/courses/110105168",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_option_greeks",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_32_nptel_commodity_derivatives_and_risk_man",
+   "title": "NPTEL Commodity Derivatives and Risk Management",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://nptel.ac.in/courses/110105168",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_value_at_risk",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_33_nptel_path_integral_methods_in_physics_a",
+   "title": "NPTEL Path Integral Methods in Physics and Finance",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://nptel.ac.in/courses/110107146",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_black_scholes_pricing",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_34_nptel_security_analysis_and_portfolio_ma",
+   "title": "NPTEL Security Analysis and Portfolio Management",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://nptel.ac.in/courses/110107154",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_capm_beta",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_35_nptel_security_analysis_and_portfolio_ma",
+   "title": "NPTEL Security Analysis and Portfolio Management",
+   "role": "teach",
+   "ord": 35,
+   "url": "https://nptel.ac.in/courses/110107154",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_sharpe_ratio",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_36_nptel_applied_econometrics",
+   "title": "NPTEL Applied Econometrics",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://nptel.ac.in/courses/110105153",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_garch_volatility",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_37_nptel_application_of_forecasting_regress",
+   "title": "NPTEL Application of Forecasting, Regression and Time Series Models",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://nptel.ac.in/courses/110104743",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_ar_forecast_returns",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_38_nptel_application_of_forecasting_regress",
+   "title": "NPTEL Application of Forecasting, Regression and Time Series Models",
+   "role": "teach",
+   "ord": 38,
+   "url": "https://nptel.ac.in/courses/110104743",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_garch_volatility",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_39_nptel_introduction_to_probability_theory",
+   "title": "NPTEL Introduction to Probability Theory and Stochastic Processes",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://nptel.ac.in/courses/111102111",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_random_walk_and_ruin",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_40_nptel_introduction_to_probability_theory",
+   "title": "NPTEL Introduction to Probability Theory and Stochastic Processes",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://nptel.ac.in/courses/111102111",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_martingales_in_pricing",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_41_nptel_introduction_to_probability_theory",
+   "title": "NPTEL Introduction to Probability Theory and Stochastic Processes",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://nptel.ac.in/courses/111102111",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_brownian_motion_basics",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_42_nptel_econometric_modelling",
+   "title": "NPTEL Econometric Modelling",
+   "role": "teach",
+   "ord": 42,
+   "url": "https://nptel.ac.in/courses/110107153",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_garch_volatility",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_43_quantecon_ar_1_processes",
+   "title": "QuantEcon AR(1) processes",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/QuantEcon/lecture-python-intro/blob/530ede2b348321d3924f7c900691b7daf165757c/lectures/ar1_processes.md",
+   "licence": "CC-BY-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_ar_forecast_returns",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_qf_44_mit_15_433_fixed_income_duration",
+   "title": "MIT 15.433 Lecture 13: The fixed income market (duration and convexity)",
+   "role": "teach",
+   "ord": 44,
+   "url": "https://ocw.mit.edu/courses/15-433-investments-spring-2003/resources/1543313fixedincome1/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "from_source": null,
+   "as_of": "2026-12-04",
+   "covers": [
+    {
+     "skill": "x_duration_convexity",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-opus"
+   }
+  }
+ ]
+}

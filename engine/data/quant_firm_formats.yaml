@@ -1,0 +1,243 @@
+source: public candidate reports and firm pages; formats are as reported, not confirmed by the firms
+as_of: 2026-12-04
+formats:
+  - firm: Optiver
+    round: online numerical test (80 in 8)
+    format: mental arithmetic sprint
+    items: 80
+    minutes: 8
+    negative_marking: true
+    calculator: false
+    topics: [arithmetic, integers, decimals, fractions]
+    status: reported
+    source_url: https://quantvault.org/optiver-80-in-8.html
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: Optiver
+    round: Beat the Odds probability test
+    format: timed multiple-choice probability test
+    items: 30
+    minutes: 45
+    negative_marking: true
+    calculator: null
+    topics: [probability, expected value, conditional probability, bayes theorem, binomial distribution, markov chains]
+    status: reported
+    source_url: https://simplytk.com/oa-prep/optiver
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: IMC
+    round: NeurOlympics cognitive assessment
+    format: interactive cognitive games
+    items: 4
+    minutes: 45
+    negative_marking: null
+    calculator: null
+    topics: [working memory, anticipation, cognitive control, attention]
+    status: reported
+    source_url: https://everythingquant.com/online-assessments/imc-neurolympics/
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: IMC
+    round: Quant Trader online assessment
+    format: timed HackerRank quantitative screen
+    items: 15
+    minutes: null
+    negative_marking: null
+    calculator: null
+    topics: [geometric probability, expected value, combinatorics, number sense]
+    status: reported
+    source_url: https://quantvault.org/imc-interview-process.html
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: Jane Street
+    round: Strategy and Product online assessment
+    format: four-module HackerRank MCQ and fill-in-the-blank test
+    items: 10
+    minutes: 60
+    negative_marking: null
+    calculator: null
+    topics: [probability, expected value, game theory, conditional probability, data interpretation]
+    status: reported
+    source_url: https://www.aptitudeprep.com/jane-street-online-assessment/
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: Citadel Securities
+    round: Quantitative Trader online assessment
+    format: typed-answer probability test
+    items: 15
+    minutes: 30
+    negative_marking: null
+    calculator: null
+    topics: [conditional probability, bayes theorem, combinatorics, expected value, markov chains, statistics]
+    status: reported
+    source_url: https://everythingquant.com/guides/citadel-securities/?role=trading
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: Tower Research Capital
+    round: Developer and Quant-Dev coding OA
+    format: timed HackerRank algorithmic coding test
+    items: 4
+    minutes: 75
+    negative_marking: null
+    calculator: null
+    topics: [algorithms, data structures, cpp]
+    status: reported
+    source_url: https://quantvault.org/tower-research-online-assessment.html
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: Graviton Research Capital
+    round: campus written quant test
+    format: pen-and-paper proof-style written exam
+    items: 3
+    minutes: 60
+    negative_marking: null
+    calculator: null
+    topics: [probability, combinatorics, game theory]
+    status: reported
+    source_url: https://www.tradermath.org/articles/graviton-research-capital-interview-guide
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: Quadeye
+    round: campus online assessment
+    format: three-section locked-timer test
+    items: null
+    minutes: null
+    negative_marking: null
+    calculator: null
+    topics: [probability, combinatorics, computer systems, algorithms, data structures]
+    status: reported
+    source_url: https://quantvault.org/quadeye-interview-questions.html
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: AlphaGrep
+    round: campus online assessment
+    format: coding problems and technical MCQs
+    items: null
+    minutes: null
+    negative_marking: null
+    calculator: null
+    topics: [cpp, probability, statistics, algorithms, data structures]
+    status: reported
+    source_url: https://www.oahelper.in/interview-experience/NDg
+    source_kind: candidate report
+    as_of: 2026-12-04
+  - firm: D. E. Shaw
+    round: campus online assessment
+    format: multi-section timed MCQ test
+    items: 34
+    minutes: 90
+    negative_marking: false
+    calculator: null
+    topics: [quantitative aptitude, probability, combinatorics, logical reasoning, data structures, operating systems]
+    status: reported
+    source_url: https://assessfy.com/placement/de-shaw
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: D. E. Shaw
+    round: campus online test
+    format: five-section timed aptitude and coding test
+    items: null
+    minutes: 60
+    negative_marking: true
+    calculator: null
+    topics: [quantitative aptitude, probability, permutations, data interpretation, dynamic programming]
+    status: reported
+    source_url: https://faceprep.in/article/d-e-shaw-placement-papers-questions-syllabus-face-prep/
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: WorldQuant
+    round: Quantitative Research math test
+    format: timed multiple-choice and typed-answer math exam
+    items: 30
+    minutes: 180
+    negative_marking: false
+    calculator: null
+    topics: [probability, statistics, algebra, geometry, linear algebra, regression]
+    status: reported
+    source_url: https://everythingquant.com/online-assessments/worldquant-research-maths/
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: WorldQuant
+    round: Data Scientist online assessment
+    format: timed HackerRank algorithmic coding test
+    items: 4
+    minutes: 120
+    negative_marking: null
+    calculator: null
+    topics: [algorithms, data structures, cpp]
+    status: reported
+    source_url: https://quantvault.org/worldquant-online-assessment.html
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: Squarepoint Capital
+    round: Desk Quant and QR online assessment
+    format: multi-section HackerRank MCQ and coding test
+    items: null
+    minutes: null
+    negative_marking: null
+    calculator: null
+    topics: [probability, statistics, bayes theorem, algorithms, data structures]
+    status: reported
+    source_url: https://quantvault.org/squarepoint-online-assessment.html
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: Da Vinci
+    round: online numerical quiz
+    format: timed multiple-choice numerical test
+    items: 20
+    minutes: 12
+    negative_marking: true
+    calculator: false
+    topics: [arithmetic, approximation, fractions, percentages, probability, expected value]
+    status: reported
+    source_url: https://everythingquant.com/online-assessments/da-vinci-numerical-quiz/
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: Flow Traders
+    round: online numerical test (Europe sitting)
+    format: mental arithmetic sprint
+    items: 60
+    minutes: 6
+    negative_marking: true
+    calculator: false
+    topics: [arithmetic, integers, decimals, fractions]
+    status: reported
+    source_url: https://aptitude-test-prep.com/employers/trading-assessments/flow-traders-math-test/
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: Flow Traders
+    round: online numerical test (Hong Kong and New York sitting)
+    format: mental arithmetic sprint
+    items: 80
+    minutes: 8
+    negative_marking: true
+    calculator: null
+    topics: [arithmetic, integers, decimals, fractions]
+    status: reported
+    source_url: https://quantvault.org/flow-traders-oa.html
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: SIG
+    round: Problem Solving Assessment
+    format: typed-answer quantitative problem set on Mettl
+    items: 17
+    minutes: 60
+    negative_marking: null
+    calculator: true
+    topics: [probability, expected value, bayes theorem, combinatorics, logic]
+    status: reported
+    source_url: https://quantvault.org/sig-online-assessment-practice.html
+    source_kind: career guide
+    as_of: 2026-12-04
+  - firm: Akuna Capital
+    round: Calculations math test
+    format: mental arithmetic sprint on HackerRank
+    items: 80
+    minutes: 8
+    negative_marking: null
+    calculator: false
+    topics: [arithmetic, addition, subtraction, multiplication, division]
+    status: reported
+    source_url: https://aptitude-test-prep.com/employers/trading-assessments/akuna-capital-math-test/
+    source_kind: career guide
+    as_of: 2026-12-04
