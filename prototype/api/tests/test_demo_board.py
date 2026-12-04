@@ -48,6 +48,8 @@ def test_page_is_one_file_with_no_network_loads(demo):
     assert r.status_code == 200 and "text/html" in r.headers["content-type"]
     html = r.text
     assert "<script>" in html and "/demo/board/turn" in html
+    # the bundled demo-only toolbar (Agentation) is inline code; their strings are not loads
+    html = re.sub(r'<!-- AGENTATION:start.*?AGENTATION:end -->', "", html, flags=re.S)
     # nothing fetched from anywhere else: no external src, href, @import or url()
     assert not re.search(r"""(?:src|href)\s*=\s*["']?https?://|@import|url\(\s*["']?https?://""", html)
     assert demo.get("/demo/board/config").json()["student_id"] == "S028"
@@ -90,6 +92,25 @@ def test_turn_runs_the_agent_and_draws_a_validated_scene(demo, monkeypatch):
     assert right["correct"] is True and [a["correct"] for a in right["record"]] == [False, True]
     assert demo.post("/demo/board/answer", json={"session_id": sid, "beat": 1, "response": "x"}).status_code == 409
     assert demo.post("/demo/board/answer", json={"session_id": "0" * 32, "beat": 0, "response": "x"}).status_code == 404
+
+
+def test_a_voice_call_turn_asks_for_a_short_spoken_reply_and_skips_the_scene(demo, monkeypatch):
+    from prototype.api.plux import agent
+
+    monkeypatch.setattr(agent, "_default_model", lambda lane: Script())
+    seen, real = {}, agent.run_turn
+
+    def spy(inp, **kw):
+        seen["ask"] = inp.context["page"]["ask"]
+        return real(inp, **kw)
+
+    monkeypatch.setattr(agent, "run_turn", spy)
+    out = demo.post("/demo/board/turn", json={"student_id": "S028", "text": "Teach me binary search trees",
+                                              "voice": True}).json()
+    assert out["reply"] and out["scene"] is None
+    assert "live voice call" in seen["ask"]
+    steps = {s["name"]: s for s in out["steps"]}
+    assert steps["board_scene"]["result"]["picked_by"] is None
 
 
 def test_without_a_tool_call_ground_picks_the_scene(demo, monkeypatch):

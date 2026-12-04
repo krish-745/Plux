@@ -46,6 +46,25 @@ SESSIONS_MAX = 128
 HISTORY_TURNS = 8  # earlier messages passed to the agent (4 exchanges)
 NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?(?![\w.])")
 NO_SOURCES = {"no_node", "low_rank"}  # ground() found nothing it trusts: show no citations rather than near misses
+VOICE_ASK = ("This is a live voice call and your reply is read aloud. Answer in 2 to 4 short spoken sentences in plain "
+             "words. No lists, headings, code, tables, symbols or note ids. One small example if it helps. End with one "
+             "short question that keeps the conversation going.")
+SCENE_MAX_TOKENS = 4000  # the scene JSON plus the model's thinking; the low-effort default (1200) cut scenes off
+
+
+def _lift_scene_cap(llm) -> None:
+    """Raise the low-effort output cap on this demo process so a 2-3 slide scene fits (the env default is 1200)."""
+    s = getattr(getattr(llm, "door", None), "s", None)
+    caps = getattr(s, "max_tokens_by_effort", None)
+    if not isinstance(caps, dict) or caps.get("low", 0) >= SCENE_MAX_TOKENS:
+        return
+    new = {**caps, "low": SCENE_MAX_TOKENS}
+    try:
+        s.max_tokens_by_effort = new
+    except Exception:  # noqa: BLE001  a frozen settings object
+        object.__setattr__(s, "max_tokens_by_effort", new)
+
+
 NO_NOTES_DISCLAIMER = "(This one isn't in your course notes, so it's from general knowledge.)"
 # Board turns teach first; a plan or notes caveat is one short line at the end, never a gate before the lesson.
 TEACH_FIRST = ("If the student asks to learn, be taught or have something explained, teach it straight away. Open "
@@ -73,6 +92,7 @@ class TurnBody(BaseModel):
     student_id: str = Field(default=DEFAULT_STUDENT, min_length=1, max_length=64)
     text: str = Field(min_length=1, max_length=2000)
     conversation_id: str | None = Field(default=None, pattern=r"^[0-9a-f]{32}$")
+    voice: bool = False  # a live voice call: a short spoken reply and no Board scene, so the answer comes back fast
 
 
 class AnswerBody(BaseModel):
@@ -215,6 +235,7 @@ def scene_writer(skill_name: str, notes: list[dict], text: str, used: dict, rela
             user["previous_attempt_rejected_because"] = repair
         used["calls"] = used.get("calls", 0) + 1
         sent = json.dumps(user, ensure_ascii=False)
+        _lift_scene_cap(llm)
         r = llm.door.complete_text(call_type=SCENE_CALL, system=SCENE_SYSTEM, user=sent)
         used.setdefault("drafts", []).append({"request": sent, "raw": r.text if r.ok else None,
                                               "error": None if r.ok else (r.error_kind or "error")})
@@ -821,6 +842,8 @@ def turn(body: TurnBody) -> dict:
             relation.update(linked=False, kind="none", path=[], path_names=[], notes=[])
             page["ask"] = (f"The student asks how {board['name']} relates to something else, but it's unclear "
                            "what. Ask which topic they mean, in one sentence.")
+    if body.voice:
+        page["ask"] = page["ask"] + " " + VOICE_ASK
     out = None
     t = time.monotonic()
     try:
@@ -856,7 +879,9 @@ def turn(body: TurnBody) -> dict:
 
     scene, scene_info, chosen = None, None, None
     t = time.monotonic()
-    if relation is not None:
+    if body.voice:
+        cands = []  # a voice call answers by voice only; no scene call, so the reply returns about 20 s sooner
+    elif relation is not None:
         cands = _candidates(None, grounded, exclude={board["skill"]})
         if relation.get("linked"):
             spec = {"topic_a": board["name"], "topic_b": relation["b_name"], "kind": relation["kind"],

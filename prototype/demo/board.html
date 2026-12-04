@@ -964,7 +964,7 @@ async function send(text) {
   const stop = thinking();
   const t0 = performance.now();
   let r;
-  try { r = await post("/demo/board/turn", { student_id: S.student, text, conversation_id: S.conv }); }
+  try { r = await post("/demo/board/turn", { student_id: S.student, text, conversation_id: S.conv, voice: !!S.voiceCall }); }
   catch (e) { stop(); clearBoard(); addMsg("err", "The demo server didn't answer. Check the container is up, then send again."); S.busy = false; $("send").disabled = false; return; }
   stop();
   const ms = Math.round(performance.now() - t0);
@@ -1018,6 +1018,31 @@ $("suggests").append(...SUGGEST.map((t) => h("button", { class: "suggest", type:
 .voice-ctl:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .voice-mic { height: 46px; width: 46px; flex: none; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; color: var(--soft); cursor: pointer; display: grid; place-items: center; }
 .voice-mic.rec { background: var(--bad); color: #3a1608; border-color: var(--bad); }
+/* VOICE-MODE: dictation (record, stop, check, send) and the voice call */
+.voice-call { height: 46px; width: 46px; flex: none; border-radius: 50%; border: 1px solid var(--line-2); background: transparent; color: var(--soft); cursor: pointer; display: grid; place-items: center; }
+.voice-call.on { background: var(--good); color: #10240f; border-color: var(--good); }
+.voice-call:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.voice-call[hidden] { display: none; }
+.voice-mic.rec { width: auto; padding: 0 14px 0 12px; border-radius: 99px; gap: 6px; grid-auto-flow: column; font-size: 13px; font-weight: 600; }
+.voice-mic.busy { opacity: 0.6; cursor: progress; }
+.callbar { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--panel-2); }
+.callbar[hidden] { display: none; }
+.callbar .st { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text); min-width: 0; }
+.callbar .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--faint); flex: none; }
+.callbar[data-state="listening"] .dot { background: var(--good); }
+.callbar[data-state="hearing"] .dot { background: var(--good); box-shadow: 0 0 0 4px rgb(var(--paper-rgb) / 0.12); }
+.callbar[data-state="thinking"] .dot, .callbar[data-state="transcribing"] .dot { background: var(--blue); animation: callpulse 1s ease-in-out infinite; }
+.callbar[data-state="speaking"] .dot { background: var(--accent); }
+.callbar[data-state="muted"] .dot { background: var(--bad); }
+@keyframes callpulse { 50% { opacity: 0.35; } }
+.callbar .meter { height: 6px; border-radius: 99px; background: var(--line-2); overflow: hidden; min-width: 40px; }
+.callbar .meter i { display: block; height: 100%; width: 100%; background: var(--good); transform-origin: left; transform: scaleX(0); transition: transform 80ms linear; }
+.callbar[data-state="muted"] .meter i { background: var(--faint); }
+.callbar button { height: 32px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line-2); background: transparent; color: var(--text); cursor: pointer; font-size: 13px; }
+.callbar button[aria-pressed="true"] { background: var(--bad); color: #3a1608; border-color: var(--bad); }
+.callbar button.end { background: var(--bad); color: #3a1608; border-color: var(--bad); }
+.callbar button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .callbar .dot { animation: none !important; } .callbar .meter i { transition: none; } }
 .voice-mic:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .voice-mic[hidden], .voice-ctl[hidden] { display: none; }
 </style>
@@ -1040,7 +1065,7 @@ $("suggests").append(...SUGGEST.map((t) => h("button", { class: "suggest", type:
     svg.appendChild(path); mic.appendChild(svg); }
   head.append(chip, spk); row.insertBefore(mic, row.lastElementChild);
 
-  function clean(t) { return String(t || "").replace(/```[\s\S]*?```/g, " ").replace(/https?:\/\/\S+/g, " ").replace(/[*_#`>|~]/g, "").replace(/\s+/g, " ").trim().slice(0, 1400); }
+  function clean(t) { return String(t || "").replace(/```[\s\S]*?```/g, " ").replace(/\[[A-Za-z]{0,3}\d+\]/g, " ").replace(/https?:\/\/\S+/g, " ").replace(/[*_#`>|~]/g, "").replace(/\s+/g, " ").trim().slice(0, 1400); }
   function stopSpeech() {
     V.gen++; V.queue = []; V.playing = false;
     if (V.audio) { try { V.audio.pause(); } catch {} V.audio = null; }
@@ -1133,29 +1158,169 @@ $("suggests").append(...SUGGEST.map((t) => h("button", { class: "suggest", type:
     if (!V.on) stopSpeech();
   });
 
-  mic.addEventListener("click", async () => {
-    if (V.rec) { V.rec.stop(); return; }
-    stopSpeech();
-    let stream;
-    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
-    catch { chip.textContent = "mic blocked"; return; }
-    const chunks = [], rec = new MediaRecorder(stream); V.rec = rec;
-    rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
-    rec.onstop = async () => {
-      V.rec = null; mic.classList.remove("rec"); mic.setAttribute("aria-label", "Speak your question");
-      stream.getTracks().forEach((t) => t.stop());
-      chip.textContent = "listening to you…";
-      try {
-        const fd = new FormData(); fd.append("audio", new Blob(chunks, { type: rec.mimeType || "audio/webm" }), "speech.webm");
-        const r = await fetch(VOICE + "/stt", { method: "POST", body: fd });
-        if (!r.ok) throw new Error(String(r.status));
-        const out = await r.json(), t = (out.text || "").trim();
-        chip.textContent = "";
-        if (t) { document.getElementById("text").value = ""; send(t); } else chip.textContent = "didn't catch that";
-      } catch { chip.textContent = "voice error"; }
+  // ===== VOICE-MODE =====
+  const NS = "http://www.w3.org/2000/svg";
+  function icon(d, fill) {
+    const svg = document.createElementNS(NS, "svg"), path = document.createElementNS(NS, "path");
+    svg.setAttribute("width", "18"); svg.setAttribute("height", "18"); svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true");
+    path.setAttribute("d", d);
+    if (fill) path.setAttribute("fill", "currentColor");
+    else { path.setAttribute("fill", "none"); path.setAttribute("stroke", "currentColor"); path.setAttribute("stroke-width", "2"); path.setAttribute("stroke-linecap", "round"); path.setAttribute("stroke-linejoin", "round"); }
+    svg.appendChild(path); return svg;
+  }
+  const MIC_D = "M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4";
+  const PHONE_D = "M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2";
+  const STOP_D = "M7 7h10v10H7z";
+  function setMic(mode) {   // "idle" | "rec" | "busy"
+    mic.replaceChildren(icon(mode === "rec" ? STOP_D : MIC_D, mode === "rec"));
+    mic.classList.toggle("rec", mode === "rec"); mic.classList.toggle("busy", mode === "busy");
+    if (mode === "rec") { const t = document.createElement("span"); t.className = "mic-time"; t.textContent = "Stop 0:00"; mic.appendChild(t); }
+    mic.setAttribute("aria-label", mode === "rec" ? "Stop recording" : "Record your question, then check and send it");
+    mic.title = mode === "rec" ? "Stop: your words go into the box" : "Record, stop, check the words, then send";
+  }
+  setMic("idle");
+
+  // one microphone engine for both modes: raw samples, so the clip can start a little before speech is detected
+  async function openMic(onFrame) {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    const Ctx = window.AudioContext || window.webkitAudioContext, ctx = new Ctx();
+    const src = ctx.createMediaStreamSource(stream), proc = ctx.createScriptProcessor(2048, 1, 1), sink = ctx.createGain();
+    sink.gain.value = 0;
+    proc.onaudioprocess = (e) => {
+      const x = e.inputBuffer.getChannelData(0), f = new Float32Array(x);
+      let sum = 0; for (let i = 0; i < f.length; i++) sum += f[i] * f[i];
+      onFrame(f, 20 * Math.log10(Math.sqrt(sum / f.length) + 1e-9));
     };
-    rec.start(); mic.classList.add("rec"); mic.setAttribute("aria-label", "Stop and send"); chip.textContent = "recording…";
+    src.connect(proc); proc.connect(sink); sink.connect(ctx.destination);
+    return { rate: ctx.sampleRate, close() { try { proc.disconnect(); src.disconnect(); } catch {} stream.getTracks().forEach((t) => t.stop()); ctx.close().catch(() => {}); } };
+  }
+  function toWav(frames, rate) {           // mono float frames -> 16 kHz 16-bit WAV
+    let n = 0; for (const f of frames) n += f.length;
+    const all = new Float32Array(n); let o = 0; for (const f of frames) { all.set(f, o); o += f.length; }
+    const ratio = rate / 16000, m = Math.floor(n / ratio), pcm = new Int16Array(m);
+    for (let i = 0; i < m; i++) { const p = i * ratio, k = Math.floor(p), t = p - k, v = all[k] * (1 - t) + (all[k + 1] || 0) * t; pcm[i] = Math.max(-1, Math.min(1, v)) * 0x7fff; }
+    const buf = new ArrayBuffer(44 + pcm.length * 2), d = new DataView(buf);
+    const w = (at, str) => { for (let i = 0; i < str.length; i++) d.setUint8(at + i, str.charCodeAt(i)); };
+    w(0, "RIFF"); d.setUint32(4, 36 + pcm.length * 2, true); w(8, "WAVE"); w(12, "fmt "); d.setUint32(16, 16, true);
+    d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, 16000, true); d.setUint32(28, 32000, true);
+    d.setUint16(32, 2, true); d.setUint16(34, 16, true); w(36, "data"); d.setUint32(40, pcm.length * 2, true);
+    new Int16Array(buf, 44).set(pcm);
+    return new Blob([buf], { type: "audio/wav" });
+  }
+  async function transcribe(frames, rate) {
+    const fd = new FormData(); fd.append("audio", toWav(frames, rate), "speech.wav");
+    const r = await fetch(VOICE + "/stt", { method: "POST", body: fd });
+    if (!r.ok) throw new Error(String(r.status));
+    return ((await r.json()).text || "").trim();
+  }
+
+  // ---- 1. dictation: tap to record, tap Stop, the words land in the box; you check them and press send ----
+  const D = { eng: null, frames: [], t0: 0, timer: null, busy: false };
+  async function dictStop() {
+    if (!D.eng) return;
+    const eng = D.eng, frames = D.frames; D.eng = null; D.frames = []; clearInterval(D.timer); eng.close();
+    D.busy = true; setMic("busy"); chip.textContent = "turning your words into text…";
+    try {
+      const t = await transcribe(frames, eng.rate), box = document.getElementById("text");
+      if (t) { box.value = box.value.trim() ? box.value.trim() + " " + t : t; box.dispatchEvent(new Event("input", { bubbles: true })); box.focus(); chip.textContent = "check the words, then press send"; }
+      else chip.textContent = "didn't catch that";
+    } catch { chip.textContent = "voice error"; }
+    D.busy = false; setMic("idle");
+  }
+  mic.addEventListener("click", async () => {
+    if (D.busy) return;
+    if (D.eng) { dictStop(); return; }
+    if (C.on) endCall();
+    stopSpeech();
+    try { D.eng = await openMic((f) => { if (D.frames.length < 1500) D.frames.push(f); }); }
+    catch { chip.textContent = "mic blocked: allow the microphone for this page"; D.eng = null; return; }
+    D.frames = []; D.t0 = Date.now(); setMic("rec"); chip.textContent = "recording… tap Stop when done";
+    D.timer = setInterval(() => {
+      const sec = Math.floor((Date.now() - D.t0) / 1000), el = mic.querySelector(".mic-time");
+      if (el) el.textContent = `Stop ${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
+      if (sec >= 60) dictStop();
+    }, 250);
   });
+
+  // ---- 2. the voice call: listen, hear the end of speech, send, speak the reply, listen again ----
+  const callBtn = document.createElement("button"); callBtn.type = "button"; callBtn.className = "voice-call"; callBtn.hidden = true;
+  callBtn.setAttribute("aria-label", "Start a voice call with Plux"); callBtn.title = "Voice call: talk with Plux";
+  callBtn.appendChild(icon(PHONE_D, false));
+  row.insertBefore(callBtn, mic);
+  const bar = document.createElement("div"); bar.className = "callbar"; bar.hidden = true;
+  const st = document.createElement("div"); st.className = "st"; const dot = document.createElement("i"); dot.className = "dot"; const lbl = document.createElement("span");
+  st.append(dot, lbl);
+  const meter = document.createElement("div"); meter.className = "meter"; const fill = document.createElement("i"); meter.appendChild(fill);
+  const muteBtn = document.createElement("button"); muteBtn.type = "button"; muteBtn.textContent = "Mute"; muteBtn.setAttribute("aria-pressed", "false");
+  const endBtn = document.createElement("button"); endBtn.type = "button"; endBtn.className = "end"; endBtn.textContent = "End call";
+  bar.append(st, meter, muteBtn, endBtn);
+  row.parentNode.insertBefore(bar, row);
+
+  const C = { on: false, eng: null, state: "", muted: false, floor: -60, pre: [], utt: null, loud: 0, quiet: 0, n: 0 };
+  const LABEL = { listening: "Listening… just talk", hearing: "Hearing you…", transcribing: "Getting your words…",
+                  thinking: "Plux is thinking…", speaking: "Plux is speaking (talk to interrupt)", muted: "Muted: Plux can't hear you" };
+  function setState(x) { C.state = x; bar.dataset.state = C.muted && (x === "listening" || x === "hearing") ? "muted" : x; lbl.textContent = LABEL[bar.dataset.state] || ""; }
+  const speakingNow = () => V.playing || !!V.audio || V.queue.length > 0;
+  const FRAME_MS = () => (2048 / (C.eng ? C.eng.rate : 48000)) * 1000;
+
+  function onFrame(f, db) {
+    if (!C.on) return;
+    if (++C.n % 2 === 0) fill.style.transform = `scaleX(${C.muted ? 0 : Math.max(0, Math.min(1, (db - C.floor) / 35))})`;
+    if (C.muted || C.state === "transcribing" || C.state === "thinking") return;
+    if (C.state === "speaking" && !speakingNow()) setState("listening");
+    C.pre.push(f); if (C.pre.length > 8) C.pre.shift();
+    const fm = FRAME_MS();
+    if (C.state === "hearing") {
+      C.utt.push(f);
+      C.quiet = db < Math.max(C.floor + 8, -55) ? C.quiet + fm : 0;
+      if (C.quiet >= 900 || C.utt.length * fm > 25000) finishUtterance();
+      return;
+    }
+    if (db < C.floor + 6) C.floor = C.floor * 0.95 + db * 0.05;   // follow the room's noise while nobody talks
+    const over = C.state === "speaking" ? Math.max(C.floor + 22, -38) : Math.max(C.floor + 14, -50);
+    C.loud = db > over ? C.loud + fm : 0;
+    if (C.loud >= (C.state === "speaking" ? 350 : 130)) {
+      if (C.state === "speaking") stopSpeech();               // barge in: the student talks over Plux
+      C.utt = C.pre.slice(); C.pre = []; C.loud = 0; C.quiet = 0; setState("hearing");
+    }
+  }
+  async function finishUtterance() {
+    const frames = C.utt; C.utt = null; setState("transcribing");
+    const ms = frames.length * FRAME_MS();
+    let text = "";
+    if (ms >= 400) { try { text = await transcribe(frames, C.eng.rate); } catch { chip.textContent = "voice error"; } }
+    if (!C.on) return;
+    if (!text || text.replace(/[^a-z0-9]/gi, "").length < 2) { setState("listening"); return; }
+    setState("thinking");
+    try { await send(text); } catch {}
+    if (!C.on) return;
+    await new Promise((r) => setTimeout(r, 400));
+    if (!C.on) return;
+    setState(speakingNow() ? "speaking" : "listening");
+  }
+  async function startCall() {
+    if (D.eng) await dictStop();
+    if (!V.on) { V.on = true; spk.setAttribute("aria-pressed", "true"); spk.textContent = "Speaker on"; }
+    try { C.eng = await openMic(onFrame); }
+    catch { chip.textContent = "mic blocked: allow the microphone for this page"; return; }
+    Object.assign(C, { on: true, muted: false, floor: -60, pre: [], utt: null, loud: 0, quiet: 0 });
+    S.voiceCall = true; muteBtn.setAttribute("aria-pressed", "false"); muteBtn.textContent = "Mute";
+    bar.hidden = false; callBtn.classList.add("on"); callBtn.setAttribute("aria-label", "End the voice call"); chip.textContent = "";
+    setState("listening");
+  }
+  function endCall() {
+    if (!C.on) return;
+    C.on = false; S.voiceCall = false; if (C.eng) C.eng.close(); C.eng = null; C.utt = null;
+    stopSpeech(); bar.hidden = true; callBtn.classList.remove("on"); callBtn.setAttribute("aria-label", "Start a voice call with Plux");
+  }
+  callBtn.addEventListener("click", () => { if (C.on) endCall(); else startCall(); });
+  endBtn.addEventListener("click", endCall);
+  muteBtn.addEventListener("click", () => {
+    C.muted = !C.muted; muteBtn.setAttribute("aria-pressed", String(C.muted)); muteBtn.textContent = C.muted ? "Unmute" : "Mute";
+    if (C.muted && C.state === "hearing") { C.utt = null; C.state = "listening"; }
+    setState(C.state || "listening");
+  });
+  window.__voiceMode = { C, D, startCall, endCall, onFrame, transcribe };   // for the page's own tests
 
   async function probe() {
     try {
@@ -1164,7 +1329,7 @@ $("suggests").append(...SUGGEST.map((t) => h("button", { class: "suggest", type:
       V.miss = 0; V.up = !!h.ok;
     } catch { V.miss = (V.miss || 0) + 1; if (V.playing) return; if (V.miss >= 2 || !V.seen) V.up = false; }
     if (V.up) V.seen = true;
-    spk.hidden = !V.up; mic.hidden = !V.up || !window.MediaRecorder || !navigator.mediaDevices;
+    spk.hidden = !V.up; mic.hidden = !V.up || !navigator.mediaDevices; callBtn.hidden = mic.hidden; if (mic.hidden) endCall();
     if (!V.up) { chip.textContent = "voice off"; stopSpeech(); } else if (/^voice off$/.test(chip.textContent)) chip.textContent = "";
   }
   probe(); setInterval(probe, 15000);
