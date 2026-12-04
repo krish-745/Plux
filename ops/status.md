@@ -15,9 +15,10 @@ On the base (`wbs/6.4-unified-backend`), and on main through this release:
 - T225 tool cap: done (74ae3d47).
 - T228 Plux retrieval and memory: done (68aed5e5).
 - T151 cut-over switch: done (45f2a7e3). `PLUX_CUTOVER` is on in compose, so the web app talks to the agent.
+- T151 cut-over actions: landed (665a4086). The agent's plan changes get the Change card, a typed "go ahead" or "no" answers it, and the agent's shows reach the web app as actions.
 - Agent parity for practice, `/btw` and role play (AG-practice): landed (b20b5d33). No ticket of its own.
 - Agent deadlines (P0-agent-deadlines): landed (f9087539). No ticket of its own.
-- Adobe infeasible-limit fix: partial (7fc0821b). The general fix is in progress on `wbs/6.45-infeasible-limit-general`. No ticket of its own.
+- Adobe infeasible-limit fix: done. The first fix (7fc0821b), then the general one (f98e0ffa): any credit limit that leaves no plan is refused, and the lowest workable limit is computed. No ticket of its own.
 - T033 rules: the tables landed on the base (fa240808). Still doing: T199, then the twin and PER-01 read the cut-off from a row.
 - T120 alignment: done (679f1a33).
 - Board demo: a one-page demo of the generative Board on the real agent (`demo/board-1page`, `/demo/board` behind `FUNDA_DEMO_BOARD=1`). For the tech lead to try; not for the product.

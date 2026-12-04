@@ -23,3 +23,4 @@ updated: 2026-12-04
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
 
 4 Dec: the cut-over switch landed (`tests/test_cutover_switch.py`); `PLUX_CUTOVER` is on by default in compose, and 0 falls back to the Professor. Merge 45f2a7e3.
+4 Dec: cut-over actions landed (merge 665a4086): an agent's plan change gets the Professor's Change card, a typed "go ahead" or "no" answers the open card in code, and the agent's shows reach the web app as actions.
