@@ -90,6 +90,17 @@
 .ak-rec:active { transform: scale(0.94); }
 .ak-rec:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
 .ak-record-cap { display: flex; justify-content: space-between; color: var(--faint); font: 500 12.5px/1 var(--ui); }
+/* `say`: the line under the cells reads the record out; the cell it reads is lifted, the rest stay put */
+.ak-record.is-say { gap: 12px; }
+.ak-rec[data-on] { transform: translateY(-2px); filter: brightness(1.15); }
+.ak-record.is-say .ak-rec:not([data-on]) { filter: brightness(0.9); }
+.ak-record-say { display: grid; gap: 4px; min-height: 52px; font: 500 13px/1.35 var(--ui); color: var(--soft); }
+.ak-record-say > b { color: var(--text); font: 650 14.5px/1.25 var(--ui); animation: ak-say-in 220ms var(--m-out) both; }
+.ak-record-head { animation: ak-say-in 220ms var(--m-out) both 30ms; text-wrap: pretty; }
+.ak-record-when { color: var(--faint); font: 600 12px/1 var(--ui); }
+.ak-record-when[data-state='split'] { color: var(--brand-amber); }
+@keyframes ak-say-in { from { opacity: 0; transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .ak-record-say > *, .ak-record-head { animation: none; } }
 
 /* ---------- The rack ---------- */
 .ak-rack { display: flex; align-items: flex-end; justify-content: center; gap: 36px; }
@@ -322,7 +333,7 @@
   .ak-light, .ak-post, .ak-beam { transition: none; }
 }
 /* the clash lands: a line of light down the spine, there and gone, as the two sides meet (CLASH, Ring.tsx) */
-.ak-ring-floor-content::after { content: ''; position: absolute; left: 50%; top: 2%; bottom: 2%; width: 3px; translate: -50% 0; border-radius: 2px; background: var(--paper); box-shadow: 0 0 18px 2px rgb(255 240 214 / 0.6); opacity: 0; scale: 1 0; pointer-events: none; }
+.ak-ring-floor-content::after { content: ''; position: absolute; left: 50%; top: 2%; bottom: 2%; width: 3px; translate: -50% 0; border-radius: 2px; background: var(--paper); box-shadow: 0 0 18px 2px rgb(255 240 214 / 0.6); opacity: 0; scale: 1 0; pointer-events: none; } /* slop-lint: ok, a 460ms flash of light at the clash, not a resting halo */
 .ak-ring-wrap[data-bell='go'] .ak-ring-floor-content::after { animation: ak-clash 460ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both; }
 @keyframes ak-clash { 0% { opacity: 0; scale: 1 0.2; } 20% { opacity: 1; scale: 1.4 1; filter: blur(0); } 100% { opacity: 0; scale: 8 1.05; filter: blur(8px); } }
 @media (prefers-reduced-motion: reduce) { .ak-ring-wrap[data-bell='go'] .ak-ring-floor-content::after { animation: none; } }

@@ -1,6 +1,7 @@
 /* Arena riff v1: the page only. The parts are Arena kit v2 (src/base/arena) and the system's own (.ui-seg, .pill,
  * SideSheet). Screen custom properties are prefixed --ar1-. */
-.ar1-page { --ar1-w: min(1240px, 100%); position: relative; display: grid; justify-items: center; padding: 132px 48px 180px; color: var(--text); font-family: var(--ui); }
+/* one view, no scroll: the page is the window's height, the field fills it down to clear of the dock */
+.ar1-page { --ar1-w: min(1240px, 100%); position: relative; display: grid; justify-items: center; box-sizing: border-box; height: 100vh; min-height: 720px; padding: 132px 48px 104px; color: var(--text); font-family: var(--ui); }
 .ar1-page ::selection { background: color-mix(in oklab, var(--brand-amber) 32%, transparent); color: var(--paper); }
 .ar1-page :focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; }
 
@@ -16,14 +17,36 @@
 .ar1-goal-tick { display: inline-grid; width: 14px; }
 
 /* ---------- The field: the roster, and the tape as the stage ---------- */
-.ar1-field { display: grid; grid-template-columns: 360px minmax(0, 1fr); align-items: start; gap: 48px; width: var(--ar1-w); }
-.ar1-side { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
-.ar1-stage { display: grid; min-width: 0; }
-/* the record sits up top on the right, level with the question; the ring under it */
-.ar1-played { display: flex; align-items: flex-start; justify-content: flex-end; gap: 18px; min-height: 70px; margin-bottom: 40px; }
-.ar1-played h2 { display: grid; gap: 6px; margin: 4px 0 0; font: 650 15px/1.2 var(--ui); text-align: end; }
+.ar1-field { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 48px; width: var(--ar1-w); height: 100%; min-height: 0; }
+/* the side is a column the height of the page: the header, the roster (which scrolls in place when the fold opens),
+   and the Studio at its foot */
+.ar1-side { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.ar1-roster { flex: 0 1 auto; min-height: 0; margin: -4px -6px 0; padding: 4px 6px 12px; overflow-y: auto; scrollbar-width: none; mask: linear-gradient(#000 calc(100% - 20px), transparent); }
+.ar1-roster::-webkit-scrollbar { display: none; }
+.ar1-stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+/* the record sits up top on the right, level with the question: the title, then the cells with their readout under */
+.ar1-played { display: flex; align-items: flex-start; justify-content: flex-end; gap: 20px; margin-bottom: 72px; }
+.ar1-played h2 { display: grid; gap: 6px; margin: 5px 0 0; font: 650 15px/1.2 var(--ui); text-align: end; }
 .ar1-played h2 > span { color: var(--faint); font: 500 13px/1 var(--ui); }
-.ar1-stage .ak-tape { --ak-cell: 40px; --ak-cell-h: 16px; --ak-row: 35px; }
+.ar1-played .ak-record { width: 336px; }
+.ar1-stage > .ak-ring-wrap { --ak-ring-h: 318px; width: min(100%, 820px); align-self: center; margin-block: auto; }
+
+/* ---------- The Studio: five workspaces as cells, under the roster ---------- */
+.ar1-studio { display: grid; gap: 4px; padding-top: clamp(16px, 4vh, 40px); }
+.ar1-tools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin: 0 -2px; }
+.ar1-tool { display: grid; justify-items: center; gap: 8px; padding: 8px 2px 6px; border-radius: 14px; color: var(--soft); text-decoration: none; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
+.ar1-tool-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 13px; background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); color: var(--ar1-tint); transition: transform var(--m-release) var(--m-out); }
+.ar1-tool-ic svg { filter: saturate(0.6) brightness(0.85); transition: filter var(--m-hover) var(--m-out); }
+.ar1-tool b { font: 600 13px/1 var(--ui); }
+@media (hover: hover) and (pointer: fine) {
+  .ar1-tool:hover { background: rgb(var(--paper-rgb) / 0.045); color: var(--text); }
+  .ar1-tool:hover .ar1-tool-ic { transform: translateY(-2px); }
+  .ar1-tool:hover svg { filter: none; }
+}
+.ar1-tool:active .ar1-tool-ic { transform: scale(0.95); }
+.ar1-tool:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
+
+.ar1-stage .ak-tape { --ak-cell: 40px; --ak-cell-h: 15px; --ak-row: 30px; }
 .ar1-stage .ak-tape-rows { gap: 5px; }
 .ar1-stage .ak-cells > i { border-radius: 5px; }
 .ar1-stage .ak-axis { min-width: 144px; font-size: 15px; }
@@ -44,28 +67,13 @@
 
 /* the bell dims everything but the ring: the room goes dark around the fight */
 /* (the record dims too: only the ring is lit) */
-.ar1-head, .ar1-side > .ak-roster, .ar1-played, .ar1-below { transition: filter 420ms var(--m-out); }
-.ar1-page:not([data-bell='idle']) :is(.ar1-head, .ar1-side > .ak-roster, .ar1-played, .ar1-below) { filter: brightness(0.45) saturate(0.6); }
+.ar1-head, .ar1-roster, .ar1-studio, .ar1-played { transition: filter 420ms var(--m-out); }
+.ar1-page:not([data-bell='idle']) :is(.ar1-head, .ar1-roster, .ar1-studio, .ar1-played) { filter: brightness(0.45) saturate(0.6); }
 @media (prefers-reduced-motion: reduce) {
   .ar1-stage[data-bell='go'] :is(.ak-cells, .ak-axis) { animation: none; }
 }
 
 @keyframes ar1-in { from { opacity: 0; transform: translateY(6px); } }
-
-/* ---------- Below: the record and the Studio ---------- */
-.ar1-below { width: var(--ar1-w); margin-top: 96px; }
-.ar1-sec h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 18px; padding-left: 12px; font: 650 17px/1.2 var(--ui); letter-spacing: -0.01em; }
-.ar1-sec h2 > span { color: var(--faint); font: 500 13.5px/1 var(--ui); }
-.ar1-tools { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-left: -12px; }
-.ar1-tool { display: grid; align-content: start; justify-items: start; gap: 4px; padding: 12px; border-radius: 14px; color: inherit; text-decoration: none; transition: background-color var(--m-hover) var(--m-out); }
-.ar1-tool svg { margin-bottom: 8px; color: var(--ar1-tint); filter: saturate(0.6) brightness(0.8); transition: filter var(--m-hover) var(--m-out), transform var(--m-release) var(--m-out); }
-.ar1-tool b { font: 650 15px/1.2 var(--ui); }
-.ar1-tool span { color: var(--faint); font: 500 13px/1.35 var(--ui); }
-@media (hover: hover) and (pointer: fine) {
-  .ar1-tool:hover { background: rgb(var(--paper-rgb) / 0.045); }
-  .ar1-tool:hover svg { filter: none; transform: rotate(-8deg) scale(1.08); }
-}
-.ar1-tool:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 2px; }
 
 .ar1-report { display: grid; justify-items: start; gap: 12px; }
 .ar1-report-head { margin: 4px 0 0; font: 650 22px/1.25 var(--ui); letter-spacing: -0.015em; text-wrap: balance; }
@@ -173,3 +181,18 @@
 .ar1-four .cht-row { background: var(--stock-up, rgb(var(--paper-rgb) / 0.05)); box-shadow: inset 0 1px 0 rgb(var(--paper-rgb) / 0.06), 0 1px 2px rgb(0 0 0 / 0.3); border-radius: 14px; }
 @media (hover: hover) and (pointer: fine) { .ar1-four .cht-row:hover { background: var(--glass-on); } }
 .ar1-four .cht-row:active { scale: 0.96; }
+
+/* a short window (under 800px tall): the ring and the gaps give way so the slide still clears the dock */
+@media (max-height: 800px) {
+  .ar1-page { padding-top: 116px; }
+  .ar1-head { margin-bottom: 22px; }
+  .ar1-played { margin-bottom: 56px; }
+  .ar1-stage > .ak-ring-wrap { --ak-ring-h: 260px; width: min(100%, 700px); }
+  .ar1-stage .ak-tape { --ak-row: 25px; --ak-cell-h: 13px; }
+  .ar1-stage .ak-tape-rows { gap: 3px; }
+  .ar1-side .ak-roster-list { gap: 8px; }
+  .ar1-side .ak-who { height: 37px; }
+  .ar1-studio { padding-top: 10px; }
+  .ar1-tool { gap: 6px; padding-block: 4px; }
+  .ar1-tool-ic { width: 38px; height: 38px; border-radius: 11px; }
+}

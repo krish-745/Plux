@@ -8,7 +8,7 @@
  *   the stage   the tape, large: you and the opponent named over the two columns, the goal's axes between, the gap in
  *               amber. Under it the way in, with the terms as marks on it.
  *   played      up top on the right, over the ring: the record, every match as a cell (the proof graph's grammar).
- *   below       the Studio's five workspaces.
+ *   studio      under the roster: the five workspaces as one row of cells. The whole page is one view, no scroll.
  *
  * The way in is the authored moment, the bell. The slide is pulled: the spotlight comes up, the page around the ring
  * dims, Plux says Touch gloves. Then Go: the tape's two sides lunge at the spine and recoil, the ropes twang, the slide's
@@ -118,6 +118,15 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
     ...(more ? [{ word: 'On request', items: offer.ask.map((id) => ROOMS[id]!) }] : []),
   ]
 
+  /* the fold opens in place: the roster scrolls (the page never does), down to the rooms it just showed */
+  const fold = () => {
+    setMore((m) => !m)
+    requestAnimationFrame(() => {
+      const list = document.querySelector('.ar1-roster')
+      list?.scrollTo({ top: more ? 0 : list.scrollHeight, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+    })
+  }
+
   const hard = hardest(axes)
   /* the referee's call: the one thing to watch, then the bell's two words */
   const call = bell === 'set' ? 'Touch gloves.' : bell === 'go' ? 'Go!' : hard ? `${hard.k}. Keep your guard up.` : 'Even match. Your call.'
@@ -147,14 +156,28 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
             <h1>Who do you want to face?</h1>
             <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> <span className="ar1-dot" aria-hidden="true">·</span> {up.t} in {up.days} days</div>
           </header>
-          <Roster groups={groups} sel={pick} onPick={pick_} axes={(r) => axesFor(goal, r)} more={{ n: offer.ask.length, open: more, onToggle: () => setMore((m) => !m) }} />
+          <div className="ar1-roster">
+            <Roster groups={groups} sel={pick} onPick={pick_} axes={(r) => axesFor(goal, r)} more={{ n: offer.ask.length, open: more, onToggle: fold }} />
+          </div>
+          {/* the Studio: five workspaces, one cell each, the line of what's in it a hover away */}
+          <nav className="ar1-studio" aria-labelledby="ar1-studio">
+            <span id="ar1-studio" className="ak-roster-word">Studio</span>
+            <div className="ar1-tools">
+              {STUDIO.map((t) => (
+                <a key={t.id} className="ar1-tool" href={`#${STUDIO_ROUTE[t.id]}`} data-tip={t.what} style={{ '--ar1-tint': TINT(t.tint) } as CSSProperties}>
+                  <span className="ar1-tool-ic"><Icon name={t.icon} size={18} /></span>
+                  <b>{t.word}</b>
+                </a>
+              ))}
+            </div>
+          </nav>
         </div>
 
         <section className="ar1-stage" data-bell={bell} aria-label="The match">
           {/* the record, up top on the right: every match so far, one cell each */}
           <section className="ar1-played" aria-labelledby="ar1-played">
-            <h2 id="ar1-played">Played <span>{PLAYED.length}, {counted} counted</span></h2>
-            <Record matches={PLAYED} onOpen={setOpen} from="4 weeks ago" />
+            <h2 id="ar1-played">Played <span>{PLAYED.length} · {counted} counted</span></h2>
+            <Record matches={PLAYED} onOpen={setOpen} say />
           </section>
           <Ring
             bell={bell}
@@ -167,19 +190,6 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
           </Ring>
         </section>
       </div>
-
-      <section className="ar1-below ar1-sec" aria-labelledby="ar1-studio">
-        <h2 id="ar1-studio">Studio</h2>
-        <div className="ar1-tools">
-          {STUDIO.map((t) => (
-            <a key={t.id} className="ar1-tool" href={`#${STUDIO_ROUTE[t.id]}`} style={{ '--ar1-tint': TINT(t.tint) } as CSSProperties}>
-              <Icon name={t.icon} size={22} />
-              <b>{t.word}</b>
-              <span>{t.what}</span>
-            </a>
-          ))}
-        </div>
-      </section>
 
       <SideSheet open={!!open} onOpenChange={(v) => !v && setOpen(null)} title={open?.o.title ?? ''} icon="flag">
         {open && (
