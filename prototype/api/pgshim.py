@@ -37,6 +37,8 @@ _INSERT = re.compile(r"^\s*INSERT\s+INTO\s+([A-Za-z_][A-Za-z0-9_]*)", re.I)
 _WRITE = re.compile(r"^\s*(INSERT|UPDATE|DELETE|CREATE|DROP|ALTER|TRUNCATE)\b", re.I)
 
 
+_MULTI = re.compile(r"^(INSERT INTO \S+(?: \([^)]*\))? VALUES )\(([^()]*)\)( ON CONFLICT .*)?$", re.S)
+
 class Row(tuple):
     """A tuple that also answers row["col"] and dict(row), like sqlite3.Row."""
 
@@ -188,8 +190,23 @@ class PgConn:
     def executemany(self, sql: str, seq: Iterable[Iterable[Any]]) -> Cursor:
         c = self._conn()
         q, _ = translate(sql, True, self.schema)
+        rows = [tuple(p) for p in seq]
+        m = _MULTI.match(q)
+        if m and len(rows) > 1:  # one statement per chunk of rows: far fewer round trips than row by row (T111)
+            head, ph, tail = m.group(1), m.group(2), m.group(3) or ""
+            n = 0
+            try:
+                with c.transaction(), c.cursor() as cur:  # savepoint: a duplicate key inside one chunk falls back below
+                    for i in range(0, len(rows), 500):
+                        chunk = rows[i:i + 500]
+                        cur.execute(head + ", ".join(f"({ph})" for _ in chunk) + tail, [v for r in chunk for v in r])
+                        n += cur.rowcount
+                self._local.dirty = True
+                return Cursor([], n, None)
+            except psycopg.Error:
+                pass
         with c.cursor() as cur:
-            cur.executemany(q, [tuple(p) for p in seq])
+            cur.executemany(q, rows)
             n = cur.rowcount
         self._local.dirty = True
         return Cursor([], n, None)
