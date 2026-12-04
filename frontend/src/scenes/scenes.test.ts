@@ -13,8 +13,8 @@ describe('every stock scene', () => {
     const r = validateScene(s)
     expect(r.ok ? [] : r.errors).toEqual([])
   })
-  it('covers seventeen cards, each once, with every component used', () => {
-    expect(new Set(STOCK.map((s) => s.card)).size).toBe(17)
+  it('covers twenty-one cards, each once, with every component used', () => {
+    expect(new Set(STOCK.map((s) => s.card)).size).toBe(21)
     expect(new Set(STOCK.map((s) => s.kind)).size).toBe(Object.keys(COMPONENTS).length)
   })
   it('lays every part inside the board', () => {
