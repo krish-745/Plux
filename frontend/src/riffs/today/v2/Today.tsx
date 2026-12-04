@@ -50,6 +50,7 @@ import { KIND, SCENARIOS, WEEK_CARDS, type Scenario } from './data'
 import { act, cardDone, dayDone, dealt, stepOf, today } from './state'
 import { AGENT_AT, hurry, restart, stage } from './stage'
 import { useSnap } from './snap'
+import { loadToday } from './api'
 
 /** The wheel's cards, the one at the top first: the step (the warm-up on a comeback), then the deck in its order. */
 export function wheelItems(): WheelItem[] {
@@ -128,6 +129,11 @@ export default function Today() {
     restart()
   }
   useDials(true)
+  useEffect(() => {
+    let alive = true
+    void loadToday().then((live) => { if (alive) today.live = live })
+    return () => { alive = false }
+  }, [])
   useEffect(() => {
     const d = document.documentElement.dataset
     d.edition = 'mvp'

@@ -12,6 +12,7 @@ import { toast } from '@/base/glass'
 import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerTitle } from '@ui-sdk/react/drawer'
 import { CHANGES, DAYS, DAY, DAY_LABEL, EXAMS, NO_DATE, RECKON, SKIP_WHY, TODOS, TYPE_WORD, WEATHER, WEEK, type Todo } from './data'
 import { act, proofDays, proofs, today, waitingCount } from './state'
+import { approveProposal, declineProposal } from './api'
 
 interface RowProps {
   id: string
@@ -110,14 +111,19 @@ function Ask() {
   useTrack(today)
   const c = CHANGES.find((x) => x.tier === 'proposed')!
   const st = today.changes[c.id]
+  const live = today.live?.proposals?.[0] as { id?: number } | undefined
+  const decide = (next: 'approved' | 'declined') => {
+    if (live?.id != null) void (next === 'approved' ? approveProposal(live.id) : declineProposal(live.id)).catch(() => undefined)
+    act.change(c.id, next)
+  }
   return (
     <div className={cx('td-ask', st !== 'proposed' && 'done')}>
       <p className="td-ask-q"><span className="td-ask-k">Plux asks</span>{st === 'approved' ? `${c.what}: added.` : st === 'declined' ? `${c.what}: not added.` : `${c.what}?`}</p>
       {st === 'proposed' ? <>
         <p className="td-faint">{c.why} From {c.source.toLowerCase()}.</p>
         <div className="td-ask-acts">
-          <button className="pill small accent" onClick={() => act.change(c.id, 'approved')}>Yes, add it</button>
-          <button className="pill small ghosted" onClick={() => act.change(c.id, 'declined')}>No</button>
+          <button className="pill small accent" onClick={() => decide('approved')}>Yes, add it</button>
+          <button className="pill small ghosted" onClick={() => decide('declined')}>No</button>
         </div>
       </> : <button className="td-link" onClick={() => act.change(c.id, 'proposed')}>Undo</button>}
     </div>
@@ -207,6 +213,9 @@ export function Week() {
           </dl>
           <p className="td-note">{RECKON.pattern}</p>
         </Row>
+        {/*
+          // GAP: no route stores an exam date; /options/choose takes {choice: 'A'|'B', topic}, not a date. Needs a backend route (e.g. POST /students/{sid}/exams). Exam-date buttons are local only for now.
+        */}
         <Row id="exams" icon="flag" tint="var(--c-lav)" title={`${next.course} ${next.what.split(':')[0]!.toLowerCase()} in ${next.inDays} days`} meta={`${next.what.split(': ')[1] ?? ''} · ${next.when}`}
           status={!s.examDate ? <span className="td-dot amber">1 date missing</span> : null} kicker="Exams" heading="Coming exams"
           foot={!s.examDate ? <><span className="td-note">{NO_DATE.course} mid-sem: when is it?</span><div className="td-opts start">{NO_DATE.options.map((o) => <button key={o} className="pill small ghosted" onClick={() => (s.examDate = o)}>{o}</button>)}</div></> : undefined}>

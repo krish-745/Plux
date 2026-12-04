@@ -3,6 +3,7 @@
  * change the student makes can be taken back.
  */
 import { proxy } from 'valtio/vanilla'
+import type { LiveToday } from './api'
 import { CHANGES, DECK, EXAM_DECK, PACKS, TODOS, WARM, WEEK, stepFor, type Card, type Scenario, type Step, type Tier, type Todo } from './data'
 
 export type Answer = 'right' | 'wrong' | 'unsure' | 'done' | 'later'
@@ -29,6 +30,7 @@ export const today = proxy({
   smallWeekend: false,
   habit: null as boolean | null,
   row: null as string | null,
+  live: null as LiveToday | null,
 })
 export type TodayState = typeof today
 
