@@ -32,6 +32,11 @@ The product lead's corrections, turned into rules. Each rule comes from somethin
   Why: "maybe you hardcode and later we run into issues".
   <!-- 2026-12-04 -->
 
+- **The prompt bar is mostly prompt: the bell with a small `GlassBadge` count on its left, the ask in the middle, on a solid matte surface. No wasted chrome, no logo, and nothing shifts or flickers when it opens.**
+  <!-- 2026-12-04: "its too wasteful also this logo is bad.... and 1 change it too big ... it shouuld mainly be the prompt bar and when I press on the prompt bar when it comes it glitches" -->
+- **A faded or past object stays opaque: dim it with `filter` (saturate, brightness), never `opacity`, so lines and ground behind it never show through.**
+  <!-- 2026-12-04, the trail line visible through a faded card: "all this type of issues shouldn't happen" -->
+
 ## Colour and emphasis
 
 - **The ground is /mvp's own (`<div className="app-stage"><Sky /></div>`), never a blue-tinted one. Keep `--c-blue` off large areas.**
@@ -66,6 +71,19 @@ The product lead's corrections, turned into rules. Each rule comes from somethin
   <!-- 2026-12-04: "the opened state is really bad ... make sure its really simple, centered, and no glowing button" -->
 - **The page never scrolls sideways** (`overflow-x: clip` on /mvp), unless a part needs it.
   <!-- 2026-12-04: "disable horizontal scrolling on ... any page right.. unless it needs it" -->
+
+- **Beside an object on a map or trail, a name and one proof word; the longer why waits in a hover tip (`data-tip`). Facts go on the object as small marks (a tick, "2d"), not in sentences next to it.**
+  <!-- 2026-12-04: "Make all of this Trial.... more and more visual please" ; "too much text here" -->
+- **No "You're here" chips. Where you are shows by the object itself: larger, outlined, loudest.**
+  <!-- 2026-12-04: "You’re here -> remove this please..." -->
+- **Fixed slots: a row whose content swaps (a picked time, a step's title, "fits" or "over") keeps its height and always renders its line, so nothing below it moves.**
+  <!-- 2026-12-04: "improve the cards and tags... too much layout shift happening" -->
+- **The same action is the same part on every page.** Minutes and Start are Today v2's sunk `SegmentedControl` then `.pill.matte.accent` "Start · N min", wherever a step is started.
+  <!-- 2026-12-04: "This should be for today time + start type thing... why are we making it diferent here" -->
+- **Going to another page or section lands at its top.** Only a step back from the next section lands at the end.
+  <!-- 2026-12-04: "When i'm switching to other pages... it should scroll back to the top" -->
+- **Content uses the width it's given; a view that hugs the left edge with empty space on the right is wrong at 1280 and 1920 alike.**
+  <!-- 2026-12-04: "The layout is fucked here.... More towards teh left idk why" -->
 
 ## Icons
 
@@ -116,6 +134,9 @@ The product lead's corrections, turned into rules. Each rule comes from somethin
   <!-- 2026-12-04: "fix the send button (it should be like the design system)" -->
 - **Nothing visual needs a GPU.** Canvas effects are WebGL 1/2 with a CPU-safe fallback, never WebGPU (PS section 6).
   <!-- 2026-12-04: "It should run on CPU that's it... if we're not using webGPU to make sure we're super safe" -->
+
+- **Delight in a line or diagram is one grammar and one useful interaction, never stacked effects.** The trail: walked is solid and inks in on arrival, ahead is dashes that dim with distance; hovering a card lights the dashes from you to it. No halos, rings, gradients or coloured dots layered on top.
+  <!-- 2026-12-04, after amber dots + glow + ring + gradient: "Please make it with much better taste its so weird" -->
 
 - **A reveal the student is meant to do (tearing a pack, flipping a card) waits for their gesture. It never plays by itself.**
   Why: doing it yourself is the reward.

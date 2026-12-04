@@ -151,6 +151,8 @@ hc keys <lane> down; hc keys <lane> enter    # accept the bypass prompt
 - **Say a few words when you've been quiet.** In a long build, one line on what you're doing now and what's next, then carry on.
 - **The lead's feedback comes in bursts mid-turn.** Fold each message into the work in progress at once, and keep a running list so none is dropped across a compaction.
 - **Small tweaks: edit, don't reshoot.** Screenshot only for a new screen, a merge, or the wrap-up walk.
+- **One server shows everything.** The lead looks at :5190. When a riff lives in another worktree, merge its branch into the build branch so every latest riff runs there, and remove old versions once the lead says "keep the latest".
+- **Checking short motion:** a headless screenshot often misses a run under 1.5 s. Sample the state with `page.evaluate` at intervals (position, dash offset, opacity) or freeze it mid-run, then shoot. Drive path motion from one rAF loop (the dot and the line's ink on one clock); SMIL `begin` times and separate CSS clocks drift. No "ran once" ref guards in effects: React strict mode cancels the first run and the guard blocks the second.
 - The slop pass (`scripts/slop-hook.sh` and the craft floor) runs once when the build is done, not on every edit.
 - The frontend never calls a model. Samples sit behind the backend contract's shapes. Never reshape the backend to fit a screen.
 - No GPU: WebGL 1/2 with a software fallback, never WebGPU (PS section 6).
