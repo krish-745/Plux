@@ -2,7 +2,7 @@
 id: T255
 type: task
 owner: tech-pm
-status: open
+status: review
 stream: 6
 approver: tech-lead
 links: [T059, T140, T188]
@@ -31,3 +31,5 @@ Run: pytest-style TestClient on POST /api/admin/situations/{key}/run. Nothing bu
 
 **Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).
 **Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.
+
+**Note 2026-12-04 (tech-pm), status → review:** Done-when is met: the ten-preset note is above (7 pass, 1 fail, 2 blocked). Open for owners: `admin_edit` fails (no new plan version after an edit); `low_cgpa` has no simulator persona or grader; `exam_soon` has no exam-near trigger.
