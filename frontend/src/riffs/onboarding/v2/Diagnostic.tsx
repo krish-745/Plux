@@ -58,11 +58,13 @@ export default function Diagnostic({ view, onAnswer }: { view: DiagView; onAnswe
           ))}
         </div>
         <div className="v2-diag-foot">
-          <label className="v2-guess">
-            <input type="checkbox" checked={guess} onChange={(e) => setGuess(e.target.checked)} disabled={!!picked} />
-            <span>Just a guess</span>
-          </label>
-          <button type="button" className="v2-dont" data-picked={picked === DONT || undefined} disabled={!!picked} onClick={() => pick(DONT)}>
+          <button type="button" className="pill ghosted matte v2-guess" aria-pressed={guess} disabled={!!picked} onClick={() => setGuess((g) => !g)}>
+            <span className="tick" data-on={guess || undefined} aria-hidden="true">
+              <svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" /></svg>
+            </span>
+            Just a guess
+          </button>
+          <button type="button" className="pill ghosted matte" data-picked={picked === DONT || undefined} disabled={!!picked} onClick={() => pick(DONT)}>
             {DONT}
           </button>
         </div>

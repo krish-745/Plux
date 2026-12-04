@@ -1,0 +1,10 @@
+'use client'
+import dynamic from 'next/dynamic'
+
+/* Riff v3: Lanyard talk on the chat layer. Splash, a guided chat (assistant-ui) with Plux that builds the student's lanyard, then the diagnostic. */
+/* While the chunk loads, hold the Chalkboard deep ground so nothing grey or brown shows first. */
+const Flow = dynamic(() => import('@/riffs/onboarding/v3/Flow'), { ssr: false, loading: () => <div style={{ position: 'fixed', inset: 0, background: '#121815' }} /> })
+
+export default function Page() {
+  return <Flow />
+}

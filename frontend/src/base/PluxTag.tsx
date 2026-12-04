@@ -31,7 +31,14 @@ export function PluxTag({ status = null, size = 32, className }: {
 
   useLayoutEffect(() => {
     const el = status ? word.current : name.current
-    if (el) setW(el.offsetWidth)
+    if (!el) return
+    setW(el.offsetWidth)
+    /* The wordmark can lay out after the first measure (fonts, a parent's scale settling), which left the pill short
+       of "{plux}". Keep the width true to whatever the live layer measures now. */
+    if (typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => setW(el.offsetWidth))
+    ro.observe(el)
+    return () => ro.disconnect()
   }, [status, shown, size])
 
   return (
