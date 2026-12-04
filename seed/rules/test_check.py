@@ -139,3 +139,43 @@ def test_minor_semesters_are_code_derived():
     assert all(isinstance(m["earliest_start_sem"], int) for m in minors)
     cbe = {c["code"]: c for s in minors[0]["slots"] for c in s["courses"]}
     assert cbe["CB2202"]["semester"] == 4 and cbe["CB2202"]["printed_semester"] == 6
+
+
+# T241: the ordinance rules the planner must respect exist as checked rows
+T241_KINDS = {
+    "summer_courses_max", "standing_cpi_min", "standing_continue_approval", "duration_normal_sem",
+    "duration_max_sem", "withdrawal_counts_in_duration", "elective_min_registrations", "attendance",
+    "grade_points", "pass_grade", "repeat_grade_index", "backlog_elective_replace", "eaa_window",
+    "eaa_grading", "branch_change", "overload_from_sem", "overload_cgpa", "overload_courses_max",
+}
+
+
+def test_t241_rule_kinds_exist_and_are_checked():
+    rows = [json.loads(x) for x in (HERE / "rule.jsonl").read_text().splitlines() if x.strip()]
+    by_kind = {r["kind"]: r for r in rows}
+    assert T241_KINDS - set(by_kind) == set()
+    for k in T241_KINDS:
+        r = by_kind[k]
+        assert r["status"] in {"published", "team-confirmed"}, k
+        assert r["verified_by"] and r["quoted_text"] and r["clause_ref"]["clause"], k
+    assert by_kind["grade_points"]["value"]["DD"] == 4 and by_kind["grade_points"]["value"]["F"] == 0
+
+
+ALIAS_FILES = ("rule.jsonl", "minor.jsonl", "open_elective.jsonl", "elective_syllabus.jsonl")
+
+
+def test_every_course_code_has_an_alias():
+    """Every real code in the exported rows maps through pipeline/codes.py, so to_alias() leaves none behind."""
+    import pytest
+    repo = HERE.parent.parent
+    if not (repo / "pipeline" / "course_aliases.json").exists():
+        pytest.skip("pipeline/course_aliases.json is internal and not in this checkout")
+    sys.path.insert(0, str(repo / "pipeline"))
+    import codes
+    left = {}
+    for f in ALIAS_FILES:
+        aliased = codes.to_alias((HERE / f).read_text(encoding="utf-8"))
+        real = {a + b for a, b in codes.CODE.findall(aliased)}  # aliases (CSX07) never match CODE
+        if real:
+            left[f] = sorted(real)
+    assert left == {}
