@@ -1,0 +1,95 @@
+/*
+ * Arena kit v2 (src/base/arena). Built on the app's own stock: the plain card (plaincard.css), the holo card
+ * (holo.css), the sunk and raised recipes (look-ascii.css), the motion tokens (transitions.css). Prefix ak-.
+ */
+
+/* ---------- The two cards of a match ---------- */
+.ak-card { --ak-w: 248px; all: unset; box-sizing: border-box; display: block; width: var(--ak-w); aspect-ratio: 3 / 4; perspective: 1100px; flex: none; cursor: pointer; border-radius: var(--r-md, 14px); }
+.ak-card[data-tip]::after { bottom: auto; top: calc(100% + 10px); }
+/* the back of an opponent: the brief on the card's own tint, set like an open skill card (plaincard.css .pc-open) */
+.ak-back { box-sizing: border-box; display: grid; grid-template-rows: auto auto 1fr auto; gap: 6px; width: 100%; height: 100%; padding: 22px 20px 18px; border-radius: inherit; background: var(--pc-tint, var(--c-pis)); color: var(--pc-hue, var(--c-pis-ink)); box-shadow: inset 0 0 0 calc(var(--ak-w) * 0.045) var(--paper); text-align: start; font-family: var(--ui); }
+.ak-back.t-pis { --pc-tint: var(--c-pis); --pc-hue: var(--c-pis-ink); }
+.ak-back.t-blue { --pc-tint: var(--c-blue); --pc-hue: var(--c-blue-ink); }
+.ak-back.t-lav { --pc-tint: var(--c-lav); --pc-hue: var(--c-lav-ink); }
+.ak-back.t-paper { --pc-tint: var(--note); --pc-hue: color-mix(in srgb, var(--c-mar) 58%, #000); }
+.ak-back b { padding: 6px 6px 0; font: 750 21px/1.12 var(--ui); letter-spacing: -0.02em; text-wrap: balance; }
+.ak-back-who { padding: 0 6px; font: 600 13px/1.3 var(--ui); opacity: 0.72; }
+.ak-back-brief { align-self: center; padding: 0 6px; font: 600 15px/1.38 var(--ui); text-wrap: pretty; }
+.ak-back-foot { padding: 0 6px 4px; font: 700 13px/1 var(--ui); font-variant-numeric: tabular-nums; opacity: 0.72; }
+.ak-card > .hc { width: 100%; height: 100%; border-radius: var(--r-md, 14px); transform: rotateY(var(--ak-lean, 0deg)); transition: transform 420ms var(--m-out); }
+.ak-face { width: 100% !important; height: 100%; }
+.ak-pass-box { display: block; width: 100%; height: 100%; border-radius: inherit; background: #1e1e1e; }
+.ak-pass { display: block; width: 100%; height: 100%; border-radius: inherit; background: #1e1e1e center / contain no-repeat; }
+.ak-mini { display: block; flex: none; }
+
+/* ---------- The tape ---------- */
+.ak-tape { --ak-cell: 30px; display: grid; gap: 10px; width: max-content; }
+.ak-tape-rows { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ak-tape-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; height: 34px; padding: 0 10px; border-radius: 10px; transition: background-color var(--m-hover) var(--m-out); }
+.ak-tape-row[data-tip]:hover { background: rgb(var(--paper-rgb) / 0.045); }
+.ak-tape-row[data-tip]:hover .ak-axis { color: var(--text); }
+.ak-tape-row.is-gap[data-tip]:hover .ak-axis { color: var(--brand-amber); }
+.ak-axis { min-width: 132px; color: var(--soft); font: 600 14px/1 var(--ui); text-align: center; transition: color var(--m-hover) var(--m-out); }
+.ak-tape-row.is-gap .ak-axis { color: var(--brand-amber); }
+.ak-cells { display: flex; gap: 4px; }
+.ak-cells.is-you { justify-content: flex-end; }
+.ak-cells > i { width: var(--ak-cell); height: 14px; border-radius: 4px; background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); }
+.ak-cells.is-you > i[data-on] { background: var(--paper); box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.18), 0 1px 2px rgb(0 0 0 / 0.4); }
+/* the gap: where it pushes past you. Open cells, an amber edge drawn inside so the row never grows */
+.ak-cells.is-you > i[data-gap] { background: color-mix(in srgb, var(--brand-amber) 10%, var(--stock-sunk, #1e1c1b)); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--brand-amber) 78%, transparent); }
+.ak-cells.is-them > i[data-on] { background: var(--ak-tint, var(--c-pis)); box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.16), 0 1px 2px rgb(0 0 0 / 0.4); transform-origin: left center; animation: ak-scan 300ms var(--m-out) both; animation-delay: calc(var(--i, 0) * 46ms); }
+@keyframes ak-scan {
+  0% { opacity: 0; transform: scaleX(0.15); filter: brightness(1.8); }
+  60% { opacity: 1; filter: brightness(1.3); }
+  100% { opacity: 1; transform: none; filter: none; }
+}
+
+/* ---------- The rack ---------- */
+.ak-rack { display: flex; align-items: flex-end; justify-content: center; gap: 36px; }
+.ak-rack-group { display: grid; gap: 14px; }
+.ak-rack-word { color: var(--faint); font: 600 12.5px/1 var(--ui); padding-left: 12px; }
+.ak-ledge { display: flex; gap: 6px; }
+.ak-slot { all: unset; box-sizing: border-box; display: grid; justify-items: center; gap: 12px; width: 104px; padding: 4px 4px 6px; border-radius: 16px; cursor: pointer; perspective: 520px; }
+.ak-slot-card { display: block; border-radius: var(--r-md, 14px); transform-origin: 50% 100%; filter: saturate(0.7) brightness(0.78); transition: transform var(--m-release) var(--m-out), filter var(--m-hover) var(--m-out), box-shadow var(--m-hover) var(--m-out); box-shadow: 0 8px 18px -10px rgb(0 0 0 / 0.8); }
+.ak-slot:hover .ak-slot-card { transform: rotateX(-18deg) translateY(-3px); filter: none; }
+.ak-slot:active .ak-slot-card { transform: rotateX(-8deg) translateY(-1px) scale(0.97); transition-duration: var(--m-press); }
+.ak-slot.on .ak-slot-card { transform: translateY(-12px); filter: none; box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--paper), 0 18px 28px -12px rgb(0 0 0 / 0.85); }
+.ak-slot.on:hover .ak-slot-card { transform: translateY(-12px) rotateX(-10deg); }
+.ak-slot:focus-visible .ak-slot-card { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px rgb(var(--paper-rgb) / 0.6); }
+.ak-slot-cap { display: grid; gap: 3px; justify-items: center; max-width: 100%; text-align: center; }
+.ak-slot-cap b { overflow: hidden; max-width: 100%; color: var(--soft); font: 600 13px/1.25 var(--ui); text-wrap: balance; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; min-height: 2.5em; }
+.ak-slot-cap small { color: var(--faint); font: 500 12px/1 var(--ui); font-variant-numeric: tabular-nums; }
+.ak-slot.on .ak-slot-cap b { color: var(--text); }
+.ak-more-stack { position: relative; display: block; width: 72px; aspect-ratio: 3 / 4; }
+.ak-more-stack > i { position: absolute; inset: 0; border-radius: var(--r-md, 14px); background: var(--stock-sunk, #1e1c1b); box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.14); transition: transform var(--m-release) var(--m-out); }
+.ak-more-stack > i:nth-child(1) { transform: rotate(-7deg) translateX(-5px); }
+.ak-more-stack > i:nth-child(2) { transform: rotate(5deg) translateX(4px); }
+.ak-more-stack > i:nth-child(3) { box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.22), var(--raised); background: var(--stock, #2a2826); }
+.ak-more:hover .ak-more-stack > i:nth-child(1) { transform: rotate(-12deg) translateX(-9px); }
+.ak-more:hover .ak-more-stack > i:nth-child(2) { transform: rotate(10deg) translateX(8px); }
+.ak-more .ak-slot-card { filter: none; box-shadow: none; }
+
+/* ---------- Enter and the terms ---------- */
+.ak-enter { display: grid; justify-items: center; gap: 12px; }
+.ak-slide { width: 320px; }
+.ak-start { min-width: 200px; }
+.ak-rules { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 0; padding: 0; list-style: none; color: var(--soft); font: 500 13.5px/1 var(--ui); }
+.ak-rules > li { display: inline-flex; align-items: center; gap: 7px; }
+.ak-rules svg { color: var(--faint); }
+
+/* ---------- Played ---------- */
+.ak-played { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ak-played-card { all: unset; box-sizing: border-box; display: grid; justify-items: center; gap: 10px; width: 96px; padding: 4px; border-radius: 14px; cursor: pointer; }
+.ak-played-face { position: relative; display: block; filter: saturate(0.45) brightness(0.72); transition: filter var(--m-hover) var(--m-out), transform var(--m-release) var(--m-out); }
+.ak-played-card:hover .ak-played-face { filter: none; transform: translateY(-3px); }
+.ak-played-card.is-split .ak-played-face { filter: saturate(0.2) brightness(0.6); }
+.ak-mark { position: absolute; top: -6px; right: -6px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--paper); color: var(--ground); box-shadow: 0 0 0 2px var(--ground), 0 2px 4px rgb(0 0 0 / 0.4); }
+.ak-mark[data-state='practice'] { background: var(--ground); box-shadow: inset 0 0 0 1.5px rgb(var(--paper-rgb) / 0.55), 0 0 0 2px var(--ground); }
+.ak-mark[data-state='split'] { background: var(--brand-amber); }
+.ak-mark[data-state='grading'] { background: var(--stock-up, #33302d); color: var(--soft); }
+.ak-mark svg { width: 11px; height: 11px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ak-cells.is-them > i[data-on] { animation: none; }
+  .ak-slot-card, .ak-card > .hc, .ak-played-face { transition: none; }
+}
