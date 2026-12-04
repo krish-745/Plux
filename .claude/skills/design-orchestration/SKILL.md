@@ -5,7 +5,7 @@ description: Run a UI build the way the product lead works. Claude writes the fr
 
 # Design orchestration
 
-You own the outcome. You write the frontend code (or brief Claude lanes that do) and you orchestrate. Codex never writes frontend code: Sols and Lunas research, audit and realign. The taste itself lives in other skills (below); this skill is how to run the work.
+You own the outcome. You write the frontend code (or brief Claude lanes that do) and you orchestrate. Codex never writes frontend code. **Codex owns all the admin:** the frontend checklist (`frontend/src/studio/status.json`), research, audits, realignment with the PRD, tickets and branches, and any project-management bookkeeping. You never edit the checklist or do that bookkeeping yourself: hand it to a Codex lane, keep designing, and read its report when it lands. The taste itself lives in other skills (below); this skill is how to run the work.
 
 ## 0. Before anything
 
@@ -40,7 +40,7 @@ The design is for the product as it will be, not for whatever happens to be buil
 - [ ] **Put the result in the frontend checklist:** `frontend/src/studio/status.json`, seen in the Studio (`/mvp?dev#studio/plan`), the briefs (`#todo/<id>`) and DialKit (Pages). Per feature: `design` (drawn yet, the product lead's question) and `wiring` (talks to a real backend yet, secondary).
 - [ ] **The result:** one table of features and affordances for this screen, each row with its source and a status: *have*, *build now*, *design ahead*. Show it to the user before the build.
 
-**The checklist stays current on its own.** At the start of a design session, launch one Codex Sol in the background on `frontend/docs/status-refresh.md` and keep working; never wait on it. Read its five-line report when it lands.
+**The checklist stays current on its own.** At the start of a design session, launch one Codex Sol in the background on `frontend/docs/status-refresh.md` and keep working; never wait on it. Read its five-line report when it lands. When a build changes what's drawn, tell that lane (or a new one) what changed; it updates status.json, not you.
 
 **Design for the maximum.** If the PRD or a ticket asks for a feature, design it, even when no branch has built its backend yet. Sample data stands in behind the backend contract's shapes. The frontend leads; the devs see what it needs and push the backend to meet it. Never drop a feature because nobody built it yet, and never cut one the user asked for.
 
@@ -61,10 +61,11 @@ But the system is rarely ready for what comes next. Onboarding needed a chat lay
 
 The system sets the look; the idea for the screen still has to be new. Before building:
 
-1. **Study the references.** The ones the user gave first (recordings, shots, links: watch every frame), then the saved refs (`marked` MCP: `search_refs`), then `design/references/inspiration.md`. Write down, per reference, the one thing it does that ours should (a motion, a reveal, a way of showing state), not its look.
-2. **Name the moment.** Each feature gets one authored moment a judge remembers (the pass filling in, the tool box folding). Say it in a line before drawing anything.
-3. **Two or three real directions** through `prototype`: each pushes a different idea, not three colourways. Built on the design system's parts, desktop only, behind a picker. The user picks or mixes; then build that one properly.
-4. **Every state and the worst data** (`break-ui`) before calling it done. A flow that only works on the happy path is a mock-up.
+1. **Start from the user's drawings.** The product lead sketches flows and layouts and hands them over. A drawing is the source for the flow and the layout: follow its order, structure and placement, then build on top of it (motion, states, the design system's parts, the details it leaves open). Don't redesign what the drawing already decided; ask if a part of it is unclear.
+2. **Study the references.** The ones the user gave first (recordings, shots, links: watch every frame), then the saved refs (`marked` MCP: `search_refs`), then `design/references/inspiration.md`. Write down, per reference, the one thing it does that ours should (a motion, a reveal, a way of showing state), not its look.
+3. **Name the moment.** Each feature gets one authored moment a judge remembers (the pass filling in, the tool box folding). Say it in a line before drawing anything.
+4. **Two or three real directions** through `prototype` for whatever the drawing leaves open: each pushes a different idea, not three colourways. Built on the design system's parts, desktop only, behind a picker. The user picks or mixes; then build that one properly.
+5. **Every state designed:** empty, loading, error. (`break-ui`'s worst-data pass is optional; skip it unless the user asks.)
 
 ## 4. Which skill, when
 
@@ -81,7 +82,7 @@ Load a skill by reading its `SKILL.md` when its moment comes; don't load them al
 | One element's motion | `animate`; several elements together: `choreograph`; polish and component feel: `emil-design-eng`, `make-interfaces-feel-better` |
 | A tuned animation pasted from Motion Token Lab | `motion-tokens` |
 | Motion is done | `review-animations`, then `animation-performance` if anything drops frames |
-| The screen works | `break-ui` (worst-case data), then `ui-review` (critique and accessibility) |
+| The screen works | `ui-review` (critique and accessibility); `break-ui` only when asked |
 | Hard-coded values crept in | `token-mapping`; moving screens onto the system: `migrate-design-system` |
 | Taste, blind | the `fresh-eyes` agent, for a scored read not anchored on yours |
 | The wrap-up | `learn-taste` |

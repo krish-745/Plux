@@ -1,8 +1,9 @@
 # Refreshing the frontend checklist (a Codex lane's brief)
 
 `frontend/src/studio/status.json` is the frontend checklist: every page (place) and every feature on it. The Studio
-(`/mvp?dev#studio/plan`), each brief (`#todo/<id>`), the switcher and DialKit (Pages) read it. One Codex Sol keeps it
-current so a design session starts on track and never waits for it.
+(`/mvp?dev#studio/plan`), each brief (`#todo/<id>`), the switcher and DialKit (Pages) read it. Codex owns it: a Codex Sol keeps
+it current, and Claude never edits it (Claude tells the lane what a build changed). A design session starts on track
+and never waits for it.
 
 ## What the fields mean
 

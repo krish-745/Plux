@@ -1,7 +1,7 @@
 /**
  * The frontend checklist, read from `status.json`: every page (place), every feature, whether it's drawn in the
  * frontend (`design`) and whether it talks to a real backend (`wiring`). Design leads: a feature is ready for the
- * product lead once it's drawn on sample data; wiring follows. A Codex lane keeps status.json current
+ * product lead once it's drawn on sample data; wiring follows. Codex owns status.json and keeps it current; Claude doesn't edit it
  * (`frontend/docs/status-refresh.md`). The Studio (#studio/plan), the briefs (#todo/<id>), the switcher and DialKit read it.
  */
 import data from './status.json'
