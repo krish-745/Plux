@@ -32,7 +32,7 @@ import { componentOf, reveal as revealLabels } from '@/scenes/components'
 import SceneView, { anchorOf } from '@/scenes/SceneView'
 import { LEAD_MS, WORD_MS, parseFocus, plain } from '@/scenes/focus'
 import { missStart, stampFor, type Stamp } from '@/scenes/arc'
-import { isCached, loadScene, prewarm, type Generate, type Loaded } from '@/scenes/source'
+import { isCached, loadScene, prewarm, type Generate, type Loaded, type LoadStep } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
 import { gradeSayBack } from '@/scenes/validate'
 import { isSaved, notebook, saveLine, saveScene } from '@/mvp/notebook'
@@ -380,10 +380,22 @@ function createBoard(mvp = false, showTour = true) {
 
   /** A lesson is being written now (BRD-20). The board names the step at once, and past 600 ms Plux takes the Thinking
    *  pose with "Drawing it out." If writing fails, startScene opens the stock scene with no error in between. */
+  /** BRD-20: the named steps follow the real pipeline: writing, checking every answer, one repair, and the checked
+   *  lesson when the written one still fails (04b §A.6). */
+  const STEP_WORDS: Record<LoadStep, string> = { write: 'Writing this lesson for you', check: 'Checking every answer', repair: 'Fixing what didn’t check out', fallback: 'Opening the lesson checked ahead of time' }
+  function onLoadStep(st: LoadStep) {
+    const w = STEP_WORDS[st]
+    const at = S.loadingSteps.indexOf(w)
+    if (at >= 0) S.loadingAt = at
+    else {
+      S.loadingSteps = [...S.loadingSteps.slice(0, S.loadingAt + 1), w]
+      S.loadingAt = S.loadingSteps.length - 1
+    }
+  }
   function drafting() {
     S.phase = 'loading'
     S.scene = true
-    S.loadingSteps = ['Finding where you left off', 'Writing this lesson for you', 'Setting up the board']
+    S.loadingSteps = ['Finding where you left off', 'Writing this lesson for you']
     S.loadingAt = 1
     S.drawingOut = false
     const t = setTimeout(() => {
@@ -424,8 +436,11 @@ function createBoard(mvp = false, showTour = true) {
     const id = run
     S.phase = 'loading'
     /* BRD-20, R-139: a cached lesson opens in under 300 ms, with one step named and no wait. */
-    S.loadingSteps = l.cached ? ['Opening the lesson written for you'] : ['Finding where you left off', l.origin === 'stock' ? 'Opening a lesson checked ahead of time' : 'Writing this lesson for you', 'Setting up the board']
-    S.loadingAt = 0
+    /* After a live draft the steps it named stay on screen and the list carries on; otherwise name the short path. */
+    const drafted = !l.cached && l.tries > 0 && S.loadingSteps.length > 1
+    const from = drafted ? S.loadingSteps.length : 0
+    S.loadingSteps = l.cached ? ['Opening the lesson written for you'] : drafted ? [...S.loadingSteps, 'Setting up the board'] : ['Finding where you left off', 'Opening a lesson checked ahead of time', 'Setting up the board']
+    S.loadingAt = from
     try {
       if (l.cached) {
         S.loadingAt = 1
@@ -433,7 +448,7 @@ function createBoard(mvp = false, showTour = true) {
         void openCheck()
         return
       }
-      for (let i = 0; i < S.loadingSteps.length; i++) {
+      for (let i = from; i < S.loadingSteps.length; i++) {
         S.loadingAt = i
         await wait(700, id)
       }
@@ -1257,6 +1272,7 @@ function createBoard(mvp = false, showTour = true) {
 
   return {
     drafting,
+    onLoadStep,
     S, face, stageEl, guideEl, inputEl, composer, treeEl, setPage, flush, unmount,
     INTRO, BEATS, LEAVE, jumpLimit, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
     caught, missedSlip, talkMeThrough,
@@ -1292,7 +1308,7 @@ export default function LearnBoard({ card }: { card?: string }) {
     const student = { goal: journey.personas[journey.personaId].goal, level: 'practising' as const, mistakes: [] }
     /* BRD-20: a cached scene opens at once, so there is nothing to draw out. */
     const done = gen && !isCached(card, student) ? b.drafting() : () => {}
-    loadScene(card, student, gen).then((l) => {
+    loadScene(card, student, gen, gen && !isCached(card, student) ? b.onLoadStep : undefined).then((l) => {
       done()
       if (live && l) void b.startScene(l)
       /* R-139: write the next two cards ahead while this one is played. */
@@ -2432,6 +2448,12 @@ function ScenePage({ b }: { b: Board }) {
           </h2>
           <small className="mv-focus-from">
             {b.X.loaded!.origin === 'stock' ? 'Checked lesson' : 'Written for you'} · {c.name}
+            {/* R-045: a fallback says so, once, with the reason a tap away. */}
+            {b.X.loaded!.origin === 'stock' && b.X.loaded!.tries > 0 && (
+              <span className="mv-fallback" data-tip={b.X.loaded!.errors[0] ?? 'The written lesson didn’t pass its check'}>
+                {' '}· yours didn’t check out, so this one
+              </span>
+            )}
           </small>
         </div>
       )}

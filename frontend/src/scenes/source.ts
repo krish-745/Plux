@@ -11,6 +11,8 @@ import { validateScene } from './validate'
 export interface Student { goal: string; level: 'new' | 'practising' | 'review'; mistakes: string[] }
 export type Generate = (card: string, student: Student) => Promise<unknown>
 export interface Loaded { scene: Scene; origin: 'live' | 'stock'; tries: number; errors: string[]; cached?: boolean }
+/** BRD-20: what the pipeline is doing now, so the Board can name the step it's on (04b §A.6). */
+export type LoadStep = 'write' | 'check' | 'repair' | 'fallback'
 
 /* BRD-20, R-139: a written scene is kept per card and level, so a second visit opens at once and replays exactly.
  * 04b keys it on (card, level, language, scene_version, seed); this build has one language and no seed yet. The
@@ -21,7 +23,7 @@ const keyOf = (card: string, s: Student) => `${card}|${s.level}|v${SCENE_VERSION
 export const isCached = (card: string, s: Student) => cache.has(keyOf(card, s))
 export const clearSceneCache = () => cache.clear()
 
-export async function loadScene(card: string, student: Student, generate?: Generate): Promise<Loaded | null> {
+export async function loadScene(card: string, student: Student, generate?: Generate, onStep?: (s: LoadStep) => void): Promise<Loaded | null> {
   const errors: string[] = []
   let tries = 0
   const hit = cache.get(keyOf(card, student))
@@ -29,7 +31,10 @@ export async function loadScene(card: string, student: Student, generate?: Gener
   if (generate) {
     for (; tries < 2; tries++) {
       try {
-        const checked = validateScene(await generate(card, student))
+        onStep?.(tries ? 'repair' : 'write')
+        const raw = await generate(card, student)
+        onStep?.('check')
+        const checked = validateScene(raw)
         if (checked.ok && checked.scene.card === card) {
           cache.set(keyOf(card, student), checked.scene)
           return { scene: checked.scene, origin: 'live', tries: tries + 1, errors }
@@ -41,6 +46,7 @@ export async function loadScene(card: string, student: Student, generate?: Gener
     }
   }
   const stock = stockFor(card)
+  if (generate) onStep?.('fallback')
   return stock ? { scene: stock, origin: 'stock', tries, errors } : null
 }
 

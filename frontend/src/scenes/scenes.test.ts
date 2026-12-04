@@ -123,6 +123,11 @@ describe('loading a lesson', () => {
     expect(r?.origin).toBe('stock')
     expect(r?.errors.length).toBeGreaterThan(0)
   })
+  it('BRD-20: names each step it takes: write, check, one repair, then the checked lesson', async () => {
+    const steps: string[] = []
+    await loadScene('bst', student, async () => ({ v: 1, kind: 'tree' }), (s) => steps.push(s))
+    expect(steps).toEqual(['write', 'check', 'repair', 'check', 'fallback'])
+  })
   it('falls back when the generator throws', async () => {
     const r = await loadScene('metrics', student, async () => { throw new Error('timeout') })
     expect(r?.origin).toBe('stock')
