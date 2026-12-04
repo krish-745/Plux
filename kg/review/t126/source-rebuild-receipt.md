@@ -4,4 +4,4 @@ At `507a376e`, all six graphs (`common`, `cs`, `me`, `econ`, `founder`, `design`
 
 The same deep-goal suite against the unmodified packaged seed failed four of six checks, including missing MS and UPSC goal data and held Founder resources. The source build used a worktree without the extracted text inputs: it is a graph and loader verification, not a complete release or a suitable seed export. A release build must preserve the extracted content and run the release gates.
 
-On an empty database `build.py --load-seed --reset` failed with `load the common graph first`; loading the seed without `--reset` succeeded. This observation is separate from the release gates and should be investigated before relying on reset for fresh installations.
+On an empty database `build.py --load-seed --reset` initially failed with `load the common graph first`. The seed loader now skips clearing graphs that are not loaded. The command passed on a fresh database and again on the populated database; `test_seed_reset_loads_empty_database` also passed against a disposable Postgres database.

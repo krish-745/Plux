@@ -522,7 +522,8 @@ def load_seed(conn, path=SEED, reset=False, only=None):
     graphs = [g for g in SEED_ORDER if g in blocks and (only is None or g in only)]
     if reset:
         for g in reversed(graphs):  # cs and me go before the common they sit on
-            _clear(conn, True, g)
+            if _loaded(conn, g):
+                _clear(conn, True, g)
         _clear_uploads(conn, graphs)
     counts = {}
     for g in graphs:

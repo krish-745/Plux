@@ -94,6 +94,22 @@ def test_seed_has_slots_and_ltpc():
     assert ltpc["CSX29"] == "3-0-0-3" and all(v is not None for k, v in ltpc.items() if not k.startswith(("x_", "des_", "fnd_")))
 
 
+def test_seed_reset_loads_empty_database(test_dsn, request):
+    """A full reset is valid on a fresh database as well as an existing one."""
+    psycopg = pytest.importorskip("psycopg")
+    from kb.db import migrate
+    from load_pg import load_seed
+
+    c = psycopg.connect(test_dsn)
+    request.addfinalizer(c.close)
+    c.execute("DROP SCHEMA public CASCADE; CREATE SCHEMA public;")
+    migrate(c)
+    first = load_seed(c, SEED, reset=True)
+    second = load_seed(c, SEED, reset=True)
+    assert set(first) == {"common", "cs", "me", "econ", "founder", "design"}
+    assert first == second
+
+
 def test_seeds_share_a_database(test_dsn, request):
     psycopg = pytest.importorskip("psycopg")
     from kb.db import migrate
