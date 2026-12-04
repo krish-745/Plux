@@ -1,0 +1,2 @@
+
+**Note 2026-12-04 (tech-pm, engine fix):** onboarding now proves a strong student's tested topics, so strong and beginner plans differ; the 10 beginner cases pass. Full bundle, fake mode, each case twice, identical: 54 PASS / 1 FAIL / 34 NOT_BUILT. The FAIL is negative-control-stable-plan: it fails in the full run (has_explanation false) and passes run alone; cause not verified. overlap-check skipped (timed out past 100 s on this machine).
