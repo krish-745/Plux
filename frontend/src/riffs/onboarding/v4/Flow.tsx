@@ -33,7 +33,10 @@ import { BEAM_GATHER, BEAM_IN } from './Beam'
 import Talk, { type Composer, type Msg } from './Talk'
 import Pass from '@/base/pass/Pass'
 import Diagnostic, { type DiagView } from './Diagnostic'
-import { answerCheck, finish as finishDraft, nextCheck, options as loadOptions, rememberStudent, saveStep, skipCheck, startDraft, toCheckItem } from './api'
+import {
+  answerCheck, backgroundValue, checkAnswerBody, finishLive, goalsValue, nextCheck, options as loadOptions, pastCoresLive, rememberStudent, saveStep,
+  sharpenValue, skipCheck, startDraft, toCheckItem, within, type Options, type PastCore
+} from './api'
 
 /* The theme boots on the first palette (Walnut, brown) and the dials only switch it once they mount, so the splash
    flashed brown. Pin the app's default before the first paint. */
@@ -101,6 +104,18 @@ export default function Flow() {
   const [loadSteps, setLoadSteps] = useState<string[] | null>(null)
   const p = useRef<Profile>({ ...EMPTY })
   const draftId = useRef<string | null>(null)
+  /* The live onboarding options (goal ids, programmes), loaded once; null when the backend is down. */
+  const optsP = useRef<Promise<Options | null> | null>(null)
+  const getOpts = () => (optsP.current ??= within(loadOptions()))
+  /* Saves run one at a time, in order: each PATCH rewrites the draft's facts, so two at once can lose a step. The
+     check and finish wait for the queue. A failed save is logged, and finishLive's next_step names what's missing. */
+  const saving = useRef<Promise<unknown>>(Promise.resolve())
+  const persist = (step: string, value: Record<string, unknown> | null) => {
+    const draft = draftId.current
+    if (!draft || !value) return saving.current
+    saving.current = saving.current.then(() => saveStep(draft, step, value)).catch((e) => console.warn(`[funda] onboarding ${step}: not saved`, e))
+    return saving.current
+  }
   const cards = useRef(new Map<string, () => ReactNode>())
   const listen = useRef<((text: string) => boolean) | null>(null)
   const answerQ = useRef<((pick: string, sure: boolean) => void) | null>(null)
@@ -146,7 +161,7 @@ export default function Flow() {
      Plux's hover wake), the ascii look, the welcome screen. Nothing riff-local. */
   useDials(true)
   useEffect(() => {
-    void loadOptions().catch(() => undefined)
+    void getOpts()
   }, [])
   useEffect(() => {
     document.documentElement.dataset.edition = 'mvp'
@@ -249,7 +264,8 @@ export default function Flow() {
   }
 
   /** A run of questions on the left, Plux large beside them. Returns the answers. */
-  async function check(queue: Item[], label: (i: number, item: Item) => string, stop?: (as: Answer[]) => boolean): Promise<Answer[]> {
+  /** `liveCheck` false keeps it on the sample bank (the test-out: the draft's check is the goal's, not the topic's). */
+  async function check(queue: Item[], label: (i: number, item: Item) => string, stop?: (as: Answer[]) => boolean, liveCheck = true): Promise<Answer[]> {
     const again = replayed()
     if (again) return again.v as Answer[]
     const r = runRef.current
@@ -258,49 +274,59 @@ export default function Flow() {
     setStage('diag')
     guide.current?.settle('asking')
     let line = t('checkFirst')
-    let live = Boolean(draftId.current)
+    let live = liveCheck && Boolean(draftId.current)
     for (let n = 0; n < queue.length; n++) {
       let item = queue[n]!
       if (live && draftId.current) {
         try {
+          await saving.current
           const next = await nextCheck(draftId.current)
+          alive(r)
           if (next.done) break
-          const backendItem = next.question && typeof next.question === 'object' ? toCheckItem(next.question as Record<string, unknown>) : null
-          if (!backendItem) throw new Error('backend check question has no renderable shape')
-          item = { ...backendItem, subject: typeof next.subject === 'object' && next.subject ? String((next.subject as Record<string, unknown>).name ?? backendItem.subject) : backendItem.subject }
-        } catch {
+          const subject = typeof next.subject === 'object' && next.subject ? (next.subject as Record<string, unknown>).name : undefined
+          const backendItem = next.question && typeof next.question === 'object' ? toCheckItem(next.question as Record<string, unknown>, subject ? String(subject) : undefined) : null
+          // GAP: the live bank serves numeric items, which Diagnostic (multiple choice only) can't show; finishLive skips the check
+          if (!backendItem) throw new Error('backend check question is not multiple choice')
+          item = backendItem
+        } catch (e) {
+          if (e === ABORT) throw e
           /* The sample bank remains the fallback when the live check is unavailable. */
           live = false
         }
       }
       setDiag({ q: item, where: label(n, item), say: line })
+      const askedAt = Date.now()
       const [pick, sure] = await new Promise<[string, boolean]>((res) => (answerQ.current = (a, b) => res([a, b])))
       alive(r)
       let correct: boolean | undefined
       const dontKnow = pick === DONT
+      let shown = ''
       if (live && draftId.current) {
         try {
-          const result = await answerCheck(draftId.current, { item_id: item.skill, response: dontKnow ? null : pick, dont_know: dontKnow, seconds: 0 })
+          const result = await answerCheck(draftId.current, checkAnswerBody(item, pick, dontKnow, (Date.now() - askedAt) / 1000))
+          alive(r)
           correct = result.correct === true
-        } catch {
+          shown = typeof result.answer === 'string' ? result.answer : ''
+        } catch (e) {
+          if (e === ABORT) throw e
           live = false
         }
       }
-      const scoredItem = correct === undefined ? item : { ...item, right: correct ? pick : '' }
+      const scoredItem = correct === undefined ? item : { ...item, right: correct ? pick : shown }
       const a: Answer = { item: scoredItem, pick, dontKnow, sure }
       answers.push(a)
-      if (draftId.current && correct === undefined) {
-        void answerCheck(draftId.current, { item_id: item.skill, response: pick, dont_know: a.dontKnow, seconds: 0 }).catch(() => undefined)
-      }
       line = answerLine(a)
       guide.current?.feel(isRight(a) ? (sure ? 'firstTry' : 'right') : a.dontKnow ? 'saved' : 'notYet')
       if (stop?.(answers)) break
     }
-    /* The last answer's feedback stays long enough to read (reduced motion doesn't shorten reading), or until Continue. */
-    setDiag({ q: queue[Math.min(answers.length, queue.length) - 1]!, where: '', say: line, end: true })
-    await Promise.race([sleep(feedbackHoldMs(line)), new Promise<void>((res) => (continueQ.current = res))])
-    continueQ.current = null
-    alive(r)
+    /* The last answer's feedback stays long enough to read (reduced motion doesn't shorten reading), or until Continue.
+       None when the live check was already done before a question was asked. */
+    if (answers.length) {
+      setDiag({ q: answers[answers.length - 1]!.item, where: '', say: line, end: true })
+      await Promise.race([sleep(feedbackHoldMs(line)), new Promise<void>((res) => (continueQ.current = res))])
+      continueQ.current = null
+      alive(r)
+    }
     setDiag(null)
     setStage('talk')
     setAt('chat')
@@ -317,8 +343,10 @@ export default function Flow() {
     if (!draftId.current) {
       try { draftId.current = (await startDraft()).id } catch { /* sample flow remains usable while the API is down */ }
     }
-    const persist = (step: string, value: Record<string, unknown>) => {
-      if (draftId.current) void saveStep(draftId.current, step, value).catch(() => undefined)
+    /* Each answer is saved before the script moves on (the queue keeps them in order). */
+    const save = async (step: string, value: Record<string, unknown> | null) => {
+      await persist(step, value)
+      alive(run)
     }
     /* Waits inside the script stop a replaced run too, and are instant while replaying. */
     const wait = async (ms: number) => {
@@ -354,7 +382,7 @@ export default function Flow() {
     })
     alive(run)
     p.current.name = name
-    persist('who', { name })
+    await save('who', { name })
     setComposer({ placeholder: t('typeHint'), off: true })
     setMode('split')
     setAt('chat')
@@ -367,7 +395,7 @@ export default function Flow() {
     await say(t('consentAsk'))
     await ask<void>((done) => <Consent onDone={() => done(undefined, t('consentGo'))} />)
     p.current.consent = true
-    persist('consent', { adult: true, store_answers: true })
+    await save('consent', { adult: true, store_answers: true })
     await use('save_consent', { over_18: true, keep_answers: true }, { saved: true, kept_on: 'this device' }, 450)
 
     /* a strength first, then its test-out */
@@ -382,7 +410,7 @@ export default function Flow() {
       await say(t('teachOffer', { n: TESTOUT_N, topic }))
       const go = await ask<boolean>((done) => <Offer go={t('teachGo')} later={t('teachLater')} onPick={(g) => done(g, g ? t('teachGo') : t('teachLater'))} />)
       if (go) {
-        const answers = await check(testoutQueue(topic), (i) => t('checkWhere', { subject: topic, at: i + 1, n: TESTOUT_N }))
+        const answers = await check(testoutQueue(topic), (i) => t('checkWhere', { subject: topic, at: i + 1, n: TESTOUT_N }), undefined, false)
         const proof = testoutProof(answers)
         p.current.proof = proof
         const right = answers.filter(isRight).length
@@ -413,12 +441,14 @@ export default function Flow() {
     )
     p.current.lead = lead
     p.current.others = others
-    persist('goals', { lead, others })
-    persist('claims', { levels: {} })
-    if (lead === NOT_SURE) {
+    const opts = await getOpts()
+    alive(run)
+    const goalsBody = goalsValue(lead, others, opts)
+    await save('goals', goalsBody)
+    if (lead === NOT_SURE || goalsBody.lead === NOT_SURE) {
       await say(t('sharpenAsk'))
       p.current.planGoal = await ask<string>((done) => <Sharpen onDone={(g) => done(g, goal(g)?.name)} />)
-      persist('sharpen', { choice: p.current.planGoal })
+      await save('sharpen', sharpenValue(p.current.planGoal, opts))
     }
     const heading = goal(planGoalOf(p.current))?.name
     if (heading) {
@@ -439,18 +469,26 @@ export default function Flow() {
     )
     p.current.programme = prog
     p.current.semester = sem
-    persist('background', { programme: programme(prog)?.name ?? prog, semester: sem, not_passed: p.current.notPassed })
+    const progName = programme(prog)?.name ?? prog
+    await save('background', backgroundValue(progName, sem, [], null, opts))
+    /* The live earlier cores carry the codes not_passed needs; the sample names stand in when the backend is down. */
+    const liveCores: PastCore[] | null = opts ? await within(pastCoresLive(sem, backgroundValue(progName, sem, [], null, opts).programme)) : null
+    alive(run)
     stamp({ line: `${programme(prog)?.short} · Semester ${sem}` })
-    await use('look_up_programme', { programme: programme(prog)?.short ?? prog, semester: sem }, { cores_so_far: pastCores(prog, sem).length, from: 'the programme’s course list' }, 800)
+    await use('look_up_programme', { programme: programme(prog)?.short ?? prog, semester: sem }, { cores_so_far: liveCores?.length ?? pastCores(prog, sem).length, from: 'the programme’s course list' }, 800)
     await redescribe()
     if (prog === 'econ') await say(t('progEcon'))
     if (prog === 'other') await say(t('progOther'))
-    const cores = pastCores(prog, sem)
-    if (cores.length) {
-      await say(t('coresAsk', { cores_n: cores.length }))
-      p.current.notPassed = await ask<string[]>((done) => <Cores programme={prog} semester={sem} onDone={(off) => done(off, t('coresGo'))} />)
-      persist('background', { programme: programme(prog)?.name ?? prog, semester: sem, not_passed: p.current.notPassed })
+    const coresN = liveCores?.length ?? pastCores(prog, sem).length
+    if (coresN) {
+      await say(t('coresAsk', { cores_n: coresN }))
+      p.current.notPassed = await ask<string[]>((done) => <Cores programme={prog} semester={sem} cores={liveCores ?? undefined} onDone={(off) => done(off, t('coresGo'))} />)
+      // sample names (backend down) aren't codes, so backgroundValue sends none of them
+      if (p.current.notPassed.length) await save('background', backgroundValue(progName, sem, p.current.notPassed, liveCores, opts))
     } else await say(t('coresNone'))
+    /* claims after background: they depend on the plan goal and the programme, and a goals or programme change drops
+       them on the server. GAP: the riff asks no self-rated levels (its test-out is sample-only), so none are sent. */
+    await save('claims', { levels: {} })
 
     /* grades: optional, never on the pass */
     await say(t('gradesAsk'))
@@ -490,7 +528,9 @@ export default function Flow() {
           </>
         ))
       } else {
-        if (draftId.current) void skipCheck(draftId.current).catch(() => undefined)
+        await saving.current
+        if (draftId.current) await skipCheck(draftId.current).catch((e) => console.warn('[funda] onboarding check skip failed', e))
+        alive(run)
         await say(t('checkSkipped'))
       }
     }
@@ -501,7 +541,7 @@ export default function Flow() {
       <Time onDone={(h, s, by) => done([h, s, by], `${h} hours a week, ${s} minutes at a time`)} />
     ))
     Object.assign(p.current, { hours, session, learnBy })
-    persist('time', { hours_per_week: hours, session_minutes: session, learn_by: learnBy })
+    await save('time', { hours_per_week: hours, session_minutes: session, learn_by: learnBy })
     if (!quick()) toast.success(t('weekSet', { hours, session }), { duration: 2500 })
     const days = daysFor(hours, session)
     stamp({ days: { kept: 0, target: days } })
@@ -512,7 +552,7 @@ export default function Flow() {
     p.current.voice = await ask<string>((done) => (
       <Voice onHear={() => guide.current?.feel('right')} onDone={(v) => done(v, t('voiceGo'))} />
     ))
-    persist('voice', { voice: p.current.voice })
+    await save('voice', { voice: p.current.voice })
 
     /* their own line, optional */
     await say(t('aboutAsk'))
@@ -532,7 +572,9 @@ export default function Flow() {
     await say(t('finishAsk', { name }))
     await ask<void>((done) => <One label={t('finishGo')} onClick={() => done(undefined, t('finishGo'))} />)
     if (draftId.current) {
-      try { rememberStudent(await finishDraft(draftId.current)) } catch { /* retain the sample reveal when a draft is incomplete or API is offline */ }
+      await saving.current
+      try { rememberStudent(await finishLive(draftId.current)) } catch (e) { console.warn('[funda] onboarding finish: sample reveal kept', e) }
+      alive(run)
     }
     const subject = gap ?? p.current.teach ?? (planGoalOf(p.current) ? goal(planGoalOf(p.current))?.name : null) ?? 'the basics'
     setAt('load')

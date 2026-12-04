@@ -23,14 +23,15 @@ export const PROGRAMMES: Programme[] = [
 ]
 export const programme = (id: string | null) => PROGRAMMES.find((p) => p.id === id) ?? null
 
+/** Ids are the backend's goal ids (GET /api/onboarding/options `goals[].id`); Flow checks them against the live list before sending. */
 export interface Goal { id: string; name: string; /** false: Plux gives guidance but can't plan it yet (sharpen). */ mapped: boolean; short: string }
 export const GOALS: Goal[] = [
-  { id: 'goal_software_engineer', name: 'Software engineer', short: 'software', mapped: true },
-  { id: 'goal_ai_engineer', name: 'AI engineer', short: 'AI', mapped: true },
-  { id: 'goal_quant', name: 'Quant', short: 'quant', mapped: true },
-  { id: 'goal_gate_cs', name: 'GATE CS', short: 'GATE', mapped: true },
-  { id: 'goal_designer', name: 'Designer', short: 'design', mapped: true },
-  { id: 'goal_founder', name: 'Founder', short: 'founding', mapped: true }
+  { id: 'GOAL_SDE', name: 'Software engineer', short: 'software', mapped: true },
+  { id: 'GOAL_AI', name: 'AI engineer', short: 'AI', mapped: true },
+  { id: 'GOAL_QUANT', name: 'Quant', short: 'quant', mapped: true },
+  { id: 'GOAL_GATE_CS', name: 'GATE CS', short: 'GATE', mapped: true },
+  { id: 'GOAL_DESIGNER', name: 'Designer', short: 'design', mapped: true },
+  { id: 'GOAL_FOUNDER', name: 'Founder', short: 'founding', mapped: true }
 ]
 export const NOT_SURE = 'not_sure'
 export const goal = (id: string | null) => GOALS.find((g) => g.id === id) ?? null
@@ -56,12 +57,12 @@ export const pastCores = (prog: string | null, semester: number | null) => (prog
 
 /** The goal's subjects, most relevant first (the contract shows ten). Sample names. */
 export const SUBJECTS: Record<string, string[]> = {
-  goal_software_engineer: ['Data Structures', 'Algorithms', 'Databases', 'Operating Systems', 'Computer Networks', 'Object-Oriented Design', 'Discrete Mathematics', 'System Design'],
-  goal_ai_engineer: ['Probability and Statistics', 'Linear Algebra', 'Machine Learning', 'Data Structures', 'Algorithms', 'Deep Learning', 'Optimisation', 'Databases'],
-  goal_quant: ['Probability and Statistics', 'Expected Value', 'Combinatorics', 'Mental Maths', 'Algorithms', 'Linear Algebra', 'Data Structures'],
-  goal_gate_cs: ['Data Structures', 'Algorithms', 'Operating Systems', 'Databases', 'Computer Networks', 'Theory of Computation', 'Discrete Mathematics', 'Digital Logic'],
-  goal_designer: ['Design Research', 'Interaction Design', 'Usability', 'Prototyping', 'Visual Design', 'Problem Framing'],
-  goal_founder: ['Problem Framing', 'Customer Interviews', 'Metrics', 'Unit Economics', 'Prioritising', 'Pitching']
+  GOAL_SDE: ['Data Structures', 'Algorithms', 'Databases', 'Operating Systems', 'Computer Networks', 'Object-Oriented Design', 'Discrete Mathematics', 'System Design'],
+  GOAL_AI: ['Probability and Statistics', 'Linear Algebra', 'Machine Learning', 'Data Structures', 'Algorithms', 'Deep Learning', 'Optimisation', 'Databases'],
+  GOAL_QUANT: ['Probability and Statistics', 'Expected Value', 'Combinatorics', 'Mental Maths', 'Algorithms', 'Linear Algebra', 'Data Structures'],
+  GOAL_GATE_CS: ['Data Structures', 'Algorithms', 'Operating Systems', 'Databases', 'Computer Networks', 'Theory of Computation', 'Discrete Mathematics', 'Digital Logic'],
+  GOAL_DESIGNER: ['Design Research', 'Interaction Design', 'Usability', 'Prototyping', 'Visual Design', 'Problem Framing'],
+  GOAL_FOUNDER: ['Problem Framing', 'Customer Interviews', 'Metrics', 'Unit Economics', 'Prioritising', 'Pitching']
 }
 
 export const LEARN_BY = [
@@ -269,17 +270,17 @@ const WHO: Record<string, string[]> = {
 }
 const YEAR = ['First-year', 'First-year', 'Second-year', 'Second-year', 'Third-year', 'Third-year', 'Final-year', 'Final-year']
 const HEADING: Record<string, string[]> = {
-  goal_software_engineer: ['writing software for a living', 'shipping real code'],
-  goal_ai_engineer: ['building with AI', 'training models, not just using them'],
-  goal_quant: ['pricing risk for a living', 'thinking in expected value'],
-  goal_gate_cs: ['cracking GATE CS', 'aiming at a top M.Tech seat'],
-  goal_designer: ['designing things people get', 'sweating the details'],
-  goal_founder: ['building something of their own', 'founder in the making']
+  GOAL_SDE: ['writing software for a living', 'shipping real code'],
+  GOAL_AI: ['building with AI', 'training models, not just using them'],
+  GOAL_QUANT: ['pricing risk for a living', 'thinking in expected value'],
+  GOAL_GATE_CS: ['cracking GATE CS', 'aiming at a top M.Tech seat'],
+  GOAL_DESIGNER: ['designing things people get', 'sweating the details'],
+  GOAL_FOUNDER: ['building something of their own', 'founder in the making']
 }
 const STYLE: Record<string, string> = { short_video: 'learns in short clips', reading: 'reads the docs', practice: 'learns by doing' }
 
 /** "Mech, then software." The switch is the interesting part, so name it. */
-const switching = (p: Profile) => p.programme === 'me' && ['goal_software_engineer', 'goal_ai_engineer'].includes(planGoalOf(p) ?? '')
+const switching = (p: Profile) => p.programme === 'me' && ['GOAL_SDE', 'GOAL_AI'].includes(planGoalOf(p) ?? '')
 
 /**
  * The pass's own lines, written from what the student chose to share: programme, semester, goals, what they'd teach, how they

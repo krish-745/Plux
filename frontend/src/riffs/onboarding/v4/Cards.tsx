@@ -106,16 +106,17 @@ export function Background({ onDone }: { onDone: (programme: string, semester: n
   )
 }
 
-export function Cores({ programme, semester, onDone }: { programme: string; semester: number; onDone: (notPassed: string[]) => void }) {
-  const all = pastCores(programme, semester)
+/** `cores`: the live past_cores (code and name). Given, onDone returns the unticked CODES; otherwise sample names. */
+export function Cores({ programme, semester, cores, onDone }: { programme: string; semester: number; cores?: { code: string; name: string }[]; onDone: (notPassed: string[]) => void }) {
+  const all = cores ?? pastCores(programme, semester).map((name) => ({ code: name, name }))
   const [off, setOff] = useState<string[]>([])
   return (
     <Card label="Earlier core courses">
       <div className="v2-opts">
-        {all.map((c, n) => (
+        {all.map(({ code: c, name }, n) => (
           <Pick key={c} n={Math.min(n, 8)} className="v2-tick" on={!off.includes(c)} onClick={() => setOff((o) => (o.includes(c) ? o.filter((x) => x !== c) : [...o, c]))}>
             <Icon name={off.includes(c) ? 'close' : 'check'} size={14} />
-            {c}
+            {name}
           </Pick>
         ))}
       </div>
