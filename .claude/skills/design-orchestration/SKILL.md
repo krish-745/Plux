@@ -14,6 +14,16 @@ You own the outcome. You write the frontend code (or brief Claude lanes that do)
 - **Subagents, forks and lanes run only when the user hasn't said no.** "Do not run any subagents right now" holds until they lift it. When they say it, stop any running one at once and do the work yourself.
 - Every session and lane runs with `autoCompactWindow: 300000`. Check that a lane's status bar shows /300K.
 
+### Always on, on every build, without being asked
+
+These run on every screen, part or flow this skill builds. The user never has to name them.
+
+- **UI:** `design` + `references/taste.md` + the craft floor before the first edit, `ui-craft` for every number (type, spacing, durations, hit areas), the design system's parts (`ui-sdk` behaviour, glass kit and `.pill` look). Desktop only.
+- **UX:** the `design` checklist per screen (the student can act here, objects not chat, visible and reversible changes, think before reveal, every state, quiet by default). `ui-review` before calling it done.
+- **Copy:** `copy-voice` on every string a student sees: buttons, empty states, errors, Plux's lines, tool rows, toasts. Its bar comes from the reference learning app (tiny literal states, the student's own numbers, no guilt). Run `scripts/copy-lint.py` on the strings, and score them blind with `fresh-eyes` for a new flow. Judge-facing copy also gets `/humanizer`.
+- **Motion:** `animate` or `choreograph` for anything that moves, `review-animations` once it moves.
+- **Icons:** `draw-icons` into the Plux set for any icon the set lacks.
+
 ## 1. Name the kind of work
 
 Decide which one this is, out loud, in one line to the user:
@@ -78,7 +88,7 @@ Load a skill by reading its `SKILL.md` when its moment comes; don't load them al
 | Choosing or composing controls and behaviour | `ui-sdk` (behaviour), the glass kit and `.pill` (look) |
 | Two or three directions to pick from | `prototype` (variants behind a picker) |
 | A missing icon | `draw-icons`, into the Plux set (`frontend/icons.yaml`); never a stand-in |
-| Any string a student sees | `copy-voice`, then `/humanizer` for judge-facing copy |
+| Any string a student sees | `copy-voice` (always on, see section 0), then `/humanizer` for judge-facing copy |
 | One element's motion | `animate`; several elements together: `choreograph`; polish and component feel: `emil-design-eng`, `make-interfaces-feel-better` |
 | A tuned animation pasted from Motion Token Lab | `motion-tokens` |
 | Motion is done | `review-animations`, then `animation-performance` if anything drops frames |
