@@ -62,6 +62,19 @@ def test_items_keyed_and_tagged():
             assert abs(sum(t["w"] for t in it["tests"]) - 1.0) < 1e-6, it["id"]
 
 
+PLACEHOLDER = re.compile(r"a\*b|\(a ?\* ?b\)|parameteri[sz]ed check|with a=\d+, b=\d+", re.I)
+
+
+def test_items_are_real_physics_not_placeholders():
+    """Caught on 4 Dec: a lane shipped 135 items of the form 'q=(a*b)/c with a=7, b=4'."""
+    for f in glob.glob(str(HERE / "items/*/out.jsonl")):
+        items = jsonl(f)
+        bad = [it["id"] for it in items if PLACEHOLDER.search(it["question_text"])]
+        assert not bad, (f, bad[:5])
+        units = sum(1 for it in items if re.search(r"\b(mm|m|s|min|N|kN|MPa|GPa|K|°C|W|kW|J|kJ|Hz|V|mV|Ω|ohm|kg|%)\b", it["question_text"]))
+        assert not items or units / len(items) >= 0.3, (f, "at least 30% of stems should carry physical units")
+
+
 def test_item_ids_unique():
     seen = set()
     for f in glob.glob(str(HERE / "items/*/out.jsonl")):
