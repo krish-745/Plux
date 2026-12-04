@@ -615,6 +615,7 @@ class _Run:
         self.planner = True
         if "semester" in new:  # prerequisites must be taught in the same or an earlier semester: re-check both ways
             self.moves.append({"course": op.id, "from": row["semester"], "to": new["semester"]})
+            self._warn_load(op.id, new["semester"])
             # what this course needs: requires leaving its own skills
             for r in self.all("""SELECT e.src FROM kg_edges e JOIN kg_skills s ON s.id = e.src
                                  WHERE e.type = 'requires' AND s.course_id = %s""", (op.id,)):
@@ -627,6 +628,30 @@ class _Run:
                                                 AND n.kind = 'topic' WHERE t.dst = %s AND t.type = 'part_of'))""",
                               (op.id, op.id)):
                 self.requires_src.add(r["src"])
+
+    def _warn_load(self, cid: str, sem: int) -> None:
+        """A move can make every student's plan for that semester impossible: warn when the semester's weekly contact
+        hours (L + T + P of its Core courses, this one included) pass the ordinance cap, so the page says so before
+        Apply and not after minutes of failed re-plans."""
+        from experiments.prototype_1_3 import ordinance
+
+        mine = self.one("SELECT programmes FROM kg_courses WHERE id = %s", (cid,))["programmes"] or []
+
+        def hours(ltpc: str | None) -> int:
+            try:
+                return sum(int(x) for x in (ltpc or "").split("-")[:3])
+            except ValueError:
+                return 0
+
+        total = 0  # per programme (a student sees one programme's courses): the heaviest one counts
+        for prog in mine:
+            rows = self.all("SELECT ltpc FROM kg_courses WHERE semester = %s AND course_type = 'Core' "
+                            "AND %s = ANY(programmes)", (sem, prog))
+            total = max(total, sum(hours(r["ltpc"]) for r in rows))
+        if total > ordinance.MAX_CONTACT_HOURS_PER_SEM:
+            self.warnings.append(f"Semester {sem} would have {total} contact hours a week with {cid}; the cap is "
+                                 f"{ordinance.MAX_CONTACT_HOURS_PER_SEM:g}. Students' plans for that semester are likely "
+                                 "to fail to re-plan (the old plan stays), and Apply can take several minutes.")
 
     def requires(self, op: Requires) -> None:
         s = self.node(op.skill)
@@ -1493,7 +1518,7 @@ def _log_edit(change_id: int, title: str, what: str, status: str, follow_up: dic
     """T256: every apply and undo from the admin console leaves a row in the admin edit log (p1_admin_edits). Source
     'course-changes' keeps reset from trying to restore it: reset undoes the change sets themselves."""
     try:
-        rp = [{"student": sid, "status": r.get("status"), "version": r.get("version")}
+        rp = [{"student": sid, "status": r.get("status"), "version": r.get("version"), **({"error": r["error"]} if r.get("error") else {})}
               for sid, r in ((follow_up or {}).get("replans") or {}).items() if isinstance(r, dict)][:300]
         with db.cursor() as cur:
             cur.execute("INSERT INTO p1_admin_edits (source, kind, target, what, before, after, replans, status, message) "
