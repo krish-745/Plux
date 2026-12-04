@@ -1267,6 +1267,362 @@
     }
    }
   },
+  "/api/onboarding/{draft_id}/teachable": {
+   "get": {
+    "tags": [
+     "onboarding"
+    ],
+    "summary": "Get Teachable",
+    "operationId": "get_teachable_api_onboarding__draft_id__teachable_get",
+    "parameters": [
+     {
+      "name": "draft_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Draft Id"
+      }
+     },
+     {
+      "name": "programme",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Programme"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Get Teachable Api Onboarding  Draft Id  Teachable Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/onboarding/{draft_id}/teach": {
+   "post": {
+    "tags": [
+     "onboarding"
+    ],
+    "summary": "Save Teach",
+    "operationId": "save_teach_api_onboarding__draft_id__teach_post",
+    "parameters": [
+     {
+      "name": "draft_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Draft Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Teach"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Save Teach Api Onboarding  Draft Id  Teach Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/onboarding/{draft_id}/testout/next": {
+   "post": {
+    "tags": [
+     "onboarding"
+    ],
+    "summary": "Testout Next",
+    "operationId": "testout_next_api_onboarding__draft_id__testout_next_post",
+    "parameters": [
+     {
+      "name": "draft_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Draft Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Testout Next Api Onboarding  Draft Id  Testout Next Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/onboarding/{draft_id}/testout/answer": {
+   "post": {
+    "tags": [
+     "onboarding"
+    ],
+    "summary": "Testout Answer",
+    "operationId": "testout_answer_api_onboarding__draft_id__testout_answer_post",
+    "parameters": [
+     {
+      "name": "draft_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Draft Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/prototype__api__onboarding__CheckAnswer"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Testout Answer Api Onboarding  Draft Id  Testout Answer Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/onboarding/{draft_id}/claims/auto": {
+   "post": {
+    "tags": [
+     "onboarding"
+    ],
+    "summary": "Claims Auto",
+    "description": "The chat never shows the claims list. The strength stands in for it: \"comfortable\" when the test-out went well\n(or wasn't taken), \"a little\" when it didn't, and only when the strength is one of the goal's subjects. Saved\nthrough the claims step's own validation, so the check that follows starts from it.",
+    "operationId": "claims_auto_api_onboarding__draft_id__claims_auto_post",
+    "parameters": [
+     {
+      "name": "draft_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Draft Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Claims Auto Api Onboarding  Draft Id  Claims Auto Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/onboarding/{draft_id}/about": {
+   "post": {
+    "tags": [
+     "onboarding"
+    ],
+    "summary": "Save About",
+    "operationId": "save_about_api_onboarding__draft_id__about_post",
+    "parameters": [
+     {
+      "name": "draft_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Draft Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/About"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Save About Api Onboarding  Draft Id  About Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/onboarding/{draft_id}/describe": {
+   "post": {
+    "tags": [
+     "onboarding"
+    ],
+    "summary": "Describe",
+    "description": "The pass's intro and up to three tags. Model-written (the onboard_fill call type, through LiteLLM) when the\nmodel is on, checked in code (lengths, no grades), else the code version.",
+    "operationId": "describe_api_onboarding__draft_id__describe_post",
+    "parameters": [
+     {
+      "name": "draft_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Draft Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "additionalProperties": true,
+         "title": "Response Describe Api Onboarding  Draft Id  Describe Post"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/students/{sid}/outside/{skill}/check": {
    "post": {
     "summary": "Start Check",
@@ -10909,6 +11265,18 @@
  },
  "components": {
   "schemas": {
+   "About": {
+    "properties": {
+     "text": {
+      "type": "string",
+      "maxLength": 120,
+      "title": "Text",
+      "default": ""
+     }
+    },
+    "type": "object",
+    "title": "About"
+   },
    "AcademicRecordRow": {
     "properties": {
      "term": {
@@ -14067,6 +14435,24 @@
      "end_minute"
     ],
     "title": "StudentTimeSlot"
+   },
+   "Teach": {
+    "properties": {
+     "code": {
+      "anyOf": [
+       {
+        "type": "string",
+        "maxLength": 20
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Code"
+     }
+    },
+    "type": "object",
+    "title": "Teach"
    },
    "ThreadClose": {
     "properties": {
