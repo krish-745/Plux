@@ -2,6 +2,7 @@
 
     python3 seed/rules/check.py            # fails on any broken row; lists rows still waiting for a person
     python3 seed/rules/check.py --release  # also fails while any row has no verified_by (DQ-06)
+    python3 seed/rules/check.py --evidence # also writes dq_evidence.json for evals/data_quality.py
 
 Standard library only, so the planner, the loader and CI can all run it.
 """
@@ -289,7 +290,55 @@ waiting_syllabi: list[int] = []
 waiting_online: list[int] = []
 
 
+RULE_FILES = ("course_columns.jsonl", "course_prereq.jsonl", "core_syllabus.jsonl", "elective_syllabus.jsonl",
+              "minor.jsonl", "open_elective.jsonl", "rule.jsonl")
+
+
+def evidence(here: Path = HERE) -> dict:
+    """Counts the DQ suite can read: one block per check tech-3 owns or shares (DQ-02 to 06, 10, 13, 14)."""
+    sys.path.insert(0, str(here))
+    import course_prereq  # noqa: PLC0415  stdlib only
+
+    columns = load("course_columns.jsonl", here)
+    prereq = load("course_prereq.jsonl", here)
+    with (here / "course_code_map.csv").open(encoding="utf-8", newline="") as f:
+        mapping = list(csv.DictReader(f))
+    with (here / "reconcile.csv").open(encoding="utf-8", newline="") as f:
+        diffs = list(csv.DictReader(f))
+    with (here / "sources.csv").open(encoding="utf-8", newline="") as f:
+        sources = {r["source_key"]: r for r in csv.DictReader(f)}
+    files = {name: load(name, here) for name in RULE_FILES}
+
+    def resolves(row):
+        src = row.get("source") or row.get("clause_ref") or {}
+        keys = [src] if isinstance(src, str) else src if isinstance(src, list) else [src.get("source") or src.get("rule_id")]
+        return bool(keys) and all(k in sources or k in rule_ids for k in keys)
+
+    rule_ids = {r["rule_id"] for r in files["rule.jsonl"]}
+
+    return {
+        "code_map": {"graph_courses": len(mapping), "matched": sum(r["status"] in ("matched", "paired") for r in mapping),
+                     "paired": sum(r["status"] == "paired" for r in mapping)},
+        "prerequisites": course_prereq.check(prereq, columns),
+        "reconcile": {"compared": sum(r["status"] in ("matched", "paired") for r in mapping),
+                      "differences": {f: sum(d["field"] == f for d in diffs) for f in ("title", "semester", "credits")}},
+        "verified": {name: {"rows": len(rows), "verified_by": sum(bool(r.get("verified_by")) for r in rows)}
+                     for name, rows in files.items()},
+        "course_fields": {"rows": len(columns), "mode_stated": sum(r.get("mode") not in (None, NP) for r in columns),
+                          "mode_not_published": sum(r.get("mode") == NP for r in columns)},
+        "as_of": {name: sum(bool(r.get("as_of")) for r in rows) for name, rows in files.items()},
+        "provenance": {
+            "sources": len(sources),
+            "sources_with_locator_licence_as_of": sum(bool(r.get("locator") and r.get("licence") and r.get("as_of"))
+                                                      for r in sources.values()),
+            "rows_with_resolving_source": {name: sum(resolves(r) for r in rows) for name, rows in files.items()},
+        },
+    }
+
+
 def main() -> int:
+    if "--evidence" in sys.argv:
+        (HERE / "dq_evidence.json").write_text(json.dumps(evidence(), indent=1, sort_keys=True) + "\n", encoding="utf-8")
     errors, waiting = check("--release" in sys.argv)
     for e in errors:
         print("FAIL", e)
