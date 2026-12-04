@@ -16,6 +16,7 @@ BASE_WEIGHTS = {
     "active_exercise": 1.8,
     "tma_project": 3.3,
     "final_exam": 5.0,
+    "board_practice": 0.3,  # X5: a correct tap on a Board question; the lightest signal, never proof
 }
 GAMMA_ATTEMPTS = 0.15
 GAMMA_TIME = 0.10

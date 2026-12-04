@@ -185,7 +185,7 @@ class P1Store(Store):
 
     def append_event(self, e):
         if (engine_settings.ACTIVE["proof_rule"] == "trusted_fast_elo" and e.proof is None
-                and e.item_id and e.signal_type != "module_completion"):
+                and e.item_id and e.signal_type not in ("module_completion", "board_practice")):
             e = e.model_copy(update={"proof": self._assessment_proof(e)})
         e, prev, new = super().append_event(e)
         if self._held(e.student_id):  # a held answer must not move beliefs; rebuild so the next answer builds on that
@@ -472,6 +472,20 @@ class World:
                 return {"changed": False, "version": self.latest(sid)[0], "triggers": ["PLAN_INVALID"],
                         "delta": None, "invalid": str(e)}
             return _plain(out)
+
+    def submit_board_tap(self, sid: str, micro: str, item_id: str, correct: bool) -> dict:
+        """X5: one graded tap on a Board `ask` beat is a light practice signal (`board_practice`, the smallest weight).
+        Only a correct tap is recorded; a wrong one writes nothing, so it can never lower mastery. No re-plan: it
+        never proves a topic, so it changes no plan."""
+        if not correct:
+            return {"recorded": False}
+        with self.lock:
+            now = self._at(sid)
+            ev = self._event(sid, micro, {"id": item_id}, 100.0, 1, 0.0, now)
+            ev = ev.model_copy(update={"signal_type": "board_practice"})
+            _, prev, new = self.store.append_event(ev)
+            return {"recorded": True, "score_before": round(prev.predicted_mean, 4),
+                    "score_after": round(new.predicted_mean, 4), "proven": new.proficiency_demonstrated}
 
     def submit_block(self, sid: str, micro: str, graded: list[dict]) -> dict:
         """graded: [{item, correct: bool, attempts, minutes}] for one topic. One re-plan for the block."""

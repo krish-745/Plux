@@ -271,6 +271,17 @@ def project_state_at(state: SkillKTState, current_days: float, calib: Calibratio
     return state
 
 
+def practice_nudge(state: SkillKTState, w: float) -> SkillKTState:
+    """X5: a correct Board tap adds a little to the score (alpha) and nothing else. Mastery, the run, the passed items,
+    the Elo score, the misses and the proof flags are untouched, so a tap can raise the score but never prove a topic
+    and never lower anything. A wrong tap is not recorded at all, so it never reaches here."""
+    s = state.model_copy(deep=True)
+    s.alpha += w
+    s.predicted_mean = s.alpha / (s.alpha + s.beta)
+    s.lcb_25 = beta_ppf(0.25, s.alpha, s.beta)
+    return s
+
+
 def mark_completed(state: SkillKTState, t_days: float) -> SkillKTState:
     """A module finished without assessment: completed, never mastered by itself."""
     s = state.model_copy(deep=True)

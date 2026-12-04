@@ -677,6 +677,23 @@ def goals() -> list[dict]:
     return [goal_graphs.plan_scope(kg, gid) for gid in kg.goals]
 
 
+class BoardTap(BaseModel):
+    skill: str = Field(max_length=200)
+    item: str = Field(max_length=200)
+    correct: bool
+
+
+@app.post("/api/students/{sid}/board-tap")
+def board_tap(sid: str, body: BoardTap) -> dict:
+    """X5: a graded tap on a Board `ask` beat. A correct one adds a light practice signal for the skill; a wrong one
+    records nothing. It never proves a skill and never lowers mastery."""
+    w = world()
+    _sid(sid)
+    if body.skill not in w.kg.micro:
+        raise HTTPException(404, f"unknown skill {body.skill}")
+    return w.submit_board_tap(sid, body.skill, body.item, body.correct)
+
+
 @app.get("/api/students/{sid}/mock")
 def mock_test(sid: str) -> dict:
     """PS 2.4: a timed mock test across this week's topics (mock.py)."""
