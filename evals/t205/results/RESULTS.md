@@ -76,3 +76,10 @@ This is a forecast from the tests above. No Android photo has been scored.
 The fixes listed above target the risky rows: a second read for sideways pages, and a retake check for blurry and small photos.
 
 **To measure it:** print a made-up transcript from `make_fakes.py` and photograph it on one or two Android phones. Take 5 or 6 shots: normal, portrait, dim light and forwarded through WhatsApp. Then score them with `score.py`. That costs about $0.06.
+
+## The image call is always tried first (4 Dec)
+The reader no longer asks LiteLLM whether the model supports vision. That flag depends on the model name. It is false or missing for 63 of 267 GPT-5 entries in LiteLLM 1.109.1, among them `azure/eu/gpt-5`, `openrouter/...` and every custom Azure deployment name, although those models read images.
+
+Now the image call is always tried first. If it fails, the reader falls back: a clean PDF is read as text, anything else goes to typing. A 400 that says the model can't take images is remembered for the life of the process, so later uploads skip the failed call; timeouts, rate limits and auth errors aren't remembered. `LLM_SUPPORTS_VISION=0` turns image reading off by hand.
+
+Checked with one real call: `openrouter/openai/gpt-5.6-terra` (LiteLLM's flag says no) read a made-up photo by image, 4 of 4 rows, $0.011.

@@ -16,6 +16,12 @@ from prototype.api import transcript_read as tr  # noqa: E402
 CAT = tr.load_catalogue()
 
 
+@pytest.fixture(autouse=True)
+def _fresh_vision(monkeypatch):
+    monkeypatch.setattr(tr, "_VISION_REFUSED", False)
+    monkeypatch.delenv("LLM_SUPPORTS_VISION", raising=False)
+
+
 def _photo() -> bytes:
     buf = io.BytesIO()
     Image.new("RGB", (3000, 2000), "white").save(buf, "JPEG")
@@ -90,11 +96,56 @@ def test_photo_shrunk_to_1500():
     assert Image.open(io.BytesIO(jpeg)).width == tr.PHOTO_WIDTH
 
 
-def test_supports_vision_sees_through_openrouter(monkeypatch):
-    monkeypatch.delenv("LLM_SUPPORTS_VISION", raising=False)
-    assert tr.supports_vision("openrouter/openai/gpt-5.6-terra")
+@pytest.mark.parametrize("model", ["azure/eval-deployment", "azure/eu/gpt-5", "openrouter/openai/gpt-5.6-terra"])
+def test_image_call_is_tried_whatever_litellm_flags(monkeypatch, model):
+    import litellm
+
+    assert not litellm.supports_vision(model=model)  # LiteLLM's flag says no for these names
+    monkeypatch.setenv("LLM_MODEL", model)
+    completion, calls = _fake_completion(ROWS[:1])
+    monkeypatch.setattr(litellm, "completion", completion)  # the real call path, no completion= override
+    r = tr.read_transcript(_photo(), "image/jpeg")
+    assert r.route == "vision" and len(calls) == 1
+
+
+class _ImageRefused(Exception):
+    status_code = 400
+
+
+def test_image_refusal_falls_back_and_is_remembered(monkeypatch):
+    monkeypatch.setenv("LLM_MODEL", "azure/text-only-deployment")
+    calls = []
+
+    def refuse(**kw):
+        calls.append(kw)
+        raise _ImageRefused("Invalid content type. image_url is only supported by certain models.")
+    pdf = _text_pdf(["Semester I", "CS101 Introduction to Programming 4 A Pass"])
+    first = tr.read_transcript(pdf, "application/pdf", completion=refuse)
+    assert first.route == "pdf_text" and [x.course_code for x in first.rows] == ["CS101"]
+    assert tr.vision_switched_off() and len(calls) == 1
+    photo = tr.read_transcript(_photo(), "image/jpeg", completion=refuse)
+    assert photo.route == "type" and len(calls) == 1  # no second failed call
+
+
+def test_passing_errors_fall_back_but_are_not_remembered(monkeypatch):
+    monkeypatch.setenv("LLM_MODEL", "openai/gpt-5.6-terra")
+    calls = []
+
+    def flaky(**kw):
+        calls.append(kw)
+        raise TimeoutError("image upload timed out")  # mentions image, but it is not a 400
+    assert tr.read_transcript(_photo(), "image/jpeg", completion=flaky).route == "type"
+    assert not tr.vision_switched_off()
+    tr.read_transcript(_photo(), "image/jpeg", completion=flaky)
+    assert len(calls) == 2
+
+
+def test_manual_switch_never_calls_the_model(monkeypatch):
+    monkeypatch.setenv("LLM_MODEL", "openai/gpt-5.6-terra")
     monkeypatch.setenv("LLM_SUPPORTS_VISION", "0")
-    assert not tr.supports_vision("openrouter/openai/gpt-5.6-terra")
+    completion, calls = _fake_completion(ROWS)
+    assert tr.read_transcript(_photo(), "image/jpeg", completion=completion).route == "type"
+    assert calls == []
 
 
 def test_text_only_model_reads_clean_pdf_locally(monkeypatch):

@@ -12,6 +12,7 @@ import base64
 import csv
 import io
 import json
+import logging
 import os
 import re
 import time
@@ -21,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 os.environ.setdefault("LITELLM_LOCAL_MODEL_COST_MAP", "True")
+log = logging.getLogger("funda.transcript")
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOGUE = ROOT / "seed" / "course.csv"
@@ -247,24 +249,25 @@ def model_name() -> str | None:
     return os.environ.get("LLM_MODEL") or None
 
 
-def supports_vision(model: str | None) -> bool:
-    override = os.environ.get("LLM_SUPPORTS_VISION", "").lower()
-    if override in ("1", "true", "yes"):
-        return True
-    if override in ("0", "false", "no") or not model:
-        return False
-    import litellm
+# Set once the configured model refuses image input (a 400 about images). Later uploads skip straight to the
+# fallbacks. Timeouts, rate limits and auth errors never set it. A restart clears it.
+_VISION_REFUSED = False
+_REFUSAL_WORDS = ("image", "vision", "multimodal", "multi-modal")
 
-    names = [model]
-    if model.startswith("openrouter/"):
-        names.append(model.removeprefix("openrouter/"))  # LiteLLM's map knows the underlying model, not the route
-    for name in names:
-        try:
-            if litellm.supports_vision(model=name):
-                return True
-        except Exception:  # noqa: BLE001, S112 - unknown model name, try the next
-            continue
-    return False
+
+def vision_switched_off() -> bool:
+    """Only the manual switch (LLM_SUPPORTS_VISION=0) or a remembered refusal turns the image call off.
+
+    LiteLLM's supports_vision flag is not consulted: it depends on the model name and is missing for many routes
+    and Azure deployment names whose models do read images.
+    """
+    return _VISION_REFUSED or os.environ.get("LLM_SUPPORTS_VISION", "").lower() in ("0", "false", "no")
+
+
+def _is_image_refusal(exc: Exception) -> bool:
+    status = getattr(exc, "status_code", None)
+    bad_request = status == 400 or type(exc).__name__ in ("BadRequestError", "UnsupportedParamsError")
+    return bad_request and any(w in str(exc).lower() for w in _REFUSAL_WORDS)
 
 
 def read_page(
@@ -337,7 +340,8 @@ def read_transcript(data: bytes, mime: str | None = None, *, current_semester: i
         return ReadResult(route=route, rows=rows, terms_found=found, missing_terms=missing, message=message,
                           seconds=round(time.monotonic() - t0, 2), **extra)
 
-    if model and (completion is not None or supports_vision(model)):
+    global _VISION_REFUSED
+    if model and not vision_switched_off():
         try:
             pages = to_images(data, mime)
             raw, pt, ct, cost = [], 0, 0, 0.0
@@ -352,10 +356,13 @@ def read_transcript(data: bytes, mime: str | None = None, *, current_semester: i
                 return result
         except Exception as exc:  # noqa: BLE001 - any model or image failure falls back below
             failure = type(exc).__name__
+            if _is_image_refusal(exc):
+                _VISION_REFUSED = True
+                log.warning("transcript: the model refused image input; reading PDFs as text from now on")
         else:
             failure = "no rows read"
     else:
-        failure = "model can't read images" if model else "no model configured"
+        failure = "image reading is off" if model else "no model configured"
 
     if is_pdf:
         try:
