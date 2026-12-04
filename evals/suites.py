@@ -123,7 +123,6 @@ def label_agreement(**_) -> dict:
 
 
 def metamorphic(*, detailed=False, **_) -> dict:
-def metamorphic(*, detailed=False, **_) -> dict:
     """R-050: each lever moves the plan the right way, on every dev student (about 7 minutes)."""
     from evals.metamorphic.run import run, run_suite
 
