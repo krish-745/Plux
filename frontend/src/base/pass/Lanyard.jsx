@@ -722,6 +722,8 @@ const Lanyard = ({
   breeze = 0.5,
   interactive = true,
   intro = true,
+  turned,
+  onTurn,
   className = '',
   style
 }) => {
@@ -749,12 +751,20 @@ const Lanyard = ({
     elasticity,
     breeze,
     interactive,
-    intro
+    intro,
+    onTurn,
+    turned
   };
+  const turnRef = useRef(null);
 
   useEffect(() => {
     applyRef.current?.();
   });
+
+  /* Funda: a controlled turn. The page can turn the card to its back (and back again) with the same spin a tap gives. */
+  useEffect(() => {
+    if (typeof turned === 'boolean') turnRef.current?.(turned);
+  }, [turned]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -1185,6 +1195,12 @@ const Lanyard = ({
       }
       sim.turn = sim.turn === 0 ? Math.PI * direction : 0;
       body.angular.addScaledVector(up, FLIP_SPIN * direction);
+      settingsRef.current.onTurn?.(sim.turn !== 0);
+    };
+    turnRef.current = want => {
+      if ((sim.turn !== 0) === want) return;
+      flip(scratch.d.copy(sim.body.position).add(scratch.e.set(0.01, 0, 0)));
+      start();
     };
 
     const onPointerDown = event => {
@@ -1266,11 +1282,13 @@ const Lanyard = ({
 
     applyRef.current = apply;
     resize();
+    if (settingsRef.current.turned) turnRef.current?.(true);
 
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
       applyRef.current = null;
+      turnRef.current = null;
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', onVisibility);

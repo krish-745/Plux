@@ -1,7 +1,7 @@
 /**
  * The splash: streams of light in the Prism riff's manner (visualriffs.dev/prism) rise from the bottom of the screen,
  * from both corners, and curve in to the point where Plux will be. They drain into it, and only then does Plux pop
- * out of the light. Plux emotes; then the liquid glass toast's ripple runs out of Plux and takes the ground with it,
+ * out of the light. Plux emotes; then the design system's ripple (gatherPage) runs out of Plux and takes the ground with it,
  * revealing the hero behind its crest (flow.css). Plux itself lives in Flow (it flies on into the chat), so this draws only the light.
  * A click or a key skips it.
  *
@@ -63,7 +63,6 @@ export default function Splash({ phase, onSkip, onReady }: { phase: SplashPhase;
         {tones && <Beam near={tones.near} far={tones.far} ember={tones.ember} point={CORE} phase={phase} onReady={onReady} />}
       </div>
       <div className="v2-splash-core" />
-      <div className="v2-ripple" />
     </div>
   )
 }

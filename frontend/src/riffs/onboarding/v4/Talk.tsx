@@ -18,7 +18,7 @@ import { forwardRef, useCallback, useEffect, useLayoutEffect, useRef, useState, 
 import { AssistantRuntimeProvider, ComposerPrimitive, MessagePrimitive, ThreadPrimitive, useExternalStoreRuntime, type FeedbackAdapter, type ThreadMessageLike } from '@assistant-ui/react'
 import Icon from '@/base/Icon'
 import { GlassButton } from '@/base/glass'
-import { MORPH_MS, OUT_MS, ReplyActions, RevealedPart, SendKey, ToolCall, ToolGroup, TypingDots, UserMessage } from '@/base/chat'
+import { EditComposer, MORPH_MS, OUT_MS, ReplyActions, RevealedPart, SendKey, ToolCall, ToolGroup, TypingDots, UserMessage } from '@/base/chat'
 import '@/base/chat/chat.css'
 
 export interface Msg {
@@ -31,6 +31,8 @@ export interface Msg {
   tool?: { name: string; args: Record<string, unknown>; result?: unknown }
   /** When it was said (ms). */
   at?: number
+  /** The student's answer to step n of the script: Edit on it rewinds there. */
+  step?: number
 }
 
 export interface Composer {
@@ -41,7 +43,7 @@ export interface Composer {
   onSend: (text: string) => void
 }
 
-export default function Talk({ mode, hero, heroNote, msgs, typing, composer, renderCard, aside, tail }: {
+export default function Talk({ mode, hero, heroNote, msgs, typing, composer, renderCard, aside, tail, onEdit }: {
   mode: 'hero' | 'split'
   /** Plux's opening line, shown big while in hero mode. */
   hero: string
@@ -54,6 +56,8 @@ export default function Talk({ mode, hero, heroNote, msgs, typing, composer, ren
   aside?: ReactNode
   /** Drawn after the last message: the loader. */
   tail?: ReactNode
+  /** Edit on an answer: rewinds the script to it with the new words. Absent while a check or the loader runs. */
+  onEdit?: (id: string, text: string) => void
 }) {
   const [text, setText] = useState('')
   /* The hero line types first; the prompt bar and suggestions wait for it. */
@@ -98,7 +102,15 @@ export default function Talk({ mode, hero, heroNote, msgs, typing, composer, ren
     onNew: async (m) => {
       const t = m.content.map((c) => (c.type === 'text' ? c.text : '')).join('').trim()
       if (t && !composer.off) composer.onSend(t)
-    }
+    },
+    onEdit: onEdit
+      ? async (m) => {
+          const t = m.content.map((c) => (c.type === 'text' ? c.text : '')).join('').trim()
+          const at = m.parentId ? said.findIndex((x) => x.id === m.parentId) + 1 : 0
+          const target = said.slice(at).find((x) => x.from === 'me')
+          if (t && target) onEdit(target.id, t)
+        }
+      : undefined
   })
 
   useEffect(() => {
@@ -164,7 +176,7 @@ export default function Talk({ mode, hero, heroNote, msgs, typing, composer, ren
           <AssistantRuntimeProvider runtime={runtime}>
             <ThreadPrimitive.Root className="cht v3-thread">
               <ThreadPrimitive.Viewport className="cht-log" aria-label="Conversation with Plux">
-                <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage }} />
+                <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage, UserEditComposer: EditComposer }} />
                 {tail}
                 <TypingDots show={typing} />
               </ThreadPrimitive.Viewport>

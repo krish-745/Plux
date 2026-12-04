@@ -49,7 +49,7 @@ export function anchorOf(p: Part) {
   return { x: p.x, y: p.y }
 }
 
-export default function SceneView({ parts, shown, marked, lit, taps, onTap, labels, title, pencil }: {
+export default function SceneView({ parts, shown, marked, lit, taps, onTap, labels, title, pencil, onAsk }: {
   parts: Part[]
   /** Parts drawn so far. Anything not listed stays off the board. */
   shown: Set<string>
@@ -62,6 +62,9 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
   title: string
   /** The original Board's pencil, where it is drawing now. */
   pencil?: { x: number; y: number } | null
+  /** 04b §A.5: when set, every drawn part is a button that asks Plux about itself ("what is this?"). Off while the
+   *  student is answering, so a question never gives the answer away. */
+  onAsk?: (id: string) => void
 }) {
   const [hot, setHot] = useState('')
   const open = new Map(taps.map((t) => [t.id, t]))
@@ -91,12 +94,16 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
         const t = tapOf.get(p.id)
         const cls = cx('sb-part', `sb-${p.t}`, { on, mark: marked.has(p.id), lit: lit.has(p.id), tap: !!t && p.t !== 'slot', hot: !!t && hot === t.id })
         const label = labels?.[p.id] ?? ('label' in p ? p.label : '')
+        /* Ask about a drawn part: a real button for the keyboard too, named for what it asks. */
+        const ask = onAsk && !t && p.t !== 'slot' && p.t !== 'edge' && label
+          ? { role: 'button', tabIndex: 0, 'aria-label': `Ask about ${label}`, 'data-ask': '', onClick: () => onAsk(p.id), onKeyDown: (e: { key: string; preventDefault: () => void }) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), onAsk(p.id)) }
+          : {}
         switch (p.t) {
           case 'edge':
             return on ? <path key={p.id} className={cx(cls, 'ink')} d={edge(p, { x: p.x2, y: p.y2 })} pathLength={1} style={delay(p.id)} /> : null
           case 'node':
             return on ? (
-              <g key={p.id} className={cls} style={delay(p.id)}>
+              <g key={p.id} className={cls} style={delay(p.id)} {...ask}>
                 <path className="ink" d={wobble(p.x, p.y, R, p.x / 7 + p.y)} pathLength={1} />
                 <text className="write-in" x={p.x} y={p.y + 10}>{label}</text>
               </g>
@@ -125,7 +132,7 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
           }
           case 'bar':
             return on ? (
-              <g key={p.id} className={cls} style={delay(p.id)} {...tapProps(p.id)}>
+              <g key={p.id} className={cls} style={delay(p.id)} {...tapProps(p.id)} {...ask}>
                 {/* As an answer, the bar's whole row is the target, so a narrow bar is still easy to hit. */}
                 {tapOf.has(p.id) && <rect className="hit" x={0} y={p.y - 8} width={W} height={p.h + 16} />}
                 <rect {...ink(p.id)} x={p.x} y={p.y} width={p.w} height={p.h} rx={10} />
@@ -136,7 +143,7 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
             ) : null
           case 'cell':
             return on ? (
-              <g key={p.id} className={cx(cls, { head: p.head })} style={delay(p.id)} {...tapProps(p.id)}>
+              <g key={p.id} className={cx(cls, { head: p.head })} style={delay(p.id)} {...tapProps(p.id)} {...ask}>
                 <rect {...ink(p.id)} x={p.x + 2} y={p.y + 2} width={p.w - 4} height={p.h - 4} rx={8} />
                 <text className="write-in" x={p.x + p.w / 2} y={p.y + p.h / 2 + 6}>{label}</text>
               </g>
@@ -150,7 +157,7 @@ export default function SceneView({ parts, shown, marked, lit, taps, onTap, labe
             ) : null
           case 'key':
             return on ? (
-              <g key={p.id} className={cx(cls, 'write-in')} style={delay(p.id)}>
+              <g key={p.id} className={cx(cls, 'write-in')} style={delay(p.id)} {...ask}>
                 <path className="ghostline" d={wobble(p.x, p.y, R, 11)} />
                 <text x={p.x} y={p.y + 10}>{label}</text>
                 <text className="sb-note" x={p.x} y={p.y + R + 26}>{p.note}</text>

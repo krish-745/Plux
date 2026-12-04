@@ -2,7 +2,8 @@
  * The board: one lesson, taught out loud, a beat at a time. The script below is the Vue version's, unchanged in shape:
  * its state lives in one valtio store per board, so the async teaching loop reads pause, speed and side questions live.
  */
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { AssistantRuntimeProvider, ComposerPrimitive, ThreadPrimitive, useAui, useAuiState, useExternalStoreRuntime, type ThreadMessageLike } from '@assistant-ui/react'
 import { proxy } from 'valtio/vanilla'
 import Chapters from './Chapters'
 import Count from './Count'
@@ -14,11 +15,14 @@ import Sky from './Sky'
 import StepPlayer from './StepPlayer'
 import { Transition } from './Transition'
 import { cx } from './cx'
-import { activeSkills, award as prove, journey } from './journey'
+import { activeSkills, award as prove, journey, levelOf } from './journey'
 import { CHAPTERS, EDGES, LADDER, NEW_EDGE, NEW_NODE, NODES, PATH_TO_NEW, SLOTS, type Slot, edgePath, wobble } from './lesson'
 import type { MoodId } from './moods'
 import { useMvp } from '@/mvp/edition'
-import { toast } from '@/base/glass'
+import { GlassBadge, GlassDialog, GlassDialogContent, GlassDialogClose, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle, toast } from '@/base/glass'
+import { SideSheet } from './Sheet'
+import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@ui-sdk/react/progress'
+import { AssistantMessage, CitedText, ContextChips, SendKey, SourceList, ThreadList, UserMessage, type Source, type ThreadInfo } from '@/base/chat'
 import ProvenReveal from '@/mvp/ProvenReveal'
 import { add, log, record } from '@/mvp/log'
 import { evidenceFor, meetsBar, record as recordEvidence } from '@/mvp/evidence'
@@ -28,15 +32,15 @@ import { componentOf, reveal as revealLabels } from '@/scenes/components'
 import SceneView, { anchorOf } from '@/scenes/SceneView'
 import { LEAD_MS, WORD_MS, parseFocus, plain } from '@/scenes/focus'
 import { missStart, stampFor, type Stamp } from '@/scenes/arc'
-import { isCached, loadScene, prewarm, type Generate, type Loaded } from '@/scenes/source'
+import { isCached, loadScene, prewarm, type Generate, type Loaded, type LoadStep } from '@/scenes/source'
 import { STOCK, stockFor } from '@/scenes/stock'
 import { gradeSayBack } from '@/scenes/validate'
-import { isSaved, notebook, saveLine, saveScene } from '@/mvp/notebook'
+import { SOURCES, acceptNotes, declineNotes, draftNotes, isSaved, makeNotes, notebook, notes, saveLine, saveScene } from '@/mvp/notebook'
 import { collect } from '@/mvp/economy'
 import { useTrack } from './store'
 
 type Phase = 'intro' | 'idle' | 'loading' | 'guess' | 'lesson' | 'done'
-type Stage = 'none' | 'ask' | 'ladder' | 'sayback'
+type Stage = 'none' | 'ask' | 'ladder' | 'sayback' | 'catch'
 
 
 function createBoard(mvp = false, showTour = true) {
@@ -95,7 +99,9 @@ function createBoard(mvp = false, showTour = true) {
     byScroll: false,
     pull: 0,
     leaveOpen: false,
-    btw: null as { q: string; a: string } | null,
+    btw: null as { q: string; a: string; about?: string } | null,
+    /* /mvp: the board's side talk (side questions, questions that aren't answers) as assistant-ui messages. */
+    talk: [] as { id: string; role: 'user' | 'assistant'; text: string; at: number; sources?: Source[] }[],
     pointing: null as { x: number; y: number } | null,
     stageBox: { w: 1200, h: 800 },
     earned: 0,
@@ -110,6 +116,10 @@ function createBoard(mvp = false, showTour = true) {
     sVar: false,
     /** LOOP-29: the lesson opens on its own question; a pass skips the teaching. */
     sCheck: false,
+    /* R-223: on an Intermediate+ card Plux stays quiet: it speaks on a miss or when asked. */
+    quiet: false,
+    /* R-224: the one mistake Plux plants for "Catch it?" (an option id), shown on the drawing. */
+    plant: null as { pick: string; label: string } | null,
     sAnswered: false,
     sTries: 0,
     sWalk: -1,
@@ -122,7 +132,9 @@ function createBoard(mvp = false, showTour = true) {
   const face = { current: null as GuideHandle | null }
   const stageEl = { current: null as HTMLElement | null }
   const guideEl = { current: null as HTMLDivElement | null }
-  const inputEl = { current: null as HTMLInputElement | null }
+  const inputEl = { current: null as HTMLInputElement | HTMLTextAreaElement | null }
+  /* /mvp: assistant-ui owns the composer's text; the Board clears it through this once it has taken a line. */
+  const composer = { clear: () => {} }
   const pageEl = { current: null as HTMLElement | null }
   const treeEl = { current: null as SVGSVGElement | null }
   /* Vue's nextTick: run once the DOM has caught up with the store. The component flushes this after each commit. */
@@ -345,6 +357,7 @@ function createBoard(mvp = false, showTour = true) {
     S.btw = null
     S.typing = false
     S.draft = ''
+    composer.clear()
     S.browsing = false
     S.sVar = S.sAnswered = S.sCheck = false
     S.sTries = 0
@@ -367,10 +380,22 @@ function createBoard(mvp = false, showTour = true) {
 
   /** A lesson is being written now (BRD-20). The board names the step at once, and past 600 ms Plux takes the Thinking
    *  pose with "Drawing it out." If writing fails, startScene opens the stock scene with no error in between. */
+  /** BRD-20: the named steps follow the real pipeline: writing, checking every answer, one repair, and the checked
+   *  lesson when the written one still fails (04b §A.6). */
+  const STEP_WORDS: Record<LoadStep, string> = { write: 'Writing this lesson for you', check: 'Checking every answer', repair: 'Fixing what didn’t check out', fallback: 'Opening the lesson checked ahead of time' }
+  function onLoadStep(st: LoadStep) {
+    const w = STEP_WORDS[st]
+    const at = S.loadingSteps.indexOf(w)
+    if (at >= 0) S.loadingAt = at
+    else {
+      S.loadingSteps = [...S.loadingSteps.slice(0, S.loadingAt + 1), w]
+      S.loadingAt = S.loadingSteps.length - 1
+    }
+  }
   function drafting() {
     S.phase = 'loading'
     S.scene = true
-    S.loadingSteps = ['Finding where you left off', 'Writing this lesson for you', 'Setting up the board']
+    S.loadingSteps = ['Finding where you left off', 'Writing this lesson for you']
     S.loadingAt = 1
     S.drawingOut = false
     const t = setTimeout(() => {
@@ -406,11 +431,16 @@ function createBoard(mvp = false, showTour = true) {
     S.sEvidence = []
     S.sResult = null
     S.earned = 0
+    S.plant = null
+    S.quiet = mvp && quietFor(l.scene.card)
     const id = run
     S.phase = 'loading'
     /* BRD-20, R-139: a cached lesson opens in under 300 ms, with one step named and no wait. */
-    S.loadingSteps = l.cached ? ['Opening the lesson written for you'] : ['Finding where you left off', l.origin === 'stock' ? 'Opening a lesson checked ahead of time' : 'Writing this lesson for you', 'Setting up the board']
-    S.loadingAt = 0
+    /* After a live draft the steps it named stay on screen and the list carries on; otherwise name the short path. */
+    const drafted = !l.cached && l.tries > 0 && S.loadingSteps.length > 1
+    const from = drafted ? S.loadingSteps.length : 0
+    S.loadingSteps = l.cached ? ['Opening the lesson written for you'] : drafted ? [...S.loadingSteps, 'Setting up the board'] : ['Finding where you left off', 'Opening a lesson checked ahead of time', 'Setting up the board']
+    S.loadingAt = from
     try {
       if (l.cached) {
         S.loadingAt = 1
@@ -418,7 +448,7 @@ function createBoard(mvp = false, showTour = true) {
         void openCheck()
         return
       }
-      for (let i = 0; i < S.loadingSteps.length; i++) {
+      for (let i = from; i < S.loadingSteps.length; i++) {
         S.loadingAt = i
         await wait(700, id)
       }
@@ -433,6 +463,7 @@ function createBoard(mvp = false, showTour = true) {
   /** LOOP-29: every lesson opens with its own short check, on the whole drawing, before any teaching. No help on it:
    *  it asks what the student already knows. */
   async function openCheck() {
+    if (S.quiet && plantFor()) return void catchIt()
     const id = ++run
     S.phase = 'lesson'
     try {
@@ -448,6 +479,95 @@ function createBoard(mvp = false, showTour = true) {
     } catch (e) {
       if (e !== stale) throw e
     }
+  }
+
+  /** The mistake to plant: a wrong option, the first one the drawing can point at (or any wrong one). */
+  function plantFor() {
+    const c = comp()
+    const d = sData() as never
+    const a = sAsk()
+    const right = c.answer(d, a)
+    const pts = c.points?.(d, a) ?? null
+    const wrong = c.options(d, a).filter((o) => o.id !== right)
+    const o = wrong.find((x) => !pts || pts[x.id]?.length) ?? wrong[0]
+    return o ? { pick: o.id, label: o.label } : null
+  }
+  /** R-224, the quiet opener: Plux answers the opening question itself, wrong on purpose, and asks "Catch it?". */
+  async function catchIt() {
+    const id = ++run
+    S.phase = 'lesson'
+    try {
+      await wait(300, id)
+      S.showFocus = true
+      S.drawerOpen = false
+      revealAll()
+      const p = plantFor()!
+      S.plant = p
+      await say('You know this one, so I’ll keep quiet. Watch me.', id, [0, 0.1])
+      const pts = comp().points?.(sData() as never, sAsk())
+      const at = pts?.[p.pick] ?? []
+      const part = comp().parts(sData() as never).find((x) => x.id === at[0])
+      if (part) S.pencil = anchorOf(part)
+      S.sMark = at
+      await wait(LEAD_MS, id)
+      await say(`My answer: ${p.label}. Catch it?`, id, [0.1, 0.2])
+      S.pencil = null
+      S.stage = 'catch'
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+  /** "That's wrong": the slip is caught (M11 proof), then the student places it themselves as the opening check. */
+  async function caught() {
+    if (S.stage !== 'catch') return
+    const id = ++run
+    S.stage = 'none'
+    keepEv({ what: 'Caught the slip', strength: 'strong', right: true })
+    face.current?.feel('right')
+    try {
+      await say('Caught it. Your answer, then.', id, [0.2, 0.25])
+      S.sMark = []
+      S.plant = null
+      S.sCheck = true
+      S.stage = 'ask'
+      S.showSlots = true
+      askScroll()
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+  /** "Looks right": the slip got through. Plux owns it, corrects it on the board, and teaches from where it slipped. */
+  async function missedSlip() {
+    if (S.stage !== 'catch' || !S.plant) return
+    const id = ++run
+    const c = comp()
+    const d = sData() as never
+    const a = sAsk()
+    const p = S.plant
+    S.stage = 'none'
+    S.quiet = false
+    keepEv({ what: 'Caught the slip', strength: 'weak', right: false })
+    record('memories', `Missed a planted slip: ${sc().title}`, c.why(d, a, p.pick))
+    face.current?.feel('notYet')
+    try {
+      await say(`I slipped on purpose. ${c.why(d, a, p.pick)}`, id, [0.2, 0.3])
+      S.sMark = c.shows(d, a)
+      await wait(900, id)
+      S.sMark = []
+      S.plant = null
+      S.drawn = new Set()
+      void teachScene(missStart(sc()))
+    } catch (e) {
+      if (e !== stale) throw e
+    }
+  }
+  /** Undo the quiet: Plux talks it through, from the usual opening check. */
+  function talkMeThrough() {
+    S.quiet = false
+    S.plant = null
+    S.sMark = []
+    S.stage = 'none'
+    void openCheck()
   }
 
   async function teachScene(from = 0) {
@@ -475,12 +595,15 @@ function createBoard(mvp = false, showTour = true) {
           for (const k of bt.draw) {
             const p = all.find((x) => x.id === k)
             if (p) S.pencil = anchorOf(p)
+            /* 04b §A.6: with reduced motion the pencil is gone, so the part it would be drawing holds a steady mark. */
+            if (p && stillMotion()) S.sMark = [...(bt.mark ?? []), k]
             await wait(quick ? 90 : 260, id)
             S.drawn = new Set(S.drawn).add(k)
             S.beatFill = ++n / bt.draw.length
             await wait(quick ? 110 : 320, id)
           }
           S.pencil = null
+          S.sMark = bt.mark ?? []
           await talking
         } else {
           /* A line with no tags but a mark still points: at the first marked part, before the first word. */
@@ -994,12 +1117,15 @@ function createBoard(mvp = false, showTour = true) {
     const text = S.draft.trim()
     if (!text) return
     S.draft = ''
+    composer.clear()
     if (text.startsWith('/btw')) {
       const q = text.replace('/btw', '').trim() || 'how is a heap different?'
       S.btw = {
         q,
         a: 'A heap only promises that a parent beats its children. A search tree orders left against right, which is why it can find a key and a heap can’t. (Sample answer in this prototype.)'
       }
+      /* NAV-05, T221: a side answer cites where it comes from; code builds the link, never the model. */
+      talk(q, S.btw.a.replace(' (Sample', ' [1] (Sample'), [{ id: 'notes-heaps', n: 1, title: 'Your class notes: heaps', snippet: 'A heap keeps each parent at least as big as its children; nothing orders left against right.', where: 'Unit 3, page 14 (sample)', kind: 'note' }])
       S.transcript.push(`btw: ${q}`)
       return
     }
@@ -1026,7 +1152,29 @@ function createBoard(mvp = false, showTour = true) {
     }
     if (S.stage === 'sayback') return S.scene ? endScene(text) : endLesson()
     S.interject = 'Good question. I’ll answer on this board, then come back here. (Sample reply in this prototype.)'
+    talk(text, S.interject)
     setTimeout(() => (S.interject = ''), 2800)
+  }
+  /** A side question and Plux's answer, kept in the board's thread (assistant-ui messages on /mvp). */
+  function talk(q: string, a: string, sources?: Source[]) {
+    const at = Date.now()
+    S.talk.push({ id: `u${at}-${S.talk.length}`, role: 'user', text: q, at }, { id: `a${at}-${S.talk.length}`, role: 'assistant', text: a, at, sources })
+  }
+  /** 04b §A.5: "what is this?" about a drawn part. The part goes along as context and Plux points at it; the answer
+   *  comes from the lesson itself (its rule), and cites it. The lesson waits while the side talk is open. */
+  function askAbout(partId: string) {
+    if (!S.scene || S.stage === 'ask' || S.stage === 'catch') return
+    const part = comp().parts(sData() as never).find((x) => x.id === partId)
+    if (!part || !('label' in part)) return
+    const label = part.label
+    const rule = sc().rule.replace(/\*/g, '')
+    const q = `What is ${label} here?`
+    const a = `${label} is part of the ${comp().name.toLowerCase()} this lesson is built on, and it follows the lesson’s rule: ${rule} [1]`
+    S.pencil = anchorOf(part)
+    S.sMark = [partId]
+    S.btw = { q, a, about: label }
+    talk(q, a, [{ id: `lesson-${sc().card}`, n: 1, title: sc().title, snippet: rule, where: X.loaded?.origin === 'stock' ? 'Checked lesson' : 'Written for you', kind: 'note' }])
+    S.transcript.push(`asked about ${label}`)
   }
 
   function focusInput() {
@@ -1144,8 +1292,10 @@ function createBoard(mvp = false, showTour = true) {
 
   return {
     drafting,
-    S, face, stageEl, guideEl, inputEl, treeEl, setPage, flush, unmount,
+    onLoadStep,
+    S, face, stageEl, guideEl, inputEl, composer, treeEl, setPage, flush, unmount,
     INTRO, BEATS, LEAVE, jumpLimit, browse, backToLesson, pickChapter, onTouchStart, onTouchMove, letGo,
+    caught, missedSlip, talkMeThrough, askAbout,
     nextIntro, startLesson, snapToStart, guess, teach, answer, chooseLadder, jump, save, why, endLesson, tapExit,
     submit, openTyping, cycleSpeed, sendFlag, help, toggleHelp, showMe, onKeyDown, onKeyUp, measure, exitBoard,
     phone, guideSize, guideTransform, mood, micRight, bubble, placeholder,
@@ -1178,7 +1328,7 @@ export default function LearnBoard({ card }: { card?: string }) {
     const student = { goal: journey.personas[journey.personaId].goal, level: 'practising' as const, mistakes: [] }
     /* BRD-20: a cached scene opens at once, so there is nothing to draw out. */
     const done = gen && !isCached(card, student) ? b.drafting() : () => {}
-    loadScene(card, student, gen).then((l) => {
+    loadScene(card, student, gen, gen && !isCached(card, student) ? b.onLoadStep : undefined).then((l) => {
       done()
       if (live && l) void b.startScene(l)
       /* R-139: write the next two cards ahead while this one is played. */
@@ -1232,12 +1382,13 @@ export default function LearnBoard({ card }: { card?: string }) {
   const inLesson = phase === 'lesson' || phase === 'done'
   const ink = (n: { x: number; y: number }, i: number) => wobble(n.x, n.y, 30, i + 2)
   const saveBtn = (key: string, text: string) => (
-    <button className={cx('save', { on: S.saved.has(key) })} onClick={() => (b.save(key, text), mvp && saveLine(`board-${key}`, text, BOARD_SKILL))}>
+    <button className={cx(mvp ? 'pill small ghosted mv-save' : 'save', { on: S.saved.has(key) })} onClick={() => (b.save(key, text), mvp && saveLine(`board-${key}`, text, BOARD_SKILL))}>
       <Icon name={S.saved.has(key) ? 'check' : 'plus'} size={13} /> {S.saved.has(key) ? 'Saved' : 'Save to notes'}
     </button>
   )
 
   return (
+    <BoardTalk b={b}>
     <div className={cx('learn', { 'boards-on': S.boardsOpen })}>
       <div className="learn-sky">
         <Sky />
@@ -1255,6 +1406,7 @@ export default function LearnBoard({ card }: { card?: string }) {
             <Icon name="flag" />
           </button>
         </header>
+        {mvp ? <LessonRows b={b} /> : (<>
         <button
           className="board-new"
           onClick={() => {
@@ -1264,7 +1416,6 @@ export default function LearnBoard({ card }: { card?: string }) {
         >
           <Icon name="plus" size={16} /> New board
         </button>
-        {mvp ? <LessonRows b={b} /> : (<>
         <h4>Courses</h4>
         <div className="course-row">
           <div>
@@ -1333,7 +1484,7 @@ export default function LearnBoard({ card }: { card?: string }) {
               <span className="meters board-meters">
                 <span>
                   <Icon name="flame" bold size={18} />
-                  {journey.streak}
+                  <Count value={journey.streak} />
                 </span>
                 <span className="xp">
                   <Icon name="bolt" bold size={18} />
@@ -1515,9 +1666,13 @@ export default function LearnBoard({ card }: { card?: string }) {
                     <span className="tick">
                       {i < S.loadingAt && (
                         <span className="t-success-check" data-state="in">
+                          {mvp ? (
+                            <Icon name="check" size={14} />
+                          ) : (
                           <svg viewBox="0 0 24 24" fill="none">
                             <path d="M6 13l4 4 8-9" />
                           </svg>
+                          )}
                         </span>
                       )}
                     </span>
@@ -1552,7 +1707,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                 ))}
               </div>
               <button
-                className="quiet-link"
+                className={mvp ? 'pill small ghosted mv-skip-ask' : 'quiet-link'}
                 onClick={() => {
                   b.face.current?.feel('bored')
                   void b.teach()
@@ -1818,7 +1973,7 @@ export default function LearnBoard({ card }: { card?: string }) {
         {phase === 'lesson' && !S.browsing && (
           <div className="speech">
             {S.showWhy && stage !== 'ladder' && (
-              <button className="why fade-up" onClick={b.why}>
+              <button className={mvp ? 'pill small ghosted fade-up' : 'why fade-up'} onClick={b.why}>
                 wait, why left at 8?
               </button>
             )}
@@ -1838,12 +1993,24 @@ export default function LearnBoard({ card }: { card?: string }) {
           <div className="btw" role="dialog" aria-label="Side question">
             <header>
               <small>btw · lesson paused here</small>
-              <button className="ghost" aria-label="Close and go back" onClick={() => (S.btw = null)}>
+              <button className="ghost" aria-label="Close and go back" onClick={() => ((S.btw = null), (S.sMark = []), (S.pencil = null))}>
                 <Icon name="close" size={16} />
               </button>
             </header>
-            <p className="q">{S.btw.q}</p>
-            <p>{S.btw.a}</p>
+            {mvp && S.btw.about && <ContextChips items={[{ id: 'part', label: `${S.btw.about} on the board`, kind: 'selection', icon: 'node-tree' }]} />}
+            {mvp ? (
+              /* The side talk is the board's thread: the chat kit's own messages, on assistant-ui. */
+              <ThreadPrimitive.Root className="cht btw-talk">
+                <ThreadPrimitive.Viewport className="cht-log" aria-label="Side questions">
+                  <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage }} />
+                </ThreadPrimitive.Viewport>
+              </ThreadPrimitive.Root>
+            ) : (
+              <>
+                <p className="q">{S.btw.q}</p>
+                <p>{S.btw.a}</p>
+              </>
+            )}
             <button
               className="pill ghosted small"
               onClick={() => {
@@ -1871,6 +2038,21 @@ export default function LearnBoard({ card }: { card?: string }) {
           <footer className={cx('controls', { typing: S.typing, listening: S.listening, 'at-idle': phase === 'idle', stowed: S.browsing })} inert={S.browsing}>
             {/* One element the whole way: the capsule widens, the field opens inside it and the tools slide along. Nothing is swapped out. */}
             <div className={cx('dock', { open: S.typing })} style={{ '--n': phase === 'idle' ? 3 : 5, '--mic-r': `${b.micRight()}px` } as CSSProperties}>
+              {mvp ? (
+                /* /mvp: assistant-ui's composer, the chat kit's way; the Board reads its text through BoardTalk. */
+                <ComposerPrimitive.Root className="field" inert={!S.typing}>
+                  <ComposerPrimitive.Input
+                    ref={(el: HTMLTextAreaElement | null) => {
+                      b.inputEl.current = el
+                    }}
+                    rows={1}
+                    maxRows={1}
+                    placeholder={b.placeholder()}
+                    aria-label="Your message"
+                    tabIndex={S.typing ? 0 : -1}
+                  />
+                </ComposerPrimitive.Root>
+              ) : (
               <form
                 className="field"
                 inert={!S.typing}
@@ -1890,6 +2072,7 @@ export default function LearnBoard({ card }: { card?: string }) {
                   tabIndex={S.typing ? 0 : -1}
                 />
               </form>
+              )}
               <button className="tool grow" aria-label="Add a file" data-tip="Add a file" tabIndex={S.typing ? 0 : -1}>
                 <Icon name="plus" bold size={26} />
               </button>
@@ -1918,9 +2101,16 @@ export default function LearnBoard({ card }: { card?: string }) {
                     <PlayMark className="pm" playing={!S.paused} size={24} />
                   </button>
                 )}
+                {mvp ? (
+                  /* The design system's send key (chat kit), in every composer. */
+                  <span className={cx('send-slot', { off: !(S.typing && S.draft) })}>
+                    <SendKey stop={false} />
+                  </span>
+                ) : (
                 <button className={cx('round send', { off: !(S.typing && S.draft) })} aria-label="Send" tabIndex={S.typing && S.draft ? 0 : -1} onClick={b.submit}>
                   <Icon name="send" size={20} />
                 </button>
+                )}
               </span>
               <button className={cx('listen', { on: S.listening })} aria-label="Stop listening" tabIndex={S.listening ? 0 : -1} onClick={() => (S.listening = false)}>
                 <span>Listening</span>
@@ -1952,11 +2142,18 @@ export default function LearnBoard({ card }: { card?: string }) {
               ))}
             </>
           )}
-          <h4>From the class notes</h4>
-          <p className="muted">Unit 3, section 2: search trees. Came up in 4 of the last 5 papers.</p>
+          {mvp && S.scene && b.X.loaded ? (
+            <MakeNotes card={b.X.loaded.scene.card} />
+          ) : (
+            <>
+              <h4>From the class notes</h4>
+              <p className="muted">Unit 3, section 2: search trees. Came up in 4 of the last 5 papers.</p>
+            </>
+          )}
         </aside>
 
-        {S.topicsOpen && (
+        {mvp && <TopicsSheet b={b} />}
+        {!mvp && S.topicsOpen && (
           <div className="scrim" onClick={(e) => e.target === e.currentTarget && (S.topicsOpen = false)}>
             <section className="sheet" aria-label="What's left to cover">
               <i className="grab" />
@@ -1999,7 +2196,8 @@ export default function LearnBoard({ card }: { card?: string }) {
           </div>
         )}
 
-        {S.flagOpen && (
+        {mvp && <FlagDialog b={b} />}
+        {!mvp && S.flagOpen && (
           <div className="scrim center" onClick={(e) => e.target === e.currentTarget && (S.flagOpen = false)}>
             <form
               className="flag"
@@ -2024,17 +2222,192 @@ export default function LearnBoard({ card }: { card?: string }) {
           </div>
         )}
 
-        <div className={cx('toast t-toast', { 'is-open': !!S.toast })} role="status">
-          {S.toast || 'Flagged. This moment goes to review with the board attached.'}
-        </div>
+        {!mvp && (
+          <div className={cx('toast t-toast', { 'is-open': !!S.toast })} role="status">
+            {S.toast || 'Flagged. This moment goes to review with the board attached.'}
+          </div>
+        )}
       </main>
     </div>
+    </BoardTalk>
   )
 }
 
 /* ── scene mode, drawn in the Board's own grammar: the focus line, chalk on the page, the rule, rungs ── */
 type Board = ReturnType<typeof createBoard>
-const ART: Record<string, string> = { tree: 'tree', funnel: 'chart', stack: 'stack', table: 'code', equation: 'exam', contrast: 'sprout', schedule: 'schedule', matrix: 'stack' }
+/** What's left to cover (/mvp): the design system's side sheet from the right, the course's progress as the system's
+ * meter. Where you are shows by the row itself (loudest, first), never a "You're here" chip. */
+function TopicsSheet({ b }: { b: Board }) {
+  const S = b.S
+  const units = [
+    { t: 'Inserting into a search tree', m: 'Learn, then one check', now: true },
+    { t: 'Deleting a node', m: 'Three cases' },
+    { t: 'Balancing, the idea', m: 'Why rotations exist' }
+  ]
+  return (
+    <SideSheet
+      open={S.topicsOpen}
+      onOpenChange={(o) => (S.topicsOpen = o)}
+      title="Data Structures"
+      icon="node-tree"
+      tint="var(--c-pis)"
+      foot={
+        <button className="pill accent" onClick={() => (S.topicsOpen = false)}>
+          Go to next topic <Icon name="arrow" size={15} />
+        </button>
+      }
+    >
+      <Progress className="ui-progress ui-meter" data-tone="good" value={14}>
+        <ProgressLabel className="ui-progress-label">2 of 14 skills proven</ProgressLabel>
+        <ProgressValue className="ui-progress-value" />
+        <ProgressTrack className="ui-progress-track">
+          <ProgressIndicator className="ui-progress-ind" />
+        </ProgressTrack>
+      </Progress>
+      <p className="mv-topics-next">Next: deleting a node. Then 11 more before the mid-sem.</p>
+      <ul className="mv-topics">
+        {units.map((u) => (
+          <li key={u.t} className={cx({ now: u.now })} aria-current={u.now ? 'step' : undefined}>
+            <span>
+              <b>{u.t}</b>
+              <small>{u.m}</small>
+            </span>
+            {!u.now && <button className="pill ghosted small">Open</button>}
+          </li>
+        ))}
+      </ul>
+    </SideSheet>
+  )
+}
+
+const FLAGS = ['Wrong', 'Confusing', 'Inappropriate', 'Something else']
+
+/** Flag this moment (/mvp, BRD-18): the glass dialog with the reasons as the system's pills, as the chat kit's
+ * feedback dialog asks "What was off?". */
+function FlagDialog({ b }: { b: Board }) {
+  const S = b.S
+  return (
+    <GlassDialog open={S.flagOpen} onOpenChange={(o) => (S.flagOpen = o)}>
+      <GlassDialogContent className="cht-fb">
+        <GlassDialogTitle>What’s wrong here?</GlassDialogTitle>
+        <GlassDialogDescription>This moment on the board is attached for you.</GlassDialogDescription>
+        <div className="cht-chips cht-fb-reasons" role="group" aria-label="Reasons">
+          {FLAGS.map((f) => (
+            <button key={f} type="button" className={cx('pill small', { ghosted: S.flagKind !== f })} aria-pressed={S.flagKind === f} onClick={() => (S.flagKind = S.flagKind === f ? '' : f)}>
+              {f}
+            </button>
+          ))}
+        </div>
+        <label className="cht-label" htmlFor="mv-flag-note">
+          Anything else
+        </label>
+        <textarea id="mv-flag-note" className="cht-fb-note" rows={3} placeholder="Tell us what you saw" />
+        <GlassDialogFooter>
+          <GlassDialogClose>Cancel</GlassDialogClose>
+          <GlassDialogClose variant="solid" onClick={b.sendFlag}>
+            Send
+          </GlassDialogClose>
+        </GlassDialogFooter>
+      </GlassDialogContent>
+    </GlassDialog>
+  )
+}
+
+/** Which notebook skill a Board card's class notes are filed under (the course graph's tag). */
+const NOTES_SKILL: Record<string, string> = { bst: 'BST insert' }
+
+/** NAV-05, NB-09, R-186: Make me notes, beside the lesson. Plux drafts from the student's class notes only (the
+ *  Notebook's own draft), every line cited with the kit's citation; Keep files them under the skill, Not now files
+ *  nothing. A topic with no class notes says so. */
+function MakeNotes({ card }: { card: string }) {
+  useTrack(notebook)
+  useTrack(notes)
+  const skill = NOTES_SKILL[card]
+  const part = skill ? draftNotes([skill])[0] : undefined
+  const lines = part?.lines ?? []
+  const sources: Source[] = lines.map((l, i) => ({ id: l.cite, n: i + 1, title: SOURCES[l.cite]!.title, snippet: SOURCES[l.cite]!.line, where: SOURCES[l.cite]!.label, kind: 'note' }))
+  const open = notes.draft?.parts.some((p) => p.skill === skill)
+  const kept = lines.length > 0 && lines.every((l) => isSaved(`notes-${l.cite}`))
+  return (
+    <section className="mv-make-notes" aria-label="Make me notes">
+      <h4>From your class notes</h4>
+      {!lines.length ? (
+        <p className="muted">No class notes for this topic yet. Add a page in Notebook and Plux can draft from it.</p>
+      ) : kept ? (
+        <p className="muted">
+          <Icon name="check" size={13} /> Your notes for this are in the Notebook.
+        </p>
+      ) : !open ? (
+        <button className="pill small ghosted" onClick={() => makeNotes(`Notes for ${skill}`, [skill!])}>
+          <Icon name="notes" size={14} /> Make me notes
+        </button>
+      ) : (
+        <>
+          <div className="mv-notes-draft">
+            {lines.map((l, i) => (
+              <CitedText key={l.cite} text={`${l.text} [${i + 1}]`} sources={sources} className="mv-notes-line" />
+            ))}
+          </div>
+          <SourceList sources={sources} />
+          <div className="mv-notes-acts">
+            <button className="pill small accent" onClick={() => acceptNotes()}>
+              Keep in Notebook
+            </button>
+            <button className="pill small ghosted" onClick={() => declineNotes()}>
+              Not now
+            </button>
+          </div>
+        </>
+      )}
+    </section>
+  )
+}
+
+/**
+ * The Board's assistant-ui runtime (/mvp): an external store over the board's side talk. The dock's composer sends
+ * through it, so a typed line reaches the teaching loop exactly as before (`submit`), and side questions come back as
+ * thread messages the chat kit draws. Nothing is fetched; the answers are the board's own samples.
+ */
+function BoardTalk({ b, children }: { b: Board; children: ReactNode }) {
+  const S = b.S
+  const n = S.talk.length
+  const messages = useMemo<ThreadMessageLike[]>(
+    () => S.talk.map((m) => ({ id: m.id, role: m.role, content: [{ type: 'text', text: m.text }], createdAt: new Date(m.at), ...(m.sources ? { metadata: { custom: { sources: m.sources } } } : {}) })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [n]
+  )
+  const runtime = useExternalStoreRuntime<ThreadMessageLike>({
+    messages,
+    convertMessage: (m) => m,
+    onNew: async (m) => {
+      S.draft = m.content.flatMap((p) => (p.type === 'text' ? [p.text] : [])).join(' ')
+      b.submit()
+    }
+  })
+  return (
+    <AssistantRuntimeProvider runtime={runtime}>
+      <DraftSync b={b} />
+      {children}
+    </AssistantRuntimeProvider>
+  )
+}
+
+/** Mirrors the composer's text into the board's store (the dock's widths, the say-back bar read it) and hands the
+ * board a way to clear it. */
+function DraftSync({ b }: { b: Board }) {
+  const text = useAuiState((s) => s.composer.text)
+  const aui = useAui()
+  useEffect(() => {
+    b.S.draft = text
+  }, [text, b])
+  useEffect(() => {
+    b.composer.clear = () => aui.composer().setText('')
+    return () => void (b.composer.clear = () => {})
+  }, [aui, b])
+  return null
+}
+
+const ART: Record<string, string> = { tree: 'tree', funnel: 'chart', stack: 'stack', table: 'code', equation: 'exam', contrast: 'sprout', schedule: 'schedule', matrix: 'stack', graph: 'globe', sort: 'stack', probtree: 'tree', confusion: 'chart' }
 const STRENGTH: Record<Strength, string> = { strong: 'Strong', medium: 'Medium', weak: 'Weak' }
 
 /** The new-board list on /mvp (review B5): rows titled by the topic the student knows, the question as the line under
@@ -2074,6 +2447,16 @@ function SaveScene({ card, title }: { card: string; title: string }) {
   )
 }
 
+/** Reduced motion asks for a steady highlight in place of the pencil's travel (04b §A.6). */
+const stillMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
+
+/** R-223: Intermediate and up (proven, or proven and fading) is where Plux goes quiet. */
+function quietFor(card: string) {
+  const s = activeSkills().find((x) => x.id === card)
+  const lv = s ? levelOf(s, s.proof) : null
+  return lv === 'Intermediate' || lv === 'Advanced'
+}
+
 /** The card's own name ("Search trees"), as the original's step player showed it. */
 const topicOf = (card: string, fallback: string) =>
   Object.values(journey.personas).flatMap((p) => p.branches).flatMap((b) => b.skills).find((s) => s.id === card)?.t ?? fallback
@@ -2081,31 +2464,42 @@ const topicOf = (card: string, fallback: string) =>
 /** A rule as chalk: words in *stars* are underlined, like the original's "Smaller goes left". */
 const chalk = (rule: string) => rule.split('*').map((w, i) => (i % 2 ? <mark key={i}>{w}</mark> : w))
 
-/** The Boards drawer on /mvp: every checked lesson, grouped by course, the open one marked. */
+/** The Boards drawer on /mvp: every checked lesson is a thread on assistant-ui's thread list (the chat kit's
+ * ThreadList), grouped by whether it's in your plan, the open one marked. A row is the topic you know, with the
+ * lesson's question under it. New board goes back to the blank Board. */
 function LessonRows({ b }: { b: Board }) {
   const S = b.S
-  const now = S.scene && b.X.loaded ? b.X.loaded.scene.card : ''
+  useTrack(journey)
+  const now = S.scene && b.X.loaded ? b.X.loaded.scene.card : undefined
   const mine = new Set(journey.personas[journey.personaId].branches.flatMap((x) => x.skills).map((x) => x.id))
-  const groups = [
-    { t: 'In your plan', rows: STOCK.filter((s) => mine.has(s.card)) },
-    { t: 'Other lessons', rows: STOCK.filter((s) => !mine.has(s.card)) }
-  ].filter((g) => g.rows.length)
+  /* A lesson outside every journey has no topic name: its question is the title, said once. */
+  const threads: ThreadInfo[] = STOCK.map((s) => {
+    const title = topicOf(s.card, s.title)
+    return { id: s.card, title, last: title === s.title ? '' : s.title, group: mine.has(s.card) ? IN_PLAN : OTHER }
+  })
   return (
-    <>
-      {groups.map((g) => (
-        <section key={g.t} aria-label={g.t}>
-          <h4>{g.t}</h4>
-          {g.rows.map((s) => (
-            <a key={s.card} className={cx('board-row', { on: s.card === now })} aria-current={s.card === now ? 'page' : undefined} href={`#board/${s.card}`} onClick={() => (S.boardsOpen = false)}>
-              {s.title}
-            </a>
-          ))}
-        </section>
-      ))}
-      <p className="muted">Boards you start with your own question show up here.</p>
-    </>
+    <ThreadList
+      threads={threads}
+      current={now}
+      now={Date.now()}
+      label="Boards"
+      newLabel="New board"
+      groups={[IN_PLAN, OTHER]}
+      archivable={false}
+      foot="Boards you start with your own question show up here."
+      onSwitch={(id) => {
+        S.boardsOpen = false
+        location.hash = `board/${id}`
+      }}
+      onNew={() => {
+        S.boardsOpen = false
+        if (S.phase !== 'idle') b.exitBoard()
+      }}
+    />
   )
 }
+const IN_PLAN = 'In your plan'
+const OTHER = 'Other lessons'
 
 function ScenePage({ b }: { b: Board }) {
   const S = b.S
@@ -2128,16 +2522,23 @@ function ScenePage({ b }: { b: Board }) {
     <>
       {S.showFocus && (
         <div className="focus write-in">
-          <small>
-            {b.X.loaded!.origin === 'stock' ? 'Checked lesson' : 'Written for you'} · {c.name}
-          </small>
+          {/* No eyebrow (craft floor): where the lesson came from is the quiet line under its title. */}
           <h2>
             <mark>{S.sVar ? (scene.variant.title ?? ask.prompt) : scene.title}</mark>
           </h2>
+          <small className="mv-focus-from">
+            {b.X.loaded!.origin === 'stock' ? 'Checked lesson' : 'Written for you'} · {c.name}
+            {/* R-045: a fallback says so, once, with the reason a tap away. */}
+            {b.X.loaded!.origin === 'stock' && b.X.loaded!.tries > 0 && (
+              <span className="mv-fallback" data-tip={b.X.loaded!.errors[0] ?? 'The written lesson didn’t pass its check'}>
+                {' '}· yours didn’t check out, so this one
+              </span>
+            )}
+          </small>
         </div>
       )}
       <div className={cx('mv-scene', { dim: S.dim })}>
-        <SceneView pencil={S.pencil} parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} taps={taps} onTap={(id) => void b.answerScene(id)} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
+        <SceneView pencil={S.pencil} parts={parts} shown={shown} marked={new Set(S.sMark)} lit={lit} taps={taps} onTap={(id) => void b.answerScene(id)} onAsk={S.phase === 'lesson' && S.stage !== 'ask' && S.stage !== 'catch' ? b.askAbout : undefined} labels={revealLabels(scene.kind, data, ask, answered)} title={`${c.name}: ${scene.title}`} />
       </div>
       {S.showRule && !S.sVar && S.stage !== 'ladder' && <p className="rule write-in">{chalk(scene.rule)}</p>}
       {asking && (
@@ -2153,6 +2554,35 @@ function ScenePage({ b }: { b: Board }) {
               ))}
             </div>
           )}
+        </div>
+      )}
+      {S.stage === 'catch' && S.plant && (
+        /* R-224: Plux's answer is an object: marked on the drawing, or picked among the choices when the answer has no
+           place to point at. Then one question, two answers, and the way back to a talked-through lesson. */
+        <div className="mv-scene-ask fade-up" role="group" aria-label="Catch it?">
+          {!points && (
+            <>
+              <p className="mv-scene-q">{ask.prompt}</p>
+              <div className="choices mv-plant" aria-label={`Plux’s answer: ${S.plant.label}`}>
+                {options.map((o) => (
+                  <span key={o.id} className={cx('pill matte', { picked: o.id === S.plant!.pick })}>
+                    {o.label}
+                  </span>
+                ))}
+              </div>
+            </>
+          )}
+          <div className="choices">
+            <button className="pill accent" onClick={() => void b.caught()}>
+              That’s wrong
+            </button>
+            <button className="pill ghosted" onClick={() => void b.missedSlip()}>
+              Looks right
+            </button>
+          </div>
+          <button className="pill small ghosted" onClick={b.talkMeThrough}>
+            Talk me through it
+          </button>
         </div>
       )}
       {(S.stage === 'ask' || S.stage === 'ladder') && !S.sCheck && (
@@ -2242,11 +2672,7 @@ function SceneEnd({ b }: { b: Board }) {
         <div className="tally">
           <span className="tally-points">
             <Dim name="bolt" size={22} /> +{r.paid} points
-            {r.stamp && (
-              <span className="stamp" data-stamp={r.stamp}>
-                {r.stamp}
-              </span>
-            )}
+            {r.stamp && <GlassBadge className="mv-stamp">{r.stamp}</GlassBadge>}
           </span>
           <span>
             <Dim name="flame" size={22} /> Day {journey.streak} kept
@@ -2306,7 +2732,7 @@ function IntroDemo({ art }: { art: string }) {
     return (
       <div className="mv-demo mv-demo-chips" aria-hidden="true">
         {['Why?', 'I’m lost', 'Show an example', 'Can we do graphs?'].map((t, i) => (
-          <span key={t} style={{ '--i': i } as CSSProperties}>
+          <span key={t} className="pill small" style={{ '--i': i } as CSSProperties}>
             {t}
           </span>
         ))}
@@ -2315,7 +2741,7 @@ function IntroDemo({ art }: { art: string }) {
   return (
     <div className="mv-demo mv-demo-prove" aria-hidden="true">
       {['Lesson', 'Practice', 'On your own'].map((t, i) => (
-        <span key={t} style={{ '--i': i } as CSSProperties} data-last={i === 2 || undefined}>
+        <span key={t} className={i === 2 ? 'ui-status' : undefined} data-state={i === 2 ? 'done' : undefined} style={{ '--i': i } as CSSProperties} data-last={i === 2 || undefined}>
           {t}
         </span>
       ))}

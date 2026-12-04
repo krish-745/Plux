@@ -38,8 +38,9 @@ text.sb-text { fill: var(--soft); }
 @keyframes sb-in { from { opacity: 0; transform: translateY(8px) scale(0.97); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
 
 /* ── Scenes on the original Board (lessons run there now) ── */
-.mv-scene { max-width: 640px; margin: 4px auto 0; transition: opacity 280ms ease; }
-.mv-scene.dim { opacity: 0.55; }
+.mv-scene { max-width: 640px; margin: 4px auto 0; transition: filter var(--m-trail, 280ms) var(--m-out, ease); }
+/* Dimmed, it stays opaque (taste.md): lines and ground behind it never show through. */
+.mv-scene.dim { filter: saturate(0.55) brightness(0.62); }
 .mv-scene .sb-node text, .mv-scene .sb-landed text, .mv-scene .sb-key text:not(.sb-note) { font-size: calc(26px * var(--board-scale)); }
 .mv-scene-ask { display: grid; justify-items: center; gap: 12px; margin: 18px auto 0; max-width: 640px; font-family: var(--ui); }
 .mv-scene-q { font-weight: 700; font-size: 17px; text-align: center; text-wrap: balance; }
@@ -52,16 +53,6 @@ text.sb-text { fill: var(--soft); }
 /* The drawing always fits the chalk page (review B2): nothing scrolls sideways or hides under the toolbar. On a phone
    it scales down, so its small labels are drawn larger to stay readable. */
 .mv-scene .sb-board { max-height: min(380px, 46dvh); margin-inline: auto; }
-@media (max-width: 600px) {
-  .mv-scene .sb-cell text, .mv-scene text.sb-text { font-size: 20px; }
-  .mv-scene .sb-bar text { font-size: 24px; }
-  /* V1: the drawing runs to the page's edges, and each answer spot draws at about 33px with a 44px target. */
-  .mv-scene { max-width: none; margin-inline: -24px; }
-  .mv-scene .slot.sb-tap circle:not(.hit) { r: 31px; }
-  .mv-scene .slot.sb-tap circle.hit { r: 42px; }
-  .mv-scene .slot.sb-tap text { font-size: 34px; transform: translateY(3px); }
-  .mv-scene .sb-node text, .mv-scene .sb-landed text, .mv-scene .sb-key text:not(.sb-note) { font-size: 30px; }
-}
 @media (prefers-reduced-motion: reduce) {
   @keyframes sb-in { from { opacity: 0; } to { opacity: 1; } }
 }
@@ -77,17 +68,6 @@ text.sb-text { fill: var(--soft); }
 
 /* B2 on a phone: the Board's toolbar wraps instead of running off the edge. The tools stay on the first row, the
    lesson's name and steps take the second, and the chalk page starts below both. The streak and points are on Today. */
-@media (max-width: 600px) {
-  [data-edition='mvp'] .bar { grid-template-columns: auto minmax(0, 1fr); row-gap: 10px; }
-  [data-edition='mvp'] .bar > .tools-r { grid-column: 2; grid-row: 1; }
-  [data-edition='mvp'] .bar > .spl { grid-column: 1 / -1; grid-row: 2; justify-self: center; max-width: 100%; min-width: 0; }
-  [data-edition='mvp'] .bar .board-meters { display: none; }
-  [data-edition='mvp'] .bar .spl, [data-edition='mvp'] .bar .spl-row { max-width: 100%; min-width: 0; }
-  [data-edition='mvp'] .bar .spl-row > .spl-slab:not(.spl-tool) { min-width: 0; flex: 0 1 auto; }
-  [data-edition='mvp'] .spl-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  [data-edition='mvp'] .page:has(.mv-scene) { padding-top: 140px; -webkit-mask-image: linear-gradient(180deg, transparent 112px, #000 140px); mask-image: linear-gradient(180deg, transparent 112px, #000 140px); }
-}
-
 @keyframes sb-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sb-fill { from { fill-opacity: 0; } to { fill-opacity: 1; } }
 /* Reduced motion: no pencil, and each part fades in rather than being drawn. */
@@ -107,9 +87,11 @@ text.sb-text { fill: var(--soft); }
 @keyframes fade-in-draw { from { opacity: 0; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .loading .drawing-out { animation-name: fade-in-draw-o; } @keyframes fade-in-draw-o { from { opacity: 0; } } }
 
-/* ECO-11: the stamp sits beside "+{points}", inked onto the end card. It lands once, slightly turned, like a rubber
-   stamp; it never loops. */
-.tally-points { display: inline-flex; align-items: center; gap: 10px; }
-.tally .stamp { display: inline-block; padding: 3px 10px; border-radius: 8px; border: 2px solid currentColor; color: var(--c-pis-ink, var(--good)); font-size: 13px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; rotate: -4deg; animation: stamp-in 320ms var(--ease-pop, var(--ease-settle)) 380ms both; }
-@keyframes stamp-in { from { opacity: 0; scale: 1.25; } }
-@media (prefers-reduced-motion: reduce) { .tally .stamp { animation: stamp-fade 200ms ease 200ms both; } @keyframes stamp-fade { from { opacity: 0; } } }
+/* ECO-11: the stamp beside "+{points}" is the design system's GlassBadge (no rubber stamp, taste.md); it lands once. */
+.tally .mv-stamp { animation: pop-in var(--dur-pop, 320ms) var(--ease-pop, var(--ease-settle)) 380ms both; }
+@media (prefers-reduced-motion: reduce) { .tally .mv-stamp { animation: none; } }
+
+/* 04b §A.5: a drawn part you can ask about. It answers to hover and focus quietly; the question opens beside the lesson. */
+.mv-scene [data-ask] { cursor: help; outline: none; }
+.mv-scene [data-ask]:hover .ink, .mv-scene [data-ask]:hover rect { stroke: var(--soft); }
+.mv-scene [data-ask]:focus-visible .ink, .mv-scene [data-ask]:focus-visible rect { stroke: var(--brand-amber); stroke-width: 3px; }

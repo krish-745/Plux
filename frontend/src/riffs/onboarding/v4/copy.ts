@@ -86,6 +86,7 @@ export const DECK = {
   timeSession: { moment: 'label', text: 'One sitting' },
   timeLearn: { moment: 'label', text: 'Learns best by' },
   timeGo: { moment: 'button', text: 'Set the week' },
+  weekSet: { moment: 'plan', text: 'Week set: {hours} h, {session} min at a time' },
   voiceAsk: { moment: 'plux', text: 'Last setting. How should I sound when you get one right?' },
   voiceGo: { moment: 'button', text: 'Use this voice' },
 

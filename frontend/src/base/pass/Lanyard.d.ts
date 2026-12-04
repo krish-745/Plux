@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactElement } from 'react'
 
-/** react-bits Lanyard (JS + CSS build), vendored as `Lanyard.jsx`. Props as its source reads them. */
+/** react-bits Lanyard, in the design system since You v1 (5 Dec 2026) (JS + CSS build), vendored as `Lanyard.jsx`. Props as its source reads them. */
 export interface LanyardProps {
   frontImage?: string
   backImage?: string
@@ -22,6 +22,10 @@ export interface LanyardProps {
   breeze?: number
   interactive?: boolean
   intro?: boolean
+  /** Funda: turn the card to its back (true) or front (false), with the same spin a tap gives. */
+  turned?: boolean
+  /** Funda: called whenever the card turns, by a tap or by `turned`. */
+  onTurn?: (turned: boolean) => void
   className?: string
   style?: CSSProperties
 }

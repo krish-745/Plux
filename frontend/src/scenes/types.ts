@@ -8,7 +8,7 @@
  * Framework-free on purpose: the backend can import this file to validate what it generates.
  */
 
-export const KINDS = ['tree', 'funnel', 'stack', 'table', 'equation', 'contrast', 'schedule', 'matrix', 'timeline', 'quote', 'argument', 'cases', 'flow', 'chart', 'code'] as const
+export const KINDS = ['tree', 'funnel', 'stack', 'table', 'equation', 'contrast', 'schedule', 'matrix', 'timeline', 'quote', 'argument', 'cases', 'flow', 'chart', 'code', 'graph', 'sort', 'probtree', 'confusion'] as const
 export type Kind = (typeof KINDS)[number]
 
 /** One question asked on the board. `q` names a question the component knows how to answer. */

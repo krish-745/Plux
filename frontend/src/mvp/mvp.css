@@ -1174,3 +1174,36 @@ html:has(.mv-intro[data-step='0']) .bar button[title='Voice']::after { content: 
 .mv-rail-journeys .t-tabs-glass { display: flex; box-sizing: border-box; width: 100%; max-width: 100%; }
 .mv-rail-journeys .t-tabs-glass > [role='radio'] { flex: 1 1 auto; min-width: 0; padding-inline: 8px; }
 .plan-head .t-tabs-glass, .mv-journeys .t-tabs-glass { max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+
+/* ── The Board on assistant-ui (/mvp): the dock's composer, its send key, the side talk, the Boards drawer ── */
+[data-edition='mvp'] .field textarea { display: block; width: 100%; min-width: 0; height: 40px; padding: 9px 0; border: 0; outline: 0; background: none; resize: none; overflow: hidden; color: inherit; font: inherit; font-size: 16px; line-height: 22px; white-space: nowrap; caret-color: var(--accent); }
+[data-edition='mvp'] .field textarea::placeholder { color: var(--faint); }
+[data-edition='mvp'] .dock .end .send-slot { bottom: 0; display: grid; place-items: center; width: var(--tool); height: 56px; transition: opacity 160ms ease, scale 320ms var(--ease-spring); }
+[data-edition='mvp'] .btw .btw-talk { height: auto; }
+[data-edition='mvp'] .btw .btw-talk .cht-log { max-height: 280px; gap: 12px; padding: 10px 2px 6px; }
+[data-edition='mvp'] .boards .cht-threads { margin: 0 4px; }
+/* The side talk sits on solid card stock: the speech bubble behind it never shows through (matte, not glass). */
+[data-edition='mvp'] .btw { background: var(--stock, rgb(var(--ground-rgb))); }
+/* Board parts moved onto the system (/mvp): Save to notes reveals on hover like before; the skip under the guess. */
+[data-edition='mvp'] .mv-save { opacity: 0; vertical-align: middle; }
+[data-edition='mvp'] :is(.focus:hover, .rule:hover) .mv-save, [data-edition='mvp'] .mv-save:is(.on, :focus-visible) { opacity: 1; }
+[data-edition='mvp'] .focus .mv-save { position: absolute; right: 0; bottom: 10px; }
+[data-edition='mvp'] .mv-skip-ask { margin-top: 14px; }
+/* What's left to cover, in the side sheet: the row you're on is the loudest, no chip. */
+.mv-topics-next { margin: 14px 0 18px; color: var(--soft); font-size: 14px; line-height: 20px; }
+.mv-topics { display: flex; flex-direction: column; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.mv-topics li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 8px 12px; border-radius: 14px; }
+.mv-topics li span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mv-topics b { color: var(--soft); font-size: 14.5px; font-weight: 600; }
+.mv-topics small { color: var(--faint); font-size: 12.5px; }
+.mv-topics li.now { background: var(--row-up, var(--stock-up)); }
+.mv-topics li.now b { color: var(--text); font-size: 15.5px; font-weight: 700; }
+[data-edition='mvp'] .focus .mv-focus-from { display: block; margin-top: 6px; }
+/* Catch it? (R-224): Plux's own answer is the loudest choice, ringed; the rest sit back, opaque (filter, not opacity). */
+.mv-plant .pill { cursor: default; filter: saturate(0.6) brightness(0.72); }
+.mv-plant .pill.picked { filter: none; outline: 2px solid var(--brand-amber); outline-offset: 3px; }
+/* Words and notes on solid stock (matte); Make me notes: cited lines, their sources, then Keep or Not now. */
+[data-edition='mvp'] .drawer { background: var(--stock, rgb(var(--ground-rgb))); }
+.mv-make-notes { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.mv-notes-draft { display: flex; flex-direction: column; gap: 8px; color: var(--text); font-size: 14px; line-height: 20px; }
+.mv-notes-acts { display: flex; gap: 8px; }
