@@ -1,0 +1,20 @@
+{
+ "items": [
+  {
+   "name": "ICE BLACKCOFFEE",
+   "count": "2",
+   "price": "82,000"
+  },
+  {
+   "name": "AVOCADO COFFEE",
+   "count": "1",
+   "price": "61,000"
+  },
+  {
+   "name": "CHICKEN KATSU",
+   "count": "1",
+   "price": "51,000"
+  }
+ ],
+ "total": "174,600"
+}
