@@ -24,7 +24,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
 from experiments.prototype_1_3 import realdata as R
-from prototype.api import admin_edit, behaviour, course_changes, db, feedback, flags, patterns, reasons, views
+from prototype.api import admin_edit, admin_turns, behaviour, course_changes, db, feedback, flags, patterns, reasons, views
 from prototype.api.config import ROOT
 from prototype.api.engine import World, world
 from prototype.api.explain import goal_name, topic_name
@@ -32,6 +32,7 @@ from prototype.api.explain import goal_name, topic_name
 router = APIRouter(prefix="/api/admin", tags=["admin console"])
 router.include_router(admin_edit.router)  # PS 6.1: edits that take effect, and their audit log
 router.include_router(course_changes.router)  # 6.5: new courses, material and course-data changes, as change sets
+router.include_router(admin_turns.router)  # T254: the agent's turns for one student
 router.include_router(patterns.router)  # how students study
 
 AWAY_DAYS = 7  # "away past their limit": no answer for a week
