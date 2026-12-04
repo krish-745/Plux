@@ -2,12 +2,12 @@
 id: T151
 type: task
 owner: tech-lead
-status: open
+status: done
 stream: 6
 plan: [B-2a.10]
 links: [T150]
 assigned_by: product-lead
-updated: 2026-12-02
+updated: 2026-12-04
 ---
 # T151: Cut over from the Professor to Plux
 
@@ -21,3 +21,5 @@ updated: 2026-12-02
 - The cut-over gate is signed in DECISIONS §6 and the web app works unchanged.
 
 **Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+4 Dec: the cut-over switch landed (`tests/test_cutover_switch.py`); `PLUX_CUTOVER` is on by default in compose, and 0 falls back to the Professor. Merge 45f2a7e3.

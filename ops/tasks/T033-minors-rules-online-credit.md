@@ -2,7 +2,7 @@
 id: T033
 type: task
 owner: tech-3
-status: open
+status: doing
 stream: 3
 feeds: [4, 5, 2]
 assigned_by: product-lead
@@ -64,3 +64,5 @@ Steps 1 to 4 and the hand check are done on `wbs/3.6-rules-tables` (pushed): 14 
 - 2026-12-04 (tech-3): the new `course` columns are built as `seed/rules/course_columns.jsonl` (782 rows, 10 hand-checked), pushed on `wbs/3.6-rules-tables` 74d6881e and `wbs/3.6-rules-on-base` 3bc24b17. The kg load is T233 (tech-1).
 - 2026-12-04 (tech-3): elective syllabi are built as `seed/rules/elective_syllabus.jsonl` (objectives, outline, outcomes, prerequisites, mode, assessment and reading). 228 of 279 elective codes have a course page; the other 51 are marked `not published`. 105 rows are flagged for a person to check; they don't block the release. Pushed on `wbs/3.6-rules-tables` a32f8bdf and `wbs/3.6-rules-on-base` 02b9c72e.
 - Left: T199 and this branch merging (the tech lead's yes), then the twin and PER-01 read the cut-off from a row. The kg load is T233 (tech-1).
+
+4 Dec: the rules tables are merged into the base locally (fa240808, `int/3.6-rules-on-base`) and reach the base when the merger pushes.

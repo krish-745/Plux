@@ -2,12 +2,12 @@
 id: T228
 type: task
 owner: tech-lead
-status: open
+status: done
 stream: 6
 approver: tech-lead
 links: [T120, T150, T151, T200, T212, T220, T221]
 assigned_by: product-lead
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 # T228: The Plux endpoint uses the decided retrieval and the decided memory
 
@@ -22,3 +22,5 @@ Without this, none of the external-material work (T212, T216, T221) reaches Plux
 **Check first:** a Plux route test asserting the turn's citations come from `retrieval_port` with skill scope; a test that Forget on the Plux endpoint leaves no body in any store; a test that an off-record turn writes nothing.
 
 **Done when:** those tests pass on the base, and the retrieval-port eval runs through the Plux endpoint.
+
+4 Dec: the Plux endpoint uses the decided retrieval and memory, with route tests (`tests/test_plux_retrieval_memory.py`), merge 68aed5e5.

@@ -1,13 +1,26 @@
 ---
 id: status
 type: status
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 # Status
 
 The one live snapshot of where we are. Agents update it in place when a number or a stage changes; history lives in Git.
 
 > **Sprint mode today (3 Dec, until 22:00 IST):** finish every PRD v2 ticket today, working fast and cheap. Rules: top of `CLAUDE.md`. Refining starts 4 Dec.
+
+## 4 Dec: what landed today
+
+On the base (`wbs/6.4-unified-backend`), and on main through this release:
+- T225 tool cap: done (74ae3d47).
+- T228 Plux retrieval and memory: done (68aed5e5).
+- T151 cut-over switch: done (45f2a7e3). `PLUX_CUTOVER` is on in compose, so the web app talks to the agent.
+- Agent parity for practice, `/btw` and role play (AG-practice): landed (b20b5d33). No ticket of its own.
+- Agent deadlines (P0-agent-deadlines): landed (f9087539). No ticket of its own.
+- Adobe infeasible-limit fix: partial (7fc0821b). The general fix is in progress on `wbs/6.45-infeasible-limit-general`. No ticket of its own.
+- T033 rules: doing. Merged locally as fa240808; reaches the base when the merger pushes.
+- T120 alignment: doing, on `wbs/6.43-t120-align`.
+- Board demo: a one-page demo of the generative Board on the real agent (`demo/board-1page`, `/demo/board` behind `FUNDA_DEMO_BOARD=1`). For the tech lead to try; not for the product.
 
 ## Knowledge graph data decision
 

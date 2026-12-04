@@ -2,12 +2,12 @@
 id: T225
 type: task
 owner: tech-lead
-status: open
+status: done
 stream: 6
 approver: tech-lead
 links: [T201, T221, E17]
 assigned_by: product-lead
-updated: 2026-12-03
+updated: 2026-12-04
 ---
 # T225: Decide the Plux tool-registry cap (12 or more) before new tools land
 
@@ -16,3 +16,5 @@ updated: 2026-12-03
 **Do:** decide the cap, or a rule such as tools offered per turn by context, and record it as a §6 row. Add a regression test that fails when the offered schema count goes over the cap.
 
 **Done when:** the §6 row exists and the test passes on the base.
+
+4 Dec: the tool cap landed on the base with its regression test (`plux/tests/test_tool_cap.py`), merge 74ae3d47.
