@@ -1,0 +1,147 @@
+{
+ "G1": {
+  "area": "ups_l1_history_culture",
+  "skills": [
+   "ups_ancient_india",
+   "ups_medieval_india",
+   "ups_colonial_rule",
+   "ups_freedom_struggle",
+   "ups_post_independence",
+   "ups_architecture_sculpture",
+   "ups_performing_arts_literature",
+   "ups_world_history_revolutions",
+   "ups_migration_diaspora"
+  ]
+ },
+ "G2": {
+  "area": "ups_l1_geography",
+  "skills": [
+   "ups_geomorphology",
+   "ups_climatology",
+   "ups_oceanography",
+   "ups_indian_physiography",
+   "ups_resources_distribution",
+   "ups_mapping_locations"
+  ]
+ },
+ "G3": {
+  "area": "ups_l1_polity",
+  "skills": [
+   "ups_constitution_making",
+   "ups_fundamental_rights_dpsp",
+   "ups_basic_structure",
+   "ups_parliament_legislation",
+   "ups_executive_judiciary",
+   "ups_federalism",
+   "ups_constitutional_bodies",
+   "ups_rti_accountability",
+   "ups_civil_services_role",
+   "ups_comparative_politics"
+  ]
+ },
+ "G4": {
+  "area": "ups_l1_economy",
+  "skills": [
+   "ups_national_income",
+   "ups_inflation_money",
+   "ups_is_lm_policy",
+   "ups_budget_deficits",
+   "ups_taxation",
+   "ups_fiscal_federalism",
+   "ups_public_goods_externalities",
+   "ups_development_measurement",
+   "ups_agriculture_food",
+   "ups_infrastructure_investment",
+   "ups_external_sector"
+  ]
+ },
+ "G5": {
+  "area": "ups_l1_environment",
+  "skills": [
+   "ups_ecosystems",
+   "ups_biodiversity_conservation",
+   "ups_climate_science",
+   "ups_climate_agreements",
+   "ups_carbon_pricing",
+   "ups_land_water_food",
+   "ups_disaster_management"
+  ]
+ },
+ "G6": {
+  "area": "ups_l1_science_tech",
+  "skills": [
+   "ups_space_technology",
+   "ups_biotech_health",
+   "ups_it_cyber",
+   "ups_energy_technology"
+  ]
+ },
+ "G7": {
+  "area": "ups_l1_society",
+  "skills": [
+   "ups_demography",
+   "ups_caste_secularism",
+   "ups_urbanisation",
+   "ups_welfare_schemes",
+   "ups_poverty_targeting",
+   "ups_vulnerable_sections"
+  ]
+ },
+ "G8": {
+  "area": "ups_l1_ir_security",
+  "skills": [
+   "ups_ir_theory",
+   "ups_india_foreign_policy",
+   "ups_groupings_institutions",
+   "ups_security_challenges",
+   "ups_money_laundering_cyber"
+  ]
+ },
+ "G9": {
+  "area": "ups_l1_ethics",
+  "skills": [
+   "ups_normative_ethics",
+   "ups_moral_thinkers",
+   "ups_integrity_probity",
+   "ups_whistleblowing",
+   "ups_emotional_intelligence",
+   "ups_ethics_case_studies"
+  ]
+ },
+ "G10": {
+  "area": "ups_l1_csat",
+  "skills": [
+   "ups_reading_inference",
+   "ups_argument_assumptions",
+   "ups_logical_puzzles",
+   "ups_percentages_ratios",
+   "ups_rates_work_time",
+   "ups_counting",
+   "ups_data_interpretation"
+  ]
+ },
+ "G11": {
+  "area": "ups_l1_mains_writing",
+  "skills": [
+   "ups_answer_structure",
+   "ups_essay_writing",
+   "ups_precis_grammar"
+  ]
+ },
+ "G12": {
+  "area": "ups_l1_optional_interview",
+  "skills": [
+   "ups_optional_choice",
+   "ups_interview_communication",
+   "ups_interview_judgement"
+  ]
+ },
+ "G13": {
+  "area": "ups_l1_strategy",
+  "skills": [
+   "ups_official_sources",
+   "ups_exam_pattern_strategy",
+   "ups_mcq_technique"
+  ]
+ }
+}

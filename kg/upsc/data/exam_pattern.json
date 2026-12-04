@@ -1,0 +1,343 @@
+{
+  "exam": "Civil Services Examination",
+  "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+  "notification_date": "2026-02-04",
+  "notification_year": 2026,
+  "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+  "checked_on": "2026-12-04",
+  "preliminary": {
+    "total_marks": {
+      "value": 400,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+      "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+      "notification_year": 2026,
+      "checked_on": "2026-12-04"
+    },
+    "papers": [
+      {
+        "code": "Paper-I",
+        "name": "General Studies Paper-I",
+        "type": "objective_mcq",
+        "qualifying_only": false,
+        "max_marks": {
+          "value": 200,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "question_count": {
+          "value": 100,
+          "note": "Not printed in the examination notice; verified from the official 2026 Prelims GS Paper-I test booklet instructions.",
+          "source_url": "https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-I_25052026.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026 (Test Booklet: Civil Services (Preliminary) Examination, 2026 — General Studies Paper-I)",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "marks_per_question": {
+          "value": 2.0,
+          "note": "Derived from Maximum Marks (200), 100 items, and equal marks per item on the official 2026 Prelims GS Paper-I test booklet.",
+          "source_url": "https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-I_25052026.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026 (Test Booklet: Civil Services (Preliminary) Examination, 2026 — General Studies Paper-I)",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "negative_marking": {
+          "fraction_of_question_marks": "1/3",
+          "decimal_in_notice": 0.33,
+          "marks_deducted_per_wrong_answer": 0.6667,
+          "note": "One-third of the marks assigned to the question deducted per wrong answer (no penalty for unanswered questions).",
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "duration_minutes": {
+          "value": 120,
+          "hours": 2,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        }
+      },
+      {
+        "code": "Paper-II",
+        "name": "General Studies Paper-II (CSAT)",
+        "type": "objective_mcq",
+        "qualifying_only": true,
+        "max_marks": {
+          "value": 200,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "question_count": {
+          "value": 80,
+          "note": "Not printed in the examination notice; verified from the official 2026 Prelims GS Paper-II test booklet instructions.",
+          "source_url": "https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-II_25052026.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026 (Test Booklet: Civil Services (Preliminary) Examination, 2026 — General Studies Paper-II)",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "marks_per_question": {
+          "value": 2.5,
+          "note": "Derived from Maximum Marks (200), 80 items, and equal marks per item on the official 2026 Prelims GS Paper-II test booklet.",
+          "source_url": "https://www.upsc.gov.in/uploads/2026/07/QP_CSP_2026_GENERAL_STUDIES_PAPER-II_25052026.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026 (Test Booklet: Civil Services (Preliminary) Examination, 2026 — General Studies Paper-II)",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "negative_marking": {
+          "fraction_of_question_marks": "1/3",
+          "decimal_in_notice": 0.33,
+          "marks_deducted_per_wrong_answer": 0.8333,
+          "note": "One-third of the marks assigned to the question deducted per wrong answer (no penalty for unanswered questions).",
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "duration_minutes": {
+          "value": 120,
+          "hours": 2,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "qualifying_percentage": {
+          "value": 33,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        }
+      }
+    ]
+  },
+  "mains": {
+    "paper_format": "conventional_essay",
+    "qualifying_papers": [
+      {
+        "code": "Paper-A",
+        "name": "Indian Language (Eighth Schedule)",
+        "counted_for_merit": false,
+        "marks": {
+          "value": 300,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "qualifying_percentage": {
+          "value": 25,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "duration_minutes": {
+          "value": 180,
+          "hours": 3,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        }
+      },
+      {
+        "code": "Paper-B",
+        "name": "English",
+        "counted_for_merit": false,
+        "marks": {
+          "value": 300,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "qualifying_percentage": {
+          "value": 25,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "duration_minutes": {
+          "value": 180,
+          "hours": 3,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        }
+      }
+    ],
+    "merit_papers": [
+      {
+        "code": "Paper-I",
+        "name": "Essay",
+        "counted_for_merit": true,
+        "marks": {
+          "value": 250,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "duration_minutes": {
+          "value": 180,
+          "hours": 3,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        }
+      },
+      {
+        "code": "Paper-II",
+        "name": "General Studies-I (Indian Heritage and Culture, History and Geography of the World and Society)",
+        "counted_for_merit": true,
+        "marks": {
+          "value": 250,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "duration_minutes": {
+          "value": 180,
+          "hours": 3,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        }
+      },
+      {
+        "code": "Paper-III",
+        "name": "General Studies-II (Governance, Constitution, Polity, Social Justice and International Relations)",
+        "counted_for_merit": true,
+        "marks": {
+          "value": 250,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "duration_minutes": {
+          "value": 180,
+          "hours": 3,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        }
+      },
+      {
+        "code": "Paper-IV",
+        "name": "General Studies-III (Technology, Economic Development, Bio-diversity, Environment, Security and Disaster Management)",
+        "counted_for_merit": true,
+        "marks": {
+          "value": 250,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "duration_minutes": {
+          "value": 180,
+          "hours": 3,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        }
+      },
+      {
+        "code": "Paper-V",
+        "name": "General Studies-IV (Ethics, Integrity and Aptitude)",
+        "counted_for_merit": true,
+        "marks": {
+          "value": 250,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "duration_minutes": {
+          "value": 180,
+          "hours": 3,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        }
+      },
+      {
+        "code": "Paper-VI",
+        "name": "Optional Subject - Paper 1",
+        "counted_for_merit": true,
+        "marks": {
+          "value": 250,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "duration_minutes": {
+          "value": 180,
+          "hours": 3,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        }
+      },
+      {
+        "code": "Paper-VII",
+        "name": "Optional Subject - Paper 2",
+        "counted_for_merit": true,
+        "marks": {
+          "value": 250,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        },
+        "duration_minutes": {
+          "value": 180,
+          "hours": 3,
+          "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+          "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+          "notification_year": 2026,
+          "checked_on": "2026-12-04"
+        }
+      }
+    ],
+    "written_subtotal_marks": {
+      "value": 1750,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+      "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+      "notification_year": 2026,
+      "checked_on": "2026-12-04"
+    },
+    "interview_personality_test_marks": {
+      "value": 275,
+      "minimum_qualifying_marks": null,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+      "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+      "notification_year": 2026,
+      "checked_on": "2026-12-04"
+    },
+    "grand_total_marks": {
+      "value": 2025,
+      "source_url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+      "notification_title": "Examination Notice No. 05/2026-CSE — Civil Services Examination, 2026",
+      "notification_year": 2026,
+      "checked_on": "2026-12-04"
+    }
+  }
+}

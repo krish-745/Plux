@@ -1,0 +1,331 @@
+[
+ {
+  "id": "goal_upsc",
+  "name": "UPSC civil services",
+  "skills": [
+   {
+    "skill": "ups_ancient_india",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_medieval_india",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_colonial_rule",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_freedom_struggle",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_post_independence",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_architecture_sculpture",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_performing_arts_literature",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_world_history_revolutions",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_migration_diaspora",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_geomorphology",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_climatology",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_oceanography",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_indian_physiography",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_resources_distribution",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_mapping_locations",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_constitution_making",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_fundamental_rights_dpsp",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_basic_structure",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_parliament_legislation",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_executive_judiciary",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_federalism",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_constitutional_bodies",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_rti_accountability",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_civil_services_role",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_comparative_politics",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_national_income",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_inflation_money",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_is_lm_policy",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_budget_deficits",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_taxation",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_fiscal_federalism",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_public_goods_externalities",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_development_measurement",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_agriculture_food",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_infrastructure_investment",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_external_sector",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_ecosystems",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_biodiversity_conservation",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_climate_science",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_climate_agreements",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_carbon_pricing",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_land_water_food",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_disaster_management",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_space_technology",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_biotech_health",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_it_cyber",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_energy_technology",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_demography",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_caste_secularism",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_urbanisation",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_welfare_schemes",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_poverty_targeting",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_vulnerable_sections",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_ir_theory",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_india_foreign_policy",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_groupings_institutions",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_security_challenges",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_money_laundering_cyber",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_normative_ethics",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_moral_thinkers",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_integrity_probity",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_whistleblowing",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_emotional_intelligence",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_ethics_case_studies",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_reading_inference",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_argument_assumptions",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_logical_puzzles",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_percentages_ratios",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_rates_work_time",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_counting",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_data_interpretation",
+    "w": 1.0
+   },
+   {
+    "skill": "ups_answer_structure",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_essay_writing",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_precis_grammar",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_optional_choice",
+    "w": 0.4
+   },
+   {
+    "skill": "ups_interview_communication",
+    "w": 0.4
+   },
+   {
+    "skill": "ups_interview_judgement",
+    "w": 0.4
+   },
+   {
+    "skill": "ups_official_sources",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_exam_pattern_strategy",
+    "w": 0.7
+   },
+   {
+    "skill": "ups_mcq_technique",
+    "w": 0.7
+   }
+  ],
+  "review": {
+   "status": "proposed"
+  }
+ }
+]

@@ -1,0 +1,60 @@
+{
+ "course_id": "ups_l1_csat",
+ "course_name": "CSAT (prelims paper II)",
+ "course_type": "External",
+ "semester": 99,
+ "credits": 0,
+ "origin": "external",
+ "areas": [],
+ "topics": [
+  {
+   "id": "ups_l2_comprehension",
+   "name": "Comprehension and reasoning",
+   "children": [
+    {
+     "id": "ups_reading_inference",
+     "name": "Reading comprehension and inference"
+    },
+    {
+     "id": "ups_argument_assumptions",
+     "name": "Assumptions and logical consequence",
+     "requires": [
+      "ups_reading_inference"
+     ]
+    },
+    {
+     "id": "ups_logical_puzzles",
+     "name": "Ordering, arrangement and logical puzzles"
+    }
+   ]
+  },
+  {
+   "id": "ups_l2_numeracy",
+   "name": "Basic numeracy",
+   "children": [
+    {
+     "id": "ups_percentages_ratios",
+     "name": "Percentages and ratios"
+    },
+    {
+     "id": "ups_rates_work_time",
+     "name": "Rates, work and time",
+     "requires": [
+      "ups_percentages_ratios"
+     ]
+    },
+    {
+     "id": "ups_counting",
+     "name": "Counting, permutations and combinations"
+    },
+    {
+     "id": "ups_data_interpretation",
+     "name": "Tables, charts and data sufficiency",
+     "requires": [
+      "ups_percentages_ratios"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -25,7 +25,7 @@ sys.path.insert(0, str(REPO / "kg"))
 pytestmark = pytest.mark.skipif(not SEED.exists(), reason="no seed exported")
 
 
-GRAPHS = ("common", "cs", "me", "econ", "founder", "design")
+GRAPHS = ("common", "cs", "me", "econ", "founder", "design", "upsc")
 
 
 def seed_text(graph="cs"):
