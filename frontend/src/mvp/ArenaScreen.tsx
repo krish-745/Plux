@@ -27,7 +27,7 @@ import { StudioRoom, StudioShelf } from './StudioRooms'
 import './places.css'
 import { Deal } from '@/base/motion/Deal'
 import { liveOr } from '@/api/client'
-import { fetchMock, submitMock, toMockQuestions } from './arenaApi'
+import { fetchMock, gradeMock, submitMock, toMockQuestions, type MockGrading } from './arenaApi'
 
 /** The part of the hash after `#arena/`, kept live. */
 function useSub() {
@@ -190,17 +190,21 @@ function MockRoom({ paper }: { paper?: string }) {
   const done = Object.keys(answers).filter((k) => answers[k] != null).length
 
   async function submit() {
-    const m = mark(MOCK, answers)
+    let graded = MOCK
     if (liveMock) {
       try {
-        await submitMock(
+        const grading = await submitMock(
           MOCK.map((q) => ({ item_id: q.id, response: answers[q.id] == null ? null : answers[q.id]! })),
           set.mins * 60 - left
         )
+        // The server grades the live mock: its results set each question's right answer, so the marks below match it.
+        graded = gradeMock(MOCK, answers, grading as MockGrading)
+        setMock(graded)
       } catch {
-        // Keep the local result when a live submission is unavailable.
+        // GAP: a live mock that fails to submit has no answer key on the client, so it marks nothing right (backend down).
       }
     }
+    const m = mark(graded, answers)
     addResult({ room: 'oa', title: set.result, state: 'done', agreed: `${m.right} of ${m.of} right`, level: Math.max(1, Math.round((m.right / m.of) * 4)) })
     setPhase('results')
     window.scrollTo(0, 0)
@@ -364,9 +368,9 @@ function MockRoom({ paper }: { paper?: string }) {
                   {flagged.includes(x.id) && <span className="an-chip">Flagged</span>}
                   {ok ? <span className="an-chip">Right</span> : <span className="an-chip is-warn">You said {answers[x.id] == null ? 'nothing' : lower(x.options[answers[x.id]!]!)}</span>}
                 </div>
-                <SaveMistake q={x.q} saved={isSaved(x.id)} onSave={() => saveMistake(x, answers[x.id])} />
+                {x.right >= 0 && <SaveMistake q={x.q} saved={isSaved(x.id)} onSave={() => saveMistake(x, answers[x.id])} />}
                 <p className="mv-save-why">
-                  <b>{x.options[x.right]}.</b> {x.why} <span className="an-meta">{x.source}</span>
+                  <b>{x.options[x.right] ?? 'Answer not shown'}.</b> {x.why} <span className="an-meta">{x.source}</span>
                 </p>
               </div>
             )
@@ -680,6 +684,8 @@ function PracticeRoom() {
   const [rung, setRung] = useState(0)
   const [checked, setChecked] = useState(false)
   const [log, setLog] = useState<{ ok: boolean; hints: number }[]>([])
+  // GAP: Practice still runs on the sample PRACTICE set. POST /api/engine2/{sid}/rapid-fire/next serves a live MCQ with no
+  // key or hints up front, so wiring it needs an async check in this room (frontend). rapidNext/rapidAnswer in arenaApi.ts.
   const q = PRACTICE[at]
   if (!q) {
     const clean = log.filter((l) => l.ok && !l.hints).length
