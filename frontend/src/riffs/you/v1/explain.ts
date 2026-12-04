@@ -19,8 +19,10 @@ export function explain(q: string, text: string, cites: string[], card?: { id: s
   if (last?.q === q) return
   const c: CardRef[] = card ? [{ id: card.id, t: card.t, proof: PROOF_OF[card.state] ?? 'new', ev: card.line }] : []
   const t: Turn = { kind: 'reply', r: c.length ? { kind: 'cards', text, cards: c, cites } : { kind: 'words', text, cites }, tool: null, plain: false }
-  agent.turns.push({
-    id: `you-${++n}`, q, t: ref(t), about: card ? { kind: 'card', label: card.t, id: card.id } : null,
+  /* a variable, not a literal: `started` (the wait's clock) is newer than some branches' AgentTurn */
+  const at = {
+    id: `you-${++n}`, q, t: ref(t), about: card ? { kind: 'card' as const, label: card.t, id: card.id } : null,
     act: null, undone: false, seen: false, started: typeof performance === 'undefined' ? 0 : performance.now(),
-  })
+  }
+  agent.turns.push(at)
 }
