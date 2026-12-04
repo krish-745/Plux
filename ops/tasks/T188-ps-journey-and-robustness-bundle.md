@@ -34,3 +34,5 @@ updated: 2026-12-04
 **Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.
 
 **Note 2026-12-04 (tech-pm):** Pushed `wbs/2.18-ps-bundle` (67f03571). The 10 beginner-persona failures are fixed (engine: a strong student's correct answers now prove topics). Bundle of 89 cases, each run twice, fake mode, same result both runs: 54 PASS, 1 FAIL, 34 NOT_BUILT. The one FAIL is `negative-control-stable-plan`: it fails in the full run and passes alone, cause not found yet (order dependence, like T204). The 34 NOT_BUILT wait on merges and on other streams' work. `overlap-check.sh` timed out past 100 s and was skipped. Needs: tech lead merge at the next window (see the 4 Dec merge ask in `ops/handoffs/`).
+
+**Note 2026-12-05 (tech-pm orchestrator):** Left: 34 NOT_BUILT wait on features merging; 1 FAIL (negative-control-stable-plan) is order dependent, same family as T204. Waits on: tech lead merge window; tech-pm can look at the order bug next.

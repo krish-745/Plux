@@ -37,3 +37,5 @@ updated: 2026-12-04
 
 **Codex note (4 Dec):** if Codex stops with "model at capacity" or "Reconnecting", press Esc, wait about 6 minutes, then type "continue". If it stops twice, switch model with /model, and commit after every step. Full steps: [codex capacity workaround](../handoffs/2026-12-04-codex-capacity-workaround.md).
 **Tests (4 Dec):** no heavy test runs (no full suite, no green-line sweep, no container test slot). Run only the 1-2 crucial test files for your change. A Claude session (coordinator or reviewer) decides which tests are crucial; Codex doesn't pick them.
+
+**Note 2026-12-05 (tech-pm orchestrator):** Left: accept the Adminer-behind-debug trim so voice fits under 5 GB on arm64. Waits on: tech-3 (web image slimming postponed by product lead).
