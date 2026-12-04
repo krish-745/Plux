@@ -9,11 +9,11 @@ from typing import Any
 
 from alembic import command
 from alembic.config import Config
-from sqlalchemy import JSON, Boolean, Engine, Float, Integer, inspect, select, text
+from sqlalchemy import JSON, Boolean, Engine, Float, Integer, func, inspect, select, text
 from sqlalchemy.orm import Session
 
 from app.config import ROOT
-from app.models import SEED_TABLES, Base, Student
+from app.models import AcademicCalendar, SEED_TABLES, Base, Student
 from app.student_state import recompute_skill_state
 
 
@@ -92,6 +92,18 @@ def init(engine: Engine, seed_dir: Path) -> dict[str, int]:
     if "course" in inspect(engine).get_table_names():
         with Session(engine) as session:
             if session.execute(text("SELECT COUNT(*) FROM course")).scalar():
+                # Existing installs need the newly added calendar on their first startup too.
+                if session.scalar(select(func.count()).select_from(AcademicCalendar)) == 0:
+                    path = seed_dir / "academic_calendar.csv"
+                    if path.exists():
+                        rows = read_csv(path)
+                        table = AcademicCalendar.__table__
+                        for row in rows:
+                            values = {k: _convert(table.c[k], v) for k, v in row.items() if k in table.c}
+                            values = {k: v for k, v in values.items() if v is not None}
+                            session.add(AcademicCalendar(**values))
+                        session.commit()
+                        return {"academic_calendar": len(rows)}
                 return {}
             counts = load_seed(session, seed_dir)
             session.commit()

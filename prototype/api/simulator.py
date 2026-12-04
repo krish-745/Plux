@@ -177,7 +177,21 @@ def study_day(w: World, sim: SimStudent, d: int, rng: random.Random) -> dict:
         return out
     hours = w.profile(sid).weekly_hours_available
     budget = hours * 60.0 / 7.0 * p.budget * (0.6 + 0.8 * rng.random())
-    budget = max(budget, 10.0)  # even a light day is a short session
+    from prototype.api import calendar_student
+    with w.lock:
+        w.set_clock(sid, max(w.clock(sid), day0))
+        context = calendar_student.week(w, sid)
+    targets = calendar_student.day_budgets(context, int(hours * 60))
+    target = next((day["minutes"] for day in targets if day["on"] == context["today"]), 0)
+    today = next((day for day in context["days"] if day["on"] == context["today"]), {})
+    holiday = today.get("holiday")
+    if holiday and not context["study_holidays"]:
+        target = 0
+    if target <= 0:
+        with w.lock:
+            w.set_clock(sid, max(w.clock(sid), day0 + 1.0))
+        return out
+    budget = min(max(budget, 10.0), target)
     session = f"sim-{sid}-{d}"[:64]
     spent = 0.0
     with w.lock:
@@ -188,7 +202,8 @@ def study_day(w: World, sim: SimStudent, d: int, rng: random.Random) -> dict:
             _, plan = w.latest(sid)
             done = views.answered_this_week(w, sid)
             pick = None
-            for b in plan["week"]["blocks"]:
+            blocks, _ = w.calendar_blocks(sid, plan["week"])
+            for b in blocks:
                 todo = [it for it in b["items"] if it["activity"] in ACTIVITY_SIGNAL
                         and not views.is_done(it["id"], done) and it["id"] not in skipped]
                 if todo:
