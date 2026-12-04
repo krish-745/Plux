@@ -422,7 +422,7 @@ function Compose({ placeholder }: { placeholder: string }) {
 
 function ComposerNote() {
   const { running } = useChat()
-  return <span className="cht-bar-note">{running ? 'Send now, and it waits its turn' : 'Files stay on this device'}</span>
+  return <span className="cht-bar-note">{running ? '' : 'Files stay on this device'}</span>
 }
 
 /**
