@@ -42,6 +42,7 @@ def run_row(b, row: dict, card09: bool = True) -> str:
     skill = b.kg.canonical(row["skill"])
     ctx = StudentContext(Facts(), lambda k: None, lambda: {}, [])
     s = core.new_state("gold", skill, at_day(0), ctx, b.fsrs)
+    ladder_rung = 0
     for k, a in enumerate(row["answers"]):
         at = at_day(a.get("day", 0)) + timedelta(minutes=k)
         if a.get("aggregate"):
@@ -62,7 +63,9 @@ def run_row(b, row: dict, card09: bool = True) -> str:
         for o in obs:
             if card09 and single:
                 o = mastery_p2.card09(o, s, int(a.get("hints", 0)))
+            before = s
             s, _ = core.step(s, o, at, single, b.fsrs)
+            s, ladder_rung = mastery_p2.ladder_step(before, s, at, bool(o.passed), ladder_rung, counted=o.w > 0)
     read = at_day(row.get("read_day", row["answers"][-1].get("day", 0))) + timedelta(hours=23)
     return core.view(s, read, 1.0).status
 
