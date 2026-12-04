@@ -4,19 +4,23 @@ import * as React from "react"
 
 import { api, post } from "@/lib/api"
 import {
+  browserVoice,
   loadSpeech,
   manifestHas,
   meter,
   micTone,
   openMic,
   recordClip,
+  resolveStt,
   transcribe,
   type SpeechConfig,
   type SpeechPrefs,
 } from "@/lib/speech/client"
-import { IndusSource, KokoroSource, Player, type Line } from "@/lib/speech/player"
+import { KokoroSource, ServerSource, Player, type Line } from "@/lib/speech/player"
 import { loadVoice } from "@/lib/speech/tts"
 import { BARGE_MIN_MS, shouldIdlePause } from "@/lib/speech/hands-free-state"
+import { clipStats, guardAudio } from "@/lib/speech/guard"
+import { nextReflex, reflexForClip, reflexForDraft, type ReflexKey } from "@/lib/speech/reflex"
 import { startHandsFree, type HandsFree } from "@/lib/speech/vad"
 
 /** One transcribed segment. `handsFree`: it came from the voice detector, so more may follow after a pause. */
@@ -116,13 +120,14 @@ export function useSpeech(
   React.useEffect(() => {
     let live = true
     api<SpeechConfig>("speech/config")
+      .then(resolveStt) // turbo on WebGPU, or its CPU fallback on this device
       .then(async (c) => {
         if (!live) return
         setCfg(c)
         const stt = c.stt.model
         setAvailable(c.enabled && !!stt && (c.fake || (await manifestHas(stt))))
-        const tts = c.tts.engine === "kokoro" ? c.tts.model : null
-        setVoiceOk(c.tts.available && (c.tts.engine !== "kokoro" || c.fake || (!!tts && (await manifestHas(tts)))))
+        const tts = browserVoice(c.tts) ? c.tts.model : null
+        setVoiceOk(c.tts.available && (!browserVoice(c.tts) || c.fake || (!!tts && (await manifestHas(tts)))))
       })
       .catch(() => {})
     if (sid)
@@ -137,11 +142,19 @@ export function useSpeech(
 
   const getPlayer = React.useCallback(() => {
     if (!player.current) {
-      player.current = new Player(cfg?.tts.engine === "kokoro" ? new KokoroSource(cfg) : new IndusSource())
+      player.current = new Player(cfg && browserVoice(cfg.tts) ? new KokoroSource(cfg) : new ServerSource())
       player.current.onState = setPlaying
     }
     return player.current
   }, [cfg])
+
+  /** Start loading the Kokoro voice now, not on the reply's first line (2026-11-30, e2e/voice-gaps.mjs: loading on
+   *  the first line added about 3 s of silence before the first word). Called when the student starts talking: the
+   *  model's reply takes seconds anyway. Only once speech is on, so it is never a page-load download. */
+  const warmVoice = React.useCallback(() => {
+    if (!cfg || !browserVoice(cfg.tts) || !voiceOk || !prefs?.speech_on) return
+    void loadVoice(cfg).catch(() => setVoiceOk(false))
+  }, [cfg, voiceOk, prefs])
 
   const load = React.useCallback(async () => {
     if (!cfg || loaded) return
@@ -183,8 +196,36 @@ export function useSpeech(
     }
   }, [])
 
+  // The reflex lane (PRD v2 R-101): a fixed line the moment the student stops, while STT and the model work.
+  const lastReflex = React.useRef<ReflexKey | null>(null)
+  const heldReflex = React.useRef(false) // a hold already said one: its draft's send mustn't say another
+  const reflexLine = (k: ReflexKey): Line => ({ ref: `tpl:${k}`, sid: null })
+  const primeReflex = React.useCallback(() => {
+    // browser voice: made now in the worker; server voice: the tts container makes it now and keeps it in its cache
+    if (cfg && cfg.tts.engine !== "indus" && voiceOk && prefs?.speech_on) getPlayer().prefetch(reflexLine(nextReflex(lastReflex.current)))
+  }, [cfg, getPlayer, prefs, voiceOk])
+  const playReflex = React.useCallback(() => {
+    if (!cfg || !voiceOk || !prefs?.speech_on || getPlayer().playing) return false
+    const k = nextReflex(lastReflex.current)
+    lastReflex.current = k
+    getPlayer().enqueue([reflexLine(k)])
+    return true
+  }, [cfg, getPlayer, prefs, voiceOk])
+  /** The dock calls this as a spoken draft is sent: hands-free gets its reflex here, a hold already had one. */
+  const reflexOnSend = React.useCallback(
+    (text: string) => {
+      if (heldReflex.current) heldReflex.current = false
+      else if (reflexForDraft(text)) playReflex()
+    },
+    [playReflex]
+  )
+
   const heardAudio = React.useCallback(async (audio: Float32Array, overlapped: boolean, held = false) => {
     setHearing(true)
+    if (held) {
+      const st = clipStats(audio) // before transcribe(), which hands the buffer to the worker
+      if (reflexForClip(st, guardAudio(st))) heldReflex.current = playReflex()
+    }
     try {
       const { text, dropped } = await transcribe(audio)
       if ((dropped || !text) && !held) voicingRef.current?.("empty")
@@ -203,10 +244,11 @@ export function useSpeech(
     } finally {
       setHearing(false)
     }
-  }, [getPlayer, prefs, voiceOk])
+  }, [getPlayer, playReflex, prefs, voiceOk])
 
   const startHold = React.useCallback(async () => {
     voicingRef.current?.("press")
+    warmVoice()
     getPlayer().unlock()
     if (getPlayer().playing) {
       barged.current = true
@@ -214,6 +256,7 @@ export function useSpeech(
       getPlayer().stop()
       bargeRef.current?.(spoken)
     }
+    primeReflex() // after any stop(), which drops lines made ahead
     releaseEarly.current = false
     setPressing(true)
     let stream: MediaStream
@@ -242,7 +285,7 @@ export function useSpeech(
       void c.stop().then((audio) => heardAudio(audio, false, true))
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ensureMic, getPlayer, heardAudio, load])
+  }, [ensureMic, getPlayer, heardAudio, load, primeReflex, warmVoice])
 
   /** The level meter for the button's bars, and the auto-stop for tap mode. One animation frame loop while open. */
   function startMeter(stream: MediaStream) {
@@ -436,6 +479,7 @@ export function useSpeech(
         return savePrefs({ voice_mode: "hold" })
       }
       let stream: MediaStream
+      warmVoice()
       try {
         await load()
         stream = await ensureMic()
@@ -492,7 +536,7 @@ export function useSpeech(
       await savePrefs({ voice_mode: "hands_free" })
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [cfg, ensureMic, heardAudio, load, savePrefs]
+    [cfg, ensureMic, heardAudio, load, savePrefs, warmVoice]
   )
 
   React.useEffect(() => {
@@ -508,7 +552,7 @@ export function useSpeech(
   const speak = React.useCallback(
     (lines: Line[], asked = false) => {
       if (!voiceOk || !(prefs?.speech_on || asked) || !cfg) return
-      if (cfg.tts.engine === "kokoro") {
+      if (browserVoice(cfg.tts)) {
         // the voice loads on the first line, never at page load (§5.12); if it can't, the answers stay captions
         loadVoice(cfg, setProgress)
           .catch(() => setVoiceOk(false))
@@ -565,6 +609,7 @@ export function useSpeech(
     startedAt,
     setHandsFree,
     speak,
+    reflexOnSend,
     stopTalking,
     unlock: () => getPlayer().unlock(), // call from a tap: browsers play no sound before one
     playedLines: () => player.current?.played ?? 0,

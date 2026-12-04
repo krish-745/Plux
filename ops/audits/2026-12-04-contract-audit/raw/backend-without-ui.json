@@ -1,0 +1,240 @@
+{
+ "note": "User-bucket routes with no intended screen/element in my curated rows (rows cover all 32 T161 screens and 9 status places). Some entries are matched by looser intent (see reason). 'dead' list is separate.",
+ "user_bucket_unmatched": [
+  {
+   "route": "GET /api/students/{sid}/ready-next",
+   "bucket": "user",
+   "rids": [],
+   "opId": "ready_next_route_api_students__sid__ready_next_get",
+   "reason": "Strength 'ready next' list; no screen shows what is ready to learn next. Candidate: Today alternatives / Plan next stops."
+  },
+  {
+   "route": "POST /api/students/{sid}/changes/{version}/feedback",
+   "bucket": "user",
+   "rids": [],
+   "opId": "give_api_students__sid__changes__version__feedback_post",
+   "reason": "Verdict+reason feedback on a change card; Change cards drawn use Approve/Not this (decline) instead. Candidate: a thumbs on applied changes."
+  },
+  {
+   "route": "GET /api/ground/events",
+   "bucket": "user",
+   "rids": [
+    "R-235",
+    "R-260"
+   ],
+   "opId": "get_events_api_ground_events_get",
+   "reason": "Grounding fallback log; admin-ish, no screen."
+  },
+  {
+   "route": "POST /api/engine2/{sid}/rapid-fire/next",
+   "bucket": "user",
+   "rids": [
+    "R-020"
+   ],
+   "opId": "rapid_next_api_engine2__sid__rapid_fire_next_post",
+   "reason": "Intended UI uses the draft-stage onboarding check/next; this is the same loop after finish. No post-onboarding 'retake the quick check' screen."
+  },
+  {
+   "route": "POST /api/engine2/{sid}/rapid-fire/answer",
+   "bucket": "user",
+   "rids": [
+    "R-020"
+   ],
+   "opId": "rapid_answer_api_engine2__sid__rapid_fire_answer_post",
+   "reason": "Same as rapid-fire/next: no post-onboarding retake UI."
+  },
+  {
+   "route": "GET /api/engine2/{sid}/state",
+   "bucket": "user",
+   "rids": [
+    "R-247",
+    "R-250"
+   ],
+   "opId": "state_api_engine2__sid__state_get",
+   "reason": "Engine state incl. calibration; no screen (admin/eval only). R-247/R-250."
+  },
+  {
+   "route": "GET /api/engine2/{sid}/next",
+   "bucket": "user",
+   "rids": [
+    "R-136",
+    "R-249"
+   ],
+   "opId": "next_item_api_engine2__sid__next_get",
+   "reason": "Shadow picker; would back Today next-step. Tagged shadow so intentionally not wired."
+  },
+  {
+   "route": "GET /api/engine2/{sid}/plan-or-blocked",
+   "bucket": "user",
+   "rids": [],
+   "opId": "plan_or_blocked_api_engine2__sid__plan_or_blocked_get",
+   "reason": "Current plan or blocked first step; would back the 'no plan yet' state on Plan/Today. No screen draws it."
+  },
+  {
+   "route": "POST /api/students/{sid}/reject-course",
+   "bucket": "user",
+   "rids": [],
+   "opId": "reject_course_api_students__sid__reject_course_post",
+   "reason": "Student rejects a course the engine placed; no Plan control to say 'I am not taking this course'."
+  },
+  {
+   "route": "POST /api/professor/turn",
+   "bucket": "user",
+   "rids": [
+    "R-107",
+    "R-188"
+   ],
+   "opId": "professor_turn_api_professor_turn_post",
+   "reason": "Legacy professor turn; the new UI targets plux/turn."
+  },
+  {
+   "route": "GET /api/students/{sid}/conversation",
+   "bucket": "user",
+   "rids": [],
+   "opId": "conversation_api_students__sid__conversation_get",
+   "reason": "Flat conversation log; superseded by threads; no screen."
+  },
+  {
+   "route": "POST /api/students/{sid}/threads",
+   "bucket": "user",
+   "rids": [],
+   "opId": "open_thread_api_students__sid__threads_post",
+   "reason": "Create a thread; the dock would create implicitly via plux/turn thread_id; no explicit new-conversation control."
+  },
+  {
+   "route": "GET /api/threads/{tid}",
+   "bucket": "user",
+   "rids": [],
+   "opId": "get_thread_api_threads__tid__get",
+   "reason": "Thread read for pick-up; sidebar draws recent chats but intent not explicit."
+  },
+  {
+   "route": "POST /api/threads/{tid}/close",
+   "bucket": "user",
+   "rids": [],
+   "opId": "close_thread_api_threads__tid__close_post",
+   "reason": "Close a thread; no 'end conversation' control."
+  },
+  {
+   "route": "GET /api/speech/config",
+   "bucket": "user",
+   "rids": [],
+   "opId": "speech_config_api_speech_config_get",
+   "reason": "Speech capability probe; needed to show speech-off/fallback states (VOX-06)."
+  },
+  {
+   "route": "GET /api/students/{sid}/speech/tts",
+   "bucket": "user",
+   "rids": [],
+   "opId": "speech_tts_api_students__sid__speech_tts_get",
+   "reason": "TTS audio per student; Plux voice playback would call it (Board mute/speed)."
+  },
+  {
+   "route": "GET /api/speech/tts",
+   "bucket": "user",
+   "rids": [],
+   "opId": "speech_tts_fixed_api_speech_tts_get",
+   "reason": "TTS audio; same as above."
+  },
+  {
+   "route": "GET /api/students/{sid}/speech/say",
+   "bucket": "user",
+   "rids": [],
+   "opId": "speech_say_api_students__sid__speech_say_get",
+   "reason": "Say-lines; no screen reads."
+  },
+  {
+   "route": "GET /api/speech/say",
+   "bucket": "user",
+   "rids": [],
+   "opId": "speech_say_fixed_api_speech_say_get",
+   "reason": "Say-lines; no screen reads."
+  },
+  {
+   "route": "POST /api/sim/{sid}/week",
+   "bucket": "user",
+   "rids": [],
+   "opId": "sim_week_api_sim__sid__week_post",
+   "reason": "Simulated week for demos; admin-only in spirit, bucketed user."
+  }
+ ],
+ "dead_bucket": [
+  {
+   "route": "POST /api/onboarding/{draft_id}/guide",
+   "bucket": "dead",
+   "rids": [],
+   "opId": "guide_api_onboarding__draft_id__guide_post",
+   "reason": "Bucketed dead (no caller today) but an intended UI element needs it"
+  },
+  {
+   "route": "POST /api/onboarding/{draft_id}/ask",
+   "bucket": "dead",
+   "rids": [],
+   "opId": "guide_ask_api_onboarding__draft_id__ask_post",
+   "reason": "Bucketed dead (no caller today) but an intended UI element needs it"
+  },
+  {
+   "route": "GET /api/howtos",
+   "bucket": "dead",
+   "rids": [],
+   "opId": "list_howtos_api_howtos_get",
+   "reason": "Bucketed dead (no caller today) but an intended UI element needs it"
+  },
+  {
+   "route": "GET /api/howtos/{guide_id}",
+   "bucket": "dead",
+   "rids": [],
+   "opId": "get_howto_api_howtos__guide_id__get",
+   "reason": "Support how-to detail; You support contacts/how-tos could open one, list row only is drawn."
+  },
+  {
+   "route": "GET /api/students/{sid}/options",
+   "bucket": "dead",
+   "rids": [],
+   "opId": "options_api_students__sid__options_get",
+   "reason": "Bucketed dead (no caller today) but an intended UI element needs it"
+  },
+  {
+   "route": "POST /api/students/{sid}/options/choose",
+   "bucket": "dead",
+   "rids": [],
+   "opId": "choose_api_students__sid__options_choose_post",
+   "reason": "Bucketed dead (no caller today) but an intended UI element needs it"
+  },
+  {
+   "route": "POST /api/threads/{tid}/compact",
+   "bucket": "dead",
+   "rids": [],
+   "opId": "compact_thread_api_threads__tid__compact_post",
+   "reason": "Thread compaction is backend housekeeping; no UI needed."
+  },
+  {
+   "route": "POST /api/students/{sid}/memory/{memory_id}/reject",
+   "bucket": "dead",
+   "rids": [],
+   "opId": "memory_reject_api_students__sid__memory__memory_id__reject_post",
+   "reason": "Dismissing a PROPOSED memory in You should call reject (UI currently calls forget on proposed rows); route exists, UI uses delete semantics."
+  },
+  {
+   "route": "POST /api/students/{sid}/memory/{memory_id}/pin",
+   "bucket": "dead",
+   "rids": [],
+   "opId": "memory_pin_api_students__sid__memory__memory_id__pin_post",
+   "reason": "Pin: no pin control in You; candidate missing UI."
+  },
+  {
+   "route": "POST /api/students/{sid}/nudges/{nid}/{status}",
+   "bucket": "dead",
+   "rids": [],
+   "opId": "mark_nudge_api_students__sid__nudges__nid___status__post",
+   "reason": "Bucketed dead (no caller today) but an intended UI element needs it"
+  },
+  {
+   "route": "POST /api/students/{sid}/voice/pending/{pid}/cancel",
+   "bucket": "dead",
+   "rids": [],
+   "opId": "voice_cancel_tap_api_students__sid__voice_pending__pid__cancel_post",
+   "reason": "Voice pending confirm is wired in the dock intent; the cancel half has no drawn 'No' button (confirm only)."
+  }
+ ]
+}

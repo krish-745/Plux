@@ -14,6 +14,7 @@ each item's outcome, is kept in p1_week_log, which the student's Plan tab shows 
 from __future__ import annotations
 
 import json
+import math
 import random
 
 from fastapi import APIRouter, HTTPException
@@ -112,11 +113,18 @@ def _one_week(w: World, sid: str, quality: str, seed: str) -> dict:
     rng = random.Random(seed)
     start = w.clock(sid)
     v0, plan = w.latest(sid)
-    blocks = plan.get("week", {}).get("blocks", [])
+    blocks, _ = w.calendar_blocks(sid, plan.get("week", {}))
+    from prototype.api import calendar_student
+    calendar_week = calendar_student.week(w, sid, at_clock=start, aligned=False)
+    targets = calendar_student.day_budgets(calendar_week, int(w.profile(sid).weekly_hours_available * 60))
+    available = [index for index, target in enumerate(targets)
+                 if target["minutes"] > 0 and not (
+                     calendar_week["days"][index].get("holiday")
+                     and not calendar_week["study_holidays"])]
     n = max(1, len(blocks))
     logged, triggers = [], set()
     for k, b in enumerate(blocks):
-        skip_block = rng.random() < prof["skip_block"]
+        skip_block = not available or rng.random() < prof["skip_block"]
         items, graded = [], []
         for it in b["items"]:
             assessed = it["activity"] in ASSESSED
@@ -132,7 +140,8 @@ def _one_week(w: World, sid: str, quality: str, seed: str) -> dict:
             items.append({"id": it["id"], "activity": it["activity"], "minutes": it["minutes"],
                           "assessed": assessed, "status": status})
         if graded:
-            w.set_clock(sid, start + (k + 0.5) * (DAYS_PER_WEEK - 1) / n)  # spread the week's work over its days
+            offset = available[min(len(available) - 1, k * len(available) // n)]
+            w.set_clock(sid, max(w.clock(sid), math.floor(start) + offset + 0.5))
             out = w.submit_block(sid, b["micro"], graded)
             triggers |= {t for t in out.get("triggers", []) if t not in ("NO_TRIGGER", "NO_EVIDENCE")}
         logged.append({"topic": b["micro"], "name": topic_name(b["micro"]), "reason": b.get("reason"),

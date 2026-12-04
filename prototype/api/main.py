@@ -16,7 +16,7 @@ import uuid
 from contextlib import asynccontextmanager
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
@@ -28,6 +28,17 @@ from experiments.prototype_1_3.macro import PlanningTimeout, RulesInfeasible
 from experiments.prototype_1_3.orchestrator import PlanInvalid
 from prototype.api import (
     config,  # noqa: F401  (pins LiteLLM's local price map before anything imports litellm)
+    calendar_routes,
+    academic_record,
+    admin_lab,
+    challenges,
+    goal_mocks,
+    notebook,
+    outside_work,
+    rewards,
+    sharing,
+    todos,
+    uploads,
     admin,
     admin_edit,
     digest,
@@ -42,6 +53,7 @@ from prototype.api import (
     lab,
     livesim,
     onboarding,
+    onboarding_v4,
     outside,
     progress,
     mock,
@@ -72,6 +84,18 @@ from prototype.api.llm import get_llm, note_off, preflight
 from prototype.api.modeldoor import effort_override
 
 log = logging.getLogger("funda.api")
+
+
+def _warm_onboarding() -> None:
+    """Build the onboarding question index once at start-up: cold, the chat's first strengths list took over 30 s
+    (the web app's proxy gives up at 30 s). Never raises."""
+    try:
+        from prototype.api import onboarding_v4
+        from prototype.api.engine import world
+
+        onboarding_v4.teachable(world(), None)
+    except Exception:  # noqa: BLE001 - a warm-up never stops the app
+        logging.getLogger("funda.onboarding").warning("onboarding warm-up failed", exc_info=True)
 
 
 def _warm_search() -> None:
@@ -117,6 +141,7 @@ async def lifespan(app: FastAPI):
     jobs.enqueue("spoken_cleanup", "daily", delay_s=3600)  # Part 5: spoken lines live a day
     jobs.enqueue("idle_sweep", "every", delay_s=60)  # 04i §2: close idle chats about every 10 minutes
     threading.Thread(target=_warm_search, daemon=True).start()  # 6.4, 1 Dec: the first student's search isn't the cold one
+    threading.Thread(target=_warm_onboarding, daemon=True).start()  # the chat onboarding's strengths list
     from prototype.api.speech import config as speech_cfg
 
     threading.Thread(target=speech_cfg.startup_check, daemon=True).start()  # v4 §5.3: Indus asked for but not there
@@ -127,7 +152,11 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Funda prototype 1.1", lifespan=lifespan)
+app.include_router(calendar_routes.router)
+app.include_router(calendar_routes.admin_router)
+app.include_router(academic_record.router)  # T198 academic record (Plan: degree view, CGPA runway)
 app.include_router(onboarding.router)
+app.include_router(onboarding_v4.router)  # the chat onboarding (frontend riff onboarding/v5)
 app.include_router(outside.router)
 app.include_router(behaviour.router)  # p1.1 C2
 app.include_router(habits.router)  # T227 (G-5): weekly habit rollup, opt-in
@@ -149,6 +178,28 @@ app.include_router(levers_router.router)  # T056: the Adobe-case levers and the 
 app.include_router(plux_router)  # T108 (B-2a.1): Plux v2 beside /api/professor/turn until cut-over (T151)
 from prototype.api.support import router as support_router
 app.include_router(support_router)
+# 6.60: student APIs the new frontend's Today and Plan screens call (contract audit tickets 02 and 04)
+app.include_router(todos.router)  # T171 to-dos: own, accept, skip, done
+app.include_router(rewards.router)  # T166 points, shop, packs
+app.include_router(challenges.router)  # T166 challenges
+app.include_router(goal_mocks.router)  # goal-specific mock forms
+app.include_router(quant_mock.interview_router)  # quant interview
+app.include_router(quant_mock.arena_router)  # mental-maths arena
+app.include_router(admin_lab.router)
+if outside_work.enabled():
+    app.include_router(outside_work.router)
+if config.studio_enabled():
+    from prototype.api.studio.routes import router as studio_router
+
+    app.include_router(studio_router)
+if config.sharing_enabled():
+    app.include_router(sharing.router)  # T178: no share route unless explicitly enabled
+if config.note_uploads_enabled():
+    app.include_router(uploads.router)  # T175: local-only Notebook uploads, separately gated
+if config.board_runtime_enabled():
+    from prototype.api.board.routes import mount_board
+
+    mount_board(app)
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
@@ -215,6 +266,9 @@ def _sid(sid: str) -> str:
     if sid not in world().student_ids:
         raise HTTPException(404, f"unknown student {sid}")
     return sid
+
+
+app.include_router(notebook.router, dependencies=[Depends(_sid)])  # T167 Notebook
 
 
 def _plux_cutover() -> bool:
@@ -473,7 +527,8 @@ def submit(sid: str, topic: str, body: BlockAnswers) -> dict:
     w = world()
     _sid(sid)
     _, plan = w.latest(sid)
-    items = {it["id"]: it for b in plan["week"]["blocks"] if b["micro"] == topic for it in b["items"]}
+    blocks, _ = w.calendar_blocks(sid, plan["week"])
+    items = {it["id"]: it for b in blocks if b["micro"] == topic for it in b["items"]}
     if not items:
         raise HTTPException(409, "this block is no longer in the plan; reload the week")
     if len(body.answers) > len(items):
@@ -1292,6 +1347,35 @@ def speech_tts(sid: str, ref: str = Query(..., max_length=80)):
 def speech_tts_fixed(ref: str = Query(..., pattern="^tpl:[a-z_.]+$")):
     """Fixed lines (onboarding steps and the like) need no student."""
     return _tts_response(ref, None)
+
+
+class ServerSay(BaseModel):
+    """Admin > Speech lab only (§5.20): any text, to time the server voice. Never reached by a student's page."""
+    engine: str = Field(pattern="^(supertonic|kokoro)$")
+    voice: str | None = Field(None, max_length=20)
+    steps: int | None = Field(None, ge=2, le=10)
+    text: str = Field(min_length=1, max_length=400)
+
+
+@app.get("/api/admin/speech/server")
+def admin_speech_server() -> dict:
+    """The tts container: is it up, which engines it loaded, their threads and load times."""
+    from prototype.api.speech import config as speech_cfg
+
+    s = speech_cfg.get_speech_settings()
+    body = speech_cfg.server_voice()
+    return {"up": body is not None, "where": s.tts_where, "engine": s.tts_engine,
+            "engines": (body or {}).get("engines", {})}
+
+
+@app.post("/api/admin/speech/say")
+def admin_speech_say(body: ServerSay):
+    from prototype.api.speech import tts
+
+    it = tts.open_stream(body.text, "en", body.engine, body.voice, body.steps, fresh=True)  # time the model, not the cache
+    if it is None:
+        raise HTTPException(503, "the server voice is not running")
+    return StreamingResponse(it, media_type="audio/L16;rate=24000;channels=1", headers={"cache-control": "no-cache"})
 
 
 def _say_response(ref: str, sid: str | None) -> dict:

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
 import { Empty, Section, msgOf } from "@/components/admin/a-shared"
 import { api } from "@/lib/api"
-import type { SpeechConfig } from "@/lib/speech/client"
+import { resolveStt, type SpeechConfig } from "@/lib/speech/client"
 import { cachedBytes, downloadModel, localModels, mb, removeModel, type LocalModel } from "@/lib/speech/models"
 
 type Row = { model: LocalModel; have: number; state: "idle" | "downloading" | "error"; error?: string }
@@ -17,7 +17,7 @@ type Row = { model: LocalModel; have: number; state: "idle" | "downloading" | "e
 const ROLE = { in: "Speech to text", out: "The Professor's voice" } as const
 
 async function check(): Promise<{ c: SpeechConfig; rows: Row[] }> {
-  const c = await api<SpeechConfig>("speech/config")
+  const c = await resolveStt(await api<SpeechConfig>("speech/config"))
   const ms = c.enabled && !c.fake ? await localModels(c) : []
   const rows = await Promise.all(ms.map(async (m) => ({ model: m, have: await cachedBytes(m), state: "idle" as const })))
   return { c, rows }

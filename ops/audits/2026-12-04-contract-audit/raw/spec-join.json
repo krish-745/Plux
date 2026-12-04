@@ -1,0 +1,3294 @@
+{
+ "rids": {
+  "R-001": {
+   "area": "packaging",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-002": {
+   "area": "egress",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-003": {
+   "area": "model config",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-004": {
+   "area": "packaging",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-005": {
+   "area": "seed and reset",
+   "status": "built",
+   "owner": "tech-3",
+   "routes": [
+    "POST /api/admin/reset"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-006": {
+   "area": "synthetic students",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-007": {
+   "area": "admin edits",
+   "status": "built",
+   "owner": "tech-3",
+   "routes": [
+    "PATCH /api/admin/edit/student/{sid}",
+    "POST /api/admin/edit/score",
+    "PATCH /api/admin/edit/course/{code}",
+    "POST /api/students/{sid}/goal",
+    "GET /api/students/{sid}/changes/{version}"
+   ],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-008": {
+   "area": "style invariance",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-009": {
+   "area": "declared scope",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-010": {
+   "area": "side questions",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-011": {
+   "area": "not-possible replies",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "dock"
+   ],
+   "route_none": true
+  },
+  "R-012": {
+   "area": "timeout fallback",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "dock"
+   ],
+   "route_none": true
+  },
+  "R-013": {
+   "area": "verifier and determinism",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-014": {
+   "area": "change card wording",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [
+    "GET /api/students/{sid}/changes/{version}/explanation"
+   ],
+   "screens": [
+    "studio",
+    "todo",
+    "today-changes"
+   ],
+   "route_none": false
+  },
+  "R-020": {
+   "area": "rapid fire",
+   "status": "built",
+   "owner": "tech-2",
+   "routes": [
+    "POST /api/onboarding/{draft_id}/check/answer",
+    "POST /api/onboarding/{draft_id}/check/next",
+    "POST /api/onboarding/{draft_id}/check/skip",
+    "POST /api/engine2/{sid}/rapid-fire/answer",
+    "POST /api/engine2/{sid}/rapid-fire/next"
+   ],
+   "screens": [
+    "studio",
+    "todo",
+    "welcome"
+   ],
+   "route_none": false
+  },
+  "R-021": {
+   "area": "teach-a-junior opener",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "unsure"
+   ],
+   "route_none": true
+  },
+  "R-022": {
+   "area": "fit band",
+   "status": "built",
+   "owner": "tech-2",
+   "routes": [
+    "GET /api/engine2/{sid}/fit-band"
+   ],
+   "screens": [
+    "map",
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-023": {
+   "area": "proof gate",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [
+    "GET /api/engine2/{sid}/levels"
+   ],
+   "screens": [
+    "studio",
+    "todo",
+    "check-sheet"
+   ],
+   "route_none": false
+  },
+  "R-024": {
+   "area": "levels",
+   "status": "built",
+   "owner": "tech-2",
+   "routes": [
+    "GET /api/engine2/{sid}/levels"
+   ],
+   "screens": [
+    "studio",
+    "todo",
+    "proven-reveal"
+   ],
+   "route_none": false
+  },
+  "R-025": {
+   "area": "proof rule",
+   "status": "shadow",
+   "owner": "tech-2",
+   "routes": [
+    "GET /api/admin/engine2/shadow"
+   ],
+   "screens": [
+    "admin",
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-026": {
+   "area": "question trust status",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [
+    "admin"
+   ],
+   "route_none": true
+  },
+  "R-027": {
+   "area": "deep-goal coverage",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [
+    "GET /api/admin/coverage",
+    "GET /api/admin/coverage.csv"
+   ],
+   "screens": [
+    "admin",
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-039": {
+   "area": "needs_figure flag",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [
+    "admin",
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-047": {
+   "area": "bank quality report",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-048": {
+   "area": "cheap restart",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-028": {
+   "area": "timed mock",
+   "status": "built",
+   "owner": "tech-2",
+   "routes": [
+    "GET /api/students/{sid}/mock",
+    "POST /api/students/{sid}/mock/answers"
+   ],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-029": {
+   "area": "re-diagnosis triggers",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-030": {
+   "area": "event schema v2",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-031": {
+   "area": "confidence tap",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "check-sheet"
+   ],
+   "route_none": true
+  },
+  "R-032": {
+   "area": "daily deck",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "today-deck",
+    "today"
+   ],
+   "route_none": true
+  },
+  "R-033": {
+   "area": "calibration stat",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [
+    "you",
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-034": {
+   "area": "hints",
+   "status": "built",
+   "owner": "product-lead",
+   "routes": [
+    "POST /api/items/{item_id}/hint"
+   ],
+   "screens": [
+    "arena",
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-035": {
+   "area": "streak",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-036": {
+   "area": "admin clock",
+   "status": "built",
+   "owner": "tech-3",
+   "routes": [
+    "POST /api/students/{sid}/clock/advance",
+    "POST /api/admin/journey/{sid}/fast-forward"
+   ],
+   "screens": [
+    "admin",
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-037": {
+   "area": "trail",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "plan-trail"
+   ],
+   "route_none": true
+  },
+  "R-038": {
+   "area": "proactive to-dos",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "today-todos"
+   ],
+   "route_none": true
+  },
+  "R-040": {
+   "area": "Plux persona block",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [
+    "dock"
+   ],
+   "route_none": true
+  },
+  "R-041": {
+   "area": "disclosure and abuse",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "dock"
+   ],
+   "route_none": true
+  },
+  "R-042": {
+   "area": "streaming turns",
+   "status": "built",
+   "owner": "tech-lead",
+   "routes": [
+    "POST /api/professor/turn/stream"
+   ],
+   "screens": [
+    "studio",
+    "todo",
+    "dock"
+   ],
+   "route_none": false
+  },
+  "R-043": {
+   "area": "board command runtime",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "board"
+   ],
+   "route_none": true
+  },
+  "R-044": {
+   "area": "focus tags",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "board"
+   ],
+   "route_none": true
+  },
+  "R-045": {
+   "area": "generated lessons",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "dev"
+   ],
+   "route_none": true
+  },
+  "R-046": {
+   "area": "model and effort picker",
+   "status": "built",
+   "owner": "tech-lead",
+   "routes": [
+    "GET /api/models"
+   ],
+   "screens": [
+    "you",
+    "studio",
+    "todo",
+    "voice-pick"
+   ],
+   "route_none": false
+  },
+  "R-050": {
+   "area": "metamorphic levers",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [
+    "admin"
+   ],
+   "route_none": true
+  },
+  "R-051": {
+   "area": "held-out set",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [
+    "admin"
+   ],
+   "route_none": true
+  },
+  "R-052": {
+   "area": "baselines and oracle",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [
+    "admin"
+   ],
+   "route_none": true
+  },
+  "R-053": {
+   "area": "judge presets",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [
+    "GET /api/admin/time/presets",
+    "GET /api/admin/lab/plan-diff"
+   ],
+   "screens": [
+    "admin",
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-054": {
+   "area": "deliverables",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-100": {
+   "area": "voice modalities",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-101": {
+   "area": "voice modalities",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "voice-pick"
+   ],
+   "route_none": true
+  },
+  "R-102": {
+   "area": "voice modalities",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [
+    "POST /api/students/{sid}/speech/spoken-upto"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-103": {
+   "area": "voice modalities",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [
+    "POST /api/students/{sid}/voice/pending/{pid}/confirm"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-104": {
+   "area": "voice modalities",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-105": {
+   "area": "voice modalities",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [
+    "GET /api/students/{sid}/mock",
+    "POST /api/students/{sid}/mock/answers"
+   ],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-106": {
+   "area": "voice modalities",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-107": {
+   "area": "voice modalities",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [
+    "POST /api/professor/turn"
+   ],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-108": {
+   "area": "voice modalities",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-109": {
+   "area": "voice modalities",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-110": {
+   "area": "voice modalities",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-120": {
+   "area": "plux to-dos",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-121": {
+   "area": "plux to-dos",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-122": {
+   "area": "plux to-dos",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-123": {
+   "area": "plux to-dos",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-124": {
+   "area": "plux to-dos",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-125": {
+   "area": "plux to-dos",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [
+    "GET /api/students/{sid}/nudges"
+   ],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-126": {
+   "area": "plux to-dos",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [
+    "map"
+   ],
+   "route_none": true
+  },
+  "R-127": {
+   "area": "plux to-dos",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "you",
+    "arena",
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-130": {
+   "area": "content engine",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [
+    "arena",
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-131": {
+   "area": "content engine",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [
+    "POST /api/admin/checks/run"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-132": {
+   "area": "content engine",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-133": {
+   "area": "content engine",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-134": {
+   "area": "content engine",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [
+    "POST /api/items/{item_id}/flag",
+    "GET /api/admin/flags"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-135": {
+   "area": "content engine",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-136": {
+   "area": "content engine",
+   "status": "shadow",
+   "owner": "tech-2",
+   "routes": [
+    "GET /api/engine2/{sid}/next"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-137": {
+   "area": "content engine",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-138": {
+   "area": "content engine",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-139": {
+   "area": "content engine",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [
+    "board",
+    "lessons",
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-140": {
+   "area": "content engine",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-141": {
+   "area": "content engine",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-142": {
+   "area": "content engine",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [
+    "map",
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-143": {
+   "area": "content engine",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-150": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-151": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "arena-studio-room"
+   ],
+   "route_none": true
+  },
+  "R-152": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [
+    "POST /api/students/{sid}/outside/{skill}",
+    "POST /api/students/{sid}/outside/{skill}/check"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-153": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-154": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [
+    "POST /api/items/{item_id}/hint"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-155": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-156": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-157": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-158": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-160": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-159": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "arena-studio-room"
+   ],
+   "route_none": true
+  },
+  "R-161": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-162": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-163": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-165": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [
+    "GET /api/topics/{skill_id}/past-papers"
+   ],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-166": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-167": {
+   "area": "game copy",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-170": {
+   "area": "platform lab",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-171": {
+   "area": "platform lab",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-172": {
+   "area": "platform lab",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-173": {
+   "area": "platform lab",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [
+    "admin"
+   ],
+   "route_none": true
+  },
+  "R-174": {
+   "area": "platform lab",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-175": {
+   "area": "platform lab",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-176": {
+   "area": "platform lab",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-177": {
+   "area": "platform lab",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-178": {
+   "area": "notebook",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-179": {
+   "area": "notebook",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "notebook"
+   ],
+   "route_none": true
+  },
+  "R-180": {
+   "area": "notebook",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-181": {
+   "area": "notebook",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-182": {
+   "area": "notebook",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [
+    "GET /api/students/{sid}/proposals",
+    "POST /api/students/{sid}/proposals/{pid}/approve",
+    "POST /api/students/{sid}/proposals/{pid}/decline"
+   ],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-183": {
+   "area": "notebook",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-184": {
+   "area": "notebook",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-185": {
+   "area": "notebook",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [
+    "notebook",
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-186": {
+   "area": "notebook",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [
+    "notebook",
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-187": {
+   "area": "navigation exams",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-188": {
+   "area": "navigation exams",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [
+    "POST /api/professor/turn",
+    "POST /api/threads/{tid}/asides/{turn_id}/save"
+   ],
+   "screens": [
+    "studio",
+    "todo",
+    "dock"
+   ],
+   "route_none": false
+  },
+  "R-189": {
+   "area": "navigation exams",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [
+    "GET /api/students/{sid}/changes/{version}",
+    "GET /api/students/{sid}/history"
+   ],
+   "screens": [
+    "studio",
+    "todo",
+    "changes-tray"
+   ],
+   "route_none": false
+  },
+  "R-190": {
+   "area": "navigation exams",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-191": {
+   "area": "navigation exams",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [
+    "GET /api/topics/{skill_id}/past-papers"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-192": {
+   "area": "navigation exams",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-193": {
+   "area": "navigation exams",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-194": {
+   "area": "rewards comebacks",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "rewards",
+    "today-cards",
+    "open-card-pack",
+    "cards-review",
+    "today-packs"
+   ],
+   "route_none": true
+  },
+  "R-195": {
+   "area": "rewards comebacks",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "today-week"
+   ],
+   "route_none": true
+  },
+  "R-196": {
+   "area": "rewards comebacks",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "fork"
+   ],
+   "route_none": true
+  },
+  "R-197": {
+   "area": "rewards comebacks",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [
+    "POST /api/onboarding"
+   ],
+   "screens": [
+    "studio",
+    "todo",
+    "landing"
+   ],
+   "route_none": false
+  },
+  "R-198": {
+   "area": "rewards comebacks",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-199": {
+   "area": "rewards comebacks",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [
+    "GET /api/topics/{skill_id}/past-papers"
+   ],
+   "screens": [
+    "map",
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-220": {
+   "area": "rewards comebacks",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "today-coming"
+   ],
+   "route_none": true
+  },
+  "R-221": {
+   "area": "rewards comebacks",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-222": {
+   "area": "rewards comebacks",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-227": {
+   "area": "rewards comebacks",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [
+    "GET /api/students/{sid}/today"
+   ],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-228": {
+   "area": "rewards comebacks",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-229": {
+   "area": "data first",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-230": {
+   "area": "data first",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-231": {
+   "area": "data first",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-232": {
+   "area": "data first",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-233": {
+   "area": "data first",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [
+    "GET /api/engine2/{sid}/evidence"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-234": {
+   "area": "data first",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-235": {
+   "area": "retrieval",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [
+    "POST /api/ground",
+    "GET /api/ground/events"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-236": {
+   "area": "retrieval",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-237": {
+   "area": "retrieval",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-238": {
+   "area": "evals",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-239": {
+   "area": "data first",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-240": {
+   "area": "data first",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-241": {
+   "area": "data first",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-242": {
+   "area": "data first",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-243": {
+   "area": "data first",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-244": {
+   "area": "data first",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [
+    "POST /api/students/{sid}/outside/{skill}"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-300": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [
+    "GET /api/students/{sid}/memory"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-301": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [
+    "POST /api/students/{sid}/memory"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-302": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-303": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [
+    "POST /api/students/{sid}/memory/{memory_id}/confirm"
+   ],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-304": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [
+    "DELETE /api/students/{sid}/memory/{memory_id}",
+    "POST /api/students/{sid}/memory/forget-all"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-305": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [
+    "GET /api/students/{sid}/memory/export",
+    "PATCH /api/students/{sid}/memory/{memory_id}",
+    "POST /api/students/{sid}/memory/pause",
+    "POST /api/students/{sid}/memory/forget-all"
+   ],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-306": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-307": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [
+    "GET /api/students/{sid}/threads"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-308": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-309": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-310": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-311": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-312": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-313": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-314": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-315": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-316": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-317": {
+   "area": "plux memory",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-245": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-200": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-201": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-202": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-203": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-204": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-205": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-206": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-207": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "map",
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-208": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-209": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-210": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-211": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-212": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-213": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-214": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-215": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-216": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-217": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-218": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-219": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-223": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-224": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-225": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [
+    "map",
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-226": {
+   "area": "P2 backlog",
+   "status": "later",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-246": {
+   "area": "engine branch A shadow",
+   "status": "shadow",
+   "owner": "tech-2",
+   "routes": [
+    "GET /api/admin/engine2/shadow"
+   ],
+   "screens": [
+    "admin",
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-247": {
+   "area": "practice units as states",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [
+    "GET /api/engine2/{sid}/state"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-248": {
+   "area": "evidence weight factors",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [
+    "GET /api/engine2/{sid}/evidence"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-249": {
+   "area": "one picker with hard filters",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [
+    "GET /api/engine2/{sid}/next"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-250": {
+   "area": "calibration and percentile",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [
+    "GET /api/engine2/{sid}/state"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-251": {
+   "area": "FSRS-6 in shadow",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-252": {
+   "area": "triggers with logged inputs",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-253": {
+   "area": "open answers graded 3 times",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-254": {
+   "area": "plan value score with factors",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [
+    "GET /api/students/{sid}/changes/{version}"
+   ],
+   "screens": [
+    "studio",
+    "todo",
+    "today-changes"
+   ],
+   "route_none": false
+  },
+  "R-255": {
+   "area": "talk and roleplay lanes",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [],
+   "screens": [
+    "dock"
+   ],
+   "route_none": true
+  },
+  "R-256": {
+   "area": "strict schemas for twelve tools",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-257": {
+   "area": "explain_path built by code",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-258": {
+   "area": "persona in block 1b",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-259": {
+   "area": "claim validator by lexicon",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-260": {
+   "area": "ground with logged fallbacks",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [
+    "POST /api/ground",
+    "GET /api/ground/events"
+   ],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-261": {
+   "area": "frontier fuse as third RRF list",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-262": {
+   "area": "embedding failure is invisible",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [
+    "POST /api/ground"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-263": {
+   "area": "skill ids on memories by code",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [
+    "POST /api/students/{sid}/memory"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-264": {
+   "area": "item family interface",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-265": {
+   "area": "distractors carry a diagnosis",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-278": {
+   "area": "bank fast lane by 25 Nov",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-266": {
+   "area": "gate bars on planted-fault fixture",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-267": {
+   "area": "reproducible releases",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-268": {
+   "area": "G7 on 6 cells until 29 Nov",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-269": {
+   "area": "every model call declares its type",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-270": {
+   "area": "circuit breaker and response cache",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-271": {
+   "area": "daily token cap per student",
+   "status": "not built",
+   "owner": "tech-3",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "dock"
+   ],
+   "route_none": true
+  },
+  "R-272": {
+   "area": "egress test covers every call type",
+   "status": "not built",
+   "owner": "needs phase L ticket",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-273": {
+   "area": "degraded-mode suite",
+   "status": "not built",
+   "owner": "needs phase L ticket",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-274": {
+   "area": "cost and latency per call type",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [
+    "admin"
+   ],
+   "route_none": true
+  },
+  "R-275": {
+   "area": "one command runs mechanism map",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-276": {
+   "area": "pass^3 for agent suites",
+   "status": "not built",
+   "owner": "tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-277": {
+   "area": "PPR spike against fuse",
+   "status": "later",
+   "owner": "tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-340": {
+   "area": "interest vs evidence",
+   "status": "not built",
+   "owner": "needs phase L ticket",
+   "routes": [],
+   "screens": [
+    "map",
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-341": {
+   "area": "probe sprint and four cases",
+   "status": "not built",
+   "owner": " needs phase L ticket",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-342": {
+   "area": "predict then check",
+   "status": "not built",
+   "owner": "needs phase L ticket",
+   "routes": [],
+   "screens": [
+    "map",
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-343": {
+   "area": "override with cost",
+   "status": "not built",
+   "owner": "needs phase L ticket",
+   "routes": [],
+   "screens": [
+    "map",
+    "studio",
+    "todo"
+   ],
+   "route_none": true
+  },
+  "R-344": {
+   "area": "hidden truth gains",
+   "status": "not built",
+   "owner": " tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-345": {
+   "area": "3-semester simulator",
+   "status": "not built",
+   "owner": " tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-346": {
+   "area": "semester timeline",
+   "status": "not built",
+   "owner": " needs phase L ticket",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-347": {
+   "area": "data quality suite",
+   "status": "not built",
+   "owner": " tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-348": {
+   "area": "human-verified sample",
+   "status": "not built",
+   "owner": " product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-349": {
+   "area": "minors and rules tables",
+   "status": "not built",
+   "owner": " tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-350": {
+   "area": "sources.csv",
+   "status": "not built",
+   "owner": " tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-351": {
+   "area": "768 embeddings",
+   "status": "not built",
+   "owner": " tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-352": {
+   "area": "arm64 images",
+   "status": "not built",
+   "owner": " tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-353": {
+   "area": "quantitative survey",
+   "status": "not built",
+   "owner": " product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-354": {
+   "area": "35 skills anchored",
+   "status": "not built",
+   "owner": " tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-355": {
+   "area": "Studio in Arena",
+   "status": "not built",
+   "owner": "product-lead",
+   "routes": [],
+   "screens": [
+    "studio",
+    "todo",
+    "arena-studio-room"
+   ],
+   "route_none": true
+  },
+  "R-356": {
+   "area": "grading rule STU-01 to STU-04",
+   "status": "not built",
+   "owner": " tech-2",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-357": {
+   "area": "M12 Fix this screen",
+   "status": "not built",
+   "owner": " needs phase L ticket",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-358": {
+   "area": "M13 heuristic critique",
+   "status": "not built",
+   "owner": " needs phase L ticket",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-359": {
+   "area": "M15 design for an agent",
+   "status": "not built",
+   "owner": " tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-360": {
+   "area": "M16 numbers case",
+   "status": "not built",
+   "owner": " needs phase L ticket",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-361": {
+   "area": "M17 customer interview",
+   "status": "not built",
+   "owner": " needs phase L ticket",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-362": {
+   "area": "M18 decision cases and M19 panel",
+   "status": "not built",
+   "owner": " needs phase L ticket",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-363": {
+   "area": "quant goal",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [
+    "GET /api/students/{sid}/mock/quant",
+    "GET /api/students/{sid}/mock/quant/{form_id}",
+    "POST /api/students/{sid}/mock/quant/{form_id}",
+    "POST /api/students/{sid}/mock/quant/{form_id}/action"
+   ],
+   "screens": [],
+   "route_none": false
+  },
+  "R-364": {
+   "area": "M20 market-making game",
+   "status": "not built",
+   "owner": " needs phase L ticket",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-365": {
+   "area": "designer goal deep",
+   "status": "not built",
+   "owner": " tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-366": {
+   "area": "founder goal deep",
+   "status": "not built",
+   "owner": " tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-367": {
+   "area": "UPSC strong",
+   "status": "not built",
+   "owner": " tech-1",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-368": {
+   "area": "GATE route deep and MS strong",
+   "status": "not built",
+   "owner": "tech-1",
+   "routes": [
+    "GET /api/students/{sid}/mock/gate",
+    "GET /api/students/{sid}/mock/gate/{form_id}",
+    "POST /api/students/{sid}/mock/gate/{form_id}",
+    "PUT /api/students/{sid}/mock/gate/{form_id}/answers/{position}",
+    "POST /api/students/{sid}/mock/gate/{form_id}/submit"
+   ],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-369": {
+   "area": "campus data anonymised",
+   "status": "not built",
+   "owner": " tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-370": {
+   "area": "human labels for kappa gates",
+   "status": "not built",
+   "owner": " product-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-371": {
+   "area": "outside evidence with viva",
+   "status": "not built",
+   "owner": "tech-2",
+   "routes": [
+    "POST /api/students/{sid}/outside/{skill}",
+    "POST /api/students/{sid}/outside/{skill}/check",
+    "POST /api/students/{sid}/outside/{skill}/check/answer"
+   ],
+   "screens": [
+    "studio",
+    "todo"
+   ],
+   "route_none": false
+  },
+  "R-372": {
+   "area": "Studio evals",
+   "status": "not built",
+   "owner": " tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-373": {
+   "area": "PS examples as seed profiles",
+   "status": "not built",
+   "owner": " tech-pm",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-374": {
+   "area": "boots with no key",
+   "status": "not built",
+   "owner": " tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-375": {
+   "area": "LiteLLM drop_params and cost lookups",
+   "status": "not built",
+   "owner": " tech-lead",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-376": {
+   "area": "ports and compose rules",
+   "status": "not built",
+   "owner": " tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-377": {
+   "area": "submission excludes agent layer",
+   "status": "not built",
+   "owner": " tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  },
+  "R-378": {
+   "area": "deep-goal source map",
+   "status": "not built",
+   "owner": " tech-3",
+   "routes": [],
+   "screens": [],
+   "route_none": true
+  }
+ },
+ "screens": {
+  "landing": {
+   "files": [
+    "frontend/src/base/LandingScreen.tsx"
+   ],
+   "title": "Landing",
+   "rids": [
+    "R-197"
+   ],
+   "routes": [
+    "POST /api/onboarding"
+   ]
+  },
+  "welcome": {
+   "files": [
+    "frontend/src/base/OnboardingScreen.tsx"
+   ],
+   "title": "Onboarding",
+   "rids": [
+    "R-020"
+   ],
+   "routes": [
+    "POST /api/engine2/{sid}/rapid-fire/answer",
+    "POST /api/engine2/{sid}/rapid-fire/next",
+    "POST /api/onboarding/{draft_id}/check/answer",
+    "POST /api/onboarding/{draft_id}/check/next",
+    "POST /api/onboarding/{draft_id}/check/skip"
+   ]
+  },
+  "today": {
+   "files": [
+    "frontend/src/base/HomeScreen.tsx"
+   ],
+   "title": "Home",
+   "rids": [
+    "R-032"
+   ],
+   "routes": []
+  },
+  "map": {
+   "files": [
+    "frontend/src/base/MapScreen.tsx"
+   ],
+   "title": "Plan",
+   "rids": [
+    "R-022",
+    "R-126",
+    "R-142",
+    "R-199",
+    "R-207",
+    "R-225",
+    "R-340",
+    "R-342",
+    "R-343"
+   ],
+   "routes": [
+    "GET /api/engine2/{sid}/fit-band",
+    "GET /api/topics/{skill_id}/past-papers"
+   ]
+  },
+  "you": {
+   "files": [
+    "frontend/src/base/YouScreen.tsx"
+   ],
+   "title": "You",
+   "rids": [
+    "R-033",
+    "R-046",
+    "R-127"
+   ],
+   "routes": [
+    "GET /api/models"
+   ]
+  },
+  "board": {
+   "files": [
+    "frontend/src/scenes/LessonsScreen.tsx"
+   ],
+   "title": "Board",
+   "rids": [
+    "R-043",
+    "R-044",
+    "R-139"
+   ],
+   "routes": []
+  },
+  "lessons": {
+   "files": [
+    "frontend/src/scenes/LessonsScreen.tsx"
+   ],
+   "title": "Lessons (alias of board)",
+   "rids": [
+    "R-139"
+   ],
+   "routes": []
+  },
+  "arena": {
+   "files": [
+    "frontend/src/mvp/ArenaScreen.tsx"
+   ],
+   "title": "Arena",
+   "rids": [
+    "R-034",
+    "R-127",
+    "R-130"
+   ],
+   "routes": [
+    "POST /api/items/{item_id}/hint"
+   ]
+  },
+  "notebook": {
+   "files": [
+    "frontend/src/mvp/NotebookScreen.tsx"
+   ],
+   "title": "Notebook",
+   "rids": [
+    "R-179",
+    "R-185",
+    "R-186"
+   ],
+   "routes": []
+  },
+  "fork": {
+   "files": [
+    "frontend/src/mvp/ForkScreen.tsx"
+   ],
+   "title": "Fork",
+   "rids": [
+    "R-196"
+   ],
+   "routes": []
+  },
+  "admin": {
+   "files": [
+    "frontend/src/mvp/AdminScreen.tsx"
+   ],
+   "title": "Admin",
+   "rids": [
+    "R-025",
+    "R-026",
+    "R-027",
+    "R-036",
+    "R-039",
+    "R-050",
+    "R-051",
+    "R-052",
+    "R-053",
+    "R-173",
+    "R-246",
+    "R-274"
+   ],
+   "routes": [
+    "GET /api/admin/coverage",
+    "GET /api/admin/coverage.csv",
+    "GET /api/admin/engine2/shadow",
+    "GET /api/admin/lab/plan-diff",
+    "GET /api/admin/time/presets",
+    "POST /api/admin/journey/{sid}/fast-forward",
+    "POST /api/students/{sid}/clock/advance"
+   ]
+  },
+  "dev": {
+   "files": [
+    "frontend/src/mvp/holo/DevScreen.tsx"
+   ],
+   "title": "Card art (dev)",
+   "rids": [
+    "R-045"
+   ],
+   "routes": []
+  },
+  "studio": {
+   "files": [
+    "frontend/src/studio/StudioScreen.tsx"
+   ],
+   "title": "Studio",
+   "rids": [
+    "R-007",
+    "R-011",
+    "R-012",
+    "R-014",
+    "R-020",
+    "R-021",
+    "R-022",
+    "R-023",
+    "R-024",
+    "R-025",
+    "R-027",
+    "R-028",
+    "R-031",
+    "R-032",
+    "R-033",
+    "R-034",
+    "R-035",
+    "R-036",
+    "R-037",
+    "R-038",
+    "R-039",
+    "R-041",
+    "R-042",
+    "R-043",
+    "R-044",
+    "R-045",
+    "R-046",
+    "R-048",
+    "R-053",
+    "R-101",
+    "R-104",
+    "R-105",
+    "R-106",
+    "R-107",
+    "R-110",
+    "R-120",
+    "R-122",
+    "R-125",
+    "R-127",
+    "R-130",
+    "R-139",
+    "R-140",
+    "R-142",
+    "R-143",
+    "R-150",
+    "R-151",
+    "R-156",
+    "R-157",
+    "R-159",
+    "R-160",
+    "R-161",
+    "R-162",
+    "R-165",
+    "R-178",
+    "R-181",
+    "R-182",
+    "R-184",
+    "R-185",
+    "R-186",
+    "R-188",
+    "R-189",
+    "R-190",
+    "R-192",
+    "R-194",
+    "R-195",
+    "R-196",
+    "R-197",
+    "R-199",
+    "R-207",
+    "R-220",
+    "R-221",
+    "R-223",
+    "R-224",
+    "R-225",
+    "R-227",
+    "R-229",
+    "R-246",
+    "R-254",
+    "R-260",
+    "R-271",
+    "R-303",
+    "R-305",
+    "R-306",
+    "R-313",
+    "R-314",
+    "R-340",
+    "R-342",
+    "R-343",
+    "R-355",
+    "R-368",
+    "R-371",
+    "R-374"
+   ],
+   "routes": [
+    "GET /api/admin/coverage",
+    "GET /api/admin/coverage.csv",
+    "GET /api/admin/engine2/shadow",
+    "GET /api/admin/lab/plan-diff",
+    "GET /api/admin/time/presets",
+    "GET /api/engine2/{sid}/fit-band",
+    "GET /api/engine2/{sid}/levels",
+    "GET /api/ground/events",
+    "GET /api/models",
+    "GET /api/students/{sid}/changes/{version}",
+    "GET /api/students/{sid}/changes/{version}/explanation",
+    "GET /api/students/{sid}/history",
+    "GET /api/students/{sid}/memory/export",
+    "GET /api/students/{sid}/mock",
+    "GET /api/students/{sid}/mock/gate",
+    "GET /api/students/{sid}/mock/gate/{form_id}",
+    "GET /api/students/{sid}/nudges",
+    "GET /api/students/{sid}/proposals",
+    "GET /api/students/{sid}/today",
+    "GET /api/topics/{skill_id}/past-papers",
+    "PATCH /api/admin/edit/course/{code}",
+    "PATCH /api/admin/edit/student/{sid}",
+    "PATCH /api/students/{sid}/memory/{memory_id}",
+    "POST /api/admin/edit/score",
+    "POST /api/admin/journey/{sid}/fast-forward",
+    "POST /api/engine2/{sid}/rapid-fire/answer",
+    "POST /api/engine2/{sid}/rapid-fire/next",
+    "POST /api/ground",
+    "POST /api/items/{item_id}/hint",
+    "POST /api/onboarding",
+    "POST /api/onboarding/{draft_id}/check/answer",
+    "POST /api/onboarding/{draft_id}/check/next",
+    "POST /api/onboarding/{draft_id}/check/skip",
+    "POST /api/professor/turn",
+    "POST /api/professor/turn/stream",
+    "POST /api/students/{sid}/clock/advance",
+    "POST /api/students/{sid}/goal",
+    "POST /api/students/{sid}/memory/forget-all",
+    "POST /api/students/{sid}/memory/pause",
+    "POST /api/students/{sid}/memory/{memory_id}/confirm",
+    "POST /api/students/{sid}/mock/answers",
+    "POST /api/students/{sid}/mock/gate/{form_id}",
+    "POST /api/students/{sid}/mock/gate/{form_id}/submit",
+    "POST /api/students/{sid}/outside/{skill}",
+    "POST /api/students/{sid}/outside/{skill}/check",
+    "POST /api/students/{sid}/outside/{skill}/check/answer",
+    "POST /api/students/{sid}/proposals/{pid}/approve",
+    "POST /api/students/{sid}/proposals/{pid}/decline",
+    "POST /api/threads/{tid}/asides/{turn_id}/save",
+    "PUT /api/students/{sid}/mock/gate/{form_id}/answers/{position}"
+   ]
+  },
+  "todo": {
+   "files": [
+    "frontend/src/studio/TodoScreen.tsx"
+   ],
+   "title": "To design",
+   "rids": [
+    "R-007",
+    "R-011",
+    "R-012",
+    "R-014",
+    "R-020",
+    "R-021",
+    "R-022",
+    "R-023",
+    "R-024",
+    "R-025",
+    "R-027",
+    "R-028",
+    "R-031",
+    "R-032",
+    "R-033",
+    "R-034",
+    "R-035",
+    "R-036",
+    "R-037",
+    "R-038",
+    "R-039",
+    "R-041",
+    "R-042",
+    "R-043",
+    "R-044",
+    "R-045",
+    "R-046",
+    "R-048",
+    "R-053",
+    "R-101",
+    "R-104",
+    "R-105",
+    "R-106",
+    "R-107",
+    "R-110",
+    "R-120",
+    "R-122",
+    "R-125",
+    "R-127",
+    "R-130",
+    "R-139",
+    "R-140",
+    "R-142",
+    "R-143",
+    "R-150",
+    "R-151",
+    "R-156",
+    "R-157",
+    "R-159",
+    "R-160",
+    "R-161",
+    "R-162",
+    "R-165",
+    "R-178",
+    "R-181",
+    "R-182",
+    "R-184",
+    "R-185",
+    "R-186",
+    "R-188",
+    "R-189",
+    "R-190",
+    "R-192",
+    "R-194",
+    "R-195",
+    "R-196",
+    "R-197",
+    "R-199",
+    "R-207",
+    "R-220",
+    "R-221",
+    "R-223",
+    "R-224",
+    "R-225",
+    "R-227",
+    "R-229",
+    "R-246",
+    "R-254",
+    "R-260",
+    "R-271",
+    "R-303",
+    "R-305",
+    "R-306",
+    "R-313",
+    "R-314",
+    "R-340",
+    "R-342",
+    "R-343",
+    "R-355",
+    "R-368",
+    "R-371",
+    "R-374"
+   ],
+   "routes": [
+    "GET /api/admin/coverage",
+    "GET /api/admin/coverage.csv",
+    "GET /api/admin/engine2/shadow",
+    "GET /api/admin/lab/plan-diff",
+    "GET /api/admin/time/presets",
+    "GET /api/engine2/{sid}/fit-band",
+    "GET /api/engine2/{sid}/levels",
+    "GET /api/ground/events",
+    "GET /api/models",
+    "GET /api/students/{sid}/changes/{version}",
+    "GET /api/students/{sid}/changes/{version}/explanation",
+    "GET /api/students/{sid}/history",
+    "GET /api/students/{sid}/memory/export",
+    "GET /api/students/{sid}/mock",
+    "GET /api/students/{sid}/mock/gate",
+    "GET /api/students/{sid}/mock/gate/{form_id}",
+    "GET /api/students/{sid}/nudges",
+    "GET /api/students/{sid}/proposals",
+    "GET /api/students/{sid}/today",
+    "GET /api/topics/{skill_id}/past-papers",
+    "PATCH /api/admin/edit/course/{code}",
+    "PATCH /api/admin/edit/student/{sid}",
+    "PATCH /api/students/{sid}/memory/{memory_id}",
+    "POST /api/admin/edit/score",
+    "POST /api/admin/journey/{sid}/fast-forward",
+    "POST /api/engine2/{sid}/rapid-fire/answer",
+    "POST /api/engine2/{sid}/rapid-fire/next",
+    "POST /api/ground",
+    "POST /api/items/{item_id}/hint",
+    "POST /api/onboarding",
+    "POST /api/onboarding/{draft_id}/check/answer",
+    "POST /api/onboarding/{draft_id}/check/next",
+    "POST /api/onboarding/{draft_id}/check/skip",
+    "POST /api/professor/turn",
+    "POST /api/professor/turn/stream",
+    "POST /api/students/{sid}/clock/advance",
+    "POST /api/students/{sid}/goal",
+    "POST /api/students/{sid}/memory/forget-all",
+    "POST /api/students/{sid}/memory/pause",
+    "POST /api/students/{sid}/memory/{memory_id}/confirm",
+    "POST /api/students/{sid}/mock/answers",
+    "POST /api/students/{sid}/mock/gate/{form_id}",
+    "POST /api/students/{sid}/mock/gate/{form_id}/submit",
+    "POST /api/students/{sid}/outside/{skill}",
+    "POST /api/students/{sid}/outside/{skill}/check",
+    "POST /api/students/{sid}/outside/{skill}/check/answer",
+    "POST /api/students/{sid}/proposals/{pid}/approve",
+    "POST /api/students/{sid}/proposals/{pid}/decline",
+    "POST /api/threads/{tid}/asides/{turn_id}/save",
+    "PUT /api/students/{sid}/mock/gate/{form_id}/answers/{position}"
+   ]
+  },
+  "changes-tray": {
+   "files": [
+    "frontend/src/mvp/ChangesTray.tsx"
+   ],
+   "title": "Changes tray (TopBar)",
+   "rids": [
+    "R-189"
+   ],
+   "routes": [
+    "GET /api/students/{sid}/changes/{version}",
+    "GET /api/students/{sid}/history"
+   ]
+  },
+  "today-changes": {
+   "files": [
+    "frontend/src/mvp/ChangeCards.tsx"
+   ],
+   "title": "Changes (#today/changes)",
+   "rids": [
+    "R-014",
+    "R-254"
+   ],
+   "routes": [
+    "GET /api/students/{sid}/changes/{version}",
+    "GET /api/students/{sid}/changes/{version}/explanation"
+   ]
+  },
+  "today-coming": {
+   "files": [
+    "frontend/src/mvp/OutsideStep.tsx"
+   ],
+   "title": "Coming up (#today/coming)",
+   "rids": [
+    "R-220"
+   ],
+   "routes": []
+  },
+  "today-deck": {
+   "files": [
+    "frontend/src/mvp/Today.tsx"
+   ],
+   "title": "Daily deck (#today/deck)",
+   "rids": [
+    "R-032"
+   ],
+   "routes": []
+  },
+  "today-todos": {
+   "files": [
+    "frontend/src/mvp/Today.tsx"
+   ],
+   "title": "To-dos (#today/todos)",
+   "rids": [
+    "R-038"
+   ],
+   "routes": []
+  },
+  "today-packs": {
+   "files": [
+    "frontend/src/mvp/TodayMore.tsx"
+   ],
+   "title": "Packs (#today/packs)",
+   "rids": [
+    "R-194"
+   ],
+   "routes": []
+  },
+  "today-week": {
+   "files": [
+    "frontend/src/mvp/TodayMore.tsx"
+   ],
+   "title": "Week reckoning (#today/week)",
+   "rids": [
+    "R-195"
+   ],
+   "routes": []
+  },
+  "today-cards": {
+   "files": [
+    "frontend/src/mvp/CardsCollection.tsx"
+   ],
+   "title": "Cards collection (#today/cards)",
+   "rids": [
+    "R-194"
+   ],
+   "routes": []
+  },
+  "check-sheet": {
+   "files": [
+    "frontend/src/mvp/CheckSheet.tsx"
+   ],
+   "title": "Check sheet",
+   "rids": [
+    "R-023",
+    "R-031"
+   ],
+   "routes": [
+    "GET /api/engine2/{sid}/levels"
+   ]
+  },
+  "proven-reveal": {
+   "files": [
+    "frontend/src/mvp/ProvenReveal.tsx"
+   ],
+   "title": "Proven reveal",
+   "rids": [
+    "R-024"
+   ],
+   "routes": [
+    "GET /api/engine2/{sid}/levels"
+   ]
+  },
+  "rewards": {
+   "files": [
+    "frontend/src/mvp/Rewards.tsx"
+   ],
+   "title": "Rewards (You > stamps)",
+   "rids": [
+    "R-194"
+   ],
+   "routes": []
+  },
+  "plan-trail": {
+   "files": [
+    "frontend/src/mvp/Trail.tsx"
+   ],
+   "title": "Trail and plan views (Map)",
+   "rids": [
+    "R-037"
+   ],
+   "routes": []
+  },
+  "cards-review": {
+   "files": [
+    "frontend/src/mvp/CardsReview.tsx"
+   ],
+   "title": "Cards review (studio, dev)",
+   "rids": [
+    "R-194"
+   ],
+   "routes": []
+  },
+  "unsure": {
+   "files": [
+    "frontend/src/mvp/Unsure.tsx"
+   ],
+   "title": "Unsure talk and when-then (onboarding)",
+   "rids": [
+    "R-021"
+   ],
+   "routes": []
+  },
+  "voice-pick": {
+   "files": [
+    "frontend/src/mvp/VoicePick.tsx"
+   ],
+   "title": "Voice picker (You)",
+   "rids": [
+    "R-046",
+    "R-101"
+   ],
+   "routes": [
+    "GET /api/models"
+   ]
+  },
+  "dock": {
+   "files": [
+    "frontend/src/mvp/DockReply.tsx"
+   ],
+   "title": "Agent dock reply",
+   "rids": [
+    "R-011",
+    "R-012",
+    "R-040",
+    "R-041",
+    "R-042",
+    "R-188",
+    "R-255",
+    "R-271"
+   ],
+   "routes": [
+    "POST /api/professor/turn",
+    "POST /api/professor/turn/stream",
+    "POST /api/threads/{tid}/asides/{turn_id}/save"
+   ]
+  },
+  "arena-studio-room": {
+   "files": [
+    "frontend/src/mvp/StudioRooms.tsx"
+   ],
+   "title": "Arena studio rooms",
+   "rids": [
+    "R-151",
+    "R-159",
+    "R-355"
+   ],
+   "routes": []
+  },
+  "open-card-pack": {
+   "files": [
+    "frontend/src/mvp/holo/Pack.tsx"
+   ],
+   "title": "Card pack and open card",
+   "rids": [
+    "R-194"
+   ],
+   "routes": []
+  }
+ }
+}
