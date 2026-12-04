@@ -53,7 +53,7 @@ Caveats: 30 students at one institute; round one screened goals and did not prob
 From a web scan on 2026-11-19 (sources in `research/` and below). Company figures are self-reported unless marked.
 
 - **The best evidence for AI tutors comes from narrow, well-designed ones.** A Harvard randomised trial of a purpose-built tutor in one physics course (Kestin, Miller et al., *Scientific Reports*, 2025) is the most cited result. We could not open the paper to confirm the effect size.
-- **Access is not learning.** The largest independent trial of a mass-market tutor, Khanmigo (NBER w35620, 18 schools, two years), found about 0.14 SD for a full year of use. The median student used it on only a third of practice days. The authors say engagement is the binding constraint. **For us this is the single most important external fact**: the tutor's quality is not the bottleneck, getting students to come back is.
+- **Access is not learning.** The largest independent trial of a mass-market tutor, Khanmigo (NBER w35620, 18 schools, two years), found about 0.14 SD for a full year of use. The median student used it on only a third of practice days. The authors say engagement is the binding constraint. **For us this is important background**, from one trial elsewhere: there, the tutor's quality was not the bottleneck; getting students to come back was.
 - **General AI tutors don't know your institute.** ChatGPT Study Mode, Gemini Guided Learning (LearnLM) and Claude's learning mode all teach Socratically and adapt to level. None knows the syllabus, the credit rules, the calendar or the past papers.
 - **Indian test prep sells mock tests, not adaptive teaching.** UPSC apps sell test series. Placement prep sells courses and guarantees, with many user complaints about the guarantees.
 - **AI mock interviews mostly score delivery** (filler words, pace, keywords). Few score the content of the answer against a stated rubric, and none ties the questions to the student's own courses and projects.
@@ -73,7 +73,7 @@ What none of them do, and what we can:
 
 **Thesis (kept from v0.2): proof is the currency.** The plan is built from proof, sessions exist to produce proof, and readiness is the weighted sum of proof.
 
-**v2 adds: a deterministic core with a living surface.** The brief says it plainly: most teams will arrive with a good core loop. We win on what sits around it.
+**v2 adds: a deterministic core with a living surface.** Our internal brief bets that most teams will arrive with a good core loop and that we win on what sits around it. That is our assumption, not Adobe's weighting: the rubric scores the loop and gives no novelty bonus, so the core has to win on its own first, and every surface feature has to show a measured outcome (R-390).
 
 | Layer | Who does it | Why it is hard to copy |
 | --- | --- | --- |
@@ -96,11 +96,11 @@ Students worry that AI will take the jobs they are training for. A product that 
 
 > oracle share = (ours − baseline) ÷ (oracle − baseline), same students, same hours
 
-The bar is **0.9 of the oracle** [untested]. We expect to sit well below it, so every round has measured room to climb, and the number can't be gamed by an easier test set.
+The bar is **0.9 of the oracle** [untested; a hypothesis, undefined when the oracle and the baseline tie]. We expect to sit well below it, so every round has measured room to climb, and the number can't be gamed by an easier test set.
 
 **Same-model baselines.** The same suites run on the same GPT-5.6 model and effort through two simpler systems: a **plain model** (profile and notes pasted into one prompt, no engine; roughly a weaker competing entry) and **no model** (our engine alone). The gap to the plain model is our lift, shown per suite (`06` §6.4).
 
-**Input metrics** (the levers under the north star): time to a stable first plan, proof-days per week, evidence events per active minute, calibration error, plan validity, share of sessions ending in a check. Targets and checks: `06-measures-and-evals.md`.
+**Input metrics** (the levers under the north star): time to a stable first plan, proof-days per week, evidence events per active minute (more events is not better calibration by itself), calibration error, plan validity, share of sessions ending in a check. Targets and checks: `06-measures-and-evals.md`.
 
 We still do not use streak length or time in the app as success measures (v0.2 §13). They are levers, not outcomes.
 

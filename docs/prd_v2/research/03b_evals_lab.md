@@ -68,7 +68,7 @@ A climb counts only if the held-out score rises too. Dev up with held-out flat m
 The brief's "GAN-like but not GAN". Roles:
 
 1. **Red team (generator).** GPT-5.6 Sol at high effort writes students, event sequences and student messages meant to break the system. It is told which suites passed last round and which levers are under-covered. Every output must validate against the profile schema and stay inside the declared programmes, or it is discarded.
-2. **System under test.** The current build at its default config (Luna, low).
+2. **System under test.** The build at its default config (Terra, E10).
 3. **Referee.** Code first: the metamorphic relations, invariants, leak and number checks. An LLM judge only for tutor quality, using a different tier or effort from the system, with a fixed rubric. Its votes count only after it agrees with human labels on a held-out set (Cohen's κ ≥ 0.6 on about 50 labelled replies [untested]; EvalGen (Shankar et al. 2024) shows grading criteria drift, so re-label each month).
 4. **Curator.** Dedupes cases, then **shrinks** each failing case to the smallest lever set that still fails, like property-based testing's shrinking: "fails when hours < 4 and goal deadline < 6 weeks". Shrunk cases go into dev as regression tests.
 5. **Climber.** Claude Code reads the shrunk failures and Langfuse traces, changes the engine, prompts or config, and re-runs dev then held-out.
@@ -97,13 +97,13 @@ The judges test on GPT-5.x, and every team uses the same models. Official prices
 
 **Step zero: probe every cell.** Make one call per model and effort through the pinned LiteLLM, with tools and without. Record what is accepted. LiteLLM's docs describe special handling of `reasoning_effort` when tools are present (dropped on newer GPT-5 models, or routed to the Responses API), and GPT-5.6's accepted effort values are unconfirmed. Which applies is unknown until the probe. If effort is dropped, the effort axis collapses on tool turns.
 
-**Matrix:** {Luna, Terra, Sol} × {none, low, medium, high}, for each call type (Professor turn, onboarding parse, question generation, open-answer grading, red team, judge).
+**Matrix:** {Luna, Terra, Sol} × {none, low, medium, high}, for each call type (Professor turn, onboarding parse, question generation, open-answer feedback (E8), red team, judge).
 
 **Two baselines, run on the same suites:**
 - **Plain model:** the same GPT-5.6 cell with the profile and notes pasted into one prompt, no engine. This is roughly what a weaker competing entry is. The gap between it and us is our lift, shown per suite.
 - **No model:** the engine alone (the `works_without_model` gate). It shows what the deterministic core carries by itself.
 
-**Report:** the quality, latency and cost frontier per call type; defaults chosen per call type (Luna low is the stated product default); and the claim we want to make: "every cell meets the bar", so the product works on whatever GPT-5.x setting the judges pick.
+**Report:** the quality, latency and cost frontier per call type; defaults chosen per call type (Terra is the backend default, E10); and the claim we want to make: "every cell meets the bar", so the product works on whatever GPT-5.x setting the judges pick.
 
 ### 3.8 A north star with headroom
 

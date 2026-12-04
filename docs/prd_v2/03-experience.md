@@ -74,9 +74,9 @@ The brief: show mastery as beginner, intermediate or hard, and push the student 
 | **Not started** | No tested evidence yet. A claim alone stays here | "Not tested yet." After a claim: "You said you know it. Not tested yet." with a test-out button |
 | **In progress** | Some tested evidence, below the bar (v0.2 Practising) | "{right} of {total} right, {hinted} with a hint." |
 | **Shaky** | Was proven; a review is due or the last one slipped (v0.2 Review due) | "Proven in {month}. {right} of {total} since." |
-| **Proven** | v0.2's bar (MOD-01, Intermediate) | "{right} of {total} without hints. {strength} evidence." |
+| **Proven** | v0.2's bar (MOD-01, Intermediate), on independent, unhinted, code-scored checks | "{right} of {total} without hints. {strength} evidence." |
 
-- "You said so" is no longer a word. A claim isn't evidence (PRN-01), so it reads as Not started, and the claim lives in the evidence line.
+- A claim, a grade or a finished lesson never makes Proven (`10b` D5); a claim reads as Not started.
 - The word says where the proof stands; the level (MOD-01) says how far it reaches. A card shows both: "Proven · Intermediate".
 - Shaky shows Plux's not-yet pose, never a sad one (PRN-08).
 - The prototype's cards still use the old five; design fixes that later (§10.5 drift).
@@ -94,11 +94,11 @@ The brief: outside the Board, students should demonstrate mastery in different w
 | M2 | Board check | Exercises inside a lesson | As M1 | Component code [built] |
 | M3 | Timed set | 5 to 15 questions on a branch, against the clock | Strong | Code |
 | M4 | **Mock test** | A full timed paper in the goal's own format: placement online assessment, UPSC prelims, GRE quant section, GATE | Strong, goal-level | Code; server-side lock [built in MVP 1.1] |
-| M5 | **Voice mock interview** | A spoken interview: technical round, HR round, PhD admissions, UPSC interview board. Also works in text, for judges without a microphone | Weak to medium, **capped and never proof alone** until the grader agrees with people (`research/03` §2.9) | Rubric, graded 3 times, counts when gradings agree |
-| M6 | **Role play** | Talk to a character: an investor, a customer, a professor you want to work with, a hiring manager | Medium | Rubric, as M5 |
-| M7 | Answer writing | Write a 150 or 250 word answer (UPSC mains), or an SOP paragraph | Medium | Rubric, as M5 |
-| M8 | Project viva | Describe your own project; Plux asks follow-ups | Medium | Rubric, as M5 (v0.2 CARD-14) |
-| M9 | **Teach it back** | Explain a topic as if to a junior (our interviews asked exactly this) | Medium | Checklist (v0.2 BRD-08) |
+| M5 | **Voice mock interview** | A technical, HR, PhD or UPSC interview by voice or text | Partial weight. Never reaches Proven alone (E8, M1) | Fixed code recipe (`04e` §9) |
+| M6 | **Role play** | Talk to a character: an investor, a customer, a professor you want to work with, a hiring manager | Partial weight. Never reaches Proven alone (E8, M1) | Fixed code recipe (`04e` §9) |
+| M7 | Answer writing | Write a 150 or 250 word answer (UPSC mains), or an SOP paragraph | Partial weight. Never reaches Proven alone (E8, M1) | Fixed code recipe (`04e` §9) |
+| M8 | Project viva | Describe your own project; Plux asks follow-ups | Partial weight. Never reaches Proven alone (E8, M1) | Fixed code recipe (`04e` §9) |
+| M9 | **Teach it back** | Explain a topic as if to a junior (our interviews asked exactly this) | Partial weight. Never reaches Proven alone (E8, M1) | Fixed code recipe (`04e` §9) |
 | M10 | Daily problem | One hard problem a day (`03d` §1) | Strong if right | Code |
 | M11 | **Spot the AI's mistake** | Find the bug in an AI-written answer or code (§3.11) | Strong | Code |
 
@@ -140,7 +140,7 @@ Requirements:
 - **VOX-06** Nothing leaves the compose network but the model call (PS §5). No browser speech recognition (Chrome sends audio out).
 - **VOX-07** A **persona bible** (name, traits, how it jokes, what it never does, fillers by language, how Warm, Crisp and Strict shift it) generates both the system prompt and the reflex phrase bank.
 
-**Known limits to decide on** (`10` Q-VOICE): Indus has one voice, no expressive controls, and weak English, so it may not suit English teaching narration. Speech-to-text for Hindi and Hinglish on CPU is the open risk (Whisper small: 38% word error on Hindi) and needs a one-day spike. Whether voice ships in the judged image or only in the demo video depends on that spike and the 5 GB total.
+**Voice is back in scope** (Voice-1 supersedes E14). Speech models and image contents await size and cost measurements (`10` Q-VOICE).
 
 ## 3.5 Just talk
 
@@ -158,7 +158,7 @@ How it's built (the command set, focus tags and the pointer, generation and lint
 
 The brief: make the Board's generative UI production-ready for any course. Today every lesson is one of 10 hand-made stock scenes; there is no generator (design prototype review, 19 Nov).
 
-- **BRD-10 to BRD-14 stay** (v0.2): lessons are written live as scenes from a fixed component library, **answers come from component code, never from the model**, open answers are graded several times, and a failed generation falls back to a verified stock scene.
+- **BRD-10 to BRD-14.** The model writes scenes from a fixed component library. Component code gives the answers. A fixed code recipe marks open answers (E8, M1). A failed generation falls back to verified stock.
 - **BRD-20 [new] Any card, not 12.** The generator covers every card in the deep goals. Generated scenes are validated, then cached per card and level, so a judge's second visit is instant.
 - **BRD-21 [new] A wider component library** for non-maths content: timeline, source quote, argument map, case card, flowchart, chart, code runner. Each still computes its own answers where a rule exists.
 - **BRD-22 [new] Plux points.** While speaking, Plux highlights and points at parts of the Board, the way a teacher points at a whiteboard (the brief's HeyClicky pointer).
@@ -225,13 +225,13 @@ Moved to `03d-rewards-and-comebacks.md` §2 (2026-11-21). IDs are unchanged: ECO
 | --- | --- | --- | --- |
 | LANG-01 | Conversation language | English, Hinglish, Hindi; other Indian languages the model handles | English |
 | LANG-02 | Teaching language | English (Board, cards, checks) | English; this is a product rule, not a setting |
-| MDL-01 | **Model** | Only models listed in `LLM_MODELS` (GPT-5.6 Luna, Terra, Sol), probed at start-up; unavailable ones are hidden | Luna |
+| MDL-01 | **Model** | Only models listed in `LLM_MODELS` (GPT-5.6 Luna, Terra, Sol), probed at start-up; unavailable ones are hidden | Terra (E10) |
 | MDL-02 | **Effort** | Only efforts that model accepts (none, low, medium, high) | low |
-| MDL-03 | Per-task defaults | Admin sets a model and effort per call type (narration, grading, scene writing, planning words) | From the eval lab's winners |
-| MDL-04 | **Floors** | Grading, plan proposals and scene writing never run below a floor effort set in env; a student's "Quick" applies to chat only | Set from the eval lab |
+| MDL-03 | Per-task defaults | Admin sets a model and effort per call type (narration, open-answer feedback (E8), scene writing, planning words) | From the eval lab's winners |
+| MDL-04 | **Floors** | Plan proposals and scene writing never run below a floor effort set in env; a student's "Quick" applies to chat only | Set from the eval lab |
 | — | Session length, tone, resource style (video first or text first), modality preferences | | From onboarding |
 
-The student sees one control, **Quick, Balanced or Deep**, mapped to efforts through env, with a speed hint from our own traces ("usually about 2 s"), never a price. A model menu appears only when more than one model is listed. Voice caps the thinker at low effort for latency. Admin and the eval lab see every model by every effort (`research/04` §4). Judges and the eval lab see the exact model and effort. Every listed model must be GPT-5.x with at least 200K context (endterm guidelines); the prototype's `gpt-6-luna` is replaced. Exact id strings to confirm (`10` Q-MODEL).
+The student sees **Quick, Balanced or Deep**, mapped to effort through env, with a speed hint from traces and no price. The model menu appears when multiple models are listed. Voice keeps low effort for latency. Judges and the eval lab see the exact model and effort. Listed models need GPT-5.x and at least 200K context. The backend default is `openrouter/openai/gpt-5.6-terra` (E10, `10` Q-MODEL).
 
 ## 3.13 Making outside work visible
 
@@ -239,7 +239,7 @@ Plux also finds outside to-dos herself, grounded in the graph and seed data: `04
 
 The brief: work done outside is invisible, so the system can't tell who is ahead or behind. v0.2's outside steps and return checks stay (OUT-01 to OUT-06). v2 adds:
 
-- **OUT-10** **The proof wallet.** 23 of 30 interviewees described real work no course or app records (P8). The student adds it: a rating, a project, a paper, an internship, a certificate, a competition rank, or simply "I did 20 graph problems" (typed or spoken). It is weak on its own, and becomes strong through a check: a short quiz on the linked cards, or a 90-second **viva** on a project scored on a rubric. We cannot fetch outside profiles (PS §5), so our check is the verification (`research/01` A2).
+- **OUT-10** **The proof wallet.** Students can log a project, rating, paper, internship, certificate or competition rank (P8). A confirmed project viva can raise a skill's displayed level under STU-04. An independent in-app check can count toward Proven. Outside work itself carries no proof weight (STU-04).
 - **OUT-11** **Marks and grades** entered after each exam, by the student or by a judge in admin, re-plan at once [built: score edits re-plan in MVP 1.1].
 - **OUT-12** **Campus weather.** The plan knows the campus calendar: mid-sems, end-sems, fest, competition and online-assessment season. In a storm, or when the student taps "slammed this week", the week shrinks to a 5-minute keep-warm dose, the streak counts that dose, and the plan says what slips (P1; `research/01` A3).
 - **OUT-14** **CPI runway.** Code works out the semester GPA needed each remaining term to reach the student's target CPI, with an honest "not reachable" when it isn't (P7; `research/01` A4).
@@ -268,7 +268,7 @@ The brief: work done outside is invisible, so the system can't tell who is ahead
 - **NAV-05 The Notebook is a place and a pane.** The page holds the goal and mix views; the side pane opens on the Board, from the dock and on Arena results. This settles Q-NB-SCREEN.
 - **NAV-07 Proof is the number on screen.** Today shows one number, proofs this week, plus the weekly ring. Points, tiers, stamps and packs live on You and in their own moments (the "+{points}" after a pass, a pack opening), never as a row of meters on Today. A student shouldn't have to read twelve numbers to know how they're doing.
 - **YOU-10 What Plux thinks you know** [new]. A page on You lists each skill with its proof word, Plux's current belief and why ("2 passes, the last one 18 days ago"). Every row has "That's wrong". Disagreeing never changes the belief by itself; it starts a 60-second check. A pass moves the belief up; a miss shows exactly what was missed. Agents should show what they believe and let people correct it, and every dispute adds evidence.
-- **YOU-11 Plux calls your bluff** [new]. A claim the student makes anywhere ("I know recursion", in chat, onboarding or the proof wallet) shows as Not started with "You said you know it" (MOD-08) and one offer: "60 seconds to prove it?" Never a block; "Later" costs nothing. Proving it gives the Called it stamp (ECO-11).
+- **YOU-11 Quick check?** [new]. A claim the student makes anywhere ("I know recursion", in chat, onboarding or the proof wallet) shows as Not started with "You said you know it" (MOD-08) and one offer: "60 seconds to prove it?" Never a block; "Later" costs nothing. Proving it gives the Called it stamp (ECO-11).
 - **NAV-06 Keyboard first.** `/` focuses the dock, `1` to `6` jump between places, `Esc` closes a pane. Shown once, on the first visit.
 
 ## 3.15 Notebook [new]

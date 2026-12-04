@@ -56,11 +56,11 @@ North star: proofs that survive their first review, per active student-week   (r
 
 ## 6.3 Eval suites
 
-Code checks first, everywhere. A model grades a model only for tutor quality and open answers, and only after it agrees with people (κ ≥ 0.6 on about 50 labelled replies) (`research/03b` §3.5).
+Code checks first, everywhere. A model grades a model only for tutor quality, and only after it agrees with people (κ ≥ 0.6 on about 50 labelled replies). It never marks a student's open answer (E8) (`research/03b` §3.5).
 
 | Suite | Checks | Verifier | Bar | Req |
 | --- | --- | --- | --- | --- |
-| **Metamorphic levers** (the centrepiece) | For every lever and change, the plan moves the right way: fewer hours → lower weekly load or a stated infeasibility with options; a better score on a prerequisite → that card proven and the dependent card earlier; a removed course → a valid swap with the trade-off; a goal switch → readiness recomputed, mastered skills kept; a nearer exam → sprint | Code, one relation per lever in `evals/metamorphic/relations.yaml` | 100% on all 120 dev students | R-050 |
+| **Metamorphic levers** (the centrepiece) | For every lever and change, the plan moves the right way: fewer hours → lower weekly load or a stated infeasibility with options; a better score on a prerequisite → that card proven only when the threshold is crossed on independent evidence, and the dependent card earlier when an earlier slot is eligible (both no-op cases tested); a removed course → a valid swap with the trade-off; a goal switch → readiness recomputed, mastered skills kept; a nearer exam → sprint | Code, one relation per lever in `evals/metamorphic/relations.yaml` | 100% on all 120 dev students | R-050 |
 | Invariants | Plan valid, knowledge-base only, nothing mastered reassigned, re-run same, claims never prove, works without a model, style twins identical | Code | All pass | R-008, R-013 |
 | Engine accuracy | Mastery error vs hidden truth, false Proven, levels correct, time to a stable plan, reviews catch faded skills | Code, on two cohorts (one mis-specified) | M-26, M-27 | R-025, R-170 |
 | Plux turns | Explain, clarify, outside the knowledge base, injection, leak, side-and-return, memory, plan change (LLM_v2 §14: 30 cases, pass 3 of 3 runs) | Code on outcomes | As LLM_v2 | R-010, R-011 |
@@ -79,8 +79,8 @@ Code checks first, everywhere. A model grades a model only for tutor quality and
 Every team is judged on the same GPT-5.x family, so our claim must be **lift on the same model**, not a better model.
 
 - **Step zero, probe every cell.** One call per model × effort × tools on or off through the pinned LiteLLM; record what's accepted. LiteLLM's docs say `reasoning_effort` can be dropped on newer GPT-5 models when tools are present; if that holds, the effort axis collapses for tool turns and the matrix shrinks (`research/03b` §3.7).
-- **The grid:** {Luna, Terra, Sol} × {none, low, medium, high}, per call type (Plux turn, onboarding parse, scene writing, question generation, open-answer grading, red team, judge).
-- **Three systems on the same suites:** ours; **plain model** (the same cell with profile and notes in one prompt, no engine: roughly what a weaker entry is); **no model** (our engine alone).
+- **The grid:** {Luna, Terra, Sol} × {none, low, medium, high}, per call type (Plux turn, onboarding parse, scene writing, question generation, open-answer feedback, red team, judge).
+- **Four systems on the same suites:** ours; **plain model** (the same cell with profile and notes in one prompt, no engine); **no model** (our engine alone); **rule-aware baseline** (catalogue retrieval, the rules and a plain heuristic ranker, R-389). Fixtures are frozen before tuning, and failures are published with the comparator inputs.
 - **Report:** a quality, latency and cost frontier per call type; the default per call type; the lift over the plain model per suite. The claim we want: *every cell meets the bar*, so Plux works on whatever GPT-5.x setting a judge picks.
 - **Prices.** The evals thread read Luna $0.20 in / $1.20 out per million tokens, Terra $2 / $12, Sol $4 / $20 from OpenAI's pricing page on 19 Nov; the voice thread found sources that disagree. Re-check on the pricing page before any price goes in the README. Either way, Sol at high effort is the costliest cell; use it for the red team only (Q-SOL).
 
@@ -89,7 +89,7 @@ Every team is judged on the same GPT-5.x family, so our claim must be **lift on 
 The brief's "like a GAN, but not a GAN" (`research/03b` §3.5):
 
 1. **Red team** (Sol, high effort) writes students, event sequences and messages meant to break the system, told which suites passed and which levers are under-covered. Output must validate against the profile schema and stay in the declared scope.
-2. **System under test**: the build at its default (Luna, low).
+2. **System under test**: the build with the Terra default (E10).
 3. **Referee**: code first (relations, invariants, leak and number checks); a calibrated judge only for tutor quality, never sharing a config with the system.
 4. **Curator**: dedupes, then **shrinks** each failure to the smallest lever set that still fails. Shrunk cases become dev regression tests.
 5. **Climber**: Claude Code reads shrunk failures and traces (through the dev MCP server, R-175), changes engine, prompts or config, re-runs dev, then held-out.
@@ -135,7 +135,7 @@ The brief: don't anchor on any number. Each setting starts at a guess and is swe
 
 - **Hallway tests**, 5 students per round (v0.2 testing cadence): onboarding to first proof, a mock, a Board lesson, Just talk. Measures M-20 to M-22 and the avatar question (R-124).
 - **Third interview round** (Q-INT): about 10 students covering first-years, a current backlog, a design hopeful and 2 or 3 more UPSC aspirants; plus four new questions (how streaks or apps made you feel, when and on what device you study, a 3-item AI-worry check, what you'd need to see before paying for coaching).
-- **Quantitative survey [new, 2026-11-29]** (R-353, T036). A short anonymous form shared by the product lead's team. Target N ≥ 60 in 3 days. It gives the marginals the profiles are checked against (year, branch, goal family, weekly hours, CGPA band, study tools, interest-vs-evidence and goal-change rates), the `survey_summary.pdf` the guidelines ask for, and the baseline for DQ-16. The 30 interviews stay the qualitative half; the summary reports both, as counts.
+- **Quantitative survey [new, 2026-11-29]** (R-353, T036). A short anonymous form shared by the product lead's team. Internal target N ≥ 60 in 3 days (ours, not an organiser rule; the report shows the observed n, recruitment and limits). It gives the marginals the profiles are checked against (year, branch, goal family, weekly hours, CGPA band, study tools, interest-vs-evidence and goal-change rates), the `survey_summary.pdf` the guidelines ask for, and the baseline for DQ-16. The 30 interviews stay the qualitative half; the summary reports both, as counts.
 - Everything a person says goes into `ops/insights/` as counts and paraphrase, never names.
 
 ## 6.9 Every mechanism and its eval
@@ -152,7 +152,7 @@ The done test for the tech side: each mechanism in `04c` to `04g` has an eval he
 | Levels | `04e` §5 | Intermediate = Proven; Advanced needs timed or interleaved | 100% | Dev |
 | Picker | `04e` §7 | Determinism and filters | 100% | Dev |
 | Reviews and triggers | `04e` §8 | Jump, pause and drift cases | All pass | Dev |
-| Open-answer grading | `04e` §9 | κ against 50 person labels per modality | κ ≥ 0.6 before weight 0.6 | People |
+| Open-answer marking (code recipe) | `04e` §9 | Agreement with 20 to 30 team-marked answers per kind | Checked before the thresholds freeze (E8, M1) | People |
 | Plan value | `04e` §10 | Opens ordering; no dependent before its prerequisite | 100% | Dev |
 | Lanes | `04c` §2 | 20 lane cases | 100%, pass^3 | Dev |
 | Tool choice | `04c` §3 | 36 tool cases plus 12 no-tool | ≥ 34 of 36, pass^3 | Dev, fresh |
@@ -187,7 +187,7 @@ The done test for the tech side: each mechanism in `04c` to `04g` has an eval he
 | Daily cap | `04g` §3 | A student pushed past the cap | Code-led replies with the cap line | CI |
 | Interest vs evidence | `02` §2.4b | 8 one-lever twins, 2 invariance twins, 1 override (IVE-01 to IVE-06) | 11 of 11, pass^3; copy lint 0 trait or group words | Dev, held-out |
 | Multi-semester | `02` §2.6 | 3-semester runs for 20 dev students incl. 10 goal drifters; plan valid at every boundary; mastered skills kept on a goal switch; every change has a reason | 100%* | Dev |
-| Studio and open work | `03g` §6 | Planted-flaw, hidden-fact, AX scripted runs, market game, item families, rubric κ gates | As `03g` §6 | Dev, People |
+| Studio and open work | `03g` §6 | Planted-flaw, hidden-fact, AX scripted runs, market game, item families, agreement on code-marked open work (E8, M1) | As `03g` §6 | Dev, People |
 | Data quality suite | `06` §6.10 | DQ-01 to DQ-16 on the release seed | As §6.10 | Build |
 | Timestamp citations | `04d` §4 | 50-claim gold set (KG-13 in `research/02b`) | 90% of shown timestamps in the gold segment | Dev, when transcripts exist |
 
@@ -210,9 +210,9 @@ The guidelines ask for a `data_quality_report` and a schema that show "how its a
 | DQ-02 | Integrity | Course codes unique; prerequisite and slot codes resolve | 0 failures |
 | DQ-03 | Integrity | Prerequisite graph acyclic (Tarjan SCC; SHACL can't express it) | 0 cycles |
 | DQ-04 | Consistency | Credits, title and semester agree across curriculum PDF, course page and graph | 100%, exceptions listed |
-| DQ-05 | Consistency | A prerequisite is offered in an earlier or same-parity term | 100% or listed |
+| DQ-05 | Consistency | A prerequisite is offered in an earlier term under the institute's offering policy (same parity is only a first check) | 100% or listed |
 | DQ-06 | Accuracy | **Human check of every rule value** against its quoted clause (about 30, T033 and T035). This is a census, not a sample (30 of 30 would only give a Wilson lower bound of 0.89) | 100% verified |
-| DQ-07 | Accuracy | **Human audit** of about 150 stratified course→skill and goal→skill edges, plus the 35 frozen skills (T035) | Wilson lower bound ≥ 0.85 |
+| DQ-07 | Accuracy | **Human audit** of about 150 stratified course→skill and goal→skill edges, plus the frozen judge-facing skills (53 listed, KG-07; T035) | Wilson lower bound ≥ 0.85 |
 | DQ-08 | Accuracy | The model tagger against DQ-07's sample | κ ≥ 0.6 |
 | DQ-09 | Accuracy | Answer keys: two blind solvers agree with the key (G3, `04f`) | ≥ 95% on released items |
 | DQ-10 | Completeness | Per declared programme: courses with syllabus, objectives, credits, prerequisites and type | ≥ 95% core; electives reported |
@@ -221,7 +221,7 @@ The guidelines ask for a `data_quality_report` and a schema that show "how its a
 | DQ-13 | Currentness | Every source carries `as_of`; the catalogue matches the current semester | 100% |
 | DQ-14 | Traceability | Facts with a source and a page or row (the `sources.csv` rule, `10` §10.1c) | 100% |
 | DQ-15 | Bank hygiene | Near-duplicate items (cosine ≥ 0.9 at 768) and items needing a missing figure | < 2% duplicates; figure items not released |
-| DQ-16 | Profiles | Every PS edge case in 2 or more profiles; ≥ 80% plannable; no interview-anchored profile matches its interviewee on more than k quasi-identifiers; marginals within range of the survey (R-353) | All pass |
+| DQ-16 | Profiles | Every PS edge case in 2 or more profiles; ≥ 80% plannable; no interview-anchored profile matches its interviewee on more than k = 2 quasi-identifiers (stated in the report); marginals within range of the survey (R-353) | All pass |
 
 **Left out on purpose, and said under known limits:**
 - Item difficulty and discrimination statistics, because they need real student responses.

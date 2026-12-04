@@ -11,25 +11,15 @@ status: "Written 2026-11-21 under the product lead's delegation. Every constant 
 
 `04` §4.2 lists what the engine must do (ENG-01 to ENG-08). This part says how: the model, every constant and where it comes from, how each piece fails, and the eval that proves it. **No model call anywhere in this part.** Everything is a pure function of the event log and a versioned config, so the same log always gives the same state (v0.2 NFR-05, M-06).
 
-## 1. One model, two branches (Q-ENGINE, Q-UNIT)
+## 1. Current engine and admin shadow (Q-ENGINE)
 
-The PRD had two engines in it: MVP 1.1 runs prototype 1 (Beta buckets, a hidden-Markov mastery, Elo, preset `d017`); `research/03a` specifies prototype 2 (one ability θ per skill on a logit scale with a variance, a weighted 3PL update, FSRS-6). They are not two ideas. **Elo is the fixed-variance case of the same update**: Elo moves θ by K·(y − P); prototype 2 moves it by about var·a·(y − P) / (1 + var·a²·P(1 − P)), so its step shrinks as evidence piles up, which is what a decaying K does by hand.
+The live deterministic engine is `experiments/prototype_1_3` (N5, Merge-2). Proof-3 (3 Dec) sets `confident_elo`. Proven needs two right answers on different questions, a latest answer that is not a miss, and a 90% confidence lower bound of at least 0.75 (`CONF_Z=1.28`). Revert to `d017` if an eval reports false Proven above 1%. D017's review ladder still schedules reviews.
 
-| | Branch A: Q-ENGINE yes (recommended) | Branch B: Q-ENGINE no |
-| --- | --- | --- |
-| Belief | Prototype 2: θ, var per skill (and per unit, §3), 3PL, Newton update | Prototype 1 `kt_engine.py` as built |
-| Proof rule that ships | **D019 option 3 (R-025) on day one, in both branches**: CARD-09 bar + Elo ≥ 0.85 with fast K, K_n = 0.4·(2 / (1 + 0.15·n) + 0.5), so K = 1.0 at n = 0 and 0.52 at n = 10 (`experiments/t020/e12_proof.py`, arm c) | Same |
-| Prototype 2's own rule (cautious bound ≥ 0.80 at z = 0.674, 2 different passes, last not a miss; `mastery.py`) | Runs **in shadow** on the same events from S1. Becomes the rule only when the e12 harness, re-run with it as arm d, shows false Proven ≤ 5% and checks per proof ≤ arm c's 8.8 to 10.4 on both cohorts. T020's numbers were measured on arm c, not on this rule, so they don't transfer [untested] | Not built |
-| Reviews | Fixed ladder (D017, agreed). FSRS-6 logs its recall estimate alongside, never schedules | Same ladder |
-| Cost of the branch | About 1.5 days of stream 5 to wire prototype 2 behind `engine.py`, plus the shadow table | None |
+Prototype 2 is optional admin-only shadow work. `ENGINE2_SHADOW=0` by default. Shadow results never feed a student screen or plan (F5, Merge-4).
 
-**The bank switch (QB-04, D019).** When 60% of the deep goals' units hold 3 or more machine-checked quick items, the rule goes back to plain bar + Elo (steady K = 0.4). The release report prints that share; the switch is a config version, so old proofs keep the rule they were made under.
+## 2. Prototype 2 shadow belief per skill
 
-**Why A.** One ability scale gives levels, percentile difficulty and item selection for free (§4, §6); exact replay already exists (T028); and the shadow run lets the switch be decided by an eval, not a debate.
-
-## 2. Belief per skill
-
-**State** (`SkillState`, prototype 2 `mastery.py`): θ, var, b_ref, passed item ids, last-was-miss, n answers, status, due date, prior source. Constants from `experiments/prototype_2/config.py` (none fitted yet):
+**State** (`SkillState`, prototype 2 `mastery.py`): θ, var, b_ref, passed item ids, last-was-miss, n answers, status, due date, prior source. Shadow constants from `experiments/prototype_2/config.py` (none fitted yet):
 
 | Constant | Value | Meaning |
 | --- | --- | --- |
@@ -64,7 +54,7 @@ w = w_source × w_mode × 0.7^hints × f_time × f_conf × t_skill
 | Factor | Values | Source |
 | --- | --- | --- |
 | w_source | Bank item at `machine-checked` or better 1.0; family variant (`04f` §2) 1.0 after its family has 10 answers, 0.5 before; generated item not yet calibrated 0.5; live question written in conversation 0.3 and **never proof** | `research/02b` §5.1, `research/03a` §2.10 [untested values] |
-| w_mode (MOD-10) | M1, M2, M3, M4, M10, M11: 1.0. M9 teach-back: 0.5, never proof alone. M5 to M8 rubric-graded: 0.3 and never proof alone until the grader agrees with people at κ ≥ 0.6 on 50 labels, then 0.6 (§9). Swipe self-report: 0 (schedules a review only). Outside claim (DAT-10): 0 | `03` MOD-10, `research/03a` §2.9 [untested values] |
+| w_mode (MOD-10) | M1, M2, M3, M4, M10, M11: 1.0. M9 teach-back: 0.5 [untested], fixed code recipe, never proof alone (E8). M5 to M8: partial weight for code-marked work. Open answers never reach Proven on their own (E8, M1, §9). Swipe self-report: 0 (schedules a review only). Outside claims and outside-work vivas: 0 proof weight (STU-04) | `03` MOD-10, `research/03a` §2.9 [untested values] |
 | 0.7^hints | Per hint rung used | Built (`evidence.py`) |
 | f_time | 1 when time / expected ≤ 1.5; then falls by 0.10 per unit of ratio, floor 0.3; a wrong answer under 0.15 × expected is a random click, w = 0 | Built (`config.py`) |
 | f_conf (R-031) | Right and sure 1.0; right and not sure 0.6; wrong and not sure 1.0; wrong and sure 1.0 plus a misconception flag and a review in 1 day | `research/03a` §2.5 [0.6 untested] |
@@ -133,7 +123,7 @@ A planned pause or an exam week declared in the calendar suppresses forgetting, 
 
 ## 9. Open answers (M5 to M8)
 
-Graded against a rubric of 3 to 5 criteria, each scored 0 to 3, by the `grade_open` call (`04g` §1) run **3 times** at temperature 0 with shuffled criterion order. The score per criterion is the median. **The answer counts only when all three gradings sit within 1 point on every criterion**; otherwise it is logged as `ungraded` with weight 0 and the student sees the rubric feedback without a score. Evidence weight is §4's w_mode. The grader is trusted (weight 0.6) only after κ ≥ 0.6 against 50 person-labelled answers per modality (`06` §6.3).
+**Changed 2026-12-02 (E8, M1; [04i §6](04i-endterm-agent-memory-context.md#6-open-answers-are-marked-by-code-never-by-the-model)).** A fixed code recipe marks each answer. It uses required points and accepted wordings, structure checks, wrong-idea phrases, and similarity to reference answers with a fixed embedding model and threshold. A fixed formula sets the score. Tune the thresholds on 20 to 30 team-marked answers per kind, then freeze them. The same answer marked ten times gives one score. The model plays the character and gives feedback after the score is set. Open answers count partly and cannot reach Proven on their own. Feedback-only work stays practice at weight 0. The M1 test found that the recipe was stable but missed valid rephrasings. Add accepted wordings, cap stuffing below the low band and check agreement with team-marked answers (R-391).
 
 ## 10. Plan ordering (DSY-06)
 
@@ -181,5 +171,5 @@ value(card) = need × gap × (1 + 0.5·opens) × urgency × due
 | Selection | Same state, same pick; stronger student gets a harder item; never a seen-in-14-days or untrusted item for proof | 100% |
 | Triggers | A 30-day jump fires a mini-check; a declared pause doesn't; CUSUM fires on a simulated student whose true θ drops by 1.5 | All pass |
 | Plan order | Two cards equal but for opens: the higher one comes first; no dependent before its prerequisite (DSY-08) | 100% |
-| Open answers | Grader agreement with people per modality | κ ≥ 0.6 before weight 0.6 |
+| Open answers | Code recipe agreement with 20 to 30 team-marked answers per kind (E8, M1) | Agreement checked before the thresholds freeze |
 | Pace and signals | Two abandons shorten the next bite; a planned pause doesn't raise risk; a seeded flat edge reaches the queue | All pass |

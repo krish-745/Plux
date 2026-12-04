@@ -2,7 +2,8 @@
 id: T020
 type: task
 owner: tech-2
-status: doing
+status: superseded
+superseded_by: [T107]
 stream: 5
 feeds: [1, 2, 4, 6, 7]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [T010, T007, T008, T014, D009, D010, D013, D015]
 updated: 2026-11-14
 ---
 # T020: Test every engine path, pick the pipeline by the scorecard, then build it on the real graph and gateway
+
+> **Superseded on 2 Dec 2026 by [T107](T107-port-engine2-onto-the-base-in-shadow-off-by-default.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Why.** Personalisation, Adaptation and Mastery are 45% of the score (`docs/PS.md` section 7). T010 compares one slot at a time. The slots interact: the mastery model decides when adaptation fires, and adaptation decides what personalisation re-plans. So we test whole paths through the engine, combinations included, score them with one agreed scorecard, and build the winner. The plan behind this task is `evals/plans/4c-engine-master-plan.md` (on `wbs/2.2-harness`; cited below as **MP §n**).
 

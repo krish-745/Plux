@@ -20,11 +20,11 @@ The tech-mechanism rows (engine, agent, retrieval, bank pipeline, runtime; R-246
 | R-102 | **Barge-in** stores only what was heard | Speaking during playback stops audio within 300 ms; the stored reply ends where audio stopped | `03` §3.4 | res04:VOX-04 | 6, 1 | S3 |
 | R-103 | **A spoken yes never approves a plan change** | Saying "yes" to a change card leaves it proposed until tapped | `03` §3.4 | res04:VOX-05 | 6 | S3 |
 | R-104 | **Language mirrors the student**; teaching content stays English | A Hinglish question gets a Hinglish reply with English terms; Board text stays English | `03` §3.4 | res04:VOX-07; res05:COPY-02 | 6 | S3 |
-| R-105 | **Voice mock interview** (technical round for Software and AI) with rubric feedback, also in text | A 5-question mock gives a report: score per criterion, a quoted answer for each, graded 3 times; works with the microphone off | `03` §3.3 | res04:VOX-06; res03 §2.9 | 6, 1 | S3 |
+| R-105 | **Voice mock interview** (technical round for Software and AI) with rubric feedback, also in text | A 5-question mock gives a report: score per criterion, a quoted answer for each, marked by the fixed code recipe (E8); works with the microphone off | `03` §3.3 | res04:VOX-06; res03 §2.9 | 6, 1 | S3 |
 | R-106 | **Modalities routed per goal** from a blueprint table, adjusted by the student's record | A founder profile is offered role plays and a pitch; a Software profile a timed set, a mock and a mock interview; a higher-studies profile a GRE-style section and a professor role play | `03` §3.3 | res01:USR-13; res03:ENG-12; res05:MOD-01 | 5, 1 | S2 |
 | R-107 | **Role play** (investor, customer, professor) with a scenario card and rubric | One role play per character runs end to end and produces rubric feedback; evidence is capped below proof | `03` §3.3 | res04 §2.8 | 6 | S3 |
-| R-108 | **Project viva** turns proof-wallet entries into evidence | Add a project, pass a 90-second viva: linked cards gain medium evidence; without the viva, weak only | `03` §3.13 | res01:USR-09 | 6, 5 | S3 |
-| R-109 | **Answer writing** with a rubric (higher-studies SOP paragraph; UPSC answers if Q-GOAL keeps UPSC) | A 150-word answer gets per-criterion scores, graded 3 times; agreement shown | `03` §3.3 | res01 §3.3 | 6 | S3 |
+| R-108 | **Project viva** can raise a linked skill's displayed level (STU-04, R-371) | A `confirmed` viva raises each linked skill one step at most once, up to Intermediate. `not_yet` changes nothing. Proven is unaffected | `03` §3.13 | STU-04 | 6, 5 | S3 |
+| R-109 | **Answer writing** with code marking (E8) (higher-studies SOP paragraph; UPSC answers if Q-GOAL keeps UPSC) | A 150-word answer gets per-criterion scores from the fixed recipe. The model gives feedback after the scores are set | `03` §3.3 | res01 §3.3 | 6 | S3 |
 | R-110 | **Teach-back** as a spoken or typed check on the say-back checklist | A spoken explanation is transcribed and graded on the card's checklist | `03` §3.3 | res04 §7 | 6 | S3 |
 
 ## 5b.2 P1: Plux, Just talk, to-dos
@@ -181,7 +181,7 @@ Asked for by the product lead (2026-11-21): a mentor who remembers, picks up thr
 | R-307 | **Due follow-ups** read lazily on the first `GET /thread`; code picks at most one (exam, promise, to-do, stuck) and sets `picked_up_at` | E1: 0 premature, 0 repeats, precision 0.9 or more, recall 0.8 or more | `03f` §4.1, §6.6 | proposal | 6 | S2 |
 | R-308 | **KNW-NEVER**: the 11 rules, each a scripted test | E2's 11 visits fire no continuity line | `03f` §4.4 | proposal | 6, 2 | S2 |
 | R-309 | **Recall ranking** (§6.4) with frontier matching | A heaps episode is recalled on a Dijkstra turn; a 30-day-old episode ranks under a fresh one of equal relevance | `03f` §6.4 | Park et al. 2023 | 6 | S3 |
-| R-310 | **Budget split** inside blocks 2 and 5 | E5: the 16-week mock profile holds every cap by `token_counter`; the main turn stays at 8,000 or less | `03f` §3.5 | LLM_v2 §7 | 6 | S2 |
+| R-310 | **Context budget** and fixed block order (E4) | E5: `token_counter` shows the main turn stays at 50,000 tokens or less on the 16-week profile | `04i` §2; `03f` §3.5 | E4 | 6 | S2 |
 | R-311 | **Session-start line enters block 4**, so "Shaky" has its referent | The turn after a pick-up shows the line in its logged input | `03f` §6.6 | drift, `10` | 6 | S2 |
 | R-312 | **Promises by consent** (KNW-21): "Follow up on it" on the student's own "I'll do X by Y" | No chip, no `followup`; a held promise is asked once, with 0 first | `03f` §4.1 | Gollwitzer and Sheeran 2006 | 6, 1 | S3 |
 | R-313 | **Exam pick-up** (KNW-20): 1 to 7 days after a real date; marks never stored | "Shaky" puts the exam's top unproven skill first; no number is stored | `03f` §4.1 | EXM-02 | 6, 5 | S2 |
@@ -210,7 +210,7 @@ Asked for by the product lead (2026-11-21): a mentor who remembers, picks up thr
 | R-212 | Resource format preference per subject area | Books for maths and video for systems change recommendations per card | `03` §3.12 | res05:MOD-02 | 5 |
 | R-213 | Units drop one level when a review is missed | Skip a due review in the time machine: the level drops by one | `03` §3.2 | res02:KG-16 | 5 |
 | R-214 | Model-examinee calibration of new items before launch | The release report shows, per item, how many of the 12 cells answered it right | `04` §4.3 | res02:KG-14 | 4, 2 |
-| R-215 | Founder and Designer rubric tasks scored by a judge checked on a gold set | Judge agrees with the hand-scored gold set on 80% or more | `02` §2.3 | res02:KG-15 | 4, 2 |
+| R-215 | Founder and Designer open work uses a fixed code recipe (E8, M1). Rubric-only feedback stays practice | The same answer marked ten times gives one score. Check the recipe against 20 to 30 team-marked answers per kind | `03g` §1 | E8, M1 | 4, 2 |
 | R-216 | Weekly streak mode. **Now the default: R-196** (P1, 2026-11-21) | The flame shows x of 4 days this week | `03d` §2 | res05:STR2-02 | 1, 5 |
 | R-217 | Study buddy (BUD-01): opt-in link by code; see each other's streak and proof-days, never marks; a shared pack | Link two students; each sees the other's streak; unlinking removes it; no message feature exists | `03c` §4.4 | P4 | 1, 5 |
 | R-218 | Cheat sheet (CHT-01) at a sprint's end, downloaded locally. **Folded into R-184** (Notebook view, P1, 2026-11-21) | A finished sprint offers a one-page sheet from the student's weak spots and past papers | `03c` §5 | v0.2 Later | 1, 4 |

@@ -2,7 +2,8 @@
 id: T026
 type: task
 owner: tech-3
-status: open
+status: superseded
+superseded_by: [T136]
 stream: 7
 feeds: [1, 2, 5]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [T023, D017, I-502, T025]
 updated: 2026-11-15
 ---
 # T026: Personalisation: understand it properly and say how to reach full marks (15%)
+
+> **Superseded on 2 Dec 2026 by [T136](T136-decision-packet-for-levels-proof-and-review-timing.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Rubric row** (`docs/PS.md` section 7): *Does the plan reflect the student's skills, gaps, goal and preferences, weighing evidence by its reliability? Is it valid against all constraints and realistic for the semester calendar and weekly time? Does it recommend only courses that exist in the knowledge base, citing course codes?*
 

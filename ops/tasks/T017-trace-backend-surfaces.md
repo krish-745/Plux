@@ -2,7 +2,8 @@
 id: T017
 type: task
 owner: tech-3
-status: open
+status: superseded
+superseded_by: [T157]
 stream: 7
 feeds: [1, 2]
 assigned_by: tech-pm (D015, agreed by both leads)
@@ -10,6 +11,8 @@ links: [D015, T016]
 updated: 2026-11-13
 ---
 # T017: Trace the backend surfaces, with tracing off in the submitted build (D015)
+
+> **Superseded on 2 Dec 2026 by [T157](T157-harden-the-image.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **What:**
 - **FastAPI middleware:** one trace per API request (route, status, latency, pseudonymous student id as `user_id`). Put the trace id in the JSON logs (architecture section 14).

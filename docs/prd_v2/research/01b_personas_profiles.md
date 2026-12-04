@@ -191,7 +191,7 @@ Each pair is identical except for one lever. The gold is the direction of change
 | Language set to Hinglish | Same plan; only wording changes (an invariance test) |
 | Voice style changed | Same plan (an invariance test) |
 | Claim without a test | No proof; check offered |
-| Outside evidence added (verified by viva) | Cards proven; plan shortens |
+| Outside evidence added (confirmed by viva) | The displayed level can rise one step under STU-04. Proof and the plan use in-app checks |
 | Exam date moved closer | Sprint opens; review share rises |
 
 **Two invariance twins** (language and voice) test that style never moves the plan. That is the PS's "same input, same plan" in reverse.

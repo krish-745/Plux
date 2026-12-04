@@ -2,7 +2,8 @@
 id: T024
 type: task
 owner: tech-1
-status: open
+status: superseded
+superseded_by: [T136]
 stream: 4
 feeds: [2, 5, 6]
 assigned_by: tech-pm
@@ -10,6 +11,8 @@ links: [T023, D017, D019, I-502]
 updated: 2026-11-15
 ---
 # T024: Mastery evaluation: understand it properly and say how to reach full marks (15%)
+
+> **Superseded on 2 Dec 2026 by [T136](T136-decision-packet-for-levels-proof-and-review-timing.md).** Kept for history. Its limits, dates, base and plan are not current; the tech lead's register on the base wins.
 
 **Rubric row** (`docs/PS.md` section 7): *Can the system determine whether the target skill was acquired? Is the diagnostic short and adaptive, are generated questions and grading reliable, and is mastery based on tested evidence?*
 

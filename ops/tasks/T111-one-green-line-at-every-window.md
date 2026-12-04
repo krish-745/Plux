@@ -1,0 +1,30 @@
+---
+id: T111
+type: task
+owner: tech-pm
+status: doing
+stream: 2
+plan: [B-2e.3]
+replaces: [T054]
+assigned_by: product-lead
+updated: 2026-12-04
+---
+# T111: One green line at every merge window, with a real test database
+
+**Why:** PLAN B-2e.3. Database tests skip today (the rehearsals saw 382 skips, 6 DB failures and 2 Postgres skips), so "green" hides them.
+
+**Do:**
+1. Add a disposable Postgres 16 + pgvector test database that the suites use (compose service or script). No skip when the DB is reachable.
+2. One command runs `pytest`, `evals.behaviour`, `evals.journey`, the egress test and the Adobe suite, and prints one line.
+3. Run it at each window. Red stops merging (PLAN §0).
+
+**Done when:**
+- One command prints the green line on the base, with DB tests running rather than skipped.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/2.13-green-line`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Replaces:** T054 (kept for history, marked superseded).
+
+**Note 2026-12-03 (tech-pm):** On `wbs/2.13-green-line`: test DB (`scripts/test-db.sh`, port 5435); DB tests now run (skips 394 → 1). That exposes **17 failures + 5 errors on the base** that were hidden by skips (list in the T111a report). `scripts/green-line.sh` prints RED honestly; the Adobe and egress-UI slots print NOT_BUILT until 2.14 and 2.19 merge. **Tech lead**: triage the 17 + 5 at the next window.
+
+**Note 2026-12-04 (tech-pm), status → doing:** `wbs/2.13-green-line`: the real test DB now runs, exposing 17 failures and 5 errors on the base (T111a report). **Review asked of the tech lead:** assign each failure to its stream owner. tech-pm keeps the green line.

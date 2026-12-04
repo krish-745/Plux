@@ -1,0 +1,34 @@
+---
+id: T109
+type: task
+owner: tech-pm
+status: doing
+stream: 2
+plan: [B-1.2]
+replaces: [T089, T090, T012]
+links: [T143]
+assigned_by: product-lead
+updated: 2026-12-04
+---
+# T109: Port the agent and eval harnesses onto the base
+
+**Why:** PLAN B-1.2. Merge-1 brought Codex's evals (cohort, invariants, metamorphic, bank readiness, proof quality) onto the base, and `evals/suites.py` holds both sides. Three packages are still outside: the Plux kit (`3.5-plux-evals`, 2 commits), T089's suite (21) and T090's judge/compare (28). One copy of each belongs on the base.
+
+**Do:**
+1. Fold the Plux kit once. Its collection fails on a missing `kg/seed/kg.seed.gz`; point it at the `seed_data/kg` loader. Tech-3 checks the case files.
+2. Port T089's suite (`1edb26c1`) and adapter by path. Keep its non-green statuses: NOT_BUILT and SKIPPED never count as passing.
+3. Port T090's judge and compare (`9754747e`) separately. Map its six call types to PRD §6.4's seven before claiming the grid is covered.
+4. Compare tech-3's cohort donor (`9c1beab`: `evals/students`, `evals/cohort`, named in PLAN B-1.2 and not on the base) with the fixtures Merge-1 brought, and port only the missing paths. Nothing may import `experiments.prototype_1` (Merge-2).
+5. Treat `2.2-cohort-150`, `2.2-harness` and `2.1-synthetic-profiles` as fixture data, not another runner.
+6. Fake mode only. Live eval runs are not approved (N4).
+
+**Done when:**
+- `python -m evals` runs on the base.
+- The Plux kit's code tier collects.
+- T089's suite reports its NOT_BUILT rows as non-green.
+
+**Base:** `origin/wbs/6.4-unified-backend` ([D021](../decisions/D021-one-backend-base.md), `ops/branches.md`). Branch: `wbs/2.10-evals-on-base`. Run `scripts/base-check.sh` before your first commit. Merges go through the windows with the tech lead's yes (E18). `docs/backend/DECISIONS.md` and `docs/backend/PLAN.md` on the base beat any line here.
+
+**Replaces:** T089, T090, T012 (kept for history, marked superseded).
+
+**Note 2026-12-04 (tech-pm), status → doing:** Built on `wbs/2.10-evals-on-base`, kept up to date with the base. **Review asked of the tech lead:** merge it at the next window.

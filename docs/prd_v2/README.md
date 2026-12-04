@@ -6,7 +6,7 @@ date: 2026-11-19
 owner: product-lead
 status: draft for the product lead's review
 supersedes_when_agreed: docs/product.md v0.2 (kept as it is until this is agreed, D008)
-submission: 2026-12-06 (17 days from today)
+submission: 2026-12-06
 ---
 
 # PRD v2: Plux
@@ -46,6 +46,7 @@ Markers used everywhere:
 | `04f-question-bank-pipeline.md` | You add, generate, check, release or calibrate questions, or write an item family | (QB mechanisms) |
 | `04h-contracts.md` | You code against a tool schema, a result shape, a new table or a file path named in `04c` to `04g` | (contracts) |
 | `04g-runtime-budgets-and-egress.md` | You add a model call, set a budget or timeout, add a service, or check what happens when something is down | (LLM mechanisms) |
+| [04i-endterm-agent-memory-context.md](04i-endterm-agent-memory-context.md) | You build the agent, context, memory, fallbacks or open-answer marking | (AGT, LLM mechanisms) |
 | `05-requirements.md` | You pick work: the P0 register, ranked, with an acceptance check a judge could run | R |
 | `05b-requirements-p1-p2.md` | The P1 and P2 register | R |
 | `05c-requirements-tech.md` | The tech-mechanism rows, R-246 on (P1, with the P0 ones noted in `05`) | R |
@@ -55,17 +56,18 @@ Markers used everywhere:
 | `08-tradeoffs-and-risks.md` | You weigh a trade-off or a risk | none |
 | `09-v1-to-v2-and-build.md` | You need what changes from v1, what we reuse, and the build order to 6 Dec | none |
 | `10-decisions-and-questions.md` | You need the answer we picked for each open question, the drift we found, and what we still need from the product lead | none |
+| `10b-decisions-2026-12-02.md` | You need the product lead's 2 Dec calls: the PS audit's approved changes and the settled product questions | none |
 | `llm_v2/` | The Plux turn spec ("LLM_v2"): streaming, lanes, guard, validators, ledger, side questions, compaction, context budget, memory, preferences, plan edits, narrator, voice, onboarding, evals. Cited as "LLM_v2 §N": §0 to §3 in part a, §4 to §9 in b, §10 to §17 in c | none |
 | `research/` | Deep research behind each part, written by five research threads. Their requirement IDs are cited as `res01:USR-05` and so on | none |
 
 ## The product in one paragraph
 
-A buddy for engineering students at one institute. It knows two things a general chatbot does not: **the institute** (its courses, rules, calendar and past papers) and **what this student has actually proven**. It turns a goal (a software job, an MS abroad, the civil services, a startup) into a route through the student's own degree plus open resources, teaches in short sessions on an interactive Board or by voice, checks skills with the kind of test the goal itself will use (a timed set, a mock interview, a role play, an answer-writing drill), and changes the plan when the evidence changes. It is playful like the best learning games, and honest in the way a good senior is.
+A buddy for engineering students at one institute. It knows two things a general chatbot does not: **the institute** (its courses, rules, calendar and past papers) and **what this student has actually proven**. It turns a goal (a software job, an MS abroad, the civil services, a startup) into a route through the student's own degree plus open resources from its own catalogue, scaffolds each step on an interactive Board or by voice and links the learning material to its source, checks skills with the kind of test the goal itself will use (a timed set, a mock interview, a role play, an answer-writing drill), and changes the plan when the evidence changes. It is playful like the best learning games, and honest in the way a good senior is. It advises and checks; it is not a content library (organisers: "not a learning app").
 
 ## What is new in v2, in twelve lines
 
 1. **Every goal gets its own way to prove things.** Timed mocks, voice mock interviews, role plays, answer writing, project vivas. Not every student gets every one (`03` §3.3).
-2. **Voice is a first-class way in.** Plux speaks Hinglish, with a personality,, running inside our Docker image (`03` §3.4, `04` §4.6).
+2. **Voice is a first-class way in.** Voice is back in scope. The speech models and what ships in the image are open (Voice-1, supersedes E14; `03` §3.4).
 3. **"Just talk" mode** for students with no goal yet, or thinking of switching (`03` §3.5).
 4. **The Board generates lessons for any card** as a list of tool calls (`board_write`, `board_draw`, `board_zoom`, `board_point`, focus tags for the pointer), inside a component library whose answers code computes (`03` §3.6, `04b` Part A).
 5. **Daily cards and timed packs.** Swipe revision, one hard problem a day, and packs that open on a schedule (`03d` §1).
@@ -73,7 +75,7 @@ A buddy for engineering students at one institute. It knows two things a general
 7. **Mastery has levels** a student can see and climb: Beginner, Intermediate, Advanced (`03` §3.2).
 8. **A question bank that grows safely.** Item families whose answers code computes, plus generated items that pass gates before any student sees them (`04` §4.3).
 9. **The admin page becomes an eval lab.** Hidden test students, adversarial profiles, model-against-model runs, results in Langfuse (`04` §4.8).
-10. **A model and effort picker**, defaulting to GPT-5.6 Luna at low effort (`03` §3.12).
+10. **A model and effort picker**, with GPT-5.6 Terra as the backend default (E10, `03` §3.12).
 11. **Plux, a woman mentor with a character**: who she is, why she helps, her moods, her limits (`03b-plux.md`).
 12. **Plux finds things for you to do outside the product** (a lecture moment, a professor, a hackathon, an exam booking), grounded in the graphs and seed data, and checks them when you come back (`04b` Part B).
 
@@ -88,7 +90,7 @@ v0.2's eight principles stay (PRN-01 to PRN-08, `docs/product.md` §2). Two are 
 | PRN-03 | The agent proposes, code checks, the student decides | Kept. Also binds voice: a spoken turn goes through the same checks as a typed one |
 | PRN-04 | Explore first, converge on evidence | Kept. "Just talk" mode is its front door |
 | PRN-05 | One next step | Kept |
-| PRN-06 | Help is free | **Kept, against the brief's "points buy hints".** Hints stay free and lower evidence strength. Points buy other things (`03d` §2) |
+| PRN-06 | Help is free | **Kept, against our internal brief's "points buy hints"** (not an Adobe rule). Hints stay free and lower evidence strength. Points buy other things (`03d` §2) |
 | PRN-07 | Show the model | Kept |
 | PRN-08 | No guilt | **Amended to "Playful, never guilty".** Humour, character and cheeky reminders are in. Shame, fake urgency and punishment stay out (`03` §3.10) |
 | PRN-09 | **Every action is a data point** [new] | We log before we model. Every attempt, hint, pause, swipe, skip and spoken turn becomes an event with a time and a source |
