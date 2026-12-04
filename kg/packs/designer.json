@@ -1,6 +1,6 @@
 {
-  "bank_sha": "0c03bb2c1578942bb220a96e46a4418685116efb84c9e23f2a0c638d01ff439d",
-  "bank_version": 55,
+  "bank_sha": "fd4347577c6468616b0bdb7a92e62f2c61b5d5edb170a924233fe64b6d7cfd2a",
+  "bank_version": 54,
   "cards": {
     "case_study": {
       "declared_proof": "kappa",
@@ -81,9 +81,6 @@
       "link_refs": [],
       "prove": {
         "evidence": "code_graded_studio_asset",
-        "skill_ids": [
-          "des_wcag_contrast_ratios"
-        ],
         "sources": [
           "studio:planted_screens:screen_01",
           "studio:planted_screens:screen_02",
@@ -519,35 +516,13 @@
       },
       "link_refs": [],
       "prove": {
-        "assessment_scope": "Code checks measured Canvas exports and reusable component states. Evidence covers observable properties of the submitted artifact.",
-        "evidence": "code_graded_studio_asset",
-        "human_gate": "STU-04 project viva for outside design work.",
+        "candidate": "viva_briefs",
+        "human_gate": "STU-04 project viva on the learner's design file and export.",
         "practice_sources": [
           "local:viva"
         ],
-        "skill_ids": [
-          "des_8pt_spacing_system",
-          "des_components_and_variants",
-          "des_design_tokens",
-          "des_layout_and_spacing_alignment",
-          "des_layout_and_spacing_grids",
-          "des_semantic_colours",
-          "des_target_size",
-          "des_type_scale",
-          "des_typography_readability",
-          "des_wcag_contrast_ratios"
-        ],
-        "sources": [
-          "studio:design_ranges:design_align_summary",
-          "studio:design_ranges:design_build_form",
-          "studio:design_ranges:design_compact_action_row",
-          "studio:design_ranges:design_reading_column",
-          "studio:design_ranges:design_repair_supply_card",
-          "studio:design_ranges:design_reusable_control",
-          "studio:design_ranges:design_semantic_palette",
-          "studio:design_ranges:design_type_scale"
-        ],
-        "status": "covered"
+        "reason": "Checking a synthetic record cannot establish how the learner built frames, responsive layouts and styles in their design file.",
+        "status": "deferred"
       },
       "units": {
         "des_auto_layout": [
@@ -605,27 +580,14 @@
       },
       "link_refs": [],
       "prove": {
-        "assessment_scope": "Code checks evidence tags, segment selection and the slotted statement in bounded M18 cases.",
+        "assessment_scope": "Evidence-grounded problem, assumption and How Might We choices in bounded M18 cases.",
         "evidence": "code_graded_studio_asset",
-        "human_gate": "STU-03 human-labelled rubric for free-text rewording and justification, which stay in practice.",
-        "skill_ids": [
-          "des_assumption_mapping",
-          "des_how_might_we_questions",
-          "des_problem_statements"
-        ],
+        "human_gate": "STU-03 human-labelled rubric for the quality of open-ended framing and justification.",
         "sources": [
           "studio:design_framing:framing_ferry",
           "studio:design_framing:framing_locker",
           "studio:design_framing:framing_market",
-          "studio:design_framing:framing_studio",
-          "studio:framing_cases:fr_designer_01_1",
-          "studio:framing_cases:fr_designer_01_2",
-          "studio:framing_cases:fr_designer_01_3",
-          "studio:framing_cases:fr_designer_01_4",
-          "studio:framing_cases:fr_designer_02_1",
-          "studio:framing_cases:fr_designer_02_2",
-          "studio:framing_cases:fr_designer_02_3",
-          "studio:framing_cases:fr_designer_02_4"
+          "studio:design_framing:framing_studio"
         ],
         "status": "covered"
       },
@@ -1077,150 +1039,121 @@
   },
   "mock": {
     "blueprint": "mock:goal_designer",
+    "candidate": "T195 studio assets and T196 human labels",
     "forms": [
       {
-        "sections": [
-          {
-            "items": 12,
-            "name": "Designer quick checks"
-          },
-          {
-            "items": 3,
-            "name": "Structured problem framing"
-          }
-        ],
+        "sections": [],
         "seed": 0,
         "short_slots": []
       },
       {
-        "sections": [
-          {
-            "items": 12,
-            "name": "Designer quick checks"
-          },
-          {
-            "items": 3,
-            "name": "Structured problem framing"
-          }
-        ],
+        "sections": [],
         "seed": 1,
         "short_slots": []
       },
       {
-        "sections": [
-          {
-            "items": 12,
-            "name": "Designer quick checks"
-          },
-          {
-            "items": 3,
-            "name": "Structured problem framing"
-          }
-        ],
+        "sections": [],
         "seed": 2,
         "short_slots": []
       }
     ],
-    "origin": "project_original",
-    "selection": "generated_v55_only",
-    "sources": [
-      "mock:goal_designer"
-    ],
-    "status": "covered"
+    "reason": "The original checked section exists; the full staged studio mock has unverified practice steps.",
+    "selection": "generated_v51_only",
+    "status": "deferred"
   },
   "schema_version": 1,
   "sources": {
     "bank:design_cases": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "design_cases",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/design_cases.jsonl"
     },
     "bank:design_mcq": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "design_mcq",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/design_mcq.jsonl"
     },
     "bank:design_numeric": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "design_numeric",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/design_numeric.jsonl"
     },
     "bank:quick_fd_c05": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_fd_c05",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_fd_c05.jsonl"
     },
     "bank:quick_fd_c06": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_fd_c06",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_fd_c06.jsonl"
     },
     "bank:quick_fd_c07": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_fd_c07",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_fd_c07.jsonl"
     },
     "bank:quick_fd_c08": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_fd_c08",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_fd_c08.jsonl"
     },
     "bank:quick_noncs_c03": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_noncs_c03",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_noncs_c03.jsonl"
     },
     "bank:quick_rest_c04": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_rest_c04",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_rest_c04.jsonl"
     },
     "bank:quick_rest_c05": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_rest_c05",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_rest_c05.jsonl"
     },
     "bank:quick_rest_c06": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_rest_c06",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_rest_c06.jsonl"
     },
     "bank:quick_rest_c07": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_rest_c07",
       "kind": "bank_family",
       "licence": "project-original",
@@ -1370,7 +1303,7 @@
       "url": "https://www.gov.uk/service-manual/user-research/creating-an-experience-map"
     },
     "local:flows:prototyping": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_ids": [
         "flow_01",
         "flow_02",
@@ -1395,7 +1328,7 @@
       "verifier": "bank/scripts/flows/check.py"
     },
     "local:flows:wireframing": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_ids": [
         "flow_01",
         "flow_02",
@@ -1420,7 +1353,7 @@
       "verifier": "bank/scripts/flows/check.py"
     },
     "local:interview:customer_interviews": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_ids": [
         "iscript_01",
         "iscript_02",
@@ -1445,7 +1378,7 @@
       "verifier": "bank/scripts/interview/score.py"
     },
     "local:viva": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "count": 12,
       "kind": "practice_asset",
       "licence": "project-original",
@@ -1453,41 +1386,41 @@
       "verifier": "bank/scripts/viva/check.py"
     },
     "mock:goal_designer": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "mock_blueprint",
       "licence": "project-original",
       "path": "bank/mocks/blueprints/goal_designer.json"
     },
     "note_agent_experience_confirm_and_undo": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/agent_experience/confirm_and_undo.md",
       "title": "Confirm and Undo in Agent Workflows"
     },
     "note_agent_experience_conversation_design": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/agent_experience/conversation_design.md",
       "title": "Conversation Design — Choosing Chat vs. Structured Controls"
     },
     "note_agent_experience_failure_and_handoff": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/agent_experience/failure_and_handoff.md",
       "title": "Failure and Hand-off to a Person"
     },
     "note_agent_experience_showing_uncertainty": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/agent_experience/showing_uncertainty.md",
       "title": "Showing Uncertainty Without Breaking Trust"
     },
     "note_agent_experience_tools_and_capabilities": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/agent_experience/tools_and_capabilities.md",
@@ -1501,12 +1434,9 @@
       "title": "Interface choices and learning effort"
     },
     "studio:design_framing:framing_ferry": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "design_framing",
       "asset_id": "framing_ferry",
-      "goal_ids": [
-        "goal_designer"
-      ],
       "kind": "studio_code_asset",
       "licence": "project-original",
       "path": "bank/scripts/design_framing/cases.json",
@@ -1518,12 +1448,9 @@
       "verifier": "bank/scripts/design_framing/check.py"
     },
     "studio:design_framing:framing_locker": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "design_framing",
       "asset_id": "framing_locker",
-      "goal_ids": [
-        "goal_designer"
-      ],
       "kind": "studio_code_asset",
       "licence": "project-original",
       "path": "bank/scripts/design_framing/cases.json",
@@ -1535,12 +1462,9 @@
       "verifier": "bank/scripts/design_framing/check.py"
     },
     "studio:design_framing:framing_market": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "design_framing",
       "asset_id": "framing_market",
-      "goal_ids": [
-        "goal_designer"
-      ],
       "kind": "studio_code_asset",
       "licence": "project-original",
       "path": "bank/scripts/design_framing/cases.json",
@@ -1552,12 +1476,9 @@
       "verifier": "bank/scripts/design_framing/check.py"
     },
     "studio:design_framing:framing_studio": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "design_framing",
       "asset_id": "framing_studio",
-      "goal_ids": [
-        "goal_designer"
-      ],
       "kind": "studio_code_asset",
       "licence": "project-original",
       "path": "bank/scripts/design_framing/cases.json",
@@ -1568,290 +1489,8 @@
       ],
       "verifier": "bank/scripts/design_framing/check.py"
     },
-    "studio:design_ranges:design_align_summary": {
-      "access_date": "2026-12-03",
-      "asset_group": "design_ranges",
-      "asset_id": "design_align_summary",
-      "goal_ids": [
-        "goal_designer"
-      ],
-      "kind": "studio_code_asset",
-      "licence": "project-original",
-      "path": "bank/scripts/design_ranges/tasks.json",
-      "skill_ids": [
-        "des_8pt_spacing_system",
-        "des_layout_and_spacing_alignment",
-        "des_layout_and_spacing_grids"
-      ],
-      "verifier": "bank/scripts/design_ranges/check.py"
-    },
-    "studio:design_ranges:design_build_form": {
-      "access_date": "2026-12-03",
-      "asset_group": "design_ranges",
-      "asset_id": "design_build_form",
-      "goal_ids": [
-        "goal_designer"
-      ],
-      "kind": "studio_code_asset",
-      "licence": "project-original",
-      "path": "bank/scripts/design_ranges/tasks.json",
-      "skill_ids": [
-        "des_target_size",
-        "des_typography_readability",
-        "des_wcag_contrast_ratios"
-      ],
-      "verifier": "bank/scripts/design_ranges/check.py"
-    },
-    "studio:design_ranges:design_compact_action_row": {
-      "access_date": "2026-12-03",
-      "asset_group": "design_ranges",
-      "asset_id": "design_compact_action_row",
-      "goal_ids": [
-        "goal_designer"
-      ],
-      "kind": "studio_code_asset",
-      "licence": "project-original",
-      "path": "bank/scripts/design_ranges/tasks.json",
-      "skill_ids": [
-        "des_8pt_spacing_system",
-        "des_target_size"
-      ],
-      "verifier": "bank/scripts/design_ranges/check.py"
-    },
-    "studio:design_ranges:design_reading_column": {
-      "access_date": "2026-12-03",
-      "asset_group": "design_ranges",
-      "asset_id": "design_reading_column",
-      "goal_ids": [
-        "goal_designer"
-      ],
-      "kind": "studio_code_asset",
-      "licence": "project-original",
-      "path": "bank/scripts/design_ranges/tasks.json",
-      "skill_ids": [
-        "des_typography_readability",
-        "des_wcag_contrast_ratios"
-      ],
-      "verifier": "bank/scripts/design_ranges/check.py"
-    },
-    "studio:design_ranges:design_repair_supply_card": {
-      "access_date": "2026-12-03",
-      "asset_group": "design_ranges",
-      "asset_id": "design_repair_supply_card",
-      "goal_ids": [
-        "goal_designer"
-      ],
-      "kind": "studio_code_asset",
-      "licence": "project-original",
-      "path": "bank/scripts/design_ranges/tasks.json",
-      "skill_ids": [
-        "des_8pt_spacing_system",
-        "des_design_tokens",
-        "des_layout_and_spacing_alignment"
-      ],
-      "verifier": "bank/scripts/design_ranges/check.py"
-    },
-    "studio:design_ranges:design_reusable_control": {
-      "access_date": "2026-12-03",
-      "asset_group": "design_ranges",
-      "asset_id": "design_reusable_control",
-      "goal_ids": [
-        "goal_designer"
-      ],
-      "kind": "studio_code_asset",
-      "licence": "project-original",
-      "path": "bank/scripts/design_ranges/tasks.json",
-      "skill_ids": [
-        "des_8pt_spacing_system",
-        "des_components_and_variants",
-        "des_design_tokens",
-        "des_layout_and_spacing_alignment",
-        "des_target_size",
-        "des_type_scale",
-        "des_typography_readability",
-        "des_wcag_contrast_ratios"
-      ],
-      "verifier": "bank/scripts/design_ranges/check.py"
-    },
-    "studio:design_ranges:design_semantic_palette": {
-      "access_date": "2026-12-03",
-      "asset_group": "design_ranges",
-      "asset_id": "design_semantic_palette",
-      "goal_ids": [
-        "goal_designer"
-      ],
-      "kind": "studio_code_asset",
-      "licence": "project-original",
-      "path": "bank/scripts/design_ranges/tasks.json",
-      "skill_ids": [
-        "des_design_tokens",
-        "des_semantic_colours",
-        "des_wcag_contrast_ratios"
-      ],
-      "verifier": "bank/scripts/design_ranges/check.py"
-    },
-    "studio:design_ranges:design_type_scale": {
-      "access_date": "2026-12-03",
-      "asset_group": "design_ranges",
-      "asset_id": "design_type_scale",
-      "goal_ids": [
-        "goal_designer"
-      ],
-      "kind": "studio_code_asset",
-      "licence": "project-original",
-      "path": "bank/scripts/design_ranges/tasks.json",
-      "skill_ids": [
-        "des_type_scale",
-        "des_typography_readability"
-      ],
-      "verifier": "bank/scripts/design_ranges/check.py"
-    },
-    "studio:framing_cases:fr_designer_01_1": {
-      "access_date": "2026-12-03",
-      "asset_group": "framing_cases",
-      "asset_id": "fr_designer_01_1",
-      "goal_ids": [
-        "goal_designer"
-      ],
-      "kind": "studio_code_asset",
-      "licence": "project-original",
-      "path": "bank/scripts/framing_cases/cases_01.json",
-      "skill_ids": [
-        "des_assumption_mapping",
-        "des_how_might_we_questions",
-        "des_problem_statements",
-        "des_synthesis_and_affinity_mapping"
-      ],
-      "verifier": "bank/scripts/framing_cases/check.py"
-    },
-    "studio:framing_cases:fr_designer_01_2": {
-      "access_date": "2026-12-03",
-      "asset_group": "framing_cases",
-      "asset_id": "fr_designer_01_2",
-      "goal_ids": [
-        "goal_designer"
-      ],
-      "kind": "studio_code_asset",
-      "licence": "project-original",
-      "path": "bank/scripts/framing_cases/cases_01.json",
-      "skill_ids": [
-        "des_assumption_mapping",
-        "des_how_might_we_questions",
-        "des_problem_statements",
-        "des_synthesis_and_affinity_mapping"
-      ],
-      "verifier": "bank/scripts/framing_cases/check.py"
-    },
-    "studio:framing_cases:fr_designer_01_3": {
-      "access_date": "2026-12-03",
-      "asset_group": "framing_cases",
-      "asset_id": "fr_designer_01_3",
-      "goal_ids": [
-        "goal_designer"
-      ],
-      "kind": "studio_code_asset",
-      "licence": "project-original",
-      "path": "bank/scripts/framing_cases/cases_01.json",
-      "skill_ids": [
-        "des_assumption_mapping",
-        "des_how_might_we_questions",
-        "des_problem_statements",
-        "des_synthesis_and_affinity_mapping"
-      ],
-      "verifier": "bank/scripts/framing_cases/check.py"
-    },
-    "studio:framing_cases:fr_designer_01_4": {
-      "access_date": "2026-12-03",
-      "asset_group": "framing_cases",
-      "asset_id": "fr_designer_01_4",
-      "goal_ids": [
-        "goal_designer"
-      ],
-      "kind": "studio_code_asset",
-      "licence": "project-original",
-      "path": "bank/scripts/framing_cases/cases_01.json",
-      "skill_ids": [
-        "des_assumption_mapping",
-        "des_how_might_we_questions",
-        "des_problem_statements",
-        "des_synthesis_and_affinity_mapping"
-      ],
-      "verifier": "bank/scripts/framing_cases/check.py"
-    },
-    "studio:framing_cases:fr_designer_02_1": {
-      "access_date": "2026-12-03",
-      "asset_group": "framing_cases",
-      "asset_id": "fr_designer_02_1",
-      "goal_ids": [
-        "goal_designer"
-      ],
-      "kind": "studio_code_asset",
-      "licence": "project-original",
-      "path": "bank/scripts/framing_cases/cases_02.json",
-      "skill_ids": [
-        "des_assumption_mapping",
-        "des_how_might_we_questions",
-        "des_problem_statements",
-        "des_synthesis_and_affinity_mapping"
-      ],
-      "verifier": "bank/scripts/framing_cases/check.py"
-    },
-    "studio:framing_cases:fr_designer_02_2": {
-      "access_date": "2026-12-03",
-      "asset_group": "framing_cases",
-      "asset_id": "fr_designer_02_2",
-      "goal_ids": [
-        "goal_designer"
-      ],
-      "kind": "studio_code_asset",
-      "licence": "project-original",
-      "path": "bank/scripts/framing_cases/cases_02.json",
-      "skill_ids": [
-        "des_assumption_mapping",
-        "des_how_might_we_questions",
-        "des_problem_statements",
-        "des_synthesis_and_affinity_mapping"
-      ],
-      "verifier": "bank/scripts/framing_cases/check.py"
-    },
-    "studio:framing_cases:fr_designer_02_3": {
-      "access_date": "2026-12-03",
-      "asset_group": "framing_cases",
-      "asset_id": "fr_designer_02_3",
-      "goal_ids": [
-        "goal_designer"
-      ],
-      "kind": "studio_code_asset",
-      "licence": "project-original",
-      "path": "bank/scripts/framing_cases/cases_02.json",
-      "skill_ids": [
-        "des_assumption_mapping",
-        "des_how_might_we_questions",
-        "des_problem_statements",
-        "des_synthesis_and_affinity_mapping"
-      ],
-      "verifier": "bank/scripts/framing_cases/check.py"
-    },
-    "studio:framing_cases:fr_designer_02_4": {
-      "access_date": "2026-12-03",
-      "asset_group": "framing_cases",
-      "asset_id": "fr_designer_02_4",
-      "goal_ids": [
-        "goal_designer"
-      ],
-      "kind": "studio_code_asset",
-      "licence": "project-original",
-      "path": "bank/scripts/framing_cases/cases_02.json",
-      "skill_ids": [
-        "des_assumption_mapping",
-        "des_how_might_we_questions",
-        "des_problem_statements",
-        "des_synthesis_and_affinity_mapping"
-      ],
-      "verifier": "bank/scripts/framing_cases/check.py"
-    },
     "studio:planted_screens:screen_01": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "planted_screens",
       "asset_id": "screen_01",
       "kind": "studio_code_asset",
@@ -1867,7 +1506,7 @@
       "verifier": "bank/scripts/planted_screens/check.py"
     },
     "studio:planted_screens:screen_02": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "planted_screens",
       "asset_id": "screen_02",
       "kind": "studio_code_asset",
@@ -1882,7 +1521,7 @@
       "verifier": "bank/scripts/planted_screens/check.py"
     },
     "studio:planted_screens:screen_03": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "planted_screens",
       "asset_id": "screen_03",
       "kind": "studio_code_asset",
@@ -1897,7 +1536,7 @@
       "verifier": "bank/scripts/planted_screens/check.py"
     },
     "studio:planted_screens:screen_04": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "planted_screens",
       "asset_id": "screen_04",
       "kind": "studio_code_asset",
@@ -1911,7 +1550,7 @@
       "verifier": "bank/scripts/planted_screens/check.py"
     },
     "studio:planted_screens:screen_06": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "planted_screens",
       "asset_id": "screen_06",
       "kind": "studio_code_asset",
@@ -1926,7 +1565,7 @@
       "verifier": "bank/scripts/planted_screens/check.py"
     },
     "studio:planted_screens:screen_08": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "planted_screens",
       "asset_id": "screen_08",
       "kind": "studio_code_asset",
@@ -1940,7 +1579,7 @@
       "verifier": "bank/scripts/planted_screens/check.py"
     },
     "studio:planted_screens:screen_10": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "planted_screens",
       "asset_id": "screen_10",
       "kind": "studio_code_asset",
@@ -1954,7 +1593,7 @@
       "verifier": "bank/scripts/planted_screens/check.py"
     },
     "studio:planted_screens:screen_11": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "planted_screens",
       "asset_id": "screen_11",
       "kind": "studio_code_asset",
@@ -1968,7 +1607,7 @@
       "verifier": "bank/scripts/planted_screens/check.py"
     },
     "studio:planted_screens:screen_12": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "planted_screens",
       "asset_id": "screen_12",
       "kind": "studio_code_asset",
@@ -1982,7 +1621,7 @@
       "verifier": "bank/scripts/planted_screens/check.py"
     },
     "studio:planted_screens:screen_14": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "planted_screens",
       "asset_id": "screen_14",
       "kind": "studio_code_asset",
@@ -1996,7 +1635,7 @@
       "verifier": "bank/scripts/planted_screens/check.py"
     },
     "studio:planted_screens:screen_16": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "planted_screens",
       "asset_id": "screen_16",
       "kind": "studio_code_asset",
@@ -2011,7 +1650,7 @@
       "verifier": "bank/scripts/planted_screens/check.py"
     },
     "studio:planted_screens:screen_19": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "planted_screens",
       "asset_id": "screen_19",
       "kind": "studio_code_asset",
@@ -2026,7 +1665,7 @@
       "verifier": "bank/scripts/planted_screens/check.py"
     },
     "studio:planted_screens:screen_21": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "planted_screens",
       "asset_id": "screen_21",
       "kind": "studio_code_asset",
@@ -2041,7 +1680,7 @@
       "verifier": "bank/scripts/planted_screens/check.py"
     },
     "studio:planted_screens:screen_24": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "planted_screens",
       "asset_id": "screen_24",
       "kind": "studio_code_asset",
@@ -2055,7 +1694,7 @@
       "verifier": "bank/scripts/planted_screens/check.py"
     },
     "studio:planted_screens:screen_27": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "planted_screens",
       "asset_id": "screen_27",
       "kind": "studio_code_asset",
@@ -2069,7 +1708,7 @@
       "verifier": "bank/scripts/planted_screens/check.py"
     },
     "studio:planted_screens:screen_30": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "asset_group": "planted_screens",
       "asset_id": "screen_30",
       "kind": "studio_code_asset",

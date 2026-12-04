@@ -1,6 +1,6 @@
 {
-  "bank_sha": "0c03bb2c1578942bb220a96e46a4418685116efb84c9e23f2a0c638d01ff439d",
-  "bank_version": 55,
+  "bank_sha": "fd4347577c6468616b0bdb7a92e62f2c61b5d5edb170a924233fe64b6d7cfd2a",
+  "bank_version": 54,
   "cards": {
     "linear_algebra": {
       "declared_proof": "code",
@@ -647,7 +647,7 @@
       }
     ],
     "origin": "project_original",
-    "selection": "generated_v55_only",
+    "selection": "generated_v51_only",
     "sources": [
       "mock:goal_quant"
     ],
@@ -656,151 +656,151 @@
   "schema_version": 1,
   "sources": {
     "bank:cs_numeric": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "cs_numeric",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/cs_numeric.jsonl"
     },
     "bank:estimation": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "estimation",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/estimation.jsonl"
     },
     "bank:gre_algebra": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "gre_algebra",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/gre_algebra.jsonl"
     },
     "bank:mental_maths": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "mental_maths",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/mental_maths.jsonl"
     },
     "bank:mental_maths_sprint": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "mental_maths_sprint",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/mental_maths_sprint.jsonl"
     },
     "bank:options_kelly": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "options_kelly",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/options_kelly.jsonl"
     },
     "bank:probability": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "probability",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/probability.jsonl"
     },
     "bank:proof_problems": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "proof_problems",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/proof_problems.jsonl"
     },
     "bank:quant_numeric": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quant_numeric",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quant_numeric.jsonl"
     },
     "bank:quant_numeric2": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quant_numeric2",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quant_numeric2.jsonl"
     },
     "bank:quant_numeric3": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quant_numeric3",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quant_numeric3.jsonl"
     },
     "bank:quick_band3_c11": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c11",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c11.jsonl"
     },
     "bank:quick_band3_c17": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_band3_c17",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_band3_c17.jsonl"
     },
     "bank:quick_probdist_c01": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_probdist_c01",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_probdist_c01.jsonl"
     },
     "bank:quick_v42_c22": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c22",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c22.jsonl"
     },
     "bank:quick_v42_c43": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "quick_v42_c43",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/quick_v42_c43.jsonl"
     },
     "bank:sequences": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "sequences",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/sequences.jsonl"
     },
     "bank:statistics": {
-      "access_date": "2026-12-03",
-      "bank_version": 51,
+      "access_date": "2026-12-04",
+      "bank_version": 54,
       "family": "statistics",
       "kind": "bank_family",
       "licence": "project-original",
       "path": "bank/out/statistics.jsonl"
     },
     "local:market_game": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "count": 20,
       "kind": "practice_asset",
       "licence": "project-original",
@@ -808,83 +808,83 @@
       "verifier": "bank/games/market_making/engine.py"
     },
     "mock:goal_quant": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "mock_blueprint",
       "licence": "project-original",
       "path": "bank/mocks/blueprints/goal_quant.json"
     },
     "note_estimation_access_counts": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/estimation/access_counts.md",
       "title": "Comparing electricity access and internet use"
     },
     "note_estimation_births_from_population": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/estimation/births_from_population.md",
       "title": "Estimating births from population and birth rate"
     },
     "note_estimation_gdp_per_person_over_time": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/estimation/gdp_per_person_over_time.md",
       "title": "GDP per person across a hypothetical lifetime"
     },
     "note_estimation_subscriptions_per_adult": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/estimation/subscriptions_per_adult.md",
       "title": "Mobile subscriptions per adult"
     },
     "note_estimation_units_and_millions": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/estimation/units_and_millions.md",
       "title": "Unit checks and converting to millions"
     },
     "note_estimation_urban_female_population": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/estimation/urban_female_population.md",
       "title": "Estimating an urban female population"
     },
     "note_market_making_inventory_skew": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/market_making/inventory_skew.md",
       "title": "Inventory and skew"
     },
     "note_market_making_order_flow": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/market_making/order_flow.md",
       "title": "Order flow and adverse selection"
     },
     "note_market_making_pnl_and_risk": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/market_making/pnl_and_risk.md",
       "title": "P&L and risk in the game"
     },
     "note_market_making_two_sided_quotes": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/market_making/two_sided_quotes.md",
       "title": "Two-sided quotes and the spread"
     },
     "note_market_making_updating_quotes": {
-      "access_date": "2026-12-03",
+      "access_date": "2026-12-04",
       "kind": "note",
       "licence": "project-original",
       "path": "bank/notes/market_making/updating_quotes.md",

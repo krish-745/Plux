@@ -3,7 +3,9 @@ import argparse
 from collections import Counter, defaultdict
 from dataclasses import replace
 from datetime import date
+from functools import lru_cache
 import json
+import subprocess
 from pathlib import Path
 
 import yaml
@@ -18,7 +20,18 @@ HERE = Path(__file__).resolve().parent
 MAP = ROOT / "docs/sources/deep-goals/source-map.yaml"
 CARDS = ROOT / "evals/students/cards_deep_goals.yaml"
 BANK_VERSION, RELEASE = bank_release.latest()
-RELEASE_DATE = "2026-12-03"
+
+
+@lru_cache(maxsize=1)
+def release_info():
+    """Version, path and date of the newest bank release, read from kg/releases (the manifest carries no date,
+    so the date is when the release file was committed)."""
+    number, path = bank_release.latest()
+    when = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path)], cwd=ROOT,
+                          capture_output=True, text=True).stdout.strip()
+    if not when:
+        raise ValueError(f"no commit date for {path}: commit the release before building packs")
+    return number, path, when
 GOAL_IDS = {"quant": "goal_quant", "designer": "goal_designer", "founder": "goal_founder", "gate": "goal_gate_cs"}
 ORIGINAL = "project-original"
 ALLOWED_LICENCES = {
@@ -82,7 +95,7 @@ def front_matter(path):
 
 
 def original(path, kind, **fields):
-    return {"kind": kind, "path": relative(path), "licence": ORIGINAL, "access_date": RELEASE_DATE, **fields}
+    return {"kind": kind, "path": relative(path), "licence": ORIGINAL, "access_date": release_info()[2], **fields}
 
 
 def note_catalogue():
@@ -135,7 +148,7 @@ def family_catalogue(supply):
                 if not family:
                     continue
                 family_id = f"bank:{path.stem}"
-                families[family_id] = original(path, "bank_family", family=family, bank_version=51)
+                families[family_id] = original(path, "bank_family", family=family, bank_version=release_info()[0])
                 for unit in sorted(supply.tests.get(qid, ())):
                     units[unit][family_id].append(qid)
     return families, units
@@ -337,7 +350,8 @@ def build_packs():
         raise ValueError("source map omits frozen deep-goal cards")
     if set(crosswalk) != set(mapped_cards):
         raise ValueError("deep-goal packs differ from the source map")
-    supply = load_supply(RELEASE)
+    bank_version, release_path, _ = release_info()
+    supply = load_supply(release_path)
     families, bank_units = family_catalogue(supply)
     catalogue, notes = external_catalogue(source_map), note_catalogue()
     packs = {}
@@ -351,6 +365,8 @@ def build_packs():
                             bank_units, supply, mock, sources)
             for card, config in configs.items()
         }
+        for card in cards.values():  # a source the map marks not_usable is never shown as a link
+            card["link_refs"] = [k for k in card["link_refs"] if source_map["sources"][k]["status"] == "link"]
         link_keys = {key for card in cards.values() for key in card["link_refs"]}
         label_sizes = {
             key: {"required": row["items"], "entries": [], "labelled_by": None}
@@ -358,7 +374,7 @@ def build_packs():
             if row["goal"] == ({"ms": "higher_studies"}.get(goal, goal))
         }
         pack = {
-            "schema_version": 1, "goal": goal, "bank_version": BANK_VERSION, "bank_sha": supply.bank_sha,
+            "schema_version": 1, "goal": goal, "bank_version": bank_version, "bank_sha": supply.bank_sha,
             "external_source_status": "existing_kg_metadata_only_t124_manifest_pending",
             "cards": cards, "sources": sources, "links": link_records(source_map, link_keys),
             "mock": mock, "labels": {"labelled_by": None, "slots": label_sizes},
