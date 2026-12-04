@@ -1,0 +1,476 @@
+/**
+ * Notebook riff v1, inside the real /mvp shell (TopBar, agent sidebar, ground, toaster). Only the page is new.
+ *
+ * Layout is the /wires Notebook's Shelf + Library (round 3, `?s=notebook&v=1` and `v=2`): the log of everything kept
+ * on the left and the shelf on the right; open a book and its pages take the left while its contents sit under the
+ * shelf. The shelf follows the product lead's drawing (4 Dec): hover a book and it slides out and turns its cover to
+ * you, its part of the log lights up; leave and it turns back; click and it opens.
+ *
+ * Every feature from the wires carries over: books that file themselves (course, goal, mix), blocks of every kind,
+ * scenes that draw again, mistakes you try again, Plux's diffs, Make me notes, One page for exams, History with
+ * restore, Find, quick capture, mixes, Loose with a suggested home, and saves arriving from elsewhere (the dev bar).
+ * Sample data behind the T167 contract's shape (`/api/students/{sid}/notebook`): nothing here calls a server.
+ */
+import '@/funda/register'
+import '@/funda/tokens.css'
+import '@fontsource-variable/gabarito'
+import '@fontsource-variable/geist'
+import '@fontsource-variable/onest'
+import '@/base/transitions.css'
+import '@/base/base.css'
+import '@/base/ui.css'
+import '@/base/look-ascii.css'
+import '@/base/assets.css'
+import '@/base/glass/glass.tw.css'
+import '@/base/glass/glass.css'
+import '@/base/look'
+import '@/base/theme'
+import '@/mvp/mvp.css'
+import './notebook.css'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import Sky from '@/base/Sky'
+import Icon, { MascotIcon } from '@/base/Icon'
+import TopBar from '@/base/TopBar'
+import { cx } from '@/base/cx'
+import { GlassButton, GlassPills, GlassTabs, Toaster } from '@/base/glass'
+import '@/base/chat/chat.css'
+import { Mvp } from '@/mvp/edition'
+import { mvpDials } from '@/mvp/mvpDials'
+import Surface from '@/agent/Surface'
+import AgentLayer from '@/agent/AgentLayer'
+import { Shelf, type ShelfBook } from '@/base/ds/Shelf'
+import {
+  BlockView, CheatSheet, Cite, DiffProposal, DraftNotes, MasteryDot, NotebookContents, NotebookEmpty, NotebookLog, VersionHistory,
+  type Block, type LogItem, type Source,
+} from '@/base/ds/Notebook'
+import { BOOKS, INCOMING, KIND_WORD, PAPER, PROPOSALS, SCENES, afterText, masteryOf, noteById, type Blk, type Book } from './data'
+import {
+  accept, acceptNotes, allBooks, bookById, byNewest, capture, decline, declineNotes, dueIn, filed, makeMix, makeNotes, newIn,
+  receive, removeBlock, reset, restore, revert, search, seen, useNb, where, type NbState,
+} from './store'
+import { SceneArt } from './scenes'
+
+type View = 'pages' | 'one' | 'history'
+type Open = { id: string; blk?: string }
+
+const VIEWS = [
+  { value: 'pages', label: 'Pages' },
+  { value: 'one', label: 'One page for exams' },
+  { value: 'history', label: 'History' },
+] as const
+
+const KIND_LINE: Record<Blk['kind'], string> = { text: 'Line', own: 'Your words', scene: 'Scene', question: 'Mistake', citation: 'Quote', side: 'Side answer' }
+const dayOf = (b: Blk) => (b.at < 600 ? 'Today' : b.at < 3000 ? 'Earlier this week' : b.at < 7000 ? 'Last week' : 'Before that')
+const src = (id?: string): Source | null => {
+  const n = noteById(id)
+  return n ? { id: n.id, label: n.label, title: n.label, line: n.line } : null
+}
+const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`
+
+/** The store's block, drawn by the design system's block: no HTML from a model (NB-02). */
+function toBlock(b: Blk): Block {
+  if (b.kind === 'question') return { kind: 'question', q: b.text, yours: b.yours ?? '', right: b.right ?? '', from: b.from, options: b.options, answer: b.answer, due: b.due }
+  if (b.kind === 'scene') {
+    const sc = b.scene ? SCENES[b.scene] : undefined
+    return { kind: 'scene', title: b.text, from: b.from, art: sc ? (play) => <SceneArt id={sc.id} play={play} /> : undefined, check: sc?.check }
+  }
+  if (b.kind === 'citation') return { kind: 'citation', line: b.text, from: b.from }
+  if (b.kind === 'own') return { kind: 'own', text: b.text, from: b.from }
+  if (b.kind === 'side') return { kind: 'side', text: b.text, from: b.from }
+  return { kind: 'text', by: b.by, text: b.text, from: b.from }
+}
+
+/** What the shelf needs to know about a book: its spine, and what its cover shows when it turns. */
+function shelfBook(s: NbState, b: Book): ShelfBook {
+  const f = filed(s, b)
+  const kept = f.sections.flatMap((x) => x.blocks)
+  const coming = dueIn(s, b).length
+  return {
+    id: b.id,
+    title: b.title,
+    code: b.kind === 'course' ? b.code : KIND_WORD[b.kind],
+    kind: b.kind,
+    coming,
+    fresh: newIn(s, b),
+    peek: {
+      lines: kept.slice(0, 3).map((x) => ({ skill: x.skill ?? 'Loose', text: x.text })),
+      dots: f.sections.filter((x) => x.blocks.length).map((x) => masteryOf(x.skill)),
+      count: f.count ? `${f.count} kept` : '',
+    },
+  }
+}
+
+/* ── The page ──────────────────────────────────────────────────────────── */
+
+function Page() {
+  const s = useNb()
+  const [open, setOpen] = useState<Open | null>(null)
+  const [lit, setLit] = useState<string | null>(null)
+  const [mix, setMix] = useState(false)
+  const books = allBooks(s)
+  const book = open ? bookById(s, open.id) : null
+  const go = useCallback((id: string | null, blk?: string) => {
+    setOpen(id ? { id, blk } : null)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }, [])
+  return (
+    <main className="nbr-page">
+      <div className={cx('nbr-grid', { 'is-open': !!book })}>
+        <section className="nbr-main" key={book?.id ?? 'home'}>
+          {book ? <Reader book={book} focus={open?.blk} onBack={() => go(null)} /> : <Home lit={lit ? bookById(s, lit) : null} onOpen={go} />}
+        </section>
+        <aside className="nbr-lib" aria-label="Library">
+          <Shelf
+            books={books.map((b) => shelfBook(s, b))}
+            open={book?.id}
+            onOpen={(id) => go(id)}
+            onFace={setLit}
+            add={{ label: 'New mix', onClick: () => setMix((m) => !m) }}
+          />
+          {mix && <MixMaker onMade={(id) => (setMix(false), go(id))} onCancel={() => setMix(false)} />}
+          {book ? (
+            <Contents book={book} onJump={(blk) => setOpen({ id: book.id, blk })} />
+          ) : (
+            <p className="nbr-key">
+              <span className="ui-status" data-state="needs" /> A saved mistake comes back soon
+            </p>
+          )}
+        </aside>
+      </div>
+    </main>
+  )
+}
+
+/* ── Home: everything you kept ─────────────────────────────────────────── */
+
+function Home({ lit, onOpen }: { lit: Book | null; onOpen: (id: string, blk?: string) => void }) {
+  const s = useNb()
+  const litIds = useMemo(() => {
+    if (!lit) return null
+    const f = filed(s, lit)
+    return new Set([...f.sections.flatMap((x) => x.blocks), ...f.loose].map((b) => b.id))
+  }, [s, lit])
+  const fresh = s.blocks.filter((b) => b.fresh)
+  const items: LogItem[] = byNewest(s.blocks).map((b) => {
+    const ks = where(s, b)
+    return {
+      id: b.id,
+      kind: KIND_LINE[b.kind],
+      text: b.text,
+      where: `${b.skill ?? 'Loose'} · ${(ks[0] ?? bookById(s, b.home)).title}`,
+      day: dayOf(b),
+      loud: b.kind === 'question',
+      dim: !!litIds && !litIds.has(b.id),
+      fresh: b.fresh,
+    }
+  })
+  const openBlock = (id: string) => {
+    const b = s.blocks.find((x) => x.id === id)
+    if (b) onOpen((where(s, b)[0] ?? bookById(s, b.home)).id, id)
+  }
+  return (
+    <div className="nbr-home">
+      <header className="nbr-head">
+        <h1>Everything you kept</h1>
+        <p>{plural(s.blocks.length, 'thing')}, filed into your notebooks by syllabus</p>
+      </header>
+      <Capture home={lit ? (lit.kind === 'mix' ? lit.of![0]! : lit.id) : 'ds'} label={lit ? `Add a line to ${lit.title}` : undefined} />
+      {fresh.length > 0 && (
+        <p className="nbr-fresh ui-status" data-state="done" role="status">
+          {plural(fresh.length, 'new save')} filed under {[...new Set(fresh.map((b) => b.skill ?? 'Loose'))].join(' and ')}
+        </p>
+      )}
+      <NotebookLog items={items} onOpen={openBlock} />
+    </div>
+  )
+}
+
+/** Quick capture: your own words, filed by code under the skill they name, else Loose (NB-03). Never proof (NB-06). */
+function Capture({ home, label }: { home: string; label?: string }) {
+  const [t, setT] = useState('')
+  return (
+    <form className="nbr-capture" onSubmit={(e) => (e.preventDefault(), capture(t, home), setT(''))}>
+      <Icon name="pen" size={18} className="nbr-capture-ic" />
+      <input className="ui-input" value={t} onChange={(e) => setT(e.target.value)} placeholder={label ?? 'Add a line; name a skill to file it'} aria-label={label ?? 'Add a line in your own words'} />
+      <GlassButton type="submit" material="tinted" size="sm" className="cht-key cht-key-round nbr-capture-key" aria-label="Add the line" disabled={!t.trim()} icon={<Icon name="plus" size={16} />} />
+    </form>
+  )
+}
+
+/* ── The open book ─────────────────────────────────────────────────────── */
+
+function Reader({ book, focus, onBack }: { book: Book; focus?: string; onBack: () => void }) {
+  const s = useNb()
+  const [view, setView] = useState<View>('pages')
+  const [find, setFind] = useState('')
+  const f = filed(s, book)
+  useEffect(() => () => seen(book), [book])
+  const rewrite = PROPOSALS.find((p) => p.kind === 'rewrite' && s.props[p.id] === 'open' && f.sections.some((x) => x.blocks.some((b) => b.id === p.target)))
+  const waitsUnder = rewrite ? s.blocks.find((b) => b.id === rewrite.target)?.skill : null
+  const kind = book.kind === 'course' ? `Course, ${book.code}, in syllabus order` : book.kind === 'goal' ? 'Goal, in your route’s order' : `Mix of ${book.of?.map((id) => bookById(s, id).title).join(' and ')}`
+  return (
+    <div className="nbr-reader">
+      <button type="button" className="pill small ghosted nbr-back" onClick={onBack}>
+        <Icon name="chev" size={16} className="nbr-back-ic" /> Everything you kept
+      </button>
+      <header className="nbr-head">
+        <h1>{book.title}</h1>
+        <p>
+          {kind} · {f.count} kept{book.exam ? ` · ${book.exam}` : ''}
+        </p>
+      </header>
+      {f.count > 0 && (
+        <div className="nbr-tools">
+          <GlassTabs aria-label="View" size="sm" options={VIEWS} value={view} onValueChange={(v) => setView(v as View)} />
+          <button type="button" className="pill small ghosted" disabled={!!s.draft} onClick={() => makeNotes(book)}>
+            <MascotIcon size={18} /> Make me notes
+          </button>
+        </div>
+      )}
+      {s.draft && s.draft.book === book.id && (
+        <DraftNotes
+          title={s.draft.title}
+          parts={s.draft.parts.map((p) => ({ skill: p.skill, m: p.mastery, saved: p.saved, lines: p.lines.map((l) => ({ text: l.text, src: src(l.cite) })) }))}
+          onAccept={acceptNotes}
+          onDecline={declineNotes}
+        />
+      )}
+      {f.count === 0 ? (
+        <div className="nbr-empty">
+          <NotebookEmpty
+            action={
+              <button type="button" className="pill small" disabled={!!s.draft} onClick={() => makeNotes(book)}>
+                <MascotIcon size={18} /> Make me notes
+              </button>
+            }
+          />
+        </div>
+      ) : view === 'pages' ? (
+        <>
+          <label className="nbr-find">
+            <Icon name="magnifier" size={18} className="nbr-find-ic" />
+            <input className="ui-input" value={find} onChange={(e) => setFind(e.target.value)} placeholder={`Find in ${book.title}`} aria-label={`Find in ${book.title}`} />
+          </label>
+          {waitsUnder && !find && (
+            <button type="button" className="nbr-waits" onClick={() => document.getElementById(`blk-${rewrite!.target}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
+              <MascotIcon size={18} /> One edit from Plux waits under {waitsUnder}. <span>See it</span>
+            </button>
+          )}
+          <Pages book={book} focus={focus} find={find} />
+          <Capture home={book.kind === 'mix' ? book.of![0]! : book.id} />
+          <p className="nbr-proof">Saving or reading notes never counts as proof. The dots come from your checks.</p>
+        </>
+      ) : view === 'one' ? (
+        <OnePage book={book} />
+      ) : (
+        <div className="nbr-history">
+          <VersionHistory versions={s.versions.filter((v) => v.book === book.id || book.of?.includes(v.book))} onRestore={restore} />
+          <p className="nbr-proof">Every change is kept. Going back makes a new version, so nothing is lost.</p>
+        </div>
+      )}
+    </div>
+  )
+}
+
+/** A book's pages: sections in its order, each with the engine's dot, then Loose. Find narrows them. */
+function Pages({ book, focus, find }: { book: Book; focus?: string; find: string }) {
+  const s = useNb()
+  const f = filed(s, book)
+  const hits = find.trim().length > 1 ? new Set(search(find, book).map((b) => b.id)) : null
+  const sections = f.sections.map((x) => ({ ...x, blocks: hits ? x.blocks.filter((b) => hits.has(b.id)) : x.blocks })).filter((x) => !hits || x.blocks.length)
+  useEffect(() => {
+    if (focus) requestAnimationFrame(() => document.getElementById(`blk-${focus}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
+  }, [focus])
+  if (hits && !sections.length) return <p className="nbr-none">Nothing in {book.title} says “{find.trim()}”. Find reads your notes only.</p>
+  return (
+    <article className="an nbr-doc an-raised" aria-label={`${book.title} pages`}>
+      {sections.map((x) => (
+        <section key={x.skill} id={`sk-${x.skill}`} className="nbr-sec" aria-label={x.skill}>
+          <h2 className="an-skill">
+            {x.skill} <MasteryDot m={masteryOf(x.skill)} />
+          </h2>
+          {x.blocks.length ? (
+            <ul className="an-blocks">
+              {x.blocks.map((b) => <Filed key={b.id} b={b} focus={focus === b.id} />)}
+            </ul>
+          ) : (
+            <p className="nbr-none">Nothing kept on {x.skill} yet.</p>
+          )}
+        </section>
+      ))}
+      {!hits && f.loose.length > 0 && (
+        <section id="sk-Loose" className="an-loose" aria-label="Loose">
+          <div className="an-loose-head">
+            <b>Loose · {f.loose.length}</b>
+            <span className="an-meta">No skill yet</span>
+          </div>
+          <ul className="an-blocks">
+            {f.loose.map((b) => <Filed key={b.id} b={b} focus={focus === b.id} />)}
+          </ul>
+          {PROPOSALS.filter((p) => p.kind === 'home' && s.props[p.id] === 'open' && f.loose.some((b) => b.id === p.target)).map((p) => (
+            <div key={p.id} className="an an-diff is-done an-raised nbr-home-prop">
+              <MascotIcon size={20} className="an-plux" />
+              <span>
+                <b>{p.title}?</b> {p.why}.
+              </span>
+              <button type="button" className="pill small accent" onClick={() => accept(p.id)}>Move it</button>
+              <button type="button" className="pill small ghosted" onClick={() => decline(p.id)}>Keep in Loose</button>
+            </div>
+          ))}
+        </section>
+      )}
+    </article>
+  )
+}
+
+/** One block, with Plux's pending rewrite for it hung underneath; while the diff is open it stands in for the block. */
+function Filed({ b, focus }: { b: Blk; focus: boolean }) {
+  const s = useNb()
+  const p = PROPOSALS.find((x) => x.kind === 'rewrite' && x.target === b.id)
+  const st = p ? s.props[p.id] : undefined
+  const [editing, setEditing] = useState(false)
+  const wrap = useRef<HTMLDivElement>(null)
+  const meta = (
+    <>
+      {b.cite && <Cite src={src(b.cite)} />}
+      <button type="button" className="pill small ghosted nbr-rm" onClick={() => removeBlock(b.id)}>Remove</button>
+    </>
+  )
+  if (p && (st === 'open' || editing)) {
+    return (
+      <li id={`blk-${b.id}`} className={cx('nbr-pending', { 'is-focus': focus })}>
+        <div ref={wrap}>
+          <DiffProposal
+            title={p.title}
+            pieces={p.pieces!}
+            view="margin"
+            state={editing ? 'editing' : 'proposed'}
+            when={p.why}
+            version={(s.versions[0]?.n ?? 0) + 1}
+            ownBlock={b.by === 'you'}
+            onAccept={() => {
+              const t = wrap.current?.querySelector('textarea')?.value.trim()
+              accept(p.id, editing && t && t !== afterText(p.pieces!).trim() ? t : undefined)
+              setEditing(false)
+            }}
+            onEdit={() => setEditing(true)}
+            onCancel={() => setEditing(false)}
+            onDecline={() => decline(p.id)}
+          />
+        </div>
+      </li>
+    )
+  }
+  return (
+    <BlockView
+      id={`blk-${b.id}`}
+      b={toBlock(b)}
+      className={cx({ 'is-focus': focus, 'is-fresh': b.fresh })}
+      tag={b.fresh ? <span className="ui-status nbr-new" data-state="done">New</span> : undefined}
+      meta={meta}
+      after={p && st === 'accepted' ? <DiffProposal title={p.title} pieces={p.pieces!} state="accepted" version={s.versions.find((v) => v.prop === p.id)?.n} onUndo={() => revert(p.id)} /> : undefined}
+    />
+  )
+}
+
+/** One page for exams (NB-08): weak spots first, how often papers ask them, your key line on each, your mistakes. */
+function OnePage({ book }: { book: Book }) {
+  const s = useNb()
+  const f = filed(s, book)
+  const weak = f.sections.filter((x) => masteryOf(x.skill) !== 'proven')
+  const key = (sk: string) => f.sections.find((x) => x.skill === sk)?.blocks.find((b) => b.kind === 'text' || b.kind === 'citation' || b.kind === 'side' || b.kind === 'own')
+  const misses = f.sections.flatMap((x) => x.blocks).filter((b) => b.kind === 'question')
+  const download = () => {
+    const md = [`# ${book.title}: one page`, '', ...weak.map((x) => `- **${x.skill}**${PAPER[x.skill] ? ` (asked ${PAPER[x.skill]}×)` : ''}: ${key(x.skill)?.text ?? 'nothing kept yet'}`), '', '## Your mistakes', ...misses.map((b) => `- ${b.text} → ${b.right}`)].join('\n')
+    const url = URL.createObjectURL(new Blob([md], { type: 'text/markdown' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `${book.title.toLowerCase().replace(/\s+/g, '-')}-one-page.md`
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+  return (
+    <CheatSheet
+      course={book.title}
+      exam={book.exam?.split(' in ')[0] ?? 'Next exam'}
+      sections={weak.map((x) => ({ skill: x.skill, line: key(x.skill)?.text ?? 'Nothing kept yet. Make me notes can fill this from class notes.', asked: PAPER[x.skill] }))}
+      misses={misses.map((b) => ({ q: b.text, right: b.right ?? '' }))}
+      onDownload={download}
+    />
+  )
+}
+
+/** Under the shelf while a book is open: its skills in order, a dot and a count each, then Loose. */
+function Contents({ book, onJump }: { book: Book; onJump: (blk: string) => void }) {
+  const s = useNb()
+  const f = filed(s, book)
+  const items = [
+    ...f.sections.map((x) => ({ id: x.skill, skill: x.skill, m: masteryOf(x.skill), n: x.blocks.length })),
+    ...(f.loose.length ? [{ id: 'Loose', skill: 'Loose', n: f.loose.length }] : []),
+  ]
+  const first = (id: string) => (id === 'Loose' ? f.loose[0] : f.sections.find((x) => x.skill === id)?.blocks[0])?.id
+  return (
+    <div className="nbr-contents">
+      <span className="nbr-label">Contents</span>
+      <NotebookContents items={items} onJump={(id) => { const b = first(id); if (b) onJump(b) }} />
+    </div>
+  )
+}
+
+/** A mix (NB-03): two or more books, merged in syllabus order. Nothing is copied. */
+function MixMaker({ onMade, onCancel }: { onMade: (id: string) => void; onCancel: () => void }) {
+  const [pick, setPick] = useState<string[]>([])
+  return (
+    <div className="an an-raised nbr-mix" role="group" aria-label="New mix">
+      <b>One notebook across several</b>
+      <p>Pick two or more. It shows the same saves in syllabus order; nothing is copied.</p>
+      <div className="nbr-mix-pick">
+        {BOOKS.map((b) => (
+          <button key={b.id} type="button" aria-pressed={pick.includes(b.id)} className={cx('pill small ghosted', { picked: pick.includes(b.id) })} onClick={() => setPick(pick.includes(b.id) ? pick.filter((x) => x !== b.id) : [...pick, b.id])}>
+            {b.title}
+          </button>
+        ))}
+      </div>
+      <div className="nbr-mix-foot">
+        <button type="button" className="pill small accent" disabled={pick.length < 2} onClick={() => { const id = makeMix(pick); if (id) onMade(id) }}>Make the mix</button>
+        <button type="button" className="pill small ghosted" onClick={onCancel}>Cancel</button>
+      </div>
+    </div>
+  )
+}
+
+/** The riff's own controls (dev only): saves arriving from the Board, the deck, a mock review and /btw. Folded by default. */
+function Dev() {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className="nbr-dev" aria-label="Riff controls">
+      {open && (
+        <>
+          {INCOMING.map((x, i) => (
+            <button key={x.id} type="button" className="pill small ghosted" onClick={() => receive(i)}>{x.label}</button>
+          ))}
+          <button type="button" className="pill small ghosted" onClick={reset}><Icon name="undo" size={14} />Reset</button>
+          <i />
+        </>
+      )}
+      <button type="button" className="pill small ghosted" aria-expanded={open} onClick={() => setOpen(!open)}>{open ? 'Fold away' : 'Save from elsewhere'}</button>
+    </div>
+  )
+}
+
+/* ── The shell ─────────────────────────────────────────────────────────── */
+
+export default function NotebookRiff() {
+  return (
+    <Mvp.Provider value>
+      <div className="app-stage" aria-hidden="true"><Sky /></div>
+      <Surface top={<TopBar screen="notebook" />} look={mvpDials.surfaceLook}>
+        <Page />
+      </Surface>
+      <AgentLayer look={mvpDials.surfaceLook} setLook={(l) => (mvpDials.surfaceLook = l)} />
+      <GlassPills />
+      <Toaster />
+      <Dev />
+    </Mvp.Provider>
+  )
+}
