@@ -1,0 +1,100 @@
+/* Studio: Pad. A sheet from an answer booklet (Pad.tsx). Screen properties are prefixed --pd1-. */
+.pd1-room { position: relative; display: flex; flex-direction: column; align-items: center; gap: 22px; box-sizing: border-box; height: 100vh; min-height: 680px; padding: 96px 48px 100px; color: var(--text); font-family: var(--ui); }
+/* the room leaves the dock's room itself, so the shell's dock spacer would only add a scroll */
+html:not([data-edition='proto']) body:has(.pd1-room)::after { display: none; }
+
+/* ---------- the paper ---------- */
+.pd1-paper {
+  --pd1-ink: #1f2622;
+  --pd1-ink-rgb: 31 38 34;
+  --pd1-red: color-mix(in srgb, var(--c-mar) 78%, #b8452f);
+  position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; flex: 1; min-height: 0; width: min(920px, 100%);
+  border-radius: 8px; background: var(--paper); color: var(--pd1-ink);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 28px 48px -22px rgb(0 0 0 / 0.75), 0 2px 6px rgb(0 0 0 / 0.3);
+  animation: pd1-lay 420ms var(--m-out) both;
+}
+/* a second sheet under it, a little turned: a booklet, not a card */
+.pd1-paper::before { content: ''; position: absolute; inset: 6px -4px -6px 4px; z-index: -1; border-radius: 8px; background: color-mix(in srgb, var(--paper) 86%, #000); rotate: 0.6deg; box-shadow: 0 18px 30px -18px rgb(0 0 0 / 0.7); }
+@keyframes pd1-lay { from { opacity: 0; transform: translateY(14px) rotate(-0.4deg); } }
+
+.pd1-head { padding: 18px 32px 12px; border-bottom: 3px double rgb(var(--pd1-ink-rgb) / 0.22); }
+.pd1-head-row { display: flex; justify-content: space-between; margin-bottom: 12px; color: rgb(var(--pd1-ink-rgb) / 0.5); font: 700 10.5px/1 var(--ui); letter-spacing: 0.14em; text-transform: uppercase; }
+.pd1-q { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 12px; }
+.pd1-q > b { font: 750 16px/1.4 var(--ui); }
+.pd1-q > p { margin: 0; font: 600 17px/1.4 var(--ui); letter-spacing: -0.01em; text-wrap: pretty; }
+.pd1-marks { color: rgb(var(--pd1-ink-rgb) / 0.6); font: 650 13.5px/1 var(--ui); white-space: nowrap; }
+.pd1-rubric { margin: 8px 0 0 44px; color: rgb(var(--pd1-ink-rgb) / 0.55); font: italic 500 13px/1.3 var(--ui); }
+
+/* the writing ground: ruled lines, a red margin; it scrolls inside the sheet, never the page */
+.pd1-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgb(var(--pd1-ink-rgb) / 0.25) transparent; }
+.pd1-body {
+  position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); min-height: 100%;
+  background-image: linear-gradient(to bottom, transparent calc(var(--pd1-lh) - 1px), rgb(var(--pd1-ink-rgb) / 0.13) calc(var(--pd1-lh) - 1px));
+  background-size: 100% var(--pd1-lh);
+}
+.pd1-margin { position: relative; border-right: 1.5px solid var(--pd1-red); box-shadow: 3px 0 0 -1.5px color-mix(in srgb, var(--pd1-red) 45%, transparent); }
+.pd1-write { position: relative; }
+/* a right margin too, ruled off faintly: where the limit's labels sit, clear of the hand */
+.pd1-write::after { content: ''; position: absolute; top: 0; bottom: 0; right: 80px; border-right: 1px solid rgb(var(--pd1-ink-rgb) / 0.1); pointer-events: none; }
+
+/* the hand: the ink and its mirror wrap word for word, one line to each rule */
+.pd1-mirror, .pd1-ink { box-sizing: border-box; margin: 0; padding: var(--pd1-lh) 92px var(--pd1-lh) 20px; font: 400 19px / var(--pd1-lh) var(--board); letter-spacing: 0; white-space: pre-wrap; overflow-wrap: break-word; tab-size: 4; }
+.pd1-mirror { color: transparent; pointer-events: none; }
+.pd1-mirror .is-over { border-radius: 3px; background: color-mix(in srgb, var(--brand-amber) 38%, transparent); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.pd1-ink { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; background: transparent; color: var(--pd1-ink); caret-color: var(--pd1-red); resize: none; overflow: hidden; outline: none; }
+.pd1-ink::placeholder { color: rgb(var(--pd1-ink-rgb) / 0.3); }
+.pd1-ink::selection { background: color-mix(in srgb, var(--brand-amber) 40%, transparent); color: var(--pd1-ink); }
+.pd1-paper:not(.is-write) .pd1-ink { cursor: default; }
+
+/* the margin reads the page: what each paragraph is doing, and its count */
+.pd1-note { position: absolute; right: 12px; display: grid; justify-items: end; gap: 2px; height: var(--pd1-lh); padding-top: calc(var(--pd1-lh) * 0.22); box-sizing: border-box; animation: pd1-note 260ms var(--m-out) both; transition: top 240ms var(--m-out); }
+.pd1-note b { color: rgb(var(--pd1-ink-rgb) / 0.78); font: 700 11px/1 var(--ui); letter-spacing: 0.08em; text-transform: uppercase; }
+.pd1-note small { color: rgb(var(--pd1-ink-rgb) / 0.45); font: 600 11px/1 var(--ui); font-variant-numeric: tabular-nums; }
+.pd1-note.is-quiet b { color: var(--pd1-red); }
+@keyframes pd1-note { from { opacity: 0; transform: translateX(6px); } }
+
+/* the limit, on the page: a pencilled guess where word 150 will land, inked once it does */
+.pd1-limit { position: absolute; left: 0; right: 0; height: 0; margin-top: -1px; border-top: 1.5px dashed color-mix(in srgb, var(--pd1-red) 60%, transparent); pointer-events: none; transition: top 320ms var(--m-out), border-color 240ms var(--m-out); }
+.pd1-limit.is-hit { border-top-style: solid; border-top-color: var(--pd1-red); }
+.pd1-limit-tag, .pd1-min-tag { position: absolute; right: 8px; translate: 0 -50%; margin-top: -1px; padding: 3px 7px; border-radius: 999px; background: var(--paper); font: 700 11px/1 var(--ui); font-variant-numeric: tabular-nums; transition: top 320ms var(--m-out); }
+.pd1-limit-tag { color: var(--pd1-red); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pd1-red) 45%, transparent); }
+.pd1-limit-tag.is-hit { background: var(--pd1-red); color: var(--paper); box-shadow: none; }
+.pd1-min-tag { right: 24px; padding: 2px 5px; color: rgb(var(--pd1-ink-rgb) / 0.4); font-size: 10.5px; }
+
+/* the foot: the tally */
+.pd1-foot { display: flex; align-items: center; justify-content: space-between; padding: 10px 32px 12px 24px; border-top: 1px solid rgb(var(--pd1-ink-rgb) / 0.14); }
+.pd1-tally { position: relative; display: inline-flex; align-items: baseline; gap: 6px; color: rgb(var(--pd1-ink-rgb) / 0.55); font: 600 13px/1 var(--ui); }
+.pd1-tally b { color: var(--pd1-ink); font: 400 24px/1 var(--board); font-variant-numeric: tabular-nums; }
+.pd1-tally.is-over b { color: var(--pd1-red); }
+.pd1-tally.is-in b::after { content: ' ✓'; font-size: 16px; }
+.pd1-hint { display: inline-flex; align-items: center; gap: 4px; color: rgb(var(--pd1-ink-rgb) / 0.5); font: 600 12.5px/1 var(--ui); }
+
+/* ---------- the examiner's pen: down the margin, a pin at each place, the tally circled ---------- */
+.pd1-pen { position: absolute; top: 0; right: -2px; width: 3px; height: 100%; border-radius: 2px; background: var(--brand-amber); transform-origin: 50% 0; animation: pd1-pen var(--pd1-run) cubic-bezier(0.45, 0, 0.3, 1) both; pointer-events: none; }
+.pd1-pen::after { content: ''; position: absolute; bottom: -4px; left: 50%; width: 9px; height: 9px; translate: -50% 0; border-radius: 50%; background: var(--brand-amber); box-shadow: 0 2px 4px rgb(0 0 0 / 0.3); }
+@keyframes pd1-pen { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 -8px 0); } }
+.pd1-pin { position: absolute; margin-top: calc((var(--pd1-lh) - 22px) / 2); animation: pd1-drop 340ms cubic-bezier(0.34, 1.4, 0.64, 1) var(--pd1-at, 0ms) both; }
+.pd1-pin.is-tally { position: relative; margin: 0 0 0 10px; align-self: center; }
+@keyframes pd1-drop { from { opacity: 0; transform: translateY(-10px) scale(0.4); } }
+.pd1-circle { position: absolute; left: -16px; top: -10px; width: calc(100% - 4px); height: calc(100% + 20px); overflow: visible; pointer-events: none; }
+.pd1-circle path { fill: none; stroke: var(--brand-amber); stroke-width: 2.2; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; animation: pd1-ring 520ms var(--m-out) var(--pd1-run) forwards; }
+.pd1-paper.is-report .pd1-circle path { animation-delay: 0ms; }
+@keyframes pd1-ring { to { stroke-dashoffset: 0; } }
+
+/* ---------- the report: the page as handed in, beside the card ---------- */
+.pd1-room.is-done { gap: 0; }
+.pd1-room.is-done .ak-report { min-height: 0; }
+.pd1-paper.is-report { height: calc(100vh - 372px); min-height: 380px; width: 100%; animation: none; }
+.pd1-paper.is-report .pd1-head { padding: 14px 24px 10px; }
+.pd1-paper.is-report .pd1-q > p { font-size: 15px; }
+.pd1-paper.is-report .pd1-rubric { display: none; }
+.pd1-room.is-done .ak-report-side { max-height: calc(100vh - 372px); overflow-y: auto; scrollbar-width: none; padding: 0 4px 24px 0; mask: linear-gradient(#000 calc(100% - 28px), transparent); }
+.pd1-room.is-done .ak-report-side::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pd1-paper, .pd1-note, .pd1-pin, .pd1-pen { animation: none; }
+  .pd1-circle path { animation: none; stroke-dashoffset: 0; }
+  .pd1-limit, .pd1-limit-tag, .pd1-min-tag, .pd1-note { transition: none; }
+}
+.pd1-paper.is-report :is(.pd1-mirror, .pd1-ink) { padding-right: 60px; }
+.pd1-paper.is-report .pd1-write::after { right: 50px; }

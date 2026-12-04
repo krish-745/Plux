@@ -196,6 +196,8 @@ export default function TopBar({ screen }: { screen: string }) {
       dock.subject = subjectOf(t)
     }
     const onKey = (e: KeyboardEvent) => {
+      /* a part that used the key (a pick's number keys, a mock's answers) has the last word */
+      if (e.defaultPrevented) return
       const field = ['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement).tagName)
       const typing = field || (e.target as HTMLElement).isContentEditable
       /* NAV-06: 1 to 6 jump between places. Never with a modifier (Cmd+1 switches browser tabs), never while typing. */

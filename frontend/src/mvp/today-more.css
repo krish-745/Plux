@@ -35,16 +35,26 @@
 .meters .m-exam { display: inline-flex; align-items: center; gap: 4px; position: relative; outline: none; }
 .meters .m-exam:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
 .meters .m-exam b { font-variant-numeric: tabular-nums; }
-.m-exam .r-exam-pop { left: -110px; white-space: normal; width: 240px; }
-.m-exam .r-exam-pop small { font-weight: 500; color: var(--soft); }
 @media (hover: hover) { .m-exam:hover .m-pop { opacity: 1; transform: none; pointer-events: auto; } }
 .m-exam:focus .m-pop, .m-exam:focus-within .m-pop { opacity: 1; transform: none; pointer-events: auto; }
-.r-exam-link { justify-self: start; font-size: 13px; font-weight: 700; color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(var(--paper-rgb) / 0.3); }
-.r-exam-ask { display: grid; gap: 8px; padding-top: 4px; }
-.r-exam-ask label { font-size: 14px; font-weight: 700; color: var(--text); }
-.r-exam-ask span { display: flex; gap: 6px; }
-.r-exam-ask input { flex: 1; min-width: 0; height: 34px; padding: 0 10px; border-radius: 12px; border: 0; background: var(--row-up); color: var(--text); font: 600 13px var(--ui); color-scheme: dark; }
-.r-exam-ask input:focus-visible { outline: 2px solid var(--paper); outline-offset: 1px; }
+/* the countdown's popover: a head, the weeks as day cells, one way on (EXM-02/03) */
+.m-exam .r-exam-pop { left: -132px; gap: 14px; width: 284px; padding: 16px 16px 14px; white-space: normal; }
+.r-exam-head { display: grid; gap: 4px; }
+.r-exam-head b { font: 700 15px/1.2 var(--ui); }
+.r-exam-head small { overflow: hidden; color: var(--soft); font: 500 13px/1.3 var(--ui); white-space: nowrap; text-overflow: ellipsis; }
+.r-weeks { display: grid; grid-template-columns: repeat(7, 32px); gap: 4px; }
+.r-weeks-wd { color: var(--faint); font: 600 11px/1 var(--ui); text-align: center; padding-bottom: 2px; }
+.r-day { all: unset; box-sizing: border-box; position: relative; display: grid; place-items: center; height: 22px; border-radius: 6px; background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); color: var(--ground); font: 800 10.5px/1 var(--ui); letter-spacing: 0.02em; }
+.r-day[data-past] { background: transparent; box-shadow: inset 0 0 0 1px rgb(var(--paper-rgb) / 0.06); }
+.r-day[data-today] { outline: 2px solid rgb(var(--paper-rgb) / 0.75); outline-offset: 1px; }
+.r-day[data-exam] { background: var(--brand-amber); box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.2), 0 1px 2px rgb(0 0 0 / 0.4); }
+.r-day[data-tip]::after { white-space: nowrap; }
+button.r-day { cursor: pointer; transition: background-color var(--m-hover) var(--m-out), transform var(--m-press) var(--m-out); }
+@media (hover: hover) and (pointer: fine) { button.r-day:hover { background: rgb(var(--paper-rgb) / 0.55); } }
+button.r-day:active { transform: scale(0.92); }
+button.r-day:focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 1px; }
+.r-exam-ask { color: var(--soft); font: 500 13px/1.35 var(--ui); }
+.r-exam-link { justify-self: start; gap: 6px; margin-left: -6px; }
 
 /* ---------- PACK-01 to 09 the shelf ---------- */
 .r-packs { display: grid; justify-items: center; gap: 22px; width: min(920px, calc(100vw - 48px)); margin: 0 auto; padding-bottom: 140px; grid-column: 1 / -1; }
@@ -114,3 +124,5 @@
 }
 
 .r-offer .r-chips, .r-week .r-chips { justify-content: flex-start; }
+/* hovered, the popover softens what's just around it: a subtle blur that fades out a little way from its edge, never the whole page */
+.m-exam .r-exam-pop::before { --feather: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent), linear-gradient(to bottom, transparent, #000 24px, #000 calc(100% - 24px), transparent); content: ''; position: absolute; inset: -32px; z-index: -1; border-radius: 52px; pointer-events: none; -webkit-backdrop-filter: var(--scrim-blur); backdrop-filter: var(--scrim-blur); -webkit-mask: var(--feather); -webkit-mask-composite: source-in; mask: var(--feather); mask-composite: intersect; }

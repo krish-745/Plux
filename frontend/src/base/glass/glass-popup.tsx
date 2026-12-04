@@ -166,8 +166,10 @@ function fitIn(g: { hx: number; hy: number; r: number }, ox: number, oy: number,
   return lo
 }
 
+/* `border:0`: the popup is a native [popover], whose browser style draws a 3px border in the text colour at the
+ * final size on the first frame, an outline that showed before the glass had grown into it. The glass draws its own edge. */
 const CSS = `
-[data-glass-popup]{isolation:isolate;overflow:visible!important;background:transparent}
+[data-glass-popup]{isolation:isolate;overflow:visible!important;background:transparent;border:0}
 [data-glass-popup][data-glass-off]{background:rgb(var(--ground-rgb) / .86);border:1px solid rgb(var(--paper-rgb) / .14);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 :is(.dark,[data-theme=dark]) [data-glass-popup][data-glass-off]{background:rgb(23 23 23 / .86);border-color:rgb(255 255 255 / .14)}
 [data-glass-popup] :is([role=option],[role=menuitem],[data-glass-item]){transition:background-color .12s ease}
