@@ -16,7 +16,7 @@ import uuid
 from contextlib import asynccontextmanager
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, StreamingResponse
@@ -31,6 +31,15 @@ from prototype.api import (
     calendar_routes,
     academic_record,
     transcript_routes,
+    admin_lab,
+    challenges,
+    goal_mocks,
+    notebook,
+    outside_work,
+    rewards,
+    sharing,
+    todos,
+    uploads,
     admin,
     admin_edit,
     digest,
@@ -156,6 +165,28 @@ app.include_router(levers_router.router)  # T056: the Adobe-case levers and the 
 app.include_router(plux_router)  # T108 (B-2a.1): Plux v2 beside /api/professor/turn until cut-over (T151)
 from prototype.api.support import router as support_router
 app.include_router(support_router)
+# 6.60: student APIs the new frontend's Today and Plan screens call (contract audit tickets 02 and 04)
+app.include_router(todos.router)  # T171 to-dos: own, accept, skip, done
+app.include_router(rewards.router)  # T166 points, shop, packs
+app.include_router(challenges.router)  # T166 challenges
+app.include_router(goal_mocks.router)  # goal-specific mock forms
+app.include_router(quant_mock.interview_router)  # quant interview
+app.include_router(quant_mock.arena_router)  # mental-maths arena
+app.include_router(admin_lab.router)
+if outside_work.enabled():
+    app.include_router(outside_work.router)
+if config.studio_enabled():
+    from prototype.api.studio.routes import router as studio_router
+
+    app.include_router(studio_router)
+if config.sharing_enabled():
+    app.include_router(sharing.router)  # T178: no share route unless explicitly enabled
+if config.note_uploads_enabled():
+    app.include_router(uploads.router)  # T175: local-only Notebook uploads, separately gated
+if config.board_runtime_enabled():
+    from prototype.api.board.routes import mount_board
+
+    mount_board(app)
 
 MAX_BODY_BYTES = 256 * 1024  # the largest real body is a block of answers, a few KB
 
@@ -222,6 +253,9 @@ def _sid(sid: str) -> str:
     if sid not in world().student_ids:
         raise HTTPException(404, f"unknown student {sid}")
     return sid
+
+
+app.include_router(notebook.router, dependencies=[Depends(_sid)])  # T167 Notebook
 
 
 def _plux_cutover() -> bool:
