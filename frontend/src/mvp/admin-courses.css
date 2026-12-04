@@ -5,7 +5,7 @@
 .ac-form .wide { grid-column: 1 / -1; }
 .ac-field { display: grid; gap: 4px; font-size: 13.5px; color: var(--soft); }
 .ac-field input, .ac-field select, .ac-field textarea { padding: 8px 10px; border-radius: var(--radius-sm); border: 0.5px solid var(--row-line); background: var(--row); color: var(--text); font: inherit; }
-.ac-field input:focus-visible, .ac-field select:focus-visible, .ac-field textarea:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 1px; }
+.ac-field input:focus-visible, .ac-field select:focus-visible, .ac-field textarea:focus-visible { outline: 2px solid var(--brand-amber, #d8a25e); outline-offset: 1px; }
 .ac-pairs { display: grid; gap: 8px; }
 .ac-pair { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .ac-pair input { width: 170px; padding: 6px 8px; border-radius: var(--radius-sm); border: 0.5px solid var(--row-line); background: var(--row); color: var(--text); font: inherit; }

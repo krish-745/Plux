@@ -143,7 +143,7 @@ export default function AdminScreen() {
       <header className="mv-a-head">
         <div>
           <small>Admin · sample data</small>
-          <h1>Funda admin</h1>
+          <h1>Plux admin</h1>
           <LiveTag />
         </div>
         <a className="pill small" href="#today">
