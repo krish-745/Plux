@@ -47,6 +47,7 @@ GOLD = ROOT / "kb" / "src" / "kb" / "eval" / "retrieval_gold_extra.jsonl"
 OFF = HERE / "offtopic.jsonl"
 GOLDS = (GOLD, HERE / "gold_v2.jsonl")
 OFFS = (OFF, HERE / "offtopic_v2.jsonl")
+EMPTY = HERE / "empty_scope.jsonl"
 BARS = {"hits_at_3": 69, "in_pool": 80, "leaks_max": 1}  # 2026-11-30 baseline
 T120_BARS = {**BARS, "hits_at_3": 72, "leaks_max": 0}  # PLAN B-2b.2 and B-2b.5
 KS = (2, 3, 4, 5)
@@ -221,6 +222,22 @@ def shipped(pos: list[dict], neg: list[dict], floors: tuple[float, float]) -> di
             "multi_all": multi_all(pos, nf, lf)}
 
 
+def empty_scope(rows: list[dict]) -> dict:
+    """T226 slice: a resolved skill with no linked material must give no passages unless the caller widens, and a
+    widened search must mark every row out of scope. `rows` is empty_scope.jsonl; fails list the row ids."""
+    from kb import retrieve
+
+    fails = []
+    for r in rows:
+        g, sk = r["graph"], r["skills"]
+        wide = retrieve.passages(g, r["why"], skills=sk, k=3, qv=False)
+        ok = (not retrieve.scope_of(g, sk) and retrieve.passages(g, r["why"], skills=sk, k=3, qv=False, widen=False) == []
+              and all(not p["in_scope"] for p in wide))
+        if not ok:
+            fails.append(r["id"])
+    return {"rows": len(rows), "fails": fails}
+
+
 def print_slices(result: dict) -> None:
     """Print hit and leak denominators at the report's evaluation floors."""
     programmes = ", ".join(f"{graph} {hits}" for graph, hits in result["by_graph"].items())
@@ -340,13 +357,14 @@ def main(argv: list[str] | None = None) -> int:
         "checked_only": score([r for r in pos if r["review"] == "checked"], neg, *chosen_pair(chosen))
         if any(r["review"] == "checked" for r in pos) else None,
         "shipped": shipped(pos, neg, current) if current else None,
+        "empty_scope": empty_scope(_rows(EMPTY)) if default_set else None,
     }
     report["bars"] = bars(report["shipped"], T120_BARS) if default_set and report["shipped"] else None
     trace(report, pos, neg, current)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({**report, "rows": {"on": pos, "off": neg}}, indent=1), encoding="utf-8")
     for k in ("model", "on_topic", "off_topic", "in_pool", "no_floor", "current", "chosen", "hits_at_k", "pages_right",
-              "by_graph", "by_tag", "misses", "leaks", "review", "shipped", "bars"):
+              "by_graph", "by_tag", "misses", "leaks", "review", "shipped", "bars", "empty_scope"):
         print(f"{k}: {report[k]}")
     print_slices(report["shipped"] or report)
 
@@ -363,6 +381,9 @@ def main(argv: list[str] | None = None) -> int:
         retrieval_port.FLOORS_FILE.write_text(json.dumps(table, indent=2) + "\n", encoding="utf-8")
         retrieval_port._floor_table.cache_clear()
         print(f"wrote floors for {model} to {retrieval_port.FLOORS_FILE.relative_to(ROOT)}")
+    if report["empty_scope"] and report["empty_scope"]["fails"]:
+        print(f"empty-scope rows failed: {report['empty_scope']['fails']}", file=sys.stderr)
+        return 1
     if report["bars"] and not report["bars"]["pass"]:
         print(f"bar missed: {report['bars']['missed']}", file=sys.stderr)
         return 1
