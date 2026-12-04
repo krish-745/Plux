@@ -56,11 +56,18 @@ PRESETS: dict[str, dict] = {
 }
 
 PRESETS["d019"] = {**PRESETS["d017"], "proof_rule": "trusted_fast_elo"}
+# Lab only (wbs/5.lab-flexible-proof): d017 with the proof decided by how sure the score is, not by a fixed line
+PRESETS["confident"] = {**PRESETS["d017"], "proof_rule": "confident_elo"}
 
 ACTIVE: dict = dict(PRESETS["baseline"])
 
 ELO_K = 0.4  # the engine's own K (engine/), as in T020 A1-c
 ELO_PROVEN = 0.85  # D017 pick 1
+# confident_elo (lab): Proven when the lower edge of the score's confidence band clears CONF_BAR
+CONF_PRIOR_VAR = 2.0  # how unsure the score starts (logit scale); big, so the first answers move it a lot
+CONF_Z = 1.28  # one-sided 90% confidence (Proof-3, chosen 3 Dec)
+CONF_BAR = 0.75  # Proof-3: the lower edge of P(right on a typical question) must reach this
+CONF_DRIFT_PER_DAY = 0.01  # uncertainty grows back while a topic is not practised
 PASS_AT = 0.70  # a result at or above this is a pass (kt_engine.MISS_RESET_AT)
 WHEEL_SPIN_TRIES = 10  # Beck and Gong 2013
 WHEEL_SPIN_RUN = 3
@@ -90,4 +97,8 @@ ASSUMED: list[tuple[str, str, str, float, str]] = [
     ("V7 half-life (days)", "kt_variants", "Config.half_life_days", 60.0, "the simulator's own number, so V7's error is flattering"),
     ("Elo K", "settings", "ELO_K", 0.4, "the engine's K; T020 did not fit it"),
     ("Elo proof level", "settings", "ELO_PROVEN", 0.85, "D017: picked on sim-1 and sim1b only, a leads' call"),
+    ("confident prior variance", "settings", "CONF_PRIOR_VAR", 2.0, "lab: picked by hand, swept only on the lab simulator"),
+    ("confident z", "settings", "CONF_Z", 1.28, "chosen 3 Dec (Proof-3), simulated only: one-sided 90% band"),
+    ("confident bar", "settings", "CONF_BAR", 0.75, "chosen 3 Dec (Proof-3), simulated only"),
+    ("confident drift", "settings", "CONF_DRIFT_PER_DAY", 0.01, "lab: not fitted"),
 ]
