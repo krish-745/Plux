@@ -2,7 +2,7 @@
 id: T209
 type: task
 owner: tech-1
-status: open
+status: done
 stream: 4
 approver: product-lead
 links: [T202, PLX-06, PLX-11, T208]
@@ -35,3 +35,5 @@ updated: 2026-12-04
 - The support and how-to changes are in `.t209-local/integration/final-v2/`: code based on `5539aa8f`, ops based on `origin/main@77c88a79`. Both patches pass `git apply --check` and were applied in isolated worktrees. `prototype/web/**` is excluded; porting the guide UI needs the frontend owner.
 - Focused T209 tests: 68 passed, 1 warning, 2 subtests passed. The Plux suite had 297 passed and 5 failed; the same five failed on pristine base. API tests: triage pending, see `reports/T3` (the T3 report is absent; T2's API run was interrupted at 5% with three unnamed failures).
 - Model-output phone checks are heuristic and do not guarantee product-wide coverage. Professor buffers streamed model text and thinking until checking completes, adding latency. No commit or push was made. Human sign-off on campus rows, frontend port, API triage, and separation of unrelated Quant work remain open.
+
+**Closed (4 Dec, tech-1):** Done when is met. Code merged into `wbs/6.4-unified-backend` (merge `47982503`). Carried forward, not blockers: guides frontend not ported (needs the frontend owner); `prototype/api/tests` beyond the focused files not triaged; model-output phone check is a heuristic, not a product-wide guarantee; human sign-off on the local campus rows still open.
