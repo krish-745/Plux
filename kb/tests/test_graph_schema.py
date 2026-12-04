@@ -168,3 +168,20 @@ def test_moving_a_node_across_graphs_refused(conn):
     edge(conn, "s", "d", "requires")
     with pytest.raises(psycopg.errors.CheckViolation):  # common -> founder would leave a cs edge into founder
         conn.execute("UPDATE kg_nodes SET graph = 'founder' WHERE id = 'd'")
+
+
+def test_course_columns_migration(conn):
+    """Migration 022: mode, semester_offered, source_locator, as_of, verified_by on kg_courses."""
+    node(conn, "QQX01", "course")
+    conn.execute(
+        "INSERT INTO kg_courses (id, name, course_code, programmes, semester, course_type, credits, has_lab,"
+        " mode, semester_offered, source_locator, as_of, verified_by)"
+        " VALUES ('QQX01', 'Intro', 'QQX01', '{cse}', 3, 'Core', 3, false,"
+        " 'not published', 'both', '<institute-host>/revised/qq', '2026-12-04', 'proposed')"
+    )
+    row = conn.execute(
+        "SELECT mode, semester_offered, source_locator, as_of, verified_by FROM kg_courses WHERE id = 'QQX01'"
+    ).fetchone()
+    assert row == ("not published", "both", "<institute-host>/revised/qq", "2026-12-04", "proposed")
+    with pytest.raises(psycopg.errors.CheckViolation):
+        conn.execute("UPDATE kg_courses SET semester_offered = 'invalid' WHERE id = 'QQX01'")
