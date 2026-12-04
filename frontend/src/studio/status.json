@@ -312,61 +312,91 @@
           "id": "today-today-layout",
           "name": "Today layout",
           "src": "NAV-07, R-227",
-          "design": "done",
+          "design": "partial",
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/today",
-          "needs": "Drawn in /mvp.",
-          "open": "#today"
+          "needs": "Resolve the full columns and week wheel against the PRD sequence: the opening question, one next step, then an expandable Also waiting line.",
+          "open": "/riffs/today/v2"
+        },
+        {
+          "id": "today-first-recall",
+          "name": "First recall question",
+          "src": "LOOP-28 · 03 §3.14",
+          "design": "todo",
+          "wiring": "none",
+          "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/today and block answers",
+          "needs": "Load the first recall before Today opens. Reveal the page when the student answers or skips it.",
+          "open": "/riffs/today/v2"
+        },
+        {
+          "id": "today-next-step",
+          "name": "One next step that fits the time",
+          "src": "HOME-01/06/08 · LOOP-22/25",
+          "design": "partial",
+          "wiring": "sample",
+          "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/today and blocks",
+          "needs": "Keep 5, 10 and 30 minutes, Why this and alternatives. Start the matching Board work and count progress from its checked result.",
+          "open": "/riffs/today/v2"
+        },
+        {
+          "id": "today-pull-to-plan",
+          "name": "End-of-page pull to Plan",
+          "src": "Today v2 Next.tsx · navPull · product lead review",
+          "design": "partial",
+          "wiring": "none",
+          "backend": "None needed (frontend navigation)",
+          "needs": "Rework the pull into Plan. The current gesture and preview need product lead approval.",
+          "open": "/riffs/today/v2"
         },
         {
           "id": "today-daily-deck-swipe",
           "name": "Daily Deck (swipe)",
           "src": "DLY-01 to DLY-07, R-032, R-031",
-          "design": "done",
+          "design": "partial",
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/today, blocks and answer submission",
-          "needs": "Drawn in /mvp.",
-          "open": "#today/deck"
+          "needs": "Keep the wheel. Deal 3–5 cards, add swipe judgments, recall misses and short follow-ups, and offer a spoiler-free result for the optional hard problem.",
+          "open": "/riffs/today/v2"
         },
         {
           "id": "today-proactive-to-dos",
           "name": "Proactive to-dos",
           "src": "TODO-01–04 · R-038, R-125 · T171, T219",
-          "design": "done",
+          "design": "partial",
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/nudges and POST /api/students/{sid}/nudges/{nid}/{status}",
-          "needs": "Drawn in /mvp.",
-          "open": "#today/todos"
+          "needs": "Show clickable source citations, a date and slot for personal tasks, and follow-up states for accepted work. Use eligible check evidence for proof.",
+          "open": "/riffs/today/v2"
         },
         {
           "id": "today-comeback",
           "name": "Comeback",
           "src": "CMB-01 to CMB-04, R-048, R-195",
-          "design": "done",
+          "design": "partial",
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/today and student clock advance",
-          "needs": "Drawn in /mvp.",
-          "open": "#today"
+          "needs": "Remove the days-away count. Give the stamp, ask the reason once when eligible, and refit the smaller day. Put long-lapse rapid fire after the warm-up.",
+          "open": "/riffs/today/v2?sc=comeback"
         },
         {
           "id": "today-streak-weekly-ring-stop-line",
           "name": "Streak, weekly ring, stop line",
           "src": "ECO-04, ECO-06, R-035, R-156, R-196",
-          "design": "done",
+          "design": "partial",
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/today and student progress",
-          "needs": "Drawn in /mvp.",
-          "open": "#today"
+          "needs": "Show proof-days from eligible checks and mark frozen days as kept. Make the stop line follow the chosen time budget.",
+          "open": "/riffs/today/v2"
         },
         {
           "id": "today-packs",
           "name": "Packs",
           "src": "PACK-01 to PACK-09, R-150",
-          "design": "done",
+          "design": "partial",
           "wiring": "sample",
-          "backend": "None yet",
-          "needs": "Drawn in /mvp.",
-          "open": "#today/packs"
+          "backend": "T166 rewards and pack rules in stream 5; confirm the student pack contract on the integration base",
+          "needs": "Show the advertised contents after opening and on long press, keep packs quiet in exam weeks, and keep goal-required practice available outside packs.",
+          "open": "/riffs/today/v2"
         },
         {
           "id": "today-exam-countdown",
@@ -375,8 +405,8 @@
           "design": "partial",
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/plan/week and /plan/semester",
-          "needs": "Populate countdowns from the verified institute calendar. Show “not published” when no date is available.",
-          "open": "#today"
+          "needs": "Put the next verified exam in the header and rail. Show “not published” for unknown dates and ask about topics once after the exam.",
+          "open": "/riffs/today/v2?sc=exam"
         },
         {
           "id": "today-continuity-lines",
@@ -385,8 +415,8 @@
           "design": "partial",
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: T155 after the core gate in Phase L",
-          "needs": "Show one line per day from an explicit promise or life event. Let the student opt into follow-ups.",
-          "open": "#today"
+          "needs": "Draw one sourced line after the first question, with consented promise follow-ups and one-time life-event acknowledgment. Skip the line on comeback.",
+          "open": "/riffs/today/v2"
         },
         {
           "id": "today-weekly-reckoning",
@@ -395,8 +425,8 @@
           "design": "partial",
           "wiring": "sample",
           "backend": "wbs/6.29-habit-rollup: /api/students/{sid}/habits and /habits/opt-in (T227)",
-          "needs": "Show planned, proven and changed. Offer the habit opt-in in weekly reckoning and show at most one consented pattern per week.",
-          "open": "#today/week"
+          "needs": "Keep planned, proven and changed. Ask what the student did outside, get consent before showing a habit pattern, and show at most one per week.",
+          "open": "/riffs/today/v2"
         },
         {
           "id": "today-campus-weather",
@@ -405,8 +435,8 @@
           "design": "partial",
           "wiring": "sample",
           "backend": "wbs/5.41-t194-dated-rows: dated events and evidence",
-          "needs": "Draw event, exam and holiday states from the sourced calendar. Keep the five-minute dose, what slips and Undo.",
-          "open": "#today"
+          "needs": "Keep the five-minute dose, what slips and Undo. Add the busy-week trigger and make the choice change the work due.",
+          "open": "/riffs/today/v2?sc=slammed"
         },
         {
           "id": "today-class-recap-ics-booking",
@@ -415,8 +445,8 @@
           "design": "partial",
           "wiring": "sample",
           "backend": "None yet",
-          "needs": "Pick two recap questions from the class just ended using its timetable slot. The local booking and calendar download are drawn.",
-          "open": "#today/deck"
+          "needs": "Draw two questions after class and a next-session booking with a saved time and calendar file. The current example is one recap and a fixed office-hours event.",
+          "open": "/riffs/today/v2"
         },
         {
           "id": "today-calendar-and-week-fit",
@@ -424,19 +454,19 @@
           "src": "T206, T207 · 03c",
           "design": "partial",
           "wiring": "sample",
-          "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/plan/week and /plan/semester",
+          "backend": "wbs/1.22-t207-calendar: calendar branch contract (T206/T207, T248–T251); wbs/6.4-unified-backend: plan/week and plan/semester",
           "needs": "Add holiday/exam/event labels, shrink load and pause new topics in exam windows. Fit steps around class/free slots and replan after timetable edits.",
-          "open": "#today"
+          "open": "/riffs/today/v2"
         },
         {
           "id": "today-one-number",
           "name": "Proofs this week and ring only",
           "src": "NAV-07",
-          "design": "done",
+          "design": "partial",
           "wiring": "sample",
           "backend": "wbs/6.4-unified-backend: GET /api/students/{sid}/today and student progress",
-          "needs": "Drawn in /mvp.",
-          "open": "#today"
+          "needs": "Keep proofs this week and the weekly ring. Resolve the header points and streak, pack meters and extra proof-day tally against NAV-07.",
+          "open": "/riffs/today/v2"
         }
       ]
     },
