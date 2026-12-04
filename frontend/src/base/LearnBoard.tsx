@@ -5,6 +5,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { AssistantRuntimeProvider, ComposerPrimitive, ThreadPrimitive, useAui, useAuiState, useExternalStoreRuntime, type ThreadMessageLike } from '@assistant-ui/react'
 import { proxy } from 'valtio/vanilla'
+import AnswerChoices from './AnswerChoices'
 import Chapters from './Chapters'
 import Count from './Count'
 import Dim from './Dim'
@@ -2498,6 +2499,11 @@ function LessonRows({ b }: { b: Board }) {
     />
   )
 }
+/** The same question, give or take case, spacing and its question mark. */
+const sameWords = (a: string, b: string) => {
+  const n = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
+  return n(a) === n(b)
+}
 const IN_PLAN = 'In your plan'
 const OTHER = 'Other lessons'
 
@@ -2518,13 +2524,14 @@ function ScenePage({ b }: { b: Board }) {
   const shown = new Set([...S.drawn, ...(answered ? parts.filter((p) => p.t !== 'slot').map((p) => p.id) : [])])
   const lit = new Set(answered ? shows : S.stage === 'ladder' ? shows.slice(0, S.sWalk + 1) : [])
   const lines = b.sWalkLines()
+  const heading = S.sVar ? (scene.variant.title ?? ask.prompt) : scene.title
   return (
     <>
       {S.showFocus && (
         <div className="focus write-in">
           {/* No eyebrow (craft floor): where the lesson came from is the quiet line under its title. */}
           <h2>
-            <mark>{S.sVar ? (scene.variant.title ?? ask.prompt) : scene.title}</mark>
+            <mark>{heading}</mark>
           </h2>
           <small className="mv-focus-from">
             {b.X.loaded!.origin === 'stock' ? 'Checked lesson' : 'Written for you'} · {c.name}
@@ -2544,16 +2551,9 @@ function ScenePage({ b }: { b: Board }) {
       {asking && (
         <div className="mv-scene-ask fade-up">
           {/* On the drawing, the Professor's line asks, as on the original; text choices need the question above them. */}
-          {(!points || (S.sVar && scene.variant.title)) && <p className="mv-scene-q">{ask.prompt}</p>}
-          {!points && (
-            <div className="choices" role="group" aria-label="Your answer">
-              {options.map((o) => (
-                <button key={o.id} className="pill matte" onClick={() => void b.answerScene(o.id)}>
-                  {o.label}
-                </button>
-              ))}
-            </div>
-          )}
+          {/* The question once: not again under a heading that already asks it. */}
+          {(!points || (S.sVar && scene.variant.title)) && !sameWords(ask.prompt, heading) && <p className="mv-scene-q">{ask.prompt}</p>}
+          {!points && <AnswerChoices choices={options} onPick={(id) => void b.answerScene(id)} />}
         </div>
       )}
       {S.stage === 'catch' && S.plant && (
@@ -2562,14 +2562,8 @@ function ScenePage({ b }: { b: Board }) {
         <div className="mv-scene-ask fade-up" role="group" aria-label="Catch it?">
           {!points && (
             <>
-              <p className="mv-scene-q">{ask.prompt}</p>
-              <div className="choices mv-plant" aria-label={`Plux’s answer: ${S.plant.label}`}>
-                {options.map((o) => (
-                  <span key={o.id} className={cx('pill matte', { picked: o.id === S.plant!.pick })}>
-                    {o.label}
-                  </span>
-                ))}
-              </div>
+              {!sameWords(ask.prompt, heading) && <p className="mv-scene-q">{ask.prompt}</p>}
+              <AnswerChoices className="mv-plant" choices={options} picked={S.plant.pick} label={`Plux’s answer: ${S.plant.label}`} />
             </>
           )}
           <div className="choices">
