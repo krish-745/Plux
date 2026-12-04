@@ -57,7 +57,8 @@ def test_plux_cites_the_scoped_port_result(client, monkeypatch, qvec):
         embedded.append((who, text))
         return qvec, "hybrid" if qvec else "fts_off"
 
-    def passages(student, text, k, *, qvec=None):
+    def passages(student, text, k, *, qvec=None, off_record=False):
+        assert not off_record
         searched.append((retrieve.graphs_for(student), text, qvec))
         return [passage, unused]
 
@@ -131,3 +132,26 @@ def test_plux_off_record_writes_only_anonymous_counters(client, monkeypatch):
     assert {k: v for k, v in after.items() if k not in COUNTERS} == {
         k: v for k, v in rows.items() if k not in COUNTERS}
     assert len(DEFAULT.rows) == ledger_rows and scan(word) == {}
+
+
+def test_plux_off_record_note_search_embeds_and_records_nothing(client, monkeypatch):
+    """T120-ALIGN: the agent offers no tool off the record (lanes), so this is the second guard: an off-the-record
+    search_notes runs the real ground() path with no embedding of the student's words and no retrieval event (a
+    word-only search records a "no_vector" fallback event whenever it may record)."""
+    from prototype.api.plux import tools
+
+    sid = _student()
+    monkeypatch.setattr(vectors, "message_vector",
+                        lambda *a: (_ for _ in ()).throw(AssertionError("off the record embeds nothing")))
+    query = "How does a heap work?"
+    jobs.run_pending()
+    rows = row_counts()
+    got = tools.run("search_notes", {"query": query, "card": None}, tools.Ctx(sid, "offrecord", False, {}, [], text=query))
+    assert "notes" in got
+    after = row_counts()
+    counters = (*COUNTERS, "public.p1_degraded")  # degraded: reason codes only, never student text (degraded.py)
+    assert {k: v for k, v in after.items() if k not in counters} == {
+        k: v for k, v in rows.items() if k not in counters}
+
+    tools.run("search_notes", {"query": query, "card": None}, tools.Ctx(sid, "main", False, {}, [], text="other words"))
+    assert any(row_counts()[k] > after[k] for k in after if "retrieval_events" in k)  # the check can fail
