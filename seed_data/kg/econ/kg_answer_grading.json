@@ -1,263 +1,3047 @@
 [
-{"question_id":"g_econ_numeric2_0001","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"equilibrium substitution and definite integral check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0002","tolerance":null,"log_tolerance":null,"distractor_reasons":["","added external cost to demand instead of supply cost","double-counted the marginal external cost","ignored the marginal external cost and found market output"],"checked_by":"equilibrium substitution and definite integral check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0003","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"equilibrium substitution and definite integral check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0004","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"equilibrium substitution and definite integral check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0005","tolerance":null,"log_tolerance":null,"distractor_reasons":["reported the overproduction quantity instead of the tax","","multiplied the tax rate by the optimal quantity","added private intercept cost to the external cost"],"checked_by":"equilibrium substitution and definite integral check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0006","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"equilibrium substitution and definite integral check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0007","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"equilibrium substitution and definite integral check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0008","tolerance":null,"log_tolerance":null,"distractor_reasons":["used total market quantity instead of excess quantity Q_m - Q*","omitted the 1/2 factor for the deadweight-loss triangle","","used optimal quantity instead of excess quantity Q_m - Q*"],"checked_by":"equilibrium substitution and definite integral check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0009","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"equilibrium substitution and definite integral check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0011","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct GARCH recursion and mean-reversion deviation form","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0012","tolerance":null,"log_tolerance":null,"distractor_reasons":["forgot to square the shock epsilon_(t-1)","omitted the intercept omega","","swapped the coefficients alpha and beta"],"checked_by":"direct GARCH recursion and mean-reversion deviation form","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0013","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct GARCH recursion and mean-reversion deviation form","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0014","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct GARCH recursion and mean-reversion deviation form","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0015","tolerance":null,"log_tolerance":null,"distractor_reasons":["","omitted alpha from the persistence denominator","divided by alpha + beta instead of 1 - alpha - beta","omitted beta from the persistence denominator"],"checked_by":"direct GARCH recursion and mean-reversion deviation form","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0016","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct GARCH recursion and mean-reversion deviation form","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0017","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct GARCH recursion and mean-reversion deviation form","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0018","tolerance":null,"log_tolerance":null,"distractor_reasons":["omitted alpha when taking the expectation of eps_t^2","computed only the one-step-ahead variance","reported the long-run unconditional variance",""],"checked_by":"direct GARCH recursion and mean-reversion deviation form","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0019","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct GARCH recursion and mean-reversion deviation form","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0021","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"centered deviation formula and Gauss-Jordan normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0022","tolerance":null,"log_tolerance":null,"distractor_reasons":["reversed the sign of the slope","reported the intercept instead of the slope","inverted the slope formula (sum (x-xbar)^2 / sum (x-xbar)(y-ybar))",""],"checked_by":"centered deviation formula and Gauss-Jordan normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0023","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"centered deviation formula and Gauss-Jordan normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0024","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"centered deviation formula and Gauss-Jordan normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0025","tolerance":null,"log_tolerance":null,"distractor_reasons":["","subtracted the slope term instead of adding","reported the observed y rather than the fitted value","omitted the intercept beta_0"],"checked_by":"centered deviation formula and Gauss-Jordan normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0026","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"centered deviation formula and Gauss-Jordan normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0027","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"centered deviation formula and Gauss-Jordan normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0028","tolerance":null,"log_tolerance":null,"distractor_reasons":["reported the fitted value instead of the residual","","subtracted the sample mean of y instead of the fitted value","reversed the residual sign to predicted minus actual"],"checked_by":"centered deviation formula and Gauss-Jordan normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0029","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"centered deviation formula and Gauss-Jordan normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0031","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"sample-variance formula and population-variance equivalent","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0032","tolerance":null,"log_tolerance":null,"distractor_reasons":["","divided by sigma_0 instead of sigma_0^2","used n instead of n - 1 in the numerator","inverted the test statistic"],"checked_by":"sample-variance formula and population-variance equivalent","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0033","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"sample-variance formula and population-variance equivalent","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0034","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"(n-1)s^2/sigma_0^2 and direct sum of squared deviations / sigma_0^2","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0035","tolerance":null,"log_tolerance":null,"distractor_reasons":["divided by sigma_0 instead of sigma_0^2 and misapplied the cutoff","computed the statistic correctly but reversed the rejection inequality","multiplied s^2 by n instead of n - 1",""],"checked_by":"(n-1)s^2/sigma_0^2 and sum of squared deviations with threshold check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0036","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"critical-value inequality and direct sum-of-squares check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0037","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"(n-1)s^2/sigma_0^2 and sum of squared deviations / sigma_0^2","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0038","tolerance":null,"log_tolerance":null,"distractor_reasons":["inverted the chi^2 ratio and reversed the decision","used n instead of n - 1 in the numerator","","computed chi^2 correctly but misread the two-sided rejection region"],"checked_by":"two-sided interval exclusion and sum-of-squares check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0039","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"two-sided exclusion check and interval containment check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0041","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"within-demeaned OLS and 3x3 LSDV normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0042","tolerance":null,"log_tolerance":null,"distractor_reasons":["subtracted Unit 2's mean instead of Unit 1's mean","subtracted the overall sample mean instead of Unit 1's mean","","reported the observation without subtracting the unit mean"],"checked_by":"within-demeaned OLS and 3x3 LSDV normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0043","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"within-demeaned OLS and 3x3 LSDV normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0044","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"within-demeaned OLS and 3x3 LSDV normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0045","tolerance":null,"log_tolerance":null,"distractor_reasons":["ran pooled OLS without removing unit fixed effects","inverted the within-slope ratio","","estimated the slope using only Unit 1"],"checked_by":"within-demeaned OLS and 3x3 LSDV normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0046","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"within-demeaned OLS and 3x3 LSDV normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0047","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"within-demeaned OLS and 3x3 LSDV normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0048","tolerance":null,"log_tolerance":null,"distractor_reasons":["added beta_FE * x_bar_1 instead of subtracting","","reported y_bar_1 without subtracting beta_FE * x_bar_1","used the pooled OLS slope instead of the fixed-effects slope"],"checked_by":"within-demeaned OLS and 3x3 LSDV normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0049","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"within-demeaned OLS and 3x3 LSDV normal equations","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0051","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"simplex tableau pivot and direct basic-solution solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0052","tolerance":null,"log_tolerance":null,"distractor_reasons":["chose both the wrong entering column and wrong leaving row","picked the larger ratio instead of the minimum ratio","","chose the smaller objective coefficient as entering variable"],"checked_by":"simplex tableau pivot and direct basic-solution check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0053","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"simplex tableau pivot and direct basic-solution solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0054","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"simplex tableau pivot and direct basic-solution solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0055","tolerance":null,"log_tolerance":null,"distractor_reasons":["","selected the variable with the smaller objective coefficient","chose the larger ratio rather than the minimum ratio","swapped the roles of entering and leaving variables"],"checked_by":"simplex tableau pivot and direct basic-solution check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0056","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"simplex tableau pivot and direct basic-solution solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0057","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"simplex tableau pivot and direct basic-solution solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0058","tolerance":null,"log_tolerance":null,"distractor_reasons":["reported the entering variable value instead of Z","","picked the smaller objective coefficient as entering variable","pivoted on the non-minimum ratio row"],"checked_by":"simplex tableau pivot and direct basic-solution check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0059","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"simplex tableau pivot and direct basic-solution solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0061","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"backward induction and strategy-profile enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0062","tolerance":null,"log_tolerance":null,"distractor_reasons":["assumed Player 1 enters even though Out gives a higher payoff","picked an action for Player 2 that does not maximize Player 2's Stage 2 payoff","","picked an action for Player 2 that does not maximize Player 2's Stage 2 payoff"],"checked_by":"backward induction and strategy-profile enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0063","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"backward induction and strategy-profile enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0064","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"backward induction and 8-profile SPE enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0065","tolerance":null,"log_tolerance":null,"distractor_reasons":["","chose the Stage 1 branch that yields a lower payoff for Player 1","selected the suboptimal Stage 2 response for Player 2","chose the Stage 1 branch that yields a lower payoff for Player 1"],"checked_by":"backward induction and 8-profile SPE enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0066","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"backward induction and 8-profile SPE enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0067","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"backward induction and strategy-profile enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0068","tolerance":null,"log_tolerance":null,"distractor_reasons":["assumed Player 1 stays Out instead of anticipating Player 2's best response","picked an action for Player 2 that does not maximize Player 2's Stage 2 payoff","","picked an action for Player 2 that does not maximize Player 2's Stage 2 payoff"],"checked_by":"backward induction and strategy-profile enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0069","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"backward induction and strategy-profile enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0071","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"best-response verification and 8-profile BNE enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0072","tolerance":null,"log_tolerance":null,"distractor_reasons":["chose the lower expected payoff action for Player 1","selected a dominated response for Player 2 in Type H","","selected a dominated response for Player 2 in Type L"],"checked_by":"best-response iteration and 8-profile BNE enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0073","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"best-response verification and 8-profile BNE enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0074","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"best-response verification and 8-profile BNE enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0075","tolerance":null,"log_tolerance":null,"distractor_reasons":["picked Player 1's suboptimal action given Player 2's type strategy","reversed both of Player 2's type-contingent responses","","selected the other response for Player 2 in Type L"],"checked_by":"best-response verification and 8-profile BNE enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0076","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"best-response verification and 8-profile BNE enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0077","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"best-response verification and 8-profile BNE enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0078","tolerance":null,"log_tolerance":null,"distractor_reasons":["","miscomputed Player 1's expected payoff comparison","picked a suboptimal Type L response for Player 2","picked a suboptimal Type H response for Player 2"],"checked_by":"best-response verification and 8-profile BNE enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0079","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"best-response verification and 8-profile BNE enumeration","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0081","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Clarke pivot rule and welfare-without-bidder check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0082","tolerance":null,"log_tolerance":null,"distractor_reasons":["charged the lowest valuation instead of the second-highest","charged the winner their own bid (first-price) instead of VCG","allocated to the second-highest bidder",""],"checked_by":"Clarke pivot rule and welfare-without-bidder check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0083","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Clarke pivot rule and welfare-without-bidder check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0084","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Clarke pivot enumeration and unit-demand closed form","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0085","tolerance":null,"log_tolerance":null,"distractor_reasons":["","chose a suboptimal allocation","charged the second-highest bid rather than the third-highest displaced bid","charged each winner their own valuation"],"checked_by":"Clarke pivot enumeration and unit-demand closed form","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0086","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Clarke pivot enumeration and unit-demand closed form","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0087","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"9-allocation Clarke pivot and split-vs-bundle check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0088","tolerance":null,"log_tolerance":null,"distractor_reasons":["miscomputed the externality welfare without a winner","charged winners their full valuations instead of Clarke payments","","swapped the item assignments"],"checked_by":"9-allocation Clarke pivot and split-vs-bundle check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0089","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"9-allocation Clarke pivot and split-vs-bundle check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0091","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Lorenz trapezoid rule and pairwise-difference identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0092","tolerance":null,"log_tolerance":null,"distractor_reasons":["","computed 2B instead of 1 - 2B","reported the area under the Lorenz curve B instead of 1 - 2B","computed 1 - B and forgot the factor of 2"],"checked_by":"Lorenz trapezoid rule and pairwise-difference identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0093","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Lorenz trapezoid rule and pairwise-difference identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0094","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Lorenz trapezoid rule and pairwise-difference identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0095","tolerance":null,"log_tolerance":null,"distractor_reasons":["","applied the Lorenz formula without sorting the groups from poorest to richest","forgot the factor of 2 in 1 - 2B","reported the area B under the Lorenz curve instead of 1 - 2B"],"checked_by":"Lorenz trapezoid rule and pairwise-difference identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0096","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Lorenz trapezoid rule and pairwise-difference identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0097","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Lorenz trapezoid rule and pairwise-difference identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0098","tolerance":null,"log_tolerance":null,"distractor_reasons":["reported the pre-transfer Gini coefficient","reported the new area under the Lorenz curve B instead of 1 - 2B","subtracted the transfer share directly without weighting by quintile gap",""],"checked_by":"Lorenz trapezoid rule and pairwise-difference identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0099","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Lorenz trapezoid rule and pairwise-difference identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0101","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"primary approach and secondary national-accounts identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0102","tolerance":null,"log_tolerance":null,"distractor_reasons":["added imports instead of subtracting them","omitted net exports (X - M)","incorrectly included government transfer payments in GDP",""],"checked_by":"primary approach and secondary national-accounts identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0103","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"primary approach and secondary national-accounts identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0104","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"primary approach and secondary national-accounts identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0105","tolerance":null,"log_tolerance":null,"distractor_reasons":["summed gross sales and double-counted intermediate goods","counted only the Bakery's sales and omitted final sales by earlier firms","","omitted the Bakery's value added"],"checked_by":"primary approach and secondary national-accounts identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0106","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"primary approach and secondary national-accounts identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0107","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"primary approach and secondary national-accounts identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0108","tolerance":null,"log_tolerance":null,"distractor_reasons":["","incorrectly included secondary-market stock purchases","omitted depreciation (reported NDP instead of GDP)","added subsidies instead of subtracting them"],"checked_by":"primary approach and secondary national-accounts identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0109","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"primary approach and secondary national-accounts identity","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0111","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"debt-ratio dynamics and explicit level simulation","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0112","tolerance":null,"log_tolerance":null,"distractor_reasons":["forgot to divide by 1 + g for GDP growth","","inverted (1 + r)/(1 + g)","used the linear approximation (1 + r - g)b_t + d instead of exact (1+r)/(1+g)"],"checked_by":"debt-ratio dynamics and explicit level simulation","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0113","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"debt-ratio dynamics and explicit level simulation","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0114","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"debt-ratio dynamics and explicit level simulation","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0115","tolerance":null,"log_tolerance":null,"distractor_reasons":["reversed the sign of the primary balance","omitted interest payments on existing debt","","divided next year's debt by year t GDP instead of year t+1 GDP"],"checked_by":"debt-ratio dynamics and explicit level simulation","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0116","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"debt-ratio dynamics and explicit level simulation","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0117","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"debt-ratio dynamics and explicit level simulation","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0118","tolerance":null,"log_tolerance":null,"distractor_reasons":["used (r - g)b_t and forgot to divide by 1 + g","reversed the sign of r - g","added g to r instead of subtracting",""],"checked_by":"debt-ratio dynamics and explicit level simulation","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0119","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"debt-ratio dynamics and explicit level simulation","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0121","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"multiplier closed form and fixed-point substitution Y = C + I + G","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0122","tolerance":null,"log_tolerance":null,"distractor_reasons":["inverted the MPC (1/b) instead of 1/(1 - b)","reported b/(1 - b) instead of 1/(1 - b)","added the MPC in the denominator (1/(1 + b))",""],"checked_by":"multiplier closed form and fixed-point substitution Y = C + I + G","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0123","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"multiplier closed form and fixed-point substitution Y = C + I + G","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0124","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"multiplier closed form and fixed-point substitution Y = C + I + G","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0125","tolerance":null,"log_tolerance":null,"distractor_reasons":["","forgot the negative sign on the tax multiplier","used -b without multiplying by 1/(1 - b)","reported the spending multiplier 1/(1 - b) instead of the tax multiplier"],"checked_by":"multiplier closed form and fixed-point substitution Y = C + I + G","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0126","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"multiplier closed form and fixed-point substitution Y = C + I + G","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0127","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"multiplier closed form and fixed-point substitution Y = C + I + G","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0128","tolerance":null,"log_tolerance":null,"distractor_reasons":["added t instead of subtracting t","ignored the proportional tax rate t in the multiplier","used b*t instead of b(1 - t) in the denominator",""],"checked_by":"multiplier closed form and fixed-point substitution Y = C + I + G","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0129","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"multiplier closed form and fixed-point substitution Y = C + I + G","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0131","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"linear market-clearing solve and curve substitution check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0132","tolerance":null,"log_tolerance":null,"distractor_reasons":["","subtracted d from b in the denominator","reported equilibrium quantity Q* instead of the exchange rate e*","added c to a instead of subtracting"],"checked_by":"linear market-clearing solve and curve substitution check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0133","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"linear market-clearing solve and curve substitution check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0134","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"linear market-clearing solve and curve substitution check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0135","tolerance":null,"log_tolerance":null,"distractor_reasons":["reported the demand shift instead of the price change","divided the shift only by demand slope b","","reported the new exchange rate level instead of the change"],"checked_by":"linear market-clearing solve and curve substitution check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0136","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"linear market-clearing solve and curve substitution check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0137","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"linear market-clearing solve and curve substitution check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0138","tolerance":null,"log_tolerance":null,"distractor_reasons":["reported the exchange rate gap instead of the currency quantity","","reported total quantity supplied at the peg instead of excess demand/supply","reported total quantity demanded at the peg instead of excess demand/supply"],"checked_by":"linear market-clearing solve and curve substitution check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0139","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"linear market-clearing solve and curve substitution check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0141","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Cobb-Douglas derivative and Euler theorem check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0142","tolerance":null,"log_tolerance":null,"distractor_reasons":["divided by K instead of L","computed marginal product MP_L instead of average product AP_L","reported total output Q without dividing by L",""],"checked_by":"Cobb-Douglas derivative and Euler theorem check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0143","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Cobb-Douglas derivative and Euler theorem check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0144","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Cobb-Douglas derivative and Euler theorem check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0145","tolerance":null,"log_tolerance":null,"distractor_reasons":["computed MP_L instead of MP_K","","computed average product AP_K instead of marginal product MP_K","used the labour exponent beta instead of capital exponent alpha"],"checked_by":"Cobb-Douglas derivative and Euler theorem check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0146","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Cobb-Douglas derivative and Euler theorem check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0147","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Cobb-Douglas derivative and Euler theorem check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0148","tolerance":null,"log_tolerance":null,"distractor_reasons":["multiplied the factor by itself (4^2 = 16)","applied only the square root exponent (4^(1/2) = 2)","assumed constant returns to scale (factor 4)",""],"checked_by":"Cobb-Douglas derivative and Euler theorem check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0149","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Cobb-Douglas derivative and Euler theorem check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0151","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"first differences vs second differences / derivative check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0152","tolerance":null,"log_tolerance":null,"distractor_reasons":["computed marginal product MP_L instead of average product AP_L","divided by L - 1 instead of L","reported total output Q instead of dividing by L",""],"checked_by":"first differences vs second differences / derivative check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0153","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"first differences vs second differences / derivative check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0154","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"first differences vs second differences / derivative check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0155","tolerance":null,"log_tolerance":null,"distractor_reasons":["","identified where marginal product peaks rather than where it starts falling","identified the end of the table instead of the onset of diminishing MP","shifted one worker past the first decline in marginal product"],"checked_by":"first differences vs second differences / derivative check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0156","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"first differences vs second differences / derivative check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0157","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"first differences vs second differences / derivative check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0158","tolerance":null,"log_tolerance":null,"distractor_reasons":["reported the peak of marginal product instead of the first decline","confused diminishing marginal product with falling average product","confused diminishing marginal product with negative marginal product",""],"checked_by":"first differences vs second differences / derivative check","source":null,"signals":null},
-{"question_id":"g_econ_numeric2_0159","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"first differences vs second differences / derivative check","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0001","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"unilateral deviation test and best-response intersection","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0002","tolerance":null,"log_tolerance":null,"distractor_reasons":["counted a cell where only one player is best responding","dropped one equilibrium that is a best response for both","a near-miss of the key value",""],"checked_by":"unilateral deviation test and best-response intersection","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0003","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"unilateral deviation test and best-response intersection","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0011","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"unilateral deviation test and best-response intersection","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0012","tolerance":null,"log_tolerance":null,"distractor_reasons":["counted a cell where only one player is best responding","dropped one equilibrium that is a best response for both","","counted the cells that are not equilibria"],"checked_by":"unilateral deviation test and best-response intersection","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0013","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"unilateral deviation test and best-response intersection","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0021","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"unilateral deviation test and best-response intersection","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0022","tolerance":null,"log_tolerance":null,"distractor_reasons":["","dropped one equilibrium that is a best response for both","counted a cell where only one player is best responding","counted the cells that are not equilibria"],"checked_by":"unilateral deviation test and best-response intersection","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0023","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"unilateral deviation test and best-response intersection","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0101","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"indifference formula and 2 by 2 linear solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0102","tolerance":null,"log_tolerance":null,"distractor_reasons":["assumed both strategies are played equally often","gave the probability that the row player plays T as one minus the correct value","took a payoff rather than solving the indifference",""],"checked_by":"indifference formula and 2 by 2 linear solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0103","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"indifference formula and 2 by 2 linear solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0111","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"indifference formula and 2 by 2 linear solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0112","tolerance":null,"log_tolerance":null,"distractor_reasons":["took a payoff rather than solving the indifference","gave the probability that the column player plays L as one minus the correct value","","assumed both strategies are played equally often"],"checked_by":"indifference formula and 2 by 2 linear solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0113","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"indifference formula and 2 by 2 linear solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0121","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"indifference formula and 2 by 2 linear solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0122","tolerance":null,"log_tolerance":null,"distractor_reasons":["gave the probability that the row player plays T as one minus the correct value","","assumed both strategies are played equally often","took a payoff rather than solving the indifference"],"checked_by":"indifference formula and 2 by 2 linear solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0123","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"indifference formula and 2 by 2 linear solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0201","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"steady-state formula and residual check s y = (n+delta) k","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0202","tolerance":null,"log_tolerance":null,"distractor_reasons":["doubled the steady-state value","","used s over n plus delta without the exponent","added the growth-plus-depreciation rate"],"checked_by":"steady-state formula and residual check s y = (n+delta) k","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0203","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"steady-state formula and residual check s y = (n+delta) k","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0211","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"steady-state formula and residual check s y = (n+delta) k","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0212","tolerance":null,"log_tolerance":null,"distractor_reasons":["added the growth-plus-depreciation rate","a near-miss of the key value","doubled the steady-state value",""],"checked_by":"steady-state formula and residual check s y = (n+delta) k","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0213","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"steady-state formula and residual check s y = (n+delta) k","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0221","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"steady-state formula and residual check s y = (n+delta) k","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0222","tolerance":null,"log_tolerance":null,"distractor_reasons":["added the growth-plus-depreciation rate","used s over n plus delta without the exponent","","doubled the steady-state value"],"checked_by":"steady-state formula and residual check s y = (n+delta) k","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0223","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"steady-state formula and residual check s y = (n+delta) k","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0301","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"equilibrium formula and substitution back into both curves","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0302","tolerance":null,"log_tolerance":null,"distractor_reasons":["","added the intercepts","left out the supply slope","reported the equilibrium quantity"],"checked_by":"equilibrium formula and substitution back into both curves","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0303","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"equilibrium formula and substitution back into both curves","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0311","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"equilibrium formula and substitution back into both curves","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0312","tolerance":null,"log_tolerance":null,"distractor_reasons":["used the demand intercept over the slope","reported the supply intercept","reported the equilibrium price",""],"checked_by":"equilibrium formula and substitution back into both curves","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0313","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"equilibrium formula and substitution back into both curves","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0321","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"equilibrium formula and quantity-match check at both prices","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0322","tolerance":null,"log_tolerance":null,"distractor_reasons":["reported the equilibrium quantity instead of a price","ignored the tax and kept the old price","","reported the price received by sellers"],"checked_by":"equilibrium formula and quantity-match check at both prices","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0323","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"equilibrium formula and quantity-match check at both prices","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0401","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct substitution, inverse-curve check or finite difference","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0402","tolerance":null,"log_tolerance":null,"distractor_reasons":["added the price term","used a price of one","","reported only the price term"],"checked_by":"direct substitution, inverse-curve check or finite difference","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0403","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct substitution, inverse-curve check or finite difference","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0411","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct substitution, inverse-curve check or finite difference","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0412","tolerance":null,"log_tolerance":null,"distractor_reasons":["added the quantity","","forgot to divide by the slope","dropped the intercept"],"checked_by":"direct substitution, inverse-curve check or finite difference","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0413","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct substitution, inverse-curve check or finite difference","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0421","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct substitution, inverse-curve check or finite difference","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0422","tolerance":null,"log_tolerance":null,"distractor_reasons":["used the intercept over the quantity","inverted the elasticity","","a near-miss of the key value"],"checked_by":"direct substitution, inverse-curve check or finite difference","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0423","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct substitution, inverse-curve check or finite difference","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0501","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"substitution and inverse-curve check or integral of supply","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0502","tolerance":null,"log_tolerance":null,"distractor_reasons":["dropped the intercept","reported the intercept per unit","subtracted the intercept",""],"checked_by":"substitution and inverse-curve check or integral of supply","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0503","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"substitution and inverse-curve check or integral of supply","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0511","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"substitution and inverse-curve check or integral of supply","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0512","tolerance":null,"log_tolerance":null,"distractor_reasons":["multiplied instead of dividing","flipped the sign of the intercept","read the quantity as the price",""],"checked_by":"substitution and inverse-curve check or integral of supply","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0513","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"substitution and inverse-curve check or integral of supply","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0521","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"substitution and inverse-curve check or integral of supply","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0522","tolerance":null,"log_tolerance":null,"distractor_reasons":["forgot to halve the triangle","ignored the supply intercept","reported revenue instead of surplus",""],"checked_by":"substitution and inverse-curve check or integral of supply","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0523","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"substitution and inverse-curve check or integral of supply","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0601","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"MR equals MC solution and profit symmetry or integral of the markup","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0602","tolerance":null,"log_tolerance":null,"distractor_reasons":["halved the quantity twice","used the competitive quantity","ignored marginal cost",""],"checked_by":"MR equals MC solution and profit symmetry or integral of the markup","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0603","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"MR equals MC solution and profit symmetry or integral of the markup","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0611","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"MR equals MC solution and profit symmetry or integral of the markup","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0612","tolerance":null,"log_tolerance":null,"distractor_reasons":["added marginal cost to the price","added the quantity to marginal cost","","reported the choke price"],"checked_by":"MR equals MC solution and profit symmetry or integral of the markup","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0613","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"MR equals MC solution and profit symmetry or integral of the markup","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0621","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"MR equals MC solution and profit symmetry or integral of the markup","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0622","tolerance":null,"log_tolerance":null,"distractor_reasons":["","a near-miss of the key value","left out the one half of the triangle","a near-miss of the key value"],"checked_by":"MR equals MC solution and profit symmetry or integral of the markup","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0623","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"MR equals MC solution and profit symmetry or integral of the markup","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0701","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct substitution and central difference (exact for quadratics)","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0702","tolerance":null,"log_tolerance":null,"distractor_reasons":["left out the quadratic term","","reported average total cost","a near-miss of the key value"],"checked_by":"direct substitution and central difference (exact for quadratics)","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0703","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct substitution and central difference (exact for quadratics)","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0711","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct substitution and central difference (exact for quadratics)","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0712","tolerance":null,"log_tolerance":null,"distractor_reasons":["reported average fixed cost","reported total cost","reported marginal cost",""],"checked_by":"direct substitution and central difference (exact for quadratics)","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0713","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct substitution and central difference (exact for quadratics)","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0721","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct substitution and central difference (exact for quadratics)","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0722","tolerance":null,"log_tolerance":null,"distractor_reasons":["reported average total cost","","used the linear term of the derivative only","differentiated the quadratic term as if it were linear"],"checked_by":"direct substitution and central difference (exact for quadratics)","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0723","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct substitution and central difference (exact for quadratics)","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0801","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"probability-weighted sum and integer-count weighted sum","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0802","tolerance":null,"log_tolerance":null,"distractor_reasons":["off by one","averaged the outcomes without weights","reported the largest outcome",""],"checked_by":"probability-weighted sum and integer-count weighted sum","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0803","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"probability-weighted sum and integer-count weighted sum","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0811","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"probability-weighted sum and integer-count weighted sum","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0812","tolerance":null,"log_tolerance":null,"distractor_reasons":["","off by one","took the square root of the expected value","a near-miss of the key value"],"checked_by":"probability-weighted sum and integer-count weighted sum","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0813","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"probability-weighted sum and integer-count weighted sum","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0821","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"probability-weighted sum and integer-count weighted sum","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0822","tolerance":null,"log_tolerance":null,"distractor_reasons":["used the expected value instead of the expected utility","off by one","","took the square root of the expected value"],"checked_by":"probability-weighted sum and integer-count weighted sum","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0823","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"probability-weighted sum and integer-count weighted sum","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0901","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"squared expected utility and back-check with the square root","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0902","tolerance":null,"log_tolerance":null,"distractor_reasons":["","reported the risk premium","reported the expected value","reported the expected utility"],"checked_by":"squared expected utility and back-check with the square root","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0903","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"squared expected utility and back-check with the square root","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0911","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"squared expected utility and back-check with the square root","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0912","tolerance":null,"log_tolerance":null,"distractor_reasons":["reported the expected utility","reported the certainty equivalent","","added the certainty equivalent"],"checked_by":"squared expected utility and back-check with the square root","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0913","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"squared expected utility and back-check with the square root","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0921","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"squared expected utility and back-check with the square root","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0922","tolerance":null,"log_tolerance":null,"distractor_reasons":["reported the certainty equivalent","added the certainty equivalent","","reported the expected utility"],"checked_by":"squared expected utility and back-check with the square root","source":null,"signals":null},
-{"question_id":"g_econ_numeric_0923","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"squared expected utility and back-check with the square root","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1001","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"budget formula and substitution back into the budget equation","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1002","tolerance":null,"log_tolerance":null,"distractor_reasons":["multiplied instead of dividing","subtracted the price from income","used the price of good 1",""],"checked_by":"budget formula and substitution back into the budget equation","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1003","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"budget formula and substitution back into the budget equation","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1011","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"budget formula and substitution back into the budget equation","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1012","tolerance":null,"log_tolerance":null,"distractor_reasons":["added the prices","inverted the slope","used income",""],"checked_by":"budget formula and substitution back into the budget equation","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1013","tolerance":0,"log_tolerance":null,"distractor_reasons":null,"checked_by":"budget formula and substitution back into the budget equation","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1021","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"budget formula and substitution back into the budget equation","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1022","tolerance":null,"log_tolerance":null,"distractor_reasons":["ignored the purchase of good 1","","swapped the prices","subtracted the quantity instead of the spending"],"checked_by":"budget formula and substitution back into the budget equation","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1023","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"budget formula and substitution back into the budget equation","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1101","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct ratio and complement ratio","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1102","tolerance":null,"log_tolerance":null,"distractor_reasons":["","divided unemployment by the whole population","divided by employment","reported the employment share of the labour force"],"checked_by":"direct ratio and complement ratio","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1103","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct ratio and complement ratio","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1111","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct ratio and complement ratio","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1112","tolerance":null,"log_tolerance":null,"distractor_reasons":["reported the employment ratio","divided by employment","reported the share outside the labour force",""],"checked_by":"direct ratio and complement ratio","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1113","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct ratio and complement ratio","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1121","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct ratio and complement ratio","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1122","tolerance":null,"log_tolerance":null,"distractor_reasons":["reported the participation rate","","reported the unemployment share of the population","divided by the labour force"],"checked_by":"direct ratio and complement ratio","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1123","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"direct ratio and complement ratio","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1201","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Gauss elimination on normal equations and centred Cramer solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1202","tolerance":null,"log_tolerance":null,"distractor_reasons":["reported the mean of y","multiplied the slope by the mean of x","","reported the intercept"],"checked_by":"Gauss elimination on normal equations and centred Cramer solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1203","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Gauss elimination on normal equations and centred Cramer solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1211","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Gauss elimination on normal equations and centred Cramer solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1212","tolerance":null,"log_tolerance":null,"distractor_reasons":["","reversed the sign of the intercept","reported the slope","reported the mean of y as the intercept"],"checked_by":"Gauss elimination on normal equations and centred Cramer solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1213","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Gauss elimination on normal equations and centred Cramer solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1221","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Gauss elimination on normal equations and centred Cramer solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1222","tolerance":null,"log_tolerance":null,"distractor_reasons":["reported the intercept","reported the coefficient on x1","off by one in the coefficient",""],"checked_by":"Gauss elimination on normal equations and centred Cramer solve","source":null,"signals":null},
-{"question_id":"g_econ_numeric_1223","tolerance":0.0005,"log_tolerance":null,"distractor_reasons":null,"checked_by":"Gauss elimination on normal equations and centred Cramer solve","source":null,"signals":null}
+  {
+    "question_id": "g_econ_numeric2_0001",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "equilibrium substitution and definite integral check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0002",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "added external cost to demand instead of supply cost",
+      "double-counted the marginal external cost",
+      "ignored the marginal external cost and found market output"
+    ],
+    "checked_by": "equilibrium substitution and definite integral check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0003",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "equilibrium substitution and definite integral check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0004",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "equilibrium substitution and definite integral check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0005",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reported the overproduction quantity instead of the tax",
+      "",
+      "multiplied the tax rate by the optimal quantity",
+      "added private intercept cost to the external cost"
+    ],
+    "checked_by": "equilibrium substitution and definite integral check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0006",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "equilibrium substitution and definite integral check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0007",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "equilibrium substitution and definite integral check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0008",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "used total market quantity instead of excess quantity Q_m - Q*",
+      "omitted the 1/2 factor for the deadweight-loss triangle",
+      "",
+      "used optimal quantity instead of excess quantity Q_m - Q*"
+    ],
+    "checked_by": "equilibrium substitution and definite integral check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0009",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "equilibrium substitution and definite integral check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0011",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct GARCH recursion and mean-reversion deviation form",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0012",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "forgot to square the shock epsilon_(t-1)",
+      "omitted the intercept omega",
+      "",
+      "swapped the coefficients alpha and beta"
+    ],
+    "checked_by": "direct GARCH recursion and mean-reversion deviation form",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0013",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct GARCH recursion and mean-reversion deviation form",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0014",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct GARCH recursion and mean-reversion deviation form",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0015",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "omitted alpha from the persistence denominator",
+      "divided by alpha + beta instead of 1 - alpha - beta",
+      "omitted beta from the persistence denominator"
+    ],
+    "checked_by": "direct GARCH recursion and mean-reversion deviation form",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0016",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct GARCH recursion and mean-reversion deviation form",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0017",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct GARCH recursion and mean-reversion deviation form",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0018",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "omitted alpha when taking the expectation of eps_t^2",
+      "computed only the one-step-ahead variance",
+      "reported the long-run unconditional variance",
+      ""
+    ],
+    "checked_by": "direct GARCH recursion and mean-reversion deviation form",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0019",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct GARCH recursion and mean-reversion deviation form",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0021",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "centered deviation formula and Gauss-Jordan normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0022",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reversed the sign of the slope",
+      "reported the intercept instead of the slope",
+      "inverted the slope formula (sum (x-xbar)^2 / sum (x-xbar)(y-ybar))",
+      ""
+    ],
+    "checked_by": "centered deviation formula and Gauss-Jordan normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0023",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "centered deviation formula and Gauss-Jordan normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0024",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "centered deviation formula and Gauss-Jordan normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0025",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "subtracted the slope term instead of adding",
+      "reported the observed y rather than the fitted value",
+      "omitted the intercept beta_0"
+    ],
+    "checked_by": "centered deviation formula and Gauss-Jordan normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0026",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "centered deviation formula and Gauss-Jordan normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0027",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "centered deviation formula and Gauss-Jordan normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0028",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reported the fitted value instead of the residual",
+      "",
+      "subtracted the sample mean of y instead of the fitted value",
+      "reversed the residual sign to predicted minus actual"
+    ],
+    "checked_by": "centered deviation formula and Gauss-Jordan normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0029",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "centered deviation formula and Gauss-Jordan normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0031",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "sample-variance formula and population-variance equivalent",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0032",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "divided by sigma_0 instead of sigma_0^2",
+      "used n instead of n - 1 in the numerator",
+      "inverted the test statistic"
+    ],
+    "checked_by": "sample-variance formula and population-variance equivalent",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0033",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "sample-variance formula and population-variance equivalent",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0034",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "(n-1)s^2/sigma_0^2 and direct sum of squared deviations / sigma_0^2",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0035",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "divided by sigma_0 instead of sigma_0^2 and misapplied the cutoff",
+      "computed the statistic correctly but reversed the rejection inequality",
+      "multiplied s^2 by n instead of n - 1",
+      ""
+    ],
+    "checked_by": "(n-1)s^2/sigma_0^2 and sum of squared deviations with threshold check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0036",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "critical-value inequality and direct sum-of-squares check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0037",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "(n-1)s^2/sigma_0^2 and sum of squared deviations / sigma_0^2",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0038",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "inverted the chi^2 ratio and reversed the decision",
+      "used n instead of n - 1 in the numerator",
+      "",
+      "computed chi^2 correctly but misread the two-sided rejection region"
+    ],
+    "checked_by": "two-sided interval exclusion and sum-of-squares check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0039",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "two-sided exclusion check and interval containment check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0041",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "within-demeaned OLS and 3x3 LSDV normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0042",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "subtracted Unit 2's mean instead of Unit 1's mean",
+      "subtracted the overall sample mean instead of Unit 1's mean",
+      "",
+      "reported the observation without subtracting the unit mean"
+    ],
+    "checked_by": "within-demeaned OLS and 3x3 LSDV normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0043",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "within-demeaned OLS and 3x3 LSDV normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0044",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "within-demeaned OLS and 3x3 LSDV normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0045",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "ran pooled OLS without removing unit fixed effects",
+      "inverted the within-slope ratio",
+      "",
+      "estimated the slope using only Unit 1"
+    ],
+    "checked_by": "within-demeaned OLS and 3x3 LSDV normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0046",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "within-demeaned OLS and 3x3 LSDV normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0047",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "within-demeaned OLS and 3x3 LSDV normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0048",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "added beta_FE * x_bar_1 instead of subtracting",
+      "",
+      "reported y_bar_1 without subtracting beta_FE * x_bar_1",
+      "used the pooled OLS slope instead of the fixed-effects slope"
+    ],
+    "checked_by": "within-demeaned OLS and 3x3 LSDV normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0049",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "within-demeaned OLS and 3x3 LSDV normal equations",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0051",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "simplex tableau pivot and direct basic-solution solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0052",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "chose both the wrong entering column and wrong leaving row",
+      "picked the larger ratio instead of the minimum ratio",
+      "",
+      "chose the smaller objective coefficient as entering variable"
+    ],
+    "checked_by": "simplex tableau pivot and direct basic-solution check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0053",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "simplex tableau pivot and direct basic-solution solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0054",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "simplex tableau pivot and direct basic-solution solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0055",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "selected the variable with the smaller objective coefficient",
+      "chose the larger ratio rather than the minimum ratio",
+      "swapped the roles of entering and leaving variables"
+    ],
+    "checked_by": "simplex tableau pivot and direct basic-solution check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0056",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "simplex tableau pivot and direct basic-solution solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0057",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "simplex tableau pivot and direct basic-solution solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0058",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reported the entering variable value instead of Z",
+      "",
+      "picked the smaller objective coefficient as entering variable",
+      "pivoted on the non-minimum ratio row"
+    ],
+    "checked_by": "simplex tableau pivot and direct basic-solution check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0059",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "simplex tableau pivot and direct basic-solution solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0061",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "backward induction and strategy-profile enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0062",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "assumed Player 1 enters even though Out gives a higher payoff",
+      "picked an action for Player 2 that does not maximize Player 2's Stage 2 payoff",
+      "",
+      "picked an action for Player 2 that does not maximize Player 2's Stage 2 payoff"
+    ],
+    "checked_by": "backward induction and strategy-profile enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0063",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "backward induction and strategy-profile enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0064",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "backward induction and 8-profile SPE enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0065",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "chose the Stage 1 branch that yields a lower payoff for Player 1",
+      "selected the suboptimal Stage 2 response for Player 2",
+      "chose the Stage 1 branch that yields a lower payoff for Player 1"
+    ],
+    "checked_by": "backward induction and 8-profile SPE enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0066",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "backward induction and 8-profile SPE enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0067",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "backward induction and strategy-profile enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0068",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "assumed Player 1 stays Out instead of anticipating Player 2's best response",
+      "picked an action for Player 2 that does not maximize Player 2's Stage 2 payoff",
+      "",
+      "picked an action for Player 2 that does not maximize Player 2's Stage 2 payoff"
+    ],
+    "checked_by": "backward induction and strategy-profile enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0069",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "backward induction and strategy-profile enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0071",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "best-response verification and 8-profile BNE enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0072",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "chose the lower expected payoff action for Player 1",
+      "selected a dominated response for Player 2 in Type H",
+      "",
+      "selected a dominated response for Player 2 in Type L"
+    ],
+    "checked_by": "best-response iteration and 8-profile BNE enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0073",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "best-response verification and 8-profile BNE enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0074",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "best-response verification and 8-profile BNE enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0075",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "picked Player 1's suboptimal action given Player 2's type strategy",
+      "reversed both of Player 2's type-contingent responses",
+      "",
+      "selected the other response for Player 2 in Type L"
+    ],
+    "checked_by": "best-response verification and 8-profile BNE enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0076",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "best-response verification and 8-profile BNE enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0077",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "best-response verification and 8-profile BNE enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0078",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "miscomputed Player 1's expected payoff comparison",
+      "picked a suboptimal Type L response for Player 2",
+      "picked a suboptimal Type H response for Player 2"
+    ],
+    "checked_by": "best-response verification and 8-profile BNE enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0079",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "best-response verification and 8-profile BNE enumeration",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0081",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Clarke pivot rule and welfare-without-bidder check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0082",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "charged the lowest valuation instead of the second-highest",
+      "charged the winner their own bid (first-price) instead of VCG",
+      "allocated to the second-highest bidder",
+      ""
+    ],
+    "checked_by": "Clarke pivot rule and welfare-without-bidder check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0083",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Clarke pivot rule and welfare-without-bidder check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0084",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Clarke pivot enumeration and unit-demand closed form",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0085",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "chose a suboptimal allocation",
+      "charged the second-highest bid rather than the third-highest displaced bid",
+      "charged each winner their own valuation"
+    ],
+    "checked_by": "Clarke pivot enumeration and unit-demand closed form",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0086",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Clarke pivot enumeration and unit-demand closed form",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0087",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "9-allocation Clarke pivot and split-vs-bundle check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0088",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "miscomputed the externality welfare without a winner",
+      "charged winners their full valuations instead of Clarke payments",
+      "",
+      "swapped the item assignments"
+    ],
+    "checked_by": "9-allocation Clarke pivot and split-vs-bundle check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0089",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "9-allocation Clarke pivot and split-vs-bundle check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0091",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Lorenz trapezoid rule and pairwise-difference identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0092",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "computed 2B instead of 1 - 2B",
+      "reported the area under the Lorenz curve B instead of 1 - 2B",
+      "computed 1 - B and forgot the factor of 2"
+    ],
+    "checked_by": "Lorenz trapezoid rule and pairwise-difference identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0093",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Lorenz trapezoid rule and pairwise-difference identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0094",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Lorenz trapezoid rule and pairwise-difference identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0095",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "applied the Lorenz formula without sorting the groups from poorest to richest",
+      "forgot the factor of 2 in 1 - 2B",
+      "reported the area B under the Lorenz curve instead of 1 - 2B"
+    ],
+    "checked_by": "Lorenz trapezoid rule and pairwise-difference identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0096",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Lorenz trapezoid rule and pairwise-difference identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0097",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Lorenz trapezoid rule and pairwise-difference identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0098",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reported the pre-transfer Gini coefficient",
+      "reported the new area under the Lorenz curve B instead of 1 - 2B",
+      "subtracted the transfer share directly without weighting by quintile gap",
+      ""
+    ],
+    "checked_by": "Lorenz trapezoid rule and pairwise-difference identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0099",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Lorenz trapezoid rule and pairwise-difference identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0101",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "primary approach and secondary national-accounts identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0102",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "added imports instead of subtracting them",
+      "omitted net exports (X - M)",
+      "incorrectly included government transfer payments in GDP",
+      ""
+    ],
+    "checked_by": "primary approach and secondary national-accounts identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0103",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "primary approach and secondary national-accounts identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0104",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "primary approach and secondary national-accounts identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0105",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "summed gross sales and double-counted intermediate goods",
+      "counted only the Bakery's sales and omitted final sales by earlier firms",
+      "",
+      "omitted the Bakery's value added"
+    ],
+    "checked_by": "primary approach and secondary national-accounts identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0106",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "primary approach and secondary national-accounts identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0107",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "primary approach and secondary national-accounts identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0108",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "incorrectly included secondary-market stock purchases",
+      "omitted depreciation (reported NDP instead of GDP)",
+      "added subsidies instead of subtracting them"
+    ],
+    "checked_by": "primary approach and secondary national-accounts identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0109",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "primary approach and secondary national-accounts identity",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0111",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "debt-ratio dynamics and explicit level simulation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0112",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "forgot to divide by 1 + g for GDP growth",
+      "",
+      "inverted (1 + r)/(1 + g)",
+      "used the linear approximation (1 + r - g)b_t + d instead of exact (1+r)/(1+g)"
+    ],
+    "checked_by": "debt-ratio dynamics and explicit level simulation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0113",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "debt-ratio dynamics and explicit level simulation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0114",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "debt-ratio dynamics and explicit level simulation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0115",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reversed the sign of the primary balance",
+      "omitted interest payments on existing debt",
+      "",
+      "divided next year's debt by year t GDP instead of year t+1 GDP"
+    ],
+    "checked_by": "debt-ratio dynamics and explicit level simulation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0116",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "debt-ratio dynamics and explicit level simulation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0117",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "debt-ratio dynamics and explicit level simulation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0118",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "used (r - g)b_t and forgot to divide by 1 + g",
+      "reversed the sign of r - g",
+      "added g to r instead of subtracting",
+      ""
+    ],
+    "checked_by": "debt-ratio dynamics and explicit level simulation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0119",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "debt-ratio dynamics and explicit level simulation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0121",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "multiplier closed form and fixed-point substitution Y = C + I + G",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0122",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "inverted the MPC (1/b) instead of 1/(1 - b)",
+      "reported b/(1 - b) instead of 1/(1 - b)",
+      "added the MPC in the denominator (1/(1 + b))",
+      ""
+    ],
+    "checked_by": "multiplier closed form and fixed-point substitution Y = C + I + G",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0123",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "multiplier closed form and fixed-point substitution Y = C + I + G",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0124",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "multiplier closed form and fixed-point substitution Y = C + I + G",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0125",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "forgot the negative sign on the tax multiplier",
+      "used -b without multiplying by 1/(1 - b)",
+      "reported the spending multiplier 1/(1 - b) instead of the tax multiplier"
+    ],
+    "checked_by": "multiplier closed form and fixed-point substitution Y = C + I + G",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0126",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "multiplier closed form and fixed-point substitution Y = C + I + G",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0127",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "multiplier closed form and fixed-point substitution Y = C + I + G",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0128",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "added t instead of subtracting t",
+      "ignored the proportional tax rate t in the multiplier",
+      "used b*t instead of b(1 - t) in the denominator",
+      ""
+    ],
+    "checked_by": "multiplier closed form and fixed-point substitution Y = C + I + G",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0129",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "multiplier closed form and fixed-point substitution Y = C + I + G",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0131",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "linear market-clearing solve and curve substitution check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0132",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "subtracted d from b in the denominator",
+      "reported equilibrium quantity Q* instead of the exchange rate e*",
+      "added c to a instead of subtracting"
+    ],
+    "checked_by": "linear market-clearing solve and curve substitution check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0133",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "linear market-clearing solve and curve substitution check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0134",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "linear market-clearing solve and curve substitution check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0135",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reported the demand shift instead of the price change",
+      "divided the shift only by demand slope b",
+      "",
+      "reported the new exchange rate level instead of the change"
+    ],
+    "checked_by": "linear market-clearing solve and curve substitution check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0136",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "linear market-clearing solve and curve substitution check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0137",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "linear market-clearing solve and curve substitution check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0138",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reported the exchange rate gap instead of the currency quantity",
+      "",
+      "reported total quantity supplied at the peg instead of excess demand/supply",
+      "reported total quantity demanded at the peg instead of excess demand/supply"
+    ],
+    "checked_by": "linear market-clearing solve and curve substitution check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0139",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "linear market-clearing solve and curve substitution check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0141",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Cobb-Douglas derivative and Euler theorem check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0142",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "divided by K instead of L",
+      "computed marginal product MP_L instead of average product AP_L",
+      "reported total output Q without dividing by L",
+      ""
+    ],
+    "checked_by": "Cobb-Douglas derivative and Euler theorem check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0143",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Cobb-Douglas derivative and Euler theorem check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0144",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Cobb-Douglas derivative and Euler theorem check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0145",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "computed MP_L instead of MP_K",
+      "",
+      "computed average product AP_K instead of marginal product MP_K",
+      "used the labour exponent beta instead of capital exponent alpha"
+    ],
+    "checked_by": "Cobb-Douglas derivative and Euler theorem check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0146",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Cobb-Douglas derivative and Euler theorem check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0147",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Cobb-Douglas derivative and Euler theorem check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0148",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "multiplied the factor by itself (4^2 = 16)",
+      "applied only the square root exponent (4^(1/2) = 2)",
+      "assumed constant returns to scale (factor 4)",
+      ""
+    ],
+    "checked_by": "Cobb-Douglas derivative and Euler theorem check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0149",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Cobb-Douglas derivative and Euler theorem check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0151",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "first differences vs second differences / derivative check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0152",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "computed marginal product MP_L instead of average product AP_L",
+      "divided by L - 1 instead of L",
+      "reported total output Q instead of dividing by L",
+      ""
+    ],
+    "checked_by": "first differences vs second differences / derivative check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0153",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "first differences vs second differences / derivative check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0154",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "first differences vs second differences / derivative check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0155",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "identified where marginal product peaks rather than where it starts falling",
+      "identified the end of the table instead of the onset of diminishing MP",
+      "shifted one worker past the first decline in marginal product"
+    ],
+    "checked_by": "first differences vs second differences / derivative check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0156",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "first differences vs second differences / derivative check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0157",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "first differences vs second differences / derivative check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0158",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reported the peak of marginal product instead of the first decline",
+      "confused diminishing marginal product with falling average product",
+      "confused diminishing marginal product with negative marginal product",
+      ""
+    ],
+    "checked_by": "first differences vs second differences / derivative check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric2_0159",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "first differences vs second differences / derivative check",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0001",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "unilateral deviation test and best-response intersection",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0002",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "counted a cell where only one player is best responding",
+      "dropped one equilibrium that is a best response for both",
+      "a near-miss of the key value",
+      ""
+    ],
+    "checked_by": "unilateral deviation test and best-response intersection",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0003",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "unilateral deviation test and best-response intersection",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0011",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "unilateral deviation test and best-response intersection",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0012",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "counted a cell where only one player is best responding",
+      "dropped one equilibrium that is a best response for both",
+      "",
+      "counted the cells that are not equilibria"
+    ],
+    "checked_by": "unilateral deviation test and best-response intersection",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0013",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "unilateral deviation test and best-response intersection",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0021",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "unilateral deviation test and best-response intersection",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0022",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "dropped one equilibrium that is a best response for both",
+      "counted a cell where only one player is best responding",
+      "counted the cells that are not equilibria"
+    ],
+    "checked_by": "unilateral deviation test and best-response intersection",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0023",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "unilateral deviation test and best-response intersection",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0101",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "indifference formula and 2 by 2 linear solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0102",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "assumed both strategies are played equally often",
+      "gave the probability that the row player plays T as one minus the correct value",
+      "took a payoff rather than solving the indifference",
+      ""
+    ],
+    "checked_by": "indifference formula and 2 by 2 linear solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0103",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "indifference formula and 2 by 2 linear solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0111",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "indifference formula and 2 by 2 linear solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0112",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "took a payoff rather than solving the indifference",
+      "gave the probability that the column player plays L as one minus the correct value",
+      "",
+      "assumed both strategies are played equally often"
+    ],
+    "checked_by": "indifference formula and 2 by 2 linear solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0113",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "indifference formula and 2 by 2 linear solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0121",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "indifference formula and 2 by 2 linear solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0122",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "gave the probability that the row player plays T as one minus the correct value",
+      "",
+      "assumed both strategies are played equally often",
+      "took a payoff rather than solving the indifference"
+    ],
+    "checked_by": "indifference formula and 2 by 2 linear solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0123",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "indifference formula and 2 by 2 linear solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0201",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "steady-state formula and residual check s y = (n+delta) k",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0202",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "doubled the steady-state value",
+      "",
+      "used s over n plus delta without the exponent",
+      "added the growth-plus-depreciation rate"
+    ],
+    "checked_by": "steady-state formula and residual check s y = (n+delta) k",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0203",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "steady-state formula and residual check s y = (n+delta) k",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0211",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "steady-state formula and residual check s y = (n+delta) k",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0212",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "added the growth-plus-depreciation rate",
+      "a near-miss of the key value",
+      "doubled the steady-state value",
+      ""
+    ],
+    "checked_by": "steady-state formula and residual check s y = (n+delta) k",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0213",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "steady-state formula and residual check s y = (n+delta) k",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0221",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "steady-state formula and residual check s y = (n+delta) k",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0222",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "added the growth-plus-depreciation rate",
+      "used s over n plus delta without the exponent",
+      "",
+      "doubled the steady-state value"
+    ],
+    "checked_by": "steady-state formula and residual check s y = (n+delta) k",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0223",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "steady-state formula and residual check s y = (n+delta) k",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0301",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "equilibrium formula and substitution back into both curves",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0302",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "added the intercepts",
+      "left out the supply slope",
+      "reported the equilibrium quantity"
+    ],
+    "checked_by": "equilibrium formula and substitution back into both curves",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0303",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "equilibrium formula and substitution back into both curves",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0311",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "equilibrium formula and substitution back into both curves",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0312",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "used the demand intercept over the slope",
+      "reported the supply intercept",
+      "reported the equilibrium price",
+      ""
+    ],
+    "checked_by": "equilibrium formula and substitution back into both curves",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0313",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "equilibrium formula and substitution back into both curves",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0321",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "equilibrium formula and quantity-match check at both prices",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0322",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reported the equilibrium quantity instead of a price",
+      "ignored the tax and kept the old price",
+      "",
+      "reported the price received by sellers"
+    ],
+    "checked_by": "equilibrium formula and quantity-match check at both prices",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0323",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "equilibrium formula and quantity-match check at both prices",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0401",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct substitution, inverse-curve check or finite difference",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0402",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "added the price term",
+      "used a price of one",
+      "",
+      "reported only the price term"
+    ],
+    "checked_by": "direct substitution, inverse-curve check or finite difference",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0403",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct substitution, inverse-curve check or finite difference",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0411",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct substitution, inverse-curve check or finite difference",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0412",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "added the quantity",
+      "",
+      "forgot to divide by the slope",
+      "dropped the intercept"
+    ],
+    "checked_by": "direct substitution, inverse-curve check or finite difference",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0413",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct substitution, inverse-curve check or finite difference",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0421",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct substitution, inverse-curve check or finite difference",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0422",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "used the intercept over the quantity",
+      "inverted the elasticity",
+      "",
+      "a near-miss of the key value"
+    ],
+    "checked_by": "direct substitution, inverse-curve check or finite difference",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0423",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct substitution, inverse-curve check or finite difference",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0501",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "substitution and inverse-curve check or integral of supply",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0502",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "dropped the intercept",
+      "reported the intercept per unit",
+      "subtracted the intercept",
+      ""
+    ],
+    "checked_by": "substitution and inverse-curve check or integral of supply",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0503",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "substitution and inverse-curve check or integral of supply",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0511",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "substitution and inverse-curve check or integral of supply",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0512",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "multiplied instead of dividing",
+      "flipped the sign of the intercept",
+      "read the quantity as the price",
+      ""
+    ],
+    "checked_by": "substitution and inverse-curve check or integral of supply",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0513",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "substitution and inverse-curve check or integral of supply",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0521",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "substitution and inverse-curve check or integral of supply",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0522",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "forgot to halve the triangle",
+      "ignored the supply intercept",
+      "reported revenue instead of surplus",
+      ""
+    ],
+    "checked_by": "substitution and inverse-curve check or integral of supply",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0523",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "substitution and inverse-curve check or integral of supply",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0601",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "MR equals MC solution and profit symmetry or integral of the markup",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0602",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "halved the quantity twice",
+      "used the competitive quantity",
+      "ignored marginal cost",
+      ""
+    ],
+    "checked_by": "MR equals MC solution and profit symmetry or integral of the markup",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0603",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "MR equals MC solution and profit symmetry or integral of the markup",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0611",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "MR equals MC solution and profit symmetry or integral of the markup",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0612",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "added marginal cost to the price",
+      "added the quantity to marginal cost",
+      "",
+      "reported the choke price"
+    ],
+    "checked_by": "MR equals MC solution and profit symmetry or integral of the markup",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0613",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "MR equals MC solution and profit symmetry or integral of the markup",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0621",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "MR equals MC solution and profit symmetry or integral of the markup",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0622",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "a near-miss of the key value",
+      "left out the one half of the triangle",
+      "a near-miss of the key value"
+    ],
+    "checked_by": "MR equals MC solution and profit symmetry or integral of the markup",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0623",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "MR equals MC solution and profit symmetry or integral of the markup",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0701",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct substitution and central difference (exact for quadratics)",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0702",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "left out the quadratic term",
+      "",
+      "reported average total cost",
+      "a near-miss of the key value"
+    ],
+    "checked_by": "direct substitution and central difference (exact for quadratics)",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0703",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct substitution and central difference (exact for quadratics)",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0711",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct substitution and central difference (exact for quadratics)",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0712",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reported average fixed cost",
+      "reported total cost",
+      "reported marginal cost",
+      ""
+    ],
+    "checked_by": "direct substitution and central difference (exact for quadratics)",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0713",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct substitution and central difference (exact for quadratics)",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0721",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct substitution and central difference (exact for quadratics)",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0722",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reported average total cost",
+      "",
+      "used the linear term of the derivative only",
+      "differentiated the quadratic term as if it were linear"
+    ],
+    "checked_by": "direct substitution and central difference (exact for quadratics)",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0723",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct substitution and central difference (exact for quadratics)",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0801",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "probability-weighted sum and integer-count weighted sum",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0802",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "off by one",
+      "averaged the outcomes without weights",
+      "reported the largest outcome",
+      ""
+    ],
+    "checked_by": "probability-weighted sum and integer-count weighted sum",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0803",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "probability-weighted sum and integer-count weighted sum",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0811",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "probability-weighted sum and integer-count weighted sum",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0812",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "off by one",
+      "took the square root of the expected value",
+      "a near-miss of the key value"
+    ],
+    "checked_by": "probability-weighted sum and integer-count weighted sum",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0813",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "probability-weighted sum and integer-count weighted sum",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0821",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "probability-weighted sum and integer-count weighted sum",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0822",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "used the expected value instead of the expected utility",
+      "off by one",
+      "",
+      "took the square root of the expected value"
+    ],
+    "checked_by": "probability-weighted sum and integer-count weighted sum",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0823",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "probability-weighted sum and integer-count weighted sum",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0901",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "squared expected utility and back-check with the square root",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0902",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "reported the risk premium",
+      "reported the expected value",
+      "reported the expected utility"
+    ],
+    "checked_by": "squared expected utility and back-check with the square root",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0903",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "squared expected utility and back-check with the square root",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0911",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "squared expected utility and back-check with the square root",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0912",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reported the expected utility",
+      "reported the certainty equivalent",
+      "",
+      "added the certainty equivalent"
+    ],
+    "checked_by": "squared expected utility and back-check with the square root",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0913",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "squared expected utility and back-check with the square root",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0921",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "squared expected utility and back-check with the square root",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0922",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reported the certainty equivalent",
+      "added the certainty equivalent",
+      "",
+      "reported the expected utility"
+    ],
+    "checked_by": "squared expected utility and back-check with the square root",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_0923",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "squared expected utility and back-check with the square root",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1001",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "budget formula and substitution back into the budget equation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1002",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "multiplied instead of dividing",
+      "subtracted the price from income",
+      "used the price of good 1",
+      ""
+    ],
+    "checked_by": "budget formula and substitution back into the budget equation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1003",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "budget formula and substitution back into the budget equation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1011",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "budget formula and substitution back into the budget equation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1012",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "added the prices",
+      "inverted the slope",
+      "used income",
+      ""
+    ],
+    "checked_by": "budget formula and substitution back into the budget equation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1013",
+    "tolerance": 0,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "budget formula and substitution back into the budget equation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1021",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "budget formula and substitution back into the budget equation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1022",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "ignored the purchase of good 1",
+      "",
+      "swapped the prices",
+      "subtracted the quantity instead of the spending"
+    ],
+    "checked_by": "budget formula and substitution back into the budget equation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1023",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "budget formula and substitution back into the budget equation",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1101",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct ratio and complement ratio",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1102",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "divided unemployment by the whole population",
+      "divided by employment",
+      "reported the employment share of the labour force"
+    ],
+    "checked_by": "direct ratio and complement ratio",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1103",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct ratio and complement ratio",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1111",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct ratio and complement ratio",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1112",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reported the employment ratio",
+      "divided by employment",
+      "reported the share outside the labour force",
+      ""
+    ],
+    "checked_by": "direct ratio and complement ratio",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1113",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct ratio and complement ratio",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1121",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct ratio and complement ratio",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1122",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reported the participation rate",
+      "",
+      "reported the unemployment share of the population",
+      "divided by the labour force"
+    ],
+    "checked_by": "direct ratio and complement ratio",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1123",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "direct ratio and complement ratio",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1201",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Gauss elimination on normal equations and centred Cramer solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1202",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reported the mean of y",
+      "multiplied the slope by the mean of x",
+      "",
+      "reported the intercept"
+    ],
+    "checked_by": "Gauss elimination on normal equations and centred Cramer solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1203",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Gauss elimination on normal equations and centred Cramer solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1211",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Gauss elimination on normal equations and centred Cramer solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1212",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "",
+      "reversed the sign of the intercept",
+      "reported the slope",
+      "reported the mean of y as the intercept"
+    ],
+    "checked_by": "Gauss elimination on normal equations and centred Cramer solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1213",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Gauss elimination on normal equations and centred Cramer solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1221",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Gauss elimination on normal equations and centred Cramer solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1222",
+    "tolerance": null,
+    "log_tolerance": null,
+    "distractor_reasons": [
+      "reported the intercept",
+      "reported the coefficient on x1",
+      "off by one in the coefficient",
+      ""
+    ],
+    "checked_by": "Gauss elimination on normal equations and centred Cramer solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "g_econ_numeric_1223",
+    "tolerance": 0.0005,
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "checked_by": "Gauss elimination on normal equations and centred Cramer solve",
+    "source": null,
+    "signals": null
+  },
+  {
+    "question_id": "q_hsx35_ese2024_59456a_5_ii",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": 0.9
+  },
+  {
+    "question_id": "q_hsx35_ese2024_59456a_8_ii",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": 0.0
+  },
+  {
+    "question_id": "q_hsx35_ese2024_5c0ac1_5_ii",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": null
+  },
+  {
+    "question_id": "q_hsx35_mse2024_5344c6_2",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": 9.090910000000001e-05
+  },
+  {
+    "question_id": "q_hsx35_mse2024_77fd64_6",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": 0.2481
+  },
+  {
+    "question_id": "q_hsx35_mse2025_2be104_1_b",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": null
+  },
+  {
+    "question_id": "q_hsx35_mse2025_2be104_2_c",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": null
+  },
+  {
+    "question_id": "q_hsx35_mse2025_2be104_3_c",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": null
+  },
+  {
+    "question_id": "q_hsx35_mse2025_69bbd5_1_b",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": null
+  },
+  {
+    "question_id": "q_hsx35_mse2025_69bbd5_2_c",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": 0.000625
+  },
+  {
+    "question_id": "q_hsx35_quiz2025_09a12c_2_b",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": null
+  },
+  {
+    "question_id": "q_hsx35_tutorial_080930_1_b",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": 0.0067499055171000005
+  },
+  {
+    "question_id": "q_hsx35_tutorial_080930_exercise_1",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": null
+  },
+  {
+    "question_id": "q_hsx35_tutorial_3531d7_1_iv",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": null
+  },
+  {
+    "question_id": "q_hsx35_tutorial_3531d7_2",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": 1.0
+  },
+  {
+    "question_id": "q_hsx35_tutorial_3531d7_3",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": 0.0115
+  },
+  {
+    "question_id": "q_hsx35_tutorial_357962_1_iii",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": null
+  },
+  {
+    "question_id": "q_hsx36_ese2025_e141a9_6_a",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": 6.9
+  },
+  {
+    "question_id": "q_hsx36_ese2025_e141a9_6_b",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": 6.6000000000000005
+  },
+  {
+    "question_id": "q_hsx36_ese2025_e141a9_6_c",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": 5.5200000000000005
+  },
+  {
+    "question_id": "q_hsx37_ese2025_cc8fca_1",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": 0.00937247
+  },
+  {
+    "question_id": "q_hsx37_ese2025_cc8fca_6_b",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": 0.00362
+  },
+  {
+    "question_id": "q_hsx37_mse2025_14f95f_3_a",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": 0.0028732000000000002
+  },
+  {
+    "question_id": "q_hsx41_ese2026_27888c_2_d",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": null
+  },
+  {
+    "question_id": "q_hsx41_tutorial_1161ab_6",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": null
+  },
+  {
+    "question_id": "q_hsx42_assignment2023_cfac40_2_3",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": null
+  },
+  {
+    "question_id": "q_hsx42_mse2026_4c9cbd_4_a",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": null
+  },
+  {
+    "question_id": "q_hsx42_mse2026_4c9cbd_4_b",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": null
+  },
+  {
+    "question_id": "q_hsx43_quiz_b76e80_3_b",
+    "log_tolerance": null,
+    "distractor_reasons": null,
+    "source": null,
+    "signals": null,
+    "checked_by": "luna single pass",
+    "tolerance": null
+  }
 ]
