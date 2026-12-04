@@ -1,0 +1,22 @@
+GOAL_FOUNDER:
+  graph: founder
+  source_sets: [ocw_15_390, open_market_data, openstax_entrepreneurship]
+  skill_ids: [fnd_tam_sam_som, fnd_market_segmentation]
+GOAL_DESIGNER:
+  graph: design
+  source_sets: [govuk_service_manual_research, eighteenf_methods, wcag_22]
+  skill_ids: [des_research_planning, des_error_identification, des_wcag_guidelines]
+GOAL_QUANT:
+  graph: cs
+  source_sets: [ocw_6_041sc, ocw_18_05, grinstead_snell]
+  skill_ids: [conditional_probability_bayes, probability_axioms, pmf_pdf]
+GOAL_CIVIL_SERVICES:
+  graph: common
+  source_sets: [prs_india, ncert_textbooks, constitution_text, upsc_question_papers]
+  skill_ids: [u_gs_prelims, u_csat]
+  links:
+    - source_id: ncert_textbooks
+      title: NCERT textbooks
+      url: https://ncert.nic.in/textbook.php
+      licence: proprietary
+      skill_ids: [u_gs_prelims]

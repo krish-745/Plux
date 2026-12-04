@@ -48,7 +48,7 @@ TOOLS: list[dict] = [
     _o({"kind": {"type": S, "enum": ["placement", "prove_it", "review", "test_out"]}, "card": {"type": [S, N]}},
        "Start a check; its question shows as stored and the turn ends.", "start_check"),
     _o({"query": {"type": S, "maxLength": 300}, "card": {"type": [S, N]}},
-       "Search course notes. Answer only from them; cite [id].", "search_notes"),
+       "Cite [id]. query: text|learn_this|source_passages|make_notes", "search_notes"),
     _o({"type": {"type": S, "enum": list(memory.TYPES)}, "name": {"type": S, "pattern": "^[a-z0-9-]{3,40}$"},
         "description": {"type": S, "maxLength": 120}, "body": {"type": [S, N], "maxLength": 600}},
        "Save one fact the student chose to tell you.", "remember"),
@@ -184,6 +184,7 @@ class Ctx:
             self._vectors.setdefault(query, vec)  # recall of the same words reuses it
             self._turn_vector = (vec,) if vec else (False if mode == "fts_timeout" else None,)
         return self._turn_vector[0]
+    live_sources: bool = False
 
 
 def run(name: str, args: dict, c: Ctx) -> dict:
@@ -271,6 +272,41 @@ def _search_notes(a: dict, c: Ctx) -> dict:
     for n in notes:
         c.passages.setdefault(str(n["id"]), n)
     return {"notes": notes, "untrusted": True}
+
+
+def _study_material(a: dict, c: Ctx) -> dict:
+    from psycopg import Error
+
+    from prototype.api import engine, retrieval_port, source_material
+
+    try:
+        world = engine.world()
+        if c.student_id not in world.student_ids:
+            return error("not_found", what="student")
+        profile = world.profile(c.student_id)
+        query, card = a["query"], a["card"]
+        if query in {"learn_this", "source_passages", "make_notes"} and not card:
+            return error("blocked", rule_text="An exact item or skill id is needed.", nearest=None)
+        if query == "learn_this":
+            rows = source_material.learn_this(card, source_material.profile_graphs(profile), limit=4)
+            c.cites.extend(row["source_id"] for row in rows)
+            return {"teaching_sources": rows, "untrusted": True}
+        if query == "make_notes":
+            if c.untrusted or c.lane == "side":
+                return error("refused", reason="The Notebook draft is available from a trusted main turn.")
+            draft = source_material.notes_draft([card], source_material.profile_graphs(profile))
+            if draft["status"] == "proposed":
+                c.shows.append({"kind": "notebook_draft", "data": draft})
+            return {"status": draft["status"], "citations": [block["content"]["citation"] for block in draft["blocks"]],
+                    "missing_skill_ids": draft["missing_skill_ids"], "untrusted": True}
+        if query == "source_passages":
+            notes = source_material.source_passages(card, source_material.profile_graphs(profile), limit=3)
+        else:
+            notes = retrieval_port.study_passages(profile, a["query"])
+        c.cites.extend(row["id"] for row in notes)
+        return {"notes": notes, "untrusted": True}
+    except Error:
+        return error("unsupported", reason="Study material is temporarily unavailable.")
 
 
 def _attach_figure(a: dict, c: Ctx) -> dict:

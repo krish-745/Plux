@@ -10,7 +10,7 @@ from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field, JsonValue, StringConstraints
 
 from experiments.prototype_1_3.orchestrator import PlanInvalid
-from prototype.api import db, notebook
+from prototype.api import db, notebook, source_material
 from prototype.api.engine import world
 from prototype.api.gate_mock import _student
 from prototype.api.quant_mock import Quote, _scenarios
@@ -96,7 +96,13 @@ def _save_report_card(conn, sid, project_id, task, report):
 @router.get("/tasks")
 def tasks(sid: str) -> dict:
     with _student(sid):
-        return {"tasks": [task.public() for task in TASKS.values()]}
+        return {"tasks": [
+            {**task.public(), **({"prep_sources": [
+                {key: row[key] for key in ("source_id", "source_title", "citation", "licence", "url", "provenance")}
+                for skill in task.prep_skills for row in source_material.learning_links(skill)[:2]
+            ]} if task.prep_skills else {})}
+            for task in TASKS.values()
+        ]}
 
 
 @router.get("/projects")

@@ -1309,8 +1309,9 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
                     aside=t.mode == "aside", origin="student_request" if t.intent == "plan_request" or t.student_asked else "professor",
                     request_text=t.text, modality=t.modality, focused=t.voice_focus,
                     available=list(t.page.get("available") or []), query_vector=lambda: turn_search_vector(t))
+    instruction = " ".join(filter(None, (t.instruction, LOOP_INSTRUCTION, tools.SOURCE_TOOL_INSTRUCTION)))
     msgs, about = context.assemble(w, t.thread, message=t.text, page=page.for_model(w, t.sid, t.page),
-                                   facts=_facts_for(w, t, facts), instruction=_instr(t, (t.instruction + " " + LOOP_INSTRUCTION) if t.instruction else LOOP_INSTRUCTION), call_type="turn",
+                                   facts=_facts_for(w, t, facts), instruction=_instr(t, instruction), call_type="turn",
                                    focus=_focus(w, t))
     t.about = {**about, "loop": True}
     defs = tools.openai_tools(speech=t.modality == "speech")
@@ -1371,6 +1372,8 @@ def loop_events(w: World, t: Turn, llm, facts: dict, template: dict, actions: li
         return with_thinking(r, last_call, thought)
     t.sources = (t.sources or []) + ctx.sources
     out_actions = list(actions) + ctx.actions
+    if draft := ctx.notebook_draft:
+        out_actions.append({"type": "notebook_draft", "label": "Review notes draft", "draft": draft})
     if ctx.proposal and ctx.proposal.get("status") in ("proposed", "applied"):
         from prototype.api import proposals
 
