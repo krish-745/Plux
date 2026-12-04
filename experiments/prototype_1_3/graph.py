@@ -12,10 +12,31 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from collections.abc import Mapping
 import networkx as nx
 
 HERE = Path(__file__).resolve().parent
 MOCK_DIR = HERE / "data" / "mock_seed"
+
+
+class _LazyDistance(Mapping):
+    """kc -> {kc: hops}, computed per source on first use and cached. Same keys and values as the old all-pairs dict."""
+
+    def __init__(self, undirected):
+        self._g, self._cache = undirected, {}
+
+    def __getitem__(self, a):
+        if a not in self._g:
+            raise KeyError(a)
+        if a not in self._cache:
+            self._cache[a] = dict(nx.single_source_shortest_path_length(self._g, a))
+        return self._cache[a]
+
+    def __iter__(self):
+        return iter(self._g)
+
+    def __len__(self):
+        return len(self._g)
 
 
 @dataclass
@@ -134,7 +155,7 @@ class KnowledgeGraph:
         acyclic = nx.is_directed_acyclic_graph(g)
         self._topo_pos = {n: i for i, n in enumerate(nx.lexicographical_topological_sort(g))} if acyclic else {}
         # hop distance on the undirected prerequisite graph, for RA4KT coherence and TSPP
-        self.kc_distance = {a: dict(d) for a, d in nx.all_pairs_shortest_path_length(g.to_undirected())}
+        self.kc_distance = _LazyDistance(g.to_undirected())  # was all-pairs on every reset: ~100 s per API reset (T111)
 
     # ---- queries ----
 
