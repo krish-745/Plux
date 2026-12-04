@@ -43,3 +43,5 @@ Both new goals reuse data we already have. GATE ME needs one public link, the GA
 **Known weak spots if yes:** answer keys are thin on several GATE ME subjects. Materials (MEX14) and Measurements (MEX20) have 0 keyed questions; Manufacturing I and II have 4 and 6; Heat and Mass Transfer has 22. That's covered by T230 (past-paper keys) and T240 (our own questions).
 
 **Done when:** the product lead picks an option here. If it's 1 or 2, tech-1 opens the build ticket, and its check is that every key skill (weight 0.7 or more) has 2 or more gradable questions (DQ-11).
+
+**Note (4 Dec, tech-3):** on the user's go-ahead, tech-3 built option 1's GATE ME half as a staged proposal in `seed/core_engg/` (T252), even though `10b` D2 and the 3 Dec "stop collecting" call both say no. Nothing is loaded into `kg/` or `bank/`. The product lead can still say no here, and the branch then just stays unmerged. T252 also brings MEX14, MEX20, MEX24, MEX33 and MEX18 to 24–27 checked questions each, for T240.

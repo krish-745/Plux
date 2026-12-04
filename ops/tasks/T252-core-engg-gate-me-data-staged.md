@@ -1,0 +1,34 @@
+---
+id: T252
+type: task
+owner: tech-3
+status: review
+stream: 3
+approver: tech-lead
+links: [T239, T240, T213, T230, T237, T033, 10b]
+feeds: [4]
+assigned_by: tech-3 (self; the tech lead confirms the owner change)
+updated: 2026-12-04
+---
+# T252: Core-engineering and GATE ME data, staged in seed/ for the unified backend (tech-3)
+
+**Why:** the 4 Dec KB audit found core engineering is the thinnest area. There's no GATE ME or PSU goal. Materials (MEX14) and Measurements (MEX20) have 0 keyed questions, and Manufacturing I and II and Heat Transfer have only 4, 6 and 22. The 88 NPTEL ME courses aren't linked to any ME skill.
+
+**Against an open call:** PRD `10b` D2 says no ME-only goals, and on 3 Dec we agreed to stop collecting. The user (tech-3) chose to build this anyway as a staged proposal. T239 holds the decision, so none of this loads until the product lead says yes there.
+
+**Branch:** `wbs/3.11-core-engg-data`, merged with `wbs/6.4-unified-backend` (base-check OK). Every file is new and under `seed/core_engg/` (stream 3), so it lands without conflicts.
+
+**Built (4 Dec):**
+1. `collected/`: GATE ME syllabus outline (133 topics, from the official PDF) and paper pattern; 11 PSUs that hire through GATE ME; 8 MIT OCW ME courses, links only.
+2. `goal/`: a `goal_gate_me` proposal with 125 graph skills weighted 1.0, 0.7 or 0.4, a mock blueprint on the official pattern, and 8 syllabus topics that have no skill yet (Laplace transforms, PDEs, complex variables, Fourier series, flywheels and governors, additive manufacturing).
+3. `items/core_items.py`: 126 questions over 42 skills in MEX14, MEX18, MEX20, MEX24 and MEX33. Each is a real problem with units. Its key is computed by the formula and again by a different method (finite differences, RK4, bisection, numerical integration), and the generator stops if they disagree.
+4. `resources/`: 96 NPTEL and OCW courses mapped to ME skills (1,440 links). Skills with an outside resource are now MEX14 28/42, MEX20 21/39, MEX24 34/40, MEX33 29/41 and MEX18 33/40, up from 0.
+5. `review/a3.jsonl`: a second model family's check of a sample.
+
+**Thrown out on review:** 135 template questions ("q=(a*b)/c with a=7") and a second batch with wrong keys. A test now fails on the template pattern. GATE CS Compiler and Architecture needed nothing: all 58 skills already have 3 or more keyed items.
+
+**Hand-off to tech-1 (after T239 says yes):** the goal goes to `kg/me/goals.json`, the mock to `bank/mocks/blueprints/`, the items to `bank/families/core_*`, the resources to `kg/me/ext/`, and the PSU rows to `seed/dated`. Leave out rows A3 marks `disagree`. `seed/core_engg/README.md` has the details.
+
+**Check:** `uv run --project kb --with pytest python -m pytest seed/core_engg -q` (16 pass) and `scripts/base-check.sh wbs/3.11-core-engg-data`.
+
+**Done when:** the tests pass on the base after a merge window, with the tech lead's yes.
