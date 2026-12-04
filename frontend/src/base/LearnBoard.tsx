@@ -23,6 +23,7 @@ import { useMvp } from '@/mvp/edition'
 import { GlassBadge, GlassDialog, GlassDialogContent, GlassDialogClose, GlassDialogDescription, GlassDialogFooter, GlassDialogTitle, toast } from '@/base/glass'
 import { SideSheet } from './Sheet'
 import { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from '@ui-sdk/react/progress'
+import { Dialog, DialogContent } from '@ui-sdk/react/dialog'
 import { AssistantMessage, CitedText, ContextChips, SendKey, SourceList, ThreadList, UserMessage, type Source, type ThreadInfo } from '@/base/chat'
 import ProvenReveal from '@/mvp/ProvenReveal'
 import { add, log, record } from '@/mvp/log'
@@ -2035,38 +2036,40 @@ export default function LearnBoard({ card }: { card?: string }) {
         )}
 
         {S.btw && (
-          <div className="btw" role="dialog" aria-label="Side question">
-            <header>
-              <small>btw · lesson paused here</small>
-              <button className="ghost" aria-label="Close and go back" onClick={() => ((S.btw = null), (S.sMark = []), (S.pencil = null))}>
-                <Icon name="close" size={16} />
+          <Dialog open modal={false} dismissible={false}>
+            <DialogContent inline initialFocus="none" finalFocus="none" className="btw" aria-label="Side question">
+              <header>
+                <small>btw · lesson paused here</small>
+                <button className="ghost" aria-label="Close and go back" onClick={() => ((S.btw = null), (S.sMark = []), (S.pencil = null))}>
+                  <Icon name="close" size={16} />
+                </button>
+              </header>
+              {mvp && S.btw.about && <ContextChips items={[{ id: 'part', label: `${S.btw.about} on the board`, kind: 'selection', icon: 'node-tree' }]} />}
+              {mvp ? (
+                /* The side talk is the board's thread: the chat kit's own messages, on assistant-ui. */
+                <ThreadPrimitive.Root className="cht btw-talk">
+                  <ThreadPrimitive.Viewport className="cht-log" aria-label="Side questions">
+                    <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage }} />
+                  </ThreadPrimitive.Viewport>
+                </ThreadPrimitive.Root>
+              ) : (
+                <>
+                  <p className="q">{S.btw.q}</p>
+                  <p>{S.btw.a}</p>
+                </>
+              )}
+              <button
+                className="pill ghosted small"
+                onClick={() => {
+                  b.save('btw', S.btw!.q + ': ' + S.btw!.a)
+                  if (mvp) saveLine(`btw-${S.btw!.q}`, S.btw!.q + ': ' + S.btw!.a, BOARD_SKILL, 'Side question · just now')
+                  S.btw = null
+                }}
+              >
+                Keep as a note
               </button>
-            </header>
-            {mvp && S.btw.about && <ContextChips items={[{ id: 'part', label: `${S.btw.about} on the board`, kind: 'selection', icon: 'node-tree' }]} />}
-            {mvp ? (
-              /* The side talk is the board's thread: the chat kit's own messages, on assistant-ui. */
-              <ThreadPrimitive.Root className="cht btw-talk">
-                <ThreadPrimitive.Viewport className="cht-log" aria-label="Side questions">
-                  <ThreadPrimitive.Messages components={{ UserMessage, AssistantMessage }} />
-                </ThreadPrimitive.Viewport>
-              </ThreadPrimitive.Root>
-            ) : (
-              <>
-                <p className="q">{S.btw.q}</p>
-                <p>{S.btw.a}</p>
-              </>
-            )}
-            <button
-              className="pill ghosted small"
-              onClick={() => {
-                b.save('btw', S.btw!.q + ': ' + S.btw!.a)
-                if (mvp) saveLine(`btw-${S.btw!.q}`, S.btw!.q + ': ' + S.btw!.a, BOARD_SKILL, 'Side question · just now')
-                S.btw = null
-              }}
-            >
-              Keep as a note
-            </button>
-          </div>
+            </DialogContent>
+          </Dialog>
         )}
 
         <div

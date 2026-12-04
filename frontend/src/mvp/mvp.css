@@ -90,6 +90,15 @@
 
 /* ── The check sheet ─────────────────────────────────────── */
 .mv-scrim { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, var(--ink) 62%, transparent); animation: word 180ms ease-out both; text-align: left; }
+.mv-sheet[data-slot='dialog-content'] {
+  position: fixed; z-index: 81; left: 50%; top: 50%; translate: -50% -50%; width: min(420px, calc(100vw - 32px)); max-height: calc(100dvh - 32px);
+  overflow-y: auto; text-align: left; color: var(--text);
+}
+@keyframes mv-check-out { to { opacity: 0; scale: 0.98; } }
+@keyframes mv-check-fade-out { to { opacity: 0; } }
+.mv-sheet[data-ending-style] { animation: mv-check-out 150ms var(--ease-settle) both; }
+.mv-scrim[data-ending-style] { animation: mv-check-fade-out 150ms var(--ease-settle) both; }
+@media (prefers-reduced-motion: reduce) { .mv-sheet[data-ending-style] { animation-name: mv-check-fade-out; } }
 .mv-sheet header { display: flex; justify-content: space-between; align-items: center; }
 .mv-sheet header small { font-size: 13px; color: var(--soft); font-weight: 700; }
 .mv-x { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--icon); }
@@ -806,6 +815,7 @@ html:not([data-edition='proto']) .navp:has(.fa-dock-rest)::before { content: '';
 /* ── H-T: how long you have, as minutes on the step card. The step cross-fades (200ms) when the answer changes. ── */
 .mv-time { display: grid; justify-items: center; gap: 8px; }
 .mv-time-chips { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; padding: 4px; border-radius: var(--r-pill); background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-line); }
+.mv-time-set { display: flex; flex-wrap: wrap; gap: 6px; }
 .mv-time-lead { padding: 0 6px 0 10px; font-size: 14px; font-weight: 600; color: var(--soft); }
 .mv-time-chip { display: inline-flex; align-items: center; gap: 4px; height: 40px; padding: 0 14px; border-radius: var(--r-pill); font-size: 14px; font-weight: 700; color: var(--soft); font-variant-numeric: tabular-nums; transition: background-color var(--m-hover) var(--m-out), color var(--m-hover) var(--m-out); }
 @media (hover: hover) { .mv-time-chip:not(.on):hover { color: var(--text); background: var(--glass-on); } }

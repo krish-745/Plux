@@ -2,7 +2,8 @@
  * A short check in a sheet: the test-out on "I know this" (CARD-12, YOU-04) and the two-minute check when an outside
  * step comes back (OUT-04). One question at a time, the student answers before anything is revealed, code marks it.
  */
-import { useEffect, useState } from 'react'
+import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle } from '@ui-sdk/react/dialog'
+import { useState } from 'react'
 import Icon from '@/base/Icon'
 import { cx } from '@/base/cx'
 import type { Question } from './checks'
@@ -13,12 +14,7 @@ export default function CheckSheet({ title, lead, questions, onDone, onClose }: 
   const [right, setRight] = useState(0)
   const done = at >= questions.length
   const q = questions[at]
-
-  useEffect(() => {
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
-    window.addEventListener('keydown', esc)
-    return () => window.removeEventListener('keydown', esc)
-  }, [onClose])
+  const [open, setOpen] = useState(true)
 
   function pick(i: number) {
     if (picked !== null || !q) return
@@ -33,25 +29,24 @@ export default function CheckSheet({ title, lead, questions, onDone, onClose }: 
   const all = right === questions.length
 
   return (
-    <div className="mv-scrim" onClick={(e) => e.target === e.currentTarget && onClose()}>
-      <section className="flag mv-sheet" role="dialog" aria-modal="true" aria-label={title}>
+    <Dialog open={open} onOpenChange={setOpen} onOpenChangeComplete={(o) => !o && onClose()}>
+      <DialogBackdrop className="mv-scrim" />
+      <DialogContent inline className="flag mv-sheet">
         <header>
           <small>{done ? 'Result' : `Question ${at + 1} of ${questions.length} · ${q!.level}`}</small>
-          <button className="mv-x" aria-label="Close" onClick={onClose}>
+          <DialogClose className="mv-x" aria-label="Close">
             <Icon name="close" size={18} />
-          </button>
+          </DialogClose>
         </header>
         {done ? (
           <>
-            <h3>{all ? `${right} of ${questions.length}. That’s proof.` : `${right} of ${questions.length}. Not yet.`}</h3>
+            <DialogTitle render={<h3 />}>{all ? `${right} of ${questions.length}. That’s proof.` : `${right} of ${questions.length}. Not yet.`}</DialogTitle>
             <p className="muted">{all ? 'Strong evidence, so the card is yours and I’ve taken its lessons out of your plan.' : 'Nothing is lost. The card stays in your plan and starts where you slipped.'}</p>
-            <button className="pill accent block" onClick={onClose}>
-              {all ? 'Done' : 'Back to my plan'}
-            </button>
+            <DialogClose className="pill accent block">{all ? 'Done' : 'Back to my plan'}</DialogClose>
           </>
         ) : (
           <>
-            <h3>{at === 0 ? title : q!.q}</h3>
+            <DialogTitle render={<h3 />}>{at === 0 ? title : q!.q}</DialogTitle>
             {at === 0 && <p className="muted">{lead}</p>}
             {at === 0 && <p className="mv-q">{q!.q}</p>}
             <div className="mv-opts" role="group" aria-label="Answers">
@@ -69,7 +64,7 @@ export default function CheckSheet({ title, lead, questions, onDone, onClose }: 
             )}
           </>
         )}
-      </section>
-    </div>
+      </DialogContent>
+    </Dialog>
   )
 }
