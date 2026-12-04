@@ -2,6 +2,9 @@
    tokens; the page's custom properties are prefixed --yo- so a registered @property elsewhere can't capture them.
    The record's sections style themselves (sections/sections.css, yr-). */
 
+/* the same ground as Today and Notebook: the sky dimmed under the page, not at full strength */
+[data-look='ascii'][data-screen='you'] .app-stage .sky { opacity: calc(var(--sky-home, 1) * 0.45); }
+
 /* the document scrolls under the fixed top bar: the stage fades out before it reaches the nav, so nothing collides
    with it. --yo-y is the scroll, set by You on scroll; the stage starts at the top of the page */
 .yo-stage { mask-image: linear-gradient(to bottom, transparent calc(var(--yo-y, 0px) + 64px), #000 calc(var(--yo-y, 0px) + 112px)); }
