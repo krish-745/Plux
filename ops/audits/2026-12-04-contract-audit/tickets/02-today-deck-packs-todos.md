@@ -4,7 +4,7 @@ Area: 02-today-deck-packs-todos. Draft ticket from the contract audit, not yet i
 
 Owner (suggested, tech-pm decides): stream 5 algorithms (tech-2); stream 1 product-and-ui (product-lead).
 
-Today reads its deck, packs and to-dos from sample data (`frontend/src/riffs/today/v2/data.ts`). Existing branches: `wbs/5.29-t171-to-dos` (todos.py), `wbs/5.28-t166-challenges` (rewards.py). Check them before writing new routes. Origin: intended.
+Today reads its deck, packs and to-dos from sample data (`frontend/src/riffs/today/v2/data.ts`). Verified 5 Dec on the base: `todos.py:18`, `rewards.py:18` (incl. `POST /shop/{item}` at :397) and `challenges.py:17` exist because `wbs/5.29-t171-to-dos`, `wbs/5.28-t166-challenges` and `wbs/5.26-t166-rewards` are merged, but none is mounted in base `main.py` (mounted at `origin/wbs/6.17-source-todos-and-tools` main.py:140, 163, 164, not merged). `wbs/1.22-t207-calendar` (`calendar_routes.py`, mounted at its main.py:130) is not merged and the file is not on the base; `wbs/6.35-continuity-l` (`continuity.py`, mounted at its main.py:146) likewise. Mount or merge before writing new routes. Origin: intended.
 
 ## Draft contracts (copied from raw/contracts-B.md)
 

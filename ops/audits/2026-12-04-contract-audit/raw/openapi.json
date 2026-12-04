@@ -1158,61 +1158,6 @@
     }
    }
   },
-  "/api/admin/edit/record/{sid}": {
-   "patch": {
-    "tags": [
-     "admin console",
-     "admin edits"
-    ],
-    "summary": "Edit Record",
-    "operationId": "edit_record_api_admin_edit_record__sid__patch",
-    "parameters": [
-     {
-      "name": "sid",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string",
-       "title": "Sid"
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/RecordEdit"
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful Response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object",
-         "additionalProperties": true,
-         "title": "Response Edit Record Api Admin Edit Record  Sid  Patch"
-        }
-       }
-      }
-     },
-     "422": {
-      "description": "Validation Error",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
   "/api/admin/edit/score": {
    "post": {
     "tags": [
@@ -3637,13 +3582,13 @@
     }
    }
   },
-  "/engine2/{sid}/levels": {
+  "/api/engine2/{sid}/levels": {
    "get": {
     "tags": [
      "engine2-levels"
     ],
-    "summary": "Lab Levels",
-    "operationId": "lab_levels_engine2__sid__levels_get",
+    "summary": "Student Levels",
+    "operationId": "student_levels_api_engine2__sid__levels_get",
     "parameters": [
      {
       "name": "sid",
@@ -3663,7 +3608,7 @@
         "schema": {
          "type": "object",
          "additionalProperties": true,
-         "title": "Response Lab Levels Engine2  Sid  Levels Get"
+         "title": "Response Student Levels Api Engine2  Sid  Levels Get"
         }
        }
       }
@@ -3681,13 +3626,13 @@
     }
    }
   },
-  "/engine2/{sid}/evidence": {
+  "/api/engine2/{sid}/evidence": {
    "get": {
     "tags": [
      "engine2-levels"
     ],
-    "summary": "Lab Evidence",
-    "operationId": "lab_evidence_engine2__sid__evidence_get",
+    "summary": "Student Evidence",
+    "operationId": "student_evidence_api_engine2__sid__evidence_get",
     "parameters": [
      {
       "name": "sid",
@@ -3707,7 +3652,7 @@
         "schema": {
          "type": "object",
          "additionalProperties": true,
-         "title": "Response Lab Evidence Engine2  Sid  Evidence Get"
+         "title": "Response Student Evidence Api Engine2  Sid  Evidence Get"
         }
        }
       }
@@ -4409,13 +4354,13 @@
     }
    }
   },
-  "/engine2/{sid}/state": {
+  "/api/engine2/{sid}/state": {
    "get": {
     "tags": [
      "engine2-shadow"
     ],
     "summary": "State",
-    "operationId": "state_engine2__sid__state_get",
+    "operationId": "state_api_engine2__sid__state_get",
     "parameters": [
      {
       "name": "sid",
@@ -4449,13 +4394,13 @@
     }
    }
   },
-  "/engine2/{sid}/next": {
+  "/api/engine2/{sid}/next": {
    "get": {
     "tags": [
      "engine2-shadow"
     ],
     "summary": "Next Item",
-    "operationId": "next_item_engine2__sid__next_get",
+    "operationId": "next_item_api_engine2__sid__next_get",
     "parameters": [
      {
       "name": "sid",
@@ -4489,13 +4434,13 @@
     }
    }
   },
-  "/engine2/shadow": {
+  "/api/admin/engine2/shadow": {
    "get": {
     "tags": [
      "engine2-shadow"
     ],
     "summary": "Verdicts",
-    "operationId": "verdicts_engine2_shadow_get",
+    "operationId": "verdicts_api_admin_engine2_shadow_get",
     "parameters": [
      {
       "name": "limit",
@@ -5692,100 +5637,6 @@
          },
          "type": "array",
          "title": "Response Goals Api Goals Get"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/api/students/{sid}/board-tap": {
-   "post": {
-    "summary": "Board Tap",
-    "description": "X5: a graded tap on a Board `ask` beat. A correct one adds a light practice signal for the skill; a wrong one\nrecords nothing. It never proves a skill and never lowers mastery.",
-    "operationId": "board_tap_api_students__sid__board_tap_post",
-    "parameters": [
-     {
-      "name": "sid",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string",
-       "title": "Sid"
-      }
-     }
-    ],
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "$ref": "#/components/schemas/BoardTap"
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful Response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object",
-         "additionalProperties": true,
-         "title": "Response Board Tap Api Students  Sid  Board Tap Post"
-        }
-       }
-      }
-     },
-     "422": {
-      "description": "Validation Error",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
-        }
-       }
-      }
-     }
-    }
-   }
-  },
-  "/api/students/{sid}/gaps": {
-   "get": {
-    "summary": "Gaps",
-    "description": "X5: skills the student does well on in practice but not in recent exams. Read-only, computed from events.",
-    "operationId": "gaps_api_students__sid__gaps_get",
-    "parameters": [
-     {
-      "name": "sid",
-      "in": "path",
-      "required": true,
-      "schema": {
-       "type": "string",
-       "title": "Sid"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Successful Response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object",
-         "additionalProperties": true,
-         "title": "Response Gaps Api Students  Sid  Gaps Get"
-        }
-       }
-      }
-     },
-     "422": {
-      "description": "Validation Error",
-      "content": {
-       "application/json": {
-        "schema": {
-         "$ref": "#/components/schemas/HTTPValidationError"
         }
        }
       }
@@ -8532,31 +8383,6 @@
     ],
     "title": "BlockAnswers"
    },
-   "BoardTap": {
-    "properties": {
-     "skill": {
-      "type": "string",
-      "maxLength": 200,
-      "title": "Skill"
-     },
-     "item": {
-      "type": "string",
-      "maxLength": 200,
-      "title": "Item"
-     },
-     "correct": {
-      "type": "boolean",
-      "title": "Correct"
-     }
-    },
-    "type": "object",
-    "required": [
-     "skill",
-     "item",
-     "correct"
-    ],
-    "title": "BoardTap"
-   },
    "ChangeSet": {
     "properties": {
      "graph": {
@@ -9663,7 +9489,9 @@
      "credit_headroom": {
       "anyOf": [
        {
-        "type": "integer"
+        "type": "integer",
+        "maximum": 40.0,
+        "minimum": 0.0
        },
        {
         "type": "null"
@@ -9705,7 +9533,9 @@
      "hours_per_week": {
       "anyOf": [
        {
-        "type": "number"
+        "type": "number",
+        "maximum": 40.0,
+        "minimum": 1.0
        },
        {
         "type": "null"
@@ -9797,106 +9627,6 @@
      "size"
     ],
     "title": "Quote"
-   },
-   "RecordEdit": {
-    "properties": {
-     "term": {
-      "type": "integer",
-      "exclusiveMinimum": 0.0,
-      "title": "Term"
-     },
-     "course_code": {
-      "type": "string",
-      "minLength": 1,
-      "title": "Course Code"
-     },
-     "expected_revision": {
-      "type": "integer",
-      "exclusiveMinimum": 0.0,
-      "title": "Expected Revision"
-     },
-     "credits": {
-      "anyOf": [
-       {
-        "type": "number",
-        "minimum": 0.0
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Credits"
-     },
-     "grade_scale": {
-      "anyOf": [
-       {
-        "type": "number",
-        "exclusiveMinimum": 0.0
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Grade Scale"
-     },
-     "grade": {
-      "anyOf": [
-       {
-        "type": "number",
-        "minimum": 0.0
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Grade"
-     },
-     "result": {
-      "anyOf": [
-       {
-        "type": "string",
-        "enum": [
-         "passed",
-         "failed"
-        ]
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Result"
-     },
-     "backlog": {
-      "anyOf": [
-       {
-        "type": "boolean"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Backlog"
-     },
-     "repeat": {
-      "anyOf": [
-       {
-        "type": "boolean"
-       },
-       {
-        "type": "null"
-       }
-      ],
-      "title": "Repeat"
-     }
-    },
-    "additionalProperties": false,
-    "type": "object",
-    "required": [
-     "term",
-     "course_code",
-     "expected_revision"
-    ],
-    "title": "RecordEdit"
    },
    "Ref": {
     "properties": {

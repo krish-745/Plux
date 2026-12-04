@@ -4,7 +4,7 @@ Area: 04-plan-edits-calendar. Draft ticket from the contract audit, not yet in o
 
 Owner (suggested, tech-pm decides): stream 5 algorithms (tech-2); stream 1 product-and-ui (product-lead).
 
-Calendar sync is T207 (`origin/wbs/1.22-t207-calendar`), academic record is T198 (`origin/wbs/5.17-t198-academic-record`), goals are T199 (product-lead). Land those before inventing parallel routes. Origin: UI intended; plan shape-gaps are actual (prototype/web Plan page works on the base).
+Calendar sync is T207 (`origin/wbs/1.22-t207-calendar`), academic record is T198 (`origin/wbs/5.17-t198-academic-record`), goals are T199 (product-lead). Land those before inventing parallel routes. Verified 5 Dec: the T198 branch is merged and `academic_record.py:15` (`/api/students/{sid}/record`, GET/POST/PATCH) is on the base but unmounted (mount line is `origin/wbs/5.17-t198-academic-record` main.py:125); T207 calendar is not merged and not on the base. Drift: `PATCH /api/admin/edit/record/{sid}` (admin_edit.py:328) now serves the admin record edit only. `GET /api/students/{sid}/gaps` (main.py:695, `{gaps: [{skill, practice_acc, practice_n, exam_acc, exam_n}]}`) is not consumed by any audited row: `frontend/` at 58ff392e has no call to it; the Board 'Find my gaps' card (LearnBoard.tsx:1490) is a 10-question check, not this read. Unclassified, no screen yet. Origin: UI intended; plan shape-gaps are actual (prototype/web Plan page works on the base).
 
 ## Draft contracts (copied from raw/contracts-A.md)
 

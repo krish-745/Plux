@@ -394,7 +394,7 @@
   "place_feature": "plan-degree-skills-fork",
   "verified_verdict": "missing-route",
   "status": "new",
-  "evidence": "no probe-sprint route; GET /api/engine2/{sid}/sprint (wbs/5.6-evidence-levels ladder_router.py:345) is the sprint a mock opens, not a probe; T196 only defines the rule set (IVE-01..06)",
+  "evidence": "no probe-sprint route; GET /api/engine2/{sid}/sprint (wbs/5.6-evidence-levels:prototype/api/engine2/ladder_router.py:345) is the sprint a mock opens, not a probe; T196 only defines the rule set (IVE-01..06)",
   "origin": "intended",
   "confidence": "low",
   "orig_idx": 82
@@ -594,7 +594,7 @@
   "place_feature": "plan-registration-rules",
   "verified_verdict": "missing-route",
   "status": "planned(product-lead/T199; calendar T207 on-branch origin/wbs/1.22-t207-calendar)",
-  "evidence": "T199 doing (ops/tasks/T199-real-rules-and-honest-gaps.md); branch wbs/5.16-t199-real-rules adds no registration route (diff touches engine, levers, onboarding); GET /api/calendar/student/{sid} exists on origin/wbs/1.22-t207-calendar (calendar_routes.py:133) for dates",
+  "evidence": "T199 doing (ops/tasks/T199-real-rules-and-honest-gaps.md); branch wbs/5.16-t199-real-rules adds no registration route (diff touches engine, levers, onboarding); GET /api/calendar/student/{sid} exists on origin/wbs/1.22-t207-calendar (origin/wbs/1.22-t207-calendar:prototype/api/calendar_routes.py:133) for dates",
   "origin": "intended",
   "confidence": "med",
   "orig_idx": 92
@@ -634,7 +634,7 @@
   "place_feature": "plan-external-citations-and-licence",
   "verified_verdict": "missing-route",
   "status": "planned(product-lead/T222)",
-  "evidence": "T222 open (ops/tasks/T222-sources-api-contract-and-frontend.md:19-20) lists teaching-sources and passages; passages on origin/wbs/6.17-source-todos-and-tools (source_material.py)",
+  "evidence": "T222 open (origin/main:ops/tasks/T222-sources-api-contract-and-frontend.md:19-20) lists teaching-sources and passages; passages on origin/wbs/6.17-source-todos-and-tools (source_material.py)",
   "origin": "intended",
   "confidence": "med",
   "orig_idx": 94
@@ -654,7 +654,7 @@
   "place_feature": "plan-catalogue-source-links",
   "verified_verdict": "missing-route",
   "status": "planned(product-lead/T222)",
-  "evidence": "ops/tasks/T222-sources-api-contract-and-frontend.md:19; GET /api/items/{item_id}/teaching-sources on origin/wbs/6.17-source-todos-and-tools and origin/int/6.50-data-ext",
+  "evidence": "origin/main:ops/tasks/T222-sources-api-contract-and-frontend.md:19; GET /api/items/{item_id}/teaching-sources on origin/wbs/6.17-source-todos-and-tools and origin/int/6.50-data-ext",
   "origin": "intended",
   "confidence": "med",
   "orig_idx": 95
@@ -894,7 +894,7 @@
   "place_feature": "dock-voice-states",
   "verified_verdict": "missing-route",
   "status": "planned(tech-3/T176)",
-  "evidence": "T176 open, E14 hold (ops/tasks/T176-phase-l-voice.md:15); no stt route in any branch (grep of 300 branches)",
+  "evidence": "T176 open, E14 hold (origin/main:ops/tasks/T176-phase-l-voice.md:15); no stt route in any branch (grep of 300 branches)",
   "origin": "intended",
   "confidence": "high",
   "orig_idx": 132
@@ -957,7 +957,8 @@
   "evidence": "no route or task for quieter/catch-it; ops/tasks grep empty",
   "origin": "intended",
   "confidence": "med",
-  "orig_idx": 135
+  "orig_idx": 135,
+  "drift_note": "checked 5 Dec against base cfa3ccfe: NOT served by POST /api/students/{sid}/board-tap. That route (main.py:684) takes {skill: str<=200, item: str<=200, correct: bool}, 404s an unknown skill, and returns {recorded: false} for a wrong tap or {recorded: true, score_before, score_after, proven} for a correct one (a light board_practice signal, never lowers mastery). It is a graded tap on a Board 'ask' beat, not a Plux quiet level or a 'Catch it' correction. Remaining gap: unchanged (quiet level and correction have no route; frontend 58ff392e calls neither)."
  },
  {
   "screen": "board",
@@ -2117,7 +2118,8 @@
   "evidence": "PATCH /admin/edit/student/{sid} 422; PATCH /admin/edit/record/{sid} exists on origin/int/6.54-merge-4dec (admin_edit.py) and origin/int/5.48-t205",
   "origin": "actual",
   "confidence": "med",
-  "orig_idx": 195
+  "orig_idx": 195,
+  "drift_note": "partly served: PATCH /api/admin/edit/record/{sid} now on base (admin_edit.py:328). Request RecordEdit {term, course_code, expected_revision>0, optional credits, grade_scale, grade, result, backlog, repeat}; response is the audit result plus {row, replan{status: replanned|unchanged, version}}. Covers the admin term-by-term record edit. Remaining gap: no admin GET of the record rows was checked here, and PATCH /api/admin/edit/student/{sid} is unchanged (still 422 in the run)."
  },
  {
   "screen": "dock",

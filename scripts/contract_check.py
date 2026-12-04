@@ -1,7 +1,7 @@
 """Contract check: fail on a NEW orphan either way (frontend call with no backend route; backend route not yet classified).
 Run: python scripts/contract_check.py [--update]
 Needs fastapi>=0.110 (LLM_FAKE=1 is set here). Baseline + allowlist live in ops/audits/2026-12-04-contract-audit/raw/:
-  openapi.json            audited backend operations (--update rewrites it: do this only after classifying the new routes)
+  gate-baseline.json      backend operations the gate knows (raw/openapi.json is the pinned 47982503 dump, audit evidence: never overwritten) (--update rewrites it: do this only after classifying the new routes)
   contract-allow.json     hand-resolved call sites (dynamic paths) and known not-yet-built calls, keyed by file + call + path
 Exit 1 on: a new backend operation, a removed one, a frontend call whose path or method has no route, an unresolved call not in the allowlist.
 """
@@ -20,7 +20,7 @@ from prototype.api.main import app
 METHODS = ("get", "post", "put", "patch", "delete")
 spec = app.openapi()
 ops = {f"{m.upper()} {p}" for p, v in spec["paths"].items() for m in v if m in METHODS}
-base_path = RAW / "openapi.json"
+base_path = RAW / "gate-baseline.json"
 known = {f"{m.upper()} {p}" for p, v in json.load(open(base_path, encoding="utf-8"))["paths"].items() for m in v if m in METHODS}
 
 tmpl = [(o.split(" ", 1)[0], re.compile("^" + re.sub(r"\\\{[^}]*\\\}", "[^/]+", re.escape(o.split(" ", 1)[1].rstrip("/"))) + "$")) for o in ops]

@@ -142,6 +142,15 @@ ep_unx = [o for o in ops_ep if o["outcome"].startswith("unexpected")]
 ep_5xx = [o for o in ops_ep if int(o.get("status") or 0) >= 500]
 ep_codes = Counter(o["status"] for o in ops_ep)
 
+# anchor check: rerun the script, then read its report
+import subprocess
+subprocess.run([sys.executable, str(RAW / "anchor-check.py")], check=True, capture_output=True, env=dict(__import__("os").environ, PYTHONUTF8="1"))
+_ar = (RAW / "anchor-check-report.md").read_text(encoding="utf-8")
+_g = lambda label: int(re.search(r"\| " + label + r"[^|]*\| (\d+) \|", _ar).group(1))
+_fixed = _ar.split("## Fixed since the first run")[1].split(chr(10) * 2)[1]
+ANCHOR_SUMMARY = "%d unique anchors (%d occurrences): %d resolved and in range, %d bad, %d fix entries applied to the sources since the first run (some cover several anchors)" % (
+    _g("Unique anchors"), _g("Anchor occurrences"), _g("Resolved and in range"), _g("Bad"), len(re.findall(r"^\| `", _fixed, re.M)))
+
 # ---------------------------------------------------------------- 1. backend lists
 tag_of = {r["route"]: r for r in B_BWU}
 corrected = Counter()
@@ -251,36 +260,54 @@ DONE_OVERRIDE = {
 TICKET_DEFS = [
     dict(id="01-notebook", key="notebook", title="Notebook: mount the existing routers, wire the UI, add the missing writes",
          owner=[1, 6], contracts=("A", ["B1", "B2", "B3", "B4", "B5"]),
-         intro=("The notebook routers (save, list, versions) already exist on `origin/int/6.54-merge-4dec` (notebook.py) and on "
-                "`origin/wbs/5.21-t167-notebook` / `wbs/5.31-t167-keep-notebook`, but are not mounted in base `prototype/api/main.py`. "
-                "Step 1 is to mount them, step 2 is the draft routes below, step 3 is to make `frontend/src/riffs/notebook/v1/store.ts` call them. "
+         intro=("Verified by grep on the base (5 Dec, `cfa3ccfe`, which is `99453f0d` plus the audit commits): the notebook router file exists on the base "
+                "(`prototype/api/notebook.py:33`, routes `POST ''`, `GET ''`, `GET /{block_id}/versions` only; `uploads.py:14` for note uploads) because "
+                "`origin/int/6.54-merge-4dec`, `origin/wbs/5.21-t167-notebook` and `origin/wbs/5.31-t167-keep-notebook` are all merged into it. "
+                "It is NOT mounted: base `prototype/api/main.py` has no import of `notebook` and no `include_router` for it or for `uploads` (nor does the tip of 6.54). "
+                "The mount lives on `origin/wbs/6.17-source-todos-and-tools`, which is not merged: `main.py:248` `include_router(notebook.router, dependencies=[Depends(_sid)])`, "
+                "`main.py:174` uploads (behind `note_uploads_enabled()`), `main.py:141` `source_material.router` (`/items/{item_id}/teaching-sources`, `/skills/{skill_id}/passages`, new file), "
+                "and `notebook.py:57` `POST /draft` (the 'Make me notes' row, not in base notebook.py). "
+                "Step 1 is to mount `notebook.router` (and uploads, if wanted) in base `main.py` or merge the 6.17 hunks, with `source_material.py`; "
+                "step 2 is the draft routes below; step 3 is to make `frontend/src/riffs/notebook/v1/store.ts` call them. "
                 "Origin: UI intended (frontend/ makes 0 calls); `prototype/web` has no notebook screen."),
          extra=lambda: [f"- No write route today for: {c(x['feature'])}. Evidence: {c(x['evidence'])}" for x in NOWRITE if "notebook" in x["feature"].lower()]),
     dict(id="02-today-deck-packs-todos", key="today", title="Today: deck, packs, to-dos, comeback and change-card Keep",
          owner=[5, 1], contracts=("B", ["POST /api/students/{sid}/todos", "POST /api/students/{sid}/packs", "POST /api/students/{sid}/comeback"]),
          intro=("Today reads its deck, packs and to-dos from sample data (`frontend/src/riffs/today/v2/data.ts`). "
-                "Existing branches: `wbs/5.29-t171-to-dos` (todos.py), `wbs/5.28-t166-challenges` (rewards.py). Check them before writing new routes. Origin: intended."),
+                "Verified 5 Dec on the base: `todos.py:18`, `rewards.py:18` (incl. `POST /shop/{item}` at :397) and `challenges.py:17` exist because `wbs/5.29-t171-to-dos`, "
+                "`wbs/5.28-t166-challenges` and `wbs/5.26-t166-rewards` are merged, but none is mounted in base `main.py` (mounted at `origin/wbs/6.17-source-todos-and-tools` main.py:140, 163, 164, not merged). "
+                "`wbs/1.22-t207-calendar` (`calendar_routes.py`, mounted at its main.py:130) is not merged and the file is not on the base; `wbs/6.35-continuity-l` (`continuity.py`, mounted at its main.py:146) likewise. "
+                "Mount or merge before writing new routes. Origin: intended."),
          extra=None),
     dict(id="03-arena-studio-board-rooms", key="arena", title="Arena, studio rooms and board: room list, report card save, Plux quiet/catch",
          owner=[5, 1, 6], contracts=("A", ["C1", "C2", "D1"]),
-         intro=("Arena rooms are built locally in `frontend/src/mvp/arena.ts`. Studio submit and ghost run are on `origin/int/6.54-merge-4dec` (not mounted). "
+         intro=("Arena rooms are built locally in `frontend/src/mvp/arena.ts`. Studio submit and ghost run are in `prototype/api/studio/routes.py` on the base (`origin/int/6.54-merge-4dec` and `wbs/5.39-t173-studio-marking` are merged) "
+                "but base `main.py` does not mount `studio_router` (mounted behind `config.studio_enabled()` at `origin/wbs/6.17-source-todos-and-tools` main.py:168, not merged). "
+                "The Board command runtime (`wbs/5.36-t170-board-runtime`, `prototype/api/board/`) is merged; its row 'Generated lesson states' is not a missing route on the base files. "
+                "Drift: `POST /api/students/{sid}/board-tap` (main.py:684, `{skill, item, correct}`) is a graded Board tap, not the quiet/catch route, so row 135 stays open. "
                 "Interview/role-play rooms need `plux/turn` session state (rows below). Origin: intended."),
          extra=None),
     dict(id="04-plan-edits-calendar", key="plan", title="Plan edits: move session, probe sprint, add-back, course-changes, calendar and record",
          owner=[5, 1], contracts=("A", ["A1", "A2", "A3", "A4"]),
          intro=("Calendar sync is T207 (`origin/wbs/1.22-t207-calendar`), academic record is T198 (`origin/wbs/5.17-t198-academic-record`), "
-                "goals are T199 (product-lead). Land those before inventing parallel routes. Origin: UI intended; plan shape-gaps are actual (prototype/web Plan page works on the base)."),
+                "goals are T199 (product-lead). Land those before inventing parallel routes. Verified 5 Dec: the T198 branch is merged and `academic_record.py:15` (`/api/students/{sid}/record`, GET/POST/PATCH) is on the base but unmounted "
+                "(mount line is `origin/wbs/5.17-t198-academic-record` main.py:125); T207 calendar is not merged and not on the base. "
+                "Drift: `PATCH /api/admin/edit/record/{sid}` (admin_edit.py:328) now serves the admin record edit only. `GET /api/students/{sid}/gaps` (main.py:695, `{gaps: [{skill, practice_acc, practice_n, exam_acc, exam_n}]}`) "
+                "is not consumed by any audited row: `frontend/` at 58ff392e has no call to it; the Board 'Find my gaps' card (LearnBoard.tsx:1490) is a 10-question check, not this read. Unclassified, no screen yet. "
+                "Origin: UI intended; plan shape-gaps are actual (prototype/web Plan page works on the base)."),
          extra=None),
     dict(id="05-you-memory-pickups-disputes", key="you", title="You and memory: disputes, observation feedback, 3-state pick-ups, lighter week",
          owner=[6, 1], contracts=("B", ["POST /api/students/{sid}/beliefs", "POST /api/students/{sid}/observations", "PUT /api/students/{sid}/memory/pickups", "POST /api/students/{sid}/lighter-week"]),
          intro=("Memory add, pin, export and forget routes exist and passed the persistence run; `frontend/` has no element for add, pin or export "
-                "(rows tagged no-ui-writer below). Pick-ups need a 3-state mode (today only `pause` boolean). Origin: intended."),
+                "(rows tagged no-ui-writer below). Pick-ups need a 3-state mode (today only `pause` boolean). "
+                "Verified 5 Dec: the record rows below are `academic_record.py` routes on the base, unmounted (mount line at `origin/wbs/5.17-t198-academic-record` main.py:125); the admin PATCH record route does not serve them. Origin: intended."),
          extra=None),
     dict(id="06-onboarding-schema-and-slugs", key="onboarding", title="Onboarding: schema and slug mismatches between the design UI and onboarding.py",
          owner=[1, 6], contracts=("B", ["POST /api/students/{sid}/trials"]),
          intro=("The design UI sends programme slugs (cse, aids, me, econ, other), a cgpa 'unknown' sentinel, and a separate transcript-consent tick; "
                 "`prototype/api/onboarding.py` wants programme names, a float, and no transcript field. The onboarding branch `wbs/1.11-onboarding-view` "
-                "(local only, d38ee93d, unpushed) adds no calls. Pick one side per field and record the call on the ticket. Origin: actual for the `/start` page in prototype/web, intended for frontend/ `riffs/onboarding/v4`."),
+                "(local only, d38ee93d, unpushed) adds no calls. Verified 5 Dec: transcript upload and confirm (`origin/wbs/5.48-t205-transcript-upload:prototype/api/transcript_routes.py:52,84`, mounted at its main.py line 129) exist only on "
+                "that branch and `origin/int/5.48-t205`, neither merged, and the file is not on the base; the record rows need `academic_record.router` mounted (on the base, unmounted). Pick one side per field and record the call on the ticket. Origin: actual for the `/start` page in prototype/web, intended for frontend/ `riffs/onboarding/v4`."),
          extra=None),
     dict(id="07-voice-stt-tts", key="voice", title="Voice: speech-to-text, text-to-speech and the voice list (T176)",
          owner=[7, 1], contracts=None,
@@ -354,6 +381,9 @@ def ticket_body(d):
     if rows:
         o += ["## Audit rows for this area (confirmed, new, on-branch or planned; refuted and unverified left out)", "",
               table(["origin", "verdict", "status", "UI element", "missing / dropped", "file:line"], [row_line(r) for r in rows]), ""]
+    notes = [r for r in ROWS if r.get("drift_note") and ticket_of(r) == d["key"]]
+    if notes:
+        o += ["Drift since the pin (5 Dec, base `cfa3ccfe`):", ""] + ["- row `%s`: %s. %s" % (c(r["file:line"], 60), c(r["ui_element"], 60), c(r["drift_note"])) for r in notes] + [""]
     if d["key"] not in ("typing", "gate"):
         o.append(f"Unverified rows in this area (no live sample, not a finding): {n_unv}.")
     o += ["", DONE_OVERRIDE.get(d["key"], DONE), "", INSTR, ""]
@@ -385,6 +415,8 @@ w(table(["Frontend", "Role", "Backend call sites", "Wiring"], [
     ["`frontend/`", "intended (design app)", "%d with an /api path (%d non-backend rows: fonts, dev tools, scripts)" % (len(FR_API), len(FR)), "status.json: %d sample, %d none, %d wired (%d features)" % (FINV["wiring"]["sample"], FINV["wiring"]["none"], FINV["wiring"]["wired"], len(ES["features"]))],
 ]))
 w("")
+w("`frontend/` file:line refer to origin/wbs/1.11-prd-v2-build@58ff392e.")
+w("")
 w("The one `/api` string in `frontend/src` is a comment in `riffs/notebook/v1/Notebook.tsx` (%s). It is not a call." % ", ".join(c(x["path"]) for x in FINV["frontend_api_strings"]))
 w("")
 
@@ -403,7 +435,9 @@ w(table(["Count", "Value"], [
 w("")
 w("Rerun the gate: `scripts/contract-check.sh` (runs `scripts/contract_check.py`, exit 1). It fails on: a new backend operation not in `raw/openapi.json`; a removed one; a frontend call whose path or method has no route; a dynamic path not in `raw/contract-allow.json` (%d entry now). It does not check response shapes (untyped OpenAPI). `--update` rewrites the baseline: only after classifying new routes." % len(ALLOW.get("allow", [])))
 w("")
-w("**False-positive rate of the first-pass helper verdicts** (a verifier re-checked every row):")
+w("**False-positive rate of the first-pass helper verdicts** (a verifier re-checked every row). This rate is the agreement between two helper passes (first pass vs verifier), not hand-measured accuracy: a row both passes got wrong is not counted.")
+w("")
+w("Anchor check (`raw/anchor-check.py`, report in `raw/anchor-check-report.md`): %s. It checks that the file exists and the line is inside it, not that the line says what the row claims." % ANCHOR_SUMMARY)
 w("")
 w(table(["Check", "Wrong / total", "Rate"], [
     ["Wiring verdict flipped by the verifier", "%d / %d" % (len(flipped), n_rows), "%.1f%%" % (100 * len(flipped) / n_rows)],
@@ -463,7 +497,7 @@ w("### 4.2 UI elements with no backend route")
 w("")
 cat = lambda r: "new" if st(r) == "new" else ("on-branch" if st(r).startswith("on-branch") else ("planned" if st(r).startswith("planned") else "other"))
 mc = Counter(cat(r) for r in MISS)
-w("%d rows have no route (verified). Only **new** becomes a ticket; on-branch means the route exists on a branch that is not mounted in base `prototype/api/main.py`; planned means a ticket owns it." % len(MISS))
+w("%d rows have no route (verified). Only **new** becomes a ticket; on-branch means the router exists on a branch (several of them are already merged, so the file is on the base) but is not mounted in base `prototype/api/main.py` (checked by grep on 5 Dec; see the tickets); planned means a ticket owns it." % len(MISS))
 w("")
 w(table(["Split", "Rows", "Action"], [["new", mc["new"], "ticket (see `tickets/`)"], ["on-branch", mc["on-branch"], "mount the branch (ticket 01, 04, 06 etc.)"],
                                       ["planned", mc["planned"], "the named ticket delivers"], ["other", mc["other"], "none"]]))
@@ -504,7 +538,7 @@ w("")
 
 w("### 4.5 Requirements with neither route nor screen")
 w("")
-w("Source: `raw/spec-join.json` (%d requirements, %d screens). 'Neither' = no route in `map.tsv` and no screen." % (len(R), len(SJ["screens"])))
+w("Source: `raw/spec-join.json` (%d requirements, %d screens; `raw/spec/map.tsv` has %d lines because of its header row, so any '265' is a line count, not a requirement count). 'Neither' = no route in `map.tsv` and no screen." % (len(R), len(SJ["screens"]), len(R) + 1))
 w("")
 sts = sorted(st_total)
 w(table(["Status", "All", "Neither route nor screen", "Screen but no route", "Route but no screen"],
@@ -551,7 +585,7 @@ w("1. **Which frontend ships?** `prototype/web` (actual, wired) or `frontend/` (
 w("2. **Who accepts the proof?** Journeys and acceptance owner are open.")
 w("3. **Onboarding branch unpushed.** `wbs/1.11-onboarding-view` (`d38ee93d`) is local only.")
 w("4. **Untyped OpenAPI.** %d of %d GET routes return no typed fields (`{}` or free-form object): shapes cannot be machine-checked (ticket 09)." % (N_GET_UNTYPED, N_GET))
-w("5. **T161 `spec/no-route-yet.tsv` is stale.** %s Notebook routers exist on `origin/int/6.54-merge-4dec` and other branches but are not mounted in base `main.py`." % (("It still lists notebook: `%s`." % c(nr_notebook[0], 140)) if nr_notebook else "No notebook line found in the copy here."))
+w("5. **T161 `spec/no-route-yet.tsv` is stale.** %s The notebook router file is on the base (merged from `origin/int/6.54-merge-4dec`) but is not mounted in base `main.py`; the mount is on unmerged `origin/wbs/6.17-source-todos-and-tools` (ticket 01)." % (("It still lists notebook: `%s`." % c(nr_notebook[0], 140)) if nr_notebook else "No notebook line found in the copy here."))
 w("6. **status.json vs T161 screen ids.** %s." % "; ".join(CW["summary"].get("places_screen_conflicts", [])))
 w("7. **T161 screens not reached by any status.json place (%d):** %s." % (len(CW["summary"].get("t161_screens_unmatched", [])), ", ".join(CW["summary"].get("t161_screens_unmatched", []))))
 w("8. **First-pass helper verdicts are not trusted alone.** Re-run the verifier after any change to inputs.")
@@ -566,7 +600,8 @@ w("")
 
 TICKETS.mkdir(exist_ok=True)
 for old in TICKETS.glob("*.md"):
-    old.unlink()
+    if old.stem in {d["id"] for d in TICKET_DEFS}:  # only the tickets this script writes: a hand-written ticket (11 and up) stays
+        old.unlink()
 for d in TICKET_DEFS:
     (TICKETS / (d["id"] + ".md")).write_text(ticket_body(d), encoding="utf-8", newline="\n")
 

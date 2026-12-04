@@ -4,7 +4,7 @@ Area: 03-arena-studio-board-rooms. Draft ticket from the contract audit, not yet
 
 Owner (suggested, tech-pm decides): stream 5 algorithms (tech-2); stream 1 product-and-ui (product-lead); stream 6 professor (tech-lead).
 
-Arena rooms are built locally in `frontend/src/mvp/arena.ts`. Studio submit and ghost run are on `origin/int/6.54-merge-4dec` (not mounted). Interview/role-play rooms need `plux/turn` session state (rows below). Origin: intended.
+Arena rooms are built locally in `frontend/src/mvp/arena.ts`. Studio submit and ghost run are in `prototype/api/studio/routes.py` on the base (`origin/int/6.54-merge-4dec` and `wbs/5.39-t173-studio-marking` are merged) but base `main.py` does not mount `studio_router` (mounted behind `config.studio_enabled()` at `origin/wbs/6.17-source-todos-and-tools` main.py:168, not merged). The Board command runtime (`wbs/5.36-t170-board-runtime`, `prototype/api/board/`) is merged; its row 'Generated lesson states' is not a missing route on the base files. Drift: `POST /api/students/{sid}/board-tap` (main.py:684, `{skill, item, correct}`) is a graded Board tap, not the quiet/catch route, so row 135 stays open. Interview/role-play rooms need `plux/turn` session state (rows below). Origin: intended.
 
 ## Draft contracts (copied from raw/contracts-A.md)
 
@@ -34,6 +34,7 @@ Origin label: intended
 - Response: `{ok: true, level}`; catch returns the memory row written (memory.py types: learning).
 - Persistence: a learning-type memory (memory.py:19 `learning`: "feedback on how the Professor teaches") may be enough with no new route: reuse `POST /api/students/{sid}/memory`. Check that before building a route.
 - Owner: stream 6 (tech-lead). Suggest no new route; map to memory.
+- Drift check (5 Dec, base cfa3ccfe): `POST /api/students/{sid}/board-tap` (main.py:684) does not serve this. It records a graded tap on a Board `ask` beat (`{skill, item, correct}` -> `{recorded, score_before, score_after, proven}`), not a quiet level or a correction. This contract stands.
 
 ## Audit rows for this area (confirmed, new, on-branch or planned; refuted and unverified left out)
 
@@ -52,6 +53,10 @@ Origin label: intended
 | intended | missing-route | on-branch(origin/int/6.54-merge-4dec) | Studio sheet M16 (numbers + 'where it comes from' text), ca~ | typed values, why text, answer text, ink choice | frontend/src/mvp/StudioRooms.tsx:465 |
 | intended | missing-route | new | Redo / save report card |  | frontend/src/mvp/StudioRooms.tsx:119 |
 | intended | missing-route | new | Undo a capture ('filed under X') | Capture itself (dock.ts captureText -> notebook) has no write route. | frontend/src/mvp/DockReply.tsx:223 |
+
+Drift since the pin (5 Dec, base `cfa3ccfe`):
+
+- row `frontend/src/base/LearnBoard.tsx:46`: Plux gets quieter / Catch it correction. checked 5 Dec against base cfa3ccfe: NOT served by POST /api/students/{sid}/board-tap. That route (main.py:684) takes {skill: str<=200, item: str<=200, correct: bool}, 404s an unknown skill, and returns {recorded: false} for a wrong tap or {recorded: true, score_before, score_after, proven} for a correct one (a light board_practice signal, never lowers mastery). It is a graded tap on a Board 'ask' beat, not a Plux quiet level or a 'Catch it' correction. Remaining gap: unchanged (quiet level and correction have no route; frontend 58ff392e calls neither).
 
 Unverified rows in this area (no live sample, not a finding): 15.
 

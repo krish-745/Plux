@@ -4,7 +4,7 @@ Area: 06-onboarding-schema-and-slugs. Draft ticket from the contract audit, not 
 
 Owner (suggested, tech-pm decides): stream 1 product-and-ui (product-lead); stream 6 professor (tech-lead).
 
-The design UI sends programme slugs (cse, aids, me, econ, other), a cgpa 'unknown' sentinel, and a separate transcript-consent tick; `prototype/api/onboarding.py` wants programme names, a float, and no transcript field. The onboarding branch `wbs/1.11-onboarding-view` (local only, d38ee93d, unpushed) adds no calls. Pick one side per field and record the call on the ticket. Origin: actual for the `/start` page in prototype/web, intended for frontend/ `riffs/onboarding/v4`.
+The design UI sends programme slugs (cse, aids, me, econ, other), a cgpa 'unknown' sentinel, and a separate transcript-consent tick; `prototype/api/onboarding.py` wants programme names, a float, and no transcript field. The onboarding branch `wbs/1.11-onboarding-view` (local only, d38ee93d, unpushed) adds no calls. Verified 5 Dec: transcript upload and confirm (`origin/wbs/5.48-t205-transcript-upload:prototype/api/transcript_routes.py:52,84`, mounted at its main.py line 129) exist only on that branch and `origin/int/5.48-t205`, neither merged, and the file is not on the base; the record rows need `academic_record.router` mounted (on the base, unmounted). Pick one side per field and record the call on the ticket. Origin: actual for the `/start` page in prototype/web, intended for frontend/ `riffs/onboarding/v4`.
 
 ## Draft contracts (copied from raw/contracts-B.md)
 
@@ -42,6 +42,11 @@ Origin label: intended
 | actual | shape-gap | confirmed | Goal rapid-fire 3-8 questions, don't-know, no score | sure/'guess' toggle (Answer.sure) not in CheckAnswer {item_id,respons~ | frontend/src/riffs/onboarding/v4/Diagnostic.tsx:54 |
 | actual | shape-gap | confirmed | When-then moment + 2-7 proof-day target + habit opt-in | moment, proof-day target 2-7 (opt-in carries only {on}) | frontend/src/mvp/Unsure.tsx:104 |
 | intended | missing-route | planned(T170 product-lead; partial) | First Board lesson / Today warm-up recall after onboarding |  | frontend/src/riffs/onboarding/v4/Flow.tsx:482 |
+
+Drift since the pin (5 Dec, base `cfa3ccfe`):
+
+- row `frontend/src/riffs/onboarding/v4/Cards.tsx:144`: Transcript review: editable rows (term, course, grade) + Co~. not served by PATCH /api/admin/edit/record/{sid} (admin only, other path). Student-facing GET/POST/PATCH /api/students/{sid}/record is academic_record.py:137,156,161 and the file is on base, but the router is not mounted in base main.py. Upload and confirm (origin/wbs/5.48-t205-transcript-upload:prototype/api/transcript_routes.py:52,84) are only on origin/wbs/5.48-t205-transcript-upload and origin/int/5.48-t205, not merged. Remaining gap: mount academic_record.router (mounted at origin/wbs/5.17-t198-academic-record main.py:125), merge T205 for the transcript review rows.
+- row `frontend/src/riffs/onboarding/v4/Flow.tsx:423`: Term-by-term academic record (credits, grade, result, backl~. not served by the admin record route. Student GET/POST/PATCH /api/students/{sid}/record exists in base academic_record.py but is not mounted (mount line is main.py:125 on origin/wbs/5.17-t198-academic-record, which is merged into base without it). Remaining gap: mount it.
 
 Unverified rows in this area (no live sample, not a finding): 2.
 

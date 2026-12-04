@@ -28,6 +28,10 @@ Origin label: intended
 | intended | missing-route | new | Review queue: 'Add as a case' / 'Not a failure' |  | frontend/src/mvp/AdminParts.tsx:492 |
 | intended | missing-route | planned(tech-pm/T196) | Human review queues, reviewer sign-off, held keys, figure-c~ |  | frontend/src/mvp/AdminParts.tsx:43 |
 
+Drift since the pin (5 Dec, base `cfa3ccfe`):
+
+- row `frontend/src/mvp/AdminScreen.tsx:52`: Grades-shape-plan simulation and edit student record. partly served: PATCH /api/admin/edit/record/{sid} now on base (admin_edit.py:328). Request RecordEdit {term, course_code, expected_revision>0, optional credits, grade_scale, grade, result, backlog, repeat}; response is the audit result plus {row, replan{status: replanned/unchanged, version}}. Covers the admin term-by-term record edit. Remaining gap: no admin GET of the record rows was checked here, and PATCH /api/admin/edit/student/{sid} is unchanged (still 422 in the run).
+
 Unverified rows in this area (no live sample, not a finding): 2.
 
 Done when: (1) a persistence round-trip test for each route above passes (write, read back, restart, still there; repeat write not double counted; unknown student rejected; other student untouched); (2) `scripts/contract-check.sh` is green with the routes in `raw/openapi.json` and the call sites in the allowlist updated; (3) the matching rows in `raw/verified-*.json` are re-judged `ok`.

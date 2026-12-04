@@ -4,7 +4,7 @@ Area: 05-you-memory-pickups-disputes. Draft ticket from the contract audit, not 
 
 Owner (suggested, tech-pm decides): stream 6 professor (tech-lead); stream 1 product-and-ui (product-lead).
 
-Memory add, pin, export and forget routes exist and passed the persistence run; `frontend/` has no element for add, pin or export (rows tagged no-ui-writer below). Pick-ups need a 3-state mode (today only `pause` boolean). Origin: intended.
+Memory add, pin, export and forget routes exist and passed the persistence run; `frontend/` has no element for add, pin or export (rows tagged no-ui-writer below). Pick-ups need a 3-state mode (today only `pause` boolean). Verified 5 Dec: the record rows below are `academic_record.py` routes on the base, unmounted (mount line at `origin/wbs/5.17-t198-academic-record` main.py:125); the admin PATCH record route does not serve them. Origin: intended.
 
 ## Draft contracts (copied from raw/contracts-B.md)
 
@@ -64,6 +64,11 @@ Origin label: intended
 | intended | missing-route | on-branch(wbs/5.17-t198-academic-record) | Academic record term by term, credits, eligibility, CGPA ru~ |  | frontend/src/riffs/plan/v1/Sheets.tsx:561 |
 | intended | missing-route | on-branch(wbs/5.17-t198-academic-record) | Edit record rows (course, credits, grade, result, backlog) |  | frontend/src/riffs/plan/v1/Sheets.tsx:563 |
 | intended | missing-route | new | Lighter week support, expiry, minimal support note |  | frontend/src/base/YouScreen.tsx:31 |
+
+Drift since the pin (5 Dec, base `cfa3ccfe`):
+
+- row `frontend/src/riffs/plan/v1/Sheets.tsx:561`: Academic record term by term, credits, eligibility, CGPA ru~. not served by the admin record route. GET /api/students/{sid}/record (academic_record.py:137) is on base but unmounted. Remaining gap: mount academic_record.router.
+- row `frontend/src/riffs/plan/v1/Sheets.tsx:563`: Edit record rows (course, credits, grade, result, backlog). not served by the admin record route (admin only). POST/PATCH /api/students/{sid}/record (academic_record.py:156,161) are on base but unmounted. Remaining gap: mount academic_record.router.
 
 Unverified rows in this area (no live sample, not a finding): 3.
 

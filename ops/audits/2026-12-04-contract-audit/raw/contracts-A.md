@@ -95,6 +95,7 @@ Note on notebook saves: `POST /api/students/{sid}/notebook` already exists on or
 - Response: `{ok: true, level}`; catch returns the memory row written (memory.py types: learning).
 - Persistence: a learning-type memory (memory.py:19 `learning`: "feedback on how the Professor teaches") may be enough with no new route: reuse `POST /api/students/{sid}/memory`. Check that before building a route.
 - Owner: stream 6 (tech-lead). Suggest no new route; map to memory.
+- Drift check (5 Dec, base cfa3ccfe): `POST /api/students/{sid}/board-tap` (main.py:684) does not serve this. It records a graded tap on a Board `ask` beat (`{skill, item, correct}` -> `{recorded, score_before, score_after, proven}`), not a quiet level or a correction. This contract stands.
 
 ## E. Admin (screen `admin`)
 

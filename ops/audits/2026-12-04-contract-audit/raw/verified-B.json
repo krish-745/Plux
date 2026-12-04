@@ -199,7 +199,8 @@
    "evidence": "origin/wbs/5.17-t198-academic-record:prototype/api/academic_record.py:137,156,161 (GET/POST/PATCH /api/students/{sid}/record); T198 product-lead doing",
    "origin": "intended",
    "confidence": "high",
-   "verifier_note": "Router file also present in origin/int/6.54-merge-4dec but not mounted in its main.py"
+   "verifier_note": "Router file also present in origin/int/6.54-merge-4dec but not mounted in its main.py",
+   "drift_note": "not served by PATCH /api/admin/edit/record/{sid} (admin only, other path). Student-facing GET/POST/PATCH /api/students/{sid}/record is academic_record.py:137,156,161 and the file is on base, but the router is not mounted in base main.py. Upload and confirm (origin/wbs/5.48-t205-transcript-upload:prototype/api/transcript_routes.py:52,84) are only on origin/wbs/5.48-t205-transcript-upload and origin/int/5.48-t205, not merged. Remaining gap: mount academic_record.router (mounted at origin/wbs/5.17-t198-academic-record main.py:125), merge T205 for the transcript review rows."
   },
   {
    "screen": "welcome",
@@ -220,7 +221,8 @@
    "evidence": "same as row 11; origin/wbs/5.17-t198-academic-record:prototype/api/main.py:125",
    "origin": "intended",
    "confidence": "high",
-   "verifier_note": ""
+   "verifier_note": "",
+   "drift_note": "not served by the admin record route. Student GET/POST/PATCH /api/students/{sid}/record exists in base academic_record.py but is not mounted (mount line is main.py:125 on origin/wbs/5.17-t198-academic-record, which is merged into base without it). Remaining gap: mount it."
   },
   {
    "screen": "welcome",
@@ -1020,7 +1022,7 @@
    "idx": 49,
    "verified_verdict": "missing-route",
    "status": "new",
-   "evidence": "origin/wbs/5.29-t171-to-dos:prototype/api/todos.py:270-395 has refresh/accept/skip/done/schedule only; no create",
+   "evidence": "prototype/api/todos.py:270-395 (on base, unmounted; same routes on origin/wbs/5.29-t171-to-dos) has refresh/accept/skip/done/schedule only; no create",
    "origin": "intended",
    "confidence": "medium",
    "verifier_note": "Own to-do creation has no route; T171 covers proactive to-dos"
@@ -1128,7 +1130,7 @@
    "idx": 56,
    "verified_verdict": "missing-route",
    "status": "on-branch(wbs/5.26-t166-rewards; partial)",
-   "evidence": "origin/wbs/5.28-t166-challenges:prototype/api/rewards.py:389 GET /api/students/{sid}/rewards (stamps,chalk,wallet,streak,comeback,shop,bought); T166 product-lead doing",
+   "evidence": "prototype/api/rewards.py:389 (on base, unmounted; origin/wbs/5.28-t166-challenges has it at rewards.py line 353) GET /api/students/{sid}/rewards (stamps,chalk,wallet,streak,comeback,shop,bought); T166 product-lead doing",
    "origin": "intended",
    "confidence": "medium",
    "verifier_note": "No pack charge/contents/have-need keys in that response"
@@ -1800,7 +1802,8 @@
    "evidence": "same as row 11",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "Cited line 561 is the CPI target sheet; record reads at Sheets.tsx:550"
+   "verifier_note": "Cited line 561 is the CPI target sheet; record reads at Sheets.tsx:550",
+   "drift_note": "not served by the admin record route. GET /api/students/{sid}/record (academic_record.py:137) is on base but unmounted. Remaining gap: mount academic_record.router."
   },
   {
    "screen": "you",
@@ -1821,7 +1824,8 @@
    "evidence": "same as row 11",
    "origin": "intended",
    "confidence": "medium",
-   "verifier_note": "Cited line 563 is the target-CPI rail"
+   "verifier_note": "Cited line 563 is the target-CPI rail",
+   "drift_note": "not served by the admin record route (admin only). POST/PATCH /api/students/{sid}/record (academic_record.py:156,161) are on base but unmounted. Remaining gap: mount academic_record.router."
   },
   {
    "screen": "you",
@@ -1902,7 +1906,7 @@
    "idx": 123,
    "verified_verdict": "missing-route",
    "status": "on-branch(wbs/5.26-t166-rewards; partial)",
-   "evidence": "origin/wbs/5.26-t166-rewards:prototype/api/rewards.py:397 POST /api/students/{sid}/rewards/shop/{item}; prototype/web/app/s/[sid]/practise/[topic]/page.tsx:305 POST /api/items/{item_id}/hint exists on base",
+   "evidence": "prototype/api/rewards.py:397 (on base, unmounted; origin/wbs/5.26-t166-rewards has it at rewards.py line 295) POST /api/students/{sid}/rewards/shop/{item}; prototype/web/app/s/[sid]/practise/[topic]/page.tsx:305 POST /api/items/{item_id}/hint exists on base",
    "origin": "actual",
    "confidence": "high",
    "verifier_note": "Hint cost exists as base route /api/items/{id}/hint",
@@ -2590,7 +2594,7 @@
     "wiring_idx": 49,
     "verified_verdict": "missing-route",
     "status": "new",
-    "evidence": "origin/wbs/5.29-t171-to-dos:prototype/api/todos.py:270-395 has refresh/accept/skip/done/schedule only; no create",
+    "evidence": "prototype/api/todos.py:270-395 (on base, unmounted; same routes on origin/wbs/5.29-t171-to-dos) has refresh/accept/skip/done/schedule only; no create",
     "origin": "intended",
     "confidence": "medium"
    },
@@ -2702,7 +2706,7 @@
     "wiring_idx": 123,
     "verified_verdict": "missing-route",
     "status": "on-branch(wbs/5.26-t166-rewards; partial)",
-    "evidence": "origin/wbs/5.26-t166-rewards:prototype/api/rewards.py:397 POST /api/students/{sid}/rewards/shop/{item}; prototype/web/app/s/[sid]/practise/[topic]/page.tsx:305 POST /api/items/{item_id}/hint exists on base",
+    "evidence": "prototype/api/rewards.py:397 (on base, unmounted; origin/wbs/5.26-t166-rewards has it at rewards.py line 295) POST /api/students/{sid}/rewards/shop/{item}; prototype/web/app/s/[sid]/practise/[topic]/page.tsx:305 POST /api/items/{item_id}/hint exists on base",
     "origin": "actual",
     "confidence": "high"
    }

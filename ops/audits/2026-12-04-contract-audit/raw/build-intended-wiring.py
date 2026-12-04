@@ -3,7 +3,7 @@ Judges INTENT: the new frontend makes no backend calls yet. Rows are hand-curate
 this script only resolves file:line anchors and checks routes against raw/openapi.json."""
 import json, re, os, sys
 sys.stdout.reconfigure(encoding="utf-8")
-ROOT = "D:/Professional Work/Business/Adobe_interiit/funda-o-contract/"
+import pathlib; ROOT = str(pathlib.Path(__file__).resolve().parents[4]) + "/"
 RAW = ROOT + "ops/audits/2026-12-04-contract-audit/raw/"
 FE = "frontend/src/"
 oa = json.load(open(RAW + "openapi.json", encoding="utf-8"))
