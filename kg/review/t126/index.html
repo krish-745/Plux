@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>T126 Proposal Review</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f8;--surface:#fff;--surface-2:#f7f9fc;--ink:#18212f;--muted:#526071;--line:#c7d0dc;--accent:#174ea6;--accent-soft:#e8f0fe;--good:#136c3a;--good-bg:#e8f5ec;--bad:#a32332;--bad-bg:#fcebec;--unsure:#704d00;--unsure-bg:#fff3d6;--focus:#245fd2;--shadow:0 16px 40px rgba(20,36,59,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}
+button{min-height:44px;border:1px solid var(--line);border-radius:10px;padding:.62rem .95rem;background:var(--surface);color:var(--ink);font-weight:650;cursor:pointer}
+button:hover{border-color:var(--accent);background:var(--surface-2)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px currentColor}
+.app{max-width:1024px;margin:0 auto;padding:clamp(1rem,4vw,2.5rem)}
+header{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:clamp(1.2rem,4vw,2rem);box-shadow:var(--shadow)}
+h1{font-size:clamp(1.7rem,5vw,2.45rem);line-height:1.12;letter-spacing:-.035em;margin:0 0 .55rem}
+.lede{color:var(--muted);margin:0;max-width:65ch}
+.toolbar{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-top:1.5rem}
+label{display:block;font-weight:650}
+input[type=text],input[type=number],textarea{display:block;width:100%;margin-top:.35rem;border:1px solid #7b8795;border-radius:9px;padding:.68rem .75rem;background:var(--surface);color:var(--ink)}
+input[type=text]{max-width:320px}
+textarea{min-height:116px;resize:vertical}
+label small,.hint{display:block;color:var(--muted);font-weight:400;font-size:.9rem;margin-top:.22rem}
+.export-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.primary:hover{background:#103d82;color:#fff}
+.tabs{display:flex;gap:.45rem;margin:1.4rem 0 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{border-radius:10px 10px 0 0;border-bottom:0;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--surface);color:var(--accent);box-shadow:inset 0 3px var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;padding:clamp(1rem,3vw,2rem);box-shadow:var(--shadow)}
+.instruction{font-weight:650;margin:0 0 .3rem}
+.subinstruction{color:var(--muted);margin:0 0 1.2rem}
+.panel-head{display:flex;justify-content:space-between;align-items:start;gap:1rem}
+.panel h2{font-size:1.25rem;margin:0 0 .25rem}
+.filters{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
+.filter-label{font-weight:650;margin-right:.2rem}
+.filter[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.progress-row{display:flex;align-items:center;gap:.8rem;margin:.8rem 0 1.2rem;color:var(--muted);font-size:.94rem}
+progress{width:min(320px,45vw);height:12px;accent-color:var(--accent)}
+.count{font-variant-numeric:tabular-nums}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:clamp(1rem,3vw,1.5rem)}
+.eyebrow{margin:0 0 .45rem;color:var(--accent);font-weight:750;font-size:.88rem;letter-spacing:.04em;text-transform:uppercase}
+.card h3{font-size:clamp(1.25rem,3vw,1.65rem);line-height:1.25;margin:0 0 .3rem}
+.context{margin:0 0 1.25rem;color:var(--muted)}
+.summary-text{font-size:1.04rem;max-width:75ch}
+.edit-area{margin-top:1.2rem}
+.sequence{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:.7rem;margin:1rem 0;padding:1rem;background:var(--surface-2);border:1px solid var(--line);border-radius:12px}
+.sequence-step{display:flex;flex-direction:column;gap:.3rem}
+.sequence-step span{color:var(--muted);font-size:.9rem;font-weight:650}
+.sequence-step strong{font-size:1.05rem}
+.sequence-arrow{align-self:center;font-weight:750;color:var(--accent)}
+.weight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:1rem 0}
+.weight-cell{border:1px solid var(--line);border-radius:10px;padding:.75rem;background:var(--surface-2);min-width:0}
+.weight-cell span{display:block;color:var(--muted);font-size:.85rem}
+.weight-cell strong{overflow-wrap:anywhere}
+.weight-input{max-width:180px}
+.meta{margin:.9rem 0 0;color:var(--muted);font-size:.85rem;overflow-wrap:anywhere}
+.reason{margin-top:1rem}
+.verdicts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
+.verdict.approved{color:var(--good);border-color:var(--good)}
+.verdict.rejected{color:var(--bad);border-color:var(--bad)}
+.verdict.unsure{color:var(--unsure);border-color:var(--unsure)}
+.verdict[aria-pressed="true"].approved{background:var(--good-bg)}
+.verdict[aria-pressed="true"].rejected{background:var(--bad-bg)}
+.verdict[aria-pressed="true"].unsure{background:var(--unsure-bg)}
+.navigation{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem}
+.nav-center{text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.status{min-height:1.5rem;color:var(--muted);font-size:.9rem;margin:.8rem 0 0}
+.self-check{border-left:4px solid var(--good);background:var(--good-bg);color:var(--good);padding:.75rem 1rem;border-radius:6px;margin-top:1.4rem;font-size:.92rem}
+.empty{padding:2rem;text-align:center;border:1px dashed var(--line);border-radius:14px;color:var(--muted)}
+footer{padding:1.3rem .2rem;color:var(--muted);font-size:.9rem}
+kbd{font:600 .85em ui-monospace,monospace;border:1px solid var(--line);border-radius:4px;padding:.1rem .32rem;background:var(--surface-2)}
+@media(max-width:650px){.app{padding:.7rem}.toolbar,.panel-head{align-items:stretch;flex-direction:column}.export-actions button{flex:1}.sequence{grid-template-columns:1fr}.sequence-arrow{transform:rotate(90deg);justify-self:start}.weight-grid{grid-template-columns:1fr 1fr}.navigation button{padding:.55rem}.nav-center{font-size:.85rem}}
+@media(max-width:390px){.weight-grid{grid-template-columns:1fr}.verdicts button{flex:1}.navigation{gap:.4rem}}
+@media(prefers-color-scheme:dark){:root{--bg:#10151d;--surface:#18212d;--surface-2:#202b39;--ink:#edf2f8;--muted:#b7c1ce;--line:#445264;--accent:#8ab4f8;--accent-soft:#233c60;--good:#7fe0a1;--good-bg:#163728;--bad:#ff9ca5;--bad-bg:#46252c;--unsure:#f0ca68;--unsure-bg:#443719;--focus:#9cc1ff;--shadow:0 16px 40px rgba(0,0,0,.24)}input[type=text],input[type=number],textarea{border-color:#718096}.primary{color:#081523}.primary:hover{color:#081523}}
+</style>
+</head>
+<body>
+<script type="application/json" id="source-data">[{"kind":"summary","graph":"cs","id":"x_pattern_recognition","name":"Pattern recognition","context":"Coding Round","proposed":"Recognize repeated structures in coding problems and use them to select an appropriate approach under interview constraints.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"cs","id":"x_bash_scripting","name":"Bash scripting","context":"Linux \u0026 Shell","proposed":"Automate command-line tasks with Bash scripts that combine commands, variables, conditions, and loops.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"cs","id":"x_solid_isp","name":"ISP","context":"SOLID","proposed":"The interface segregation principle favors small focused interfaces so a client need not depend on methods it does not use.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"cs","id":"x_spark_pyspark","name":"Spark/PySpark","context":"Big Data","proposed":"Apache Spark processes large datasets across a cluster, and PySpark provides its Python interface.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"cs","id":"linear_homogeneous_recurrences","name":"Solving linear recurrences with the characteristic equation","context":"Recurrence relations","proposed":"Solve linear homogeneous recurrence relations by finding roots of the associated characteristic equation.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"cs","id":"recursive_descent","name":"Recursive-descent parsing","context":"Top-down parsing","proposed":"Build a parser from grammar procedures and use lookahead or backtracking to choose productions for the input.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"cs","id":"liveness_analysis","name":"Liveness analysis","context":"Optimisation techniques","proposed":"Determine which variables may be used later before being redefined, propagating live-in and live-out sets across control-flow graphs.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"cs","id":"x_merge_k_sorted","name":"Merge K sorted","context":"Heaps","proposed":"Merging K sorted lists combines multiple ordered sequences into one sorted result, often by repeatedly choosing the smallest front item.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"cs","id":"symmetric_crypto_basics","name":"Symmetric encryption: block ciphers and AES at a high level","context":"Cryptography basics","proposed":"Symmetric encryption uses a shared secret key to protect data, with block ciphers such as AES as a common example.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"cs","id":"glove","name":"GloVe","context":"Word vector representations","proposed":"GloVe learns word vectors from global word co-occurrence statistics, representing words with positions in a shared vector space.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"cs","id":"x_generative_models_vaes","name":"VAEs","context":"Generative Models","proposed":"Variational autoencoders learn compressed probabilistic representations and use them to generate or reconstruct data.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"cs","id":"parametric_density_estimation","name":"Parametric density estimation with Gaussians","context":"Pattern classification","proposed":"Estimate a probability density by choosing a Gaussian family and fitting its parameters to observed data.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"cs","id":"higher_order_functions","name":"Higher-order functions: map, filter, fold","context":"Functional programming","proposed":"Higher-order functions take functions as inputs or return them, enabling reusable operations such as map, filter, and fold.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"common","id":"confidence_intervals","name":"Confidence intervals for a normal mean","context":"Statistics","proposed":"Estimate a plausible range for a population mean from sample data when using normal-based inference assumptions.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"common","id":"matrix_of_linear_map","name":"Matrix of a linear transformation","context":"Vector spaces","proposed":"Represent a linear transformation as a matrix after choosing bases for its input and output spaces.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"common","id":"c_pointer_basics","name":"Address-of and dereference operators, pointer declaration","context":"Pointers","proposed":"Declare C pointers, use the address operator to obtain an address, and dereference pointers to access stored values.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"common","id":"beta_gamma","name":"Beta and gamma distributions","context":"Continuous distributions","proposed":"Recognize beta distributions on bounded probabilities and gamma distributions on positive-valued quantities.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"common","id":"c_array_of_pointers","name":"Arrays of pointers and pointers to pointers","context":"2D arrays with pointers","proposed":"Work with arrays of pointers and pointers to pointers to represent collections of addresses in C.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"common","id":"heap_sort","name":"Heap sort","context":"Sorting","proposed":"Build a max heap and repeatedly extract its largest element to sort an array in place with O(n log n) time.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"common","id":"postorder_traversal","name":"Postorder traversal","context":"Traversals","proposed":"Traverse a tree by visiting left and right subtrees before the node, useful for expression evaluation and deletion.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"founder","id":"fnd_shipping_fast","name":"Shipping fast","context":"A first version","proposed":"Release a useful, limited version early so real users can reveal problems and priorities before more work is invested.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"founder","id":"fnd_pain_vs_nice_to_have","name":"Pain vs nice-to-have","context":"Framing a problem","proposed":"Distinguish a frequent, costly customer problem from a preference that is pleasant but not important enough to address first.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"founder","id":"fnd_willingness_to_pay","name":"Willingness to pay","context":"Pricing tests","proposed":"Estimate how much customers value a product enough to pay, using interviews, experiments, or observed purchase behavior.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"founder","id":"fnd_recruiting_interviewees","name":"Recruiting interviewees","context":"Customer interviews","proposed":"Find and invite people whose recent experiences match the customer group being studied, while avoiding only familiar contacts.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"founder","id":"fnd_channel_selection","name":"Channel selection","context":"Getting users","proposed":"Compare ways to reach target users by fit, cost, effort, and the evidence each channel can produce.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"design","id":"des_information_architecture","name":"Information architecture","context":"Wireframing","proposed":"Organize content, labels, and navigation so people can find information and understand how sections relate.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"design","id":"des_a_case_study_storytelling","name":"Storytelling","context":"A case study","proposed":"Arrange case study details into a coherent narrative that makes the design challenge, decisions, and outcome easy to follow.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"design","id":"des_conversation_design","name":"Conversation design","context":"Agent experience","proposed":"Shape the turns, prompts, and responses in a conversational interface so people can complete tasks and understand what happens.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"design","id":"des_developer_handoff","name":"Developer handoff","context":"Working in a design tool","proposed":"Prepare design files and specifications so developers can understand assets, states, measurements, and intended interface behavior.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"summary","graph":"design","id":"des_semantic_colours","name":"Semantic colours","context":"Colour and contrast","proposed":"Assign colors consistent meanings, such as success or warning, and apply them consistently across interface states.","required_skill_id":"","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"first_law_closed_energy_balance","name":"Energy balance for a closed system","context":"MEX12","proposed":"Heat and boundary work as energy in transit","required_skill_id":"heat_boundary_work","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"function_generation_synthesis","name":"Function generation: linkage that maps input angle to output angle","context":"MEX17","proposed":"Links, lower and higher kinematic pairs","required_skill_id":"kinematic_pair_types","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"technical_draft_revision","name":"Writing and revising drafts","context":"MEX35","proposed":"Editing for grammar, style and accuracy","required_skill_id":"technical_grammar_style_editing","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"artificial_neuron_network","name":"Artificial neurons and multi-layer neural networks","context":"MEX22","proposed":"Supervised learning: classification and regression tasks","required_skill_id":"supervised_learning_tasks","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"plane_stress_plane_strain","name":"Plane stress and plane strain problems","context":"MEX19","proposed":"Cauchy stress tensor and its symmetry","required_skill_id":"stress_tensor_cauchy","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"point_defects_vacancies_interstitials","name":"Vacancies, interstitial and substitutional point defects","context":"MEX14","proposed":"Ionic, covalent and metallic bonds in solids","required_skill_id":"bond_types_metallic_bonding","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"ci_combustion_stages","name":"Stages of CI engine combustion","context":"MEX49","proposed":"Classifying engines: SI and CI, two-stroke and four-stroke","required_skill_id":"ic_engine_classification","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"sheet_bending_deep_drawing_spinning","name":"Bending, deep drawing and spinning of sheet","context":"MEX24","proposed":"Plastic deformation and flow stress of metals","required_skill_id":"plastic_deformation_flow_stress","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"failure_report_standards","name":"Writing a standardised failure analysis report","context":"MEX52","proposed":"Setting objectives and collecting background data for an analysis","required_skill_id":"failure_analysis_objectives_background","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"fluid_coupling_torque_converter","name":"Fluid couplings and torque converters: slip and torque multiplication","context":"MEX53","proposed":"Classifying hydraulic machines as turbines or pumps","required_skill_id":"hydraulic_machine_classification","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"system_reliability_models","name":"Series and parallel system reliability models","context":"MEX34","proposed":"Reliability, availability, MTBF and MTTR from failure and repair times","required_skill_id":"reliability_availability_mtbf","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"fem_weak_and_bilinear_forms","name":"Weak formulation of a differential equation with linear and bilinear forms","context":"MEX45","proposed":"Second-order differential equations in one dimension","required_skill_id":"fem_second_order_1d_bvp","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"fem_solid_model_creation","name":"Creating a solid model for analysis","context":"MEX25","proposed":"2D and 3D geometric transformation matrices","required_skill_id":"cad_2d_3d_transformations","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"aero_drag_coefficient_frontal_area","name":"Drag coefficient and frontal area of a vehicle","context":"MEX42","proposed":"Aerodynamic drag force from the airflow around the body","required_skill_id":"aero_drag_force","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"pascal_pressure_variation","name":"Pascal\u0027s law and pressure variation with depth","context":"MEX13","proposed":"Density, specific weight and specific gravity","required_skill_id":"fluid_density_specific_weight","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"cfd_boundary_conditions_flow","name":"Boundary conditions for flow problems: wall, inlet, outlet and symmetry","context":"MEX40","proposed":"Navier-Stokes equations for Newtonian viscous flow","required_skill_id":"navier_stokes_newtonian_flow","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"molecular_diffusion_mechanism","name":"Molecular diffusion in gases and liquids","context":"MEX18","proposed":"Binary mixtures: mass and mole fractions of two species","required_skill_id":"binary_species_composition","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"epitaxial_growth_thin_layers","name":"Epitaxial growth of thin crystalline layers","context":"MEX50","proposed":"Definition and need for micro-manufacturing","required_skill_id":"micro_manufacturing_definition_need","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"max_strain_criterion_lamina","name":"Maximum strain criterion for a lamina","context":"MEX47","proposed":"Indicial notation and stress-strain relations for orthotropic and anisotropic materials","required_skill_id":"orthotropic_stress_strain_indicial","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"engine_combustion_injection","name":"Combustion and fuel-air injection in SI and CI engines","context":"MEX31","proposed":"Classifying engines: SI and CI, two-stroke and four-stroke","required_skill_id":"ic_engine_classification","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"measurement_standards_traceability","name":"Measurement standards and traceability","context":"MEX20","proposed":"Accuracy and precision of an instrument","required_skill_id":"static_accuracy_precision","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"plant_cost_of_generation","name":"Fixed and running costs and the cost per unit of electricity","context":"MEX44","proposed":"Load factor, capacity factor and demand factor of a plant","required_skill_id":"load_capacity_factors","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"nyquist_stability_criterion","name":"Nyquist stability criterion and encirclement counting","context":"MEX32","proposed":"Block diagram and signal flow representation of feedback systems","required_skill_id":"block_diagram_signal_flow","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"system_internal_external_forces","name":"Internal and external forces on a system of particles","context":"MEX05","proposed":"Newton\u0027s second law: force, mass and acceleration of a particle","required_skill_id":"particle_newton_second_law","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"csg_boolean_operations","name":"Constructive solid geometry trees and Boolean operations","context":"MEX43","proposed":"Wireframe, surface and solid geometric models","required_skill_id":"geometric_model_types","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"transfer_lines_buffer_storage","name":"Automated transfer lines with and without buffer storage","context":"MEX62","proposed":"Automation strategies: specialisation, combination and integration of operations","required_skill_id":"automation_strategies_integration","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"stirling_cryocooler","name":"Stirling cryocooler cycle","context":"MEX46","proposed":"Cryocooler classification, basics and applications","required_skill_id":"cryocooler_classification_applications","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"orthogonal_cutting_chip_formation","name":"Orthogonal cutting and the mechanism of chip formation","context":"MEX33","proposed":"Cutting tool materials and their properties","required_skill_id":"cutting_tool_materials","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"notch_bend_flexure_behaviour","name":"Notch sensitivity and flexural strength in bend tests","context":"MEX48","proposed":"Elastic and plastic deformation under load","required_skill_id":"elastic_plastic_deformation","verdict":"","reviewer_handle":"","reason":""},{"kind":"prerequisite","graph":"me","id":"lubricant_additives","name":"Anti-wear, extreme-pressure and friction-modifier additives","context":"MEX39","proposed":"Types and key properties of lubricants","required_skill_id":"lubricant_types_properties","verdict":"","reviewer_handle":"","reason":""}]</script>
+<script type="application/json" id="weight-data">[
+ {"goal":"MS","goal_id":"goal_ms","skill":"area_volume_applications","graph":"cs","weight":1.0},
+ {"goal":"MS","goal_id":"goal_ms","skill":"linear_systems","graph":"cs","weight":1.0},
+ {"goal":"MS","goal_id":"goal_ms","skill":"reading_comprehension","graph":"cs","weight":1.0},
+ {"goal":"MS","goal_id":"goal_ms","skill":"statement_of_purpose","graph":"cs","weight":1.0},
+ {"goal":"MS","goal_id":"goal_ms","skill":"summarisation_precis","graph":"cs","weight":1.0},
+ {"goal":"MS","goal_id":"goal_ms","skill":"x_data_interpretation","graph":"cs","weight":1.0},
+ {"goal":"MS","goal_id":"goal_ms","skill":"x_fractions_and_percentages","graph":"cs","weight":1.0},
+ {"goal":"MS","goal_id":"goal_ms","skill":"x_number_sequence_patterns","graph":"cs","weight":1.0},
+ {"goal":"MS","goal_id":"goal_ms","skill":"x_numerical_aptitude","graph":"cs","weight":1.0},
+ {"goal":"UPSC","goal_id":"goal_upsc","skill":"balanced_surplus_deficit_budget","graph":"econ","weight":1.0},
+ {"goal":"UPSC","goal_id":"goal_upsc","skill":"carbon_pricing_global_warming","graph":"econ","weight":1.0},
+ {"goal":"UPSC","goal_id":"goal_upsc","skill":"direct_indirect_taxes","graph":"econ","weight":1.0},
+ {"goal":"UPSC","goal_id":"goal_upsc","skill":"emissions_cap_permit_price","graph":"econ","weight":1.0},
+ {"goal":"UPSC","goal_id":"goal_upsc","skill":"government_unitary_federal","graph":"econ","weight":1.0},
+ {"goal":"UPSC","goal_id":"goal_upsc","skill":"national_local_public_goods","graph":"econ","weight":1.0},
+ {"goal":"UPSC","goal_id":"goal_upsc","skill":"reading_comprehension","graph":"common","weight":1.0},
+ {"goal":"UPSC","goal_id":"goal_upsc","skill":"social_private_costs_benefits","graph":"econ","weight":1.0},
+ {"goal":"UPSC","goal_id":"goal_upsc","skill":"summarisation_precis","graph":"common","weight":1.0},
+ {"goal":"UPSC","goal_id":"goal_upsc","skill":"unconditional_conditional_grants","graph":"econ","weight":1.0},
+ {"goal":"UPSC","goal_id":"goal_upsc","skill":"x_analytical_reasoning","graph":"cs","weight":1.0},
+ {"goal":"UPSC","goal_id":"goal_upsc","skill":"x_data_interpretation","graph":"cs","weight":1.0},
+ {"goal":"UPSC","goal_id":"goal_upsc","skill":"x_fractions_and_percentages","graph":"cs","weight":1.0},
+ {"goal":"UPSC","goal_id":"goal_upsc","skill":"x_numerical_aptitude","graph":"cs","weight":1.0},
+ {"goal":"UPSC","goal_id":"goal_upsc","skill":"x_speed_arithmetic","graph":"cs","weight":1.0},
+ {"goal":"Quant","goal_id":"","skill":"linear_systems","graph":"cs","weight":0.4}
+]</script>
+<div class="app">
+<header>
+<h1>T126 proposal review</h1>
+<p class="lede">Review proposed summaries, learning prerequisites, and goal weights. Your decisions stay in this browser until you export them.</p>
+<div class="toolbar">
+<label for="reviewer">Reviewer handle
+<input id="reviewer" type="text" autocomplete="nickname" maxlength="80" placeholder="@handle">
+<small>Use a handle only. Do not enter a real name.</small>
+</label>
+<div class="export-actions" aria-label="Export decisions">
+<button class="primary" id="export-json" type="button">Export JSON</button>
+<button id="export-csv" type="button">Export CSV</button>
+</div>
+</div>
+<p class="status" id="save-status" role="status" aria-live="polite"></p>
+</header>
+<nav class="tabs" role="tablist" aria-label="Review categories">
+<button class="tab" id="tab-summaries" role="tab" aria-selected="true" aria-controls="review-panel" data-tab="summaries">Summaries (30)</button>
+<button class="tab" id="tab-prerequisites" role="tab" aria-selected="false" aria-controls="review-panel" data-tab="prerequisites" tabindex="-1">ME prerequisites (30)</button>
+<button class="tab" id="tab-weights" role="tab" aria-selected="false" aria-controls="review-panel" data-tab="weights" tabindex="-1">Goal weights (25)</button>
+</nav>
+<main class="panel" id="review-panel" role="tabpanel" aria-labelledby="tab-summaries" tabindex="0">
+<p class="instruction">Read the item. Approve, Reject, choose Not sure, or edit the suggestion. Your work saves in this browser automatically.</p>
+<p class="subinstruction">Use <kbd>A</kbd> approve, <kbd>R</kbd> reject, <kbd>S</kbd> not sure, or the arrow keys to move. When editing a text or number field, arrow keys edit the field.</p>
+<div class="panel-head"><div><h2 id="section-title">Summaries</h2><p class="hint" id="section-hint">Review the proposed wording.</p></div></div>
+<div class="filters" role="group" aria-label="Filter items">
+<span class="filter-label">Show:</span>
+<button class="filter" data-filter="all" aria-pressed="true" type="button">All</button>
+<button class="filter" data-filter="todo" aria-pressed="false" type="button">Not done</button>
+<button class="filter" data-filter="rejected" aria-pressed="false" type="button">Rejected</button>
+</div>
+<div class="progress-row"><span id="progress-text" class="count">0 of 30 done</span><progress id="progress" value="0" max="30" aria-label="Review progress"></progress></div>
+<div id="card" aria-live="polite" aria-atomic="true"></div>
+<div class="navigation">
+<button type="button" id="previous">Previous</button>
+<span class="nav-center" id="item-position">Item 1 of 30</span>
+<button type="button" id="next">Next</button>
+</div>
+<p class="status" id="filter-status" role="status" aria-live="polite"></p>
+<p class="self-check" id="self-check" role="status"></p>
+</main>
+<footer>Approved items are not submitted automatically. Export both files and return them to the coordinator.</footer>
+</div>
+<script>
+(() => {
+"use strict";
+const SOURCE = JSON.parse(document.getElementById("source-data").textContent);
+const WEIGHTS = JSON.parse(document.getElementById("weight-data").textContent);
+const KEY = "t126-review-decisions-v1";
+const verdicts = ["approved","rejected","unsure"];
+const tabNames = {summaries:"Summaries",prerequisites:"ME prerequisites",weights:"Goal weights"};
+const sourceKind = item => item.kind === "summary" ? "summaries" : "prerequisites";
+const itemKey = item => item.kind === "weight" ? "weight:" + item.goal_id + ":" + item.skill : item.kind + ":" + item.graph + ":" + item.id;
+const allData = {
+ summaries: SOURCE.filter(item => item.kind === "summary"),
+ prerequisites: SOURCE.filter(item => item.kind === "prerequisite"),
+ weights: WEIGHTS.map(item => ({...item,kind:"weight",id:item.skill}))
+};
+const state = {handle:"",items:{}};
+let storageOK = true;
+let activeTab = "summaries";
+let filterBy = "all";
+let index = 0;
+const $ = selector => document.querySelector(selector);
+const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+function entry(item) {
+ const key = itemKey(item);
+ if (!state.items[key]) state.items[key] = {};
+ return state.items[key];
+}
+function loadState() {
+ try {
+  const saved = localStorage.getItem(KEY);
+  if (!saved) return;
+  const parsed = JSON.parse(saved);
+  if (parsed && parsed.items && typeof parsed.items === "object") {
+   state.handle = typeof parsed.handle === "string" ? parsed.handle : "";
+   state.items = parsed.items;
+  }
+ } catch (_) { storageOK = false; }
+}
+function saveState() {
+ try {
+  state.handle = $("#reviewer").value;
+  localStorage.setItem(KEY, JSON.stringify({handle:state.handle,items:state.items}));
+  $("#save-status").textContent = "Saved automatically in this browser.";
+ } catch (_) {
+  storageOK = false;
+  $("#save-status").textContent = "Browser storage is unavailable. Your changes will stay in this tab; export before closing.";
+ }
+}
+function filteredItems(tab=activeTab) {
+ return allData[tab].filter(item => {
+  const verdict = entry(item).verdict || "";
+  if (filterBy === "todo") return !verdict;
+  if (filterBy === "rejected") return verdict === "rejected";
+  return true;
+ });
+}
+function updateProgress() {
+ const list = allData[activeTab];
+ const done = list.filter(item => verdicts.includes(entry(item).verdict)).length;
+ $("#progress-text").textContent = done + " of " + list.length + " done";
+ $("#progress").max = list.length;
+ $("#progress").value = done;
+ $("#progress").setAttribute("aria-label", tabNames[activeTab] + ": " + done + " of " + list.length + " done");
+}
+function setTab(tab) {
+ activeTab = tab;
+ index = 0;
+ filterBy = "all";
+ document.querySelectorAll(".tab").forEach(button => {
+  const selected = button.dataset.tab === tab;
+  button.setAttribute("aria-selected", String(selected));
+  button.tabIndex = selected ? 0 : -1;
+ });
+ $("#review-panel").setAttribute("aria-labelledby", "tab-" + tab);
+ $("#section-title").textContent = tabNames[tab];
+ $("#section-hint").textContent = tab === "summaries" ? "Review the proposed wording." : tab === "prerequisites" ? "Check whether the first topic should come before the second." : "Review the suggested importance score for each skill.";
+ document.querySelectorAll(".filter").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === "all")));
+ render();
+}
+function setVerdict(value) {
+ const items = filteredItems();
+ if (!items.length) return;
+ entry(items[index]).verdict = value;
+ saveState();
+ renderVerdictState(items[index]);
+ updateProgress();
+ renderPosition();
+}
+function renderVerdictState(item) {
+ const value = entry(item).verdict || "";
+ document.querySelectorAll(".verdict").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.verdict === value)));
+ const chosen = value ? "Current choice: " + (value === "unsure" ? "Not sure" : value) + "." : "No choice made yet.";
+ const node = $("#chosen-status");
+ if (node) node.textContent = chosen;
+}
+function updateEdited(item,value) {
+ const record = entry(item);
+ if (item.kind === "weight") {
+  const num = Number(value);
+  if (value !== "" && Number.isFinite(num) && num >= 0 && num <= 1) record.editedWeight = num;
+ } else {
+  record.edited = value;
+ }
+ saveState();
+}
+function renderCard() {
+ const items = filteredItems();
+ const card = $("#card");
+ if (!items.length) {
+  card.innerHTML = '<div class="empty"><strong>No items match this filter.</strong><p>Choose another filter or review more items.</p></div>';
+  $("#previous").disabled = true;
+  $("#next").disabled = true;
+  $("#item-position").textContent = "0 matching items";
+  $("#filter-status").textContent = "Showing 0 of " + allData[activeTab].length + " items.";
+  return;
+ }
+ index = Math.max(0,Math.min(index,items.length-1));
+ const item = items[index];
+ const rec = entry(item);
+ const verdict = rec.verdict || "";
+ const reason = rec.reason || "";
+ $("#previous").disabled = index === 0;
+ $("#next").disabled = index === items.length-1;
+ $("#filter-status").textContent = filterBy === "all" ? "" : "Showing " + items.length + " of " + allData[activeTab].length + " items.";
+ if (item.kind === "summary") {
+  card.innerHTML = '<article class="card"><p class="eyebrow">Proposed summary · ' + esc(item.graph) + '</p><h3 id="item-title" tabindex="-1">' + esc(item.name) + '</h3><p class="context">' + esc(item.context) + '</p><p class="summary-text">' + esc(item.proposed) + '</p><div class="edit-area"><label for="edit-text">Edit the proposed wording<small>Make a change only if you want to suggest different wording.</small></label><textarea id="edit-text">' + esc(rec.edited ?? item.proposed) + '</textarea></div><p class="meta">Item reference: ' + esc(item.id) + '</p>' + reasonMarkup(reason) + verdictMarkup(verdict) + '</article>';
+ } else if (item.kind === "prerequisite") {
+  card.innerHTML = '<article class="card"><p class="eyebrow">Suggested learning order · ME · ' + esc(item.context) + '</p><h3 id="item-title" tabindex="-1">Check this learning order</h3><div class="sequence"><div class="sequence-step"><span>First, learn</span><strong>' + esc(item.proposed) + '</strong></div><span class="sequence-arrow" aria-hidden="true">Then</span><div class="sequence-step"><span>Next, learn</span><strong>' + esc(item.name) + '</strong></div></div><p class="summary-text">' + esc(item.proposed) + ' must be learned before ' + esc(item.name) + '.</p><p class="meta">Item reference: ' + esc(item.id) + ' · First topic id: ' + esc(item.required_skill_id) + '</p>' + reasonMarkup(reason) + verdictMarkup(verdict) + '</article>';
+ } else {
+  const current = item.weight;
+  const edited = rec.editedWeight ?? current;
+  card.innerHTML = '<article class="card"><p class="eyebrow">Suggested goal weight · ' + esc(item.goal) + '</p><h3 id="item-title" tabindex="-1">' + esc(item.skill) + '</h3><div class="weight-grid"><div class="weight-cell"><span>Goal</span><strong>' + esc(item.goal) + '</strong></div><div class="weight-cell"><span>Graph</span><strong>' + esc(item.graph) + '</strong></div><div class="weight-cell"><span>Current suggested weight</span><strong>' + esc(current.toFixed(1)) + '</strong></div></div><label for="weight-input">Edit the weight<small>Enter a number from 0 to 1.</small></label><input class="weight-input" id="weight-input" type="number" inputmode="decimal" min="0" max="1" step="0.01" value="' + esc(edited) + '"><p class="meta">Goal reference: ' + esc(item.goal_id || item.goal) + ' · Skill id: ' + esc(item.skill) + '</p>' + reasonMarkup(reason) + verdictMarkup(verdict) + '</article>';
+ }
+ const text = $("#edit-text");
+ if (text) text.addEventListener("input",() => updateEdited(item,text.value));
+ const number = $("#weight-input");
+ if (number) number.addEventListener("input",() => {
+  if (number.value === "" || number.checkValidity()) updateEdited(item,number.value);
+  else $("#save-status").textContent = "Choose a weight from 0 to 1.";
+ });
+ const reasonField = $("#reason-input");
+ if (reasonField) reasonField.addEventListener("input",() => {entry(item).reason = reasonField.value;saveState();});
+ card.querySelectorAll(".verdict").forEach(button => button.addEventListener("click",() => setVerdict(button.dataset.verdict)));
+ renderVerdictState(item);
+ renderPosition();
+}
+function reasonMarkup(reason) {
+ return '<div class="reason"><label for="reason-input">Optional reason<small>Explain your choice if it would help.</small></label><textarea id="reason-input" rows="3">' + esc(reason) + '</textarea></div>';
+}
+function verdictMarkup(value) {
+ const labels = {approved:"Approve",rejected:"Reject",unsure:"Not sure"};
+ return '<div class="verdicts" role="group" aria-label="Choose a decision">' + verdicts.map(v => '<button type="button" class="verdict ' + v + '" data-verdict="' + v + '" aria-pressed="' + String(value === v) + '">' + labels[v] + '</button>').join("") + '</div><p class="status" id="chosen-status" aria-live="polite">' + (value ? "Current choice: " + (value === "unsure" ? "Not sure" : value) + "." : "No choice made yet.") + '</p>';
+}
+function renderPosition() {
+ const items = filteredItems();
+ $("#item-position").textContent = items.length ? "Item " + (index+1) + " of " + items.length + (filterBy === "all" ? "" : " matching") : "0 matching items";
+}
+function render() {
+ updateProgress();
+ renderCard();
+}
+function move(delta) {
+ const items = filteredItems();
+ if (!items.length) return;
+ index = Math.max(0,Math.min(items.length-1,index+delta));
+ renderCard();
+ const title = $("#item-title");
+ if (title) title.focus({preventScroll:true});
+}
+function setFilter(value) {
+ filterBy = value;
+ index = 0;
+ document.querySelectorAll(".filter").forEach(button => button.setAttribute("aria-pressed",String(button.dataset.filter === value)));
+ render();
+}
+function csvCell(value) {
+ const text = String(value ?? "");
+ return '"' + text.replace(/"/g,'""') + '"';
+}
+function csvString(rows) {
+ return rows.map(row => row.map(csvCell).join(",")).join("\r\n");
+}
+const columns = ["kind","graph","id","name","context","proposed","required_skill_id","verdict","reviewer_handle","reason","edited","goal","current_weight","edited_weight"];
+function decisions() {
+ const rows = [];
+ for (const item of SOURCE) {
+  const rec = entry(item);
+  rows.push({...item,verdict:rec.verdict || "",reviewer_handle:state.handle,reason:rec.reason || "",edited:item.kind === "summary" && rec.edited !== item.proposed ? (rec.edited ?? "") : "",goal:"",current_weight:"",edited_weight:""});
+ }
+ for (const item of allData.weights) {
+  const rec = entry(item);
+  const edited = rec.editedWeight ?? item.weight;
+  rows.push({kind:"weight",graph:item.graph,id:item.skill,name:item.skill,context:item.goal_id || item.goal,proposed:String(item.weight),required_skill_id:item.goal_id,verdict:rec.verdict || "",reviewer_handle:state.handle,reason:rec.reason || "",edited:String(edited),goal:item.goal,current_weight:String(item.weight),edited_weight:String(edited)});
+ }
+ return rows;
+}
+function exportObject() {
+ return {format:"T126-review-decisions-v1",reviewer_handle:state.handle,decisions:decisions()};
+}
+function parseCsv(text) {
+ const rows=[];let row=[];let value="";let quoted=false;
+ for(let i=0;i<text.length;i++){
+  const char=text[i];
+  if(quoted){
+   if(char === '"' && text[i+1] === '"'){value+='"';i++;}
+   else if(char === '"') quoted=false;
+   else value+=char;
+  }else if(char === '"') quoted=true;
+  else if(char === ","){row.push(value);value="";}
+  else if(char === "\n"){row.push(value.replace(/\r$/,""));rows.push(row);row=[];value="";}
+  else value+=char;
+ }
+ if(value.length || row.length){row.push(value.replace(/\r$/,""));rows.push(row);}
+ return rows;
+}
+function download(filename,mime,text) {
+ const blob = new Blob([text],{type:mime});
+ const url = URL.createObjectURL(blob);
+ const link = document.createElement("a");
+ link.href = url;link.download = filename;link.style.display = "none";
+ document.body.appendChild(link);link.click();link.remove();
+ setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+function exportJson() {
+ download("T126-review-decisions.json","application/json;charset=utf-8",JSON.stringify(exportObject(),null,2));
+}
+function exportCsv() {
+ download("T126-review-decisions.csv","text/csv;charset=utf-8","\uFEFF" + csvString([columns,...decisions().map(row => columns.map(column => row[column] ?? ""))]));
+}
+function selfCheck() {
+ const counts = {summaries:allData.summaries.length,prerequisites:allData.prerequisites.length,weights:allData.weights.length};
+ if(counts.summaries !== 30 || counts.prerequisites !== 30 || counts.weights !== 25) throw new Error("Unexpected item counts: " + JSON.stringify(counts));
+ const jsonRoundTrip = JSON.parse(JSON.stringify(exportObject()));
+ if(jsonRoundTrip.decisions.length !== 85 || JSON.stringify(jsonRoundTrip.decisions) !== JSON.stringify(decisions())) throw new Error("JSON export did not round-trip all 85 items.");
+ const rows = parseCsv(csvString([columns,...decisions().map(row => columns.map(column => row[column] ?? ""))]));
+ if(rows.length !== 86 || rows[0].length !== columns.length || rows.slice(1).some(row => row.length !== columns.length)) throw new Error("CSV export did not round-trip.");
+ const expectedRows = decisions().map(row => columns.map(column => String(row[column] ?? "")));
+ if(JSON.stringify(rows.slice(1)) !== JSON.stringify(expectedRows)) throw new Error("CSV export values did not round-trip.");
+ $("#self-check").textContent = "Self-check passed: 30 summaries, 30 ME prerequisites, and 25 goal weights; JSON and CSV exports round-trip all 85 items.";
+}
+function init() {
+ loadState();
+ $("#reviewer").value = state.handle;
+ $("#reviewer").addEventListener("input",saveState);
+ document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click",() => setTab(button.dataset.tab));
+  button.addEventListener("keydown",event => {
+   if(event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+   event.preventDefault();
+   event.stopPropagation();
+   const tabs = [...document.querySelectorAll(".tab")];
+   const nextIndex = (tabs.indexOf(button) + (event.key === "ArrowRight" ? 1 : tabs.length-1)) % tabs.length;
+   tabs[nextIndex].focus();tabs[nextIndex].click();
+  });
+ });
+ document.querySelectorAll(".filter").forEach(button => button.addEventListener("click",() => setFilter(button.dataset.filter)));
+ $("#previous").addEventListener("click",() => move(-1));
+ $("#next").addEventListener("click",() => move(1));
+ $("#export-json").addEventListener("click",exportJson);
+ $("#export-csv").addEventListener("click",exportCsv);
+ document.addEventListener("keydown",event => {
+  if(event.altKey || event.ctrlKey || event.metaKey) return;
+  const tag = event.target && event.target.tagName;
+  if(["INPUT","TEXTAREA","SELECT"].includes(tag)) return;
+  if(event.key === "ArrowRight"){event.preventDefault();move(1);return;}
+  if(event.key === "ArrowLeft"){event.preventDefault();move(-1);return;}
+  const key = event.key.toLowerCase();
+  if(key === "a"){event.preventDefault();setVerdict("approved");}
+  if(key === "r"){event.preventDefault();setVerdict("rejected");}
+  if(key === "s"){event.preventDefault();setVerdict("unsure");}
+ });
+ render();
+ try { selfCheck(); }
+ catch(error) { $("#self-check").textContent = "Self-check failed: " + error.message; $("#self-check").style.borderColor = "var(--bad)"; }
+ if(!storageOK) $("#save-status").textContent = "Browser storage is unavailable. Changes remain in this tab; export before closing.";
+}
+init();
+})();
+</script>
+</body>
+</html>

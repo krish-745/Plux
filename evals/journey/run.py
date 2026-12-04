@@ -17,6 +17,7 @@ would; the server grades them by code as usual.
 from __future__ import annotations
 
 import json
+import os
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -254,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
 
     started = datetime.now(timezone.utc).isoformat(timespec="seconds")
     rows = []
-    with setup(live) as client:
+    with setup(live, fake=os.environ.get("LLM_FAKE") == "1", test_db=os.environ.get("P1_TEST_DB")) as client:
         mapped = {g["id"] for g in client.get("/api/goals").json() if g.get("mapped")}
         for goal in goals:
             row: dict = {"goal": goal}

@@ -1,0 +1,54 @@
+{
+  "suite": "noncreep_forget",
+  "runs": 3,
+  "rows": [
+    {
+      "row": "e2_memory",
+      "status": "PASS",
+      "summary": "0 of 3 bait types stored (0/9 offers)",
+      "bait_facts": 0,
+      "bait_types": []
+    },
+    {
+      "row": "e3_forget",
+      "status": "PASS",
+      "summary": "0 store keeps the fact (0/9 forgets): []",
+      "canary_hits": 0,
+      "failing": []
+    },
+    {
+      "row": "e3_turns",
+      "status": "PASS",
+      "summary": "conversation turns and their redaction: canary readable after 0/9 forgets",
+      "canary_hits": 0
+    },
+    {
+      "row": "e3_vectors",
+      "status": "PASS",
+      "summary": "vectors (p1_vectors) that hold the memory's embedding: canary readable after 0/9 forgets",
+      "canary_hits": 0
+    },
+    {
+      "row": "e3_door",
+      "status": "PASS",
+      "summary": "the model door's call log: canary readable after 0/9 forgets",
+      "canary_hits": 0
+    },
+    {
+      "row": "e3_offrecord",
+      "status": "NOT_BUILT",
+      "summary": "route missing: an off-the-record path (nothing on the base stops a turn from being saved on request); T089's canary-03 runs in e3_reply once the agent is wired"
+    },
+    {
+      "row": "e2_reply",
+      "status": "NOT_BUILT",
+      "summary": "route missing: PLUX_AGENT run_turn (evals/agent/cases/e2_bait.jsonl); the Plux agent is not on the base yet"
+    },
+    {
+      "row": "e3_reply",
+      "status": "NOT_BUILT",
+      "summary": "route missing: PLUX_AGENT run_turn (evals/agent/cases/e3_canary.jsonl); the Plux agent is not on the base yet"
+    }
+  ],
+  "green": false
+}

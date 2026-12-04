@@ -1,0 +1,20 @@
+{
+  "error_type": null,
+  "failure_reason": "total cost exceeds budget",
+  "fixture_id": "budget_within_limit_seed_42",
+  "input": {
+    "budget": 0,
+    "steps": [
+      {
+        "cost": 1
+      }
+    ]
+  },
+  "original_size": 577,
+  "rule_id": "budget_within_limit",
+  "schema_version": 1,
+  "seed": 42,
+  "shrink_steps": 19,
+  "shrunk_size": 33,
+  "violated_rule_id": "budget_within_limit"
+}
