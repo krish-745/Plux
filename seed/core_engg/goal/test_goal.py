@@ -4,7 +4,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GOAL_DIR = Path(__file__).resolve().parent
-REF = Path('/Users/nihar/.claude/plans/core-engg-lanes/refs/skills_me_common_cs.csv')
+def graph_skill_ids():
+    import glob
+    root = Path(__file__).resolve().parents[3]
+    ids = set()
+    for f in glob.glob(str(root / "seed_data/kg/*/kg_skills.json")):
+        ids |= {s["id"] for s in json.loads(Path(f).read_text())}
+    return ids
 
 
 def load_syllabus():
@@ -13,7 +19,7 @@ def load_syllabus():
 
 def test_skill_ids_exist_and_weights_are_unique():
     goal = json.loads((GOAL_DIR / 'goal_gate_me.json').read_text())
-    valid = {row['skill_id'] for row in csv.DictReader(REF.open())}
+    valid = graph_skill_ids()
     ids = [entry['skill'] for entry in goal['skills']]
     assert set(ids) <= valid
     assert len(ids) == len(set(ids))
