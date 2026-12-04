@@ -721,6 +721,33 @@
    "verdicts": "evals/labels/figures_r5/matches.jsonl",
    "images_dir": "evals/labels/figures_r5/crops",
    "note_placeholder": "What's wrong with it (optional)."
+  },
+  {
+   "id": "g-edge-t258",
+   "title": "G-EDGE sample for T126 (T258, 200)",
+   "task": "T258 / T126",
+   "kind": "edge_sheet",
+   "ref": "origin/main",
+   "path": "ops/handoffs/2026-12-05-tech-1-t126-g-edge-sample.csv",
+   "question": "To learn the first topic, does a student really need the second topic first? (45 of 50 per programme must be sensible.)",
+   "choices": [
+    {
+     "value": "y",
+     "text": "Sensible",
+     "key": "1"
+    },
+    {
+     "value": "n",
+     "text": "Not sensible",
+     "key": "2"
+    },
+    {
+     "value": "unsure",
+     "text": "Unsure",
+     "key": "3"
+    }
+   ],
+   "group": "T258 · tech-pm only"
   }
  ]
 }

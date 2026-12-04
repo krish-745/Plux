@@ -307,5 +307,19 @@ def t126_items(repo: Path, entry: dict) -> list[dict]:
     return items
 
 
-LOADERS = {"t126": t126_items, "figures": figures, "dated": dated_rows, "studio": studio_assets, "repairs": key_repairs, "answer_keys": answer_keys,
+def edge_sheet_items(repo: Path, entry: dict) -> list[dict]:
+    import csv, io
+    sha = resolve(repo, entry["ref"])
+    rows = csv.DictReader(io.StringIO(show(repo, sha, entry["path"]).lstrip("﻿")))
+    items = []
+    for r in rows:
+        view = record(f"To learn \"{r['source_name']}\", do you need \"{r['required_name']}\" first?",
+                      [("Topic to learn", r["source_name"]), ("About it", r["source_summary"]),
+                       ("Needed first?", r["required_name"]), ("About it", r["required_summary"])],
+                      badges=[r["programme"], "prerequisite link"])
+        items.append({"key": f"{r['programme']}|{r['edge_id']}", "type": "edge", "view": view})
+    return items
+
+
+LOADERS = {"edge_sheet": edge_sheet_items, "t126": t126_items, "figures": figures, "dated": dated_rows, "studio": studio_assets, "repairs": key_repairs, "answer_keys": answer_keys,
            "blocked": blocked}
