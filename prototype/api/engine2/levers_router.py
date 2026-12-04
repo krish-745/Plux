@@ -47,7 +47,17 @@ def refusal_response(body: dict) -> JSONResponse:
     return JSONResponse(status_code=503 if rule in ("solver_unknown", "missing_source") else 409, content=body)
 
 
+def blocked_answer(blocked_by: str, rule_text: str, nearest: str | None) -> dict[str, Any]:
+    return {"error": "blocked", "detail": {"blocked_by": blocked_by, "rule_text": rule_text, "nearest": nearest}}
+
+
+def _blocked(body: dict[str, Any]) -> JSONResponse:
+    return JSONResponse(status_code=409, content=body)
+
+
 def planning_blocked(error: macro.RulesInfeasible | macro.PlanningTimeout) -> JSONResponse:
+    if isinstance(error, macro.PlanningTimeout):
+        return JSONResponse(status_code=503, content=blocked_answer("planning_timeout", "The planner ran out of time. Try again.", None))
     return refusal_response(planning_answer(error))
 
 
@@ -174,6 +184,61 @@ def diff_text(d: dict[str, Any]) -> str:
 # --- lever previews ----------------------------------------------------------------------------------------------
 
 
+def _apply(w: World, cid: str, kind: str, b: LeverBody) -> str:
+    """Apply a legacy Adobe lever to a throwaway student copy."""
+    if kind == "study_time":
+        _need(kind, value=b.value)
+        scale = float(b.value)
+        if scale <= 0:
+            raise HTTPException(422, "study_time needs a scale above zero")
+        before = w.profile(cid).weekly_hours_available
+        after = round(before * scale, 2)
+        w.admin_set_profile(cid, {"weekly_hours_available": after})
+        return f"study time x{scale:g} ({before:g} to {after:g} hours a week)"
+    if kind == "goal":
+        _need(kind, value=b.value)
+        gid = b.value[0] if isinstance(b.value, list) else str(b.value)
+        if gid not in w.buddy.kg.goals:
+            raise HTTPException(422, f"unknown goal {gid}")
+        old = w.profile(cid).goal_id
+        w.command(cid, "change_goal", gid)
+        return f"goal changed from {old} to {gid}"
+    if kind == "skill_score":
+        _need(kind, skill=b.skill, value=b.value)
+        if b.skill not in w.buddy.kg.micro:
+            raise HTTPException(422, f"unknown skill {b.skill}")
+        score = float(b.value)
+        if not 0 <= score <= 1:
+            raise HTTPException(422, "skill_score needs a score between 0 and 1")
+        n = STRONG_EVIDENCE if "stronger" in b.source else 1
+        with w.lock:
+            now = w._at(cid)
+            item = {"id": f"lever-{b.skill}", "activity": "quiz_item", "minutes": 5}
+            events = [w._event(cid, b.skill, item, score * 100.0, 1, 5.0, now + 0.01 * (k + 1)) for k in range(n)]
+            w.set_clock(cid, now + 0.01 * (n + 1))
+            w.buddy.process_events(events)
+        return f"score {score:g} for skill {b.skill}" + (f", {n} answers" if n > 1 else "")
+    if kind == "offering":
+        _need(kind, course=b.course, value=b.value)
+        sem = int(b.value)
+        if b.course not in w.buddy.kg.courses:
+            raise HTTPException(422, f"unknown course {b.course}")
+        with w.lock:
+            w._at(cid)
+            out = w.buddy.request_placement(cid, [macro.Request(b.course, sem)])
+        placed = _courses(w.latest(cid)[1]).get(b.course)
+        if placed != sem:
+            mus = list(getattr(out.get("delta"), "mus_conflicts", None) or [])
+            raise _Unplaceable(b.course, sem, placed, mus)
+        return f"{b.course} placed in semester {sem}"
+    raise HTTPException(404, f"unknown lever {kind}; one of {', '.join(KINDS)}")
+
+
+class _Unplaceable(Exception):
+    def __init__(self, course: str, sem: int, now: int | None, mus: list[str]) -> None:
+        self.course, self.sem, self.now, self.mus = course, sem, now, mus
+
+
 def _preview(w: World, sid: str, kind: str, b: LeverBody) -> tuple[str, dict]:
     if kind == "study_time":
         scale, before, after = study_hours(w, sid, b)
@@ -204,22 +269,30 @@ def pull_lever(sid: str, kind: str, body: LeverBody) -> Any:
     w = _known(sid)
     if kind in ("credits", "minor"):
         reason = CREDITS_NOT_WIRED if kind == "credits" else MINOR_NOT_WIRED
-        return refusal_response(blocked_answer("missing_source", reason, None))
+        return JSONResponse(status_code=503, content=blocked_answer("missing_source", reason, None))
     with w.lock:
         before_v, before = w.latest(sid)
-        w._at(sid)
+        cid = admin._copy(w, sid, "lv")
         try:
-            words, outcome = _preview(w, sid, kind, body)
+            base = w.latest(cid)[1]
+            try:
+                words = _apply(w, cid, kind, body)
+            except (macro.RulesInfeasible, macro.PlanningTimeout) as error:
+                return planning_blocked(error)
+            except PlanInvalid as e:
+                return _blocked(blocked_answer("plan_invalid", str(e)[:300], None))
+            except _Unplaceable as e:
+                why = ", ".join(e.mus) or f"USER_PLACE_{e.course}_S{e.sem}"
+                near = f"{e.course} stays in semester {e.now}" if e.now is not None else None
+                return _blocked(blocked_answer(why, f"{e.course} cannot be placed in semester {e.sem}", near))
+            after_v, after = w.latest(cid)
+            changes = diff_plans(base, after)
+            return {"ok": True, "kind": kind, "card": f"Edit: {words}. Plan: {diff_text(changes)}.",
+                    "changes": changes, "version_from": before_v, "plan": after, "week": after.get("week", {})}
         except (macro.RulesInfeasible, macro.PlanningTimeout) as error:
             return planning_blocked(error)
-        except PlanInvalid:
-            return refusal_response(blocked_answer("plan_invalid", "The proposed plan failed verification."))
-        if "error" in outcome:
-            return refusal_response(outcome)
-        after = outcome["plan"]
-        changes = diff_plans(before, after)
-        return {"ok": True, "kind": kind, "card": f"Edit: {words}. Plan: {diff_text(changes)}.",
-                "changes": changes, "version_from": before_v, "plan": after, "week": after.get("week", {})}
+        finally:
+            admin._drop(w, cid)
 
 
 @router.get("/{sid}/plan-or-blocked")

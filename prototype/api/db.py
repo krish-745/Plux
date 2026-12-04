@@ -293,12 +293,19 @@ def ensure_ready() -> dict:
     """Load missing graphs and activate the packaged bank in the same transaction."""
     migrate()
     loader = _load_pg("cs")
+    import release
+
+    bank_version, _ = release.latest()
     with psycopg.connect(get_p1_settings().database_url, autocommit=False) as conn:
         conn.execute("SELECT pg_advisory_xact_lock(hashtext('funda:bank-startup'))")
         loaded = {g for g, in conn.execute("SELECT DISTINCT graph FROM kg_nodes")}
         missing = [g for g in GRAPHS if g not in loaded]
-        counts = loader.load_seed(conn, SEED, only=missing, commit=False) if missing else {}
+        # A partial v51 load cannot mark the whole bank active before the upgrade.
+        counts = loader.load_seed(
+            conn, SEED, only=missing, commit=False, record_release=not loaded or bank_version != 51
+        ) if missing else {}
         if len(missing) != len(GRAPHS):
+            conn.execute("SELECT set_config('funda.api_edit', 'on', true)")
             loader.apply_g3_quarantine(conn)
             # Fresh graphs receive the authored notes through load_seed.
             for graph in ("cs", "me", "econ"):
@@ -318,6 +325,9 @@ def ensure_ready() -> dict:
             if added_questions:
                 cs_counts = counts.setdefault("cs", {})
                 cs_counts["kg_questions"] = cs_counts.get("kg_questions", 0) + added_questions
+            for graph, added in loader.activate_bank_v51(conn, SEED).items():
+                graph_counts = counts.setdefault(graph, {})
+                graph_counts["kg_questions"] = graph_counts.get("kg_questions", 0) + added
     return counts
 
 

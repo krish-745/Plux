@@ -1,0 +1,9 @@
+{
+  "evals/baseline/cases.json": "b3554ef18757708b1010d5a9145eb5c7e3a6493426d6c7ebb152a4b14a1af1b2",
+  "seed/course.csv": "485bdba1e0410c30e8579ac7c2439175cecdb5babfd227288bf6fae069ec4e65",
+  "seed/course_prereq.csv": "d08137aacaea0a45f4af6f0cefa2976dfa0c54297ae6898a9e031a8361e765eb",
+  "seed/course_skill.csv": "b3b9c18104bae60bc107c7a8e2bd7a7c80f5352b8087246337d9fe9e677367ce",
+  "seed/goal_skill.csv": "b99d12c9b7912d634dd78cae12b70333ed801c6a7d27d13a07fa0fbe2757cbb8",
+  "seed/offering.csv": "0a43bd91d7302a18ad20940e0a116af99d9ff4d16830d155cdb376a23d4105a0",
+  "seed/rule.csv": "7b759a627be729026f4ae45987607b0fec7e60dd5cf78accbf395b212d524c0a"
+}

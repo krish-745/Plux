@@ -1,8 +1,9 @@
 {
  "version": "bank v54",
- "bank_sha": "e3f42658086f90dcd4f800dc0f63debb6269661fcf4b075904160bacc222d936",
+ "bank_sha": "fd4347577c6468616b0bdb7a92e62f2c61b5d5edb170a924233fe64b6d7cfd2a",
+ "graph_sha": "3a45a898841f6543a3d257993bf4ef9713b8531a552f21bd5a5c97298d72c12e",
  "tiers": {
-  "machine-checked": 12022,
+  "machine-checked": 12280,
   "proposed": 4368
  },
  "counts": {
@@ -211,7 +212,7 @@
     "source": "generated",
     "format": "mcq",
     "tier": "machine-checked",
-    "items": 1812
+    "items": 1953
    },
    {
     "source": "generated",
@@ -223,7 +224,7 @@
     "source": "generated",
     "format": "numeric",
     "tier": "machine-checked",
-    "items": 6050
+    "items": 6167
    },
    {
     "source": "pyq",
@@ -586,7 +587,7 @@
  "gates": {
   "G1": {
    "fail": 1930,
-   "pass": 14460
+   "pass": 14718
   },
   "G3": {
    "fail (both solvers against the key)": 12,
@@ -594,7 +595,7 @@
   },
   "G4": {
    "no matching code receipt": 467,
-   "pass": 9757
+   "pass": 10015
   },
   "G2": "not built",
   "G5": "not built",
@@ -2473,6 +2474,1984 @@
   "q_mex34_quiz_f771be_4_a",
   "q_mex34_quiz_f771be_4_b"
  ],
+ "family_gate_receipts": {
+  "ai_numeric": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 120,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "ai_numeric2": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 120,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "ai_units1": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 66,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "ai_units2": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 78,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "cs_automata": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 48,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "cs_core2": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 48,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "cs_gate_ds": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 72,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "cs_gate_math": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 42,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "cs_logic": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 24,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "cs_numeric": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 117,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "cs_systems": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 60,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "design_cases": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 65,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "design_mcq": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 234,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "design_numeric": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 144,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "econ_numeric": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 117,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "econ_numeric2": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 144,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "estimation": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 40,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "founder_mcq": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 48,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "founder_numeric": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 81,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "founder_numeric2": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 168,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "gate_numeric": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 126,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "gate_numeric2": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 125,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "gate_numeric3": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 126,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "gate_numeric4": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 48,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "gate_numeric5": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 96,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "gate_numeric6": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 120,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "gate_verbal": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 40,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "gre_algebra": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 68,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "gre_geometry": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 59,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "me_numeric": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 126,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "me_numeric2": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 144,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "mental_maths": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 120,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "mental_maths_sprint": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "gate_test": "bank/mocks/test_mocks.py::test_quant_mocks_and_sprint",
+   "no_network": "not_applicable",
+   "released_items": 240,
+   "seed_zero": "pass",
+   "seeds_1000": "not_applicable",
+   "seeds_20": "not_applicable"
+  },
+  "numbers_cases": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 74,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "options_kelly": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 104,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "priority_ai": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 60,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "priority_remaining": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "held_items": 121,
+   "no_network": "pass",
+   "released_items": 179,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "priority_software": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 60,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "probability": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 150,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "proof_problems": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 30,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "quant_numeric": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 153,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "quant_numeric2": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 189,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "quant_numeric3": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 120,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "quant_units1": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 144,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "quant_units2": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 144,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "quant_units3": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 120,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "quick_algorithms": {
+   "code_key_receipts": 132,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 132,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_aptitude": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band2_c01": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band2_c02": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band2_c03": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band2_c04": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band2_c05": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band2_c06": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band2_c07": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c01": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c02": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c03": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c04": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c05": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c06": {
+   "code_key_receipts": 15,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 15,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c07": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c08": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c09": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c10": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c11": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c12": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c13": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c14": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c15": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c16": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c17": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band3_c18": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c01": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c02": {
+   "code_key_receipts": 15,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 15,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c03": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c04": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c05": {
+   "code_key_receipts": 18,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 18,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c06": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c07": {
+   "code_key_receipts": 18,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 18,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c08": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c09": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c10": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c11": {
+   "code_key_receipts": 18,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 18,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c12": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c13": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c14": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c15": {
+   "code_key_receipts": 18,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 18,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c16": {
+   "code_key_receipts": 9,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 9,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c17": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c18": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c19": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c20": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c21": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c22": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c23": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c24": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c25": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c26": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c27": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c28": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c29": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_band_c30": {
+   "code_key_receipts": 15,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 15,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_fd_c01": {
+   "code_key_receipts": 21,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c02": {
+   "code_key_receipts": 27,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 27,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c03": {
+   "code_key_receipts": 24,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c04": {
+   "code_key_receipts": 24,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c05": {
+   "code_key_receipts": 21,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c06": {
+   "code_key_receipts": 24,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c07": {
+   "code_key_receipts": 24,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c08": {
+   "code_key_receipts": 27,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 27,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_fd_c09": {
+   "code_key_receipts": 15,
+   "commit": "803c28ff",
+   "no_network": "not recorded for v53 quick-check pack",
+   "released_items": 15,
+   "seed_zero": "not recorded for v53 quick-check pack",
+   "seeds_1000": "not recorded for v53 quick-check pack",
+   "seeds_20": "not recorded for v53 quick-check pack"
+  },
+  "quick_graph_terminology": {
+   "code_key_receipts": 6,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 6,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_held_c01": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_held_c02": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_held_c03": {
+   "code_key_receipts": 27,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 27,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_ml": {
+   "code_key_receipts": 174,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 174,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_model_ops": {
+   "code_key_receipts": 120,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 120,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_noncs_c01": {
+   "code_key_receipts": 48,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 48,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_noncs_c02": {
+   "code_key_receipts": 12,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 12,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_noncs_c03": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_probdist_c01": {
+   "code_key_receipts": 12,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 12,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_rest_c01": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_rest_c02": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_rest_c03": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_rest_c04": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_rest_c05": {
+   "code_key_receipts": 18,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 18,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_rest_c06": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_rest_c07": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_rest_c08": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_rest_c09": {
+   "code_key_receipts": 18,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 18,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_rest_c10": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_systems": {
+   "code_key_receipts": 180,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 180,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_t192_c01": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_t192_c02": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_t192_c03": {
+   "code_key_receipts": 12,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 12,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c01": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c02": {
+   "code_key_receipts": 30,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 30,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c03": {
+   "code_key_receipts": 36,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 36,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c04": {
+   "code_key_receipts": 42,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 42,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c06": {
+   "code_key_receipts": 48,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 48,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c07": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c08": {
+   "code_key_receipts": 48,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 48,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c09": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c10": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c11": {
+   "code_key_receipts": 48,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 48,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c12": {
+   "code_key_receipts": 15,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 15,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c13": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c14": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c15": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c16": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c17": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c18": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c19": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c20": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c21": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c22": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c23": {
+   "code_key_receipts": 15,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 15,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c24": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c25": {
+   "code_key_receipts": 18,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 18,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c26": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c27": {
+   "code_key_receipts": 12,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 12,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c28": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c29": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c30": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c31": {
+   "code_key_receipts": 15,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 15,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c32": {
+   "code_key_receipts": 9,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 9,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v41_c33": {
+   "code_key_receipts": 45,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 45,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c01": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c02": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c03": {
+   "code_key_receipts": 12,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 12,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c04": {
+   "code_key_receipts": 48,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 48,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c05": {
+   "code_key_receipts": 36,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 36,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c06": {
+   "code_key_receipts": 12,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 12,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c07": {
+   "code_key_receipts": 12,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 12,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c08": {
+   "code_key_receipts": 18,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 18,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c09": {
+   "code_key_receipts": 15,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 15,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c10": {
+   "code_key_receipts": 15,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 15,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c11": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c12": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c13": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c14": {
+   "code_key_receipts": 21,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 21,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c15": {
+   "code_key_receipts": 18,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 18,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c16": {
+   "code_key_receipts": 42,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 42,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c17": {
+   "code_key_receipts": 42,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 42,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c18": {
+   "code_key_receipts": 57,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 57,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c19": {
+   "code_key_receipts": 45,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 45,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c20": {
+   "code_key_receipts": 33,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 33,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c21": {
+   "code_key_receipts": 39,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 39,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c22": {
+   "code_key_receipts": 45,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 45,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c23": {
+   "code_key_receipts": 48,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 48,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c24": {
+   "code_key_receipts": 39,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 39,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c25": {
+   "code_key_receipts": 45,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 45,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c26": {
+   "code_key_receipts": 45,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 45,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c27": {
+   "code_key_receipts": 45,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 45,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c28": {
+   "code_key_receipts": 45,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 45,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c29": {
+   "code_key_receipts": 39,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 39,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c30": {
+   "code_key_receipts": 42,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 42,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c31": {
+   "code_key_receipts": 38,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 38,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c32": {
+   "code_key_receipts": 39,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 39,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c33": {
+   "code_key_receipts": 33,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 33,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c34": {
+   "code_key_receipts": 32,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 32,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c35": {
+   "code_key_receipts": 56,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 56,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c36": {
+   "code_key_receipts": 48,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 48,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c37": {
+   "code_key_receipts": 53,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 53,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c38": {
+   "code_key_receipts": 51,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 51,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c39": {
+   "code_key_receipts": 46,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 46,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c40": {
+   "code_key_receipts": 43,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 43,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c41": {
+   "code_key_receipts": 56,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 56,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c42": {
+   "code_key_receipts": 52,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 52,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c43": {
+   "code_key_receipts": 48,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 48,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c44": {
+   "code_key_receipts": 57,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 57,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c45": {
+   "code_key_receipts": 49,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 49,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c46": {
+   "code_key_receipts": 48,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 48,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c47": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c48": {
+   "code_key_receipts": 42,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 42,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c49": {
+   "code_key_receipts": 42,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 42,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c50": {
+   "code_key_receipts": 48,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 48,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c51": {
+   "code_key_receipts": 24,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 24,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "quick_v42_c52": {
+   "code_key_receipts": 18,
+   "commit": "b12345de",
+   "no_network": "not recorded for v52 quick-check pack",
+   "released_items": 18,
+   "seed_zero": "not recorded for v52 quick-check pack",
+   "seeds_1000": "not recorded for v52 quick-check pack",
+   "seeds_20": "not recorded for v52 quick-check pack"
+  },
+  "sequences": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 60,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "statistics": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 90,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "swe_ai_numeric": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 162,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "swe_ai_numeric2": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 54,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  },
+  "swe_numeric3": {
+   "commit": "d45a4f0867f4d274e0fb8c9505c85605fe6bd849",
+   "no_network": "pass",
+   "released_items": 54,
+   "seed_zero": "pass",
+   "seeds_1000": "pass",
+   "seeds_20": "pass"
+  }
+ },
  "context_reviewed_item_ids": [
   "q_csx03_ese2014_024187_1e",
   "q_csx07_ese2017_4f7412_5_a",
@@ -4273,6 +6252,150 @@
   "g_ai_numeric_0118": 7,
   "g_ai_numeric_0119": 9,
   "g_ai_numeric_0120": 10,
+  "g_ai_units1_0001": 3,
+  "g_ai_units1_0002": 3,
+  "g_ai_units1_0003": 6,
+  "g_ai_units1_0004": 6,
+  "g_ai_units1_0005": 10,
+  "g_ai_units1_0006": 10,
+  "g_ai_units1_0007": 4,
+  "g_ai_units1_0008": 4,
+  "g_ai_units1_0009": 7,
+  "g_ai_units1_0010": 7,
+  "g_ai_units1_0011": 10,
+  "g_ai_units1_0012": 10,
+  "g_ai_units1_0013": 3,
+  "g_ai_units1_0014": 3,
+  "g_ai_units1_0015": 6,
+  "g_ai_units1_0016": 6,
+  "g_ai_units1_0017": 10,
+  "g_ai_units1_0018": 10,
+  "g_ai_units1_0019": 3,
+  "g_ai_units1_0020": 3,
+  "g_ai_units1_0021": 6,
+  "g_ai_units1_0022": 6,
+  "g_ai_units1_0023": 10,
+  "g_ai_units1_0024": 10,
+  "g_ai_units1_0025": 3,
+  "g_ai_units1_0026": 3,
+  "g_ai_units1_0027": 6,
+  "g_ai_units1_0028": 6,
+  "g_ai_units1_0029": 10,
+  "g_ai_units1_0030": 10,
+  "g_ai_units1_0031": 4,
+  "g_ai_units1_0032": 4,
+  "g_ai_units1_0033": 7,
+  "g_ai_units1_0034": 7,
+  "g_ai_units1_0035": 10,
+  "g_ai_units1_0036": 10,
+  "g_ai_units1_0037": 3,
+  "g_ai_units1_0038": 3,
+  "g_ai_units1_0039": 6,
+  "g_ai_units1_0040": 6,
+  "g_ai_units1_0041": 10,
+  "g_ai_units1_0042": 10,
+  "g_ai_units1_0043": 4,
+  "g_ai_units1_0044": 4,
+  "g_ai_units1_0045": 7,
+  "g_ai_units1_0046": 7,
+  "g_ai_units1_0047": 10,
+  "g_ai_units1_0048": 10,
+  "g_ai_units1_0049": 4,
+  "g_ai_units1_0050": 4,
+  "g_ai_units1_0051": 7,
+  "g_ai_units1_0052": 7,
+  "g_ai_units1_0053": 10,
+  "g_ai_units1_0054": 10,
+  "g_ai_units1_0055": 4,
+  "g_ai_units1_0056": 4,
+  "g_ai_units1_0057": 7,
+  "g_ai_units1_0058": 7,
+  "g_ai_units1_0059": 10,
+  "g_ai_units1_0060": 10,
+  "g_ai_units1_0061": 4,
+  "g_ai_units1_0062": 7,
+  "g_ai_units1_0063": 7,
+  "g_ai_units1_0064": 10,
+  "g_ai_units1_0065": 10,
+  "g_ai_units1_0066": 4,
+  "g_ai_units2_0001": 3,
+  "g_ai_units2_0002": 3,
+  "g_ai_units2_0003": 6,
+  "g_ai_units2_0004": 6,
+  "g_ai_units2_0005": 10,
+  "g_ai_units2_0006": 10,
+  "g_ai_units2_0007": 3,
+  "g_ai_units2_0008": 3,
+  "g_ai_units2_0009": 6,
+  "g_ai_units2_0010": 6,
+  "g_ai_units2_0011": 10,
+  "g_ai_units2_0012": 10,
+  "g_ai_units2_0013": 3,
+  "g_ai_units2_0014": 3,
+  "g_ai_units2_0015": 6,
+  "g_ai_units2_0016": 6,
+  "g_ai_units2_0017": 10,
+  "g_ai_units2_0018": 10,
+  "g_ai_units2_0019": 3,
+  "g_ai_units2_0020": 3,
+  "g_ai_units2_0021": 6,
+  "g_ai_units2_0022": 6,
+  "g_ai_units2_0023": 10,
+  "g_ai_units2_0024": 10,
+  "g_ai_units2_0025": 3,
+  "g_ai_units2_0026": 3,
+  "g_ai_units2_0027": 6,
+  "g_ai_units2_0028": 6,
+  "g_ai_units2_0029": 10,
+  "g_ai_units2_0030": 10,
+  "g_ai_units2_0031": 3,
+  "g_ai_units2_0032": 3,
+  "g_ai_units2_0033": 6,
+  "g_ai_units2_0034": 6,
+  "g_ai_units2_0035": 10,
+  "g_ai_units2_0036": 10,
+  "g_ai_units2_0037": 3,
+  "g_ai_units2_0038": 3,
+  "g_ai_units2_0039": 6,
+  "g_ai_units2_0040": 10,
+  "g_ai_units2_0041": 10,
+  "g_ai_units2_0042": 6,
+  "g_ai_units2_0043": 3,
+  "g_ai_units2_0044": 3,
+  "g_ai_units2_0045": 6,
+  "g_ai_units2_0046": 6,
+  "g_ai_units2_0047": 10,
+  "g_ai_units2_0048": 10,
+  "g_ai_units2_0049": 3,
+  "g_ai_units2_0050": 3,
+  "g_ai_units2_0051": 6,
+  "g_ai_units2_0052": 6,
+  "g_ai_units2_0053": 10,
+  "g_ai_units2_0054": 10,
+  "g_ai_units2_0055": 3,
+  "g_ai_units2_0056": 3,
+  "g_ai_units2_0057": 6,
+  "g_ai_units2_0058": 6,
+  "g_ai_units2_0059": 10,
+  "g_ai_units2_0060": 10,
+  "g_ai_units2_0061": 3,
+  "g_ai_units2_0062": 3,
+  "g_ai_units2_0063": 6,
+  "g_ai_units2_0064": 6,
+  "g_ai_units2_0065": 10,
+  "g_ai_units2_0066": 10,
+  "g_ai_units2_0067": 3,
+  "g_ai_units2_0068": 3,
+  "g_ai_units2_0069": 6,
+  "g_ai_units2_0070": 6,
+  "g_ai_units2_0071": 10,
+  "g_ai_units2_0072": 10,
+  "g_ai_units2_0073": 3,
+  "g_ai_units2_0074": 3,
+  "g_ai_units2_0075": 6,
+  "g_ai_units2_0076": 6,
+  "g_ai_units2_0077": 10,
+  "g_ai_units2_0078": 10,
   "g_cs_automata_0001": 4,
   "g_cs_automata_0002": 5,
   "g_cs_automata_0003": 3,
@@ -4369,6 +6492,120 @@
   "g_cs_core2_0046": 7,
   "g_cs_core2_0047": 7,
   "g_cs_core2_0048": 7,
+  "g_cs_gate_ds_0001": 10,
+  "g_cs_gate_ds_0002": 8,
+  "g_cs_gate_ds_0003": 5,
+  "g_cs_gate_ds_0004": 9,
+  "g_cs_gate_ds_0005": 2,
+  "g_cs_gate_ds_0006": 2,
+  "g_cs_gate_ds_0007": 2,
+  "g_cs_gate_ds_0008": 7,
+  "g_cs_gate_ds_0009": 5,
+  "g_cs_gate_ds_0010": 9,
+  "g_cs_gate_ds_0011": 9,
+  "g_cs_gate_ds_0012": 4,
+  "g_cs_gate_ds_0013": 7,
+  "g_cs_gate_ds_0014": 10,
+  "g_cs_gate_ds_0015": 2,
+  "g_cs_gate_ds_0016": 2,
+  "g_cs_gate_ds_0017": 5,
+  "g_cs_gate_ds_0018": 10,
+  "g_cs_gate_ds_0019": 3,
+  "g_cs_gate_ds_0020": 3,
+  "g_cs_gate_ds_0021": 7,
+  "g_cs_gate_ds_0022": 7,
+  "g_cs_gate_ds_0023": 9,
+  "g_cs_gate_ds_0024": 9,
+  "g_cs_gate_ds_0025": 8,
+  "g_cs_gate_ds_0026": 10,
+  "g_cs_gate_ds_0027": 4,
+  "g_cs_gate_ds_0028": 8,
+  "g_cs_gate_ds_0029": 4,
+  "g_cs_gate_ds_0030": 10,
+  "g_cs_gate_ds_0031": 8,
+  "g_cs_gate_ds_0032": 9,
+  "g_cs_gate_ds_0033": 3,
+  "g_cs_gate_ds_0034": 6,
+  "g_cs_gate_ds_0035": 4,
+  "g_cs_gate_ds_0036": 10,
+  "g_cs_gate_ds_0037": 8,
+  "g_cs_gate_ds_0038": 8,
+  "g_cs_gate_ds_0039": 3,
+  "g_cs_gate_ds_0040": 10,
+  "g_cs_gate_ds_0041": 10,
+  "g_cs_gate_ds_0042": 4,
+  "g_cs_gate_ds_0043": 3,
+  "g_cs_gate_ds_0044": 10,
+  "g_cs_gate_ds_0045": 4,
+  "g_cs_gate_ds_0046": 7,
+  "g_cs_gate_ds_0047": 9,
+  "g_cs_gate_ds_0048": 8,
+  "g_cs_gate_ds_0049": 5,
+  "g_cs_gate_ds_0050": 3,
+  "g_cs_gate_ds_0051": 7,
+  "g_cs_gate_ds_0052": 4,
+  "g_cs_gate_ds_0053": 9,
+  "g_cs_gate_ds_0054": 9,
+  "g_cs_gate_ds_0055": 7,
+  "g_cs_gate_ds_0056": 4,
+  "g_cs_gate_ds_0057": 4,
+  "g_cs_gate_ds_0058": 5,
+  "g_cs_gate_ds_0059": 9,
+  "g_cs_gate_ds_0060": 9,
+  "g_cs_gate_ds_0061": 4,
+  "g_cs_gate_ds_0062": 4,
+  "g_cs_gate_ds_0063": 5,
+  "g_cs_gate_ds_0064": 8,
+  "g_cs_gate_ds_0065": 9,
+  "g_cs_gate_ds_0066": 9,
+  "g_cs_gate_ds_0067": 7,
+  "g_cs_gate_ds_0068": 6,
+  "g_cs_gate_ds_0069": 4,
+  "g_cs_gate_ds_0070": 4,
+  "g_cs_gate_ds_0071": 9,
+  "g_cs_gate_ds_0072": 9,
+  "g_cs_gate_math_0001": 6,
+  "g_cs_gate_math_0002": 6,
+  "g_cs_gate_math_0003": 9,
+  "g_cs_gate_math_0004": 9,
+  "g_cs_gate_math_0005": 3,
+  "g_cs_gate_math_0006": 3,
+  "g_cs_gate_math_0007": 6,
+  "g_cs_gate_math_0008": 3,
+  "g_cs_gate_math_0009": 6,
+  "g_cs_gate_math_0010": 3,
+  "g_cs_gate_math_0011": 9,
+  "g_cs_gate_math_0012": 9,
+  "g_cs_gate_math_0013": 3,
+  "g_cs_gate_math_0014": 9,
+  "g_cs_gate_math_0015": 6,
+  "g_cs_gate_math_0016": 3,
+  "g_cs_gate_math_0017": 6,
+  "g_cs_gate_math_0018": 9,
+  "g_cs_gate_math_0019": 9,
+  "g_cs_gate_math_0020": 6,
+  "g_cs_gate_math_0021": 9,
+  "g_cs_gate_math_0022": 6,
+  "g_cs_gate_math_0023": 3,
+  "g_cs_gate_math_0024": 3,
+  "g_cs_gate_math_0025": 9,
+  "g_cs_gate_math_0026": 3,
+  "g_cs_gate_math_0027": 9,
+  "g_cs_gate_math_0028": 6,
+  "g_cs_gate_math_0029": 6,
+  "g_cs_gate_math_0030": 3,
+  "g_cs_gate_math_0031": 9,
+  "g_cs_gate_math_0032": 9,
+  "g_cs_gate_math_0033": 3,
+  "g_cs_gate_math_0034": 6,
+  "g_cs_gate_math_0035": 3,
+  "g_cs_gate_math_0036": 6,
+  "g_cs_gate_math_0037": 9,
+  "g_cs_gate_math_0038": 9,
+  "g_cs_gate_math_0039": 6,
+  "g_cs_gate_math_0040": 3,
+  "g_cs_gate_math_0041": 3,
+  "g_cs_gate_math_0042": 6,
   "g_cs_logic_0001": 9,
   "g_cs_logic_0002": 7,
   "g_cs_logic_0003": 5,

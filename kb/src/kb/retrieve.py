@@ -80,8 +80,9 @@ def skill_materials(graph: str, skill: str, notes: int = 3, resources: int = 3, 
             """SELECT m.item AS id, max(m.w) AS w, nn.kind, nn.graph
                FROM kg_skill_material m JOIN kg_nodes nn ON nn.id = m.item
                JOIN kg_nodes ns ON ns.id = m.skill AND ns.kind = 'skill'
+               LEFT JOIN kg_resources r ON r.id = nn.id
                WHERE m.skill = %s AND m.type = 'covers' AND nn.kind IN ('note', 'resource')
-                 AND nn.graph = ANY(%s) AND ns.graph = ANY(%s)
+                 AND nn.graph = ANY(%s) AND ns.graph = ANY(%s) AND r.licence IS DISTINCT FROM 'proprietary'
                GROUP BY m.item, nn.kind, nn.graph ORDER BY max(m.w) DESC NULLS LAST, m.item""",
             (skill, list(visible(graph)), list(visible(graph))),
         )
@@ -217,7 +218,7 @@ def _vector_ids(cur, qv, graphs, kinds, n=POOL, within=None) -> list[str]:
         """SELECT v.item_id FROM kg_vectors v JOIN kg_nodes n ON n.id = v.item_id
            WHERE v.model = %s AND n.graph = ANY(%s) AND n.kind = ANY(%s) AND (%s::text[] IS NULL OR v.item_id = ANY(%s))
              AND (n.kind <> 'resource' OR NOT EXISTS (
-                 SELECT 1 FROM kg_resources r WHERE r.id = n.id AND r.licence = 'link_only'))
+                 SELECT 1 FROM kg_resources r WHERE r.id = n.id AND r.licence IN ('link_only', 'proprietary')))
            ORDER BY v.embedding <=> %s::halfvec, v.item_id LIMIT %s""",
         (model, list(graphs), list(kinds), within, within, vec, n))
     return [r["item_id"] for r in cur.fetchall()]
@@ -347,6 +348,15 @@ def _scope(cur, graphs: list[str], skills: list[str]) -> list[str]:
     return [r["item"] for r in cur.fetchall()]
 
 
+def scope_of(graph: str | list[str], skills: list[str]) -> list[str]:
+    """The material ids `passages` would search for these skills; empty when none of them has linked material."""
+    graphs = list(dict.fromkeys(g for x in ([graph] if isinstance(graph, str) else graph) for g in visible(x)))
+    if not skills:
+        return []
+    with db.cursor() as cur:
+        return _scope(cur, graphs, skills)
+
+
 def _skills_of(graph, hits: list[dict]) -> list[str]:
     """Skill ids from find_nodes rows: a topic or course stands for its skills (skills_under)."""
     ids: list[str] = []
@@ -417,7 +427,7 @@ def figure_passages(graphs: list[str], *, skill_id: str | None = None, passage_i
 
 
 def passages(graph: str | list[str], text: str, skills: list[str] | None = None, k: int = 5, answer: str = "",
-             keep: int = KEEP_SKILLS, rrf_k: int = RRF_K, text_chars: int = 4000, qv=None, *,
+             keep: int = KEEP_SKILLS, rrf_k: int = RRF_K, text_chars: int = 4000, qv=None, widen: bool = True, *,
              external_only: bool = False, approved_only: bool = False) -> list[dict]:
     """The notes and resources that answer `text`, best first, each with its Source and the page it cites.
     1. No skills given: find_nodes first (keep the top `keep`; a topic or course stands for its skills).
@@ -426,7 +436,8 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
        is reused, no new call.
     4. Each note cites the page of its best-matching part (cite_pages: the answer first, then the question; by words:
        on the 38 gold rows part vectors picked the right page less often, 14 of 28 against 17).
-    5. An empty scope falls back to the whole of the visible graphs.
+    5. Skills given but no material linked to them (empty scope): `widen` True searches the whole of the visible graphs,
+       each row marked `in_scope` False; `widen` False returns [] (T226: ground() reports it as `no_scope`).
     `qv` is a (model, vector) the caller already has for this text (the turn's one embedding); without it, it's made here."""
     graphs = list(dict.fromkeys(g for x in ([graph] if isinstance(graph, str) else graph) for g in visible(x)))
     if external_only:
@@ -439,6 +450,8 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
             hits = find_nodes(graph if isinstance(graph, str) else list(graph), text, keep, qv=qv, k=rrf_k)
             skills = _skills_of(graph, hits)
         scope = _scope(cur, graphs, skills) if skills else []
+        if skills and not scope and not widen:
+            return []
         within = scope or None
         words = []
         if q:
@@ -450,8 +463,8 @@ def passages(graph: str | list[str], text: str, skills: list[str] | None = None,
                      UNION ALL
                      SELECT x.id, ts_rank_cd(x.tsv, q) FROM kg_resources x JOIN kg_nodes n ON n.id = x.id,
                             to_tsquery('english', %(q)s) q
-                     WHERE x.tsv @@ q AND n.graph = ANY(%(g)s) AND x.licence IS DISTINCT FROM 'link_only'
-                       AND (%(w)s::text[] IS NULL OR x.id = ANY(%(w)s))) t
+                     WHERE x.tsv @@ q AND n.graph = ANY(%(g)s)
+                       AND coalesce(x.licence, '') NOT IN ('link_only', 'proprietary') AND (%(w)s::text[] IS NULL OR x.id = ANY(%(w)s))) t
                    ORDER BY r DESC, id LIMIT %(n)s""",
                 {"q": q, "g": graphs, "w": within, "n": POOL})
             words = [r["id"] for r in cur.fetchall()]

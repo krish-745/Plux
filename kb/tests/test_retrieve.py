@@ -56,7 +56,14 @@ def _graph_of(ids):
 
 @pytest.mark.parametrize("graph", ["cs", "me"])
 def test_questions_and_materials_return_real_rows_for_cs_and_me(graph):
-    skill = _skill_in(graph, "tests")
+    skill = _q("""SELECT DISTINCT s.id FROM kg_skills s
+                 JOIN kg_nodes n ON n.id = s.id AND n.graph = %s
+                 JOIN kg_edges e ON e.dst = s.id AND e.type = 'tests'
+                 JOIN kg_nodes src ON src.id = e.src AND src.kind = 'question' AND src.graph = ANY(%s)
+                 JOIN kg_questions q ON q.id = src.id AND q.kind = 'question' AND NOT q.needs_figure
+                 WHERE q.difficulty IS NULL OR q.difficulty BETWEEN 0 AND 10
+                 ORDER BY s.id LIMIT 1""",
+                 graph, list(retrieve.visible(graph)))[0]["id"]
     qs = retrieve.questions_for(graph, skill, (0, 10), limit=5)
     assert qs and all(q["sources"] and q["graph"] in retrieve.visible(graph) for q in qs)
     assert retrieve.skill_materials(graph, _skill_in(graph, "covers", "note"))["notes"]
@@ -432,10 +439,14 @@ def test_search_rows_match_the_agreed_text():
     s = rows["insertion_sort"]
     assert s["level"] == 3 and s["row_text"].startswith(s["ctx"] + " · ") and s["name"] in s["row_text"]
     # three levels (4.1 ad05f34): a topic holding skills is always an L2, so no skill row loses its L2 names
-    assert not _q("""SELECT 1 FROM kg_edges e JOIN kg_nodes s ON s.id = e.src AND s.kind = 'skill'
+    # Materialise level 2 once so seed-wide checks don't expand the search view per edge.
+    assert not _q("""WITH visible_topics AS MATERIALIZED (
+                         SELECT item_id FROM kg_search_rows WHERE level = 2
+                     )
+                     SELECT 1 FROM kg_edges e JOIN kg_nodes s ON s.id = e.src AND s.kind = 'skill'
                      JOIN kg_nodes t ON t.id = e.dst AND t.kind = 'topic'
-                     WHERE e.type = 'part_of' AND NOT EXISTS (SELECT 1 FROM kg_search_rows r
-                                                              WHERE r.item_id = t.id AND r.level = 2) LIMIT 1""")
+                     WHERE e.type = 'part_of' AND NOT EXISTS (SELECT 1 FROM visible_topics r
+                                                              WHERE r.item_id = t.id) LIMIT 1""")
     two = _q("""SELECT e.src AS skill, array_agg(r.name) AS l2s FROM kg_edges e
                 JOIN kg_search_rows r ON r.item_id = e.dst AND r.level = 2
                 JOIN kg_nodes n ON n.id = e.src AND n.kind = 'skill'
@@ -466,3 +477,20 @@ def test_use_cursor_routes_reads_through_an_app_cursor():
         assert retrieve.skills_under(["cs"], "insertion_sort") == ["insertion_sort"] and calls
     finally:
         db.use_cursor(None)
+
+
+def test_shared_goal_only_returns_skills_visible_to_the_requested_graph():
+    goal = "test_shared_goal"
+    with db.cursor() as cur, cur.connection.transaction(force_rollback=True):
+        cur.execute("INSERT INTO kg_nodes (id, kind, graph) VALUES (%s, 'goal', 'common')", (goal,))
+        cur.execute("INSERT INTO kg_goals (id, name) VALUES (%s, 'Shared goal')", (goal,))
+        cur.execute(
+            """INSERT INTO kg_edges (src, dst, type, w)
+               SELECT %s, min(id), 'needs', 1 FROM kg_nodes
+               WHERE kind = 'skill' AND graph IN ('cs', 'common', 'econ') GROUP BY graph""",
+            (goal,),
+        )
+
+        assert {r["graph"] for r in retrieve.goal_skills("cs", goal)} == {"cs", "common"}
+        assert {r["graph"] for r in retrieve.goal_skills("econ", goal)} == {"econ", "common"}
+        assert {r["graph"] for r in retrieve.goal_skills("common", goal)} == {"common"}

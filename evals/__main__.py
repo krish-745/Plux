@@ -2,6 +2,7 @@
 
 Order: students check, simulator validity, events.yaml schema, KB retrieval gold set, measures table.
 Exit 1 only when one of stream 2's own checks fails. Unwired measures are reported, never failed.
+Exit 2 when a blocking mechanisms row fails.
 Results also go to evals/out/results.json so trail findings can quote them.
 """
 from __future__ import annotations
@@ -218,9 +219,15 @@ def _run_suite(name, out):
         res = suites.SUITES[name]()
     except Exception as e:  # noqa: BLE001  a suite that cannot start (no database, say) is a SKIP, said plainly
         res = {"status": "SKIP", "summary": f"{type(e).__name__}: {str(e)[:160]}"}
-    print(f"  {res['status']:9} {res['summary']}")
+    print(f"  {res.get('verdict', res['status']):9} {res['summary']}")
     out.setdefault("suites", {})[name] = res
-    return res["status"] != "FAIL"
+    return res["status"] == "PASS" if name == "mechanisms" else res["status"] != "FAIL"
+
+
+def _exit_code(ok, out):
+    if out.get("suites", {}).get("mechanisms", {}).get("verdict") == "BLOCKED":
+        return 2
+    return 0 if ok else 1
 
 
 def main():
@@ -228,6 +235,10 @@ def main():
         from evals.data_quality import main as data_quality
 
         sys.exit(data_quality(sys.argv[2:]))
+    if len(sys.argv) > 1 and sys.argv[1] in {"lab", "mechanisms"}:
+        from evals.registry import main as registry_main
+
+        sys.exit(registry_main(sys.argv[1], sys.argv[2:]))
     ap = argparse.ArgumentParser(prog="python -m evals", description=__doc__.splitlines()[0])
     ap.add_argument("--quick", action="store_true", help="fast tier: students, events, injection. No model, LLM_FAKE")
     ap.add_argument("--suite", action="append", choices=sorted(suites.SUITES), help="run one registered suite")
@@ -250,7 +261,7 @@ def main():
         if args.quick:
             parts = [f"students={out['students']}", f"events={'PASS' if out['events'] == 'PASS' else 'FAIL'}"] + parts
         print(f"{NL}SUMMARY  {'PASS' if ok else 'FAIL'}  " + "  ".join(parts))
-        sys.exit(0 if ok else 1)
+        sys.exit(_exit_code(ok, out))
     on, why = tracing.status()
     with tracing.run("evals", tags=["harness"], version=model.VERSION,
                      metadata={"sim_version": model.VERSION, "engine_path": bool(os.environ.get("ENGINE_PATH"))}) as root:
@@ -267,7 +278,7 @@ def main():
     (HERE / "out" / "results.json").write_text(json.dumps(out, indent=2, default=str), encoding="utf-8")
     print(f"{NL}{'PASS' if ok else 'FAIL'}  (results in evals/out/results.json)")
     print(f"Langfuse: {url or why if on else 'off, ' + why}")
-    sys.exit(0 if ok else 1)
+    sys.exit(_exit_code(ok, out))
 
 
 if __name__ == "__main__":
