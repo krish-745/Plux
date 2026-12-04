@@ -7,7 +7,7 @@ so a reset, the time machine or an edited score always agree with what the stude
 - PTS-06: nothing for time, logins, ticks or claims (an outside-step tick earns no points).
 - PTS-09/10/12: a day counts when at least one check passes; one missed day a week is a rest day and keeps the run.
   Multipliers 3 days x1.2, 7 days x1.3, 14 days x1.5. A broken run is stated once, calmly, by the screen.
-  PTS-11's exam-day freeze waits on the institute calendar, which this build doesn't hold yet.
+  Confirmed holidays freeze the streak. An exam window does not establish an individual student's exam day.
 - OUT-03: ticking an outside step records "you said so" in p1_outside. OUT-04 records the graded result in
   p1_outside_checks as evidence about the step.
 """
@@ -48,8 +48,20 @@ def multiplier(run: int) -> float:
     return next((m for d, m in MULT if run >= d), 1.0)
 
 
-def _runs(days: set[int], upto: int) -> dict[int, int]:
+def _runs(days: set[int], upto: int, frozen: set[int] | None = None) -> dict[int, int]:
     """Day -> streak length on that day. A single missed day is forgiven once per 7 days (the weekly rest day)."""
+    if frozen and days:
+        # Frozen days do not consume the weekly rest allowance or add a proof day.
+        first = min(days)
+        elapsed = 0
+        translated = {}
+        for day in range(first, upto + 1):
+            if day not in frozen or day in days:
+                elapsed += 1
+            translated[day] = elapsed
+        active = {translated[day] for day in days if day in translated}
+        compressed = _runs(active, elapsed)
+        return {day: compressed.get(index, 0) for day, index in translated.items()}
     out, run, last, rest_used_at = {}, 0, None, -99
     for d in range(min(days, default=upto), upto + 1):
         if d in days:
@@ -72,7 +84,10 @@ def compute(w, sid: str, since_event: int | None = None) -> dict:
     weights = goal.weights if goal else {}
     passed = [e for e in events if e.raw_score >= PASS]
     days = {int(math.floor(e.timestamp_days)) for e in passed}
-    runs = _runs(days, max([today, *days]) if days else today)
+    upto = max([today, *days]) if days else today
+    freeze_lookup = getattr(w, "calendar_frozen", None)
+    frozen = freeze_lookup(sid, min(days), upto) if days and freeze_lookup else set()
+    runs = _runs(days, upto, frozen)
     paid, points, by_day, earned = set(), 0, {}, 0
     for e in passed:
         d = int(math.floor(e.timestamp_days))

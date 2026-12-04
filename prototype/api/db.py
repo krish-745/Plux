@@ -102,6 +102,40 @@ CREATE TABLE IF NOT EXISTS p1_flags (
   note text,
   created_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE IF NOT EXISTS p1_calendar_overrides (
+  day date NOT NULL,
+  cohort text NOT NULL DEFAULT 'all',
+  kind text NOT NULL,
+  label text NOT NULL,
+  follows_weekday text,
+  PRIMARY KEY (day, cohort, kind)
+);
+ALTER TABLE p1_calendar_overrides ADD COLUMN IF NOT EXISTS load text NOT NULL DEFAULT 'medium';
+CREATE TABLE IF NOT EXISTS p1_calendar_settings (
+  student_id text PRIMARY KEY,
+  anchor_date date NOT NULL,
+  cohort text,
+  study_holidays boolean NOT NULL DEFAULT false
+);
+ALTER TABLE p1_calendar_settings ADD COLUMN IF NOT EXISTS exam_schedule_known boolean NOT NULL DEFAULT false;
+ALTER TABLE p1_calendar_settings ADD COLUMN IF NOT EXISTS exam_schedule_period text;
+CREATE TABLE IF NOT EXISTS p1_calendar_exams (
+  student_id text NOT NULL,
+  id text NOT NULL,
+  exam_date date NOT NULL,
+  course_id text NOT NULL,
+  PRIMARY KEY (student_id, id)
+);
+CREATE TABLE IF NOT EXISTS p1_calendar_slots (
+  student_id text NOT NULL,
+  id text NOT NULL,
+  kind text NOT NULL CHECK (kind IN ('class', 'free')),
+  weekday integer NOT NULL CHECK (weekday BETWEEN 0 AND 6),
+  start_minute integer NOT NULL CHECK (start_minute BETWEEN 0 AND 1439),
+  end_minute integer NOT NULL CHECK (end_minute BETWEEN 1 AND 1440 AND end_minute > start_minute),
+  course_id text,
+  PRIMARY KEY (student_id, id)
+);
 """
 
 COURSE_SCHEMA = """
@@ -136,7 +170,8 @@ P1_TABLES = ("p1_clock", "p1_explanations", "p1_turns", "p1_memory", "p1_flags",
              "p1_spoken", "p1_voice_pending",  # Part 5
              "p1_degraded",  # 6.4 audit leaks: silent fallbacks, counted
              "p1_feed", "p1_request_perf", "p1_sim_scenarios",  # T153: live feed, request timings, time machine
-             "p1_rapid_fire", "p1_rapid_fire_done")  # T153: engine2's rapid-fire check (made on first use)
+             "p1_rapid_fire", "p1_rapid_fire_done", "p1_calendar_overrides", "p1_calendar_settings",
+             "p1_calendar_exams", "p1_calendar_slots")  # reset restores the fixture
 # T153 (DECISIONS Reset-1): the rest of the reset. Every p1_/p2_ table sits in exactly one of these groups or in
 # P1_TABLES; tests/test_reset_all.py fails on a new table nobody placed.
 # The change log and both tables that reference it must be truncated together.

@@ -395,6 +395,31 @@ class World:
             r = cur.fetchone()
         return float(r["now_days"]) if r else 0.0
 
+    def calendar_frozen(self, sid: str, first: int, last: int) -> set[int]:
+        from prototype.api.calendar_student import frozen_days
+        return frozen_days(self, sid, first, last)
+
+    def calendar_blocks(self, sid: str, week: dict, context: dict | None = None) -> tuple[list[dict], list[str]]:
+        from prototype.api import calendar_student
+        from experiments.prototype_1_3.micro import bridge
+        context = context or calendar_student.week(self, sid)
+        budget = int(week.get("budget_minutes") or week.get("budget") or 0)
+        course_topics = {code: set(course.teaches) for code, course in self.kg.courses.items()}
+        stress = any(day["phase"] == "EXAM_WINDOW" or calendar_student._heavy_fest(day)
+                     for day in context["days"])
+        revision = []
+        if stress:
+            states = self.states(sid)
+            for course in self.profile(sid).registered_courses:
+                for topic in sorted(course_topics.get(course, ())):
+                    state = states.get(topic)
+                    if state and (state.assessments_taken or state.proficiency_demonstrated):
+                        block = bridge(topic, self.kg, state, fresh=True)
+                        if block["items"]:
+                            block["course"] = course
+                            revision.append(block)
+        return calendar_student.adjust_week(week.get("blocks", []), budget, context, course_topics, revision)
+
     def set_clock(self, sid: str, days: float) -> None:
         with db.cursor() as cur:
             cur.execute(
@@ -487,7 +512,8 @@ class World:
         with self.lock:
             v0, plan = self.latest(sid)
             rng = random.Random(f"{sid}-{v0}-{quality}-{seed}")
-            items = [(b["micro"], it) for b in plan["week"]["blocks"] for it in b["items"]
+            blocks, _ = self.calendar_blocks(sid, plan["week"])
+            items = [(b["micro"], it) for b in blocks for it in b["items"]
                      if it["activity"] in ACTIVITY_SIGNAL]
             outs, block, cur = [], [], None
             for micro, it in items:
@@ -534,7 +560,8 @@ class World:
     COPY_TABLES = ("p1_clock", "p1_explanations", "p1_change_feedback", "p1_flag_events", "p1_events", "p1_shown",
                    "p1_turns", "p1_memory", "p1_flags", "p1_sessions", "p1_threads", "p1_session_notes",
                    "p1_memory_log", "p1_memory_tombstones", "p1_instructions", "p1_vectors", "p1_proposals",
-                   "p1_plan_meta", "p1_nudges", "p1_tool_calls", "p1_spoken", "p1_voice_pending")
+                   "p1_plan_meta", "p1_nudges", "p1_tool_calls", "p1_spoken", "p1_voice_pending",
+                   "p1_calendar_settings", "p1_calendar_exams", "p1_calendar_slots")
     INVERSE = {"set_hours": "set_hours", "change_goal": "change_goal", "reject_course": "restore_course",
                "choose_option": "clear_option"}
     TIERS = {"reject_course": 2, "choose_option": 2, "set_hours": 2, "change_goal": 3, "restore_course": 2,
@@ -565,6 +592,8 @@ class World:
                 self._at(cid)
                 self.buddy.process_events(evs)
             self.set_clock(cid, self.clock(sid))
+            from prototype.api import calendar_student
+            calendar_student.copy_calendar(self, sid, cid)
             # carry the choices made since (decisions live in the plan): the copy re-plans from the same inputs
             v, plan = self.latest(sid)
             if plan.get("decisions"):
