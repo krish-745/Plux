@@ -503,5 +503,523 @@
         ]
       }
     ]
+  },
+  {
+    "id": "probability_06",
+    "kind": "probability",
+    "title": "Waiting for a six",
+    "scenario": "A fair die is rolled until the first 6 shows. Find the expected number of rolls.",
+    "persona": {
+      "role": "Probability interviewer",
+      "style": "Asks for assumptions and checks each step."
+    },
+    "skills": [
+      "geometric_negative_binomial"
+    ],
+    "points": [
+      {
+        "id": "setup",
+        "triggers": [
+          "success chance",
+          "each roll"
+        ],
+        "expected": "Each roll is an independent trial that succeeds with probability 1/6.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "method",
+        "triggers": [
+          "first step",
+          "geometric"
+        ],
+        "expected": "Use E = 1 + (5/6)E, or the geometric mean 1/p.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "answer",
+        "triggers": [
+          "six rolls",
+          "6 rolls"
+        ],
+        "expected": "Solving gives E = 6 rolls.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "probability_07",
+    "kind": "probability",
+    "title": "Heads then tails",
+    "scenario": "A fair coin is tossed until the pattern HT first appears. Find the expected number of tosses.",
+    "persona": {
+      "role": "Probability interviewer",
+      "style": "Asks for assumptions and checks each step."
+    },
+    "skills": [
+      "expectation_variance",
+      "markov_chains_basics"
+    ],
+    "points": [
+      {
+        "id": "states",
+        "triggers": [
+          "no progress",
+          "last toss was a head"
+        ],
+        "expected": "Track two states: nothing yet, and last toss was a head.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "equations",
+        "triggers": [
+          "first step",
+          "recurrence"
+        ],
+        "expected": "Set E0 = 1 + (E0 + E1)/2 and E1 = 1 + E1/2.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "answer",
+        "triggers": [
+          "four tosses",
+          "4 tosses"
+        ],
+        "expected": "Solving gives E1 = 2 and E0 = 4 tosses, faster than HH.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "probability_08",
+    "kind": "probability",
+    "title": "Shared birthday, small year",
+    "scenario": "Four people each get a birthday uniformly from a 10-day year. Find the chance that at least two share one.",
+    "persona": {
+      "role": "Probability interviewer",
+      "style": "Asks for assumptions and checks each step."
+    },
+    "skills": [
+      "permutations_combinations",
+      "probability_axioms"
+    ],
+    "points": [
+      {
+        "id": "setup",
+        "triggers": [
+          "10 days",
+          "equally likely"
+        ],
+        "expected": "There are 10^4 equally likely birthday lists.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "method",
+        "triggers": [
+          "complement",
+          "all different"
+        ],
+        "expected": "Count lists with all different days: 10*9*8*7 = 5040, and take the complement.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "answer",
+        "triggers": [
+          "62/125",
+          "0.496"
+        ],
+        "expected": "The chance is 1 - 5040/10000 = 62/125 = 0.496.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "probability_09",
+    "kind": "probability",
+    "title": "Four coupons",
+    "scenario": "Each box has one of 4 equally likely coupons. Find the expected number of boxes to collect all 4.",
+    "persona": {
+      "role": "Probability interviewer",
+      "style": "Asks for assumptions and checks each step."
+    },
+    "skills": [
+      "geometric_negative_binomial",
+      "discrete_expectation_linearity"
+    ],
+    "points": [
+      {
+        "id": "stages",
+        "triggers": [
+          "stage",
+          "new coupon"
+        ],
+        "expected": "Split into stages by how many distinct coupons you already hold.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "method",
+        "triggers": [
+          "geometric",
+          "add the waits"
+        ],
+        "expected": "Stage k waits a geometric time with mean 4/(4-k); add them by linearity.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "answer",
+        "triggers": [
+          "25/3",
+          "8.33"
+        ],
+        "expected": "The total is 4(1 + 1/2 + 1/3 + 1/4) = 25/3, about 8.333 boxes.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "probability_10",
+    "kind": "probability",
+    "title": "Gambler's ruin",
+    "scenario": "A fair walk starts at 3 and steps up or down by 1 with equal chance. It stops at 0 or 10. Find the chance it stops at 10.",
+    "persona": {
+      "role": "Probability interviewer",
+      "style": "Asks for assumptions and checks each step."
+    },
+    "skills": [
+      "markov_chains_basics",
+      "probability_axioms"
+    ],
+    "points": [
+      {
+        "id": "setup",
+        "triggers": [
+          "absorbing",
+          "boundaries"
+        ],
+        "expected": "States 0 and 10 absorb; p(i) is the chance of reaching 10 from i.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "method",
+        "triggers": [
+          "harmonic",
+          "linear in i"
+        ],
+        "expected": "Fairness gives p(i) = (p(i-1)+p(i+1))/2, so p is linear in i with p(0)=0 and p(10)=1.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "answer",
+        "triggers": [
+          "3/10",
+          "0.3"
+        ],
+        "expected": "So p(3) = 3/10 = 0.3.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "probability_11",
+    "kind": "probability",
+    "title": "Broken stick triangle",
+    "scenario": "A stick is broken at two independent uniform points. Find the chance the three pieces form a triangle.",
+    "persona": {
+      "role": "Probability interviewer",
+      "style": "Asks for assumptions and checks each step."
+    },
+    "skills": [
+      "uniform_exponential",
+      "probability_axioms"
+    ],
+    "points": [
+      {
+        "id": "setup",
+        "triggers": [
+          "unit square",
+          "two cut points"
+        ],
+        "expected": "Treat the two cuts (x, y) as a point in the unit square.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "method",
+        "triggers": [
+          "each piece",
+          "less than half"
+        ],
+        "expected": "A triangle needs every piece below 1/2, which cuts out the corners; the good region is two triangles of area 1/8.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "answer",
+        "triggers": [
+          "1/4",
+          "25%"
+        ],
+        "expected": "The chance is 1/4 = 0.25.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "probability_12",
+    "kind": "probability",
+    "title": "Urn without replacement",
+    "scenario": "An urn holds 4 red and 6 blue balls. Draw 3 without replacement. Find the chance of exactly 2 red.",
+    "persona": {
+      "role": "Probability interviewer",
+      "style": "Asks for assumptions and checks each step."
+    },
+    "skills": [
+      "permutations_combinations",
+      "conditional_probability_bayes"
+    ],
+    "points": [
+      {
+        "id": "setup",
+        "triggers": [
+          "without replacement",
+          "10 choose 3"
+        ],
+        "expected": "There are C(10,3) = 120 equally likely hands of three balls.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "method",
+        "triggers": [
+          "choose 2 red",
+          "hypergeometric"
+        ],
+        "expected": "Favourable hands are C(4,2)*C(6,1) = 36.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "answer",
+        "triggers": [
+          "3/10",
+          "0.3"
+        ],
+        "expected": "The chance is 36/120 = 3/10 = 0.3.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "probability_13",
+    "kind": "probability",
+    "title": "Best of two dice",
+    "scenario": "Two fair dice are rolled. Find the expected value of the larger one.",
+    "persona": {
+      "role": "Probability interviewer",
+      "style": "Asks for assumptions and checks each step."
+    },
+    "skills": [
+      "expectation_variance",
+      "discrete_expectation_linearity"
+    ],
+    "points": [
+      {
+        "id": "setup",
+        "triggers": [
+          "max",
+          "larger"
+        ],
+        "expected": "Let M be the larger die; P(M <= k) = (k/6)^2.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "method",
+        "triggers": [
+          "tail sum",
+          "sum of probabilities"
+        ],
+        "expected": "Use E[M] = sum over k of P(M >= k) = sum of (1 - ((k-1)/6)^2).",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "answer",
+        "triggers": [
+          "161/36",
+          "4.47"
+        ],
+        "expected": "The total is 161/36, about 4.472.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "probability_14",
+    "kind": "probability",
+    "title": "Three doors",
+    "scenario": "A car sits behind one of three doors. You pick one; the host, who knows, opens a different door with a goat. Find the chance you win by switching.",
+    "persona": {
+      "role": "Probability interviewer",
+      "style": "Asks for assumptions and checks each step."
+    },
+    "skills": [
+      "conditional_probability_bayes"
+    ],
+    "points": [
+      {
+        "id": "setup",
+        "triggers": [
+          "host knows",
+          "opens a goat door"
+        ],
+        "expected": "The host never opens your door or the car door, and picks at random if he has a choice.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "method",
+        "triggers": [
+          "condition",
+          "bayes"
+        ],
+        "expected": "Condition on the door he opens: your first pick stays right with probability 1/3.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "answer",
+        "triggers": [
+          "2/3",
+          "two thirds"
+        ],
+        "expected": "Switching wins with probability 2/3, about 0.667.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "probability_15",
+    "kind": "probability",
+    "title": "Fair price of a reroll game",
+    "scenario": "You roll a fair die and are paid its face in dollars. You may roll once more and keep the new value instead. Find the fair price of the game.",
+    "persona": {
+      "role": "Probability interviewer",
+      "style": "Asks for assumptions and checks each step."
+    },
+    "skills": [
+      "expectation_variance",
+      "conditional_probability_bayes"
+    ],
+    "points": [
+      {
+        "id": "setup",
+        "triggers": [
+          "second roll",
+          "worth 3.5"
+        ],
+        "expected": "A fresh roll is worth 7/2 on average, so keep the first roll only if it beats that.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "method",
+        "triggers": [
+          "threshold",
+          "backward"
+        ],
+        "expected": "Work backward: keep 4, 5 or 6, and reroll 1, 2 or 3.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      },
+      {
+        "id": "answer",
+        "triggers": [
+          "17/4",
+          "4.25"
+        ],
+        "expected": "Value = (1/2)(5) + (1/2)(7/2) = 17/4 = 4.25 dollars.",
+        "probes": [
+          "Why does this step apply here?",
+          "What changes if the assumptions change?"
+        ]
+      }
+    ]
   }
 ]
