@@ -8,10 +8,10 @@ describe('course change sets', () => {
   it('add course builds one add_course op with topics', () => {
     const cs = ok(addCourseSet(add))
     expect(cs.graph).toBe('cs')
-    expect(cs.ops[0].op).toBe('add_course')
-    expect(cs.ops[0].programmes).toEqual(['CS', 'EE'])
-    expect((cs.ops[0].topics as unknown[]).length).toBe(2)
-    expect(cs.ops[0].semester).toBe(5)
+    expect(cs.ops[0]!.op).toBe('add_course')
+    expect(cs.ops[0]!.programmes).toEqual(['CS', 'EE'])
+    expect((cs.ops[0]!.topics as unknown[]).length).toBe(2)
+    expect(cs.ops[0]!.semester).toBe(5)
   })
   it('add course refuses missing fields', () => {
     expect(typeof addCourseSet({ ...add, ltpc: '' })).toBe('string')
