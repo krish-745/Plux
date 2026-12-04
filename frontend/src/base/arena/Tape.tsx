@@ -7,7 +7,7 @@
  *
  * Numbers stay off the cells; the row's label says them for a screen reader.
  */
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import { cx } from '@/base/cx'
 import type { Axis, Tint } from './types'
 import './arena-kit.css'
@@ -21,9 +21,17 @@ export function hardest(axes: Axis[]): Axis | null {
   return best
 }
 
-export function Tape({ axes, tint, scan }: { axes: Axis[]; tint: Tint; scan: string }) {
+/** `heads` names the two sides over their columns (the student, the opponent): a tale of the tape, read across. */
+export function Tape({ axes, tint, scan, heads }: { axes: Axis[]; tint: Tint; scan: string; heads?: { you: ReactNode; them: ReactNode } }) {
   return (
-    <div className="ak-tape" style={{ '--ak-tint': `var(--c-${tint === 'paper' ? 'note' : tint})` } as CSSProperties} data-tint={tint}>
+    <div className="ak-tape" style={{ '--ak-tint': tint === 'paper' ? 'var(--note)' : `var(--c-${tint})` } as CSSProperties} data-tint={tint}>
+      {heads && (
+        <div className="ak-tape-head">
+          <span className="is-you">{heads.you}</span>
+          <span className="ak-axis" aria-hidden="true" />
+          <span key={scan} className="is-them">{heads.them}</span>
+        </div>
+      )}
       <ul className="ak-tape-rows">
         {axes.map((a, r) => {
           const gap = a.push > a.you

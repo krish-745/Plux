@@ -12,7 +12,7 @@ import Icon from '@/base/Icon'
 import { toast } from '@/base/glass'
 import { RollingNumber } from '@/base/motion/RollingNumber'
 import { AskRow } from '@/base/chat'
-import { Clock, MiniCard, RunStrip, TapeMove, Verdict, type Opponent, type Tick } from '@/base/arena'
+import { Clock, RunStrip, TapeMove, Verdict, type Opponent, type Tick } from '@/base/arena'
 import { GHOST, GHOST_SCORE, sprintItems } from './data'
 
 const N = 80
@@ -80,7 +80,6 @@ function Run({ o, axis, onLeave, again }: { o: Opponent; axis: { k: string; you:
         </div>
         <div className="ar1-bar-end">
           <span className="ui-status" data-state="idle">Counts toward proof</span>
-          <span className="ar1-bar-card" title={o.title}><MiniCard o={o} w={30} /></span>
         </div>
       </header>
 
@@ -102,7 +101,7 @@ function Run({ o, axis, onLeave, again }: { o: Opponent; axis: { k: string; you:
   )
 }
 
-function End({ o, ticks, score, axis, onLeave, again }: { o: Opponent; ticks: Tick[]; score: number; axis: { k: string; you: number }; onLeave: () => void; again: () => void }) {
+function End({ ticks, score, axis, onLeave, again }: { o: Opponent; ticks: Tick[]; score: number; axis: { k: string; you: number }; onLeave: () => void; again: () => void }) {
   const reached = ticks.filter((t) => t !== 'blank').length
   const answered = ticks.filter((t) => t === 'right' || t === 'wrong').length
   const right = ticks.filter((t) => t === 'right').length
@@ -114,7 +113,6 @@ function End({ o, ticks, score, axis, onLeave, again }: { o: Opponent; ticks: Ti
   return (
     <main className="ar1-room is-end">
       <section className="ar1-end is-sprint">
-        <MiniCard o={o} w={64} />
         <h1>Score {num(score)}, {reached} reached.</h1>
         <p className="ar1-end-sub">{vs} Your ghost waited until now.</p>
         <RunStrip ticks={ticks} ghost={GHOST} best={`Your best, score ${GHOST_SCORE}`} />

@@ -38,3 +38,32 @@ export function Played({ matches, onOpen }: { matches: PlayedMatch[]; onOpen: (m
     </ol>
   )
 }
+
+/**
+ * The record as cells, the way the tape and the question cells draw a level: one cell per match, oldest first, the
+ * newest at the right edge. A counted match is paper with a tick, practice is an open ring, a split grading is the
+ * amber edge, a grading still running is a dashed outline. The cell's tip says what it was and its headline; a click
+ * opens the report. The same grammar as the proof graph on You, so the record reads at a glance, not as a shelf.
+ */
+export function Record({ matches, onOpen, from, to = 'Today' }: { matches: PlayedMatch[]; onOpen: (m: PlayedMatch) => void; from?: string; to?: string }) {
+  const counted = matches.filter((m) => m.state === 'counted').length
+  return (
+    <figure className="ak-record">
+      <ol className="ak-record-cells" aria-label={`${matches.length} matches played, ${counted} counted`}>
+        {matches.map((m) => (
+          <li key={m.id}>
+            <button type="button" className="ak-rec" data-state={m.state} data-tip={`${m.o.title}, ${m.when.toLowerCase()}. ${m.headline}`} aria-label={`${m.o.title}, ${m.when}: ${MARK[m.state].word}`} onClick={() => onOpen(m)}>
+              {MARK[m.state].icon && m.state !== 'practice' && <Icon name={MARK[m.state].icon!} size={11} />}
+            </button>
+          </li>
+        ))}
+      </ol>
+      <figcaption className="ak-record-cap">
+        <span>{from ?? matches[0]?.when}</span>
+        <span>{to}</span>
+      </figcaption>
+    </figure>
+  )
+}
+
+export const RECORD_KEY: { state: PlayedState; word: string }[] = (['counted', 'practice', 'split'] as const).map((s) => ({ state: s, word: MARK[s].word.split(',')[0]! }))

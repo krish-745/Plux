@@ -1,16 +1,16 @@
 /**
  * Arena riff v1, in the real /mvp shell (TopBar, agent layer, glass pills, toaster, /mvp's own ground). Only the page
- * is new. Layout: the wires' Pre-match (round 3, arena-home.tsx), the lead's pick: you and the opponent in two corners,
- * the roster swapping the far corner. Built on Arena kit v2 (src/base/arena), not the wires' boxes:
+ * is new. Arena draws in cells, not cards (the lead: Today owns the cards). The header is Notebook's: the question,
+ * then one line with the goal changed in place (the kit's dropdown). Under it:
  *
- *   the stage   two cards facing each other: the student's pass (onboarding's card) and the opponent, Today's own card
- *               with its live art. Between them the tape: the student's level and the opponent's push on the goal's
- *               own axes, the gap in amber. Under it Plux's one line on the match, the terms, and the way in.
- *   the rack    every opponent as a small card on a ledge; a pick deals it from the ledge onto the stage.
- *   below       the Studio (five workspaces) and the record (matches played, as played cards; a report in a side sheet).
+ *   the roster  every opponent as a quiet row: its icon in its tint, its name, a lean mark (the tape in miniature, amber
+ *               where it pushes past you) and its minutes. Arrows move the pick.
+ *   the stage   the tape, large: you and the opponent named over the two columns, the goal's axes between, the gap in
+ *               amber. Under it the way in, with the terms as marks on it.
+ *   below       the record (every match as a cell, the proof graph's grammar) and the Studio's five workspaces.
  *
- * The way in is the authored moment: a mock that counts starts on the glass slide; the two cards turn square and close
- * in, and the design system's ripple (gatherPage) takes the page into the room. Rooms are /mvp's (#arena/...).
+ * The way in is the authored moment: a mock that counts starts on the glass slide; the tape's two sides close on the
+ * spine, and the design system's ripple (gatherPage) takes the page into the room. Rooms are /mvp's (#arena/...).
  */
 import '@/funda/register'
 import '@/funda/tokens.css'
@@ -30,14 +30,14 @@ import '@/mvp/mvp.css'
 import '@/mvp/holo/holo.css'
 import '@/mvp/holo/pack.css'
 import './arena.css'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { subscribe } from 'valtio/vanilla'
 import Sky from '@/base/Sky'
 import TopBar from '@/base/TopBar'
 import { cx } from '@/base/cx'
 import { useTrack } from '@/base/store'
-import { GlassPills, Toaster, toast } from '@/base/glass'
+import Icon from '@/base/Icon'
+import { GlassDropdownMenu, GlassDropdownMenuContent, GlassDropdownMenuItem, GlassDropdownMenuTrigger, GlassPills, Toaster, toast } from '@/base/glass'
 import { gatherPage, GATHER } from '@/base/glass/glass-gather'
 import { SideSheet } from '@/base/Sheet'
 import { useDials } from '@/base/dials'
@@ -47,12 +47,12 @@ import { mvpDials } from '@/mvp/mvpDials'
 import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
 import ArenaScreen from '@/mvp/ArenaScreen'
-import { EnterKey, HouseRules, MiniCard, OpponentCard, Played, Rack, Tape, YouCard, hardest, type PlayedMatch } from '@/base/arena'
+import { EnterKey, Record, Roster, Tape, hardest, type Opponent, type PlayedMatch } from '@/base/arena'
 import MockRoom from './Mock'
 import TalkRoom from './Talk'
 import PracticeRoom from './Practice'
 import SprintRoom from './Sprint'
-import { FACE, GOALS, OFFERS, PASS_FACTS, PLAYED, ROOMS, STUDIO, UPCOMING, axesFor, scout, type GoalId } from './data'
+import { GOALS, OFFERS, PLAYED, ROOMS, STUDIO, UPCOMING, axesFor, type GoalId } from './data'
 
 /** where each room opens in /mvp; the three /mvp doesn't have yet say so */
 const ROUTE: Record<string, string> = {
@@ -61,9 +61,9 @@ const ROUTE: Record<string, string> = {
 }
 const STUDIO_ROUTE: Record<string, string> = { game: 'arena/studio/game', sheet: 'arena/studio/sheet', canvas: 'arena/studio/canvas', pad: 'arena/studio/pad', talk: 'arena/room/pitch' }
 
-const CARD_W = 216
-/** how long the two cards take to turn square and close in before the ripple takes the page */
-const SQUARE_MS = 380
+/** how long the tape's two sides take to close on the spine before the ripple takes the page */
+const CLOSE_MS = 380
+const TINT = (t: Opponent['tint']) => (t === 'paper' ? 'var(--note)' : `var(--c-${t})`)
 
 function useHash() {
   const read = () => (typeof location === 'undefined' ? '' : location.hash.slice(1))
@@ -76,21 +76,23 @@ function useHash() {
   return h
 }
 
-/** deal: the stage card flies in from the rack slot it was picked from, leaning with its travel */
-function deal(id: string, card: HTMLElement | null) {
-  const from = document.querySelector<HTMLElement>(`.ak-slot[data-id="${id}"] .ak-slot-card`)?.getBoundingClientRect()
-  if (!from || !card || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  const to = card.getBoundingClientRect()
-  const dx = from.left + from.width / 2 - (to.left + to.width / 2)
-  const dy = from.top + from.height / 2 - (to.top + to.height / 2)
-  const s = from.width / to.width
-  card.animate(
-    [
-      { transform: `translate(${dx}px, ${dy}px) scale(${s}) rotate(${dx > 0 ? 8 : -8}deg)`, filter: 'brightness(1.15)' },
-      { transform: `translate(${dx * 0.12}px, ${dy * 0.12 - 18}px) scale(1.03) rotate(${dx > 0 ? -2 : 2}deg)`, offset: 0.72 },
-      { transform: 'none', filter: 'none' },
-    ],
-    { duration: 560, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+/** the goal, said in the subtitle and changed right there: the kit's dropdown on a quiet key */
+function GoalMenu({ goal, setGoal }: { goal: GoalId; setGoal: (g: GoalId) => void }) {
+  const word = GOALS.find((g) => g.id === goal)!.word
+  return (
+    <GlassDropdownMenu>
+      <GlassDropdownMenuTrigger className="ar1-goal">
+        {word} <Icon name="chev" size={14} style={{ rotate: '90deg' }} />
+      </GlassDropdownMenuTrigger>
+      <GlassDropdownMenuContent align="start">
+        {GOALS.map((g) => (
+          <GlassDropdownMenuItem key={g.id} onClick={() => setGoal(g.id)}>
+            <span className="ar1-goal-tick">{g.id === goal && <Icon name="check" size={14} />}</span>
+            {g.word}
+          </GlassDropdownMenuItem>
+        ))}
+      </GlassDropdownMenuContent>
+    </GlassDropdownMenu>
   )
 }
 
@@ -100,30 +102,15 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
   const [more, setMore] = useState(false)
   const [going, setGoing] = useState(false)
   const [open, setOpen] = useState<PlayedMatch | null>(null)
-  const them = useRef<HTMLDivElement>(null)
-  const dealt = useRef<string | null>(null)
 
   const o = ROOMS[pick] ?? ROOMS[offer.next]!
   const axes = axesFor(goal, o)
-  const hard = hardest(axes)
-  const line = scout(axes, hard)
   const up = UPCOMING[goal]
-  const rules = pick === offer.next ? [...o.rules, `${up.days} days before ${up.t}`] : o.rules
-
-  useLayoutEffect(() => {
-    if (dealt.current) deal(dealt.current, them.current)
-    dealt.current = null
-  }, [pick])
-
-  const choose = (id: string) => {
-    if (id === pick) return
-    dealt.current = id
-    setPick(id)
-  }
+  const counted = PLAYED.filter((m) => m.state === 'counted').length
 
   const groups = [
     { word: 'Up next', items: [ROOMS[offer.next]!] },
-    { word: `Picked for ${GOALS.find((g) => g.id === goal)!.word.toLowerCase()}`, items: offer.first.map((id) => ROOMS[id]!) },
+    { word: 'Picked for you', items: offer.first.map((id) => ROOMS[id]!) },
     { word: 'Also', items: offer.also.map((id) => ROOMS[id]!) },
     ...(more ? [{ word: 'On request', items: offer.ask.map((id) => ROOMS[id]!) }] : []),
   ]
@@ -131,70 +118,67 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
   const go = () => {
     if (going) return
     setGoing(true)
-    setTimeout(() => onEnter(o.id), SQUARE_MS)
+    setTimeout(() => onEnter(o.id), CLOSE_MS)
   }
 
   return (
     <main className="ar1-page">
       <header className="ar1-head">
         <h1>Who do you want to face?</h1>
-        <SegmentedControl className="ui-seg ar1-goal" aria-label="Goal" value={goal} onValueChange={(v) => v && setGoal(v as GoalId)}>
-          <SegmentedControlIndicator className="ui-seg-ind" />
-          {GOALS.map((g) => <SegmentedControlItem key={g.id} value={g.id} className="ui-seg-item">{g.word}</SegmentedControlItem>)}
-        </SegmentedControl>
+        <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> <span className="ar1-dot" aria-hidden="true">·</span> {up.t} in {up.days} days</div>
       </header>
 
-      <section className={cx('ar1-stage', going && 'is-going')} aria-label="The match">
-        <figure className="ar1-corner is-you">
-          <YouCard face={FACE} facts={PASS_FACTS} w={CARD_W} lean={going ? 0 : 9} />
-          <figcaption><b>You</b><span>{FACE.heading}, from your graded rounds</span></figcaption>
-        </figure>
+      <div className="ar1-field">
+        <Roster groups={groups} sel={pick} onPick={setPick} axes={(r) => axesFor(goal, r)} more={{ n: offer.ask.length, open: more, onToggle: () => setMore((m) => !m) }} />
 
-        <div className="ar1-mid">
-          <Tape axes={axes} tint={o.tint} scan={`${goal}:${o.id}`} />
-          <p className="ar1-scout" key={o.id}>{line.lead}{line.mark && <b>{line.mark}</b>}{line.tail}</p>
-          <div className="ar1-way">
-            <HouseRules rules={rules} />
-            <EnterKey o={o} onEnter={go} disabled={going} />
-          </div>
-        </div>
-
-        <figure className="ar1-corner is-them">
-          <div ref={them} className="ar1-dealt">
-            <OpponentCard key={o.id} o={o} w={CARD_W} lean={going ? 0 : -9} />
-          </div>
-          <figcaption key={o.id}><b>{o.title}</b><span>{o.who}</span></figcaption>
-        </figure>
-      </section>
-
-      <Rack groups={groups} sel={pick} onPick={choose} more={{ n: offer.ask.length, open: more, onToggle: () => setMore((m) => !m) }} />
+        <section className={cx('ar1-stage', going && 'is-going')} aria-label="The match">
+          <Tape
+            axes={axes}
+            tint={o.tint}
+            scan={`${goal}:${o.id}`}
+            heads={{
+              you: (
+                <span className="ar1-them is-you">
+                  <b>You</b>
+                  <small>From your graded rounds</small>
+                </span>
+              ),
+              them: (
+                <span className="ar1-them" style={{ '--ar1-tint': TINT(o.tint) } as CSSProperties}>
+                  <b>{o.title}</b>
+                  <small>{o.who}</small>
+                </span>
+              ),
+            }}
+          />
+          <EnterKey o={o} onEnter={go} disabled={going} rules={o.rules} />
+        </section>
+      </div>
 
       <div className="ar1-below">
+        <section className="ar1-sec" aria-labelledby="ar1-played">
+          <h2 id="ar1-played">Played <span>{PLAYED.length}, {counted} counted</span></h2>
+          <Record matches={PLAYED} onOpen={setOpen} from="4 weeks ago" />
+        </section>
         <section className="ar1-sec" aria-labelledby="ar1-studio">
           <h2 id="ar1-studio">Studio</h2>
-          <div className="ar1-studio">
-            {STUDIO.map((s) => (
-              <a key={s.id} className="ar1-ws" href={`#${STUDIO_ROUTE[s.id]}`}>
-                <span className="ar1-ws-card"><MiniCard o={s} w={56} /></span>
-                <b>{s.word}</b>
-                <span>{s.what}</span>
+          <div className="ar1-tools">
+            {STUDIO.map((t) => (
+              <a key={t.id} className="ar1-tool" href={`#${STUDIO_ROUTE[t.id]}`} style={{ '--ar1-tint': TINT(t.tint) } as CSSProperties}>
+                <Icon name={t.icon} size={22} />
+                <b>{t.word}</b>
+                <span>{t.what}</span>
               </a>
             ))}
           </div>
         </section>
-        <section className="ar1-sec" aria-labelledby="ar1-played">
-          <h2 id="ar1-played">Played</h2>
-          <Played matches={PLAYED} onOpen={setOpen} />
-        </section>
       </div>
-      <p className="ar1-foot">Interviews count as practice until graders agree with people.</p>
 
       <SideSheet open={!!open} onOpenChange={(v) => !v && setOpen(null)} title={open?.o.title ?? ''} icon="flag">
         {open && (
           <div className="ar1-report">
-            <MiniCard o={open.o} w={96} />
+            <span className="ui-status" data-state={open.state === 'counted' ? 'done' : 'idle'}>{open.when}</span>
             <p className="ar1-report-head">{open.headline}</p>
-            <p className="ar1-report-when">{open.when}</p>
           </div>
         )}
       </SideSheet>
@@ -239,7 +223,7 @@ export default function Arena() {
       toast('This room opens in the next riff')
       return
     }
-    const mid = document.querySelector('.ar1-mid')?.getBoundingClientRect()
+    const mid = document.querySelector('.ak-tape')?.getBoundingClientRect()
     const at = mid ? { x: mid.left + mid.width / 2, y: mid.top + mid.height / 3 } : { x: innerWidth / 2, y: innerHeight / 2 }
     const ran = gatherPage(at, { span: Math.max(innerWidth, innerHeight) })
     setTimeout(() => (location.hash = route), ran ? GATHER.in : 0)

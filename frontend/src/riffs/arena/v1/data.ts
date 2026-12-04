@@ -122,11 +122,19 @@ export const FACE: CardFace = {
   days: { kept: 3, target: 4 },
 }
 
+/** the last four weeks, oldest first: one cell each on the record */
 export const PLAYED: PlayedMatch[] = [
-  { id: 'p1', o: ROOMS.sprint!, when: 'Yesterday', state: 'counted', headline: '61, nine past your ghost.' },
-  { id: 'p2', o: ROOMS.tech!, when: 'Tuesday', state: 'practice', headline: 'Solid on 2 of 4. Trade-offs is the one to fix.' },
-  { id: 'p3', o: { ...ROOMS.oa!, title: 'OA mock: arrays' }, when: '9 days ago', state: 'counted', headline: '4 of 5 right. Hashing went wrong.' },
-  { id: 'p4', o: ROOMS.viva!, when: '2 weeks ago', state: 'split', headline: 'The three gradings disagreed, so it didn’t count.' },
+  { id: 'p1', o: ROOMS.trees!, when: '4 weeks ago', state: 'practice', headline: '2 of 4 alone. Heaps took a nudge.' },
+  { id: 'p2', o: ROOMS.sprint!, when: '26 days ago', state: 'counted', headline: '44, your first ghost.' },
+  { id: 'p3', o: ROOMS.viva!, when: '3 weeks ago', state: 'practice', headline: 'Clear on why, thin on what it cost.' },
+  { id: 'p4', o: { ...ROOMS.oa!, title: 'OA mock: strings' }, when: '18 days ago', state: 'counted', headline: '3 of 5 right. Ran out of time on the last.' },
+  { id: 'p5', o: ROOMS.viva!, when: '2 weeks ago', state: 'split', headline: 'The three gradings disagreed, so it didn’t count.' },
+  { id: 'p6', o: ROOMS.trees!, when: '12 days ago', state: 'practice', headline: '3 of 4 alone.' },
+  { id: 'p7', o: ROOMS.sprint!, when: '10 days ago', state: 'counted', headline: '52, eight past your ghost.' },
+  { id: 'p8', o: { ...ROOMS.oa!, title: 'OA mock: arrays' }, when: '9 days ago', state: 'counted', headline: '4 of 5 right. Hashing went wrong.' },
+  { id: 'p9', o: ROOMS.tech!, when: 'Tuesday', state: 'practice', headline: 'Solid on 2 of 4. Trade-offs is the one to fix.' },
+  { id: 'p10', o: ROOMS.sprint!, when: 'Yesterday', state: 'counted', headline: '61, nine past your ghost.' },
+  { id: 'p11', o: ROOMS.tech!, when: 'Today', state: 'grading', headline: 'Three gradings are still reading it.' },
 ]
 
 export const STUDIO: { id: string; word: string; what: string; icon: string; art: string; tint: Opponent['tint'] }[] = [

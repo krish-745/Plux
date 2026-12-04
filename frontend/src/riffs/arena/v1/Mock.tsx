@@ -13,7 +13,7 @@ import { useTrack } from '@/base/store'
 import { toast } from '@/base/glass'
 import { AskRow, numberKey, rove } from '@/base/chat'
 import { StepLoader } from '@/base/ds/States'
-import { Cells, Clock, FlagKey, MiniCard, TapeMove, Verdict, type CellState, type Opponent } from '@/base/arena'
+import { Cells, Clock, FlagKey, TapeMove, Verdict, type CellState, type Opponent } from '@/base/arena'
 import { mark, saveable, mockSet, type Answers } from '@/mvp/arena'
 import { isSaved, notebook, saveMistake } from '@/mvp/notebook'
 
@@ -79,7 +79,6 @@ export default function MockRoom({ o, paper, axis, onLeave }: { o: Opponent; pap
         </div>
         <div className="ar1-bar-end">
           <span className="ar1-closed"><Icon name="lock" size={14} /> Notebook closed</span>
-          <span className="ar1-bar-card" title={o.title}><MiniCard o={o} w={30} /></span>
         </div>
       </header>
 
@@ -110,7 +109,7 @@ export default function MockRoom({ o, paper, axis, onLeave }: { o: Opponent; pap
   )
 }
 
-function Result({ o, set, answers, flags, axis, onLeave }: { o: Opponent; set: ReturnType<typeof mockSet>; answers: Answers; flags: string[]; axis: { k: string; you: number }; onLeave: () => void }) {
+function Result({ set, answers, flags, axis, onLeave }: { o: Opponent; set: ReturnType<typeof mockSet>; answers: Answers; flags: string[]; axis: { k: string; you: number }; onLeave: () => void }) {
   const qs = set.qs
   const m = mark(qs, answers)
   const keep = saveable(qs, answers, flags)
@@ -122,7 +121,6 @@ function Result({ o, set, answers, flags, axis, onLeave }: { o: Opponent; set: R
   return (
     <main className="ar1-room is-end">
       <section className="ar1-end">
-        <MiniCard o={o} w={64} />
         <h1>{head}</h1>
         <Verdict marks={qs.map((q) => !m.wrong.includes(q.id))} labels={qs.map((q) => q.skill)} />
 

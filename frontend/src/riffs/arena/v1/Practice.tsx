@@ -11,7 +11,7 @@ import Icon from '@/base/Icon'
 import { toast } from '@/base/glass'
 import { useTrack } from '@/base/store'
 import { AskRow, numberKey, rove } from '@/base/chat'
-import { Cells, HintStack, MiniCard, type CellState, type Opponent } from '@/base/arena'
+import { Cells, HintStack, type CellState, type Opponent } from '@/base/arena'
 import { HINT_RUNGS, PRACTICE, arena, solo } from '@/mvp/arena'
 
 type Try = { pick: number | null; rung: number; shown: boolean; ok: boolean }
@@ -77,7 +77,6 @@ export default function PracticeRoom({ o, onLeave }: { o: Opponent; onLeave: () 
         </div>
         <div className="ar1-bar-end">
           <span className="ui-status" data-state="idle">Practice · hints are free</span>
-          <span className="ar1-bar-card" title={o.title}><MiniCard o={o} w={30} /></span>
         </div>
       </header>
 
@@ -123,7 +122,7 @@ export default function PracticeRoom({ o, onLeave }: { o: Opponent; onLeave: () 
   )
 }
 
-function End({ o, log, onLeave }: { o: Opponent; log: Try[]; onLeave: () => void }) {
+function End({ log, onLeave }: { o: Opponent; log: Try[]; onLeave: () => void }) {
   const qs = PRACTICE
   const alone = log.filter((t) => t.ok && !t.rung).length
   const s = solo()
@@ -131,7 +130,6 @@ function End({ o, log, onLeave }: { o: Opponent; log: Try[]; onLeave: () => void
   return (
     <main className="ar1-room is-end">
       <section className="ar1-end">
-        <MiniCard o={o} w={64} />
         <h1>{alone} of {log.length} alone.{alone < log.length ? ' Hints cost nothing.' : ' No nudges needed.'}</h1>
         <ol className="ar1-tally">
           {qs.map((q, i) => (

@@ -35,7 +35,18 @@ export function HouseRules({ rules, className }: { rules: string[]; className?: 
   )
 }
 
-export function EnterKey({ o, onEnter, disabled }: { o: Opponent; onEnter: () => void; disabled?: boolean }) {
+/** The terms as marks, an icon each, the words one hover away: quiet facts on the key, not a sentence under it. */
+export function TermMarks({ rules }: { rules: string[] }) {
+  return (
+    <ul className="ak-terms" aria-label="The terms">
+      {rules.map((r) => (
+        <li key={r} data-tip={r} aria-label={r} tabIndex={0}><Icon name={iconFor(r)} size={15} /></li>
+      ))}
+    </ul>
+  )
+}
+
+export function EnterKey({ o, onEnter, disabled, rules }: { o: Opponent; onEnter: () => void; disabled?: boolean; rules?: string[] }) {
   return (
     <div className="ak-enter" data-timed={o.timed ? '' : undefined}>
       {o.timed ? (
@@ -47,7 +58,10 @@ export function EnterKey({ o, onEnter, disabled }: { o: Opponent; onEnter: () =>
           Start · {o.mins} min
         </button>
       )}
-      <span className="ui-status" data-state={o.counts === 'checks' ? 'done' : 'idle'}>{COUNTS_WORD[o.counts]}</span>
+      <span className="ak-enter-foot">
+        <span className="ui-status" data-state={o.counts === 'checks' ? 'done' : 'idle'}>{COUNTS_WORD[o.counts]}</span>
+        {rules && rules.length > 0 && <TermMarks rules={rules} />}
+      </span>
     </div>
   )
 }
