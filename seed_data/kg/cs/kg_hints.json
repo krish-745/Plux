@@ -9607,5 +9607,20 @@
 {"question_id":"q_csx59_mse2024_d296ed_5","nudge":"Compare where the metastore service and its backing database run.","step":"Start with embedded deployment, where the service and embedded database run locally. Contrast this with local and remote services, then consider database transaction needs."},
 {"question_id":"q_csx59_mse2024_d296ed_6","nudge":"ACID provides transactional guarantees for row-level changes.","step":"Explain how transactions change update and delete behaviour, then identify the storage format, table properties and transaction configuration required by the relevant Hive version."},
 {"question_id":"q_csx59_mse2024_d296ed_7_a","nudge":"Partitioning groups by column values; bucketing subdivides data by a hash.","step":"Put the city field in a partition specification and choose a bucket count for salary. Sketch the table declaration with separate partition and clustering clauses."},
-{"question_id":"q_csx59_mse2024_d296ed_7_b","nudge":"Trace the program from driver to tasks, then consider recovery.","step":"The driver creates a session and asks a cluster manager for executors. Follow how transformations form a DAG and how lineage can reconstruct a lost partition."}
+{"question_id":"q_csx59_mse2024_d296ed_7_b","nudge":"Trace the program from driver to tasks, then consider recovery.","step":"The driver creates a session and asks a cluster manager for executors. Follow how transformations form a DAG and how lineage can reconstruct a lost partition."},
+{"question_id":"q_csx11_tutorial_62b392_4","nudge":"Assume a decider A for whether M accepts ε.","step":"Identify the governing relation and given values."},
+{"question_id":"q_csx11_tutorial_62b392_9","nudge":"Encode program/input; initialize PC and registers; fetch/decode each instruction, update simulated memory/registers and PC, halt on H.","step":"Identify the governing relation and given values."},
+{"question_id":"q_csx12_quiz_440e09_14_b","nudge":"Join on DeptID, then project the course and department names.","step":"Identify the governing relation and given values."},
+{"question_id":"q_csx12_quiz_440e09_2_b","nudge":"Entity integrity requires every primary-key value to be non-NULL; super-key redundancy is unrelated.","step":"Identify the governing relation and given values."},
+{"question_id":"q_csx16_mse_542619_10","nudge":"Move the independent second load into the first load-use gap; forwarding handles ALU results.","step":"Identify the governing relation and given values."},
+{"question_id":"q_csx16_mse_542619_3","nudge":"Use slt for signed comparisons and zero-register arithmetic for aliases.","step":"Identify the governing relation and given values."},
+{"question_id":"q_csx16_mse_542619_4","nudge":"Assume conventional multicycle CPI: LW=5, SW=4, ALU=4→3, BEQ=3, JMP=3.","step":"Identify the governing relation and given values."},
+{"question_id":"q_csx16_mse_542619_6_b","nudge":"Count 3 setup + 10×5 loop instructions + final slt/beq=55.","step":"Identify the governing relation and given values."},
+{"question_id":"q_csx16_mse_542619_7","nudge":"Array bytes are 01 FE FD 04.","step":"Identify the governing relation and given values."},
+{"question_id":"q_csx16_mse_542619_8","nudge":"$a1=10 so it scans ten values, not the final 101.","step":"Identify the governing relation and given values."},
+{"question_id":"q_csx16_quiz_8d124e_6","nudge":"OCR combines multiple prompts.","step":"Identify the governing relation and given values."},
+{"question_id":"q_csx16_quiz_8d124e_8","nudge":"A hits: 0x04,0x1E,0x8C; replacements at indices 0,1,8.","step":"Identify the governing relation and given values."},
+{"question_id":"q_csx19_mse_eba923_3","nudge":"Define PCB; explain four fields; list per-thread execution context.","step":"Identify the governing relation and given values."},
+{"question_id":"q_csx19_mse_eba923_6","nudge":"An inverted adjacent pair contributes 2a+b waiting versus a+2b after swapping; repeat until bursts are sorted.","step":"Identify the governing relation and given values."},
+{"question_id":"q_csx19_mse_eba923_8","nudge":"FCFS completion: 3,5,6,10,15,17.","step":"Identify the governing relation and given values."}
 ]

@@ -6758,5 +6758,27 @@
     "question_id": "q_mex34_quiz_f771be_4_b",
     "nudge": "Vendor quotes differ in both unit price and minimum order size, so compare total annual procurement cost at feasible quantities.",
     "step": "For each vendor, compute the least feasible order quantity, annual purchase cost plus ordering and holding costs using demand and lead-time assumptions, then select the vendor with the lowest total cost."
-  }
+  },
+{"question_id":"q_mex12_ese_a4e779_1","nudge":"Net work=1−0.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex12_quiz_e3edc7_1","nudge":"Using saturated steam tables: at 2 MPa saturated vapor h≈2798 kJ/kg,s≈6.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex12_quiz_e3edc7_3","nudge":"Energy balance: 1000−450=550 kW.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex13_ese_54c518_10","nudge":"Sketch boundary layer, separation point, reversed near-wall flow and wake.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex13_ese_54c518_4","nudge":"With ρ,V,D as repeating variables, obtain pressure ratio, length ratio, Reynolds number and relative roughness.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex13_ese_5c5926_6","nudge":"For steady fully developed flow, μu''=∂p/∂x.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex13_mse_1d7e2a_1_a","nudge":"Repeating variables ρ,N,D give the power scale ρN³D⁵ and the independent viscosity group μ/(ρND²), or its reciprocal.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex13_mse_d7e8fe_1_a","nudge":"Choose repeating variables ρ, N, and D.","step":"Write dimensions of each variable."},
+{"question_id":"q_mex13_tutorial_e97519_10","nudge":"Divergence=2−2=0.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex13_tutorial_e97519_14","nudge":"Integrate ψ_y=u and use −ψ_x=v; integrate φ_x=u and use φ_y=v.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex13_tutorial_e97519_9","nudge":"Integrate ψ_y=u and use −ψ_x=v to determine the integration term.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex18_ese_6a0231_3","nudge":"Sibling calculation gives Ra≈1.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex18_ese_6a0231_5","nudge":"Integrate the counterflow differential heat balances.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex18_ese_9fe536_3_a","nudge":"Use sibling h=10.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex20_mse_04e032_3","nudge":"Solve τ ẏ+y=At with zero initial condition.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex22_mse_d71858_15","nudge":"At t=λ, (t/λ)^k=1 for any k.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex22_mse_d71858_23","nudge":"S=1−F=exp[−(t/λ)^k]; at t=λ this is e⁻¹.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex22_mse_d71858_3","nudge":"J'=2(x−2); xnew=10−0.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex22_mse_d71858_4","nudge":"Unconstrained minimizer 5 is infeasible; the feasible point x≤3 closest to 5 is the boundary x=3.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex22_mse_d71858_47","nudge":"J'=2(x−4); substitute x=1.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex22_mse_d71858_8","nudge":"J'=4x(x²−2); positive nonzero root √2; substitution gives 4−8=−4.","step":"Identify the governing relation and given values."},
+{"question_id":"q_mex25_ese_eb1b9d_1","nudge":"Approximate derivatives/integrals at discrete nodes or control volumes, then solve the finite system.","step":"Identify the governing relation and given values."}
 ]

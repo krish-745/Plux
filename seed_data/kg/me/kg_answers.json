@@ -6846,5 +6846,27 @@
     "options": null,
     "answer": "1000",
     "solution": "1. D=3,000 bags/semester; S=₹400/order; H=0.2C. 2. EOQs at prices 120,108,100,112 are about 316,236,245,231; enforce vendor minimums, yielding Q=316,800,1000,400. 3. Total cost=DC+(D/Q)S+(Q/2)H. 4. Vendor 1: ₹367,589; Vendor 2: ₹334,140; Vendor 3: ₹311,200; Vendor 4: ₹343,480. 5. Vendor 3 has the lowest feasible total cost at 1,000 bags/order."
-  }
+  },
+{"question_id":"q_mex12_ese_a4e779_1","options":null,"answer":"Thermal efficiency 42%; reversed refrigerator COP 1.38.","solution":"Net work=1−0.58=0.42 MW; η=0.42. Reversed cycle removes 0.58 MW using 0.42 MW work, so COP=1.381."},
+{"question_id":"q_mex12_quiz_e3edc7_1","options":null,"answer":"Ideal Rankine efficiency ≈30.3%.","solution":"Using saturated steam tables: at 2 MPa saturated vapor h≈2798 kJ/kg,s≈6.341; at 10 kPa isentropic turbine quality≈0.759 and h≈2008. Pump work≈2 kJ/kg. η≈[(h3−h4)−wp]/[h3−(hf+wp)]=0.303."},
+{"question_id":"q_mex12_quiz_e3edc7_3","options":null,"answer":"Actual Qout=550 kW, efficiency=45%; Carnot efficiency≈63.5%, Carnot Qout≈365 kW.","solution":"Energy balance: 1000−450=550 kW. Hot reservoir 823.15 K, cold 300 K; ηCarnot=1−300/823.15≈.6355."},
+{"question_id":"q_mex13_ese_54c518_10","options":null,"answer":"Sketch boundary layer, separation point, reversed near-wall flow and wake. Low-momentum fluid cannot overcome downstream pressure rise.","solution":"Sketch boundary layer, separation point, reversed near-wall flow and wake. Low-momentum fluid cannot overcome downstream pressure rise."},
+{"question_id":"q_mex13_ese_54c518_4","options":null,"answer":"Δp/(ρV²)=F(l/D, ρVD/μ, k/D).","solution":"With ρ,V,D as repeating variables, obtain pressure ratio, length ratio, Reynolds number and relative roughness."},
+{"question_id":"q_mex13_ese_5c5926_6","options":null,"answer":"u(y)=Vy/h+(1/(2μ))(∂p/∂x)(y²−hy), with v=w=0.","solution":"For steady fully developed flow, μu''=∂p/∂x. Integrate and apply u(0)=0,u(h)=V. Zero pressure gradient is Couette flow; stationary walls with pressure forcing gives Poiseuille flow."},
+{"question_id":"q_mex13_mse_1d7e2a_1_a","options":null,"answer":"P=ρN³D⁵ F(ρND²/μ).","solution":"Repeating variables ρ,N,D give the power scale ρN³D⁵ and the independent viscosity group μ/(ρND²), or its reciprocal."},
+{"question_id":"q_mex13_mse_d7e8fe_1_a","options":null,"answer":"P=ρN³D⁵ F(ρND²/μ).","solution":"Using repeating variables ρ,N,D, the power scale is ρN³D⁵ and the independent viscosity group is μ/(ρND²), or its reciprocal."},
+{"question_id":"q_mex13_tutorial_e97519_10","options":null,"answer":"Physically possible; ψ=2xy+C; φ=x²−y²+C. Their gradients at (1,1) are orthogonal.","solution":"Divergence=2−2=0. Integrate velocity relations. At (1,1), ∇ψ=(2,2), ∇φ=(2,−2), dot product zero."},
+{"question_id":"q_mex13_tutorial_e97519_14","options":null,"answer":"ψ=xy−2y²+2x²+C; φ=x²/2−4xy−y²/2+C.","solution":"Integrate ψ_y=u and use −ψ_x=v; integrate φ_x=u and use φ_y=v."},
+{"question_id":"q_mex13_tutorial_e97519_9","options":null,"answer":"ψ=y⁴/12−x²y²/2+2xy+C; φ=−x³y/3+xy³/3+x²−y²+C.","solution":"Integrate ψ_y=u and use −ψ_x=v to determine the integration term. Integrate φ_x=u and match φ_y=v."},
+{"question_id":"q_mex18_ese_6a0231_3","options":null,"answer":"Natural-convection heat loss ≈17.22 kW; with radiation total ≈31.2 kW.","solution":"Sibling calculation gives Ra≈1.183×10⁶, Nu≈19.5 and h≈10.15 W/m²K. qconv=hπDLΔT≈17.22 kW; radiation adds ≈13.98 kW."},
+{"question_id":"q_mex18_ese_6a0231_5","options":null,"answer":"Counterflow ε=(1−exp[−NTU(1−Cr)])/(1−Cr exp[−NTU(1−Cr)]), Cr=Cmin/Cmax; alternatively derive the stated Stefan-log evaporation relation.","solution":"Integrate the counterflow differential heat balances. The alternative branch follows from steady diffusion of vapor through stagnant air and integration of the Stefan flux equation."},
+{"question_id":"q_mex18_ese_9fe536_3_a","options":null,"answer":"Convection loss ≈17.22 kW.","solution":"Use sibling h=10.15 W/m²K, area πDL and ΔT=150 K: q≈17.22 kW."},
+{"question_id":"q_mex20_mse_04e032_3","options":null,"answer":"For x=At: y=A[t−τ(1−e^(−t/τ))]; y/x=1−(1−e^(−z))/z, z=t/τ. Steady ramp lag error=Aτ.","solution":"Solve τ ẏ+y=At with zero initial condition. The normalized output tends to 1 and error Aτ(1−e^(−t/τ)) tends to Aτ."},
+{"question_id":"q_mex22_mse_d71858_15","options":null,"answer":"Failure probability at 1000 h is 1−e⁻¹≈0.6321.","solution":"At t=λ, (t/λ)^k=1 for any k."},
+{"question_id":"q_mex22_mse_d71858_23","options":null,"answer":"Survival probability at 1000 h is e⁻¹≈0.3679.","solution":"S=1−F=exp[−(t/λ)^k]; at t=λ this is e⁻¹."},
+{"question_id":"q_mex22_mse_d71858_3","options":null,"answer":"Jnew=40.96 at xnew=8.4.","solution":"J'=2(x−2); xnew=10−0.1(16)=8.4; Jnew=(8.4−2)²=40.96."},
+{"question_id":"q_mex22_mse_d71858_4","options":null,"answer":"Constrained optimum x=3.","solution":"Unconstrained minimizer 5 is infeasible; the feasible point x≤3 closest to 5 is the boundary x=3."},
+{"question_id":"q_mex22_mse_d71858_47","options":null,"answer":"dJ/dx at x=1 is −6.","solution":"J'=2(x−4); substitute x=1."},
+{"question_id":"q_mex22_mse_d71858_8","options":null,"answer":"x=√2≈1.414; J=−4.","solution":"J'=4x(x²−2); positive nonzero root √2; substitution gives 4−8=−4."},
+{"question_id":"q_mex25_ese_eb1b9d_1","options":null,"answer":"Discretization approximates continuous governing equations on a finite mesh/grid to form algebraic equations; methods include finite difference, finite volume, finite element.","solution":"Approximate derivatives/integrals at discrete nodes or control volumes, then solve the finite system."}
 ]
