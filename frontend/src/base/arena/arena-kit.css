@@ -254,7 +254,7 @@
 @keyframes ak-slip-fade { from { filter: brightness(0.6); } }
 
 /* ---------- The ring ---------- */
-.ak-ring-wrap { --ak-them: var(--c-pis); --ak-ring-h: 372px; --ak-canvas: color-mix(in oklab, var(--stock-up, #33302d) 78%, var(--paper) 6%); position: relative; display: grid; width: 100%; isolation: isolate; }
+.ak-ring-wrap { --ak-them: var(--c-pis); --ak-ring-h: 356px; --ak-canvas: color-mix(in oklab, var(--stock-up, #33302d) 78%, var(--paper) 6%); position: relative; display: grid; width: 100%; isolation: isolate; }
 .ak-ring { position: relative; z-index: 1; height: var(--ak-ring-h); }
 .ak-ring-floor, .ak-ring-ropes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .ak-ring-ropes { z-index: 2; pointer-events: none; filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.45)); }

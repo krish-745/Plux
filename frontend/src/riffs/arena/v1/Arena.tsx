@@ -7,7 +7,8 @@
  *               where it pushes past you) and its minutes. Arrows move the pick.
  *   the stage   the tape, large: you and the opponent named over the two columns, the goal's axes between, the gap in
  *               amber. Under it the way in, with the terms as marks on it.
- *   below       the record (every match as a cell, the proof graph's grammar) and the Studio's five workspaces.
+ *   played      up top on the right, over the ring: the record, every match as a cell (the proof graph's grammar).
+ *   below       the Studio's five workspaces.
  *
  * The way in is the authored moment, the bell. The slide is pulled: the spotlight comes up, the page around the ring
  * dims, Plux says Touch gloves. Then Go: the tape's two sides lunge at the spine and recoil, the ropes twang, the slide's
@@ -140,15 +141,21 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
 
   return (
     <main className="ar1-page" data-bell={bell}>
-      <header className="ar1-head">
-        <h1>Who do you want to face?</h1>
-        <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> <span className="ar1-dot" aria-hidden="true">·</span> {up.t} in {up.days} days</div>
-      </header>
-
       <div className="ar1-field">
-        <Roster groups={groups} sel={pick} onPick={pick_} axes={(r) => axesFor(goal, r)} more={{ n: offer.ask.length, open: more, onToggle: () => setMore((m) => !m) }} />
+        <div className="ar1-side">
+          <header className="ar1-head">
+            <h1>Who do you want to face?</h1>
+            <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> <span className="ar1-dot" aria-hidden="true">·</span> {up.t} in {up.days} days</div>
+          </header>
+          <Roster groups={groups} sel={pick} onPick={pick_} axes={(r) => axesFor(goal, r)} more={{ n: offer.ask.length, open: more, onToggle: () => setMore((m) => !m) }} />
+        </div>
 
         <section className="ar1-stage" data-bell={bell} aria-label="The match">
+          {/* the record, up top on the right: every match so far, one cell each */}
+          <section className="ar1-played" aria-labelledby="ar1-played">
+            <h2 id="ar1-played">Played <span>{PLAYED.length}, {counted} counted</span></h2>
+            <Record matches={PLAYED} onOpen={setOpen} from="4 weeks ago" />
+          </section>
           <Ring
             bell={bell}
             referee={{ call, mood }}
@@ -161,24 +168,18 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
         </section>
       </div>
 
-      <div className="ar1-below">
-        <section className="ar1-sec" aria-labelledby="ar1-played">
-          <h2 id="ar1-played">Played <span>{PLAYED.length}, {counted} counted</span></h2>
-          <Record matches={PLAYED} onOpen={setOpen} from="4 weeks ago" />
-        </section>
-        <section className="ar1-sec" aria-labelledby="ar1-studio">
-          <h2 id="ar1-studio">Studio</h2>
-          <div className="ar1-tools">
-            {STUDIO.map((t) => (
-              <a key={t.id} className="ar1-tool" href={`#${STUDIO_ROUTE[t.id]}`} style={{ '--ar1-tint': TINT(t.tint) } as CSSProperties}>
-                <Icon name={t.icon} size={22} />
-                <b>{t.word}</b>
-                <span>{t.what}</span>
-              </a>
-            ))}
-          </div>
-        </section>
-      </div>
+      <section className="ar1-below ar1-sec" aria-labelledby="ar1-studio">
+        <h2 id="ar1-studio">Studio</h2>
+        <div className="ar1-tools">
+          {STUDIO.map((t) => (
+            <a key={t.id} className="ar1-tool" href={`#${STUDIO_ROUTE[t.id]}`} style={{ '--ar1-tint': TINT(t.tint) } as CSSProperties}>
+              <Icon name={t.icon} size={22} />
+              <b>{t.word}</b>
+              <span>{t.what}</span>
+            </a>
+          ))}
+        </div>
+      </section>
 
       <SideSheet open={!!open} onOpenChange={(v) => !v && setOpen(null)} title={open?.o.title ?? ''} icon="flag">
         {open && (
