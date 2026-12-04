@@ -2,7 +2,7 @@
 id: T120
 type: task
 owner: tech-1
-status: doing
+status: done
 stream: 4
 plan: [B-2b.1, B-2b.2, B-2b.3, B-2b.5]
 replaces: [T051, T031, T018]
@@ -27,4 +27,4 @@ updated: 2026-12-04
 
 **Replaces:** T051, T031, T018 (kept for history, marked superseded).
 
-4 Dec: ground() is on the base (merge 0b0298d2); aligning the remaining callers continues on `wbs/6.43-t120-align`.
+4 Dec: ground() is on the base (merge 0b0298d2), and the callers are aligned to it (`wbs/6.43-t120-align`, merge 679f1a33).
