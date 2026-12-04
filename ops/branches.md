@@ -14,7 +14,7 @@ Refresh at every merge window (tech-pm, [T181](tasks/T181-nobody-works-blind.md)
 
 ## Live branches by stream (5 Dec, base tip `7622ecb5`)
 
-**Refreshed 5 Dec 2026** (base `7622ecb5`; tips of single-branch rows re-read, "Fold into" calls and the counts in State are from 4 Dec; branches new since 4 Dec not yet listed) from `scripts/branch-map.sh --since 2026-11-25` after `git fetch --prune` (tech-pm, [T181](tasks/T181-nobody-works-blind.md)). Next refresh after the 17:00 IST window, only if the base SHA moved. Counts are commits not on 6.4, by ancestry; the last section lists every remote branch.
+**Refreshed 5 Dec 2026** (base `7622ecb5`; tips of single-branch rows re-read, "Fold into" calls and the counts in State are from 4 Dec; branches new since 4 Dec are in the last section, not triaged) from `scripts/branch-map.sh --since 2026-11-25` after `git fetch --prune` (tech-pm, [T181](tasks/T181-nobody-works-blind.md)). Next refresh after the 17:00 IST window, only if the base SHA moved. Counts are commits not on 6.4, by ancestry; the last section lists every remote branch.
 
 "Fold into" is where the work lands. Nothing merges whole when the table says "port by path".
 
@@ -288,3 +288,73 @@ From `git for-each-ref` after `git fetch --prune`. "Not on base" counts commits 
 | 2026-11-12 | `shared/anonymity-check-roll-email` | `dcd9abbe` | 0 | yes |
 | 2026-11-11 | `wbs/3.2-site-scraper` | `cee91fb6` | 1 | no |
 | 2026-11-11 | `wbs/3.3-source-registry` | `661e3ea0` | 1 | no |
+
+## Branches new since 4 Dec (5 Dec refresh, base `7622ecb5`, not triaged)
+
+| Stream | Branch | Tip | State | Fold into, by ticket |
+| --- | --- | --- | --- | --- |
+| 3 | `wbs/3.14-integration` | `c0117537` | 2026-12-05; main+502/-189 vs main, base-5 vs base; paths: evals/ frontend/ frontend/src kg/ prototype/api | — (not triaged) |
+| 3 | `wbs/3.13-source-table` | `2015aa32` | 2026-12-05; main+130/-189 vs main, base-358 vs base; paths: evals/ evals/plux evals/tests kg/ prototype/api | — (not triaged) |
+| 2 | `wbs/2.60-contract-audit-pack` | `dfbcea6a` | 2026-12-05; main+439/-189 vs main, base-54 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 2 | `wbs/2.17-feed-refresh-o` | `97ed0a26` | 2026-12-05; main+484/-189 vs main, base-5 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 1 | `wbs/1.11-board-checked-kinds` | `345ed383` | 2026-12-05; main+292/-1617 vs main, base-1916 vs base; paths: .claude/skills frontend/ frontend/src | — (not triaged) |
+| 6 | `int/6.51-t257-admin-turns-c2` | `09f5010b` | 2026-12-05; main+440/-189 vs main, base-48 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 6 | `int/6.50-t256-admin-courses-c2` | `06a08dfe` | 2026-12-05; main+438/-189 vs main, base-50 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 5 | `int/5.48-t205-c2` | `5e1f3b66` | 2026-12-05; main+499/-189 vs main, base-5 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 5 | `int/5.37-answer-keys-c2` | `4cf16aa4` | 2026-12-05; main+440/-189 vs main, base-48 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 4 | `int/4.2-t233-course-columns-c2` | `01577654` | 2026-12-05; main+487/-189 vs main, base-1 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 3 | `int/3.6-rules-on-base` | `27708d35` | 2026-12-05; main+437/-189 vs main, base-51 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 3 | `int/3.13-source-table-c2` | `ea34de8a` | 2026-12-05; main+438/-189 vs main, base-50 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 3 | `int/3.12-dq-fixes-c2` | `858719bc` | 2026-12-05; main+437/-189 vs main, base-51 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 3 | `int/3.11-upsc-goal-c2` | `076a1f95` | 2026-12-05; main+440/-189 vs main, base-54 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 3 | `int/3.11-core-engg-data-c2` | `6b6125a8` | 2026-12-05; main+442/-189 vs main, base-46 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 3 | `int/3.10-quant-gaps-c2` | `4444906f` | 2026-12-05; main+443/-189 vs main, base-54 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 2 | `int/2.32-external-coverage-gate-c2` | `3ae43cb4` | 2026-12-05; main+437/-189 vs main, base-51 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 2 | `int/2.30-label-review-c2` | `ae7fe432` | 2026-12-05; main+437/-189 vs main, base-51 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 1 | `int/1.22-t207-calendar` | `45060e12` | 2026-12-05; main+485/-188 vs main, base-0 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| ? | `demo/board-1page` | `fd76f5c5` | 2026-12-05; main+31/-224 vs main, base-518 vs base; paths: prototype/api prototype/demo prototype/voice_local | — (not triaged) |
+| 6 | `wbs/6.53-practice-signals` | `f377dea3` | 2026-12-04; main+136/-189 vs main, base-352 vs base; paths: evals/ evals/plux evals/tests kg/ prototype/api | — (not triaged) |
+| 6 | `wbs/6.51-t257-admin-turns` | `b4cb946a` | 2026-12-04; main+79/-189 vs main, base-409 vs base; paths: kb/ kg/ kg/common kg/me kg/review | — (not triaged) |
+| 6 | `wbs/6.50-t256-admin-courses` | `d1daa539` | 2026-12-04; main+77/-189 vs main, base-411 vs base; paths: kb/ kg/ kg/common kg/me kg/review | — (not triaged) |
+| 6 | `wbs/6.42-e2e-demo` | `76493b0a` | 2026-12-04; main+1/-323 vs main, base-622 vs base; paths: prototype/api | — (not triaged) |
+| 6 | `wbs/6.35-continuity-l` | `bd7c9b13` | 2026-12-04; main+1/-657 vs main, base-956 vs base; paths: prototype/ prototype/api | — (not triaged) |
+| 6 | `wbs/6.34-b2d-rows` | `94a70112` | 2026-12-04; main+1/-657 vs main, base-956 vs base; paths: docs/backend evals/memory_switch evals/t010 prototype/api | — (not triaged) |
+| 6 | `wbs/6.33-figure-rule` | `2e9d3519` | 2026-12-04; main+2/-410 vs main, base-709 vs base; paths: bank/ bank/families bank/out kg/ | — (not triaged) |
+| 6 | `wbs/6.32-merge-gate-close` | `24a81bc7` | 2026-12-04; main+1/-654 vs main, base-953 vs base; paths: experiments/synth_e2e experiments/t020 | — (not triaged) |
+| 4 | `wbs/4.5-v51-integration-check` | `a5178d42` | 2026-12-04; main+4/-403 vs main, base-698 vs base; paths: bank/ bank/families bank/out kg/ | — (not triaged) |
+| 4 | `wbs/4.5-t234-eval-release` | `493f3d56` | 2026-12-04; main+54/-532 vs main, base-781 vs base; paths: bank/ bank/families bank/out bank/scripts kg/ | — (not triaged) |
+| 4 | `wbs/4.2-t233-course-columns` | `b355c258` | 2026-12-04; main+2/-225 vs main, base-522 vs base; paths: kb/migrations kb/tests kg/ seed_data/kg | — (not triaged) |
+| 4 | `wbs/4.15-t230-answer-keys` | `8e026a43` | 2026-12-04; main+268/-377 vs main, base-412 vs base; paths: bank/ bank/families bank/out kg/ | — (not triaged) |
+| 4 | `wbs/4.13-note-vectors` | `8d0805c2` | 2026-12-04; main+1/-42 vs main, base-490 vs base; paths: ops/tasks seed_data/vectors | — (not triaged) |
+| 4 | `wbs/4.1-t209-support-int` | `87b152c3` | 2026-12-04; main+133/-189 vs main, base-355 vs base; paths: evals/ evals/plux evals/tests kg/ prototype/api | — (not triaged) |
+| 4 | `wbs/4.1-embed-768-defaults` | `5f3d1c07` | 2026-12-04; main+128/-189 vs main, base-360 vs base; paths: evals/ evals/plux evals/tests kg/ prototype/api | — (not triaged) |
+| 3 | `wbs/3.12-dq-fixes` | `f24c8c2b` | 2026-12-04; main+3/-777 vs main, base-1073 vs base; paths: seed/rules | — (not triaged) |
+| 3 | `wbs/3.11-upsc-goal` | `625e0321` | 2026-12-04; main+5/-225 vs main, base-524 vs base; paths: kg/packs kg/upsc seed_data/kg | — (not triaged) |
+| 3 | `wbs/3.11-core-engg-data` | `1eaa88ab` | 2026-12-04; main+7/-191 vs main, base-483 vs base; paths: seed/core_engg | — (not triaged) |
+| 3 | `wbs/3.10-quant-gaps` | `914c7d8c` | 2026-12-04; main+8/-191 vs main, base-490 vs base; paths: bank/families bank/scripts kg/cs | — (not triaged) |
+| 3 | `wbs/3.1-eval-trust` | `0fd4d7b5` | 2026-12-04; main+71/-1492 vs main, base-1857 vs base; paths: evals/students experiments/ experiments/knowledge_graphs experiments/prototype-v1 kg/ | — (not triaged) |
+| 1 | `wbs/1.22-t207-calendar` | `228d2aca` | 2026-12-04; main+1/-228 vs main, base-527 vs base; paths: app/ prototype/api | — (not triaged) |
+| ? | `tl/merge-6.4` | `bbeaeda1` | 2026-12-04; main+165/-189 vs main, base-352 vs base; paths: evals/ evals/plux evals/students kg/ prototype/api | — (not triaged) |
+| ? | `shared/decisions-4dec` | `f67cb596` | 2026-12-04; main+1/-1474 vs main, base-1884 vs base; paths: ops/tasks | — (not triaged) |
+| 6 | `int/6.54-merge-4dec` | `99453f0d` | 2026-12-04; main+434/-189 vs main, base-54 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 6 | `int/6.52-evals` | `df6b0057` | 2026-12-04; main+31/-191 vs main, base-459 vs base; paths: evals/ evals/agent evals/compare evals/judge evals/plux | — (not triaged) |
+| 6 | `int/6.51-data-small` | `f704aa0d` | 2026-12-04; main+170/-189 vs main, base-318 vs base; paths: bank/scripts evals/ evals/plux evals/students kg/ | — (not triaged) |
+| 6 | `int/6.50-data-ext` | `27bc1af6` | 2026-12-04; main+397/-189 vs main, base-91 vs base; paths: bank/scripts evals/ kg/ kg/cs prototype/api | — (not triaged) |
+| 6 | `int/6.29-habit-rollup` | `0877e386` | 2026-12-04; main+3/-191 vs main, base-487 vs base; paths: prototype/api prototype/web | — (not triaged) |
+| 5 | `int/5.48-t205` | `a72476fa` | 2026-12-04; main+148/-189 vs main, base-355 vs base; paths: evals/ evals/plux evals/t205 kg/ prototype/api | — (not triaged) |
+| 4 | `int/4.5-v51-integration-check` | `0ab255ec` | 2026-12-04; main+5/-191 vs main, base-485 vs base; paths: kg/ prototype/api | — (not triaged) |
+| 4 | `int/4.4-graphs-all-goals` | `0e77462f` | 2026-12-04; main+54/-191 vs main, base-436 vs base; paths: kb/ kg/ kg/common kg/me kg/review | — (not triaged) |
+| 4 | `int/4.2-t233-course-columns` | `d30a5218` | 2026-12-04; main+132/-189 vs main, base-358 vs base; paths: evals/ evals/plux evals/tests kg/ prototype/api | — (not triaged) |
+| 4 | `int/4.13-note-vectors` | `a6ad2a26` | 2026-12-04; main+2/-40 vs main, base-488 vs base; paths: docs/prd_v2 ops/ ops/tasks | — (not triaged) |
+| 3 | `int/3.6-rules-tables` | `a645c654` | 2026-12-04; main+12/-189 vs main, base-476 vs base; paths: ops/tasks seed/rules | — (not triaged) |
+| 3 | `int/3.13-source-table` | `0eb146c8` | 2026-12-04; main+136/-189 vs main, base-353 vs base; paths: evals/ evals/plux kg/ prototype/api | — (not triaged) |
+| 3 | `int/3.12-dq-fixes` | `afbc30bf` | 2026-12-04; main+139/-189 vs main, base-349 vs base; paths: evals/ evals/plux kg/ prototype/api seed/rules | — (not triaged) |
+| 3 | `int/3.10-quant-gaps` | `49608a93` | 2026-12-04; main+139/-189 vs main, base-360 vs base; paths: evals/ evals/plux evals/tests kg/ prototype/api | — (not triaged) |
+| 2 | `int/2.x-evals` | `80f2226f` | 2026-12-04; main+51/-191 vs main, base-439 vs base; paths: evals/ evals/agent evals/compare evals/plux evals/ps_bundle | — (not triaged) |
+| 2 | `int/2.28-eco14-engine` | `eed1e0ea` | 2026-12-04; main+136/-189 vs main, base-360 vs base; paths: evals/ evals/plux evals/tests kg/ prototype/api | — (not triaged) |
+| 2 | `int/2.23-proof-climb` | `7030c170` | 2026-12-04; main+137/-189 vs main, base-360 vs base; paths: evals/ evals/plux evals/tests kg/ prototype/api | — (not triaged) |
+| 2 | `int/2.21-t204-d1-twins` | `8bb0507d` | 2026-12-04; main+3/-191 vs main, base-490 vs base; paths: prototype/api | — (not triaged) |
+| 2 | `int/2.17-profile-set` | `a33b1311` | 2026-12-04; main+135/-189 vs main, base-356 vs base; paths: evals/ evals/plux evals/students evals/tests kg/ | — (not triaged) |
+| 2 | `int/2.13-green-line` | `957093d4` | 2026-12-04; main+135/-189 vs main, base-355 vs base; paths: evals/ evals/plux evals/tests kg/ prototype/api | — (not triaged) |
+| 2 | `int/2.12-harden-image` | `8bfd08be` | 2026-12-04; main+133/-188 vs main, base-355 vs base; paths: evals/ evals/plux evals/tests kg/ prototype/api | — (not triaged) |
+| ? | `demo/board-voice` | `2e4c2c79` | 2026-12-04; main+15/-224 vs main, base-518 vs base; paths: prototype/api prototype/voice_local | — (not triaged) |
