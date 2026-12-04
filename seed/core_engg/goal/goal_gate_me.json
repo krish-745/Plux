@@ -59,11 +59,6 @@
       "syllabus_topic": "Directional derivatives and line, surface, and volume integrals"
     },
     {
-      "skill": "tensor_fields_differentiation_divergence",
-      "w": 1.0,
-      "syllabus_topic": "Applications of divergence, curl, and planar integral theorems"
-    },
-    {
       "skill": "separable_linear_first_order",
       "w": 1.0,
       "syllabus_topic": "Linear and nonlinear first-order ODEs"
@@ -137,11 +132,6 @@
       "skill": "principle_virtual_work",
       "w": 0.7,
       "syllabus_topic": "Principle of virtual work"
-    },
-    {
-      "skill": "euler_equations_rigid",
-      "w": 0.7,
-      "syllabus_topic": "Planar kinematics and dynamics of rigid bodies"
     },
     {
       "skill": "impulse_momentum_particle",
@@ -609,11 +599,6 @@
       "syllabus_topic": "Geometry, mensuration, basic statistics, and probability"
     },
     {
-      "skill": "cfd_solution_techniques_tradeoffs",
-      "w": 0.7,
-      "syllabus_topic": "Deductive and inductive logic"
-    },
-    {
       "skill": "halton_quasi_random_sequence",
       "w": 0.7,
       "syllabus_topic": "Analogies and numerical pattern reasoning"
@@ -627,6 +612,11 @@
       "skill": "csg_boolean_operations",
       "w": 0.7,
       "syllabus_topic": "Spatial assembly, grouping, paper folding, cutting, and 2D/3D patterns"
+    },
+    {
+      "skill": "x_analytical_reasoning",
+      "w": 0.7,
+      "syllabus_topic": "Deductive and inductive logic"
     }
   ],
   "source_url": "https://gate2027.iitm.ac.in/static/doc/GATE2027_Syllabus/ME_GATE2027_Syllabus.pdf",

@@ -1,3 +1,5 @@
+> **Not loadable (4 Dec).** The A3 review sampled 20 `covers` links and found 16 wrong: courses got every skill of a loosely matched course (for example, Microrobotics tagged with cam profiles). The counts below are inflated. Redo the mapping with a per-link check before anyone loads it.
+
 # Outside-resource coverage gaps
 
 Baseline is the pre-lane state (no rows in `resources_me.jsonl`); after is the union of NPTEL and OCW rows generated here.

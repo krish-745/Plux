@@ -458,7 +458,7 @@ def m_flow(r, lv):
     h0, h1 = r.choice([50, 60, 80]), r.choice([20, 25, 30])
     e = math.log(h0 / h1)
     if lv == 0:
-        stem = f"A cylinder is upset from {h0} mm to {h1} mm height. Find the true strain."
+        stem = f"A cylinder is upset from {h0} mm to {h1} mm height. Find the magnitude of the true strain."
         alt = simpson(lambda h: 1 / h, h1, h0, 2000)
         return item("plastic_deformation_flow_stress", stem, e, "", f"ε = ln(h0/h1) = {fmt(e)}.", alt, "logarithm vs integrating dh/h", 1e-6)
     Y = K * e ** n / (n + 1)
@@ -559,7 +559,7 @@ def s_turning(r, lv):
     t = p * (L + a) / (f * N)
     revs = p * (L + a) / f
     alt = revs / (V * 1000 / (math.pi * D))
-    stem = (f"A {D} mm bar is turned over a length of {L} mm with {a} mm of approach and overrun, at {V} m/min and feed {f} mm/rev, "
+    stem = (f"A {D} mm bar is turned over a length of {L} mm with {a} mm in total for approach and overrun, at {V} m/min and feed {f} mm/rev, "
             f"in {p} pass{'es' if p > 1 else ''}. Find the machining time in minutes.")
     dis = [(p * L / (f * N), "left out approach and overrun"), (p * (L + a) / (f * V), "used cutting speed as rev/min"), ((L + a) / (f * N), "counted one pass")]
     return item("lathe_setting_operations", stem, t, "min", f"N = 1000V/(πD) = {fmt(N)} rpm; t = p(L + a)/(fN) = {fmt(t)} min.", alt, "time from feed rate vs counting revolutions", 1e-9, dis, lv == 2)
@@ -741,7 +741,7 @@ def e_true(r, lv):
     if lv == 0:
         et = math.log(1 + eng)
         alt = simpson(lambda x: 1 / x, L0, L, 2000)
-        stem = f"A tensile bar with gauge length {L0} mm is stretched uniformly to {fmt(L)} mm. Find the true strain."
+        stem = f"A tensile bar with gauge length {L0} mm is stretched uniformly to {fmt(L)} mm. Find the magnitude of the true strain."
         return item("tensile_yield_uts_elongation", stem, et, "", f"ε = ln(L/L0) = {fmt(et)}.", alt, "ln(1+e) vs integrating dL/L", 1e-6)
     st = s * (1 + eng)
     alt = F / (A0 * L0 / L)
@@ -969,11 +969,15 @@ def to_row(course, idx, raw, lv):
 def generate(seed=0):
     out = {}
     for course, gens in COURSES.items():
-        rows, idx = [], 1
+        rows, idx, seen = [], 1, set()
         for gi, g in enumerate(gens):
             for lv in range(3):
-                r = random.Random(f"{seed}-{course}-{gi}-{lv}")
-                rows.append(to_row(course, idx, g(r, lv), lv))
+                for attempt in range(50):  # re-draw if two levels land on the same numbers
+                    raw = g(random.Random(f"{seed}-{course}-{gi}-{lv}-{attempt}"), lv)
+                    if raw["stem"] not in seen:
+                        break
+                seen.add(raw["stem"])
+                rows.append(to_row(course, idx, raw, lv))
                 idx += 1
         out[course] = rows
     return out

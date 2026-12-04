@@ -23,3 +23,9 @@ def test_every_item_double_checked_and_mcq_consistent():
             if x["format"] == "mcq":
                 assert len(x["options"]) == 4 and len(set(x["options"])) == 4
                 assert x["distractor_reasons"]["ABCD".index(x["answer"])] == "correct"
+
+
+def test_no_duplicate_stems():
+    for course, rows in core_items.generate().items():
+        stems = [x["question_text"] for x in rows]
+        assert len(stems) == len(set(stems)), course
