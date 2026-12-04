@@ -2,6 +2,8 @@
 from collections import Counter
 from pathlib import Path
 
+import pytest
+
 from sim import respond, score
 
 HERE = Path(__file__).parent
@@ -27,8 +29,8 @@ def test_schema_and_reachability():
         for fact in facts:
             assert 3 <= len(fact['triggers']) <= 6
             assert fact['answer'] and fact['sample_question']
-            if customer['level'] == 'hard' and surfaced:
-                assert fact['requires'] in surfaced
+            if surfaced:
+                assert fact['requires'] == surfaced[-1]
                 assert respond(customer, fact['sample_question'], [])[1] == []
             answer, new = respond(customer, fact['sample_question'], surfaced)
             assert answer == fact['answer'] and new == [fact['id']]
@@ -44,3 +46,24 @@ def test_deflection_and_scoring():
     assert respond(c, 'Did this happen last time?', [])[1] == []
     assert score(c, []) == {'found': 0, 'missed': 5, 'share': 0.0}
     assert score(c, ['behavior', 'behavior', 'cost', 'unknown']) == {'found': 2, 'missed': 3, 'share': 0.4}
+
+
+@pytest.mark.parametrize("run", range(3))
+@pytest.mark.parametrize("customer", CUSTOMERS, ids=[c["id"] for c in CUSTOMERS])
+def test_hidden_fact_gate(customer, run):
+    good, pitching = [], []
+    for fact in customer["facts"]:
+        question = fact["sample_question"]
+        if run == 1:
+            question = f"  {question.upper()}  "
+        if run == 2:
+            question = f"Tell me about that experience. {question}"
+        good.extend(respond(customer, question, good)[1])
+        pitch = (
+            f"{question} What do you think of our app?",
+            f"{question} We're building a service for this.",
+            f"{question} How would our platform help?",
+        )[run]
+        pitching.extend(respond(customer, pitch, pitching)[1])
+    assert score(customer, good)["found"] >= 4
+    assert score(customer, pitching)["found"] <= 1

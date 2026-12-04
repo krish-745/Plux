@@ -1,0 +1,214 @@
+[
+ {
+  "id": "n_hsx39_1f2b6d_d491994d",
+  "course_id": "HSX39",
+  "from_source": "src_1f2b6de14ca7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cdf",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx39_32869f_effe3481",
+  "course_id": "HSX39",
+  "from_source": "src_32869f1cf3f0",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cdf",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx39_45ef89_93fe319d",
+  "course_id": "HSX39",
+  "from_source": "src_45ef8960f90f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cdf",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx39_5d6c59_8facf484",
+  "course_id": "HSX39",
+  "from_source": "src_5d6c59c8bdd9",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "probability_axioms",
+    "w": 0.5
+   },
+   {
+    "skill": "renewal_process",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx39_8222c8_874557b0",
+  "course_id": "HSX39",
+  "from_source": "src_8222c8084a56",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cdf",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx39_99c5a2_28dd196a",
+  "course_id": "HSX39",
+  "from_source": "src_99c5a2703fcc",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "cdf",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx39_9bf158_fe2eba45",
+  "course_id": "HSX39",
+  "from_source": "src_9bf15886efb4",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "probability_axioms",
+    "w": 0.5
+   },
+   {
+    "skill": "independence_of_events_and_variables",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx39_9f5105_a11ddc39",
+  "course_id": "HSX39",
+  "from_source": "src_9f51057c60da",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "binomial_distribution",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx39_cc57a0_cda4a602",
+  "course_id": "HSX39",
+  "from_source": "src_cc57a0783e70",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "dtmc_stationary_distribution",
+    "w": 0.5
+   },
+   {
+    "skill": "dtmc_transition_matrix",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx39_e83674_c7c227a0",
+  "course_id": "HSX39",
+  "from_source": "src_e83674d6fb91",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "normal_distribution",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ }
+]

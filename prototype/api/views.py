@@ -2,8 +2,12 @@
 
 from __future__ import annotations
 
-from experiments.prototype_1_3 import settings as engine_settings
-from experiments.prototype_1_3.kt_engine import GATE_N
+from experiments.prototype_1_3 import macro, ordinance, settings as engine_settings
+from experiments.prototype_1_3.academic_rules import Registration
+from experiments.prototype_1_3.coverage import coverage as plan_coverage
+from experiments.prototype_1_3.kt_engine import GATE_N, confident_low, proof_line
+from experiments.prototype_1_3.outcomes import blocked_answer
+from experiments.prototype_1_3.schemas import StudentProfile
 from experiments.prototype_1_3.stats import sigmoid
 
 from prototype.api import db, feedback, kg_read, outside, reasons, retrieve, sources, strength
@@ -27,17 +31,45 @@ def proof_state(s, has_evidence: bool, claimed: bool, now: float) -> str:
 
 def progress(s) -> dict:
     """Progress toward proof, the D017 bar's own parts (PrototypePlan_v1 section 10)."""
-    ability = sigmoid(s.elo_theta)
-    return {
+    line = proof_line(s)  # Proof-3: only under confident_elo
+    # d017 compares the score with a fixed line; confident_elo compares the low end of its band with CONF_BAR
+    ability = confident_low(s) if line else sigmoid(s.elo_theta)
+    out = {
         "checks": s.assessments_taken,
         "checks_needed": GATE_N,
         "distinct_passes": len(s.passed_items),
         "passes_needed": 2,
         "last_missed": s.consecutive_misses > 0,
         "ability": round(ability, 3),
-        "ability_needed": engine_settings.ELO_PROVEN,
+        "ability_needed": engine_settings.CONF_BAR if line else engine_settings.ELO_PROVEN,
         "belief": round(s.predicted_mean, 3),
         "next_review_day": s.next_review_day,
+    }
+    if line:
+        out["evidence"] = line["words"]
+    return out
+
+
+def _profile_goal(w: World, p):
+    """Resolve profiles with no mapped goal to the planner's catalogue-only goal object.
+    A mapped goal is read from the graph, so a World built without a Buddy (the show-cards test) still resolves."""
+    goal = w.kg.goals.get(p.goal_id)
+    if goal is not None:
+        return goal
+    return w.buddy._goal(p)
+
+
+def _profile_goal_scope(w: World, p) -> dict:
+    from prototype.api import goal_graphs
+
+    if p.goal_id:
+        return goal_graphs.plan_scope(w.kg, p.goal_id)
+    return {
+        "id": "",
+        "name": p.declared_goal_raw or "No declared goal",
+        "mapped": False,
+        "plan_mode": "guidance",
+        "mock": None,
     }
 
 
@@ -49,7 +81,7 @@ def proven_set(w: World, sid: str) -> set[str]:
 def readiness(w: World, sid: str) -> dict:
     """Weighted share of the goal's topics that are proven (CARD-13's idea on the engine's topics)."""
     p = w.profile(sid)
-    g = w.kg.goals[p.goal_id]
+    g = _profile_goal(w, p)
     states = w.states(sid)
     total = sum(g.weights.get(t, 1.0) for t in g.targets) or 0.0
     proven = sum(g.weights.get(t, 1.0) for t in g.targets if t in states and states[t].proficiency_demonstrated)
@@ -137,6 +169,8 @@ def _block_view(w: World, b: dict, graphs: list[str]) -> dict:
 
 
 def week(w: World, sid: str) -> dict:
+    from prototype.api.assessment_formats import assessment_formats
+
     v, plan = w.latest(sid)
     wk = plan.get("week", {})
     profile = w.profile(sid)
@@ -157,7 +191,34 @@ def week(w: World, sid: str) -> dict:
         "no_material_count": len(wk.get("no_material") or []),
         "deferred": wk.get("deferred", []),
         "outside": outside_steps,
+        **({"assessment_formats": formats} if (formats := assessment_formats(profile.goal_id, sid)) else {}),
     }
+
+
+def semester_eligibility(w: World, profile: StudentProfile, plan: dict) -> dict:
+    """Project saved semester eligibility using the current profile, without updating the snapshot."""
+    if profile.cgpa_known:
+        return {**plan, "ask": None} if plan.get("ask") else plan
+    semesters = plan.get("semesters", {})
+    excluded = plan.get("excluded") or {}
+    candidates = {code for codes in semesters.values() for code in codes}
+    candidates.update(code for code, reason in excluded.items() if reason.startswith("CGPA_BELOW_MIN"))
+    registration = Registration(w.kg, profile, w.buddy.rules.get("academic_rules"))
+    blocked = {
+        code: reason for code in sorted(candidates)
+        if (course := w.kg.courses.get(code))
+        and (reason := registration.refusal(course) or macro.cgpa_exclusion(profile, course))
+        and reason.startswith("CGPA_UNKNOWN")
+    }
+    projected = {**plan, "standing": ordinance.standing(None)}
+    if blocked:
+        semesters = {term: [code for code in codes if code not in blocked] for term, codes in semesters.items()}
+        excluded = {**excluded, **blocked}
+        projected.update(semesters=semesters, excluded=excluded)
+        if (goal := w.kg.goals.get(plan.get("goal_id"))) is not None:
+            projected["coverage"] = plan_coverage(goal, w.kg, profile, semesters, excluded, registration=registration)
+    projected["ask"] = macro.cgpa_ask(profile, w.kg, excluded, registration)
+    return projected
 
 
 def semester(w: World, sid: str) -> dict:
@@ -166,6 +227,7 @@ def semester(w: World, sid: str) -> dict:
     v, plan = w.latest(sid)
     names = kg_read.course_names()
     p = w.profile(sid)
+    plan = semester_eligibility(w, p, plan)
     programme_courses = programmes.view(w.kg, p.programme).courses
     sems = []
     for s, codes in sorted(plan["semesters"].items(), key=lambda x: int(x[0])):
@@ -196,11 +258,14 @@ def semester(w: World, sid: str) -> dict:
         "version": v,
         "goal_id": plan.get("goal_id"),
         "goal": goal_name(plan.get("goal_id", "")),
+        **({"notes": plan["notes"]} if plan.get("notes") else {}),
         "semesters": sems,
-        "goal_scope": goal_graphs.plan_scope(w.kg, p.goal_id),
+        "ask": plan.get("ask"),
+        "goal_scope": _profile_goal_scope(w, p),
         "completed": sorted(p.completed_courses),
         "completed_named": [{"code": c, "name": _course(c)["name"]} for c in sorted(p.completed_courses)],
         "excluded": plan.get("excluded"),
+        **({"academic_rules": plan["academic_rules"]} if "academic_rules" in plan else {}),
         "coverage": {"level": cov.get("level"), "no_topic_map": cov.get("no_topic_map"),
                      "outside_catalogue": cov.get("outside_catalogue"), "limits": cov.get("limits"),
                      "programme_scope": programme_coverage, "programme_note": programme_note},
@@ -272,7 +337,7 @@ def change_cards(w: World, sid: str, limit: int) -> list[dict]:
 def model(w: World, sid: str) -> dict:
     p = w.profile(sid)
     states = w.states(sid)
-    g = w.kg.goals[p.goal_id]
+    g = _profile_goal(w, p)
     now = w.clock(sid)
     raw = w.store.states(sid)  # before the clock's decay, for the strength bar
     this_week = {b["micro"] for b in w.latest(sid)[1].get("week", {}).get("blocks", [])}
@@ -299,7 +364,9 @@ def model(w: World, sid: str) -> dict:
     return {"topics": rows, "readiness": readiness(w, sid), "strength_note": strength.COPY["faded_note"],
             "goal_topics_untouched": sum(1 for t in g.targets if t in states and states[t].assessments_taken == 0
                                          and t not in p.self_declared_skills),
-            "completed_courses": [{"code": c, "grade": round(gp, 2)} for c, gp in sorted(p.completed_courses.items())]}
+            "completed_courses": [{"code": c, "grade": round(gp, 2) if gp is not None else None,
+                                   **({"simulated": True} if c in p.simulated_completed_courses else {})}
+                                  for c, gp in sorted(p.completed_courses.items())]}
 
 
 def evidence(w: World, sid: str, limit: int = 30) -> list[dict]:
@@ -338,6 +405,11 @@ def is_done(item_id: str, done: set[str]) -> bool:
 
 def today(w: World, sid: str, minutes: int = 30) -> dict:
     """One next step for the minutes available (HOME-01), the latest changes (HOME-02), readiness (HOME-05)."""
+    if w.store.latest_plan(sid) is None:
+        p = w.profile(sid)
+        if p.current_semester > p.last_semester:
+            return blocked_answer("PLANNING_HORIZON", "There are no semesters left in the planning horizon.")
+        return blocked_answer("plan_unavailable", "A plan is not available for this student yet.")
     wk = week(w, sid)
     done = answered_this_week(w, sid)
     blocks = [b for b in wk["blocks"] if b["assessed"]]
@@ -376,8 +448,8 @@ def coverage(w: World, sid: str, n_blocks: int, n_outside: int) -> dict:
     from prototype.api import goal_graphs
 
     p = w.profile(sid)
-    g = w.kg.goals[p.goal_id]
-    goal_scope = goal_graphs.plan_scope(w.kg, p.goal_id)
+    g = _profile_goal(w, p)
+    goal_scope = _profile_goal_scope(w, p)
     covered = bool(n_blocks or n_outside or (goal_scope["mock"] or {}).get("available"))
     out = {"covered": covered, "goal": g.name, "electives": [], "goal_scope": goal_scope}
     if goal_scope["plan_mode"] == "guidance":

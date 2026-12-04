@@ -1,0 +1,29 @@
+{
+ "course": {
+  "id": "me_x_wikipedia_glossary_r2_c3",
+  "name": "Wikipedia glossary R2 (C3 - Machines vibrations and design)",
+  "item": "wikipedia:glossary_r2_c3"
+ },
+ "resources": [
+  {
+   "id": "me_r_c2af284fc09f",
+   "title": "Goodman relation",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Goodman_relation",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_c2af284fc09f",
+   "covers": [
+    {
+     "skill": "fatigue_sn_curve_metals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

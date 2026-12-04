@@ -1,0 +1,49 @@
+{
+ "course": {
+  "id": "common_x_wikipedia_glossary_r2_h2",
+  "name": "Wikipedia glossary R2 (H2 - Engineering mathematics)",
+  "item": "wikipedia:glossary_r2_h2"
+ },
+ "resources": [
+  {
+   "id": "common_r_1afcc4391b26",
+   "title": "Stokes' theorem",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Stokes'_theorem",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_1afcc4391b26",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "common_r_cd0636d0cb67",
+   "title": "Divergence theorem",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://en.wikipedia.org/wiki/Divergence_theorem",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_cd0636d0cb67",
+   "covers": [
+    {
+     "skill": "multiple_integrals",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

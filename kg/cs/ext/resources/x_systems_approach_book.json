@@ -1,0 +1,946 @@
+{
+ "course": {
+  "id": "x_systems_approach_book",
+  "name": "Computer Networks: A Systems Approach",
+  "url": null,
+  "licence": null,
+  "item": "systems_approach:book"
+ },
+ "resources": [
+  {
+   "id": "r_06cf4a1e02ca",
+   "title": "multicast",
+   "role": "teach",
+   "ord": 69,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/scaling/multicast.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_06cf4a1e02ca",
+   "covers": [
+    {
+     "skill": "multicast_routing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_0b1e487d3aff",
+   "title": "software",
+   "role": "teach",
+   "ord": 50,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/foundation/software.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_0b1e487d3aff",
+   "covers": [
+    {
+     "skill": "socket_programming",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1b3fdb9119a1",
+   "title": "global",
+   "role": "teach",
+   "ord": 65,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/scaling/global.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1b3fdb9119a1",
+   "covers": [
+    {
+     "skill": "bgp",
+     "w": 0.6
+    },
+    {
+     "skill": "ipv4_subnetting_cidr",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_1c5d2252304c",
+   "title": "requirements",
+   "role": "teach",
+   "ord": 49,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/foundation/requirements.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_1c5d2252304c",
+   "covers": [
+    {
+     "skill": "network_edge_core",
+     "w": 0.8
+    },
+    {
+     "skill": "network_topologies",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_2027d0c35175",
+   "title": "systems",
+   "role": "teach",
+   "ord": 77,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/security/systems.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_2027d0c35175",
+   "covers": [
+    {
+     "skill": "email_security",
+     "w": 0.3
+    },
+    {
+     "skill": "tls_handshake_detail",
+     "w": 0.35
+    },
+    {
+     "skill": "ipsec",
+     "w": 0.35
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_21febb32f505",
+   "title": "routing",
+   "role": "teach",
+   "ord": 58,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/internetworking/routing.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_21febb32f505",
+   "covers": [
+    {
+     "skill": "distance_vector_routing",
+     "w": 0.5
+    },
+    {
+     "skill": "link_state_routing",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_32c8befdab16",
+   "title": "trend",
+   "role": "teach",
+   "ord": 33,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/direct/trend.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_32c8befdab16",
+   "covers": [
+    {
+     "skill": "nfv",
+     "w": 0.5
+    },
+    {
+     "skill": "sdn",
+     "w": 0.3
+    },
+    {
+     "skill": "cloud_to_edge",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_34dc8ecd2e95",
+   "title": "udp",
+   "role": "teach",
+   "ord": 41,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/e2e/udp.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_34dc8ecd2e95",
+   "covers": [
+    {
+     "skill": "udp",
+     "w": 0.7
+    },
+    {
+     "skill": "multiplexing_ports",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_38abd122628a",
+   "title": "performance",
+   "role": "teach",
+   "ord": 47,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/foundation/performance.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_38abd122628a",
+   "covers": [
+    {
+     "skill": "delay_throughput",
+     "w": 0.8
+    },
+    {
+     "skill": "data_communication_basics",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_44fdfa3827c5",
+   "title": "ethernet",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/internetworking/ethernet.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_44fdfa3827c5",
+   "covers": [
+    {
+     "skill": "lan_ethernet_switching",
+     "w": 0.8
+    },
+    {
+     "skill": "vlans",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_45c2ba0408a4",
+   "title": "framing",
+   "role": "teach",
+   "ord": 29,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/direct/framing.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_45c2ba0408a4",
+   "covers": [
+    {
+     "skill": "hdlc_framing",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_4953956ac07f",
+   "title": "trend",
+   "role": "teach",
+   "ord": 18,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/congestion/trend.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_4953956ac07f",
+   "covers": [
+    {
+     "skill": "sdn",
+     "w": 0.8
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_517c301fedca",
+   "title": "tcp",
+   "role": "teach",
+   "ord": 39,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/e2e/tcp.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_517c301fedca",
+   "covers": [
+    {
+     "skill": "tcp_connection_management",
+     "w": 0.5
+    },
+    {
+     "skill": "tcp_flow_control",
+     "w": 0.3
+    },
+    {
+     "skill": "reliable_data_transfer",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_685e830f9976",
+   "title": "tcpcc",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/congestion/tcpcc.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_685e830f9976",
+   "covers": [
+    {
+     "skill": "tcp_congestion_control",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_73481e38a662",
+   "title": "problem",
+   "role": "teach",
+   "ord": 48,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/foundation/problem.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_73481e38a662",
+   "covers": [
+    {
+     "skill": "osi_tcpip_layers",
+     "w": 0.5
+    },
+    {
+     "skill": "network_edge_core",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_795acd098901",
+   "title": "avoidance",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/congestion/avoidance.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_795acd098901",
+   "covers": [
+    {
+     "skill": "tcp_congestion_control",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_7b5b69b2a0d6",
+   "title": "infrastructure",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/applications/infrastructure.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_7b5b69b2a0d6",
+   "covers": [
+    {
+     "skill": "dns",
+     "w": 0.7
+    },
+    {
+     "skill": "discovery_protocols",
+     "w": 0.25
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_814b3f12db28",
+   "title": "rpc",
+   "role": "teach",
+   "ord": 37,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/e2e/rpc.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_814b3f12db28",
+   "covers": [
+    {
+     "skill": "rpc",
+     "w": 0.9
+    },
+    {
+     "skill": "client_server_p2p",
+     "w": 0.1
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8499e01ed2f1",
+   "title": "basic ip",
+   "role": "teach",
+   "ord": 54,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/internetworking/basic-ip.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8499e01ed2f1",
+   "covers": [
+    {
+     "skill": "ip_forwarding_datagram",
+     "w": 0.6
+    },
+    {
+     "skill": "ipv4_subnetting_cidr",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_852edc38a35e",
+   "title": "problem",
+   "role": "teach",
+   "ord": 36,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/e2e/problem.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_852edc38a35e",
+   "covers": [
+    {
+     "skill": "multiplexing_ports",
+     "w": 0.5
+    },
+    {
+     "skill": "osi_tcpip_layers",
+     "w": 0.3
+    },
+    {
+     "skill": "reliable_data_transfer",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_880292e0942e",
+   "title": "wireless",
+   "role": "teach",
+   "ord": 34,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/direct/wireless.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_880292e0942e",
+   "covers": [
+    {
+     "skill": "wifi_standards",
+     "w": 0.4
+    },
+    {
+     "skill": "mac_protocols",
+     "w": 0.3
+    },
+    {
+     "skill": "mac_management_power",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_8d7d493b1899",
+   "title": "ethernet",
+   "role": "teach",
+   "ord": 28,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/direct/ethernet.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_8d7d493b1899",
+   "covers": [
+    {
+     "skill": "mac_protocols",
+     "w": 0.48
+    },
+    {
+     "skill": "lan_ethernet_switching",
+     "w": 0.32
+    },
+    {
+     "skill": "hidden_terminal_rts_cts",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_966123810885",
+   "title": "trend",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/e2e/trend.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_966123810885",
+   "covers": [
+    {
+     "skill": "osi_tcpip_layers",
+     "w": 0.6
+    },
+    {
+     "skill": "http",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_9d414d04f412",
+   "title": "problem",
+   "role": "teach",
+   "ord": 31,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/direct/problem.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_9d414d04f412",
+   "covers": [
+    {
+     "skill": "network_edge_core",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ab8597719826",
+   "title": "trust",
+   "role": "teach",
+   "ord": 79,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/security/trust.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ab8597719826",
+   "covers": [
+    {
+     "skill": "cia_triad",
+     "w": 0.5
+    },
+    {
+     "skill": "risk_analysis",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b10a221d5573",
+   "title": "mpls",
+   "role": "teach",
+   "ord": 68,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/scaling/mpls.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b10a221d5573",
+   "covers": [
+    {
+     "skill": "mpls",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b59ad5eaba26",
+   "title": "key distro",
+   "role": "teach",
+   "ord": 75,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/security/key-distro.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b59ad5eaba26",
+   "covers": [
+    {
+     "skill": "secret_key_distribution",
+     "w": 0.5
+    },
+    {
+     "skill": "pki_certificates",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_b5e9b39f35d8",
+   "title": "architecture",
+   "role": "teach",
+   "ord": 46,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/foundation/architecture.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_b5e9b39f35d8",
+   "covers": [
+    {
+     "skill": "osi_tcpip_layers",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bfc4610ce220",
+   "title": "error",
+   "role": "teach",
+   "ord": 27,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/direct/error.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bfc4610ce220",
+   "covers": [
+    {
+     "skill": "error_detection",
+     "w": 0.8
+    },
+    {
+     "skill": "hamming_code",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c2dbe6fb5a1f",
+   "title": "qos",
+   "role": "teach",
+   "ord": 15,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/congestion/qos.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c2dbe6fb5a1f",
+   "covers": [
+    {
+     "skill": "intserv_diffserv",
+     "w": 0.6
+    },
+    {
+     "skill": "qos_service_classes",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c6eee2ac9fe2",
+   "title": "reliable",
+   "role": "teach",
+   "ord": 32,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/direct/reliable.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_c6eee2ac9fe2",
+   "covers": [
+    {
+     "skill": "reliable_data_transfer",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_cf089a37c54f",
+   "title": "problem",
+   "role": "teach",
+   "ord": 14,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/congestion/problem.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_cf089a37c54f",
+   "covers": [
+    {
+     "skill": "delay_throughput",
+     "w": 0.6
+    },
+    {
+     "skill": "tcp_congestion_control",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d44fb04b60db",
+   "title": "crypto",
+   "role": "teach",
+   "ord": 74,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/security/crypto.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d44fb04b60db",
+   "covers": [
+    {
+     "skill": "symmetric_crypto_basics",
+     "w": 0.4
+    },
+    {
+     "skill": "public_key_basics",
+     "w": 0.3
+    },
+    {
+     "skill": "hashes_macs_signatures",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d5da5f798344",
+   "title": "perspective",
+   "role": "teach",
+   "ord": 30,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/direct/perspective.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_d5da5f798344",
+   "covers": [
+    {
+     "skill": "transmission_media",
+     "w": 0.7
+    },
+    {
+     "skill": "network_edge_core",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_decbd54435bf",
+   "title": "traditional",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/applications/traditional.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_decbd54435bf",
+   "covers": [
+    {
+     "skill": "http",
+     "w": 0.4
+    },
+    {
+     "skill": "email_protocols",
+     "w": 0.4
+    },
+    {
+     "skill": "web_architecture",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2a4aa46b7e1",
+   "title": "encoding",
+   "role": "teach",
+   "ord": 26,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/direct/encoding.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e2a4aa46b7e1",
+   "covers": [
+    {
+     "skill": "line_coding_pcm",
+     "w": 0.9
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e2e59f29f882",
+   "title": "ipv6",
+   "role": "teach",
+   "ord": 66,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/scaling/ipv6.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e2e59f29f882",
+   "covers": [
+    {
+     "skill": "ipv6",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_e978da8198ef",
+   "title": "trend",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/applications/trend.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_e978da8198ef",
+   "covers": [
+    {
+     "skill": "cloud_principles",
+     "w": 0.5
+    },
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f338ae1e5a28",
+   "title": "switching",
+   "role": "teach",
+   "ord": 59,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/internetworking/switching.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f338ae1e5a28",
+   "covers": [
+    {
+     "skill": "lan_ethernet_switching",
+     "w": 0.5
+    },
+    {
+     "skill": "network_edge_core",
+     "w": 0.3
+    },
+    {
+     "skill": "network_topologies",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_f3a27e9e5ca2",
+   "title": "issues",
+   "role": "teach",
+   "ord": 13,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/congestion/issues.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_f3a27e9e5ca2",
+   "covers": [
+    {
+     "skill": "tcp_congestion_control",
+     "w": 0.4
+    },
+    {
+     "skill": "intserv_diffserv",
+     "w": 0.3
+    },
+    {
+     "skill": "delay_throughput",
+     "w": 0.3
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_ffedb121a4a8",
+   "title": "problem",
+   "role": "teach",
+   "ord": 76,
+   "url": "https://github.com/SystemsApproach/book/blob/ed40b37e5e5845ddc22671c231b57764753fb213/security/problem.rst",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_ffedb121a4a8",
+   "covers": [
+    {
+     "skill": "network_attacks",
+     "w": 0.6
+    },
+    {
+     "skill": "cia_triad",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  }
+ ]
+}

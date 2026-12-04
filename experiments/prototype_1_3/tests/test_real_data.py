@@ -6,6 +6,7 @@ Tests that need pulled data skip when it is absent (experiments/kg/pull.sh, expe
 from __future__ import annotations
 
 import copy
+from pathlib import Path
 
 import networkx as nx
 import pytest
@@ -83,6 +84,67 @@ def test_leaf_truth_is_deterministic_and_follows_the_card():
     t1 = R.leaf_truth(h, c2l, ["a", "b"], seed=1)
     assert t1 == R.leaf_truth(h, c2l, ["a", "b"], seed=1)
     assert t1["a"] > 0.6 > t1["b"]  # a card leaf near 0.9, any other near the general ability
+
+
+def test_student_loader_includes_cohort150_but_never_heldout(tmp_path):
+    root = Path(__file__).resolve().parents[3] / "evals" / "students"
+    ids = R.student_ids(root)
+
+    # The current visible fixture set is 63 legacy + 69 cohort150 profiles.
+    assert len(ids) == 132
+    legacy_ids = {p.stem for folder in (root / "profiles", root / "named") for p in folder.glob("*.yaml")}
+    cohort_ids = {
+        p.stem
+        for folder in (root / "cohort150" / "profiles", root / "cohort150" / "named")
+        for p in folder.glob("*.yaml")
+    }
+    assert legacy_ids.isdisjoint(cohort_ids)
+    assert {"C001", "N04", "T01"} <= set(ids)
+    assert len(ids) == len(set(ids))
+
+    profile, hidden = R.read_student("C001", root)
+    assert profile["id"] == hidden["id"] == "C001"
+    from prototype.api.engine import _read_profile
+
+    assert _read_profile(root, "C001") == profile
+    for sid in ids:
+        assert _read_profile(root, sid)["id"] == sid
+
+    for sid in ("S026", "S028", "N01"):
+        old_profile, old_hidden = R.read_student(sid, root)
+        sub = "named" if sid.startswith("N") else "profiles"
+        assert old_profile == R.load_yaml(root / sub / f"{sid}.yaml")
+        assert old_hidden == R.load_yaml(root / "hidden" / f"{sid}.yaml")
+
+    # A held-out file may exist on disk, but is not part of the public profile roots.
+    sandbox_root = tmp_path
+    (sandbox_root / "profiles").mkdir()
+    (sandbox_root / "named").mkdir()
+    (sandbox_root / "hidden").mkdir()
+    heldout = sandbox_root / ".heldout"
+    heldout.mkdir(exist_ok=True)
+    (heldout / "X.yaml").write_text("id: X\n", encoding="utf-8")
+    assert "X" not in R.student_ids(sandbox_root)
+    with pytest.raises((FileNotFoundError, ValueError)):
+        R.read_student("../.heldout/X", sandbox_root)
+
+
+def test_unmapped_and_undecided_cohort_goals_are_preserved_without_fallback():
+    root = Path(__file__).resolve().parents[3] / "evals" / "students"
+    kg = KnowledgeGraph(mock_seed()[0])
+    expected_raw = {
+        "C026": None,  # explicitly undecided
+        "N06": None,
+        "C039": None,  # YAML null
+        "S1025": "data_analytics",
+        "C037": "robotics_hardware",
+        "C038": "medical_pg",
+    }
+    for sid, raw_goal in expected_raw.items():
+        visible, _ = R.read_student(sid, root)
+        profile = R.profile_dict(visible, kg, {})
+        assert profile["goal_id"] == ""
+        assert profile["declared_goal_raw"] == raw_goal
 
 
 def test_real_seed_is_valid_and_every_goal_exists():

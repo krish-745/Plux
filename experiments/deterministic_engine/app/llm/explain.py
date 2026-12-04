@@ -110,6 +110,7 @@ def check_text(text: str, facts: dict[str, Any]) -> CheckResult:
 WHY_WORDS = {
     "goal": "for your goal", "core": "a required core course", "prerequisite": "needed before a later course",
     "required": "you asked for it", "kept": "kept from your plan", "filler": "to reach the minimum credits",
+    "milestone": "for a milestone",
 }
 
 

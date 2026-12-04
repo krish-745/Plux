@@ -3338,6 +3338,44 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_1fdf52c0d887",
+   "title": "semisupervised simclr",
+   "role": "teach",
+   "ord": 114,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/semisupervised_simclr.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_1fdf52c0d887",
+   "covers": [
+    {
+     "skill": "semi_supervised_learning",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_c8ef56d50e16",
+   "title": "adamatch",
+   "role": "teach",
+   "ord": 55,
+   "url": "https://github.com/keras-team/keras-io/blob/f5891b3cd4df69f6bd5a3c26ea92310f3a973626/examples/vision/md/adamatch.md",
+   "licence": "Apache-2.0",
+   "from_source": "xsrc_c8ef56d50e16",
+   "covers": [
+    {
+     "skill": "semi_supervised_learning",
+     "w": 0.6
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

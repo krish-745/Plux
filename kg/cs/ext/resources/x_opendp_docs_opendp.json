@@ -231,6 +231,48 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_38acf44405de",
+   "title": "contingency tables",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/opendp/opendp/blob/11887ec1aa392f9f1cc08a37cf938962babac7a1/docs/source/getting-started/tabular-data/contingency-tables.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_38acf44405de",
+   "covers": [
+    {
+     "skill": "x_differential_privacy",
+     "w": 0.8
+    },
+    {
+     "skill": "x_data_privacy",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_d17ed914d4dd",
+   "title": "trouble shooting",
+   "role": "teach",
+   "ord": 17,
+   "url": "https://github.com/opendp/opendp/blob/11887ec1aa392f9f1cc08a37cf938962babac7a1/docs/source/getting-started/trouble-shooting.rst",
+   "licence": "MIT",
+   "from_source": "xsrc_d17ed914d4dd",
+   "covers": [
+    {
+     "skill": "x_differential_privacy",
+     "w": 0.4
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

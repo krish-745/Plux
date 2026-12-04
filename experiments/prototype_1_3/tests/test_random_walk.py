@@ -71,7 +71,14 @@ def walk(sid: str, mode: str, seed: int):
                 for _ in range(rng.randint(1, 2))
             ]
             action = f"place {[(r.course, r.semester) for r in reqs]}"
-            outs.append(b.request_placement(sid, reqs))
+            before = b.store.latest_plan(sid)
+            placement = b.request_placement(sid, reqs)
+            if placement.get("error") == "blocked":
+                assert placement["detail"]["blocked_by"]
+                assert b.store.latest_plan(sid) == before
+                log.append((action, before[0], placement["detail"]))
+                continue
+            outs.append(placement)
         elif roll < 0.80:
             g = rng.choice(goals)
             action = f"goal {g}"
@@ -148,7 +155,9 @@ def test_random_walk_reaches_the_interesting_states():
     seen = set()
     for sid in STUDENTS:
         for seed in (1, 2, 3):
-            b, _ = walk(sid, "routine", seed)
+            b, log = walk(sid, "routine", seed)
+            if any(isinstance(outcome, dict) and outcome.get("blocked_by") for _, _, outcome in log):
+                seen.add("blocked_placement")
             for h in b.store.plan_history(sid):
                 seen.add(h["trigger"].split("_")[0])
                 d = h["delta"]
@@ -160,7 +169,6 @@ def test_random_walk_reaches_the_interesting_states():
                         "options",
                         "decisions",
                         "moved_courses",
-                        "mus_conflicts",
                         "unverified",
                         "updated_micro_bundles",
                     )
@@ -179,7 +187,7 @@ def test_random_walk_reaches_the_interesting_states():
         "released",
         "unverified",
         "updated_micro_bundles",
-        "mus_conflicts",
+        "blocked_placement",
         "coverage:full",
         "coverage:partial",
         "coverage:unreviewed",

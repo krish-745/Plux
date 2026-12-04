@@ -8,12 +8,14 @@ from pathlib import Path
 from random import Random
 
 from bank.games.market_making.engine import Game
+from bank.scripts.framing_cases.check import TAGS, load_cases, score, student_case
 from prototype.api import grading
 
 from .bands import band_of, level_policy
 from .supply import BLUEPRINTS, ROOT, Supply, load_supply, read_json
 
 MARKET_SCENARIOS = ROOT / "bank/games/market_making/scenarios.json"
+FRAMING_STEPS = ("tags", "segment", "problem_statement")
 
 
 def _values(document):
@@ -116,6 +118,21 @@ def build_form(goal: str, seed: int, supply: Supply):
         sections.append(out)
         if section["modality"] == "practice":
             continue
+        if section["modality"] == "framing":
+            cases = [case for case in load_cases() if goal in case["goal_ids"]]
+            if cases:
+                case = rng.choice(cases)
+                out["case"] = {**student_case(case), "tag_options": list(TAGS)}
+                for position, (rule, topic, band) in enumerate(layout, 1):
+                    step, = rule["formats"]
+                    if step not in FRAMING_STEPS:
+                        raise ValueError(f"unknown framing step: {step}")
+                    out["items"].append({
+                        "id": f"{case['id']}:{step}", "slot": position, "format": step,
+                        "topic": topic, "band": band, "marks": rule["marks"], "negative": "0",
+                        "goal_ids": case["goal_ids"], "skill_ids": case["skill_ids"],
+                    })
+                continue
         for position, (rule, topic, band) in enumerate(layout):
             slot = (index, position)
             slots[slot] = (rule, topic, band)
@@ -155,6 +172,8 @@ def build_form(goal: str, seed: int, supply: Supply):
         negative = Fraction(rule["negative_fraction_by_format"][fmt]) * rule["marks"]
         out["items"].append({"id": qid, "slot": position + 1, "format": fmt, "band": ranks[qid],
                              "topic": topic, "marks": rule["marks"], "negative": str(negative)})
+        if goal == "goal_designer":
+            out["items"][-1].update(goal_ids=[goal], skill_ids=sorted(supply.tests[qid]))
     return {"goal": goal, "seed": seed, "bank_sha": supply.bank_sha, "label": bp["label"],
             "time_limit_s": bp["time_limit_s"], "sections": sections, "practice": bp["practice"],
             "short_slots": short_slots, "status": ("practice_only" if not bp["level_bearing"]
@@ -167,6 +186,27 @@ def build_form(goal: str, seed: int, supply: Supply):
 def _grade_item(item, response):
     if item.format == "numeric":
         raw = str(response).strip()
+        if item.key.rational is not None:
+            if "/" in raw:
+                ratio = grading.parse_fraction(raw)
+                if ratio is None:
+                    return False
+            elif grading.is_numeric_response(raw):
+                decimal = Decimal(raw.replace("−", "-").replace(",", "."))
+                if decimal and decimal.adjusted() < -324:
+                    return False
+                ratio = Fraction(decimal)
+            else:
+                return False
+            if item.absolute_tolerance is not None:
+                return abs(ratio - item.key.rational) <= Fraction(str(item.absolute_tolerance))
+            if item.log_tolerance is not None:
+                if ratio <= 0 or item.key.rational <= 0:
+                    return False
+                multiple = ratio / item.key.rational
+                got = Decimal(multiple.numerator) / Decimal(multiple.denominator)
+                return abs(got.log10()) <= Decimal(str(item.log_tolerance))
+            return grading.grade(item.key, raw)
         if not grading.is_numeric_response(raw):
             return False
         got = Decimal(raw.replace("−", "-").replace(",", "."))
@@ -194,10 +234,19 @@ def grade_form(goal, seed, supply, responses, *, market_quotes=None):
     results = {}
     market = None
     for section in form["sections"]:
+        case = None
+        if "case" in section:
+            case = next(row for row in load_cases() if row["id"] == section["case"]["id"])
         for spec in section["items"]:
             qid = spec["id"]
             response = responses.get(qid)
-            result = None if response is None else _grade_item(supply.items[qid], response)
+            if response is None:
+                result = None
+            elif case is not None:
+                step = spec["format"]
+                result = score(case, {step: response})[step] == 1
+            else:
+                result = _grade_item(supply.items[qid], response)
             results[qid] = result
             if result is True:
                 points += spec["marks"]

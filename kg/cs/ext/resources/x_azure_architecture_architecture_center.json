@@ -1596,6 +1596,48 @@
     "status": "proposed",
     "tagged_by": "claude-haiku"
    }
+  },
+  {
+   "id": "r_5d2c1d8f11ff",
+   "title": "patterns",
+   "role": "teach",
+   "ord": 43,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/microservices/design/patterns.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_5d2c1d8f11ff",
+   "covers": [
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.7
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
+  },
+  {
+   "id": "r_bd12067be8dc",
+   "title": "index",
+   "role": "teach",
+   "ord": 40,
+   "url": "https://github.com/MicrosoftDocs/architecture-center/blob/13861343a03580f08556f9eddf44a3223e01cfa0/docs/microservices/design/index.md",
+   "licence": "CC-BY-4.0",
+   "from_source": "xsrc_bd12067be8dc",
+   "covers": [
+    {
+     "skill": "software_architecture_styles",
+     "w": 0.7
+    },
+    {
+     "skill": "public_cloud_services",
+     "w": 0.2
+    }
+   ],
+   "review": {
+    "status": "proposed",
+    "tagged_by": "claude-haiku"
+   }
   }
  ]
 }

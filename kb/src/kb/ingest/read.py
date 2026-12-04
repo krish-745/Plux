@@ -14,6 +14,9 @@ import re
 from kb.ingest import model
 
 MAX_PAGES = 40
+MAX_CHARS = 200_000  # extracted text of an MD, TXT, DOCX or PPTX upload; about 100 dense pages
+MAX_SIDE = 4_000  # pixels on the long side of a page or image sent to the model
+MAX_IMAGE_PIXELS = 64_000_000  # an image above this (8,000 x 8,000) is refused before it is decoded in full
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp"}
 TEXT_EXT = {".md", ".txt"}
 LOCAL_EXT = {".pptx", ".docx"}
@@ -79,6 +82,11 @@ def ocr_pages(conn, pngs: list[bytes], workers: int = 4) -> list[dict]:
     return model.cached_many(conn, "ocr", OCR_VERSION, [hashlib.sha256(p).hexdigest() for p in pngs], call, workers)
 
 
+def _scale_for(width_pt: float, height_pt: float) -> float:
+    """Render at 2x (144 dpi), but never past MAX_SIDE pixels on the long side."""
+    return min(2.0, MAX_SIDE / max(width_pt, height_pt, 1.0))
+
+
 def pdf_pages(data: bytes) -> list[bytes]:
     import pypdfium2 as pdfium
     try:
@@ -88,33 +96,67 @@ def pdf_pages(data: bytes) -> list[bytes]:
     if len(pdf) > MAX_PAGES:
         raise Unreadable(f"this PDF has {len(pdf)} pages; the limit is {MAX_PAGES}. Split it and upload the parts")
     out = []
-    for p in pdf:
-        buf = io.BytesIO()
-        p.render(scale=2).to_pil().save(buf, "PNG")
+    for i, p in enumerate(pdf, 1):
+        try:
+            buf = io.BytesIO()
+            p.render(scale=_scale_for(*p.get_size())).to_pil().save(buf, "PNG")
+        except Exception as e:  # noqa: BLE001
+            raise Unreadable(f"page {i} of this PDF could not be drawn ({e})") from None
         out.append(buf.getvalue())
     return out
 
 
 def image_png(data: bytes) -> bytes:
+    """The image as a PNG, at most MAX_SIDE pixels on its long side. Images over MAX_IMAGE_PIXELS are refused, so a
+    decompression bomb is never decoded."""
+    import warnings
+
     from PIL import Image
     try:
-        img = Image.open(io.BytesIO(data))
-        buf = io.BytesIO()
-        img.convert("RGB").save(buf, "PNG")
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            img = Image.open(io.BytesIO(data))
+            if img.width * img.height > MAX_IMAGE_PIXELS:
+                raise Unreadable(f"this image is {img.width} x {img.height} pixels; the limit is about 8,000 x 8,000")
+            img = img.convert("RGB")
+            img.thumbnail((MAX_SIDE, MAX_SIDE))
+            buf = io.BytesIO()
+            img.save(buf, "PNG")
+    except Unreadable:
+        raise
     except Exception as e:  # noqa: BLE001
         raise Unreadable(f"this image could not be opened ({e})") from None
     return buf.getvalue()
 
 
+def _too_long(text: str) -> None:
+    if len(text) > MAX_CHARS:
+        raise Unreadable(f"this file has {len(text):,} characters of text; the limit is {MAX_CHARS:,}. Split it and upload "
+                         "the parts")
+
+
+def extension(filename: str) -> str:
+    name = filename.strip().rstrip(".")
+    return "." + name.rsplit(".", 1)[-1].lower() if "." in name else ""
+
+
 def read(conn, data: bytes, filename: str, workers: int = 4) -> tuple[str, int, dict]:
-    """(Datalab-shaped markdown, page count, stats {pages_read_by_model, secs, tokens_in, tokens_out})."""
-    ext = "." + filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+    """(Datalab-shaped markdown, page count, stats {pages_read_by_model, secs, tokens_in, tokens_out}).
+    The page count is the number of distinct pages; every format has the MAX_PAGES cap, and text formats MAX_CHARS."""
+    ext = extension(filename)
     stats = {"pages_read_by_model": 0, "secs": 0.0, "tokens_in": 0, "tokens_out": 0}
     if ext not in SUPPORTED:
         raise Unreadable(f"we can't read {ext or 'this'} files; upload a PDF, image, PPTX, DOCX, MD or TXT")
     if ext in TEXT_EXT:
-        text = data.decode("utf-8", errors="replace")
-        md, n = to_datalab(text) if MARK.search(text) else (page(0) + "\n\n" + text, 1)
+        text = data.decode("utf-8", errors="replace").replace("\x00", "")
+        _too_long(text)
+        marks = [int(x) for x in MARK.findall(text)]
+        if any(m < 1 for m in marks):
+            raise Unreadable("page markers must start at 1 (<!-- page 1 -->)")
+        n = len(set(marks)) or 1
+        if n > MAX_PAGES:
+            raise Unreadable(f"this file has {n} pages; the limit is {MAX_PAGES}. Split it and upload the parts")
+        md = to_datalab(text)[0] if marks else page(0) + "\n\n" + text
         return md, n, stats
     if ext in LOCAL_EXT:
         try:
@@ -123,6 +165,8 @@ def read(conn, data: bytes, filename: str, workers: int = 4) -> tuple[str, int, 
             raise Unreadable(f"this {ext[1:]} file could not be opened ({e})") from None
         if n > MAX_PAGES:
             raise Unreadable(f"this deck has {n} slides; the limit is {MAX_PAGES}. Split it and upload the parts")
+        md = md.replace("\x00", "")
+        _too_long(md)
         return md, n, stats
     pngs = pdf_pages(data) if ext == ".pdf" else [image_png(data)]
     results = ocr_pages(conn, pngs, workers)
@@ -131,5 +175,5 @@ def read(conn, data: bytes, filename: str, workers: int = 4) -> tuple[str, int, 
         stats["secs"] += r.get("secs", 0)
         stats["tokens_in"] += r.get("in", 0)
         stats["tokens_out"] += r.get("out", 0)
-    md = "\n\n".join(page(i) + "\n\n" + r["text"] for i, r in enumerate(results))
+    md = "\n\n".join(page(i) + "\n\n" + r["text"].replace("\x00", "") for i, r in enumerate(results))
     return md, len(results), stats

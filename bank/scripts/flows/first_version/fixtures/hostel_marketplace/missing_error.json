@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "blocks": [
+    {"kind":"headline","text":"Hostel second-hand marketplace","events":["page_view"]},
+    {"kind":"value","text":"Sell your used cycle, books or cooler to someone who can collect it from your campus."},
+    {"kind":"cta","text":"List an item","events":["cta_click"]},
+    {"kind":"form","submit_label":"Post listing","fields":[{"name":"item_title","label":"Item title","type":"text","required":true},{"name":"category","label":"Category","type":"choice","required":true,"error":"Choose cycles, books or coolers.","options":["Cycles","Books","Coolers"]}],"events":["submit"]},
+    {"kind":"confirmation","text":"Listing posted. Your item is ready for campus pickup enquiries.","events":["done"]},
+    {"kind":"list","items":["Cycles","Books","Coolers"]}
+  ]
+}

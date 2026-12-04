@@ -13,7 +13,7 @@ All of it is read from the engine's own states, with no model call and no new th
 from __future__ import annotations
 
 from experiments.prototype_1_3 import micro as engine_micro
-from experiments.prototype_1_3.kt_engine import GATE_N
+from experiments.prototype_1_3.kt_engine import GATE_N, proof_line
 from fastapi import APIRouter, HTTPException
 
 from prototype.api.engine import World, world
@@ -69,9 +69,17 @@ def ready_next(w: World, sid: str, limit: int = 8) -> dict:
     """Topics not known yet whose every prerequisite is proven or likely known. Goal topics first."""
     states = w.states(sid)
     p = w.profile(sid)
-    g = w.kg.goals[p.goal_id]
+    if w.store.latest_plan(sid) is None:
+        return {"topics": [], "total": 0, "title": COPY["ready_title"], "note": COPY["ready_note"],
+                "empty": COPY["ready_empty"], "goal": None}
+    g = w.buddy._goal(p)
     this_week = {b["micro"] for b in w.latest(sid)[1].get("week", {}).get("blocks", [])}
-    pool = list(g.targets) if g.targets else sorted(this_week)
+    if g.targets:
+        pool = list(g.targets)
+    elif not p.goal_id:
+        pool = sorted(w.kg.micro)
+    else:
+        pool = sorted(this_week)
     out = []
     for t in pool:
         s = states.get(t)
@@ -83,19 +91,28 @@ def ready_next(w: World, sid: str, limit: int = 8) -> dict:
                         "prerequisites": len(pre)})
     out.sort(key=lambda r: (not r["in_week"], -(g.weights.get(r["topic"], 1.0)), r["name"]))
     return {"topics": out[:limit], "total": len(out), "title": COPY["ready_title"], "note": COPY["ready_note"],
-            "empty": COPY["ready_empty"]}
+            "empty": COPY["ready_empty"], **({"goal": None} if not p.goal_id else {})}
 
 
 def snapshot(w: World, sid: str, topic: str) -> dict:
-    s = w.states(sid)[topic]
-    return {"checks": s.assessments_taken, "checks_needed": GATE_N, "distinct_passes": len(s.passed_items),
-            "passes_needed": 2, "proven": bool(s.proficiency_demonstrated), "last_missed": s.consecutive_misses > 0}
+    return snapshot_of(w.states(sid)[topic])
+
+
+def snapshot_of(s) -> dict:
+    out = {"checks": s.assessments_taken, "checks_needed": GATE_N, "distinct_passes": len(s.passed_items),
+           "passes_needed": 2, "proven": bool(s.proficiency_demonstrated), "last_missed": s.consecutive_misses > 0}
+    line = proof_line(s)  # Proof-3: why it is Proven, or why not yet (confident_elo only)
+    if line:
+        out["evidence"] = line["words"]
+    return out
 
 
 def moved(topic: str, before: dict, after: dict, held: int = 0) -> dict:
     """S4: what these answers did to the checks toward Proven. Numbers are the engine's, words are ours."""
     n = min(after["checks"], after["checks_needed"])
-    if after["proven"]:
+    if "evidence" in after:
+        words = after["evidence"]
+    elif after["proven"]:
         words = COPY["proven"]
     elif after["checks"] >= after["checks_needed"]:
         words = COPY["toward_more"].format(n=n, need=after["checks_needed"], p=after["passes_needed"])

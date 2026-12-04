@@ -10,9 +10,11 @@ from __future__ import annotations
 import math
 import re
 from dataclasses import dataclass
+from fractions import Fraction
 
 LETTERS = "ABCDEFGH"
 _NUM = re.compile(r"[-−+]?\d+(?:[.,]\d+)?(?:[eE][-+]?\d+)?")
+_FRACTION = re.compile(r"[-−+]?[0-9]+/[0-9]+")
 
 
 @dataclass(frozen=True)
@@ -21,6 +23,7 @@ class Key:
     gradable: bool
     correct: frozenset[int] | float | None  # option indexes for mcq/msq, a number for numeric
     decimals: int = 0
+    rational: Fraction | None = None
 
 
 def _norm(s: str) -> str:
@@ -42,6 +45,11 @@ def parse_key(fmt: str, answer: str, options: list[str] | None) -> Key:
         ok = bool(letters) and all(LETTERS.index(x) < len(opts) for x in letters)
         return Key(fmt, ok, frozenset(LETTERS.index(x) for x in letters) if ok else None)
     if fmt == "numeric":
+        if _FRACTION.fullmatch(a):
+            value = parse_fraction(a)
+            if value is not None:
+                return Key(fmt, True, float(value), rational=value)
+            return Key(fmt, False, None)
         nums = _NUM.findall(a)
         # exactly one number and no scientific notation written as "× 10": anything else is multi-part or symbolic
         if len(nums) != 1 or "×" in a or "10⁻" in a or ";" in a:
@@ -50,6 +58,17 @@ def parse_key(fmt: str, answer: str, options: list[str] | None) -> Key:
         decimals = len(raw.split(".")[1]) if "." in raw else 0
         return Key(fmt, True, float(raw), decimals)
     return Key(fmt, False, None)
+
+
+def parse_fraction(raw: str) -> Fraction | None:
+    """Read an entire finite integer ratio, with a nonzero denominator."""
+    if not _FRACTION.fullmatch(raw):
+        return None
+    try:
+        value = Fraction(raw.replace("−", "-"))
+        return value if math.isfinite(float(value)) else None
+    except (ValueError, OverflowError, ZeroDivisionError):
+        return None
 
 
 def grade(key: Key, response) -> bool | None:
@@ -67,6 +86,14 @@ def grade(key: Key, response) -> bool | None:
         except (TypeError, ValueError):
             return False
     if key.format == "numeric":
+        if key.rational is not None:
+            raw = str(response).strip()
+            if "/" in raw:
+                return parse_fraction(raw) == key.rational
+            if not is_numeric_response(raw):
+                return False
+            got = float(raw.replace("−", "-").replace(",", "."))
+            return math.isclose(got, float(key.rational), rel_tol=0.01, abs_tol=1e-9)
         m = _NUM.search(str(response))
         if not m:
             return False

@@ -2163,5 +2163,169 @@
    "tagged_by": "claude-haiku",
    "tagged_from": "full_text"
   }
+ },
+ {
+  "id": "n_hsx35_00c466_654a220f",
+  "course_id": "HSX35",
+  "from_source": "src_00c466229cb4",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ci_normal_mean",
+    "w": 0.5
+   },
+   {
+    "skill": "variance_two_sided_test",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_0d39fa_d3ff37f1",
+  "course_id": "HSX35",
+  "from_source": "src_0d39fadd348e",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ci_normal_mean",
+    "w": 0.5
+   },
+   {
+    "skill": "order_statistics_joint_pdf",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_5b0974_75fa6a36",
+  "course_id": "HSX35",
+  "from_source": "src_5b0974b146fa",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "bayes_poisson_exponential_gamma",
+    "w": 0.5
+   },
+   {
+    "skill": "bayes_binomial_beta",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_5bc457_7b7759dc",
+  "course_id": "HSX35",
+  "from_source": "src_5bc4571526d7",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "order_statistics_joint_pdf",
+    "w": 0.5
+   },
+   {
+    "skill": "ci_normal_mean",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_94b1a3_9faeb994",
+  "course_id": "HSX35",
+  "from_source": "src_94b1a3a3c60f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "order_statistics_joint_pdf",
+    "w": 1.0
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_9f153a_df2b7ffe",
+  "course_id": "HSX35",
+  "from_source": "src_9f153aa1f184",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "random_sample_iid",
+    "w": 0.5
+   },
+   {
+    "skill": "mle_properties",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
+ },
+ {
+  "id": "n_hsx35_ee1539_563d0ff7",
+  "course_id": "HSX35",
+  "from_source": "src_ee1539f65f2f",
+  "title": "Core concepts and worked examples",
+  "pages": [
+   1
+  ],
+  "covers": [
+   {
+    "skill": "ci_normal_mean",
+    "w": 0.5
+   },
+   {
+    "skill": "random_sample_iid",
+    "w": 0.5
+   }
+  ],
+  "review": {
+   "status": "proposed",
+   "tagged_by": "claude-haiku",
+   "tagged_from": "full_text"
+  }
  }
 ]

@@ -1,0 +1,29 @@
+{
+ "course": {
+  "id": "x_wikipedia_glossary_r2_f10",
+  "name": "Wikipedia glossary R2 (F10 - Mental maths puzzles and market games)",
+  "item": "wikipedia:glossary_r2_f10"
+ },
+ "resources": [
+  {
+   "id": "r_04ff7bbd0064",
+   "title": "Percentage",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "licence": "CC-BY-SA-4.0",
+   "nc": false,
+   "attribution": "Wikipedia contributors (en.wikipedia.org). CC BY-SA 4.0; page history lists authors.",
+   "from_source": "xsrc_04ff7bbd0064",
+   "covers": [
+    {
+     "skill": "x_fractions_and_percentages",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

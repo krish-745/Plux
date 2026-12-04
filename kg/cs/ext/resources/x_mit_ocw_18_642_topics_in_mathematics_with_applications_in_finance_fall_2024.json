@@ -1,0 +1,69 @@
+{
+ "course": {
+  "id": "x_mit_ocw_18_642_topics_in_mathematics_with_applications_in_finance_fall_2024",
+  "name": "Topics in Mathematics with Applications in Finance",
+  "item": "mit_ocw:18-642-topics-in-mathematics-with-applications-in-finance-fall-2024"
+ },
+ "resources": [
+  {
+   "id": "r_b04476d45525",
+   "title": "18.642 (F24): Lecture 21: Risk Neutral Valuation, Black-Scholes Equation",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/mit18_642_f24_lec21_pdf/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.642 Topics in Mathematics with Applications in Finance, Fall 2024. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_b04476d45525",
+   "covers": [
+    {
+     "skill": "x_put_call_parity",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_23fe466bd649",
+   "title": "Lecture 13: Portfolio Management (transcript)",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/18642-lecture-13-version-4_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.642 Topics in Mathematics with Applications in Finance, Fall 2024. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_23fe466bd649",
+   "covers": [
+    {
+     "skill": "x_kelly_sizing",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "r_31b3ba0c3c38",
+   "title": "Lecture 25: Stochastic Calculus (cont.); Stochastic Differential Equations (transcript)",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://ocw.mit.edu/courses/18-642-topics-in-mathematics-with-applications-in-finance-fall-2024/resources/18642-lecture-25-version-2_mp4/",
+   "licence": "CC-BY-NC-SA-4.0",
+   "nc": true,
+   "attribution": "MIT OpenCourseWare, 18.642 Topics in Mathematics with Applications in Finance, Fall 2024. CC BY-NC-SA 4.0.",
+   "from_source": "xsrc_31b3ba0c3c38",
+   "covers": [
+    {
+     "skill": "x_put_call_parity",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}

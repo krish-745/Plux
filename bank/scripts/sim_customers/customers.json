@@ -27,7 +27,8 @@
           "how did you keep track"
         ],
         "answer": "I keep a handwritten delivery calendar.",
-        "sample_question": "How did you manage that?"
+        "sample_question": "How did you manage that?",
+        "requires": "behavior"
       },
       {
         "id": "cost",
@@ -38,7 +39,8 @@
           "time did"
         ],
         "answer": "I spent forty minutes checking orders.",
-        "sample_question": "How long did that take?"
+        "sample_question": "How long did that take?",
+        "requires": "workaround"
       },
       {
         "id": "decision",
@@ -49,7 +51,8 @@
           "who signs off"
         ],
         "answer": "The bakery owner approves supplier changes.",
-        "sample_question": "Who decided about that?"
+        "sample_question": "Who decided about that?",
+        "requires": "cost"
       },
       {
         "id": "dropped",
@@ -60,7 +63,8 @@
           "dropped"
         ],
         "answer": "I tried a shared spreadsheet but stopped when updates lagged.",
-        "sample_question": "What else did you try?"
+        "sample_question": "What else did you try?",
+        "requires": "decision"
       }
     ],
     "deflections": {
@@ -72,6 +76,29 @@
       "fnd_avoiding_leading_questions",
       "fnd_picking_a_segment_personas",
       "des_avoiding_leading_questions"
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Past behavior and cost",
+        "anchors": {
+          "0": "Pitches a product or asks the customer to predict future use.",
+          "1": "Gets a past example but does not explore the workaround and cost.",
+          "2": "Elicits a past incident, how the customer handled it and what it cost. Evidence to listen for: I spent forty minutes checking orders."
+        }
+      },
+      {
+        "criterion": "Decision and abandoned alternative",
+        "anchors": {
+          "0": "Assumes who decided or supplies the answer to the customer.",
+          "1": "Identifies the decision maker or an alternative without explaining the choice.",
+          "2": "Uses neutral follow-ups to identify who decided and why a prior attempt ended. Evidence to listen for: I tried a shared spreadsheet but stopped when updates lagged."
+        }
+      }
     ]
   },
   {
@@ -102,7 +129,8 @@
           "how did you keep track"
         ],
         "answer": "I keep a paper list of substitute helpers.",
-        "sample_question": "How did you manage that?"
+        "sample_question": "How did you manage that?",
+        "requires": "behavior"
       },
       {
         "id": "cost",
@@ -113,7 +141,8 @@
           "time did"
         ],
         "answer": "I spent an hour finding coverage.",
-        "sample_question": "How long did that take?"
+        "sample_question": "How long did that take?",
+        "requires": "workaround"
       },
       {
         "id": "decision",
@@ -124,7 +153,8 @@
           "who signs off"
         ],
         "answer": "The garden committee approves the schedule.",
-        "sample_question": "Who decided about that?"
+        "sample_question": "Who decided about that?",
+        "requires": "cost"
       },
       {
         "id": "dropped",
@@ -135,7 +165,8 @@
           "dropped"
         ],
         "answer": "I tried a group chat but dropped it after replies got buried.",
-        "sample_question": "What else did you try?"
+        "sample_question": "What else did you try?",
+        "requires": "decision"
       }
     ],
     "deflections": {
@@ -147,6 +178,29 @@
       "fnd_avoiding_leading_questions",
       "fnd_picking_a_segment_personas",
       "des_avoiding_leading_questions"
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Past behavior and cost",
+        "anchors": {
+          "0": "Pitches a product or asks the customer to predict future use.",
+          "1": "Gets a past example but does not explore the workaround and cost.",
+          "2": "Elicits a past incident, how the customer handled it and what it cost. Evidence to listen for: I spent an hour finding coverage."
+        }
+      },
+      {
+        "criterion": "Decision and abandoned alternative",
+        "anchors": {
+          "0": "Assumes who decided or supplies the answer to the customer.",
+          "1": "Identifies the decision maker or an alternative without explaining the choice.",
+          "2": "Uses neutral follow-ups to identify who decided and why a prior attempt ended. Evidence to listen for: I tried a group chat but dropped it after replies got buried."
+        }
+      }
     ]
   },
   {
@@ -177,7 +231,8 @@
           "how did you keep track"
         ],
         "answer": "I mark low stock on a whiteboard.",
-        "sample_question": "How did you manage that?"
+        "sample_question": "How did you manage that?",
+        "requires": "behavior"
       },
       {
         "id": "cost",
@@ -188,7 +243,8 @@
           "time did"
         ],
         "answer": "I lost twenty minutes searching for parts.",
-        "sample_question": "How long did that take?"
+        "sample_question": "How long did that take?",
+        "requires": "workaround"
       },
       {
         "id": "decision",
@@ -199,7 +255,8 @@
           "who signs off"
         ],
         "answer": "The shop owner decides when to reorder.",
-        "sample_question": "Who decided about that?"
+        "sample_question": "Who decided about that?",
+        "requires": "cost"
       },
       {
         "id": "dropped",
@@ -210,7 +267,8 @@
           "dropped"
         ],
         "answer": "I tried a stock app but stopped after duplicate entries.",
-        "sample_question": "What else did you try?"
+        "sample_question": "What else did you try?",
+        "requires": "decision"
       }
     ],
     "deflections": {
@@ -222,6 +280,29 @@
       "fnd_avoiding_leading_questions",
       "fnd_picking_a_segment_personas",
       "des_avoiding_leading_questions"
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Past behavior and cost",
+        "anchors": {
+          "0": "Pitches a product or asks the customer to predict future use.",
+          "1": "Gets a past example but does not explore the workaround and cost.",
+          "2": "Elicits a past incident, how the customer handled it and what it cost. Evidence to listen for: I lost twenty minutes searching for parts."
+        }
+      },
+      {
+        "criterion": "Decision and abandoned alternative",
+        "anchors": {
+          "0": "Assumes who decided or supplies the answer to the customer.",
+          "1": "Identifies the decision maker or an alternative without explaining the choice.",
+          "2": "Uses neutral follow-ups to identify who decided and why a prior attempt ended. Evidence to listen for: I tried a stock app but stopped after duplicate entries."
+        }
+      }
     ]
   },
   {
@@ -252,7 +333,8 @@
           "how did you keep track"
         ],
         "answer": "I keep a printed schedule beside the desk.",
-        "sample_question": "How did you manage that?"
+        "sample_question": "How did you manage that?",
+        "requires": "behavior"
       },
       {
         "id": "cost",
@@ -263,7 +345,8 @@
           "time did"
         ],
         "answer": "I spent half an hour resolving a clash.",
-        "sample_question": "How long did that take?"
+        "sample_question": "How long did that take?",
+        "requires": "workaround"
       },
       {
         "id": "decision",
@@ -274,7 +357,8 @@
           "who signs off"
         ],
         "answer": "The library supervisor approves booking rules.",
-        "sample_question": "Who decided about that?"
+        "sample_question": "Who decided about that?",
+        "requires": "cost"
       },
       {
         "id": "dropped",
@@ -285,7 +369,8 @@
           "dropped"
         ],
         "answer": "I tried an online calendar but abandoned it when staff missed changes.",
-        "sample_question": "What else did you try?"
+        "sample_question": "What else did you try?",
+        "requires": "decision"
       }
     ],
     "deflections": {
@@ -297,6 +382,29 @@
       "fnd_avoiding_leading_questions",
       "fnd_picking_a_segment_personas",
       "des_avoiding_leading_questions"
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Past behavior and cost",
+        "anchors": {
+          "0": "Pitches a product or asks the customer to predict future use.",
+          "1": "Gets a past example but does not explore the workaround and cost.",
+          "2": "Elicits a past incident, how the customer handled it and what it cost. Evidence to listen for: I spent half an hour resolving a clash."
+        }
+      },
+      {
+        "criterion": "Decision and abandoned alternative",
+        "anchors": {
+          "0": "Assumes who decided or supplies the answer to the customer.",
+          "1": "Identifies the decision maker or an alternative without explaining the choice.",
+          "2": "Uses neutral follow-ups to identify who decided and why a prior attempt ended. Evidence to listen for: I tried an online calendar but abandoned it when staff missed changes."
+        }
+      }
     ]
   },
   {
@@ -327,7 +435,8 @@
           "how did you keep track"
         ],
         "answer": "I note unsold produce in a pocket book.",
-        "sample_question": "How did you manage that?"
+        "sample_question": "How did you manage that?",
+        "requires": "behavior"
       },
       {
         "id": "cost",
@@ -338,7 +447,8 @@
           "time did"
         ],
         "answer": "I lost the value of a crate of tomatoes.",
-        "sample_question": "How long did that take?"
+        "sample_question": "How long did that take?",
+        "requires": "workaround"
       },
       {
         "id": "decision",
@@ -349,7 +459,8 @@
           "who signs off"
         ],
         "answer": "The stallholder chooses the next order.",
-        "sample_question": "Who decided about that?"
+        "sample_question": "Who decided about that?",
+        "requires": "cost"
       },
       {
         "id": "dropped",
@@ -360,7 +471,8 @@
           "dropped"
         ],
         "answer": "I tried ordering by last week alone but stopped after weather changed demand.",
-        "sample_question": "What else did you try?"
+        "sample_question": "What else did you try?",
+        "requires": "decision"
       }
     ],
     "deflections": {
@@ -372,6 +484,29 @@
       "fnd_avoiding_leading_questions",
       "fnd_picking_a_segment_personas",
       "des_avoiding_leading_questions"
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Past behavior and cost",
+        "anchors": {
+          "0": "Pitches a product or asks the customer to predict future use.",
+          "1": "Gets a past example but does not explore the workaround and cost.",
+          "2": "Elicits a past incident, how the customer handled it and what it cost. Evidence to listen for: I lost the value of a crate of tomatoes."
+        }
+      },
+      {
+        "criterion": "Decision and abandoned alternative",
+        "anchors": {
+          "0": "Assumes who decided or supplies the answer to the customer.",
+          "1": "Identifies the decision maker or an alternative without explaining the choice.",
+          "2": "Uses neutral follow-ups to identify who decided and why a prior attempt ended. Evidence to listen for: I tried ordering by last week alone but stopped after weather changed demand."
+        }
+      }
     ]
   },
   {
@@ -402,7 +537,8 @@
           "how did you keep track"
         ],
         "answer": "I stores spare sheets in labeled folders.",
-        "sample_question": "How did you manage that?"
+        "sample_question": "How did you manage that?",
+        "requires": "behavior"
       },
       {
         "id": "cost",
@@ -413,7 +549,8 @@
           "time did"
         ],
         "answer": "I spent fifteen minutes locating a missing exercise.",
-        "sample_question": "How long did that take?"
+        "sample_question": "How long did that take?",
+        "requires": "workaround"
       },
       {
         "id": "decision",
@@ -424,7 +561,8 @@
           "who signs off"
         ],
         "answer": "The teacher chooses the materials.",
-        "sample_question": "Who decided about that?"
+        "sample_question": "Who decided about that?",
+        "requires": "cost"
       },
       {
         "id": "dropped",
@@ -435,7 +573,8 @@
           "dropped"
         ],
         "answer": "I tried a shared drive but stopped when files were named inconsistently.",
-        "sample_question": "What else did you try?"
+        "sample_question": "What else did you try?",
+        "requires": "decision"
       }
     ],
     "deflections": {
@@ -447,6 +586,29 @@
       "fnd_avoiding_leading_questions",
       "fnd_picking_a_segment_personas",
       "des_avoiding_leading_questions"
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Past behavior and cost",
+        "anchors": {
+          "0": "Pitches a product or asks the customer to predict future use.",
+          "1": "Gets a past example but does not explore the workaround and cost.",
+          "2": "Elicits a past incident, how the customer handled it and what it cost. Evidence to listen for: I spent fifteen minutes locating a missing exercise."
+        }
+      },
+      {
+        "criterion": "Decision and abandoned alternative",
+        "anchors": {
+          "0": "Assumes who decided or supplies the answer to the customer.",
+          "1": "Identifies the decision maker or an alternative without explaining the choice.",
+          "2": "Uses neutral follow-ups to identify who decided and why a prior attempt ended. Evidence to listen for: I tried a shared drive but stopped when files were named inconsistently."
+        }
+      }
     ]
   },
   {
@@ -477,7 +639,8 @@
           "how did you keep track"
         ],
         "answer": "I keep a paper list of dietary needs.",
-        "sample_question": "How did you manage that?"
+        "sample_question": "How did you manage that?",
+        "requires": "behavior"
       },
       {
         "id": "cost",
@@ -488,7 +651,8 @@
           "time did"
         ],
         "answer": "I spent an extra hour revising the meal plan.",
-        "sample_question": "How long did that take?"
+        "sample_question": "How long did that take?",
+        "requires": "workaround"
       },
       {
         "id": "decision",
@@ -499,7 +663,8 @@
           "who signs off"
         ],
         "answer": "The event organizer signs off the menu.",
-        "sample_question": "Who decided about that?"
+        "sample_question": "Who decided about that?",
+        "requires": "cost"
       },
       {
         "id": "dropped",
@@ -510,7 +675,8 @@
           "dropped"
         ],
         "answer": "I tried a group poll but dropped it when replies arrived too late.",
-        "sample_question": "What else did you try?"
+        "sample_question": "What else did you try?",
+        "requires": "decision"
       }
     ],
     "deflections": {
@@ -522,6 +688,29 @@
       "fnd_avoiding_leading_questions",
       "fnd_picking_a_segment_personas",
       "des_avoiding_leading_questions"
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Past behavior and cost",
+        "anchors": {
+          "0": "Pitches a product or asks the customer to predict future use.",
+          "1": "Gets a past example but does not explore the workaround and cost.",
+          "2": "Elicits a past incident, how the customer handled it and what it cost. Evidence to listen for: I spent an extra hour revising the meal plan."
+        }
+      },
+      {
+        "criterion": "Decision and abandoned alternative",
+        "anchors": {
+          "0": "Assumes who decided or supplies the answer to the customer.",
+          "1": "Identifies the decision maker or an alternative without explaining the choice.",
+          "2": "Uses neutral follow-ups to identify who decided and why a prior attempt ended. Evidence to listen for: I tried a group poll but dropped it when replies arrived too late."
+        }
+      }
     ]
   },
   {
@@ -601,6 +790,29 @@
       "fnd_avoiding_leading_questions",
       "fnd_picking_a_segment_personas",
       "des_avoiding_leading_questions"
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Past behavior and cost",
+        "anchors": {
+          "0": "Pitches a product or asks the customer to predict future use.",
+          "1": "Gets a past example but does not explore the workaround and cost.",
+          "2": "Elicits a past incident, how the customer handled it and what it cost. Evidence to listen for: I spent thirty minutes chasing an appointment."
+        }
+      },
+      {
+        "criterion": "Decision and abandoned alternative",
+        "anchors": {
+          "0": "Assumes who decided or supplies the answer to the customer.",
+          "1": "Identifies the decision maker or an alternative without explaining the choice.",
+          "2": "Uses neutral follow-ups to identify who decided and why a prior attempt ended. Evidence to listen for: I tried an email thread but stopped because requests were hard to find."
+        }
+      }
     ]
   },
   {
@@ -680,6 +892,29 @@
       "fnd_avoiding_leading_questions",
       "fnd_picking_a_segment_personas",
       "des_avoiding_leading_questions"
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Past behavior and cost",
+        "anchors": {
+          "0": "Pitches a product or asks the customer to predict future use.",
+          "1": "Gets a past example but does not explore the workaround and cost.",
+          "2": "Elicits a past incident, how the customer handled it and what it cost. Evidence to listen for: I waited three extra weeks for payment."
+        }
+      },
+      {
+        "criterion": "Decision and abandoned alternative",
+        "anchors": {
+          "0": "Assumes who decided or supplies the answer to the customer.",
+          "1": "Identifies the decision maker or an alternative without explaining the choice.",
+          "2": "Uses neutral follow-ups to identify who decided and why a prior attempt ended. Evidence to listen for: I tried weekly manual checks but stopped after missing a week."
+        }
+      }
     ]
   },
   {
@@ -759,6 +994,29 @@
       "fnd_avoiding_leading_questions",
       "fnd_picking_a_segment_personas",
       "des_avoiding_leading_questions"
+    ],
+    "skill_ids": [
+      "fnd_avoiding_leading_questions",
+      "fnd_picking_a_segment_personas",
+      "des_avoiding_leading_questions"
+    ],
+    "gold_rubric": [
+      {
+        "criterion": "Past behavior and cost",
+        "anchors": {
+          "0": "Pitches a product or asks the customer to predict future use.",
+          "1": "Gets a past example but does not explore the workaround and cost.",
+          "2": "Elicits a past incident, how the customer handled it and what it cost. Evidence to listen for: I spent two hours rearranging practice."
+        }
+      },
+      {
+        "criterion": "Decision and abandoned alternative",
+        "anchors": {
+          "0": "Assumes who decided or supplies the answer to the customer.",
+          "1": "Identifies the decision maker or an alternative without explaining the choice.",
+          "2": "Uses neutral follow-ups to identify who decided and why a prior attempt ended. Evidence to listen for: I tried booking a month ahead but dropped it when fixtures changed."
+        }
+      }
     ]
   }
 ]

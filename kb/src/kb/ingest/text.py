@@ -19,6 +19,7 @@ NAME_FIELD = re.compile(r"(?im)^(\W*(?:student\s+)?name\b[^:\n]{0,20}:).*$")
 NAME_EQ = re.compile(r"(?m)^(\W*(?:student\s+)?[Nn][Aa][Mm][Ee][*_]*\s*=)\s*[A-Z][\w.]*(?:\s+[A-Z][\w.]*){0,3}\s*$")
 ROLL_FIELD = re.compile(r"(?im)^(\W*roll\s*(?:no|number)?\.?[^:\n]{0,10}:).*$")
 ROLL = re.compile(r"\b(?:1[5-9]|2\d)\d{2}\s?[A-Z]{2}\d{2,3}\b")  # batch year 15..29, then branch letters and a number
+PHONE = re.compile(r"(?i)\b(?:ph|phone|mobile|mob|tel|cell|call|contact|whatsapp)\b[^\n\d+]{0,12}\+?\d[\d\s()-]{7,16}\d|\+\d{2}[\s-]?\d{10}\b")  # labelled or +CC numbers only, so data tables survive
 EMAIL = re.compile(r"[\w.+\\-]+@[\w-]+(?:\.[\w-]+)+")  # OCR markdown escapes "_" and "@" with backslashes
 TITLED = re.compile(r"\b(?:Dr|Prof|Professor)\.?\s+[A-Z][\w.]*(?:\s+[A-Z][\w.]*){0,3}")  # a titled name mid-line
 # Lab-report cover pages (2026-11-18): names sit beside roll numbers or under a header, one per line.
@@ -69,6 +70,7 @@ def clean(md):
         line = ROLL_FIELD.sub(r"\1 [removed]", line)
         line = ROLL.sub("[roll]", line)
         line = EMAIL.sub("[email]", line)
+        line = PHONE.sub("[phone]", line)
         line = INSTITUTE.sub("[institute]", line)
         line = TITLED.sub("[instructor]", line)
         out.append(line)

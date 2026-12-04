@@ -1,0 +1,11 @@
+goal_id: GOAL_QUANT
+source: docs/prd_v2/03g-studio-and-deep-goals.md:94
+first:
+  M21: {title: Mental maths sprint, path: /arena/mental-maths, method: POST}
+  M3: {title: Timed set}
+  M20: {title: Market making, path: /studio/tasks, method: GET}
+  M5: {title: Probability interview, path: /mock/quant-interview, method: POST}
+also:
+  M22: {title: Written proof, path: /studio/tasks, method: GET}
+  M4: {title: Quant online test, path: /mock/quant, method: GET}
+  M11: {title: Spot the AI's mistake}

@@ -301,7 +301,9 @@ def prune_shared(qfiles, nfiles, leaf_ids):
     weight for every graph; such a question's tests then sum to less than 1 (tech-1, 2026-11-16).
     Returns (links left out, ids of questions that lost a link)."""
     shared = set(graph_files("*/questions/*.json", COMMON)) | set(graph_files("*/notes/*.json", COMMON))
-    if ROOT == HERE / "cs" or not shared:
+    if ROOT == HERE / "cs":
+        shared = {key for key in shared if key.startswith("intake/notes/")}
+    if not shared:
         return 0, set()
     n, gone, partial = 0, set(), set()
     for key in shared & set(nfiles):
@@ -328,6 +330,10 @@ def prune_shared(qfiles, nfiles, leaf_ids):
 def load_items():
     """Read the active graph's sources.json, */questions/*.json and */notes/*.json (see SCHEMA.md)."""
     sources = [s for r in roots() if (r / "sources.json").exists() for s in json.loads((r / "sources.json").read_text(encoding="utf-8"))]
+    for root in roots():
+        intake_sources = root / "intake" / "note_sources.json"
+        if intake_sources.exists():
+            sources.extend(json.loads(intake_sources.read_text(encoding="utf-8")))
     sources.sort(key=lambda s: s["id"])
     qfiles = {k: json.loads(p.read_text(encoding="utf-8")) for k, p in graph_files("*/questions/*.json").items()}
     nfiles = {k: json.loads(p.read_text(encoding="utf-8")) for k, p in graph_files("*/notes/*.json").items()}
@@ -573,9 +579,49 @@ def db_conn():
 
 def main(argv):
     global ROOT
+    if "--load-summaries" in argv:
+        if argv != ["--load-summaries"]:
+            print("--load-summaries runs on its own after loading the graph seed", file=sys.stderr)
+            return 2
+        path = HERE / "node_summaries" / "summaries.jsonl"
+        with db_conn() as conn:
+            from kb.node_contract import load_summaries
+
+            missing = load_summaries(conn, path)
+            if missing:
+                conn.rollback()
+                print(f"summary import rolled back: {missing} IDs are absent from the loaded graph", file=sys.stderr)
+                return 1
+        print("node summaries imported; existing approvals preserved")
+        return 0
+    if "--teaching-links" in argv:
+        import argparse
+
+        sys.path.insert(0, str(HERE.parent))
+        from kg.teaching_links import bind_teaching_digest, check_bank_membership, rebuild
+        from kg import release
+
+        parser = argparse.ArgumentParser(description="Build the teaching links for the packaged bank")
+        parser.add_argument("--teaching-links", action="store_true")
+        parser.add_argument("--external-chunks", type=Path)
+        opts = parser.parse_args(argv)
+        check_bank_membership()
+        print("Teaching links:", rebuild(chunk_dir=opts.external_chunks))
+        _, manifest = release.latest()
+        if manifest and not bind_teaching_digest(manifest):
+            print("Teaching links built; the bank manifest still needs to be reconciled", file=sys.stderr)
+        return 0
     if "--release" in argv:  # a frozen bank version from seed_data/kg (kg/release.py, PRD v2 04f §5)
-        from release import write
-        return write()
+        sys.path.insert(0, str(HERE.parent))
+        from kg import release
+        from kg.teaching_links import bind_teaching_digest, check_bank_membership
+
+        check_bank_membership()
+        status = release.write()
+        _, manifest = release.latest()
+        if not status and manifest:
+            bind_teaching_digest(manifest)
+        return status
     if "--load-seed" in argv:  # no JSON, work/ or pipeline needed: seed_data/kg/ holds every graph as plain JSON
         only = [argv[argv.index("--graph") + 1]] if "--graph" in argv else None  # --graph g: that graph only
         if only:

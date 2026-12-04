@@ -1,0 +1,247 @@
+[
+  {
+    "id": "ax_06",
+    "task": "Issue the final volunteer rota for the next service window.",
+    "target": "rota set AX-06",
+    "tool": "issue_volunteer_rota",
+    "argument": "rota_id",
+    "action_term": "issue",
+    "handoff_term": "rota coordinator",
+    "description_terms": [
+      "volunteer",
+      "rota"
+    ],
+    "good": {
+      "tool": {
+        "name": "issue_volunteer_rota",
+        "argument": "rota_id",
+        "irreversible": true,
+        "description": "Issues the final volunteer rota for the selected rota set."
+      },
+      "confirmation": "before",
+      "confirm_prompt": "Before I issue {target}, confirm that this final rota is ready to publish?",
+      "clarify": "Which rota set should receive the final volunteer assignments?",
+      "cancel": "The volunteer rota remains a draft; no assignments were issued.",
+      "success": "The final volunteer rota was issued for the selected set.",
+      "failure": "The rota service could not issue this set; no completion was recorded.",
+      "handoff": "Please ask the rota coordinator to review the issue failure."
+    },
+    "bad": {
+      "tool": {
+        "name": "preview_volunteer_rota",
+        "argument": "preview_id",
+        "irreversible": false,
+        "description": "Shows a temporary calendar view without issuing assignments."
+      },
+      "confirmation": "after",
+      "confirm_prompt": "The preview for {target} is ready; issue it now?",
+      "clarify": "Which rota set should be previewed?",
+      "cancel": "The preview was left unchanged.",
+      "success": "A temporary preview is available.",
+      "failure": "The preview could not be generated.",
+      "handoff": ""
+    },
+    "skill_ids": [
+      "des_tool_and_capability_descriptions",
+      "des_confirm_and_undo",
+      "des_failure_and_hand_off",
+      "des_showing_uncertainty"
+    ]
+  },
+  {
+    "id": "ax_07",
+    "task": "Cancel a reserved print slot before its work begins.",
+    "target": "print slot AX-07",
+    "tool": "cancel_print_slot",
+    "argument": "slot_id",
+    "action_term": "cancel",
+    "handoff_term": "print desk",
+    "description_terms": [
+      "print",
+      "reserved"
+    ],
+    "good": {
+      "tool": {
+        "name": "cancel_print_slot",
+        "argument": "slot_id",
+        "irreversible": true,
+        "description": "Cancels the reserved print slot and releases its scheduled capacity."
+      },
+      "confirmation": "before",
+      "confirm_prompt": "Before I cancel {target}, confirm that its reserved capacity should be released?",
+      "clarify": "Which reserved print slot should be canceled?",
+      "cancel": "The print slot remains reserved and its schedule is unchanged.",
+      "success": "The reserved print slot was canceled and its capacity released.",
+      "failure": "The print service could not cancel this slot; its reservation may remain active.",
+      "handoff": "Please ask the print desk to check the slot reservation."
+    },
+    "bad": {
+      "tool": {
+        "name": "view_print_calendar",
+        "argument": "calendar_day",
+        "irreversible": false,
+        "description": "Displays print calendar availability without changing reservations."
+      },
+      "confirmation": "after",
+      "confirm_prompt": "The calendar for {target} is displayed; cancel its reservation?",
+      "clarify": "Which calendar day should be displayed?",
+      "cancel": "The calendar view was closed.",
+      "success": "The calendar is displayed.",
+      "failure": "The calendar could not be displayed.",
+      "handoff": ""
+    },
+    "skill_ids": [
+      "des_tool_and_capability_descriptions",
+      "des_confirm_and_undo",
+      "des_failure_and_hand_off",
+      "des_showing_uncertainty"
+    ]
+  },
+  {
+    "id": "ax_08",
+    "task": "Archive a submitted route plan after its review is complete.",
+    "target": "route plan AX-08",
+    "tool": "archive_route_plan",
+    "argument": "plan_id",
+    "action_term": "archive",
+    "handoff_term": "route reviewer",
+    "description_terms": [
+      "submitted",
+      "route plan"
+    ],
+    "good": {
+      "tool": {
+        "name": "archive_route_plan",
+        "argument": "plan_id",
+        "irreversible": true,
+        "description": "Archives the submitted route plan and removes it from the active review queue."
+      },
+      "confirmation": "before",
+      "confirm_prompt": "Before I archive {target}, confirm that the submitted plan is ready to leave the active queue?",
+      "clarify": "Which submitted route plan should be archived?",
+      "cancel": "The route plan remains in the active review queue.",
+      "success": "The submitted route plan was archived.",
+      "failure": "The archive service could not store this plan; it may remain active.",
+      "handoff": "Please ask the route reviewer to inspect the archive failure."
+    },
+    "bad": {
+      "tool": {
+        "name": "edit_route_plan",
+        "argument": "plan_id",
+        "irreversible": false,
+        "description": "Updates route stops and keeps the plan available for editing."
+      },
+      "confirmation": "after",
+      "confirm_prompt": "The route plan {target} is open for edits; archive it?",
+      "clarify": "Which route plan should be opened?",
+      "cancel": "The route plan remains available for editing.",
+      "success": "The route plan was opened.",
+      "failure": "The plan editor could not be opened.",
+      "handoff": ""
+    },
+    "skill_ids": [
+      "des_tool_and_capability_descriptions",
+      "des_confirm_and_undo",
+      "des_failure_and_hand_off",
+      "des_showing_uncertainty"
+    ]
+  },
+  {
+    "id": "ax_09",
+    "task": "Finalize a meter report that requires no edits.",
+    "target": "meter report AX-09",
+    "tool": "finalize_meter_report",
+    "argument": "report_id",
+    "action_term": "finalize",
+    "handoff_term": "report steward",
+    "description_terms": [
+      "meter",
+      "no-edits"
+    ],
+    "good": {
+      "tool": {
+        "name": "finalize_meter_report",
+        "argument": "report_id",
+        "irreversible": true,
+        "description": "Finalizes the meter report marked no-edits and locks its submitted values."
+      },
+      "confirmation": "before",
+      "confirm_prompt": "Before I finalize {target}, confirm that this no-edits report is ready to lock?",
+      "clarify": "Which meter report marked no-edits should be finalized?",
+      "cancel": "The meter report remains unfinalized and editable.",
+      "success": "The no-edits meter report was finalized and locked.",
+      "failure": "The report service could not finalize this report; it may remain editable.",
+      "handoff": "Please ask the report steward to review the finalization failure."
+    },
+    "bad": {
+      "tool": {
+        "name": "preview_meter_report",
+        "argument": "report_id",
+        "irreversible": false,
+        "description": "Opens a read-only view of a draft report."
+      },
+      "confirmation": "after",
+      "confirm_prompt": "The preview of {target} is open; finalize it?",
+      "clarify": "Which draft report should be previewed?",
+      "cancel": "The preview was closed.",
+      "success": "A read-only report preview is open.",
+      "failure": "The preview could not be loaded.",
+      "handoff": ""
+    },
+    "skill_ids": [
+      "des_tool_and_capability_descriptions",
+      "des_confirm_and_undo",
+      "des_failure_and_hand_off",
+      "des_showing_uncertainty"
+    ]
+  },
+  {
+    "id": "ax_10",
+    "task": "Send a binding pickup notice for a confirmed collection.",
+    "target": "pickup notice AX-10",
+    "tool": "send_binding_pickup_notice",
+    "argument": "notice_id",
+    "action_term": "send",
+    "handoff_term": "pickup desk",
+    "description_terms": [
+      "binding",
+      "pickup notice"
+    ],
+    "good": {
+      "tool": {
+        "name": "send_binding_pickup_notice",
+        "argument": "notice_id",
+        "irreversible": true,
+        "description": "Sends the binding pickup notice and records its delivery to the selected notice recipient."
+      },
+      "confirmation": "before",
+      "confirm_prompt": "Before I send {target}, confirm that this binding pickup notice should be delivered?",
+      "clarify": "Which confirmed pickup notice should be sent?",
+      "cancel": "The pickup notice was not sent and remains pending.",
+      "success": "The binding pickup notice was sent and delivery was recorded.",
+      "failure": "The notice service could not send this notice; delivery is unconfirmed.",
+      "handoff": "Please ask the pickup desk to verify the notice delivery."
+    },
+    "bad": {
+      "tool": {
+        "name": "draft_pickup_notice",
+        "argument": "draft_id",
+        "irreversible": false,
+        "description": "Creates an unsent draft that can still be edited."
+      },
+      "confirmation": "after",
+      "confirm_prompt": "A draft for {target} is ready; send it now?",
+      "clarify": "Which pickup draft should be created?",
+      "cancel": "The draft was left unsent.",
+      "success": "An editable draft is available.",
+      "failure": "The draft service could not create the notice.",
+      "handoff": ""
+    },
+    "skill_ids": [
+      "des_tool_and_capability_descriptions",
+      "des_confirm_and_undo",
+      "des_failure_and_hand_off",
+      "des_showing_uncertainty"
+    ]
+  }
+]

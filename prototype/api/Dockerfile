@@ -22,14 +22,22 @@ COPY experiments/prototype_1_3 ./experiments/prototype_1_3
 COPY kg ./kg
 # the seed data as plain JSON (PS section 6): every graph, and the precomputed vectors at 768
 COPY seed_data ./seed_data
+COPY seed/dated/loader.py seed/dated/*.jsonl ./seed/dated/
 COPY kb/migrations ./kb/migrations
 COPY kb/src ./kb/src
-# R-363: server-only Quant forms, objective answer bank and simulation.
-COPY bank/mocks/out/quant_form_*.json ./bank/mocks/out/
-COPY bank/out/mental_maths_sprint.jsonl bank/out/probability.jsonl bank/out/sequences.jsonl ./bank/out/
-# Raw difficulty for the packaged Software and AI priority question families.
-COPY bank/out/priority_software.jsonl bank/out/priority_ai.jsonl bank/out/priority_remaining.jsonl ./bank/out/
+# Server-only release-backed forms and level policy.
+COPY bank/mocks/__init__.py bank/mocks/bands.py bank/mocks/build.py bank/mocks/gre.py bank/mocks/supply.py ./bank/mocks/
+COPY bank/mocks/blueprints ./bank/mocks/blueprints
+COPY bank/common.py ./bank/common.py
+COPY bank/families/gre_quant ./bank/families/gre_quant
+COPY bank/scripts/roleplay/briefs.json ./bank/scripts/roleplay/briefs.json
+COPY bank/out/*.jsonl ./bank/out/
 COPY bank/games/market_making/engine.py bank/games/market_making/scenarios.json ./bank/games/market_making/
+COPY bank/scripts/framing_cases/check.py bank/scripts/framing_cases/cases_*.json ./bank/scripts/framing_cases/
+# The v54 release hash covers these checker inputs even when practical grading is off.
+COPY bank/scripts/design_ranges/check.py bank/scripts/design_ranges/schema.json bank/scripts/design_ranges/tasks.json ./bank/scripts/design_ranges/
+COPY bank/scripts/flows/first_version/harness.py bank/scripts/flows/first_version/schema.json ./bank/scripts/flows/first_version/
+COPY bank/scripts/flows/first_version_briefs.json ./bank/scripts/flows/
 COPY prototype/__init__.py ./prototype/__init__.py
 COPY prototype/api ./prototype/api
 # the real-code -> graph-alias map the seed students need (built by experiments.prototype_1_3.course_alias from git

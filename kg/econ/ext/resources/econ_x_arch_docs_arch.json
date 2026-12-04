@@ -1,0 +1,253 @@
+{
+ "course": {
+  "id": "econ_x_arch_docs_arch",
+  "name": "arch Econometrics & GARCH Docs (repo)",
+  "item": "arch_docs:arch"
+ },
+ "resources": [
+  {
+   "id": "econ_r_0f02fb141498",
+   "title": "2.0",
+   "role": "teach",
+   "ord": 1,
+   "url": "https://github.com/bashtage/arch/blob/main/doc/source/changes/2.0.rst",
+   "licence": "NCSA",
+   "nc": false,
+   "attribution": "arch Econometrics & GARCH Docs (github.com/bashtage/arch), NCSA Open Source License.",
+   "from_source": "xsrc_0f02fb141498",
+   "covers": [
+    {
+     "skill": "unit_root_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_16e919959d21",
+   "title": "tests",
+   "role": "teach",
+   "ord": 2,
+   "url": "https://github.com/bashtage/arch/blob/main/doc/source/unitroot/tests.rst",
+   "licence": "NCSA",
+   "nc": false,
+   "attribution": "arch Econometrics & GARCH Docs (github.com/bashtage/arch), NCSA Open Source License.",
+   "from_source": "xsrc_16e919959d21",
+   "covers": [
+    {
+     "skill": "unit_root_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_18c733d611d2",
+   "title": "index",
+   "role": "teach",
+   "ord": 3,
+   "url": "https://github.com/bashtage/arch/blob/main/doc/source/index.rst",
+   "licence": "NCSA",
+   "nc": false,
+   "attribution": "arch Econometrics & GARCH Docs (github.com/bashtage/arch), NCSA Open Source License.",
+   "from_source": "xsrc_18c733d611d2",
+   "covers": [
+    {
+     "skill": "unit_root_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_3289f9c0a09b",
+   "title": "background",
+   "role": "teach",
+   "ord": 4,
+   "url": "https://github.com/bashtage/arch/blob/main/doc/source/univariate/background.rst",
+   "licence": "NCSA",
+   "nc": false,
+   "attribution": "arch Econometrics & GARCH Docs (github.com/bashtage/arch), NCSA Open Source License.",
+   "from_source": "xsrc_3289f9c0a09b",
+   "covers": [
+    {
+     "skill": "garch_model",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_7adaaf28495b",
+   "title": "warnings",
+   "role": "teach",
+   "ord": 5,
+   "url": "https://github.com/bashtage/arch/blob/main/doc/source/warnings.rst",
+   "licence": "NCSA",
+   "nc": false,
+   "attribution": "arch Econometrics & GARCH Docs (github.com/bashtage/arch), NCSA Open Source License.",
+   "from_source": "xsrc_7adaaf28495b",
+   "covers": [
+    {
+     "skill": "unit_root_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_821e2c2e8d04",
+   "title": "4.0",
+   "role": "teach",
+   "ord": 6,
+   "url": "https://github.com/bashtage/arch/blob/main/doc/source/changes/4.0.rst",
+   "licence": "NCSA",
+   "nc": false,
+   "attribution": "arch Econometrics & GARCH Docs (github.com/bashtage/arch), NCSA Open Source License.",
+   "from_source": "xsrc_821e2c2e8d04",
+   "covers": [
+    {
+     "skill": "garch_model",
+     "w": 0.5
+    },
+    {
+     "skill": "unit_root_process",
+     "w": 0.5
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_8959300aec07",
+   "title": "api",
+   "role": "teach",
+   "ord": 7,
+   "url": "https://github.com/bashtage/arch/blob/main/doc/source/api.rst",
+   "licence": "NCSA",
+   "nc": false,
+   "attribution": "arch Econometrics & GARCH Docs (github.com/bashtage/arch), NCSA Open Source License.",
+   "from_source": "xsrc_8959300aec07",
+   "covers": [
+    {
+     "skill": "unit_root_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_8c34c76b0966",
+   "title": "types",
+   "role": "teach",
+   "ord": 8,
+   "url": "https://github.com/bashtage/arch/blob/main/doc/source/types.rst",
+   "licence": "NCSA",
+   "nc": false,
+   "attribution": "arch Econometrics & GARCH Docs (github.com/bashtage/arch), NCSA Open Source License.",
+   "from_source": "xsrc_8c34c76b0966",
+   "covers": [
+    {
+     "skill": "unit_root_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_a6f031fb43a6",
+   "title": "volatility",
+   "role": "teach",
+   "ord": 9,
+   "url": "https://github.com/bashtage/arch/blob/main/doc/source/univariate/volatility.rst",
+   "licence": "NCSA",
+   "nc": false,
+   "attribution": "arch Econometrics & GARCH Docs (github.com/bashtage/arch), NCSA Open Source License.",
+   "from_source": "xsrc_a6f031fb43a6",
+   "covers": [
+    {
+     "skill": "unit_root_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_a7d08461dd75",
+   "title": "5.0",
+   "role": "teach",
+   "ord": 10,
+   "url": "https://github.com/bashtage/arch/blob/main/doc/source/changes/5.0.rst",
+   "licence": "NCSA",
+   "nc": false,
+   "attribution": "arch Econometrics & GARCH Docs (github.com/bashtage/arch), NCSA Open Source License.",
+   "from_source": "xsrc_a7d08461dd75",
+   "covers": [
+    {
+     "skill": "unit_root_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_ac9a428e401b",
+   "title": "9.0",
+   "role": "teach",
+   "ord": 11,
+   "url": "https://github.com/bashtage/arch/blob/main/doc/source/changes/9.0.rst",
+   "licence": "NCSA",
+   "nc": false,
+   "attribution": "arch Econometrics & GARCH Docs (github.com/bashtage/arch), NCSA Open Source License.",
+   "from_source": "xsrc_ac9a428e401b",
+   "covers": [
+    {
+     "skill": "unit_root_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  },
+  {
+   "id": "econ_r_d65cca3e9f56",
+   "title": "contributing",
+   "role": "teach",
+   "ord": 12,
+   "url": "https://github.com/bashtage/arch/blob/main/doc/source/contributing.rst",
+   "licence": "NCSA",
+   "nc": false,
+   "attribution": "arch Econometrics & GARCH Docs (github.com/bashtage/arch), NCSA Open Source License.",
+   "from_source": "xsrc_d65cca3e9f56",
+   "covers": [
+    {
+     "skill": "unit_root_process",
+     "w": 1.0
+    }
+   ],
+   "review": {
+    "status": "proposed"
+   }
+  }
+ ]
+}
