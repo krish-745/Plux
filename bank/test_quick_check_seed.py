@@ -24,7 +24,7 @@ def numeric_item(skill, family="quick_noncs_c00"):
     }
 
 
-@pytest.mark.parametrize("family", ["quick_noncs_c00", "quick_rest_c00"])
+@pytest.mark.parametrize("family", ["quick_noncs_c00", "quick_rest_c00", "quick_fd_c00"])
 def test_mixed_quick_family_routes_and_packages_each_item(tmp_path, monkeypatch, family):
     targets = {
         "common": "normal_shear_stress",

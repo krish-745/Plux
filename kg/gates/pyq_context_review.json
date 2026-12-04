@@ -44,6 +44,24 @@
   "source_question_number": "2",
   "source_sha256": "67c1a752c5ca7532e18cdc3d61d19d6cc8cf5582f05a5416b26f3042561faaa4"
  },
+ "q_csx07_mse_67c1a7_4": {
+  "context_sha256": "75026484dd97e10a436b6223b42cc76d912735be1f4de3977ef0914deb3707af",
+  "source_sha256": "67c1a752c5ca7532e18cdc3d61d19d6cc8cf5582f05a5416b26f3042561faaa4",
+  "source_question_number": "4",
+  "reason": "The Boolean expression is in the prompt. The diagram is an output of simplifying it."
+ },
+ "q_csx07_mse_67c1a7_5": {
+  "context_sha256": "d4af3144c7a6f4bfc3061b3388f639c574fa1dc5ee48348c6432feb434b48962",
+  "source_sha256": "67c1a752c5ca7532e18cdc3d61d19d6cc8cf5582f05a5416b26f3042561faaa4",
+  "source_question_number": "5",
+  "reason": "The prompt supplies the expression, allowed gates, and available inputs. The diagram is the requested output."
+ },
+ "q_csx07_mse_67c1a7_8": {
+  "context_sha256": "04f8afb6a8c8c5aacc74f4a951a0c7c7ba40192fbda8d9da25a7050f807d8b29",
+  "source_sha256": "67c1a752c5ca7532e18cdc3d61d19d6cc8cf5582f05a5416b26f3042561faaa4",
+  "source_question_number": "8",
+  "reason": "The prompt defines the input width and conversion. The diagram is the requested output."
+ },
  "q_csx07_mse_67c1a7_9": {
   "context_sha256": "757d1781947828d51766fa8ad746304f2625ce4f60ee8de0ef7d8c79b6ab0ffe",
   "pdf_page": 1,
@@ -98,6 +116,34 @@
   "source_question_number": "2",
   "source_sha256": "a062ac0c35d8d02073d6143eb59c3d70896ea42a771ac601036bbb96c5646f96"
  },
+ "q_csx26_ese2024_e90d17_4_ii": {
+  "context_sha256": "0dbcd7d7059f12d5f44e9f72df2277e9b8bc7aeb1c9526e66af83e3d16ffba57",
+  "previous_context_sha256": "a72f461ddd88901a5c17624b574b3b58fb30b301246ffbc575f9e00ed086a61f",
+  "source_sha256": "e90d17611d1be5ce1b9ea3addc595c5b191edb0c7a65e1de40c4ca91c5e95d08",
+  "source_question_number": "4(ii)",
+  "reason": "Verbatim shared figure description from another part with the same source and stem."
+ },
+ "q_csx26_ese2024_e90d17_4_iii": {
+  "context_sha256": "5b1d51bb07784ee1dc77c055d2095117000c155b7080fd370baf0909dfb3a400",
+  "previous_context_sha256": "180e455255218cfbeebccdd5543a9ee9604005a0e203f6ef8404cb0481db35dd",
+  "source_sha256": "e90d17611d1be5ce1b9ea3addc595c5b191edb0c7a65e1de40c4ca91c5e95d08",
+  "source_question_number": "4(iii)",
+  "reason": "Verbatim shared figure description from another part with the same source and stem."
+ },
+ "q_csx26_ese2024_e90d17_4_iv": {
+  "context_sha256": "b8a71d381a3090e82a1ace0758649c550fb3a0100df849c618e56f31aa82a2dd",
+  "previous_context_sha256": "49194cf883ad0406e978d5f1c43040353c90ae61f537afe2ac07038221680f43",
+  "source_sha256": "e90d17611d1be5ce1b9ea3addc595c5b191edb0c7a65e1de40c4ca91c5e95d08",
+  "source_question_number": "4(iv)",
+  "reason": "Verbatim shared figure description from another part with the same source and stem."
+ },
+ "q_csx26_ese2024_e90d17_4_v": {
+  "context_sha256": "e74f9387d18a55ce997191470437b15aad62d009e121a93a1cf770580161dc52",
+  "previous_context_sha256": "b27c07e44237f4aeb8df31802bfca12ab7707082b3c67435e169ca7aa10b33b1",
+  "source_sha256": "e90d17611d1be5ce1b9ea3addc595c5b191edb0c7a65e1de40c4ca91c5e95d08",
+  "source_question_number": "4(v)",
+  "reason": "Verbatim shared figure description from another part with the same source and stem."
+ },
  "q_csx31_mse2014_2104a3_1_b": {
   "context_sha256": "66bd6fd3650a36741d51c1e47e9fb8d038084bb4f90593497b0388e05b080238",
   "pdf_page": 1,
@@ -111,6 +157,27 @@
   "reason": "Illustrative diagram requested as output.",
   "source_question_number": "2(a)",
   "source_sha256": "9bc62723e3682e16689fa5ee9552e8eee47e6b29694b74d7ffc04bae493bf1bf"
+ },
+ "q_eex02_mse2025_c467f3_5_i": {
+  "context_sha256": "c088a68bb6f8d1436678c86cb311d8144e74110d007c381243275895bb2f5438",
+  "previous_context_sha256": "282540d4f023f681f60e7b6e0bf213bb3cd0651628374fb233595f5f656951c0",
+  "source_sha256": "c467f3a379f3b5408608aacd393d71754eecb9be369c6b63a740051a9d40985c",
+  "source_question_number": "5(i)",
+  "reason": "Verbatim shared figure description from another part with the same source and stem."
+ },
+ "q_eex02_mse2025_c467f3_5_ii": {
+  "context_sha256": "eabc625987fdf2348e2e05e1d8c0154a08b7425bcdf61ffa0156947766d020e8",
+  "previous_context_sha256": "52913995bab4ea5a766414130771d762b2c798c1869f724f05cbf93eac4dc944",
+  "source_sha256": "c467f3a379f3b5408608aacd393d71754eecb9be369c6b63a740051a9d40985c",
+  "source_question_number": "5(ii)",
+  "reason": "Verbatim shared figure description from another part with the same source and stem."
+ },
+ "q_eex02_mse2025_c467f3_5_iii": {
+  "context_sha256": "e502dd5fceac57af3a51bf9e3494c6122a840ed1bbe989748933e067b38aee8c",
+  "previous_context_sha256": "6b408b2474929b41566311731e1f9934904ec827a9471fd4a481e6d10f70add9",
+  "source_sha256": "c467f3a379f3b5408608aacd393d71754eecb9be369c6b63a740051a9d40985c",
+  "source_question_number": "5(iii)",
+  "reason": "Verbatim shared figure description from another part with the same source and stem."
  },
  "q_eex02_mse_66247f_17_a": {
   "context_sha256": "5a23eb491bd56e4e73614f4d8b29d96be7ddb7ea7af245cd04e0740d7ccdedcc",
