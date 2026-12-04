@@ -100,8 +100,8 @@ def test_full_onboarding_reaches_a_valid_first_plan_with_tested_evidence(client)
     for code, _, _ in asked:
         per[code] = per.get(code, 0) + 1
     assert asked[0][0] == claim, "a claimed subject is checked first"
-    assert all(n <= 3 for n in per.values())
-    assert all(n == 2 for n in per.values()), "two right answers in a row settle a subject"
+    assert per[claim] in (2, 3)
+    assert all(n == 2 for code, n in per.items() if code != claim), "ordinary checks stop after two passes"
     out = _finish(client, d)
     sid = out["student_id"]
     assert sid.startswith("U")
@@ -109,6 +109,13 @@ def test_full_onboarding_reaches_a_valid_first_plan_with_tested_evidence(client)
     assert students[sid]["joined"] and students[sid]["name"] == "Asha"
     m = client.get(f"/api/students/{sid}/model").json()
     assert len(m["evidence"]) == len(asked), "every graded check answer is evidence, nothing else"
+    if per[claim] == 3:
+        placement_items = {item_id for code, item_id, _ in asked if code == claim}
+        tested = {row["topic"] for row in m["evidence"] if row["item_id"] in placement_items}
+        assert len(placement_items) == 3 and len(tested) == 1
+        assert tested <= {row["topic"] for row in m["topics"] if row["state"] == "proven"}
+        week = client.get(f"/api/students/{sid}/plan/week").json()
+        assert not tested.intersection(block["topic"] for block in week["blocks"])
     rv = out["reveal"]
     assert rv["checked"] and all(c["right"] == c["asked"] for c in rv["checked"])
     assert rv["plan"]["semesters"] >= 1

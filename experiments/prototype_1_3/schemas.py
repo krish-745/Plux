@@ -35,6 +35,7 @@ class EvidenceEvent(BaseModel):
     assessment_weight: float = Field(0.0, ge=0, le=100)
     timestamp_days: float = Field(0.0, ge=0)
     proof: AssessmentProof | None = None  # absent on evidence recorded before the bank check was introduced
+    onboarding_claim: float | None = Field(None, gt=0, lt=1)
 
 
 class SkillKTState(BaseModel):

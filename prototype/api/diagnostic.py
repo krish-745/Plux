@@ -63,6 +63,7 @@ class Subject:
     # chain: topic -> (its prerequisites, its dependents), both limited to this subject's topics (None: v1 selection).
     prior_mu: float | None = None
     chain: dict[str, tuple[frozenset, frozenset]] | None = None
+    placement_min: int = 0  # focused checks gather enough trusted answers for the engine's proof rule
 
 
 def difficulty_logit(d: int | float | None) -> float:
@@ -175,6 +176,8 @@ def subject_done(subject: Subject, answers: list[tuple[Item, bool, bool]]) -> st
     if n >= PER_SUBJECT_MAX:
         return "enough"
     if n >= PER_SUBJECT_MIN and len({c for _, c, _ in answers}) == 1:
+        if answers[0][1] and n < subject.placement_min and next_item(subject, answers, "") is not None:
+            return None
         return "clear"
     if next_item(subject, answers, "") is None:
         return "no_more_questions"

@@ -23,12 +23,12 @@ from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field, field_validator
 
 from experiments.prototype_1_3 import realdata as R
-from experiments.prototype_1_3 import triggers
+from experiments.prototype_1_3 import macro, micro, settings as engine_settings, triggers
 from experiments.prototype_1_3.schemas import StudentProfile
 
 from prototype.api.config import get_p1_settings
 from prototype.api import behaviour, db, diagnostic as D, goal_graphs, grading, kg_read, pg_graph, programmes, views
-from prototype.api.engine import World, world
+from prototype.api.engine import PROOF_TRUST, World, world
 from prototype.api.explain import goal_name, topic_name
 
 router = APIRouter(prefix="/api/onboarding", tags=["onboarding"])
@@ -110,6 +110,49 @@ def subjects(w: World, goal_id: str | None, programme: str | None = None) -> lis
     return rows
 
 
+@lru_cache(maxsize=32)
+def _placement_topics(kg_id: int, goal_id: str, programme: str, semester: int) -> tuple[str, ...]:
+    """Find the assessed topics the initial plan would start with before the quick check."""
+    w = world()
+    profile = StudentProfile(
+        student_id="preview", programme=programme, goal_id=goal_id, year=(semester + 1) // 2,
+        cgpa=0, cgpa_known=False, current_semester=semester, last_semester=8,
+        completed_courses={row["code"]: R.UNKNOWN_GRADE for row in past_cores(w, semester, programme)},
+    )
+    goal = w.kg.goals[goal_id]
+    states = w.store.priors(profile)
+    rules = w.buddy.rules
+    plan = macro.solve_macro(profile, goal, w.kg, states, rules=rules)
+    week = micro.build_week(
+        profile, goal, w.kg, states, {}, t3_unlock=rules["t3_unlock"],
+        current_courses=plan.semesters.get(semester, []), academic_share=rules["academic_share"],
+    )
+    return tuple(block["micro"] for block in week["blocks"]
+                 if any(item["activity"] in views.ASSESSED for item in block["items"]))
+
+
+def _claim_subjects(w: World, goal_id: str | None, programme: str, semester: int | None) -> list[dict]:
+    """Offer the course behind the first assessed work alongside the goal's subjects."""
+    rows = subjects(w, goal_id, programme)
+    if goal_id is None or semester is None:
+        return rows
+    candidates = _courses(w, programme).values()
+    names = kg_read.course_names()
+    ibm = items_by_micro(w)
+    for topic in _placement_topics(id(w.kg), goal_id, programme, semester):
+        for course in candidates:
+            if course.teaches.get(topic, 0) < 0.5 or len(ibm.get(topic, ())) < D.PER_SUBJECT_MIN:
+                continue
+            existing = next((row for row in rows if row["code"] == course.code), None)
+            row = {
+                "code": course.code, "name": (names.get(course.code) or {}).get("name") or course.title,
+                "semester": course.semester, "core": course.course_type == "Core",
+                "topics": 1, "weight": 0.0, "questions": len(ibm[topic]), "checkable": True,
+            }
+            return [{**(existing or row), "checkable": True}, *(r for r in rows if r["code"] != course.code)]
+    return rows
+
+
 def past_cores(w: World, semester: int, programme: str | None = None) -> list[dict]:
     """Core courses of the programme's earlier semesters: shown pre-ticked as passed (source: assumed)."""
     names = kg_read.course_names()
@@ -151,7 +194,7 @@ def options(semester: int | None = None, goal_id: str | None = None, programme: 
     if goal_id is not None:
         if goal_id not in w.kg.goals:
             raise HTTPException(404, f"unknown goal {goal_id!r}")
-        out["subjects"] = subjects(w, goal_id, programme)[:SUBJECTS_SHOWN]
+        out["subjects"] = _claim_subjects(w, goal_id, programme or w.kg.programme, semester)[:SUBJECTS_SHOWN]
     return out
 
 
@@ -326,8 +369,10 @@ def _value(step: str, raw: dict, facts: dict, w: World) -> tuple[dict, str]:
             return {"choice": v.choice, "plan_goal": v.choice}, "you_said"
         if step == "claims":
             v = Claims(**raw)
-            offered = {s["code"] for s in subjects(w, _plan_goal(facts), _prog(w, facts))[:SUBJECTS_SHOWN]}
             levels = {c: lv for c, lv in v.levels.items() if lv in CLAIM_LEVELS}
+            offered = {s["code"] for s in _claim_options(w, facts)} if levels else set()
+            if set(levels) - offered:  # clients can also load goal subjects without a semester
+                offered.update(s["code"] for s in subjects(w, _plan_goal(facts), _prog(w, facts))[:SUBJECTS_SHOWN])
             bad = sorted(set(levels) - offered)
             if bad:
                 raise HTTPException(422, f"not one of the subjects offered: {', '.join(bad)}")
@@ -376,7 +421,7 @@ def _offered(step: str, value: dict, facts: dict, w: World) -> list[dict] | None
                                                                   for g in w.kg.goals.values() if g.targets]}]
         if step == "claims":
             return [{"group": "Subjects", "options": [{"id": s["code"], "name": s["name"]}
-                                                      for s in subjects(w, _plan_goal(facts), _prog(w, facts))[:SUBJECTS_SHOWN]]},
+                                                      for s in _claim_options(w, facts)]},
                     {"group": "Level", "options": [{"id": "a_little", "name": "A little"},
                                                    {"id": "comfortable", "name": "Comfortable"}]}]
         if step == "time":
@@ -433,9 +478,14 @@ def _claims(w: World, facts: dict) -> dict:
     return {code: level for code, level in levels.items() if code in courses}
 
 
+def _claim_options(w: World, facts: dict) -> list[dict]:
+    semester = (facts.get("background") or {}).get("value", {}).get("semester")
+    return _claim_subjects(w, _plan_goal(facts), _prog(w, facts), semester)[:SUBJECTS_SHOWN]
+
+
 # ---------------- the check ----------------
 
-def _subjects_to_check(w: World, facts: dict) -> list[D.Subject]:
+def _subjects_to_check(w: World, facts: dict, *, placement: bool = False) -> list[D.Subject]:
     """Up to four subjects, claimed ones first, then passed courses, each by relevance to the goal.
     A passed course is checked too: completing a course is not the same as being able to do it (PS 2.4)."""
     goal = _plan_goal(facts)
@@ -448,9 +498,40 @@ def _subjects_to_check(w: World, facts: dict) -> list[D.Subject]:
     ibm = items_by_micro(w)
     v2 = _version() == 2
     out = []
-    if not rows and passed:  # 6.4 (1 Dec, the journey run): a goal with no course topics (founder, designer) checked
-        return _passed_cores_to_check(w, facts, passed, ibm, v2)  # nothing; its passed cores are checked instead
-    for r in (first + then)[: D.MAX_SUBJECTS]:
+    if placement and "comfortable" in claims.values():
+        semester = facts["background"]["value"]["semester"]
+        preferred = _placement_topics(id(w.kg), goal, _prog(w, facts), semester) if goal else ()
+        topics = tuple(dict.fromkeys((*preferred, *(t for t in w.kg.topo_micro() if t in goal_targets))))
+        needed = D.PER_SUBJECT_MIN if engine_settings.ACTIVE["proof_rule"] == "trusted_fast_elo" else D.PER_SUBJECT_MAX
+        placed_topics = set()
+        assigned_questions = set()
+        with db.cursor() as cur:
+            cur.execute("SELECT id FROM kg_questions WHERE trust = ANY(%s) AND NOT needs_figure", (sorted(PROOF_TRUST),))
+            trusted = {r["id"] for r in cur.fetchall()}
+        for row in _claim_options(w, facts):
+            if len(out) >= D.MAX_SUBJECTS:
+                break
+            code = row["code"]
+            if claims.get(code) != "comfortable":
+                continue
+            course = w.kg.courses[code]
+            for topic in topics:
+                if topic in placed_topics or course.teaches.get(topic, 0) < 0.5:
+                    continue
+                items = [item for item in ibm.get(topic, ())
+                         if item.question_id in trusted and item.question_id not in assigned_questions]
+                if len(items) >= needed:
+                    prior_mu = _grade_prior_mu(w, facts, code) if v2 else None
+                    out.append(D.Subject(code=code, name=row["name"], basis="comfortable", items=items,
+                                         prior_mu=prior_mu, placement_min=needed))
+                    placed_topics.add(topic)
+                    assigned_questions.update(item.question_id for item in items)
+                    break
+    if not rows and passed:
+        fallback = _passed_cores_to_check(w, facts, passed, ibm, v2)
+        return (out + [sub for sub in fallback if sub.code not in {s.code for s in out}])[:D.MAX_SUBJECTS]
+    checked = {sub.code for sub in out}
+    for r in [row for row in first + then if row["code"] not in checked][:D.MAX_SUBJECTS - len(out)]:
         c = w.kg.courses[r["code"]]
         topics = sorted(m for m, d in c.teaches.items() if d >= 0.5 and m in goal_targets)
         basis = "passed" if r["code"] in passed else claims.get(r["code"], "none")
@@ -514,9 +595,10 @@ def _chain(w: World, topics: list[str]) -> dict[str, tuple[frozenset, frozenset]
 
 
 def _state(w: World, facts: dict, cs: dict) -> tuple[list[D.Subject], dict]:
-    subs = _subjects_to_check(w, facts)
+    subs = _subjects_to_check(w, facts, placement=not cs or cs.get("placement", False))
     if not cs:
-        cs = {"subjects": [s.code for s in subs], "asked": [], "current": None, "done": False}
+        cs = {"subjects": [s.code for s in subs], "asked": [], "current": None, "done": False,
+              "placement": any(s.placement_min for s in subs)}
     by_code = {s.code: s for s in subs}
     subs = [by_code[c] for c in cs["subjects"] if c in by_code]
     return subs, cs
@@ -533,7 +615,7 @@ def _advance(subs: list[D.Subject], cs: dict, seed: str) -> tuple[D.Subject | No
     total = len(cs["asked"])
     for s in subs:
         ans = _answers_for(s, cs)
-        if not ans and D.STAGE_A_CAP - total < D.PER_SUBJECT_MIN:
+        if not ans and D.STAGE_A_CAP - total < (s.placement_min or D.PER_SUBJECT_MIN):
             continue  # not enough budget left to say anything about a new subject
         if D.subject_done(s, ans) is None and total < D.STAGE_A_CAP:
             return s, D.next_item(s, ans, seed)
@@ -691,9 +773,19 @@ def build_profile(w: World, facts: dict, cs: dict, student_id: str,
         last_semester=8,
     ).model_dump(mode="json")
     answers = []
+    corroborated = set()
+    if not cs.get("skipped"):
+        for sub in subs:
+            results = _answers_for(sub, cs)
+            if (sub.placement_min and len({item.question_id for item, _, _ in results}) >= sub.placement_min
+                    and all(correct and not skipped for _, correct, skipped in results)):
+                corroborated.update((sub.code, item.item_id) for item, _, _ in results)
     for a in cs.get("asked", []):
         r = w.kg.resources.get(a["item_id"])
-        answers.append({**a, "expected_minutes": float(r.minutes) if r else 5.0})
+        answer = {**a, "expected_minutes": float(r.minutes) if r else 5.0}
+        if (a["subject"], a["item_id"]) in corroborated:
+            answer["onboarding_claim"] = CLAIM_VALUE["comfortable"]
+        answers.append(answer)
     return profile, answers
 
 
@@ -744,7 +836,7 @@ def reveal(w: World, sid: str, facts: dict, subs: list[D.Subject], cs: dict) -> 
     checked = summary(subs, cs)
     checked_codes = {c["code"] for c in checked}
     claims = _claims(w, facts)
-    names = {r["code"]: r["name"] for r in subjects(w, goal, _prog(w, facts))}
+    names = {row["code"]: row["name"] for row in _claim_options(w, facts)} if claims else {}
     said = [{"code": c, "name": names.get(c, c), "level": lv} for c, lv in claims.items() if c not in checked_codes]
     sem = views.semester(w, sid)
     now = next((s for s in sem["semesters"] if s["current"]), None)

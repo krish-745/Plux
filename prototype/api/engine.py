@@ -24,7 +24,8 @@ from experiments.prototype_1_3.event_store import TABLES, Store
 from experiments.prototype_1_3.orchestrator import Buddy, PlanInvalid
 from experiments.prototype_1_3.real_run import ACTIVITY_SIGNAL, DAYS_PER_WEEK, make_world
 from experiments.prototype_1_3.rules import REAL_RULES
-from experiments.prototype_1_3.schemas import AssessmentProof, Calibration, EvidenceEvent, StudentProfile
+from experiments.prototype_1_3.schemas import AssessmentProof, Calibration, EvidenceEvent, SkillKTState, StudentProfile
+from experiments.prototype_1_3.stats import logit
 
 from prototype.api import db, kg_read, pg_graph
 from prototype.api.config import get_p1_settings
@@ -150,6 +151,14 @@ class P1Store(Store):
         self.db.commit()
         return states
 
+    @staticmethod
+    def _apply(state: SkillKTState, e: EvidenceEvent, calib: Calibration) -> SkillKTState:
+        # Replay the comfortable claim as the Elo prior for a corroborated placement check.
+        # The regular proof gate still requires distinct, trusted answers.
+        if e.onboarding_claim is not None and e.proof and e.proof.strong and not state.assessments_taken:
+            state = state.model_copy(update={"elo_theta": logit(e.onboarding_claim)})
+        return Store._apply(state, e, calib)
+
     def _assessment_proof(self, e: EvidenceEvent) -> AssessmentProof:
         question = kg_read.question_id(e.item_id)
         with db.cursor() as cur:
@@ -183,7 +192,8 @@ class P1Store(Store):
         return AssessmentProof(question_id=question, trust=trust, eligible=eligible, strong=strong, unseen=unseen)
 
     def append_event(self, e):
-        if (engine_settings.ACTIVE["proof_rule"] == "trusted_fast_elo" and e.proof is None
+        if ((engine_settings.ACTIVE["proof_rule"] == "trusted_fast_elo" or e.onboarding_claim is not None)
+                and e.proof is None
                 and e.item_id and e.signal_type != "module_completion"):
             e = e.model_copy(update={"proof": self._assessment_proof(e)})
         e, prev, new = super().append_event(e)
@@ -343,7 +353,8 @@ class World:
                     event_id=0, student_id=p.student_id, node_id=a["micro"], item_id=a["item_id"],
                     signal_type="diagnostic_quiz", raw_score=100.0 if a["correct"] else 0.0, attempts=1,
                     time_spent_mins=max(0.0, float(a.get("minutes") or 0.0)),
-                    expected_time_mins=float(a.get("expected_minutes") or 5.0), timestamp_days=0.001 * (k + 1)))
+                    expected_time_mins=float(a.get("expected_minutes") or 5.0), timestamp_days=0.001 * (k + 1),
+                    onboarding_claim=a.get("onboarding_claim")))
             if diagnostic:
                 self.set_clock(p.student_id, 0.001 * (len(diagnostic) + 1))
                 self._at(p.student_id)
