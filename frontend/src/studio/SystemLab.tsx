@@ -350,7 +350,7 @@ export default function SystemLab() {
 
           <section className="ds-sec">
             <h2>Progress, loading, status</h2>
-            <p className="ds-note">A paper fill revealed by clip-path. Loading is a band of the sky&rsquo;s light crossing a sunk shape. A changing number moves only the digits that changed, each out of a blur (GlassTicker).</p>
+            <p className="ds-note">A paper fill revealed by clip-path. Loading is a band of the sky&rsquo;s light crossing a sunk shape. A changing number rolls: each digit is a reel that turns the right way round, and only the digits that changed move (RollingNumber). Words that change in place still re-form out of a blur (GlassTicker).</p>
             <div className="ds-grid2">
               <Progress className="ui-progress" value={made}>
                 <ProgressLabel className="ui-progress-label">Making your lesson</ProgressLabel>

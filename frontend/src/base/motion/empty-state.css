@@ -77,7 +77,7 @@
   .es-tray .es-glow { animation: es-glow calc(var(--es-in) + 200ms) ease-out 160ms both; }
   .es-deck .es-c1 { animation: es-fan1 var(--es-in) var(--es-ease) 40ms both; }
   .es-deck .es-c3 { animation: es-fan3 var(--es-in) var(--es-ease) 40ms both; }
-  .es-trail .es-path { animation: es-dash 600ms linear both; }
+  .es-trail .es-path { animation: es-dash calc(480ms * var(--m-speed, 1)) var(--m-out, ease-out) both; }
   .es-trail .es-slot { animation: es-pop var(--es-in) var(--es-ease) 220ms both; }
   .es-list .es-row { animation: es-slide var(--es-in) var(--es-ease) both; }
   .es-list .es-r2 { animation-delay: 50ms; }

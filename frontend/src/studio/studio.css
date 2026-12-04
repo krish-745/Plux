@@ -188,8 +188,8 @@ body:has(:is(.hc-layer, .pk-layer)) .st-holo-card { visibility: hidden; }
 .bl-btns { display: flex; gap: 8px; }
 .bl-deal { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px; }
 .bl-meters { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
-.bl-meters .an-results { min-width: 260px; }
 .bl-empties { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 14px; }
 .bl-empty { display: grid; align-content: space-between; margin: 0; padding: 8px; border-radius: var(--r-card, 24px); background: rgb(var(--paper-rgb) / 0.025); }
 .bl-empty.is-wide { grid-column: 1 / -1; padding: 8px 20px; }
 .bl-empty figcaption { color: var(--faint); font: 12px/1 ui-monospace, monospace; text-align: center; padding: 6px 0 4px; }
+.bl-meters .an-results { flex: 0 1 320px; }

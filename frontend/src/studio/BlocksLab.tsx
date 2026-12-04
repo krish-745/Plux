@@ -131,7 +131,7 @@ export default function BlocksLab() {
 
       <section className="ds-sec bl-sec">
         <h2>Building blocks · meters</h2>
-        <p className="st-note">Dashes fill from the left as they appear, so a score reads as counted, not printed.</p>
+        <p className="st-note">Dashes fill one after another as they appear, so a score reads as counted, not printed.</p>
         <Meters />
       </section>
 
