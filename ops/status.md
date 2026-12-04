@@ -34,6 +34,7 @@ On the base (`wbs/6.4-unified-backend`), and on main through this release:
 
 From a full test run on the base (679f1a33). The bank activation finding is on T104 and the retrieval test finding is on T123.
 - **Quant-mock output missing:** `bank/mocks/out/quant_form_1.json` isn't in the checkout, so 12 tests fail with FileNotFoundError: `test_quant_mock`, `test_programme_goal_matrix` and `test_learner_runtime`. One cause: the generated file needs to be tracked or built in the test image. No ticket owns it yet.
+- **Fixed (903d4263):** the privacy receipt eval now gives the Professor a separate fact, so the single shared Forget really runs, and it checks that the other fact stays. The no-floor leak test stubs `_cosines` with its two-argument signature. `test_cutover_receipt` and `test_llm_leaks` should pass again.
 - **Not traced yet:**
   - `test_pg_graph`: after an admin edits a course's credits, the next plan's semesters differ from what the test expects.
   - `test_sources`: the economics seed returns an empty list.
