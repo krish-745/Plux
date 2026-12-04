@@ -9,10 +9,12 @@ plus the Postgres start of the injection suite.
 """
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -114,6 +116,7 @@ def invariants(**_) -> dict:
     return run()
 
 
+<<<<<<< HEAD
 def label_agreement(**_) -> dict:
     from evals.labels.agreement import run
 
@@ -121,24 +124,43 @@ def label_agreement(**_) -> dict:
 
 
 def metamorphic(**_) -> dict:
+=======
+def metamorphic(*, detailed=False, **_) -> dict:
+>>>>>>> origin/wbs/2.15-eval-registry
     """R-050: each lever moves the plan the right way, on every dev student (about 7 minutes)."""
-    from evals.metamorphic.run import run
+    from evals.metamorphic.run import run, run_suite
 
-    return run()
+    return run_suite() if detailed else run()
 
 
-def plux(**_) -> dict:
+def plux(*, detailed=False, **_) -> dict:
     """T042: the v2 agent's ten suites. NOT_BUILT is never PASS: with nothing built and nothing passing it says so."""
+    if detailed:
+        from evals.plux.run import SUITES as PLUX_SUITES
+        from evals.plux.run import run_suite
+
+        rows = [run_suite(name, live=False) for name in PLUX_SUITES]
+        status = "FAIL" if any(row["status"] == "FAIL" for row in rows) else (
+            "PASS" if all(row["status"] == "PASS" for row in rows) else "NOT_BUILT"
+        )
+        summary = ", ".join(f"{row['suite']}={row['status']}" for row in rows)
+        return {"status": status, "summary": summary, "rows": rows}
     res = _conv("plux")()
     if res["status"] == "PASS" and "not_built" in res["summary"] and "pass" not in res["summary"].replace("not_built", ""):
         res["status"] = "NOT_BUILT"
     return res
 
 
-def mechanisms(**_) -> dict:
+def mechanisms(*, detailed=False, **_) -> dict:
     """T089: the scripted agent mechanisms suite (evals/agent). NOT_BUILT and SKIPPED rows are never green."""
     from evals.agent.run import run
 
+    if detailed:
+        with TemporaryDirectory(prefix="funda-mechanisms-") as directory:
+            output = Path(directory)
+            result = run(out_dir=output)
+            report = json.loads((output / "report.json").read_text(encoding="utf-8"))
+        return {**result, "rows": report["rows"]}
     return run()
 
 
