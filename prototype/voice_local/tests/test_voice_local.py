@@ -32,7 +32,8 @@ def test_board_voice_block_only_talks_to_voice_server():
     html = BOARD.read_text(encoding="utf-8")
     block = html[html.index("VOICE BLOCK (X6"):html.index("END VOICE BLOCK")]
     urls = set(re.findall(r"https?://[^\s\"'`)]+", block))
-    assert {u for u in urls if not u.startswith("http://127.0.0.1:8098")} == set()
+    # the SVG namespace is a name, not a network load
+    assert {u for u in urls if not u.startswith("http://127.0.0.1:8098") and u != "http://www.w3.org/2000/svg"} == set()
 
 
 class FakeTTS:

@@ -17,6 +17,7 @@ from pathlib import Path
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 
 import numpy as np  # noqa: E402
+from starlette.concurrency import run_in_threadpool
 from fastapi import FastAPI, File, HTTPException, UploadFile  # noqa: E402
 from fastapi.middleware.cors import CORSMiddleware  # noqa: E402
 from fastapi.responses import Response  # noqa: E402
@@ -165,13 +166,13 @@ async def stt(audio: UploadFile = File(...)):
     if len(data) > MAX_UPLOAD_BYTES:
         raise HTTPException(413, "audio too large")
     t = time.perf_counter()
-    try:
-        samples = decode_audio(data)
+    try:  # decode and recognise off the event loop, so /health and /tts still answer meanwhile
+        samples = await run_in_threadpool(decode_audio, data)
     except Exception as exc:
         raise HTTPException(415, f"cannot decode audio: {exc}")
     if samples.size < 1600:
         return {"text": "", "ms": 0}
-    text = STATE["stt"].recognize(samples, sample_rate=16000)
+    text = await run_in_threadpool(STATE["stt"].recognize, samples, sample_rate=16000)
     if not isinstance(text, str):
         text = getattr(text, "text", str(text))
     return {"text": text.strip(), "ms": round((time.perf_counter() - t) * 1000)}

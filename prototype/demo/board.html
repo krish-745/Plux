@@ -1058,7 +1058,10 @@ $("suggests").append(...SUGGEST.map((t) => h("button", { class: "suggest", type:
         const blob = await (item.p || fetchWav(item.text));
         if (gen !== V.gen) break;
         const url = URL.createObjectURL(blob), a = new Audio(url); V.audio = a;
-        await new Promise((res) => { a.onended = res; a.onerror = res; a.play().catch(res); });
+        chip.textContent = "speaking…";
+        await new Promise((res) => { a.onended = res; a.onerror = res;
+          a.play().catch(() => { V.blocked = a; chip.textContent = "tap Speaker to allow sound"; a.onended = res; spk.addEventListener("click", function once() { spk.removeEventListener("click", once); if (V.blocked === a) { V.blocked = null; a.play().catch(res); chip.textContent = "speaking…"; } }); }); });
+        if (/^speaking…$/.test(chip.textContent)) chip.textContent = "";
         URL.revokeObjectURL(url);
       } catch { /* skip a line that failed */ }
     }
@@ -1078,6 +1081,7 @@ $("suggests").append(...SUGGEST.map((t) => h("button", { class: "suggest", type:
   const rp = document.getElementById("btn-replay"); if (rp) rp.addEventListener("click", stopSpeech, true);
 
   spk.addEventListener("click", () => {
+    if (V.blocked) return;
     V.on = !V.on; spk.setAttribute("aria-pressed", String(V.on)); spk.textContent = V.on ? "Speaker on" : "Speaker off";
     try { localStorage.setItem("funda.voice.speaker", V.on ? "on" : "off"); } catch {}
     if (!V.on) stopSpeech();
@@ -1109,12 +1113,13 @@ $("suggests").append(...SUGGEST.map((t) => h("button", { class: "suggest", type:
 
   async function probe() {
     try {
-      const c = new AbortController(), to = setTimeout(() => c.abort(), 1500);
+      const c = new AbortController(), to = setTimeout(() => c.abort(), 5000);
       const h = await (await fetch(VOICE + "/health", { signal: c.signal })).json(); clearTimeout(to);
-      V.up = !!h.ok;
-    } catch { V.up = false; }
+      V.miss = 0; V.up = !!h.ok;
+    } catch { V.miss = (V.miss || 0) + 1; if (V.playing) return; if (V.miss >= 2 || !V.seen) V.up = false; }
+    if (V.up) V.seen = true;
     spk.hidden = !V.up; mic.hidden = !V.up || !window.MediaRecorder || !navigator.mediaDevices;
-    if (!V.up) { chip.textContent = "voice off"; V.on = false; stopSpeech(); } else if (/^voice off$/.test(chip.textContent)) chip.textContent = "";
+    if (!V.up) { chip.textContent = "voice off"; stopSpeech(); } else if (/^voice off$/.test(chip.textContent)) chip.textContent = "";
   }
   probe(); setInterval(probe, 15000);
 })();
