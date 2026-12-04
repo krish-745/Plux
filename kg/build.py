@@ -652,7 +652,7 @@ def main(argv):
         print(f"  levels: {z['topics']} L2 topics, {z['share_inside']:.0%} hold 3 to 8 micro-topics, "
               f"{len(z['one_item'])} hold one, {len(z['over'])} hold more than 8")
     if load_db or export:
-        from load_pg import SEED, export_seed, load, rows
+        from load_pg import SEED, course_columns_by_alias, export_seed, load, rows
 
         with db_conn() as conn:
             if load_db:
@@ -660,6 +660,10 @@ def main(argv):
                 every = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(HERE.glob("*/*/program.json"))]
                 data = rows(courses, graph, every, sources, qfiles, nfiles, goals)
                 loaded = load(conn, data, sources + xsources, reset, commit=not export)
+                _, unmapped = course_columns_by_alias()
+                if unmapped:
+                    print(f"course_columns without alias ({len(unmapped)}): {', '.join(unmapped[:10])}"
+                          + (" ..." if len(unmapped) > 10 else ""))
             if export:
                 counts = export_seed(conn)
         if load_db:
