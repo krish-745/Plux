@@ -28,11 +28,13 @@ const LIGHTS: Record<SectionId, Kind[]> = {
   beliefs: ['proof', 'said'], proof: ['proof'], keeps: ['said', 'noticed'], record: ['grades'], rewards: ['proof'], settings: ['noticed'],
 }
 const ROWS = 8
+/** the kinds' colours as numbers, for the pass's canvas back (base.css: --c-pis, --brand-amber, --c-lav, --c-mar) */
+export const HEX: Record<Kind, string> = { proof: '#bed599', said: '#d8a25e', noticed: '#c8b3d3', grades: '#c9742a' }
 
-interface Dot { id: string; kind: Kind; what: string; when?: string; hollow?: boolean }
+export interface Dot { id: string; kind: Kind; what: string; when?: string; hollow?: boolean }
 
 /** the dots, from the record as it is right now */
-function useDots(): Dot[] {
+export function useDots(): Dot[] {
   useTrack(record)
   {
     const out: Dot[] = []

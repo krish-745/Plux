@@ -29,7 +29,7 @@ import '@/mvp/mvp.css'
 import '@/mvp/holo/holo.css'
 import '@/mvp/holo/pack.css'
 import './you.css'
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import Sky from '@/base/Sky'
 import Icon from '@/base/Icon'
 import TopBar from '@/base/TopBar'
@@ -47,9 +47,9 @@ import Surface from '@/agent/Surface'
 import AgentLayer from '@/agent/AgentLayer'
 import Pass from '@/base/pass/Pass'
 import { fontsReady, front } from '@/base/pass/badge'
-import { SECTIONS, backFacts } from './sections'
+import { SECTIONS } from './sections'
 import { record } from './record'
-import KnowField from './Field'
+import KnowField, { HEX, useDots } from './Field'
 import { act, face, FIELDS, FULL, you, type Field, type SectionId, type Side } from './state'
 
 /** the rail's row pitch */
@@ -62,14 +62,15 @@ const SWEEP = { delay: 90, duration: 380 }
 function PassColumn() {
   useTrack(you)
   const f = face()
-  const facts = backFacts()
+  const dots = useDots()
+  const rear = useMemo(() => ({ line: 'For you only', count: { n: dots.length, words: 'things Plux knows about you' }, dots: dots.map((d) => (d.hollow ? `${HEX[d.kind]}55` : HEX[d.kind])) }), [dots.map((d) => d.id + (d.hollow ? 'h' : '')).join()])
   return (
     <div className="yo-col">
       <div className="yo-hang">
         <Pass
           className="yo-pass"
           face={f}
-          rear={{ line: 'Plux’s side', facts }}
+          rear={rear}
           turned={you.side === 'back'}
           onTurn={(t) => { const to: Side = t ? 'back' : 'front'; if (to !== you.side) act.turn(to) }}
           size={0.7}
@@ -306,6 +307,15 @@ export default function You() {
     const d = document.documentElement.dataset
     d.edition = 'mvp'
     d.screen = 'you'
+  }, [])
+  /* the stage's fade follows the scroll (you.css, .yo-stage) */
+  useEffect(() => {
+    let raf = 0
+    const set = () => { raf = 0; document.documentElement.style.setProperty('--yo-y', `${window.scrollY}px`) }
+    const on = () => { if (!raf) raf = requestAnimationFrame(set) }
+    set()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf); document.documentElement.style.removeProperty('--yo-y') }
   }, [])
   useEffect(() => {
     const brace = () => { if (logo.override === 'auto') logo.override = 'braced' }

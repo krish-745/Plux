@@ -32,19 +32,42 @@ function Why({ text, hot }: { text: string; hot: Source | null }) {
   return <p className="yr-why">{text.slice(0, i)}<span className="yr-under">{hot.span}</span>{text.slice(i + hot.span.length)}</p>
 }
 
-/** A belief on the field: its card face, then the name and one proof word. Fixed slots so nothing shifts. */
-function Spot({ id, on, onPick }: { id: string; on: boolean; onPick: () => void }) {
+/** The deck wall: every skill standing in one row, overlapping like boards on a shop wall. Hover lifts one; the
+ * picked one is pulled out (up and in front) and the rest step back. One readout line under the wall names whichever
+ * card you're on, so the cards carry no words of their own and nothing shifts. */
+function Wall({ on, onPick }: { on: string; onPick: (id: string) => void }) {
   useTrack(record)
+  const [hot, setHot] = useState<string | null>(null)
+  const id = hot ?? on
   const st = record.beliefs[id]!
-  const skill = findSkill(id)
   return (
-    <div className={cx('yr-spot', on && 'on', st.disputed && 'disputed')}>
-      {skill && <DeckFace skill={skill} proof={FACE[st.state]} onOpen={onPick} />}
-      <button type="button" className="yr-spot-label" onClick={onPick} aria-pressed={on}>
+    <div className="yr-wall-wrap">
+      <div className="yr-wall" role="list" aria-label="Skills" onPointerLeave={() => setHot(null)}>
+        {BELIEFS.map((b, i) => {
+          const skill = findSkill(b.id)
+          const s = record.beliefs[b.id]!
+          return (
+            <div
+              role="listitem"
+              key={b.id}
+              className={cx('yr-board', on === b.id && 'on', s.disputed && 'disputed', s.inked && 'fresh')}
+              style={{ '--yr-i': i, '--yr-n': BELIEFS.length } as CSSProperties}
+              onPointerEnter={() => setHot(b.id)}
+              onFocus={() => setHot(b.id)}
+              onBlur={() => setHot(null)}
+            >
+              {skill && <DeckFace skill={skill} proof={FACE[s.state]} onOpen={() => onPick(b.id)} />}
+              <span className={cx('yr-board-tick', s.state)} aria-hidden />
+            </div>
+          )
+        })}
+      </div>
+      <p className="yr-wall-read" aria-live="polite">
         <b>{name(id)}</b>
         <span className={cx('yr-word', st.inked && 'fresh')}>{PROOF_WORD[st.state]}{st.state === 'you_said_so' ? ', you said' : ''}</span>
-        <span className="yr-spot-sure">{st.disputed ? 'Disputed' : SURE_WORD[st.sure]}</span>
-      </button>
+        <span className={cx('yr-spot-sure')}>{st.disputed ? 'Disputed' : SURE_WORD[st.sure]}</span>
+        {hot && hot !== on && <span className="yr-faint">Click to open</span>}
+      </p>
     </div>
   )
 }
@@ -186,7 +209,7 @@ function Reads() {
       </span>
       {solo.tried >= solo.min
         ? <span className="pill small ghosted yr-read">Solved alone <b className="num">{solo.alone} of {solo.tried}</b></span>
-        : <span className="pill small ghosted yr-read yr-wait" data-tip="Solved alone shows after 10 tries">Solved alone <b className="num">{solo.min - solo.tried} more tries</b></span>}
+        : <span className="pill small ghosted yr-read yr-wait" data-tip="Solved alone shows after 10 tries">Solved alone <b className="num">{solo.min - solo.tried} more {solo.min - solo.tried === 1 ? 'try' : 'tries'}</b></span>}
     </div>
   )
 }
@@ -196,14 +219,14 @@ export default function Beliefs() {
   const [on, setOn] = useState('recursion')
   return (
     <div className="yr-beliefs">
-      <div className="yr-field">
-        <Claim />
-        <div className="yr-spots" role="list" aria-label="Skills">
-          {BELIEFS.map((b) => <div role="listitem" key={b.id}><Spot id={b.id} on={on === b.id} onPick={() => setOn(b.id)} /></div>)}
+      <Wall on={on} onPick={setOn} />
+      <div className="yr-beliefs-open">
+        <Inspector key={on} id={on} />
+        <div className="yr-field">
+          <Claim />
+          <Reads />
         </div>
-        <Reads />
       </div>
-      <Inspector key={on} id={on} />
     </div>
   )
 }

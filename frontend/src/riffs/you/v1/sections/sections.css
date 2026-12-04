@@ -23,8 +23,9 @@
 .yr-opt:disabled:not(.right, .wrong) { filter: brightness(0.7); }
 
 /* ── What I think you know: a field of objects, the inspector at the right ── */
-.yr-beliefs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 400px); gap: 48px; align-items: start; }
-.yr-field { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
+.yr-beliefs { display: flex; flex-direction: column; gap: 28px; }
+.yr-beliefs-open { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); gap: 32px; align-items: start; }
+.yr-field { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .yr-spots { display: grid; grid-template-columns: repeat(auto-fill, minmax(204px, 1fr)); gap: 32px 24px; }
 .yr-spot { --cf-w: 76px; position: relative; display: flex; align-items: flex-start; gap: 14px; isolation: isolate; }
 .yr-spot .mv-cf { position: relative; flex: none; width: var(--cf-w); aspect-ratio: 64 / 86; border-radius: calc(var(--cf-w) * 0.16); container-type: inline-size; cursor: pointer; border: 0; transition: box-shadow var(--m-hover) var(--m-out), translate var(--m-pop) var(--m-out); }
@@ -38,8 +39,36 @@
 .yr-spot-sure { font-size: 12px; color: var(--faint); }
 .yr-spot.disputed .yr-spot-sure { color: var(--brand-amber); }
 
+/* the deck wall: the skills stand in one row, overlapping just enough to fit (the overlap is worked out from the
+   wall's own width), each later card over the one before, like boards racked on a shop wall */
+.yr-wall-wrap { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.yr-wall { --cf-w: clamp(104px, 9.4vw, 140px); container-type: inline-size; display: flex; align-items: flex-end; padding-top: 30px; }
+.yr-board { position: relative; z-index: var(--yr-i); flex: none; margin-left: min(-18px, calc((100cqw - var(--cf-w) * var(--yr-n)) / (var(--yr-n) - 1))); transition: translate 420ms var(--ease-settle), filter 240ms var(--m-out); }
+.yr-board:first-child { margin-left: 0; }
+.yr-board .mv-cf { position: relative; display: block; width: var(--cf-w); aspect-ratio: 64 / 86; border: 0; border-radius: calc(var(--cf-w) * 0.14); container-type: inline-size; cursor: pointer; box-shadow: -14px 0 22px -14px rgb(0 0 0 / 0.7), 0 10px 22px -12px rgb(0 0 0 / 0.5); transition: box-shadow 240ms var(--m-out); }
+.yr-board .mv-cf .pc-field { border-radius: calc(var(--cf-w) * 0.1); }
+@media (hover: hover) and (pointer: fine) { .yr-board:not(.on):hover { z-index: 15; translate: 0 -10px; } }
+.yr-board:not(.on):focus-within { z-index: 15; translate: 0 -10px; }
+.yr-board.on { z-index: 20; translate: 0 -26px; }
+.yr-board.on .mv-cf { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--brand-amber), 0 26px 40px -12px rgb(0 0 0 / 0.6); }
+.yr-wall:has(.yr-board.on) .yr-board:not(.on, :hover, :focus-within) { filter: brightness(0.62) saturate(0.85); }
+.yr-board:active .mv-cf { scale: 0.97; }
+/* the state, under the visible edge of each card: a short bar in the proof's colour */
+.yr-board-tick { position: absolute; left: 12px; bottom: -14px; width: 22px; height: 3px; border-radius: 2px; background: var(--line); transition: background-color 240ms var(--m-out); }
+.yr-board-tick.proven { background: var(--c-pis); }
+.yr-board-tick.practising { background: var(--brand-amber); }
+.yr-board-tick.review_due { background: var(--c-mar); }
+.yr-board-tick.you_said_so { background: none; box-shadow: inset 0 0 0 1px var(--brand-amber); }
+.yr-board.disputed .yr-board-tick { background: repeating-linear-gradient(90deg, var(--brand-amber) 0 4px, transparent 4px 7px); }
+.yr-board.fresh .yr-board-tick { animation: yr-tick 900ms var(--ease-settle) both; }
+@keyframes yr-tick { from { width: 0; } }
+.yr-wall-read { display: flex; align-items: baseline; gap: 12px; height: 22px; margin: 0; white-space: nowrap; overflow: hidden; }
+.yr-wall-read b { font-size: 16px; font-weight: 650; color: var(--text); }
+.yr-wall-read .yr-faint { font-size: 13px; }
+@media (prefers-reduced-motion: reduce) { .yr-board, .yr-board-tick { transition: none; animation: none; } }
+
 /* the inspector: matte stock, one shadow */
-.yr-insp { position: sticky; top: 104px; display: flex; flex-direction: column; gap: 18px; padding: 24px; border-radius: 24px; background: var(--stock); box-shadow: var(--raised); }
+.yr-insp { position: relative; display: flex; flex-direction: column; gap: 18px; padding: 24px; border-radius: 24px; background: var(--stock); box-shadow: var(--raised); }
 .yr-insp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .yr-insp-head h3 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
 .yr-proved { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--c-pis); }
@@ -69,7 +98,7 @@
 .yr-check-foot .yr-faint { min-height: 18px; }
 
 /* the claim offer: Plan's question card */
-.yr-claim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 18px; border-radius: 18px; background: rgb(var(--paper-rgb) / 0.04); box-shadow: inset 0 0 0 1px var(--line); }
+.yr-claim { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px 18px; border-radius: 18px; background: var(--stock); box-shadow: var(--raised); }
 .yr-claim-t { display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
 .yr-claim-t b { font-size: 15.5px; font-weight: 650; }
 .yr-claim-acts { display: flex; gap: 8px; }
@@ -113,14 +142,15 @@
 .yr-day-marks span { display: inline-flex; align-items: center; gap: 6px; }
 
 /* marks: Plux icons, never stamps; each opens its day */
-.yr-marks, .yr-book { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
-.yr-mark { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border: 0; border-radius: 18px; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); }
+.yr-marks, .yr-book { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.yr-mark { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px; border: 0; border-radius: 18px; background: var(--stock); box-shadow: var(--raised); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out), scale var(--m-press, 120ms) var(--m-out); }
 .yr-mark b { font-size: 14px; font-weight: 650; }
 .yr-mark .num, .yr-mark .yr-faint { font-size: 12.5px; color: var(--faint); }
 .yr-mark-ic { display: grid; place-items: center; width: 42px; height: 42px; margin-bottom: 6px; border-radius: 50%; background: color-mix(in oklab, var(--brand-amber) 16%, var(--ground)); color: var(--brand-amber); }
-.yr-mark.none { cursor: default; filter: saturate(0) brightness(0.7); }
+.yr-mark.none { cursor: default; background: none; box-shadow: inset 0 0 0 1px var(--line); filter: saturate(0) brightness(0.7); }
 .yr-mark.on .yr-mark-ic { box-shadow: 0 0 0 2px var(--ground), 0 0 0 4px var(--brand-amber); }
-@media (hover: hover) and (pointer: fine) { .yr-mark:not(.none):hover { background: var(--quiet-fill); } }
+@media (hover: hover) and (pointer: fine) { .yr-mark:not(.none):hover { background: color-mix(in oklab, var(--paper) 5%, var(--stock)); } }
+.yr-mark:not(.none):active { scale: 0.97; }
 
 /* ── What I keep ── */
 .yr-keeps { display: flex; flex-direction: column; gap: 14px; }
@@ -135,7 +165,7 @@
 .yr-fact { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 10px 12px; margin-inline: -12px; border-radius: 14px; transition: background-color var(--m-hover) var(--m-out); }
 .yr-fact-t { grid-column: 1; margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--text); text-wrap: pretty; }
 .yr-fact-t svg { vertical-align: -2px; color: var(--faint); }
-.yr-fact-from { grid-column: 1; display: flex; gap: 8px; margin: 2px 0 0; font-size: 12.5px; color: var(--faint); }
+.yr-fact-from { grid-column: 1; display: flex; flex-wrap: wrap; gap: 0 8px; margin: 2px 0 0; font-size: 12.5px; color: var(--faint); }
 /* Edit and Forget keep their slot; they come up with the row */
 .yr-fact-acts { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; gap: 4px; opacity: 0; transition: opacity var(--m-hover) var(--m-out); }
 .yr-fact:is(:hover, :focus-within) { background: var(--quiet-fill); }
@@ -144,9 +174,10 @@
 .yr-empty { margin: 0; font-size: 14.5px; color: var(--soft); }
 .yr-keeps-side { position: sticky; top: 104px; display: flex; flex-direction: column; gap: 16px; }
 .yr-proposed { display: flex; flex-direction: column; gap: 12px; }
-.yr-prop, .yr-still { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 18px; background: rgb(var(--paper-rgb) / 0.04); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--brand-amber) 38%, transparent); }
+.yr-prop, .yr-still { display: flex; flex-direction: column; gap: 8px; padding: 16px 18px; border-radius: 18px; background: var(--stock); box-shadow: var(--raised), inset 0 0 0 1px color-mix(in oklab, var(--brand-amber) 38%, transparent); }
 .yr-prop .yr-fact-from { margin: 0; }
-.yr-still { box-shadow: inset 0 0 0 1px var(--line); }
+.yr-fact-from .num { white-space: nowrap; }
+.yr-still { box-shadow: var(--raised); }
 .yr-still p { margin: 0; font-size: 14.5px; }
 .yr-still.done { flex-direction: row; align-items: center; padding: 12px 16px; margin: 0; font-size: 14px; }
 .yr-offrec { display: flex; gap: 10px; margin: 0; font-size: 13px; color: var(--soft); line-height: 1.45; }
@@ -157,9 +188,10 @@
 .yr-record { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 48px; align-items: start; }
 .yr-record-main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
 .yr-terms { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
-.yr-term { display: flex; flex-direction: column; gap: 2px; padding: 12px; border: 0; border-radius: 16px; background: rgb(var(--paper-rgb) / 0.04); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); }
+.yr-term { display: flex; flex-direction: column; gap: 2px; padding: 12px; border: 0; border-radius: 16px; background: var(--stock); box-shadow: var(--raised); color: var(--text); font: inherit; text-align: left; cursor: pointer; transition: background-color var(--m-hover) var(--m-out); }
 .yr-term b { font-size: 14px; font-weight: 650; }
 .yr-term .num { font-size: 13px; }
+.yr-term > * { white-space: nowrap; }
 .yr-term.on { background: var(--paper); color: var(--paper-ink, var(--ground)); }
 .yr-term.on .yr-faint { color: inherit; filter: opacity(0.6); }
 .yr-term.ahead { filter: brightness(0.6); cursor: default; }

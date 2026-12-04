@@ -56,7 +56,7 @@ function Terms() {
             onClick={() => (record.term = t.n)}
           >
             <b>{t.n}</b>
-            <span className="num">{spi ?? (t.state === 'now' ? 'Under way' : '—')}</span>
+            <span className="num">{spi ?? (t.state === 'now' ? 'Now' : '—')}</span>
             <span className="yr-faint num">{t.credits} cr</span>
           </button>
         )

@@ -259,6 +259,10 @@ export interface BackFace {
   line?: string
   /** small counts printed low on the card, e.g. ["4 proven", "14 kept"] */
   facts?: string[]
+  /** a dot field printed on the back, one colour per dot, already in reading order (You: everything Plux knows) */
+  dots?: string[]
+  /** the big number over the field, and its words */
+  count?: { n: number; words: string }
 }
 
 export function back(b: BackFace = {}) {
@@ -267,20 +271,57 @@ export function back(b: BackFace = {}) {
   x.fillRect(0, 0, W, H)
   glow(x, 0.42)
   slot(x)
-  const h = 86
-  const w = 1231 * (h / 464)
-  mark(x, (W - w) / 2, H / 2 - h / 2 - 20, h)
-  x.fillStyle = MUTE
-  x.textAlign = 'center'
-  x.font = `500 22px ${F.ui}`
-  x.fillText(b.line ?? 'Learn it. Prove it.', W / 2, H / 2 + 72)
+  if (b.dots?.length) fieldBack(x, b)
+  else {
+    const h = 86
+    const w = 1231 * (h / 464)
+    mark(x, (W - w) / 2, H / 2 - h / 2 - 20, h)
+    x.fillStyle = MUTE
+    x.textAlign = 'center'
+    x.font = `500 22px ${F.ui}`
+    x.fillText(b.line ?? 'Learn it. Prove it.', W / 2, H / 2 + 72)
+  }
   if (b.facts?.length) {
+    x.textAlign = 'center'
     x.font = `600 21px ${F.ui}`
     x.fillStyle = 'rgba(244,241,236,0.42)'
     x.fillText(b.facts.join('   ·   '), W / 2, H - 92)
   }
   grain(x, W, H, 0.035)
   return c.toDataURL('image/png')
+}
+
+/** The back as You draws it: a small mark, the count, and the field, row by row, each kind its own band. */
+function fieldBack(x: CanvasRenderingContext2D, b: BackFace) {
+  const dots = b.dots!
+  mark(x, 56, 150, 40)
+  x.textAlign = 'right'
+  x.fillStyle = MUTE
+  x.font = `500 21px ${F.ui}`
+  x.fillText(b.line ?? '', W - 56, 178)
+  if (b.count) {
+    x.textAlign = 'left'
+    x.fillStyle = PAPER
+    x.font = `700 92px ${F.head}`
+    x.fillText(String(b.count.n), 52, 312)
+    const nw = x.measureText(String(b.count.n)).width
+    x.font = `500 23px ${F.ui}`
+    x.fillStyle = MUTE
+    wrap(x, b.count.words, 300, 2).forEach((l, i) => x.fillText(l, 52 + nw + 18, 272 + i * 30))
+  }
+  /* the field: as many columns as fit, rows from there; the cell shrinks if a big record would overflow */
+  const l = 56, t = 360, maxW = W - 112, maxH = 300
+  let cell = 26
+  const fits = (s: number) => Math.ceil(dots.length / Math.floor(maxW / s)) * s <= maxH
+  while (cell > 10 && !fits(cell)) cell -= 1
+  const cols = Math.floor(maxW / cell)
+  const r = Math.max(3, cell * 0.34)
+  dots.forEach((col, i) => {
+    x.beginPath()
+    x.arc(l + (i % cols) * cell + cell / 2, t + Math.floor(i / cols) * cell + cell / 2, r, 0, Math.PI * 2)
+    x.fillStyle = col
+    x.fill()
+  })
 }
 
 /** The strap's print, read along its length: the braced wordmark, repeated. */

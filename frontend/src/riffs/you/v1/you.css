@@ -2,6 +2,9 @@
    tokens; the page's custom properties are prefixed --yo- so a registered @property elsewhere can't capture them.
    The record's sections style themselves (sections/sections.css, yr-). */
 
+/* the document scrolls under the fixed top bar: the stage fades out before it reaches the nav, so nothing collides
+   with it. --yo-y is the scroll, set by You on scroll; the stage starts at the top of the page */
+.yo-stage { mask-image: linear-gradient(to bottom, transparent calc(var(--yo-y, 0px) + 64px), #000 calc(var(--yo-y, 0px) + 112px)); }
 .yo-main { position: relative; display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 72px; align-items: start; width: min(1640px, 100%); margin-inline: auto; padding: 0 56px 0 40px; color: var(--text); font-family: var(--ui); overflow-y: clip; }
 .yo-main ::selection { background: color-mix(in oklab, var(--brand-amber) 32%, transparent); color: var(--paper); }
 .yo-main :focus-visible { outline: 2px solid var(--brand-amber); outline-offset: 3px; border-radius: 12px; }
