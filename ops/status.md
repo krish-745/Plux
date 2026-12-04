@@ -21,6 +21,8 @@ On the base (`wbs/6.4-unified-backend`), and on main through this release:
 - Adobe infeasible-limit fix: done. The first fix (7fc0821b), then the general one (f98e0ffa): any credit limit that leaves no plan is refused, and the lowest workable limit is computed. No ticket of its own.
 - T033 rules: the tables landed on the base (fa240808). Still doing: T199, then the twin and PER-01 read the cut-off from a row.
 - T120 alignment: done (679f1a33).
+- T112 egress: done (f8b82610).
+- The end-to-end journey test (`test_e2e_journey.py`) passes on the agent path: step 7, a plan change by chat, now runs on the fake model with a scripted agent (e00038bc).
 - Board demo: a one-page demo of the generative Board on the real agent (`demo/board-1page`, `/demo/board` behind `FUNDA_DEMO_BOARD=1`). For the tech lead to try; not for the product.
 
 ## Knowledge graph data decision

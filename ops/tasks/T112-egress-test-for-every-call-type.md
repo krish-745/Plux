@@ -2,7 +2,7 @@
 id: T112
 type: task
 owner: tech-pm
-status: doing
+status: done
 stream: 2
 approver: tech-lead
 plan: [B-2e.2]
@@ -35,3 +35,5 @@ updated: 2026-12-04
 **Note 2026-12-03 (tech-3):** Stream-7 fixes on `wbs/7.2-egress-fixes` (bab69822): Adminer pinned with version-noverify (adminer.org gone); api and web bound to 127.0.0.1 (**tech lead**: confirm); tiktoken was no leak, since litellm 1.109.1 bundles the encodings (xfail now a plain test, proved with `--network none`); capture stops dropping packets; the journey adds an Adminer edit and admin pages. Live audit: 5 services, 0 outside hosts. The browser line shows only branded Chrome's own Google hosts, because the headless shell won't unpack on that Mac. Root Dockerfile is unused by the judged stack: keep it out of the zip.
 
 **Note 2026-12-04 (tech-pm), status → doing:** Parts a and b are built (`wbs/2.11-egress-and-pin`, `wbs/2.19-egress-ui`). tech-3's fixes are on `wbs/7.2-egress-fixes`. **Review asked of the tech lead:** confirm the API and web bind to 127.0.0.1, then merge.
+
+4 Dec: the egress fixes landed on the base (merge f8b82610): Adminer's version check is off and it's pinned by digest, api and web bind to 127.0.0.1, the token count is proven offline in the image, and the UI egress audit covers an Adminer edit and the admin pages.
