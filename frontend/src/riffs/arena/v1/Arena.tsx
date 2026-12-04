@@ -9,8 +9,10 @@
  *               amber. Under it the way in, with the terms as marks on it.
  *   below       the record (every match as a cell, the proof graph's grammar) and the Studio's five workspaces.
  *
- * The way in is the authored moment: a mock that counts starts on the glass slide; the tape's two sides close on the
- * spine, and the design system's ripple (gatherPage) takes the page into the room. Rooms are /mvp's (#arena/...).
+ * The way in is the authored moment, the bell. The slide is pulled: the spotlight comes up, the page around the ring
+ * dims, Plux says Touch gloves. Then Go: the tape's two sides lunge at the spine and recoil, the ropes twang, the slide's
+ * check glides to the middle, and the design system's page turn (sweepInto) rings out of it into the room. Rooms are
+ * /mvp's (#arena/...).
  */
 import '@/funda/register'
 import '@/funda/tokens.css'
@@ -36,8 +38,7 @@ import Sky from '@/base/Sky'
 import TopBar from '@/base/TopBar'
 import { useTrack } from '@/base/store'
 import Icon from '@/base/Icon'
-import { GlassDropdownMenu, GlassDropdownMenuContent, GlassDropdownMenuItem, GlassDropdownMenuTrigger, GlassPills, Toaster, toast } from '@/base/glass'
-import { gatherPage, GATHER } from '@/base/glass/glass-gather'
+import { GlassDropdownMenu, GlassDropdownMenuContent, GlassDropdownMenuItem, GlassDropdownMenuTrigger, GlassPills, Toaster, sweepInto, toast } from '@/base/glass'
 import { SideSheet } from '@/base/Sheet'
 import { useDials } from '@/base/dials'
 import { logo } from '@/base/logoStore'
@@ -61,8 +62,8 @@ const ROUTE: Record<string, string> = {
 }
 const STUDIO_ROUTE: Record<string, string> = { game: 'arena/studio/game', sheet: 'arena/studio/sheet', canvas: 'arena/studio/canvas', pad: 'arena/studio/pad', talk: 'arena/room/pitch' }
 
-/** the bell, in ms: how long the ring is set before the clash, and how long the clash rings before the ripple */
-const BELL = { set: 520, go: 620 }
+/** the bell, in ms: how long the ring is set (the slide waits on it) before Go */
+const BELL = { set: 560 }
 const TINT = (t: Opponent['tint']) => (t === 'paper' ? 'var(--note)' : `var(--c-${t})`)
 
 function useHash() {
@@ -96,7 +97,7 @@ function GoalMenu({ goal, setGoal }: { goal: GoalId; setGoal: (g: GoalId) => voi
   )
 }
 
-function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) => void; onEnter: (id: string) => void }) {
+function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) => void; onEnter: (id: string, from: Element) => void }) {
   const offer = OFFERS[goal]
   const [pick, setPick] = useState(offer.next)
   const [more, setMore] = useState(false)
@@ -131,16 +132,14 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
     return () => clearTimeout(t)
   }, [looked, pick])
 
-  /* the bell: the light comes up and the corners lift, the two sides clash at the spine, the ripple takes the page */
-  const go = () => {
-    if (bell !== 'idle') return
+  /* the bell: the slide waits on Touch gloves, then Go (the clash); the page turns once its check rests in the middle */
+  const go = () => new Promise<void>((done) => {
     setBell('set')
-    setTimeout(() => setBell('go'), BELL.set)
-    setTimeout(() => onEnter(o.id), BELL.set + BELL.go)
-  }
+    setTimeout(() => { setBell('go'); done() }, BELL.set)
+  })
 
   return (
-    <main className="ar1-page">
+    <main className="ar1-page" data-bell={bell}>
       <header className="ar1-head">
         <h1>Who do you want to face?</h1>
         <div className="ar1-sub">For <GoalMenu goal={goal} setGoal={setGoal} /> <span className="ar1-dot" aria-hidden="true">·</span> {up.t} in {up.days} days</div>
@@ -153,9 +152,9 @@ function Home({ goal, setGoal, onEnter }: { goal: GoalId; setGoal: (g: GoalId) =
           <Ring
             bell={bell}
             referee={{ call, mood }}
-            you={<><b>You</b><small>From your graded rounds</small></>}
-            them={{ id: o.id, tint: TINT(o.tint), label: <><b>{o.title}</b><small>{o.who}</small></> }}
-            foot={<EnterKey o={o} onEnter={go} disabled={bell !== 'idle'} rules={o.rules} />}
+            you={{ label: 'You', tip: 'Your levels, from your graded rounds' }}
+            them={{ id: o.id, tint: TINT(o.tint), label: o.title, tip: o.who }}
+            foot={<EnterKey o={o} onEnter={go} onSettled={(el) => onEnter(o.id, el)} disabled={bell !== 'idle'} rules={o.rules} />}
           >
             <Tape axes={axes} tint={o.tint} scan={`${goal}:${o.id}`} />
           </Ring>
@@ -223,17 +222,14 @@ export default function Arena() {
   }, [])
   useEffect(() => { scrollTo(0, 0) }, [room])
 
-  /* the way in: the stage's middle gathers, and the room is under the page when it lets go */
-  const enter = (id: string) => {
+  /* the way in: the design system's page turn, a ring out of the slide's Go (resting in the middle), the room behind it */
+  const enter = (id: string, from: Element) => {
     const route = ROUTE[id]
     if (!route) {
       toast('This room opens in the next riff')
       return
     }
-    const mid = document.querySelector('.ak-ring')?.getBoundingClientRect()
-    const at = mid ? { x: mid.left + mid.width / 2, y: mid.top + mid.height / 3 } : { x: innerWidth / 2, y: innerHeight / 2 }
-    const ran = gatherPage(at, { span: Math.max(innerWidth, innerHeight) })
-    setTimeout(() => (location.hash = route), ran ? GATHER.in : 0)
+    sweepInto(() => (location.hash = route), { from })
   }
 
   return (

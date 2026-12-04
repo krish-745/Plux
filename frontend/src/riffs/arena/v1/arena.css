@@ -15,19 +15,32 @@
 
 /* ---------- The field: the roster, and the tape as the stage ---------- */
 .ar1-field { display: grid; grid-template-columns: 360px minmax(0, 1fr); align-items: start; gap: 48px; width: var(--ar1-w); margin-top: 32px; }
-.ar1-stage { display: grid; min-width: 0; }
-.ar1-stage .ak-tape { --ak-cell: 40px; --ak-cell-h: 16px; --ak-row: 38px; }
+.ar1-stage { display: grid; min-width: 0; padding-top: 30px; }
+.ar1-stage .ak-tape { --ak-cell: 40px; --ak-cell-h: 16px; --ak-row: 35px; }
 .ar1-stage .ak-tape-rows { gap: 5px; }
 .ar1-stage .ak-cells > i { border-radius: 5px; }
 .ar1-stage .ak-axis { min-width: 144px; font-size: 15px; }
 
-/* the clash: the two sides slam into the spine in CLASH (Ring.tsx), the names between them blur out */
-.ar1-stage .ak-cells, .ar1-stage .ak-axis { transition: transform 220ms cubic-bezier(0.55, 0, 0.9, 0.4), filter 200ms var(--m-in), opacity 200ms var(--m-in); }
-.ar1-stage[data-bell='go'] .ak-cells.is-you { transform: translateX(86px); }
-.ar1-stage[data-bell='go'] .ak-cells.is-them { transform: translateX(-86px); }
-.ar1-stage[data-bell='set'] .ak-axis { filter: brightness(0.7); }
-.ar1-stage[data-bell='go'] .ak-axis { opacity: 0; filter: blur(4px); }
-.ar1-stage[data-bell='go'] .ak-tape-row { background: none; }
+/* the clash: at Go the two sides lunge at the spine, meet it at CLASH (Ring.tsx, ~40% in) and recoil; the names between
+   them flinch. Nothing stays moved: the tape is whole again under the page turn. */
+.ar1-stage[data-bell='go'] .ak-cells.is-you { animation: ar1-lunge 540ms both; --ar1-to: 34px; }
+.ar1-stage[data-bell='go'] .ak-cells.is-them { animation: ar1-lunge 540ms both; --ar1-to: -34px; }
+.ar1-stage[data-bell='go'] .ak-axis { animation: ar1-flinch 540ms both; }
+@keyframes ar1-lunge {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  40% { transform: translateX(var(--ar1-to)); animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1); }
+  58% { transform: translateX(calc(var(--ar1-to) * -0.18)); }
+  100% { transform: none; }
+}
+@keyframes ar1-flinch { 30%, 52% { filter: blur(3px) brightness(1.6); transform: scale(0.94); } 100% { filter: none; transform: none; } }
+.ar1-stage[data-bell='set'] .ak-axis { filter: brightness(0.75); transition: filter 240ms var(--m-in); }
+
+/* the bell dims everything but the ring: the room goes dark around the fight */
+.ar1-head, .ar1-field > .ak-roster, .ar1-below { transition: filter 420ms var(--m-out); }
+.ar1-page:not([data-bell='idle']) :is(.ar1-head, .ar1-field > .ak-roster, .ar1-below) { filter: brightness(0.45) saturate(0.6); }
+@media (prefers-reduced-motion: reduce) {
+  .ar1-stage[data-bell='go'] :is(.ak-cells, .ak-axis) { animation: none; }
+}
 
 @keyframes ar1-in { from { opacity: 0; transform: translateY(6px); } }
 
@@ -57,7 +70,12 @@
 /* ---------- A room ---------- */
 .ar1-room { position: relative; display: grid; justify-items: center; min-height: 100vh; padding: 96px 48px 200px; color: var(--text); font-family: var(--ui); }
 .ar1-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; width: min(1240px, 100%); }
-.ar1-bar-mid { display: flex; align-items: center; gap: 20px; }
+/* the bar's middle is one piece, centred on the page: the clock and the cells on one sunk strip, not two things side by side */
+.ar1-bar-mid { justify-self: center; display: flex; align-items: center; gap: 14px; height: 44px; padding: 0 16px 0 6px; border-radius: 999px; background: var(--stock-sunk, #1e1c1b); box-shadow: var(--sunk); }
+.ar1-bar-mid > :only-child { margin-left: 10px; }
+.ar1-bar-mid .ak-clock { height: 32px; padding: 0 12px 0 10px; background: none; box-shadow: none; }
+.ar1-bar-mid .ak-clock + * { padding-left: 14px; border-left: 1px solid var(--line); }
+.ar1-bar-mid .ak-qcell[data-state='blank'] { background: rgb(var(--paper-rgb) / 0.08); box-shadow: none; }
 .ar1-bar-end { display: flex; align-items: center; justify-content: flex-end; gap: 16px; }
 .ar1-closed { display: inline-flex; align-items: center; gap: 7px; color: var(--faint); font: 600 13.5px/1 var(--ui); }
 .ar1-bar-card { display: block; rotate: 4deg; }

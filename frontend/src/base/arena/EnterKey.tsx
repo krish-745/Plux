@@ -1,7 +1,9 @@
 'use client'
 /**
  * Stepping into a match. Every match starts on the glass kit's slide: stepping into the ring is a commitment, never a
- * tap. A timed room says the clock is starting; the rest say they are stepping in.
+ * tap. A timed room says the clock is starting; the rest say they are stepping in. `onEnter` may return a promise (the
+ * bell): the slide waits on it, then says Go and its check glides to the middle (`settle="center"`), where `onSettled`
+ * hears it come to rest: the page turns out of it.
  *
  * The house rules sit right under it as small facts, an icon and a word each, so the student knows the terms before
  * the gesture, not after.
@@ -45,10 +47,10 @@ export function TermMarks({ rules }: { rules: string[] }) {
   )
 }
 
-export function EnterKey({ o, onEnter, disabled, rules }: { o: Opponent; onEnter: () => void; disabled?: boolean; rules?: string[] }) {
+export function EnterKey({ o, onEnter, onSettled, disabled, rules }: { o: Opponent; onEnter: () => unknown; onSettled?: (slider: HTMLElement) => void; disabled?: boolean; rules?: string[] }) {
   return (
     <div className="ak-enter" data-timed={o.timed ? '' : undefined}>
-      <GlassSlideToConfirm key={o.id} size="lg" pendingLabel={o.timed ? 'Clock starting' : 'Stepping in'} successLabel="Go" resetAfter={1800} onConfirm={onEnter} disabled={disabled} className="ak-slide">
+      <GlassSlideToConfirm key={o.id} size="lg" pendingLabel={o.timed ? 'Clock starting' : 'Stepping in'} successLabel="Go" settle="center" onSettled={onSettled} resetAfter={2600} onConfirm={onEnter} disabled={disabled} className="ak-slide">
         {`Slide to start · ${o.mins} min`}
       </GlassSlideToConfirm>
       <span className="ak-enter-foot">

@@ -55,6 +55,22 @@ export default function MockRoom({ o, paper, axis, onLeave }: { o: Opponent; pap
   }
   useEffect(() => { if (left === 0 && phase === 'live') submit() }, [left, phase])
   useEffect(() => { list.current?.querySelector<HTMLElement>('[data-row]')?.focus({ preventScroll: true }) }, [at])
+  /* Enter moves on once this one is answered; on the last, it only reaches Submit (a second Enter hands it in) */
+  const submitKey = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (phase !== 'live') return
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return
+      const t = e.target as HTMLElement
+      if (t.closest('input, textarea, [contenteditable], .ag-dock, [role=dialog]') || t.closest('button:not([data-row])')) return
+      if (answers[qs[at]!.id] == null) return
+      e.preventDefault()
+      if (at < qs.length - 1) setAt(at + 1)
+      else submitKey.current?.focus()
+    }
+    addEventListener('keydown', key)
+    return () => removeEventListener('keydown', key)
+  })
 
   if (phase !== 'live') {
     if (phase === 'marking')
@@ -101,8 +117,8 @@ export default function MockRoom({ o, paper, axis, onLeave }: { o: Opponent; pap
           <span className="ar1-grow" />
           {at > 0 && <button type="button" className="pill small ghosted" onClick={() => setAt(at - 1)}>Back</button>}
           {last
-            ? <button type="button" className="pill matte accent" onClick={submit}>Submit {Object.keys(answers).length} of {qs.length}</button>
-            : <button type="button" className="pill matte" onClick={() => setAt(at + 1)}>Next</button>}
+            ? <button ref={submitKey} type="button" className="pill matte accent" onClick={submit}>Submit {Object.keys(answers).length} of {qs.length}</button>
+            : <button type="button" className="pill matte" onClick={() => setAt(at + 1)}>Next <kbd className="ui-kbd">↵</kbd></button>}
         </footer>
       </section>
     </main>
