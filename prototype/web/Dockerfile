@@ -3,7 +3,7 @@ FROM node:22-slim AS build
 ENV NEXT_TELEMETRY_DISABLED=1
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+RUN npm ci --no-audit --no-fund --onnxruntime-node-install-cuda=skip
 COPY . .
 # Part 5: speech assets from our own lock files (models checked by SHA-256); SPEECH_MODELS=none builds without them
 ARG SPEECH_MODELS=en
