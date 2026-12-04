@@ -2333,7 +2333,7 @@ function DraftSync({ b }: { b: Board }) {
   return null
 }
 
-const ART: Record<string, string> = { tree: 'tree', funnel: 'chart', stack: 'stack', table: 'code', equation: 'exam', contrast: 'sprout', schedule: 'schedule', matrix: 'stack' }
+const ART: Record<string, string> = { tree: 'tree', funnel: 'chart', stack: 'stack', table: 'code', equation: 'exam', contrast: 'sprout', schedule: 'schedule', matrix: 'stack', graph: 'globe', sort: 'stack', probtree: 'tree', confusion: 'chart' }
 const STRENGTH: Record<Strength, string> = { strong: 'Strong', medium: 'Medium', weak: 'Weak' }
 
 /** The new-board list on /mvp (review B5): rows titled by the topic the student knows, the question as the line under

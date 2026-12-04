@@ -199,7 +199,7 @@ function sortTrace(nums: number[], algo: Algo) {
   return { rows, swaps, notes }
 }
 const arrId = (r: number[]) => `a:${r.join(',')}`
-const arrWords = (r: number[]) => r.join('  ')
+const arrWords = (r: number[]) => r.join(', ')
 const swapId = (s: Swap) => `s:${s.vals[0]}-${s.vals[1]}`
 const swapWords = (s: Swap) => `${s.vals[0]} ↔ ${s.vals[1]}`
 const otherAlgo = (a: Algo): Algo => (a === 'bubble' ? 'insertion' : 'bubble')
