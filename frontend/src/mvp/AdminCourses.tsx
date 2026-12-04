@@ -72,6 +72,7 @@ export default function AdminCourses() {
   const [busy, setBusy] = useState<Busy>(null)
   const [hist, setHist] = useState<api.HistoryRow[] | 'off' | null>(null)
   const [tick, setTick] = useState(0)
+  const [showAll, setShowAll] = useState(false)
 
   useEffect(() => {
     let live = true
@@ -104,97 +105,131 @@ export default function AdminCourses() {
   const failed = replans.filter((r) => r.status === 'failed')
   const followErr = receipt?.follow_up && typeof receipt.follow_up === 'object' ? (receipt.follow_up as { error?: string }).error : undefined
 
+  const MODES: { id: cc.Mode; t: string; d: string }[] = [
+    { id: 'add', t: 'Add a course', d: 'A new course in a semester' },
+    { id: 'edit', t: 'Edit a course', d: 'Credits, syllabus text or prerequisites' },
+    { id: 'move', t: 'Move a course', d: 'Teach it in another semester' }
+  ]
+  const rows = Array.isArray(hist) ? (showAll ? hist : hist.slice(0, 5)) : []
+  const step = (n: number, t: string) => <h3 className="ac-h"><span className="ac-n">{n}</span>{t}</h3>
+
   return (
     <div className="ac">
-      {hist === 'off' && <p className="adm-empty">Backend is off. Courses can't be changed until it is back.</p>}
-      <div className="ac-modes" role="group" aria-label="What to do">
-        {(['add', 'edit', 'move'] as cc.Mode[]).map((m) => (
-          <button key={m} type="button" aria-pressed={mode === m} className={`pill small${mode === m ? ' accent' : ''}`} onClick={() => { setMode(m); setErrs([]); setReceipt(null) }}>
-            {m === 'add' ? 'Add course' : m === 'edit' ? 'Edit course' : 'Move course'}
-          </button>
-        ))}
+      <header className="ac-head">
+        <h2>Course changes</h2>
+        <p>Add, edit or move a course. You always see who it changes before anything is saved, and the newest change can be undone.</p>
+      </header>
+      {hist === 'off' && <p className="ac-banner">Backend is off. Courses can't be changed until it is back.</p>}
+
+      <div className="ac-grid">
+        <div className="ac-main">
+          <section className="ac-card" aria-label="What to do">
+            {step(1, 'What do you want to do?')}
+            <div className="ac-modes" role="group" aria-label="What to do">
+              {MODES.map((m) => (
+                <button key={m.id} type="button" aria-pressed={mode === m.id} className="ac-mode" onClick={() => { setMode(m.id); setErrs([]); setReceipt(null) }}>
+                  <b>{m.t}</b><span>{m.d}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="ac-card" aria-label="Details">
+            {step(2, 'Details')}
+            {mode === 'add' && (
+              <div className="ac-form">
+                <Field label="Course code"><input placeholder="CSX90" value={add.id} onChange={(e) => setAdd({ ...add, id: e.target.value })} /></Field>
+                <Field label="Name"><input placeholder="Applied Cryptography" value={add.name} onChange={(e) => setAdd({ ...add, name: e.target.value })} /></Field>
+                <Field label="Semester (1 to 8)"><input inputMode="numeric" value={add.semester} onChange={(e) => setAdd({ ...add, semester: e.target.value })} /></Field>
+                <Field label="Credits"><input inputMode="decimal" value={add.credits} onChange={(e) => setAdd({ ...add, credits: e.target.value })} /></Field>
+                <Field label="Type">
+                  <select value={add.courseType} onChange={(e) => setAdd({ ...add, courseType: e.target.value as cc.CourseType })}>
+                    <option value="Core">Core</option><option value="DE">Department elective</option><option value="IDE">Institute elective</option>
+                  </select>
+                </Field>
+                <Field label="Hours (L-T-P-C)"><input placeholder="3-0-0-3" value={add.ltpc} onChange={(e) => setAdd({ ...add, ltpc: e.target.value })} /></Field>
+                <Field label="Programmes (comma separated)" wide><input placeholder="cse" value={add.programmes} onChange={(e) => setAdd({ ...add, programmes: e.target.value })} /></Field>
+                <Field label="Syllabus topics, one per line (optional)" wide><textarea rows={4} value={add.topics} onChange={(e) => setAdd({ ...add, topics: e.target.value })} /></Field>
+              </div>
+            )}
+            {mode === 'edit' && (
+              <div className="ac-form">
+                <div className="wide"><CoursePick value={edit.courseId} onPick={(c) => setEdit({ ...edit, courseId: c })} /></div>
+                {edit.courseId && (
+                  <>
+                    <Field label="New credits (leave empty to keep)"><input inputMode="decimal" value={edit.credits} onChange={(e) => setEdit({ ...edit, credits: e.target.value })} /></Field>
+                    <Field label="Add syllabus text (optional)" wide><textarea rows={5} value={edit.syllabus} onChange={(e) => setEdit({ ...edit, syllabus: e.target.value })} /></Field>
+                    <div className="wide"><Pairs title="Add a prerequisite between skills" items={edit.addRequires} onChange={(addRequires) => setEdit({ ...edit, addRequires })} /></div>
+                    <div className="wide"><Pairs title="Remove a prerequisite between skills" items={edit.removeRequires} onChange={(removeRequires) => setEdit({ ...edit, removeRequires })} /></div>
+                  </>
+                )}
+              </div>
+            )}
+            {mode === 'move' && (
+              <div className="ac-form">
+                <div className="wide"><CoursePick value={move.courseId} onPick={(c) => setMove({ ...move, courseId: c })} /></div>
+                {move.courseId && <Field label="Move to semester (1 to 8)"><input inputMode="numeric" value={move.semester} onChange={(e) => setMove({ ...move, semester: e.target.value })} /></Field>}
+              </div>
+            )}
+          </section>
+        </div>
+
+        <aside className="ac-side">
+          <section className="ac-card ac-sticky" aria-label="Check and apply">
+            {step(3, 'Check, then apply')}
+            {errs.length > 0 && (
+              <div className="ac-err" role="alert"><b>Nothing was changed.</b><ul>{errs.map((m, i) => <li key={i}>{m}</li>)}</ul></div>
+            )}
+            <div className="ac-actions">
+              <button type="button" className="ac-btn" disabled={busy !== null} onClick={() => run('preview')}>{busy === 'preview' ? 'Previewing...' : 'Preview impact'}</button>
+              <button type="button" className="ac-btn ac-primary" disabled={busy !== null || !fresh} onClick={() => run('apply')}>Apply change</button>
+            </div>
+            {!fresh && !pv && <p className="ac-busy">Preview first: nothing is saved until you apply.</p>}
+            {busy === 'apply' && <p className="ac-busy" role="status">Re-planning students, this can take a few minutes.</p>}
+
+            {pv && fresh && (
+              <div className="ac-box" aria-label="Preview">
+                <p role="status"><b>Nothing is saved yet.</b> {n} student{n === 1 ? '' : 's'} would get a new plan.{count(pv.data.planner?.moved) > 0 && ` ${count(pv.data.planner?.moved)} course${count(pv.data.planner?.moved) === 1 ? '' : 's'} moved.`}</p>
+                {warnings.length > 0 ? <ul className="ac-warn">{warnings.map((w, i) => <li key={i}>{text(w)}</li>)}</ul> : <p className="ac-ok">All checks passed, no warnings.</p>}
+              </div>
+            )}
+
+            {receipt && (
+              <div className="ac-box ac-done" aria-label="Applied">
+                <p role="status"><b>Change #{receipt.id} saved</b>{receipt.applied_at ? ` on ${when(receipt.applied_at)}` : ''}.</p>
+                {followErr && <p className="ac-bad">Follow-up failed: {followErr}</p>}
+                {replans.length > 0 && <p>{replans.length - failed.length} of {replans.length} students re-planned.</p>}
+                {failed.length > 0 && (
+                  <div><p className="ac-bad">{failed.length} re-plan{failed.length === 1 ? '' : 's'} failed.</p>
+                    <ul>{failed.map((r, i) => <li key={i}>{r.student_id ?? r.sid ?? 'student'}: {r.error ?? 'failed'}</li>)}</ul></div>
+                )}
+                <button type="button" className="ac-btn" disabled={busy !== null} onClick={() => undo(receipt.id)}>Undo this change</button>
+              </div>
+            )}
+          </section>
+        </aside>
       </div>
 
-      {mode === 'add' && (
-        <div className="ac-form">
-          <Field label="Course code"><input value={add.id} onChange={(e) => setAdd({ ...add, id: e.target.value })} /></Field>
-          <Field label="Name"><input value={add.name} onChange={(e) => setAdd({ ...add, name: e.target.value })} /></Field>
-          <Field label="Semester (1 to 8)"><input inputMode="numeric" value={add.semester} onChange={(e) => setAdd({ ...add, semester: e.target.value })} /></Field>
-          <Field label="Credits"><input inputMode="decimal" value={add.credits} onChange={(e) => setAdd({ ...add, credits: e.target.value })} /></Field>
-          <Field label="Type">
-            <select value={add.courseType} onChange={(e) => setAdd({ ...add, courseType: e.target.value as cc.CourseType })}>
-              <option value="Core">Core</option><option value="DE">Department elective</option><option value="IDE">Institute elective</option>
-            </select>
-          </Field>
-          <Field label="Hours (L-T-P-C)"><input placeholder="3-0-0-3" value={add.ltpc} onChange={(e) => setAdd({ ...add, ltpc: e.target.value })} /></Field>
-          <Field label="Programmes (comma separated)" wide><input value={add.programmes} onChange={(e) => setAdd({ ...add, programmes: e.target.value })} /></Field>
-          <Field label="Syllabus topics, one per line (optional)" wide><textarea rows={4} value={add.topics} onChange={(e) => setAdd({ ...add, topics: e.target.value })} /></Field>
-        </div>
-      )}
-      {mode === 'edit' && (
-        <div className="ac-form">
-          <div className="wide"><CoursePick value={edit.courseId} onPick={(c) => setEdit({ ...edit, courseId: c })} /></div>
-          {edit.courseId && (
+      <section className="ac-card" aria-label="History">
+        <h3 className="ac-h">History</h3>
+        {hist === null ? <p className="ac-busy">Loading the change history.</p>
+          : hist === 'off' ? <p className="ac-busy">Backend is off.</p>
+          : hist.length === 0 ? <p className="ac-busy">No course changes yet.</p>
+          : (
             <>
-              <Field label="New credits (leave empty to keep)"><input inputMode="decimal" value={edit.credits} onChange={(e) => setEdit({ ...edit, credits: e.target.value })} /></Field>
-              <Field label="Add syllabus text (optional)" wide><textarea rows={5} value={edit.syllabus} onChange={(e) => setEdit({ ...edit, syllabus: e.target.value })} /></Field>
-              <div className="wide"><Pairs title="Add a prerequisite between skills" items={edit.addRequires} onChange={(addRequires) => setEdit({ ...edit, addRequires })} /></div>
-              <div className="wide"><Pairs title="Remove a prerequisite between skills" items={edit.removeRequires} onChange={(removeRequires) => setEdit({ ...edit, removeRequires })} /></div>
+              <ul className="ac-hist">
+                {rows.map((r) => (
+                  <li key={r.id}>
+                    <b>#{r.id}</b><span className="ac-title">{r.title}</span>
+                    <span className="ac-badge" data-s={r.status}>{r.status}</span><small>{when(r.applied_at)}</small>
+                    {newest?.id === r.id ? <button type="button" className="ac-btn" disabled={busy !== null} onClick={() => undo(r.id)}>Undo</button> : <span className="ac-gap" />}
+                  </li>
+                ))}
+              </ul>
+              {hist.length > 5 && <button type="button" className="ac-link" onClick={() => setShowAll((v) => !v)}>{showAll ? 'Show fewer' : `Show all ${hist.length}`}</button>}
             </>
           )}
-        </div>
-      )}
-      {mode === 'move' && (
-        <div className="ac-form">
-          <div className="wide"><CoursePick value={move.courseId} onPick={(c) => setMove({ ...move, courseId: c })} /></div>
-          {move.courseId && <Field label="Move to semester (1 to 8)"><input inputMode="numeric" value={move.semester} onChange={(e) => setMove({ ...move, semester: e.target.value })} /></Field>}
-        </div>
-      )}
-
-      {errs.length > 0 && (
-        <div className="ac-err" role="alert"><b>Nothing was changed.</b><ul>{errs.map((m, i) => <li key={i}>{m}</li>)}</ul></div>
-      )}
-      <div className="ac-actions">
-        <button type="button" className="pill small" disabled={busy !== null} onClick={() => run('preview')}>{busy === 'preview' ? 'Previewing...' : 'Preview'}</button>
-        <button type="button" className="pill small accent" disabled={busy !== null || !fresh} onClick={() => run('apply')}>Apply change</button>
-        {!fresh && <span className="ac-busy">Preview this change first.</span>}
-      </div>
-      {busy === 'apply' && <p className="ac-busy" role="status">Re-planning students, this can take a few minutes.</p>}
-
-      {pv && fresh && (
-        <section className="ac-box" aria-label="Preview">
-          <p role="status"><b>Nothing is saved yet. {n} student{n === 1 ? '' : 's'} would get a new plan.</b>{count(pv.data.planner?.moved) > 0 && ` ${count(pv.data.planner?.moved)} moved.`}</p>
-          {warnings.length > 0 ? <ul>{warnings.map((w, i) => <li key={i}>{text(w)}</li>)}</ul> : <p className="ac-busy">All checks passed, no warnings.</p>}
-        </section>
-      )}
-
-      {receipt && (
-        <section className="ac-box" aria-label="Applied">
-          <p role="status"><b>Change #{receipt.id} saved</b>{receipt.applied_at ? ` on ${when(receipt.applied_at)}` : ''}.</p>
-          {followErr && <p className="ac-bad">Follow-up failed: {followErr}</p>}
-          {replans.length > 0 && <p>{replans.length - failed.length} of {replans.length} students re-planned.</p>}
-          {failed.length > 0 && (
-            <div><p className="ac-bad">{failed.length} re-plan{failed.length === 1 ? '' : 's'} failed.</p>
-              <ul>{failed.map((r, i) => <li key={i}>{r.student_id ?? r.sid ?? 'student'}: {r.error ?? 'failed'}</li>)}</ul></div>
-          )}
-          <button type="button" className="pill small" disabled={busy !== null} onClick={() => undo(receipt.id)}>Undo this change</button>
-        </section>
-      )}
-
-      <h3>History</h3>
-      {hist === null ? <p className="ac-busy">Loading the change history.</p>
-        : hist === 'off' ? <p className="adm-empty">Backend is off.</p>
-        : hist.length === 0 ? <p className="adm-empty">No course changes yet.</p>
-        : (
-          <ul className="ac-hist">
-            {hist.map((r) => (
-              <li key={r.id}>
-                <b>#{r.id}</b><span>{r.title}</span><span className="adm-kind">{r.status}</span><small>{when(r.applied_at)}</small>
-                {newest?.id === r.id && <button type="button" className="pill small" disabled={busy !== null} onClick={() => undo(r.id)}>Undo</button>}
-              </li>
-            ))}
-          </ul>
-        )}
+      </section>
     </div>
   )
 }

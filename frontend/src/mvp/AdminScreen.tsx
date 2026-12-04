@@ -93,6 +93,13 @@ const EVENTS = (): Event[] => {
 
 const SEMS = [4, 5, 6, 7, 8].map((s) => ({ value: String(s), label: `Sem ${s}` }))
 
+/** 'S028 · Year 2 · Software engineer' from the backend's long label. */
+const shortStudent = (id: string, label: string) => {
+  const year = /year (\d)/.exec(label)?.[1]
+  const goal = /goal: (.*)$/.exec(label)?.[1]
+  return [id, year && `Year ${year}`, goal].filter(Boolean).join(' · ')
+}
+
 export default function AdminScreen() {
   useTrack(journey, log)
   const [rows, setRows] = useState(CATALOGUE)
@@ -161,9 +168,16 @@ export default function AdminScreen() {
       {tab === 'courses' && <AdminCourses />}
       {tab === 'turns' && (
         <>
-          {liveStudentData && (
-            <GlassSelect label="Student" value={liveSid} onValueChange={(v) => { if (!v) return; setLiveSid(v); try { localStorage.setItem('funda.sid', v) } catch { /* private mode */ } }} options={liveStudentData.students.map((s) => ({ value: s.id, label: `${s.id} · ${s.label}` }))} />
-          )}
+          <header className="at-head">
+            <div><h2>Agent turns</h2><p>What the Plux agent did on each turn for one student: tools, notes, memory, checks and model calls.</p></div>
+            {liveStudentData && (
+              <label className="at-pick">Student
+                <select value={liveSid} onChange={(e) => { setLiveSid(e.target.value); try { localStorage.setItem('funda.sid', e.target.value) } catch { /* private mode */ } }}>
+                  {liveStudentData.students.map((x) => <option key={x.id} value={x.id}>{shortStudent(x.id, x.label)}</option>)}
+                </select>
+              </label>
+            )}
+          </header>
           <AdminTurns sid={liveSid} />
         </>
       )}

@@ -5,6 +5,7 @@ import { callPrompt, turns, type CallPrompt, type Turn, type TurnModelCall } fro
 import './admin-turns.css'
 
 const json = (v: unknown) => { try { return JSON.stringify(v, null, 2) ?? '' } catch { return String(v) } }
+const when = (iso: string) => { const d = new Date(iso); return Number.isNaN(d.getTime()) ? iso : d.toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) }
 const pages = (p: unknown) => (Array.isArray(p) ? p.join(', ') : p == null ? '' : String(p))
 
 function Prompt({ sid, turnId, call }: { sid: string; turnId: string; call: TurnModelCall }) {
@@ -13,7 +14,7 @@ function Prompt({ sid, turnId, call }: { sid: string; turnId: string; call: Turn
     setState('loading')
     callPrompt(sid, turnId, call.id).then(setState, () => setState('error'))
   }
-  if (state === 'idle') return <button className="pill small" onClick={open}>Show full prompt</button>
+  if (state === 'idle') return <button className="at-btn" onClick={open}>Show full prompt</button>
   if (state === 'loading') return <span className="muted">Loading…</span>
   if (state === 'error') return <span className="muted">Couldn’t load this prompt.</span>
   return (
@@ -33,51 +34,67 @@ function TurnCard({ sid, t }: { sid: string; t: Turn }) {
   const mem = t.memory_used ?? []
   const notes = t.sources ?? []
   return (
-    <article className="at-turn">
-      <header>
-        <b>{t.asked}</b>
-        <small>{[t.at, t.intent, t.source, t.latency_ms != null ? `${t.latency_ms} ms` : null].filter(Boolean).join(' · ')}</small>
-      </header>
-      <p className="at-answer">{t.answer.length > 280 ? `${t.answer.slice(0, 280)}…` : t.answer}</p>
-
-      <h4>Tools</h4>
-      {tools.length === 0 ? <p className="muted">No tools used.</p> : (
-        <ul>{tools.map((c, i) => (
-          <li key={i}>
-            <b>{c.name}</b> <span data-ok={c.ok === false ? 'no' : 'yes'}>{c.ok === false ? `failed${c.error ? `: ${c.error}` : ''}` : 'ok'}</span>{' '}
-            <small>{c.ms != null ? `${c.ms} ms` : ''}</small>
-            <details><summary>Args and result</summary><pre>{json({ args: c.args, result: c.result })}</pre></details>
-          </li>
-        ))}</ul>
-      )}
-
-      <h4>Notes used</h4>
-      {(t.cites ?? []).length === 0 && notes.length === 0 ? <p className="muted">No notes cited.</p> : (
-        <ul>
-          {(t.cites ?? []).map((c) => <li key={`c-${c}`}>{c}</li>)}
-          {notes.map((s, i) => <li key={`s-${i}`}>{s.label}{pages(s.pages) && <small> p. {pages(s.pages)}</small>}</li>)}
-        </ul>
-      )}
-
-      <h4>Memory</h4>
-      {mem.length === 0 ? <p className="muted">No memory used.</p> : <ul>{mem.map((m, i) => <li key={i}>{typeof m === 'string' ? m : json(m)}</li>)}</ul>}
-
-      <h4>Checks</h4>
-      {checks.length === 0 ? <p className="muted">Every check passed.</p> : (
-        <ul>{checks.map(([k, v]) => <li key={k}><b>{k}</b> <small>{typeof v === 'string' ? v : json(v)}</small></li>)}</ul>
-      )}
-
-      <h4>Model calls</h4>
-      {calls.length === 0 ? <p className="muted">No model calls.</p> : (
-        <ul>{calls.map((c) => (
-          <li key={c.id}>
-            <b>{c.call_type}</b> <small>{c.model}{c.cached ? ' · cached' : ''}{c.ok ? '' : ` · failed${c.error ? `: ${c.error}` : ''}`} · {c.latency_ms ?? '—'} ms · {c.input_tokens ?? 0} in / {c.output_tokens ?? 0} out · ${c.cost_usd?.toFixed(4) ?? '—'}</small>{' '}
-            <Prompt sid={sid} turnId={t.turn_id} call={c} />
-          </li>
-        ))}</ul>
-      )}
-      {t.totals && <p className="at-totals"><small>Total: {t.totals.calls} calls, {t.totals.ms} ms, {t.totals.input_tokens} in / {t.totals.output_tokens} out, ${t.totals.usd.toFixed(4)}</small></p>}
-    </article>
+    <details className="at-turn">
+      <summary>
+        <span className="at-q">{t.asked}</span>
+        <span className="at-chips">
+          <span className="at-chip">{when(t.at)}</span>
+          <span className="at-chip">{tools.length} tool{tools.length === 1 ? '' : 's'}</span>
+          <span className="at-chip">{calls.length} model call{calls.length === 1 ? '' : 's'}</span>
+          {t.totals && <span className="at-chip">${t.totals.usd.toFixed(4)}</span>}
+          {t.latency_ms != null && <span className="at-chip">{t.latency_ms} ms</span>}
+        </span>
+      </summary>
+      <div className="at-body">
+        <p className="at-answer"><b>Answer</b> {t.answer.length > 400 ? `${t.answer.slice(0, 400)}…` : t.answer}</p>
+        <small className="muted">{[t.intent, t.source].filter(Boolean).join(' · ')}</small>
+        <div className="at-grid">
+          <section className="at-panel">
+            <h4>Tools <i>{tools.length}</i></h4>
+            {tools.length === 0 ? <p className="muted">No tools used.</p> : (
+              <ul>{tools.map((c, i) => (
+                <li key={i}>
+                  <b>{c.name}</b> <span data-ok={c.ok === false ? 'no' : 'yes'}>{c.ok === false ? `failed${c.error ? `: ${c.error}` : ''}` : 'ok'}</span>{' '}
+                  <small>{c.ms != null ? `${c.ms} ms` : ''}</small>
+                  <details><summary>Arguments and result</summary><pre>{json({ args: c.args, result: c.result })}</pre></details>
+                </li>
+              ))}</ul>
+            )}
+          </section>
+          <section className="at-panel">
+            <h4>Notes used <i>{(t.cites ?? []).length + notes.length}</i></h4>
+            {(t.cites ?? []).length === 0 && notes.length === 0 ? <p className="muted">No notes cited.</p> : (
+              <ul>
+                {(t.cites ?? []).map((c) => <li key={`c-${c}`}>{c}</li>)}
+                {notes.map((s, i) => <li key={`s-${i}`}>{s.label}{pages(s.pages) && <small> p. {pages(s.pages)}</small>}</li>)}
+              </ul>
+            )}
+          </section>
+          <section className="at-panel">
+            <h4>Memory <i>{mem.length}</i></h4>
+            {mem.length === 0 ? <p className="muted">No memory used.</p> : <ul>{mem.map((m, i) => <li key={i}>{typeof m === 'string' ? m : json(m)}</li>)}</ul>}
+          </section>
+          <section className="at-panel">
+            <h4>Checks</h4>
+            {checks.length === 0 ? <p className="at-ok">Every check passed.</p> : (
+              <ul>{checks.map(([k, v]) => <li key={k}><b>{k}</b> <small>{typeof v === 'string' ? v : json(v)}</small></li>)}</ul>
+            )}
+          </section>
+        </div>
+        <section className="at-panel at-wide">
+          <h4>Model calls <i>{calls.length}</i></h4>
+          {calls.length === 0 ? <p className="muted">No model calls.</p> : (
+            <ul>{calls.map((c) => (
+              <li key={c.id}>
+                <b>{c.call_type}</b> <small>{c.model}{c.cached ? ' · cached' : ''}{c.ok ? '' : ` · failed${c.error ? `: ${c.error}` : ''}`} · {c.latency_ms ?? '—'} ms · {c.input_tokens ?? 0} in / {c.output_tokens ?? 0} out · ${c.cost_usd?.toFixed(4) ?? '—'}</small>{' '}
+                <Prompt sid={sid} turnId={t.turn_id} call={c} />
+              </li>
+            ))}</ul>
+          )}
+          {t.totals && <p className="at-totals">Total: {t.totals.calls} calls, {t.totals.ms} ms, {t.totals.input_tokens} in / {t.totals.output_tokens} out, ${t.totals.usd.toFixed(4)}</p>}
+        </section>
+      </div>
+    </details>
   )
 }
 
@@ -103,9 +120,10 @@ export default function AdminTurns({ sid }: { sid: string }) {
   if (list.length === 0) return <p className="muted">{sid} hasn’t asked the agent anything yet.</p>
   return (
     <section className="at-list">
+      <p className="muted">{list.length} turn{list.length === 1 ? '' : 's'} for {sid}, newest first. Open a turn to see what the agent did.</p>
       {list.map((t) => <TurnCard key={t.id} sid={sid} t={t} />)}
       {next != null && (
-        <button className="pill small" disabled={more} onClick={() => { setMore(true); void load(next).finally(() => setMore(false)) }}>Load older</button>
+        <button className="at-btn" disabled={more} onClick={() => { setMore(true); void load(next).finally(() => setMore(false)) }}>Load older</button>
       )}
     </section>
   )
