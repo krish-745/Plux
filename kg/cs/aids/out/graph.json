@@ -141871,6 +141871,18 @@
       "w": 0.2
     },
     {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "ar_ma_models",
+      "w": 0.6
+    },
+    {
+      "from": "goal_quant",
+      "type": "needs",
+      "to": "ts_components_stationarity",
+      "w": 0.6
+    },
+    {
       "from": "goal_gate_cs",
       "type": "needs",
       "to": "acid_properties",

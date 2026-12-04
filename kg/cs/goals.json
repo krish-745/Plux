@@ -3373,6 +3373,82 @@
    {
     "skill": "x_vanishing_gradients",
     "w": 0.2
+   },
+   {
+    "skill": "x_risk_neutral_valuation",
+    "w": 0.8
+   },
+   {
+    "skill": "x_binomial_option_pricing",
+    "w": 1.0
+   },
+   {
+    "skill": "x_black_scholes_pricing",
+    "w": 1.0
+   },
+   {
+    "skill": "x_option_greeks",
+    "w": 0.9
+   },
+   {
+    "skill": "x_mean_variance_portfolio",
+    "w": 0.8
+   },
+   {
+    "skill": "x_efficient_frontier",
+    "w": 0.7
+   },
+   {
+    "skill": "x_capm_beta",
+    "w": 0.7
+   },
+   {
+    "skill": "x_sharpe_ratio",
+    "w": 0.7
+   },
+   {
+    "skill": "x_value_at_risk",
+    "w": 0.7
+   },
+   {
+    "skill": "x_bond_price_and_yield",
+    "w": 0.7
+   },
+   {
+    "skill": "x_duration_convexity",
+    "w": 0.6
+   },
+   {
+    "skill": "x_random_walk_and_ruin",
+    "w": 1.0
+   },
+   {
+    "skill": "x_brownian_motion_basics",
+    "w": 0.9
+   },
+   {
+    "skill": "x_martingales_in_pricing",
+    "w": 0.9
+   },
+   {
+    "skill": "x_itos_lemma",
+    "w": 0.8
+   },
+   {
+    "skill": "x_ar_forecast_returns",
+    "w": 0.7
+   },
+   {
+    "skill": "x_garch_volatility",
+    "w": 0.7
+   },
+   {
+    "skill": "ar_ma_models",
+    "w": 0.6
+   },
+   {
+    "skill": "ts_components_stationarity",
+    "w": 0.6
    }
   ],
   "review": {
