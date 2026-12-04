@@ -6,3 +6,4 @@ export { AskRecord, CallsCard, StepsCard, ProgressCard, SummaryCard, DidCard, To
 export { ToolBox, ToolRow, ToolCall, ToolGroup, TOOL_LABELS, labelFor, toolWords, Payload, type ToolLabel, type RowState } from './tools'
 export { demoScript, pendingAsk, answerOf, labelsOf, SAMPLE_ASKS, FORM_PROMPTS, TERM_CALLS } from './script'
 export type { AskSpec, Answer, Beat, Call, ChatFile, ChatMsg, Feedback, Input, Opt, Part, Script, StepQ, Suggestion, ToolName, ToolPart } from './types'
+export * from './parts'
