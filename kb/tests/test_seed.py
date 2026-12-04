@@ -14,6 +14,7 @@ load_seed). The common graph holds the first year and the IDE/HSS pool, loaded o
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 from struct import pack
 
@@ -180,7 +181,7 @@ def test_seed_order():
 
 def test_seed_round_trip(test_dsn, tmp_path, request):
     """The whole seed fills an empty database in one go, every edge lands in its block's graph (kb/migrations/010),
-    the database exports back to the same bytes, and reloading founder leaves every other graph alone."""
+    the database exports the same rows, and reloading founder leaves every other graph alone."""
     psycopg = pytest.importorskip("psycopg")
     from kb.db import migrate
     from load_pg import export_seed, load_seed
@@ -207,6 +208,21 @@ def test_seed_round_trip(test_dsn, tmp_path, request):
     export_seed(c, tmp_path)
     files = sorted(p.relative_to(SEED) for p in SEED.rglob("*.json"))
     assert files == sorted(p.relative_to(tmp_path) for p in tmp_path.rglob("*.json"))
-    assert [f for f in files if (tmp_path / f).read_bytes() != (SEED / f).read_bytes()] == []
+
+    def rows(path, table):
+        def freeze(value, key=None):
+            if table == "kg_edges" and key == "w" and value is not None:
+                return ("real", pack("!f", value))
+            if isinstance(value, dict):
+                return tuple((k, freeze(v, k)) for k, v in sorted(value.items()))
+            if isinstance(value, list):
+                return tuple(freeze(v) for v in value)
+            return value
+
+        return Counter(freeze(row) for row in json.loads(path.read_text(encoding="utf-8")))
+
+    for f in files:
+        # Row order and JSON number spelling are not data. Edge weights use PostgreSQL `real` precision.
+        assert rows(tmp_path / f, f.stem) == rows(SEED / f, f.stem), f
     load_seed(c, SEED, only=["founder"], reset=True)
     assert counts() == (nodes, edges)
